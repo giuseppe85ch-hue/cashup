@@ -190,20 +190,23 @@ export default function App() {
           unit: HealthKit.Unit.count,
           from: start,
           to: now,
-          limit: 2000,
+          limit: 0,
           ascending: true
         });
         const bySource = new Map();
         for (const sample of samples || []) {
           const name = String(sample.sourceName || sample.sourceId || "Origine non identificata");
-          const entry = bySource.get(name) || { steps: 0, samples: 0 };
+          const sourceId = String(sample.sourceId || "");
+          const key = sourceId + "\\u0000" + name;
+          const entry = bySource.get(key) || { name, sourceId, steps: 0, samples: 0 };
           entry.steps += Math.max(0, Number(sample.value) || 0);
           entry.samples += 1;
-          bySource.set(name, entry);
+          bySource.set(key, entry);
         }
-        sources = Array.from(bySource.entries())
-          .map(([name, entry]) => ({
-            name,
+        sources = Array.from(bySource.values())
+          .map((entry) => ({
+            name: entry.name,
+            sourceId: entry.sourceId,
             steps: Math.floor(entry.steps),
             samples: entry.samples
           }))
