@@ -599,10 +599,10 @@ if ("serviceWorker" in navigator) {
   save();render();
   window.dispatchEvent(new CustomEvent('cashup:steps-changed',{detail:{day,steps}}));
   const sourceSummary=Array.isArray(value?.sources)&&value.sources.length
-   ? ' Origini rilevate: '+value.sources.map(source=>source.name+' ('+Number(source.steps||0).toLocaleString('it-IT')+' passi, '+Number(source.samples||0)+' campioni)').join('; ')+'.'
+   ? ' Origini rilevate: '+value.sources.map(source=>source.name+(source.sourceId?' ['+source.sourceId+']':'')+' ('+Number(source.steps||0).toLocaleString('it-IT')+' passi nei campioni, '+Number(source.samples||0)+' campioni)').join('; ')+'.'
    : ' Dettaglio delle origini non disponibile.';
   statusEl.textContent=(steps>0
-   ? 'Passi letti dal servizio Salute.'
+   ? 'Totale letto dal servizio Salute (CASHUP non può verificare da solo ogni passo registrato).'
    : 'Collegamento riuscito. Il servizio Salute non ha ancora registrato passi per oggi.')+sourceSummary;
  }
  async function readSteps(){
