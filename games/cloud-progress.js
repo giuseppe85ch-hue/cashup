@@ -20,6 +20,9 @@ async function restoreProgress(user) {
     .select("game_id,progress,score")
     .eq("user_id", user.id)
     .in("game_id", gameKeys.map(key => "cashup-" + key));
+  // A logout or account switch can happen while the request is in flight.
+  // Never apply one account's cloud data to another account's local storage.
+  if (currentUser?.id !== user.id || restoredUserId !== user.id) return;
   if (error) {
     restoredUserId = null;
     if (status) status.textContent = "Progressi online non disponibili; restano quelli su questo dispositivo.";
