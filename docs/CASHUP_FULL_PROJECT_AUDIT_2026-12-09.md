@@ -167,6 +167,7 @@ I controlli Supabase non sono un penetration test, un audit legale o una verific
 - PR 15, commit `610b850a3c1e70d3e875765d305b4fc829b831f1`: controllo web superato; Expo/Android e iOS ancora in esecuzione/in coda al momento dell'aggiornamento.
 
 ### Bloccanti che restano
+- **Dipendenze npm:** la CI più recente ha segnalato 22 vulnerabilità nella dependency tree (19 moderate, 3 high) durante `npm install`. Il riepilogo non espone gli advisory completi; prima di aggiornare serve ottenere l'output dettagliato di `npm audit`, distinguere dipendenze runtime e sviluppo e applicare soltanto aggiornamenti compatibili, evitando `npm audit fix --force` alla cieca.
 - **Ordine integrazione:** PR 13 e PR 15 modificano entrambi `index.html`; non vanno uniti contemporaneamente senza riallineare il secondo ramo. Prima validare e integrare PR 13, poi riapplicare/riallineare PR 15 sulla nuova `main` e ripetere CI.
 - Test fisico dei passi sul Poco M7 con origine dei campioni identificata; nessun filtro anti-falso-positivo è dichiarato operativo.
 - Verifica end-to-end di registrazione, accesso, cambio account, storico punti e progressi cloud dopo CI.
