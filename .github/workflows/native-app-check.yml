@@ -64,7 +64,7 @@ jobs:
       - name: Install Expo Babel preset
         run: npx expo install babel-preset-expo
       - name: Generate Android native project
-        run: npx expo prebuild --platform android --non-interactive
+        run: CI=1 npx expo prebuild --platform android
       - name: Export standalone Android JavaScript bundle
         run: |
           mkdir -p android/app/src/main/assets
