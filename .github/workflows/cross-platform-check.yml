@@ -61,3 +61,19 @@ jobs:
           mkdir -p /tmp/cashup-ios-assets
           npx expo export:embed --platform ios --dev false --entry-file index.js --bundle-output /tmp/cashup-ios.bundle --assets-dest /tmp/cashup-ios-assets
           test -s /tmp/cashup-ios.bundle
+      - name: Compile native iOS app for Simulator (unsigned)
+        run: |
+          WORKSPACE="$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)"
+          test -n "$WORKSPACE"
+          xcodebuild -list -json -workspace "$WORKSPACE" > /tmp/cashup-xcode-project.json
+          SCHEME="$(node -e "const p=require('/tmp/cashup-xcode-project.json').workspace; const a=p.schemes||[]; console.log(a.includes('CASHUP')?'CASHUP':a[0]||'')")"
+          test -n "$SCHEME"
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/cashup-ios-derived CODE_SIGNING_ALLOWED=NO build
+          APP_PATH="$(find /tmp/cashup-ios-derived/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$APP_PATH" && test -d "$APP_PATH"
+      - name: Save unsigned iOS Simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: cashup-ios-simulator-unsigned
+          path: /tmp/cashup-ios-derived/Build/Products/Release-iphonesimulator/*.app
+          if-no-files-found: error
