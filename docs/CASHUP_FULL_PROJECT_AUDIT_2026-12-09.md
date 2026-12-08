@@ -153,3 +153,24 @@ I controlli Supabase non sono un penetration test, un audit legale o una verific
 - Nessun merge, deploy, cambio RLS, rotazione segreti, provider, acquisto o contratto senza il controllo appropriato e l'autorizzazione prevista.
 - Tutti i dati client di passi e giochi sono input non attendibili fino a verifica server-side.
 - Ogni modifica va su branch separato, con test e revisione prima di main.
+
+## 9. Aggiornamento verifiche e hardening — 9 dicembre 2026
+
+### Modifiche in revisione, non ancora rilasciate
+- **PR 13 — Steps:** la diagnostica legge i campioni senza il limite fisso di 2.000 e distingue le origini tramite nome e ID tecnico. Il totale mostrato continua a provenire dall'aggregato Health Connect/HealthKit. Le somme dei campioni per origine restano diagnostiche perché possono sovrapporsi. L'interfaccia chiarisce che CASHUP non può verificare autonomamente ogni singolo passo registrato dal provider.
+- **Limite Steps ancora aperto:** questa diagnostica non corregge da sola i falsi positivi. Occorre identificare sul Poco M7 quale origine registra i passi quando il telefono viene mosso solo con il braccio; solo dopo si può valutare una correzione selettiva senza eliminare passi reali.
+- **PR 15 — Wallet e progressi:** lo storico punti resta in sola lettura e con protezione contro risposte tardive dopo logout/cambio account. I progressi locali dei quattro giochi vengono separati per account tramite snapshot distinti, compreso lo spazio ospite. La cache locale dei passi viene associata al primo account CASHUP autenticato su quel dispositivo; un account diverso non può caricare quella cache.
+- Queste modifiche sono ancora in bozza e richiedono i controlli CI sull'ultimo commit, oltre a test su dispositivo. Non sono state unite a main e non sono state pubblicate come nuova versione.
+
+### Controlli CI in corso
+- PR 13, commit `958818185cf69064ae3c9e4331921ee0df949a73`: controllo web superato; controlli iOS e compilazione Android ancora in esecuzione/in coda al momento dell'aggiornamento.
+- PR 15, commit `610b850a3c1e70d3e875765d305b4fc829b831f1`: controllo web superato; Expo/Android e iOS ancora in esecuzione/in coda al momento dell'aggiornamento.
+
+### Bloccanti che restano
+- Test fisico dei passi sul Poco M7 con origine dei campioni identificata; nessun filtro anti-falso-positivo è dichiarato operativo.
+- Verifica end-to-end di registrazione, accesso, cambio account, storico punti e progressi cloud dopo CI.
+- iOS: nessuna IPA firmata né prova su iPhone attestata; servono credenziali Apple Developer e test dispositivo.
+- Privacy policy, termini, supporto, contatti aziendali verificati e procedure privacy prima di raccogliere dati o lanciare campagne.
+- Traduzioni effettive: il selettore lingua modifica attualmente lingua/dir del documento, ma non traduce ancora tutte le schermate. Il selettore valuta cambia la formattazione, non applica tassi di cambio.
+- Dipendenze e build riproducibili: fissare versioni e lockfile prima della release.
+- Nessun provider pubblicitario, network affiliato, merchant, contratto, ricavo, pagamento, premio o cashback operativo verificato.
