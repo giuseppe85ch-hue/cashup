@@ -209,19 +209,45 @@ window.CASHUP_SAVE_NOTIFICATION_PREFS = async function (enabled, times) {
 };
 window.dispatchEvent(new Event('cashup:supabase-ready'));
 const stepCloudStatus = document.getElementById('step-cloud-status');
+const STEP_OWNER_KEY = 'cashup_health_steps_owner_v1';
+let stepSyncRequest = 0;
 const localDateKey = () => {
   const d = new Date();
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 };
+// Health data stored on this device must never be copied to a different CASHUP account.
+function claimLocalStepsForUser(user) {
+  try {
+    const owner = localStorage.getItem(STEP_OWNER_KEY);
+    if (!owner) {
+      localStorage.setItem(STEP_OWNER_KEY, user.id);
+      return true;
+    }
+    return owner === user.id;
+  } catch (error) {
+    return false;
+  }
+}
+async function isStillStepOwner(user, requestId) {
+  if (requestId !== stepSyncRequest || !claimLocalStepsForUser(user)) return false;
+  const { data, error } = await supabase.auth.getSession();
+  return !error && requestId === stepSyncRequest && data.session?.user?.id === user.id;
+}
 async function syncDailySteps(user) {
+  const requestId = ++stepSyncRequest;
   if (!user) {
     stepCloudStatus.textContent = 'Passi salvati su questo dispositivo. Accedi per sincronizzarli online.';
     return;
   }
+  if (!claimLocalStepsForUser(user)) {
+    stepCloudStatus.textContent = 'I passi locali appartengono a un altro account CASHUP: non vengono trasferiti.';
+    return;
+  }
   const date = localDateKey();
   stepCloudStatus.textContent = 'Sincronizzazione dei passi con il tuo account…';
-  const { data, error } = await supabase.from('cashup_daily_steps')
+  const { error } = await supabase.from('cashup_daily_steps')
     .select('steps').eq('user_id', user.id).eq('step_date', date).maybeSingle();
+  if (!(await isStillStepOwner(user, requestId))) return;
   if (error) {
     stepCloudStatus.textContent = 'Sincronizzazione non disponibile: ' + (error.message || 'riprova più tardi.');
     return;
@@ -231,18 +257,21 @@ async function syncDailySteps(user) {
     catch(e) { return 0; }
   })();
   if (healthSteps > 0) {
+    if (!(await isStillStepOwner(user, requestId))) return;
     const { error: saveError } = await supabase.from('cashup_daily_steps').upsert(
       { user_id:user.id, step_date:date, steps:healthSteps, updated_at:new Date().toISOString() },
       { onConflict:'user_id,step_date' }
     );
+    if (requestId !== stepSyncRequest) return;
     if (saveError) {
       stepCloudStatus.textContent = 'Passi letti ma non sincronizzati online: ' + saveError.message;
       return;
     }
   }
+  if (requestId !== stepSyncRequest) return;
   stepCloudStatus.textContent = healthSteps > 0
     ? 'Passi del servizio Salute sincronizzati con il tuo account.'
-    : 'Accedi dall’app CASHUP e leggi i passi dal servizio Salute per sincronizzarli.';
+    : 'Apri CASHUP Steps e leggi i passi dal servizio Salute per sincronizzarli.';
 }
 let stepSyncTimer = null;
 async function refreshVisitCount() {
@@ -260,20 +289,26 @@ setTimeout(refreshVisitCount, 1200);
 
 window.addEventListener('cashup:steps-changed', async (event) => {
   if (stepSyncTimer) clearTimeout(stepSyncTimer);
+  const requestId = ++stepSyncRequest;
   stepSyncTimer = setTimeout(async () => {
-    const { data } = await supabase.auth.getSession();
+    const { data, error: sessionError } = await supabase.auth.getSession();
     const user = data?.session?.user;
-    if (!user) {
+    if (sessionError || !user) {
       stepCloudStatus.textContent = 'Passi salvati su questo dispositivo. Accedi per sincronizzarli online.';
+      return;
+    }
+    if (!claimLocalStepsForUser(user)) {
+      stepCloudStatus.textContent = 'I passi locali appartengono a un altro account CASHUP: non vengono trasferiti.';
       return;
     }
     const date = event.detail?.day;
     const steps = Math.max(0, Math.min(200000, Number(event.detail?.steps)||0));
-    if (!date) return;
+    if (!date || !(await isStillStepOwner(user, requestId))) return;
     const { error } = await supabase.from('cashup_daily_steps').upsert(
       { user_id:user.id, step_date:date, steps, updated_at:new Date().toISOString() },
       { onConflict:'user_id,step_date' }
     );
+    if (requestId !== stepSyncRequest) return;
     stepCloudStatus.textContent = error
       ? 'Errore di sincronizzazione: ' + error.message
       : 'Passi salvati nel tuo account CASHUP.';
@@ -621,6 +656,8 @@ supabase.auth.onAuthStateChange((_event, session) => {
     showStatus('Accesso effettuato con: ' + session.user.email);
     setTimeout(() => { loadCloudProfile(session.user); syncDailySteps(session.user); refreshVisitCount(); loadWalletHistory(session.user); }, 0);
   } else {
+    stepSyncRequest += 1;
+    if (stepSyncTimer) clearTimeout(stepSyncTimer);
     showStatus('Non hai ancora effettuato l’accesso.');
     loadNotificationPreferences(null);
     setTimeout(() => loadWalletHistory(null), 0);
