@@ -55,7 +55,7 @@ jobs:
       - name: Check Expo dependencies
         run: npx expo install --check
       - name: Generate iOS native project
-        run: npx expo prebuild --platform ios --non-interactive
+        run: CI=1 npx expo prebuild --platform ios
       - name: Bundle JavaScript for iOS
         run: |
           mkdir -p /tmp/cashup-ios-assets
