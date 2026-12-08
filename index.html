@@ -595,12 +595,15 @@ if ("serviceWorker" in navigator) {
  }
  function showSteps(value){
   if(today()!==day){day=today();steps=0;}
-  steps=Math.max(0,Math.floor(Number(value)||0));
+  steps=Math.max(0,Math.floor(Number(typeof value==='object'?value.steps:value)||0));
   save();render();
   window.dispatchEvent(new CustomEvent('cashup:steps-changed',{detail:{day,steps}}));
-  statusEl.textContent=steps>0
-   ? 'Passi letti correttamente dal servizio Salute del dispositivo.'
-   : 'Collegamento riuscito. Il servizio Salute non ha ancora registrato passi per oggi.';
+  const sourceSummary=Array.isArray(value?.sources)&&value.sources.length
+   ? ' Origini rilevate: '+value.sources.map(source=>source.name+(source.sourceId?' ['+source.sourceId+']':'')+' ('+Number(source.steps||0).toLocaleString('it-IT')+' passi nei campioni, '+Number(source.samples||0)+' campioni)').join('; ')+'.'
+   : ' Dettaglio delle origini non disponibile.';
+  statusEl.textContent=(steps>0
+   ? 'Totale letto dal servizio Salute (CASHUP non può verificare da solo ogni passo registrato).'
+   : 'Collegamento riuscito. Il servizio Salute non ha ancora registrato passi per oggi.')+sourceSummary;
  }
  async function readSteps(){
   if(requestPending)return;
@@ -611,8 +614,8 @@ if ("serviceWorker" in navigator) {
   requestPending=true;startBtn.disabled=true;refreshBtn.disabled=true;
   statusEl.textContent='Richiesta del permesso e lettura dei passi…';
   try{
-   const total=await window.CASHUP_NATIVE_HEALTH.getTodaySteps();
-   showSteps(total);
+   const result=await window.CASHUP_NATIVE_HEALTH.getTodaySteps();
+   showSteps(result);
   }catch(e){
    statusEl.textContent=e?.message||'Non riesco a leggere i passi. Controlla i permessi Salute e riprova.';
   }finally{

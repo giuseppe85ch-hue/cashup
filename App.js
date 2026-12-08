@@ -45,7 +45,7 @@ const HEALTH_BRIDGE = `
     clearTimeout(item.timeout);
     delete pending[result.requestId];
     if (result.error) item.reject(new Error(result.error));
-    else item.resolve(Number(result.steps) || 0);
+    else item.resolve({ steps: Number(result.steps) || 0, sources: Array.isArray(result.sources) ? result.sources : [] });
   });
   return true;
 })();
@@ -181,7 +181,44 @@ export default function App() {
         options: HealthKit.StatisticsOption.cumulativeSum
       });
 
-      sendResult(requestId, { steps: Math.max(0, Math.floor(result?.sum || 0)) });
+      // Diagnostic only: list raw Health Connect / HealthKit samples by source.
+      // Keep the system aggregate as the authoritative daily total; source totals can overlap.
+      let sources = [];
+      try {
+        const samples = await HealthKit.queryQuantitySamples({
+          type: HealthKit.QuantityType.stepCount,
+          unit: HealthKit.Unit.count,
+          from: start,
+          to: now,
+          limit: 0,
+          ascending: true
+        });
+        const bySource = new Map();
+        for (const sample of samples || []) {
+          const name = String(sample.sourceName || sample.sourceId || "Origine non identificata");
+          const sourceId = String(sample.sourceId || "");
+          const key = sourceId + "\\u0000" + name;
+          const entry = bySource.get(key) || { name, sourceId, steps: 0, samples: 0 };
+          entry.steps += Math.max(0, Number(sample.value) || 0);
+          entry.samples += 1;
+          bySource.set(key, entry);
+        }
+        sources = Array.from(bySource.values())
+          .map((entry) => ({
+            name: entry.name,
+            sourceId: entry.sourceId,
+            steps: Math.floor(entry.steps),
+            samples: entry.samples
+          }))
+          .sort((left, right) => right.steps - left.steps);
+      } catch (_) {
+        // The daily aggregate remains usable if sample-level diagnostics are unavailable.
+      }
+
+      sendResult(requestId, {
+        steps: Math.max(0, Math.floor(result?.sum || 0)),
+        sources
+      });
     } catch (err) {
       sendResult(requestId, { error: err?.message || "Impossibile leggere i passi dal servizio Salute." });
     }
