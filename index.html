@@ -349,7 +349,10 @@ function showStatus(message) {
   statusEl.textContent = message;
 }
 
+let walletHistoryRequest = 0;
+
 async function loadWalletHistory(user) {
+  const requestId = ++walletHistoryRequest;
   const status = document.getElementById('wallet-status');
   const list = document.getElementById('wallet-history');
   if (!status || !list) return;
@@ -364,6 +367,15 @@ async function loadWalletHistory(user) {
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .limit(20);
+  // Ignore stale responses after logout or account switching.
+  if (requestId !== walletHistoryRequest) return;
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  if (requestId !== walletHistoryRequest) return;
+  if (sessionError || sessionData.session?.user?.id !== user.id) {
+    list.replaceChildren();
+    status.textContent = 'Accedi al tuo account CASHUP per consultare i movimenti.';
+    return;
+  }
   if (error) {
     status.textContent = 'Movimenti non disponibili: ' + readableError(error);
     return;
