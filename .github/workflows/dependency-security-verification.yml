@@ -21,10 +21,12 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Audit production dependency tree
-        run: npm audit --omit=dev --audit-level=high
-      - name: Report remaining full dependency advisories
+      - name: Report dependency tree and audit details
+        if: always()
         run: |
+          echo "=== tar dependency paths ==="
+          npm ls tar --all || true
+          echo "=== complete npm audit ==="
           npm audit --json > /tmp/cashup-audit.json || true
           node <<'NODE'
           const fs = require('node:fs');
@@ -43,3 +45,5 @@ jobs:
             }));
           }
           NODE
+      - name: Enforce production dependency audit
+        run: npm audit --omit=dev --audit-level=high
