@@ -21,6 +21,7 @@ on:
       - "sw.js"
       - "globalization.js"
       - ".github/workflows/native-app-check.yml"
+      - ".github/workflows/cross-platform-check.yml"
 
 jobs:
   expo-check:
