@@ -10,9 +10,49 @@ let currentUser = null;
 let sessionReady = false;
 let restoredUserId = null;
 const pendingEvents = [];
+const LOCAL_OWNER_KEY = "cashup_game_progress_owner_v1";
+const LOCAL_BACKUP_PREFIX = "cashup_game_progress_backup_v1_";
+const LOCAL_PROGRESS_KEYS = [
+  "cashup_game_best_reflex", "cashup_game_plays_reflex",
+  "cashup_game_best_memory", "cashup_game_plays_memory",
+  "cashup_game_best_math", "cashup_game_plays_math",
+  "cashup_game_best_quiz", "cashup_game_plays_quiz",
+  "cashup_games_played"
+];
+
+// Keep the shared arcade.js localStorage keys isolated between signed-in accounts and guest play.
+function switchLocalProgressOwner(nextOwner) {
+  const owner = String(nextOwner || "guest");
+  const currentOwner = localStorage.getItem(LOCAL_OWNER_KEY);
+  if (!currentOwner) {
+    // Preserve existing local-only progress for the first active owner.
+    localStorage.setItem(LOCAL_OWNER_KEY, owner);
+    return;
+  }
+  if (currentOwner === owner) return;
+
+  const snapshot = {};
+  for (const key of LOCAL_PROGRESS_KEYS) snapshot[key] = localStorage.getItem(key);
+  localStorage.setItem(LOCAL_BACKUP_PREFIX + currentOwner, JSON.stringify(snapshot));
+
+  let nextSnapshot = {};
+  try {
+    nextSnapshot = JSON.parse(localStorage.getItem(LOCAL_BACKUP_PREFIX + owner) || "{}") || {};
+  } catch (_) {
+    nextSnapshot = {};
+  }
+  for (const key of LOCAL_PROGRESS_KEYS) {
+    if (typeof nextSnapshot[key] === "string") localStorage.setItem(key, nextSnapshot[key]);
+    else localStorage.removeItem(key);
+  }
+  localStorage.setItem(LOCAL_OWNER_KEY, owner);
+  const played = document.getElementById("playedCount");
+  if (played) played.textContent = String(Math.max(0, Math.floor(Number(localStorage.getItem("cashup_games_played")) || 0)));
+}
 
 async function restoreProgress(user) {
   if (!user || restoredUserId === user.id) return;
+  switchLocalProgressOwner(user.id);
   restoredUserId = user.id;
   if (status) status.textContent = "Ripristino dei progressi online…";
   const gameKeys = ["reflex", "memory", "math", "quiz"];
@@ -81,6 +121,7 @@ window.addEventListener("cashup:game-played", (event) => {
 supabase.auth.getSession().then(async ({ data, error }) => {
   if (error) throw error;
   currentUser = data.session?.user || null;
+  switchLocalProgressOwner(currentUser?.id || "guest");
   sessionReady = true;
   if (status) status.textContent = currentUser
     ? "Progressi collegati al tuo account CASHUP."
@@ -104,6 +145,7 @@ supabase.auth.onAuthStateChange((_event, session) => {
       if (status) status.textContent = "Progressi online non disponibili; restano quelli su questo dispositivo.";
     });
   } else {
+    switchLocalProgressOwner("guest");
     restoredUserId = null;
     if (status) status.textContent = "Progressi salvati solo su questo dispositivo. Accedi per sincronizzarli.";
   }
