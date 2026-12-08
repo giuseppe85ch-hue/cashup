@@ -34,7 +34,7 @@ const HEALTH_BRIDGE = `
     clearTimeout(item.timeout);
     delete pending[result.requestId];
     if (result.error) item.reject(new Error(result.error));
-    else item.resolve(Number(result.steps) || 0);
+    else item.resolve({ steps: Number(result.steps) || 0, sources: Array.isArray(result.sources) ? result.sources : [] });
   });
   return true;
 })();
@@ -82,7 +82,32 @@ export default function App() {
         options: HealthKit.StatisticsOption.cumulativeSum
       });
 
-      sendResult(requestId, { steps: Math.max(0, Math.floor(result?.sum || 0)) });
+      let sources = [];
+      try {
+        const samples = await HealthKit.queryQuantitySamples({
+          type: HealthKit.QuantityType.stepCount,
+          unit: HealthKit.Unit.count,
+          from: start,
+          to: now,
+          limit: 2000,
+          ascending: true
+        });
+        const bySource = new Map();
+        for (const sample of samples || []) {
+          const name = String(sample.sourceName || sample.sourceId || "Origine non identificata");
+          bySource.set(name, (bySource.get(name) || 0) + Math.max(0, Number(sample.value) || 0));
+        }
+        sources = Array.from(bySource.entries())
+          .map(([name, count]) => ({ name, steps: Math.floor(count) }))
+          .sort((left, right) => right.steps - left.steps);
+      } catch (_) {
+        // Keep the daily total available if sample-level diagnostics are unsupported.
+      }
+
+      sendResult(requestId, {
+        steps: Math.max(0, Math.floor(result?.sum || 0)),
+        sources
+      });
     } catch (err) {
       sendResult(requestId, { error: err?.message || "Impossibile leggere i passi dal servizio Salute." });
     }
