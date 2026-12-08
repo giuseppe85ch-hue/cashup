@@ -167,6 +167,7 @@ I controlli Supabase non sono un penetration test, un audit legale o una verific
 - PR 15, commit `610b850a3c1e70d3e875765d305b4fc829b831f1`: controllo web superato; Expo/Android e iOS ancora in esecuzione/in coda al momento dell'aggiornamento.
 
 ### Bloccanti che restano
+- **Ordine integrazione:** PR 13 e PR 15 modificano entrambi `index.html`; non vanno uniti contemporaneamente senza riallineare il secondo ramo. Prima validare e integrare PR 13, poi riapplicare/riallineare PR 15 sulla nuova `main` e ripetere CI.
 - Test fisico dei passi sul Poco M7 con origine dei campioni identificata; nessun filtro anti-falso-positivo è dichiarato operativo.
 - Verifica end-to-end di registrazione, accesso, cambio account, storico punti e progressi cloud dopo CI.
 - iOS: nessuna IPA firmata né prova su iPhone attestata; servono credenziali Apple Developer e test dispositivo.
