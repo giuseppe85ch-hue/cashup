@@ -1,0 +1,172 @@
+name: CASHUP unified release gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cashup-unified-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  common:
+    name: Shared source, dependencies and security gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Validate game catalogue
+        run: node scripts/validate-games.mjs
+      - name: Validate shared JavaScript
+        run: |
+          node --check sw.js
+          node --check engagement.js
+          node --check globalization.js
+          node --check games/arcade.js
+          node --input-type=module --check < games/cloud-progress.js
+      - name: Validate Expo dependencies and project
+        run: |
+          npx expo install --check
+          npx expo-doctor
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  web:
+    name: Web and PWA build validation
+    needs: common
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate deployed website and PWA manifest
+        run: |
+          curl --fail --silent --show-error https://cashup-859.pages.dev/ -o /tmp/cashup-home.html
+          curl --fail --silent --show-error https://cashup-859.pages.dev/manifest.webmanifest -o /tmp/cashup-manifest.json
+          node -e "const m=require('/tmp/cashup-manifest.json'); if(!m.name || !m.start_url) process.exit(1); console.log('Manifest OK:',m.name)"
+
+  android:
+    name: Android release APK build and emulator smoke test
+    needs: common
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-36 build-tools;36.0.0
+      - name: Install dependencies
+        run: npm install
+      - name: Install Expo Babel preset
+        run: npx expo install babel-preset-expo
+      - name: Generate Android native project
+        run: npx expo prebuild --platform android --non-interactive
+      - name: Export standalone Android JavaScript bundle
+        run: |
+          mkdir -p android/app/src/main/assets
+          npx expo export:embed --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res
+          test -s android/app/src/main/assets/index.android.bundle
+      - name: Build release APK
+        run: cd android && ./gradlew --no-daemon clean assembleRelease
+      - name: Verify APK contains JavaScript bundle
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          unzip -l "$APK" | grep -F 'assets/index.android.bundle'
+          test "$(unzip -p "$APK" assets/index.android.bundle | wc -c)" -gt 0
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: cashup-android-release
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+      - name: Install and launch APK on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            adb install -r android/app/build/outputs/apk/release/app-release.apk
+            adb shell monkey -p com.cashup.mobile 1
+            sleep 30
+            adb logcat -d -t 5000 > android-emulator-log.txt
+            ! grep -E -i "Unable to load script|Unable to load JS bundle|FATAL EXCEPTION|ReactNativeJS.*(Error|error)" android-emulator-log.txt
+
+  ios:
+    name: iOS native Simulator build
+    needs: common
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Generate iOS native project
+        run: npx expo prebuild --platform ios --non-interactive
+      - name: Export standalone iOS JavaScript bundle
+        run: |
+          mkdir -p /tmp/cashup-ios-assets
+          npx expo export:embed --platform ios --dev false --entry-file index.js --bundle-output /tmp/cashup-ios.bundle --assets-dest /tmp/cashup-ios-assets
+          test -s /tmp/cashup-ios.bundle
+      - name: Compile native iOS app for Simulator (unsigned)
+        run: |
+          WORKSPACE="$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)"
+          test -n "$WORKSPACE"
+          xcodebuild -list -json -workspace "$WORKSPACE" > /tmp/cashup-xcode-project.json
+          SCHEME="$(node -e "const p=require('/tmp/cashup-xcode-project.json').workspace; const a=p.schemes||[]; console.log(a[0]||'')")"
+          test -n "$SCHEME"
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/cashup-ios-derived CODE_SIGNING_ALLOWED=NO build
+          APP_PATH="$(find /tmp/cashup-ios-derived/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$APP_PATH" && test -d "$APP_PATH"
+      - name: Upload unsigned iOS Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: cashup-ios-simulator-unsigned
+          path: /tmp/cashup-ios-derived/Build/Products/Release-iphonesimulator/*.app
+          if-no-files-found: error
+
+  release-gate:
+    name: CASHUP all-platform release gate
+    if: always()
+    needs: [common, web, android, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every platform to pass on this exact commit
+        env:
+          COMMON: ${{ needs.common.result }}
+          WEB: ${{ needs.web.result }}
+          ANDROID: ${{ needs.android.result }}
+          IOS: ${{ needs.ios.result }}
+        run: |
+          echo "Shared: $COMMON"
+          echo "Web/PWA: $WEB"
+          echo "Android: $ANDROID"
+          echo "iOS: $IOS"
+          test "$COMMON" = success
+          test "$WEB" = success
+          test "$ANDROID" = success
+          test "$IOS" = success
