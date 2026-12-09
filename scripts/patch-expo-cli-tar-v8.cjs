@@ -24,7 +24,7 @@ if (source.includes('function tarExtractCompat(')) {
 // Replace only its stream-style call with a small adapter backed by tar v8's
 // documented { input } API. The adapter preserves pipeline backpressure and
 // does not finish until extraction has completed.
-const callPattern = /(?:\\(0,\\s*[\\w$]+\\.extract\\)|[\\w$]+\\.extract|tarExtract)\\(\\s*\\{/;
+const callPattern = /(?:\(0,\s*[\w$]+\.extract\)|[\w$]+\.extract|tarExtract)\(\s*\{/;
 if (!callPattern.test(source)) {
   throw new Error('[cashup] Expo CLI tar extraction call not found; refusing an unpatched build.');
 }
