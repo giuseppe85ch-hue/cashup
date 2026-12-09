@@ -15,14 +15,11 @@ function walk(dir, depth = 0) {
   return out;
 }
 const files = walk(root);
-console.log('[cashup] Expo npm implementation candidates:', files);
+if (!files.length) throw new Error('[cashup] Expo npm.js not found.');
 for (const file of files) {
-  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
-  const hits = [];
-  for (let i = 0; i < lines.length; i++) {
-    if (/tar|extract|pipeline/i.test(lines[i])) {
-      hits.push((i + 1) + ': ' + lines.slice(Math.max(0, i - 2), Math.min(lines.length, i + 3)).join('\n'));
-    }
-  }
-  if (hits.length) console.log('[cashup] ' + file + '\n' + hits.join('\n---\n'));
+  const source = fs.readFileSync(file, 'utf8');
+  const start = source.indexOf('async function extractNpmTarballAsync(stream, props)');
+  if (start < 0) continue;
+  const end = source.indexOf('\n}', start) + 2;
+  console.log('[cashup] Expo extraction function in ' + file + ':\n' + source.slice(start, end));
 }
