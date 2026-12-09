@@ -23,14 +23,14 @@ if (source.includes('input: transformStream') && source.includes('tarExtract')) 
   process.exit(0);
 }
 
-const pattern = /await\\s+pipeline\\(\\s*stream\\s*,\\s*transformStream\\s*,\\s*tarExtract\\(\\s*(\\{[\\s\\S]*?\\})\\s*,\\s*fileList\\s*\\)\\s*\\)\\s*;/;
+const pattern = /await\s+pipeline\(\s*stream\s*,\s*transformStream\s*,\s*tarExtract\(\s*(\{[\s\S]*?\})\s*,\s*fileList\s*\)\s*\)\s*;/;
 if (!pattern.test(source)) {
   throw new Error('[cashup] Unsupported Expo CLI npm.js layout; refusing to continue with an unpatched tar v8 integration.');
 }
 
 const patched = source.replace(
   pattern,
-  'const extraction = tarExtract({ ...$1, input: transformStream }, fileList);\\n  await Promise.all([pipeline(stream, transformStream), extraction]);'
+  'const extraction = tarExtract({ ...$1, input: transformStream }, fileList);\n  await Promise.all([pipeline(stream, transformStream), extraction]);'
 );
 fs.writeFileSync(target, patched);
 console.log('[cashup] Patched Expo SDK 54 tar v7 stream call for secure tar v8 input API.');
