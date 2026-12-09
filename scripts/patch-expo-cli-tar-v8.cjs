@@ -1,9 +1,6 @@
 #!/usr/bin/env node
 'use strict';
 
-// Expo SDK 54's CLI uses the node-tar v7 Node stream API.
-// CASHUP pins patched node-tar v8, whose API accepts the archive as
-// the `input` option and returns a Promise. Bridge the two APIs safely.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -17,20 +14,44 @@ if (!target) {
   process.exit(0);
 }
 
-const source = fs.readFileSync(target, 'utf8');
-if (source.includes('input: transformStream') && source.includes('tarExtract')) {
+let source = fs.readFileSync(target, 'utf8');
+if (source.includes('function tarExtractCompat(')) {
   console.log('[cashup] Expo CLI tar v8 compatibility patch already present.');
   process.exit(0);
 }
 
-const pattern = /await\s+pipeline\(\s*stream\s*,\s*transformStream\s*,\s*tarExtract\(\s*(\{[\s\S]*?\})\s*,\s*fileList\s*\)\s*\)\s*;/;
-if (!pattern.test(source)) {
-  throw new Error('[cashup] Unsupported Expo CLI npm.js layout; refusing to continue with an unpatched tar v8 integration.');
+// Expo 54 imports tar.extract under different names depending on the CLI build.
+// Replace only its stream-style call with a small adapter backed by tar v8's
+// documented { input } API. The adapter preserves pipeline backpressure and
+// does not finish until extraction has completed.
+const callPattern = /(?:\\(0,\\s*[\\w$]+\\.extract\\)|[\\w$]+\\.extract|tarExtract)\\(\\s*\\{/;
+if (!callPattern.test(source)) {
+  throw new Error('[cashup] Expo CLI tar extraction call not found; refusing an unpatched build.');
 }
+source = source.replace(callPattern, 'tarExtractCompat({');
 
-const patched = source.replace(
-  pattern,
-  'const extraction = tarExtract({ ...$1, input: transformStream }, fileList);\n  await Promise.all([pipeline(stream, transformStream), extraction]);'
-);
-fs.writeFileSync(target, patched);
-console.log('[cashup] Patched Expo SDK 54 tar v7 stream call for secure tar v8 input API.');
+const helper = `
+function tarExtractCompat(options, files) {
+  const input = new (require('node:stream').PassThrough)();
+  const extract = require('tar').extract({ ...options, input }, files);
+  const Writable = require('node:stream').Writable;
+  return new Writable({
+    write(chunk, encoding, callback) {
+      if (input.write(chunk)) callback();
+      else input.once('drain', callback);
+    },
+    final(callback) {
+      input.end();
+      extract.then(() => callback(), callback);
+    },
+  });
+}
+`;
+
+const insertionPoint = source.indexOf('async function extractNpmTarballAsync');
+if (insertionPoint < 0) {
+  throw new Error('[cashup] Expo CLI extraction function not found; refusing an unverified patch.');
+}
+source = source.slice(0, insertionPoint) + helper + source.slice(insertionPoint);
+fs.writeFileSync(target, source);
+console.log('[cashup] Applied Expo 54 stream adapter for patched tar v8.');
