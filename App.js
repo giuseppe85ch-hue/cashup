@@ -311,5 +311,17 @@ const styles = StyleSheet.create({
   web: { flex: 1, backgroundColor: "#08110c" },
   loading: { position: "absolute", zIndex: 2, top: "45%", alignSelf: "center", alignItems: "center" },
   loadingText: { color: "#e9fff0", marginTop: 12 },
-  error: { color: "#ffd6d6", padding: 12, backgroundColor: "#401919" },\n  sensorPanel: { position: "absolute", zIndex: 5, top: 8, left: 10, right: 10, backgroundColor: "#10251a", borderColor: "#42e890", borderWidth: 1, borderRadius: 12, padding: 10 },\n  sensorHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },\n  sensorTitle: { color: "#42e890", fontWeight: "700", fontSize: 12 },\n  sensorHide: { color: "#d7fbe5", fontSize: 12, padding: 4 },\n  sensorStatus: { color: "#ffffff", fontSize: 13, marginTop: 6 },\n  sensorResults: { color: "#d7fbe5", fontSize: 12, marginTop: 5 },\n  sensorButtons: { flexDirection: "row", gap: 8, marginTop: 8 },\n  sensorButton: { flex: 1, backgroundColor: "#1d8f52", borderRadius: 8, paddingVertical: 9, alignItems: "center" },\n  sensorButtonDisabled: { opacity: 0.45 },\n  sensorButtonText: { color: "#ffffff", fontWeight: "700", fontSize: 11 },\n  sensorFootnote: { color: "#b7d8c3", fontSize: 10, marginTop: 7 },\n  sensorReopen: { position: "absolute", zIndex: 5, top: 8, right: 10, backgroundColor: "#1d8f52", borderRadius: 8, padding: 10 }
+  error: { color: "#ffd6d6", padding: 12, backgroundColor: "#401919" },
+  sensorPanel: { position: "absolute", zIndex: 5, top: 8, left: 10, right: 10, backgroundColor: "#10251a", borderColor: "#42e890", borderWidth: 1, borderRadius: 12, padding: 10 },
+  sensorHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  sensorTitle: { color: "#42e890", fontWeight: "700", fontSize: 12 },
+  sensorHide: { color: "#d7fbe5", fontSize: 12, padding: 4 },
+  sensorStatus: { color: "#ffffff", fontSize: 13, marginTop: 6 },
+  sensorResults: { color: "#d7fbe5", fontSize: 12, marginTop: 5 },
+  sensorButtons: { flexDirection: "row", gap: 8, marginTop: 8 },
+  sensorButton: { flex: 1, backgroundColor: "#1d8f52", borderRadius: 8, paddingVertical: 9, alignItems: "center" },
+  sensorButtonDisabled: { opacity: 0.45 },
+  sensorButtonText: { color: "#ffffff", fontWeight: "700", fontSize: 11 },
+  sensorFootnote: { color: "#b7d8c3", fontSize: 10, marginTop: 7 },
+  sensorReopen: { position: "absolute", zIndex: 5, top: 8, right: 10, backgroundColor: "#1d8f52", borderRadius: 8, padding: 10 }
 });
