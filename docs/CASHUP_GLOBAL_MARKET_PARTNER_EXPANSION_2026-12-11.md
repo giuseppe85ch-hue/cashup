@@ -220,3 +220,61 @@ For each proposal include actual monthly active users, country split, language s
 - Google AdMob country availability: https://support.google.com/admob/answer/16451422
 - Google bidding partners: https://admob.google.com/home/bidding/bidding-partners/
 - fluct publisher monetization: https://corp.fluct.jp/
+
+## 17. Two-way partner acquisition: outbound sales + inbound applications
+CASHUP must not depend only on its own cold outreach. Build two parallel routes:
+- Outbound: CASHUP proactively approaches brands, agencies, affiliate networks, retailers, tourism boards, app publishers, and regional media representatives.
+- Inbound: a public CASHUP Partners page lets advertisers, merchants, agencies, creators, and technology providers submit partnership proposals directly.
+
+### Public CASHUP Partners page — required content
+- Clear headline: “Partner with CASHUP” / “Collabora con CASHUP”.
+- Explain the platform honestly as an early-stage international digital ecosystem; never claim an audience size, active-user count, conversion rate, or market reach that has not been measured.
+- Separate partnership paths: Advertise with CASHUP; Sponsor a mission or event; Become an affiliate merchant; List a store or service; Become a technology/distribution partner; Propose a strategic partnership.
+- Explain possible formats: clearly labelled sponsored placements, sponsored missions/events, approved affiliate links, featured merchant pages, video/display inventory after provider approval, co-marketing and creator collaborations.
+- Provide a business contact route and short application form: company/legal name, business email, website, country, contact role, partnership type, target market, campaign objective, approximate budget range (optional), preferred timing, and proposal summary.
+- Include privacy notice, consent where required, anti-spam protection, moderation, and a statement that submission does not guarantee acceptance or publication.
+- Do not publish a direct personal email address unless the founder deliberately chooses to make it public; use a role mailbox or secure contact form when available.
+
+### Partner CRM and qualification
+Track every lead with: company, website/domain, country, vertical, source, contact role, contact permission/legal basis, date discovered, first contact, last contact, owner, status, next action, proposal type, estimated value (clearly marked unconfirmed), proposed fee, payment terms, expected costs, legal/compliance checks, decision, contract, campaign delivery, invoice, cash collected, commission approval, renewal and notes.
+Use pipeline stages: identified → researched → qualified → outreach drafted → contacted → reply received → discovery call → proposal sent → negotiation → compliance/contract review → signed → live → delivered → invoiced → paid → renewal / lost / disqualified.
+Do not mark a prospect as a partner, a proposal as revenue, or an invoice as collected cash.
+
+### Lead scoring
+Prioritize prospects on:
+1. verified country and category fit;
+2. evidence of an actual advertiser/merchant budget or publisher programme;
+3. relevance to CASHUP's available product inventory;
+4. willingness to run a paid pilot or performance-based programme;
+5. payment reliability and acceptable payout terms;
+6. low setup/integration cost and no unnecessary exclusivity;
+7. compliance, brand safety and audience suitability.
+A high-profile logo alone is not a reason to prioritize a lead.
+
+### Commercial safeguards
+- Prefer paid pilots with defined deliverables, prepayment or secured purchase orders, clear cancellation terms and no broad exclusivity.
+- For affiliate programmes, recognize revenue only after the network/merchant approves the conversion and the return/cancellation window and payment conditions are satisfied.
+- Require explicit written agreement before exposing user data, activating SDKs, promising placements, granting exclusivity, or incurring a recurring cost.
+- Set a minimum acceptable net contribution per campaign after taxes, provider shares, production, support, fraud and payment costs.
+- Automatically pause delivery at the contracted campaign cap; reconcile impressions, clicks, conversions, refunds and invoice/payment status.
+- Keep all user benefits partner-funded or non-transferable virtual benefits; never use CASHUP cash to subsidize an unprofitable campaign.
+
+## 18. First partner prospecting wave
+Prioritize research and qualification—not mass unsolicited messaging:
+1. DMS / Choueiri Group for Gulf publisher monetization and direct-sales discussion. Google Certified Publishing Partner listing confirms relevant service categories and regional coverage, but not CASHUP acceptance.
+2. Regional brands and agencies in UAE, Saudi Arabia and Kuwait across travel, premium retail, automotive, telecom, sports/events, gaming and consumer electronics.
+3. Dormknight as a possible APAC app/video/web monetization prospect; Google's partner directory lists China, Japan and Singapore among its serviced countries. Verify its publisher criteria and legal/technical fit before any integration.
+4. Japan-based fluct for Japanese publisher monetization and potential direct-sales support; verify current onboarding criteria and geographic coverage.
+5. Other Google Certified Publishing Partners only after filtering by the exact target country, service type, traffic threshold and business model.
+Use the official Google directory as a discovery source, not an endorsement of CASHUP or a promise of revenue: https://www.google.com/ads/publisher/partners/find-a-partner/
+
+## 19. Immediate execution sequence
+1. Finish a factual CASHUP media kit with product screenshots and verified platform status; mark all unmeasured audience metrics as “not yet available”.
+2. Prepare English and Arabic versions first, then Japanese and Chinese versions when reviewed by native-language specialists.
+3. Create the public Partner Hub page and secure inbound lead form; initially route submissions to a monitored business inbox/CRM.
+4. Build a first qualified list of 25–40 organizations across UAE, Saudi Arabia, Kuwait, Japan and Singapore, each with a verified official contact route and reason for fit.
+5. Prepare tailored outreach for the first 5–10 highest-fit organizations; no bulk spam and no misleading reach claims.
+6. Track replies, meetings, onboarding requirements, commercial terms and actual signed/collected revenue.
+7. Only then select technical integrations and request approval for any cost, SDK, data sharing, exclusivity or legal obligation.
+
+This sequence is a work plan. It does not mean the page, CRM, media kit, partner contacts, outreach or contracts have already been activated or completed.
