@@ -117,7 +117,11 @@ export default function App() {
       await new Promise((resolve) => setTimeout(resolve, 20000));
       subscription.remove();
       sensorSubscription.current = null;
-      const delta = baseline === null || latest === null ? 0 : Math.max(0, Math.floor(latest - baseline));
+      if (baseline === null || latest === null) {
+        setSensorStatus("Nessun dato ricevuto dal sensore durante il test. Verifica permesso, disponibilità e che CASHUP resti in primo piano.");
+        return;
+      }
+      const delta = Math.max(0, Math.floor(latest - baseline));
       if (mode === "arm") setArmTestSteps(delta);
       else setWalkTestSteps(delta);
       setSensorStatus((mode === "arm" ? "Test braccio completato: " : "Test camminata completato: ") + delta + " passi rilevati.");
