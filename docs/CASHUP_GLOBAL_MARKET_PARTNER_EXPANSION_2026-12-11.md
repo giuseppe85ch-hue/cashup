@@ -160,3 +160,63 @@ Market rankings are directional and depend on source, year, and whether the metr
 
 ## 12. Current implementation boundary
 This document is a strategy blueprint only. It does not activate ad SDKs, affiliate accounts, payment processing, FX conversions, sponsor contracts, country availability, or automatic translations. Those require separate implementation, provider approval, user/company authorization, testing, and compliance review.
+
+
+## 13. Strategic focus: Gulf, Greater China, Japan and Singapore
+The founder has explicitly approved strong commercial focus on China, Japan, Singapore, the Middle East, UAE, Saudi Arabia, and Kuwait. These markets are strategic priorities, subject to the same evidence, compliance, and profitability gates as every other market.
+
+### Gulf / GCC — direct sponsorship and publisher monetization
+Priority markets: United Arab Emirates, Saudi Arabia, Kuwait; also Qatar, Bahrain and Oman.
+Target verticals: luxury and premium retail, airlines and travel, hotels, tourism authorities, automotive, telecom, electronics, banks and payment brands only after regulatory review, sports/events, gaming, food delivery, real estate only with required approvals, and major retail groups.
+Preferred deal structures:
+- direct annual or quarterly sponsorship packages with defined inventory and deliverables;
+- campaign sponsorship with minimum guaranteed fee and prepayment or secured purchase order;
+- direct-sold premium placements and sponsored editorial/utility content, clearly labelled;
+- app and web ad representation with transparent revenue share and no exclusivity unless justified;
+- affiliate commission for approved sales, with returns and attribution rules.
+Never promise huge fees or audience scale without verified traffic, geography, engagement, and campaign performance. Quote pilot pricing only after inventory and reach are measured.
+
+### Priority regional prospect: DMS / Choueiri Group
+Google's Certified Publishing Partner directory lists DMS - Choueiri Group and describes app monetization, direct deals, direct sales, programmatic direct, real-time bidding, video and web monetization. Its listed service footprint includes UAE, Saudi Arabia, Kuwait and other MENA markets. This is a qualified prospect for a publisher monetization discussion, not a confirmed CASHUP partner or guaranteed acceptance.
+- DMS general contact: dms@choueirigroup.com; Dubai +971 4 454 54 54.
+- DMS regional contact details and offices: https://www.dms-cg.com/contact
+- Choueiri Group offices and contacts: https://choueirigroup.com/contact-us
+First outreach should request publisher onboarding criteria, minimum traffic/app requirements, supported formats, revenue share, fill rates by country, payment terms, exclusivity, data access, and technical integration requirements.
+
+### Other global monetization prospects
+- ShowHeroes: listed in Google's Certified Publishing Partner directory with app, video, web, direct and programmatic monetization; listed language and country coverage includes Arabic, Chinese, Japanese, Singapore, UAE, Saudi Arabia and Kuwait. Evaluate only after validating product fit, demand, minimum traffic and commercial terms.
+- AWG: Google's directory describes global app/web/video monetization and direct sales; its listed coverage includes China, Japan, Singapore and multiple Gulf markets. Evaluate coverage and references by country before outreach.
+- fluct (Japan): Google's directory describes a Japanese publisher monetization specialist supporting over 17,000 publishers, with app/web/video monetization, direct sales and programmatic services. Candidate for Japan and listed APAC markets including Singapore. Contact: contact@fluct.jp; https://corp.fluct.jp/
+- Mintegral: listed in Google's bidding partner directory as a global mobile advertising and monetization platform. Evaluate app inventory, supported geographies, SDK/policy fit, data practices and payment terms.
+These are prospects to qualify; directory listing is not a guarantee of acceptance, inventory demand, or earnings.
+
+### China — separate market-entry track
+China requires a dedicated local-market assessment rather than simply enabling the global stack. Validate local distribution and app-store routes, local hosting/data requirements, privacy/cybersecurity and content rules, advertising approvals, local payments, partner contracting, and local customer support. Identify whether CASHUP needs a qualified local operating/technology partner and local legal advice before launch.
+Potential ad demand ecosystem to investigate includes Tencent Ads, ByteDance advertising products, Baidu, WeChat ecosystem, and local mobile monetization partners. Do not assume foreign SDKs, app stores, payment methods, analytics, affiliate links or standard global contracts work in mainland China. No China launch or partner relationship is implied.
+
+### Japan and Singapore
+Japan: invest in native Japanese localization, local customer support, local commerce feeds and a local publisher monetization partner. Evaluate fluct for publisher yield and direct sales; test affiliate merchants in electronics, games, beauty, travel, fashion and automotive.
+Singapore: use as a regional business-development and partnership hub where suitable, while independently validating local audience economics. Target travel, premium retail, finance only with compliance, telecom, technology, education and regional brand campaigns. English-first support is not a substitute for localization across neighboring markets.
+
+## 14. Gulf advertising compliance and brand safety
+- UAE Media Council states that advertising services targeting audiences in the UAE may require advertiser permits for individuals, including paid or unpaid promotion; verify the exact current requirements for CASHUP as a foreign company, platform, agency, employee or creator before publishing. Official FAQ: https://uaemc.gov.ae/en/faq/
+- Saudi Arabia requires a separate legal review of digital advertising, e-commerce, data protection and influencer licensing; do not assume an overseas contract removes local obligations.
+- Kuwait requirements depend on the medium and campaign type; assess electronic media licensing, consumer protection, promotional approvals, privacy and local agency rules.
+- All Gulf campaigns need Arabic review, cultural and religious suitability, transparent paid/sponsored disclosure, substantiated product claims, age suitability, and category-specific approvals.
+- Do not use individual influencer accounts or creator placements without verifying the relevant licence/permit and written contracting requirements.
+
+## 15. Direct-sales offer for high-value sponsors
+Prepare three commercial packages only after CASHUP has verified audience and inventory:
+1. Pilot: one country, one vertical, fixed duration, capped placements, pre-agreed fee, clear reporting.
+2. Growth: multiple campaigns or countries, guaranteed deliverables, optional performance component, quarterly review.
+3. Strategic partner: annual category sponsorship or exclusive event partnership, only with proven delivery, minimum guaranteed payment, exit clauses, and no broad exclusivity that blocks other revenue.
+For each proposal include actual monthly active users, country split, language split, impressions available, engagement, audience quality, brand safety, case studies (when real), measurement methodology, and price. Until those metrics exist, use a transparent early-stage publisher proposal and request a paid test rather than inventing reach or asking for an unsupported large fee.
+
+## 16. Additional sources for regional partner qualification
+- Google Certified Publishing Partners directory: https://www.google.com/ads/publisher/partners/find-a-partner/
+- DMS contact and offices: https://www.dms-cg.com/contact
+- Choueiri Group contacts and regional offices: https://choueirigroup.com/contact-us
+- UAE Media Council FAQ: https://uaemc.gov.ae/en/faq/
+- Google AdMob country availability: https://support.google.com/admob/answer/16451422
+- Google bidding partners: https://admob.google.com/home/bidding/bidding-partners/
+- fluct publisher monetization: https://corp.fluct.jp/
