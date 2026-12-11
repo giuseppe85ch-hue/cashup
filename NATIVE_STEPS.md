@@ -35,3 +35,12 @@ On the phone, open CASHUP Steps, press **Collega Salute e leggi i passi**, grant
 ## Privacy and licensing
 
 The integration requests only step-count read access. It does not request heart rate, sleep, location, workouts, or write permissions. The library is licensed under PolyForm Shield 1.0.0; its upstream README says it may be used inside commercial apps, but it may not be repackaged as a competing HealthKit/Health Connect library. Review the full license before release.
+
+
+## Android hardware-pedometer diagnostic (draft)
+
+A separate diagnostic build adds Expo SDK 54-compatible `expo-sensors` (~15.0.7) and Android `ACTIVITY_RECOGNITION` permission. A temporary native panel exposes two 20-second foreground tests:
+- arm-only movement;
+- walking.
+
+The panel records the delta reported by the hardware pedometer subscription and displays the results locally only. It does not write to Health Connect, the CASHUP database, step totals, points, or rewards. The test is diagnostic only: a zero reading is not proof of accurate all-day tracking, and a nonzero arm-only reading is evidence that the hardware signal is unsuitable as a sole reward source. Pedometer callbacks stop in the background; daily history and midnight/reboot baseline handling remain out of scope. Physical testing on the target Xiaomi device is required before any production integration.
