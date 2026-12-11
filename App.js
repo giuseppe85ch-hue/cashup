@@ -1,9 +1,10 @@
 import React, { useCallback, useRef, useState } from "react";
-import { ActivityIndicator, Platform, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { WebView } from "react-native-webview";
 import * as HealthKit from "@appeeky/expo-healthkit";
+import { Pedometer } from "expo-sensors";
 
 const CASHUP_URL = "https://cashup-859.pages.dev/";
 const TRUSTED_ORIGIN = "https://cashup-859.pages.dev";
@@ -86,6 +87,48 @@ export default function App() {
   const webView = useRef(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [sensorPanelVisible, setSensorPanelVisible] = useState(true);
+  const [sensorBusy, setSensorBusy] = useState(false);
+  const [sensorStatus, setSensorStatus] = useState("Test non ancora eseguiti");
+  const [armTestSteps, setArmTestSteps] = useState(null);
+  const [walkTestSteps, setWalkTestSteps] = useState(null);
+  const sensorSubscription = useRef(null);
+
+  const runPedometerTest = useCallback(async (mode) => {
+    if (sensorBusy) return;
+    setSensorBusy(true);
+    setSensorStatus("Controllo sensore e autorizzazione…");
+    let subscription = null;
+    let baseline = null;
+    let latest = null;
+    try {
+      const permission = await Pedometer.requestPermissionsAsync();
+      if (!permission.granted) throw new Error("Permesso di riconoscimento attività non concesso.");
+      const available = await Pedometer.isAvailableAsync();
+      if (!available) throw new Error("Il contapassi hardware non risulta disponibile sul telefono.");
+      setSensorStatus(mode === "arm" ? "Test braccio attivo: muovi solo il braccio per 20 secondi." : "Test camminata attivo: cammina per 20 secondi.");
+      subscription = Pedometer.watchStepCount((event) => {
+        const value = Number(event?.steps);
+        if (!Number.isFinite(value)) return;
+        if (baseline === null) baseline = value;
+        latest = value;
+      });
+      sensorSubscription.current = subscription;
+      await new Promise((resolve) => setTimeout(resolve, 20000));
+      subscription.remove();
+      sensorSubscription.current = null;
+      const delta = baseline === null || latest === null ? 0 : Math.max(0, Math.floor(latest - baseline));
+      if (mode === "arm") setArmTestSteps(delta);
+      else setWalkTestSteps(delta);
+      setSensorStatus((mode === "arm" ? "Test braccio completato: " : "Test camminata completato: ") + delta + " passi rilevati.");
+    } catch (err) {
+      subscription?.remove();
+      sensorSubscription.current = null;
+      setSensorStatus(err?.message || "Test sensore non riuscito.");
+    } finally {
+      setSensorBusy(false);
+    }
+  }, [sensorBusy]);
 
   const sendNotificationResult = useCallback((requestId, result) => {
     const payload = JSON.stringify({ requestId, ...result }).replace(/</g, "\\u003c");
@@ -244,5 +287,5 @@ const styles = StyleSheet.create({
   web: { flex: 1, backgroundColor: "#08110c" },
   loading: { position: "absolute", zIndex: 2, top: "45%", alignSelf: "center", alignItems: "center" },
   loadingText: { color: "#e9fff0", marginTop: 12 },
-  error: { color: "#ffd6d6", padding: 12, backgroundColor: "#401919" }
+  error: { color: "#ffd6d6", padding: 12, backgroundColor: "#401919" },\n  sensorPanel: { position: "absolute", zIndex: 5, top: 8, left: 10, right: 10, backgroundColor: "#10251a", borderColor: "#42e890", borderWidth: 1, borderRadius: 12, padding: 10 },\n  sensorHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },\n  sensorTitle: { color: "#42e890", fontWeight: "700", fontSize: 12 },\n  sensorHide: { color: "#d7fbe5", fontSize: 12, padding: 4 },\n  sensorStatus: { color: "#ffffff", fontSize: 13, marginTop: 6 },\n  sensorResults: { color: "#d7fbe5", fontSize: 12, marginTop: 5 },\n  sensorButtons: { flexDirection: "row", gap: 8, marginTop: 8 },\n  sensorButton: { flex: 1, backgroundColor: "#1d8f52", borderRadius: 8, paddingVertical: 9, alignItems: "center" },\n  sensorButtonDisabled: { opacity: 0.45 },\n  sensorButtonText: { color: "#ffffff", fontWeight: "700", fontSize: 11 },\n  sensorFootnote: { color: "#b7d8c3", fontSize: 10, marginTop: 7 },\n  sensorReopen: { position: "absolute", zIndex: 5, top: 8, right: 10, backgroundColor: "#1d8f52", borderRadius: 8, padding: 10 }
 });
