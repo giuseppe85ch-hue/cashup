@@ -21,6 +21,7 @@ on:
       - "sw.js"
       - "globalization.js"
       - ".github/workflows/native-app-check.yml"
+      - ".github/workflows/cross-platform-check.yml"
 
 jobs:
   expo-check:
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
         run: npm install
       - name: Validate CASHUP Games catalog
@@ -50,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -63,7 +64,7 @@ jobs:
       - name: Install Expo Babel preset
         run: npx expo install babel-preset-expo
       - name: Generate Android native project
-        run: npx expo prebuild --platform android --non-interactive
+        run: CI=1 npx expo prebuild --platform android
       - name: Export standalone Android JavaScript bundle
         run: |
           mkdir -p android/app/src/main/assets
