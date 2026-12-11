@@ -259,6 +259,30 @@ export default function App() {
         </View>
       )}
       {!!error && <Text style={styles.error}>{error}</Text>}
+      {sensorPanelVisible && Platform.OS === "android" && (
+        <View style={styles.sensorPanel}>
+          <View style={styles.sensorHeader}>
+            <Text style={styles.sensorTitle}>CASHUP · TEST SENSORE</Text>
+            <Pressable onPress={() => setSensorPanelVisible(false)}><Text style={styles.sensorHide}>Nascondi</Text></Pressable>
+          </View>
+          <Text style={styles.sensorStatus}>{sensorStatus}</Text>
+          <Text style={styles.sensorResults}>Braccio: {armTestSteps === null ? "—" : armTestSteps + " passi"}   ·   Camminata: {walkTestSteps === null ? "—" : walkTestSteps + " passi"}</Text>
+          <View style={styles.sensorButtons}>
+            <Pressable disabled={sensorBusy} onPress={() => runPedometerTest("arm")} style={[styles.sensorButton, sensorBusy && styles.sensorButtonDisabled]}>
+              <Text style={styles.sensorButtonText}>Test braccio · 20 s</Text>
+            </Pressable>
+            <Pressable disabled={sensorBusy} onPress={() => runPedometerTest("walk")} style={[styles.sensorButton, sensorBusy && styles.sensorButtonDisabled]}>
+              <Text style={styles.sensorButtonText}>Test camminata · 20 s</Text>
+            </Pressable>
+          </View>
+          <Text style={styles.sensorFootnote}>Solo diagnosi: non aggiorna passi, punti o premi.</Text>
+        </View>
+      )}
+      {!sensorPanelVisible && Platform.OS === "android" && (
+        <Pressable onPress={() => setSensorPanelVisible(true)} style={styles.sensorReopen}>
+          <Text style={styles.sensorButtonText}>Apri test sensore</Text>
+        </Pressable>
+      )}
       <WebView
         ref={webView}
         source={{ uri: CASHUP_URL }}
