@@ -63,12 +63,12 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <div class="balance"><small>PASSI DI OGGI</small><div class="amount" id="step-count">0</div><small id="step-date">Conteggio giornaliero · si azzera a mezzanotte</small></div>
 <div class="grid">
 <div class="card"><div class="emoji">🎯</div><h3>Obiettivo</h3><p><strong>10.000</strong> passi al giorno</p></div>
-<div class="card"><div class="emoji">⭐</div><h3>Punti di oggi</h3><p><strong id="step-points">0 / 100</strong><br>Massimo 100 punti al giorno · demo</p></div>
+<div class="card"><div class="emoji">⭐</div><h3>Punti di oggi</h3><p><strong id="step-points">SOSPESI</strong><br>Punti non assegnati finché i passi non sono verificati</p></div>
 </div>
 <div class="actions"><button class="primary" id="step-start" type="button">Collega Salute e leggi i passi</button><button class="secondary" id="step-reset" type="button">Aggiorna passi</button></div>
 <p id="step-status" class="auth-status" aria-live="polite">Collega il servizio Salute del tuo dispositivo per leggere i passi.</p>
 <p id="step-cloud-status" class="auth-status" aria-live="polite">Accedi a CASHUP per sincronizzare i passi con il tuo account.</p>
-<div class="section notice">CASHUP legge soltanto il totale dei passi da Google Health Connect o Apple Salute, con il tuo consenso. I sistemi compatibili possono continuare a registrare i passi quando CASHUP è chiuso; CASHUP aggiorna il totale quando apri l'app e quando premi Aggiorna. Nel browser web il contapassi nativo non è disponibile. I punti sono dimostrativi e non sono denaro né premi riscattabili.</div>
+<div class="section notice">CASHUP legge soltanto il totale dei passi da Google Health Connect o Apple Salute, con il tuo consenso. I sistemi compatibili possono continuare a registrare i passi quando CASHUP è chiuso; CASHUP aggiorna il totale quando apri l'app e quando premi Aggiorna. Nel browser web il contapassi nativo non è disponibile. I punti sono sospesi: CASHUP non assegna punti o premi sulla base di totali non ancora verificati.</div>
 </section>
 <section id="rewards" class="page">
 <h1>Ricompense 🎁</h1><p class="muted">Il catalogo CASHUP è in preparazione.</p>
@@ -208,72 +208,25 @@ const localDateKey = () => {
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 };
 async function syncDailySteps(user) {
-  if (!user) {
-    stepCloudStatus.textContent = 'Passi salvati su questo dispositivo. Accedi per sincronizzarli online.';
-    return;
-  }
-  const date = localDateKey();
-  stepCloudStatus.textContent = 'Sincronizzazione dei passi con il tuo account…';
-  const { data, error } = await supabase.from('cashup_daily_steps')
-    .select('steps').eq('user_id', user.id).eq('step_date', date).maybeSingle();
-  if (error) {
-    stepCloudStatus.textContent = 'Sincronizzazione non disponibile: ' + (error.message || 'riprova più tardi.');
-    return;
-  }
-  const healthSteps = (() => {
-    try { const v=JSON.parse(localStorage.getItem('cashup_health_steps_v1')||'null'); return v?.day===date ? Math.max(0,Number(v.steps)||0) : 0; }
-    catch(e) { return 0; }
-  })();
-  if (healthSteps > 0) {
-    const { error: saveError } = await supabase.from('cashup_daily_steps').upsert(
-      { user_id:user.id, step_date:date, steps:healthSteps, updated_at:new Date().toISOString() },
-      { onConflict:'user_id,step_date' }
-    );
-    if (saveError) {
-      stepCloudStatus.textContent = 'Passi letti ma non sincronizzati online: ' + saveError.message;
-      return;
-    }
-  }
-  stepCloudStatus.textContent = healthSteps > 0
-    ? 'Passi del servizio Salute sincronizzati con il tuo account.'
-    : 'Accedi dall’app CASHUP e leggi i passi dal servizio Salute per sincronizzarli.';
+  // Health totals may include false positives or overlapping device sources.
+  // Keep the value local for display only until source validation and anti-fraud checks exist.
+  stepCloudStatus.textContent = user
+    ? 'Sincronizzazione e punti sospesi: il totale dei passi non è ancora verificato.'
+    : 'Passi conservati solo su questo dispositivo; punti e sincronizzazione sospesi.';
 }
-let stepSyncTimer = null;
+
 async function refreshVisitCount() {
   if (typeof window.CASHUP_RECORD_VISIT !== 'function') return;
   try {
     const result = await window.CASHUP_RECORD_VISIT();
     if (result?.signed_in && typeof result.visits_today === 'number') {
-      const el=document.getElementById('cashup-visits');
-      if(el)el.textContent=result.visits_today+' / 3';
+      const el = document.getElementById('cashup-visits');
+      if (el) el.textContent = result.visits_today + ' / 3';
     }
   } catch (error) { console.warn('CASHUP visit sync unavailable', error); }
 }
 window.addEventListener('cashup:supabase-ready', refreshVisitCount);
 setTimeout(refreshVisitCount, 1200);
-
-window.addEventListener('cashup:steps-changed', async (event) => {
-  if (stepSyncTimer) clearTimeout(stepSyncTimer);
-  stepSyncTimer = setTimeout(async () => {
-    const { data } = await supabase.auth.getSession();
-    const user = data?.session?.user;
-    if (!user) {
-      stepCloudStatus.textContent = 'Passi salvati su questo dispositivo. Accedi per sincronizzarli online.';
-      return;
-    }
-    const date = event.detail?.day;
-    const steps = Math.max(0, Math.min(200000, Number(event.detail?.steps)||0));
-    if (!date) return;
-    const { error } = await supabase.from('cashup_daily_steps').upsert(
-      { user_id:user.id, step_date:date, steps, updated_at:new Date().toISOString() },
-      { onConflict:'user_id,step_date' }
-    );
-    stepCloudStatus.textContent = error
-      ? 'Errore di sincronizzazione: ' + error.message
-      : 'Passi salvati nel tuo account CASHUP.';
-  }, 1200);
-});
-
 
 const statusEl = document.getElementById('auth-status');
 const emailEl = document.getElementById('auth-email');
@@ -587,7 +540,7 @@ if ("serviceWorker" in navigator) {
  let day=today(),steps=0,refreshTimer=null,requestPending=false;
  function render(){
   countEl.textContent=steps.toLocaleString('it-IT');
-  pointsEl.textContent=Math.min(100,Math.floor(steps/100))+' / 100';
+  pointsEl.textContent='SOSPESI';
   document.getElementById('step-date').textContent='Passi registrati oggi · '+new Date().toLocaleDateString('it-IT');
  }
  function save(){
@@ -597,9 +550,9 @@ if ("serviceWorker" in navigator) {
   if(today()!==day){day=today();steps=0;}
   steps=Math.max(0,Math.floor(Number(value)||0));
   save();render();
-  window.dispatchEvent(new CustomEvent('cashup:steps-changed',{detail:{day,steps}}));
+  // Step totals are retained locally for display only. Do not sync or reward unverified totals.
   statusEl.textContent=steps>0
-   ? 'Passi letti correttamente dal servizio Salute del dispositivo.'
+   ? 'Totale riportato dal servizio Salute. CASHUP non può verificare ogni passo: i punti restano sospesi.'
    : 'Collegamento riuscito. Il servizio Salute non ha ancora registrato passi per oggi.';
  }
  async function readSteps(){
