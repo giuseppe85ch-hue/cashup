@@ -99,7 +99,6 @@ export default function App() {
     setSensorBusy(true);
     setSensorStatus("Controllo sensore e autorizzazione…");
     let subscription = null;
-    let baseline = null;
     let latest = null;
     try {
       const permission = await Pedometer.requestPermissionsAsync();
@@ -110,18 +109,18 @@ export default function App() {
       subscription = Pedometer.watchStepCount((event) => {
         const value = Number(event?.steps);
         if (!Number.isFinite(value)) return;
-        if (baseline === null) baseline = value;
         latest = value;
       });
       sensorSubscription.current = subscription;
       await new Promise((resolve) => setTimeout(resolve, 20000));
       subscription.remove();
       sensorSubscription.current = null;
-      if (baseline === null || latest === null) {
+      if (latest === null) {
         setSensorStatus("Nessun dato ricevuto dal sensore durante il test. Verifica permesso, disponibilità e che CASHUP resti in primo piano.");
         return;
       }
-      const delta = Math.max(0, Math.floor(latest - baseline));
+      // Expo's Android implementation already reports steps since subscription start.
+      const delta = Math.max(0, Math.floor(latest));
       if (mode === "arm") setArmTestSteps(delta);
       else setWalkTestSteps(delta);
       setSensorStatus((mode === "arm" ? "Test braccio completato: " : "Test camminata completato: ") + delta + " passi rilevati.");
