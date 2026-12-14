@@ -669,5 +669,36 @@ if ("serviceWorker" in navigator) {
 
 <script src="/globalization.js"></script>
 <script src="/engagement.js"></script>
+<script>
+(function(){
+ const grid=document.getElementById("ecosystem-grid");
+ const search=document.getElementById("ecosystem-search");
+ const count=document.getElementById("ecosystem-count");
+ const filters=document.getElementById("ecosystem-filters");
+ if(!grid||!search||!count||!filters)return;
+ let mode="all";
+ function render(){
+  const query=search.value.trim().toLocaleLowerCase("it");
+  let visible=0;
+  grid.querySelectorAll("[data-ecosystem-card]").forEach(card=>{
+   const matchesText=(card.dataset.search+" "+card.textContent).toLocaleLowerCase("it").includes(query);
+   const matchesMode=mode==="all"||card.dataset.status===mode;
+   const show=matchesText&&matchesMode;
+   card.hidden=!show;
+   if(show)visible++;
+  });
+  count.textContent=visible+" aree mostrate.";
+ }
+ search.addEventListener("input",render);
+ filters.querySelectorAll("[data-ecosystem-filter]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   mode=button.dataset.ecosystemFilter;
+   filters.querySelectorAll("button").forEach(item=>item.classList.toggle("primary",item===button));
+   render();
+  });
+ });
+ render();
+})();
+</script>
 </body>
 </html>
