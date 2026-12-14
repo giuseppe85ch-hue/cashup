@@ -1,16 +1,16 @@
-# CASHUP — Piano catalogo 1.500.000 e 600 giochi completi al lancio
+# CASHUP — Piano catalogo 2.000.000 e 1.000 giochi completi al lancio
 
 ## Obiettivi approvati
-- Catalogo-obiettivo: **1.500.000 schede/progetti di gioco distinti** nell'ecosistema, raggiunti progressivamente con contenuti curati e verificabili.
-- Lancio: **600 giochi completi, giocabili e collaudati**; non contare idee, schede, cloni o prototipi come giochi pronti.
+- Catalogo-obiettivo: **2.000.000 schede/progetti di gioco distinti** nell'ecosistema, raggiunti progressivamente con contenuti curati e verificabili.
+- Lancio: **1.000 giochi completi, giocabili e collaudati**; non contare idee, schede, cloni o prototipi come giochi pronti.
 - Pubblico: bambini, ragazzi, giovani adulti, adulti, persone anziane e persone con disabilità. Nessun gruppo deve essere trattato come un pubblico di serie B.
 - Offerta bilanciata: giochi rapidi, esperienze di lunga durata, gestionali/simulatori, avventure e multiplayer/cooperativi.
 - Conservare tutte le categorie e idee già definite nel progetto, incluse aste e nuove sezioni dell'ecosistema.
 - Ogni voce deve avere ID stabile, titolo, categoria/sottocategoria, descrizione, piattaforme, lingue, fascia d'età, modello di controllo, opzioni di accessibilità, stato di sviluppo, dipendenze/licenze, stato QA e responsabile.
 - Stati ammessi: idea, concept_validato, prototipo, sviluppo, qa, pronto, pubblicato, sospeso. Solo "pronto" e "pubblicato" contano nel traguardo dei giochi completi.
 
-## Cosa significa il traguardo di 800.000
-- 1.500.000 è un obiettivo di ampiezza del catalogo, non una dichiarazione che esistano già 800.000 giochi realizzati.
+## Cosa significa il traguardo di 2.000.000
+- 2.000.000 è un obiettivo di ampiezza del catalogo, non una dichiarazione che esistano già due milioni di giochi realizzati.
 - Le schede devono rappresentare esperienze realmente distinguibili: meccaniche, obiettivi, contenuti, modalità o progetti con valore autonomo.
 - Non gonfiare il numero con semplici cambi di colore, nome, personaggio o parametri minimi.
 - Tenere contatori separati e pubblicamente comprensibili: idee, concept validati, prototipi, giochi in sviluppo, giochi QA, giochi pronti e giochi pubblicati.
@@ -75,6 +75,26 @@
 38. Realtà aumentata o nuove interfacce, soltanto dove dispositivi, sicurezza e accessibilità lo consentono.
 39. Giochi offline e a basso consumo dati per connessioni lente e dispositivi meno recenti.
 40. Esperienze narrative episodiche, mondi persistenti, stagioni e contenuti creati dalla community con moderazione.
+41. Giochi di carte collezionabili originali, deck-building e tattica a turni.
+42. Tower defense, difesa strategica, assedi fantasy e gestione di basi immaginarie.
+43. Platform, metroidvania e giochi di precisione con opzioni assistive.
+44. Roguelike e roguelite con progressione equa e possibilità di pausa.
+45. Survival non realistico, crafting, esplorazione e costruzione cooperativa.
+46. Detective, processi logici, enigmi investigativi e archivi interattivi.
+47. Giochi educativi per materie scolastiche, apprendimento adattivo e lingue.
+48. Simulazioni economiche di mercati, borse virtuali non monetarie e gestione del rischio.
+49. Gestione di hotel, resort, aeroporti, stazioni, musei e strutture ricreative.
+50. Spedizioni, archeologia subacquea, esplorazione polare e ricerca scientifica.
+51. Corse di droni e robot in ambienti simulati e sicuri.
+52. Meccanica, officine, restauro di veicoli e personalizzazione tecnica.
+53. Giochi di costruzione di circuiti, ingranaggi, macchine e automazioni.
+54. Puzzle spaziali, fisica, ottica, gravità e costruzioni creative.
+55. Giardinaggio, orti, serre, ecosistemi e progettazione sostenibile.
+56. Gestione ambientale, energie rinnovabili, riciclo e città sostenibili.
+57. Giochi cooperativi familiari e intergenerazionali con ruoli asimmetrici.
+58. Esperienze audio-first e giochi utilizzabili con vista ridotta, dove verificato.
+59. Giochi a interazione semplificata, un solo pulsante o input alternativi, dove adatti.
+60. Avventure a bivi, visual novel originali e narrazioni personalizzabili.
 
 ## Principi di varietà e scoperta
 - Non concentrare il catalogo su un solo genere o modello economico: stabilire quote-obiettivo per famiglie di generi e controllarle periodicamente.
@@ -93,13 +113,22 @@
 6. Valutare sicurezza, contenuti, classificazione d'età, moderazione e protezione dei minori prima della pubblicazione.
 7. Le schede catalogo non devono essere presentate come giochi disponibili finché non superano i gate previsti.
 
-## Piano di produzione dei 600 giochi al lancio
-- Selezionare un portafoglio di 600 titoli bilanciato per generi, durata, fasce d'età, dispositivi, lingue e accessibilità: puzzle/logica, arcade/abilità, parole/quiz, strategia/board, corse, simulatori, sport, social/co-op, kids con tutela specifica, giochi accessibili, casual, creativi, educativi e originali CASHUP.
+## Piano di produzione dei 1.000 giochi al lancio
+- Selezionare un portafoglio di 1.000 titoli bilanciato per generi, durata, fasce d'età, dispositivi, lingue e accessibilità, con quote controllate per evitare che un solo genere domini il lancio: puzzle/logica, arcade/abilità, parole/quiz, strategia/board, corse, simulatori, sport, social/co-op, kids con tutela specifica, giochi accessibili, casual, creativi, educativi e originali CASHUP.
 - Includere sia giochi da pochi minuti sia giochi con progressione di lungo periodo, campagne, gestionali, mondi persistenti, stagioni e modalità cooperative; evitare che la progressione richieda presenza continua o penalizzi le pause.
-- Realizzare prima un nucleo di giochi semplici, riutilizzando motori e componenti comuni senza duplicare esperienze.
+- Organizzare il lancio in ondate e lotti QA, con una matrice che garantisca copertura di tutte le principali famiglie, esperienze brevi/medie/lunghe, single-player/co-op/multiplayer e opzioni accessibili.
+- Realizzare prima un nucleo di giochi semplici, riutilizzando motori e componenti comuni senza duplicare esperienze; la riutilizzazione tecnica non deve produrre cloni.
 - Aggiungere titoli di partner/indie solo con diritti, compatibilità, qualità e condizioni economiche verificate.
 - Gate di pubblicazione: build installabile, test funzionali, prestazioni, accessibilità, sicurezza, privacy, localizzazione, analytics, moderazione se social, monetizzazione conforme e test anti-frode.
-- Pubblicare in ondate se i 200 non superano tutti i controlli; non abbassare i criteri per rispettare una data.
+- Pubblicare in ondate se non superano tutti i controlli; non abbassare i criteri per rispettare una data.
+
+## Strategia di scala per il catalogo da due milioni
+- Trattare i due milioni come obiettivo progressivo di catalogo, non come produzione immediata né come numero di giochi già disponibili.
+- Ogni elemento deve avere una scheda verificabile e valore distintivo; idee preliminari, varianti minime e contenuti duplicati non contano come giochi distinti.
+- Costruire pipeline per contributi di studi, sviluppatori indipendenti, università, creator e partner, con verifica di identità, diritti, sicurezza, qualità e compatibilità.
+- Usare strumenti assistiti per classificazione, traduzione e rilevamento duplicati, mantenendo revisione umana prima dell'approvazione.
+- Suddividere il catalogo in: giochi completi, giochi partner, prototipi, concept e idee; mostrare chiaramente lo stato agli utenti.
+- Espansione per mercati e lingue solo dopo localizzazione, rating, moderazione e assistenza adeguati.
 
 ## CASHUP LIFE REWARDS — architettura premi
 - Missioni per attività autentica con cap e verifiche; non premiare sessioni passive o inattività.
@@ -155,8 +184,8 @@
 
 ## Sequenza consigliata
 1. Stabilizzare e verificare il catalogo già esistente.
-2. Definire tassonomia, schema e pipeline per il catalogo da 1.500.000 voci con deduplicazione e stati verificabili.
-3. Produrre e collaudare 600 giochi completi con gate QA, varietà di durata, generi, fasce d'età e accessibilità.
+2. Definire tassonomia, schema e pipeline per il catalogo da 2.000.000 voci con deduplicazione e stati verificabili.
+3. Produrre e collaudare 1.000 giochi completi con gate QA, varietà di durata, generi, fasce d'età e accessibilità.
 4. Implementare Reward Passport e missioni/obiettivi essenziali.
 5. Attivare monetizzazione e campagne partner soltanto dopo test, conformità e verifica dei costi.
 6. Espandere creator marketplace, famiglia, strumenti brand e catalogo globale dopo la validazione iniziale.
