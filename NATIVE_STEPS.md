@@ -43,3 +43,6 @@ On the phone, open CASHUP Steps, press **Collega Salute e leggi i passi**, grant
 ## Privacy and licensing
 
 The integration requests only step-count read access. It does not request heart rate, sleep, location, workouts, or write permissions. The library is licensed under PolyForm Shield 1.0.0; its upstream README says it may be used inside commercial apps, but it may not be repackaged as a competing HealthKit/Health Connect library. Review the full license before release.
+
+- The query uses the package API `queryQuantitySamples` and groups records by `sourceId` / `sourceName`; it does not cap the number of daily samples. The UI shows both the source name and source identifier.
+- The sum of samples per source may contain overlaps and must not replace the official total or generate points.
