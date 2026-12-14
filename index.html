@@ -55,7 +55,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <div class="card"><div class="emoji">👛</div><h3>Wallet</h3><p>Qui potrai consultare il tuo saldo.</p></div>
 <div class="card"><div class="emoji">👤</div><h3>Profilo</h3><p>La tua area personale CASHUP.</p></div>
 </div>
-<div class="section notice">Registrazione e accesso email disponibili. CASHUP Steps legge il totale giornaliero da Health Connect o Apple Salute nella versione nativa. Premi e pagamenti reali non sono attivi.</div>
+<div class="section notice">Registrazione e accesso email disponibili. Su Android CASHUP Steps usa il sensore hardware del telefono; su iPhone usa Apple Salute. Premi e pagamenti reali non sono attivi.</div>
 </section>
 <section id="steps" class="page">
 <h1>CASHUP Steps 👟</h1>
@@ -65,12 +65,12 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <div class="card"><div class="emoji">🎯</div><h3>Obiettivo</h3><p><strong>10.000</strong> passi al giorno</p></div>
 <div class="card"><div class="emoji">⭐</div><h3>Punti di oggi</h3><p><strong id="step-points">SOSPESI</strong><br>Punti non assegnati finché i passi non sono verificati</p></div>
 </div>
-<div class="actions"><button class="primary" id="step-start" type="button">Attiva il contapassi e leggi i passi</button><button class="secondary" id="step-reset" type="button">Aggiorna passi</button><button class="secondary" id="step-diagnostics" type="button">Analizza le fonti dei passi</button></div>
+<div class="actions"><button class="primary" id="step-start" type="button">Attiva il contapassi e leggi i passi</button><button class="secondary" id="step-reset" type="button">Aggiorna passi</button><button class="secondary" id="step-stop" type="button">Ferma contapassi in background</button><button class="secondary" id="step-diagnostics" type="button">Analizza le fonti dei passi</button></div>
 <p id="step-status" class="auth-status" aria-live="polite">Attiva il contapassi del dispositivo per leggere i passi.</p>
 <p id="step-cloud-status" class="auth-status" aria-live="polite">Accedi a CASHUP per sincronizzare i passi con il tuo account.</p>
 <p id="step-diagnostics-status" class="auth-status" aria-live="polite">La diagnostica è facoltativa e resta sul dispositivo.</p>
 <div id="step-diagnostics-list" class="section" aria-live="polite"></div>
-<div class="section notice">Su Android CASHUP legge il contatore hardware TYPE_STEP_COUNTER dopo il tuo consenso; su iPhone legge Apple Salute. Il sensore Android resta attivo mentre il processo nativo è in esecuzione, ma la continuità dopo la chiusura forzata o l'arresto del processo deve ancora essere verificata. Nel browser web il contapassi nativo non è disponibile. I punti sono sospesi: CASHUP non assegna punti o premi sulla base di totali non ancora verificati.</div>
+<div class="section notice">Su Android CASHUP legge il contatore hardware TYPE_STEP_COUNTER dopo il tuo consenso; su iPhone legge Apple Salute. Su Android CASHUP usa una notifica persistente per mantenere attivo il servizio contapassi in background; puoi fermarlo da qui o dalla notifica. La continuità dopo force-stop, riavvio e ottimizzazione batteria Xiaomi deve ancora essere verificata. Nel browser web il contapassi nativo non è disponibile. I punti sono sospesi: CASHUP non assegna punti o premi sulla base di totali non ancora verificati.</div>
 </section>
 <section id="rewards" class="page">
 <h1>Ricompense 🎁</h1><p class="muted">Il catalogo CASHUP è in preparazione.</p>
@@ -538,6 +538,7 @@ if ("serviceWorker" in navigator) {
  const statusEl=document.getElementById('step-status');
  const startBtn=document.getElementById('step-start');
  const refreshBtn=document.getElementById('step-reset');
+ const stopBtn=document.getElementById('step-stop');
  const diagnosticsBtn=document.getElementById('step-diagnostics');
  const diagnosticsStatus=document.getElementById('step-diagnostics-status');
  const diagnosticsList=document.getElementById('step-diagnostics-list');
@@ -558,8 +559,8 @@ if ("serviceWorker" in navigator) {
   save();render();
   // Step totals are retained locally for display only. Do not sync or reward unverified totals.
   statusEl.textContent=steps>0
-   ? 'Totale riportato dal servizio Salute. CASHUP non può verificare ogni passo: i punti restano sospesi.'
-   : 'Collegamento riuscito. Il servizio Salute non ha ancora registrato passi per oggi.';
+   ? 'Totale registrato dal dispositivo. I punti restano sospesi finché la verifica anti-frode non sarà completata.'
+   : 'Contapassi attivato. Il dispositivo non ha ancora registrato passi per oggi.';
  }
  async function readSteps(){
   if(requestPending)return;
@@ -568,7 +569,7 @@ if ("serviceWorker" in navigator) {
    return;
   }
   requestPending=true;startBtn.disabled=true;refreshBtn.disabled=true;
-  statusEl.textContent='Richiesta del permesso e lettura dei passi…';
+  statusEl.textContent='Richiesta dei permessi, attivazione del sensore e lettura dei passi…';
   try{
    const total=await window.CASHUP_NATIVE_HEALTH.getTodaySteps();
    showSteps(total);
@@ -577,6 +578,19 @@ if ("serviceWorker" in navigator) {
   }finally{
    requestPending=false;startBtn.disabled=false;refreshBtn.disabled=false;
   }
+ }
+ async function stopSteps(){
+  if(requestPending)return;
+  if(!window.CASHUP_NATIVE_HEALTH||typeof window.CASHUP_NATIVE_HEALTH.stopTracking!=='function'){
+   statusEl.textContent='Il controllo del contapassi è disponibile solo nell’app nativa CASHUP.';
+   return;
+  }
+  requestPending=true;stopBtn.disabled=true;
+  try{
+   await window.CASHUP_NATIVE_HEALTH.stopTracking();
+   statusEl.textContent='Contapassi in background fermato. Puoi riattivarlo quando vuoi.';
+  }catch(e){statusEl.textContent=e?.message||'Non riesco a fermare il contapassi.';}
+  finally{requestPending=false;stopBtn.disabled=false;}
  }
  async function diagnoseSources(){
   if(diagnosticsPending)return;
@@ -604,6 +618,7 @@ if ("serviceWorker" in navigator) {
   }finally{diagnosticsPending=false;diagnosticsBtn.disabled=false;}
  }
  startBtn.addEventListener('click',readSteps);
+ stopBtn.addEventListener('click',stopSteps);
  refreshBtn.addEventListener('click',readSteps);
  diagnosticsBtn.addEventListener('click',diagnoseSources);
  document.addEventListener('visibilitychange',()=>{
@@ -614,7 +629,7 @@ if ("serviceWorker" in navigator) {
   if(saved&&saved.day===day)steps=Math.max(0,Number(saved.steps)||0);
  }catch(e){}
  render();
- statusEl.textContent='Premi “Collega Salute e leggi i passi” per autorizzare la lettura dal tuo dispositivo.';
+ statusEl.textContent='Premi “Attiva il contapassi e leggi i passi” per autorizzare il sensore. Su Android verrà mostrata una notifica persistente mentre il conteggio in background è attivo.';
 })();
 </script>
 
