@@ -15,7 +15,7 @@
 - Il totale giornaliero e l'ultimo valore del sensore sono conservati localmente; il conteggio viene aggiornato usando la differenza tra letture e il timestamp monotono del sensore.
 - Il contatore viene azzerato al cambio del giorno locale. Il reset del contatore hardware dopo un riavvio è gestito come nuova base, con controllo di plausibilità.
 - Il servizio usa `START_STICKY` per richiedere il riavvio da parte di Android se il processo viene terminato dal sistema. **Non** è stato aggiunto un avvio automatico dopo il riavvio del telefono; un force-stop interrompe il servizio. Le politiche energetiche Xiaomi possono comunque limitarne la continuità.
-- L'utente può fermare il servizio dalla notifica persistente o dalla pagina CASHUP Steps.
+- L'utente può fermare il servizio dalla notifica persistente o dalla pagina CASHUP Steps. Quando lo ferma, CASHUP azzera la base del sensore: i passi compiuti mentre il conteggio è fermo non vengono recuperati alla riattivazione.
 - I totali nelle tabelle `daily_steps` e `cashup_daily_steps` possono essere scritti dall'utente autenticato e non costituiscono prova anti-frode. Non usarli per premi, denaro o punti riscattabili.
 - I punti restano sospesi. Nessun premio in denaro, cashback o prelievo dipende dal contapassi.
 
