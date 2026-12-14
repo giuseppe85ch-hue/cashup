@@ -72,6 +72,7 @@ class CashupStepCounterModule(
     val today = currentLocalDay()
     val previousDay = preferences.getString("day", "")
     val previousRaw = preferences.getLong("last_raw_total", -1L)
+    val previousElapsed = preferences.getLong("last_elapsed_ns", -1L)
     var todayTotal = preferences.getLong("today_steps", 0L)
 
     if (previousDay != today) {
@@ -80,16 +81,31 @@ class CashupStepCounterModule(
       preferences.edit()
         .putString("day", today)
         .putLong("last_raw_total", rawTotal)
+        .putLong("last_elapsed_ns", sample.timestamp)
         .putLong("today_steps", todayTotal)
         .apply()
     } else {
       if (previousRaw >= 0L) {
-        val delta = if (rawTotal >= previousRaw) rawTotal - previousRaw else rawTotal
-        // Ignore impossible counter jumps instead of creating a rewardable spike.
-        if (delta in 0L..100L) todayTotal += delta
+        if (rawTotal >= previousRaw) {
+          val delta = rawTotal - previousRaw
+          val elapsedSeconds = if (previousElapsed >= 0L && sample.timestamp >= previousElapsed) {
+            (sample.timestamp - previousElapsed) / 1_000_000_000.0
+          } else {
+            0.0
+          }
+          // Allow a realistic walking cadence over the full sample interval; reject implausible spikes.
+          val maximumPlausibleDelta = (elapsedSeconds * 4.0).toLong() + 30L
+          if (delta <= maximumPlausibleDelta) todayTotal += delta
+        } else {
+          // A lower raw counter indicates a reboot/reset; bound the new value by time since boot.
+          val secondsSinceBoot = sample.timestamp / 1_000_000_000.0
+          val maximumSinceBoot = (secondsSinceBoot * 4.0).toLong() + 30L
+          if (rawTotal <= maximumSinceBoot) todayTotal += rawTotal
+        }
       }
       preferences.edit()
         .putLong("last_raw_total", rawTotal)
+        .putLong("last_elapsed_ns", sample.timestamp)
         .putLong("today_steps", todayTotal)
         .apply()
     }
