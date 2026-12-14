@@ -23,7 +23,7 @@ const HEALTH_BRIDGE = `
   var pending = Object.create(null);
   var sequence = 0;
   window.CASHUP_NATIVE_HEALTH = {
-    getTodaySteps: function () {
+    request: function (type) {
       return new Promise(function (resolve, reject) {
         var requestId = "cashup-steps-" + (++sequence) + "-" + Date.now();
         var timeout = setTimeout(function () {
@@ -32,9 +32,19 @@ const HEALTH_BRIDGE = `
         }, 25000);
         pending[requestId] = { resolve: resolve, reject: reject, timeout: timeout };
         window.ReactNativeWebView.postMessage(JSON.stringify({
-          type: "CASHUP_GET_TODAY_STEPS",
+          type: type,
           requestId: requestId
         }));
+      });
+    },
+    getTodaySteps: function () {
+      return this.request("CASHUP_GET_TODAY_STEPS").then(function (result) {
+        return Number(result.steps) || 0;
+      });
+    },
+    getTodayStepSources: function () {
+      return this.request("CASHUP_GET_STEP_SOURCES").then(function (result) {
+        return Array.isArray(result.sources) ? result.sources : [];
       });
     }
   };
@@ -45,7 +55,7 @@ const HEALTH_BRIDGE = `
     clearTimeout(item.timeout);
     delete pending[result.requestId];
     if (result.error) item.reject(new Error(result.error));
-    else item.resolve(Number(result.steps) || 0);
+    else item.resolve(result);
   });
   return true;
 })();
@@ -187,6 +197,40 @@ export default function App() {
     }
   }, [sendResult]);
 
+  const readTodayStepSources = useCallback(async (requestId) => {
+    try {
+      if (!HealthKit.isAvailable()) throw new Error("Il servizio Salute non è disponibile.");
+      await HealthKit.requestAuthorization({
+        toRead: [HealthKit.QuantityType.stepCount],
+        toShare: []
+      });
+      const now = new Date();
+      const start = new Date(now);
+      start.setHours(0, 0, 0, 0);
+      const samples = await HealthKit.queryQuantitySamples({
+        type: HealthKit.QuantityType.stepCount,
+        unit: HealthKit.Unit.count,
+        from: start,
+        to: now,
+        limit: 5000,
+        ascending: true
+      });
+      const grouped = new Map();
+      for (const sample of samples || []) {
+        const sourceId = sample.sourceId || "origine-sconosciuta";
+        const sourceName = sample.sourceName || sourceId;
+        const current = grouped.get(sourceId) || { sourceId, sourceName, samples: 0, steps: 0 };
+        current.samples += 1;
+        current.steps += Math.max(0, Number(sample.value) || 0);
+        grouped.set(sourceId, current);
+      }
+      const sources = [...grouped.values()].sort((a, b) => b.steps - a.steps);
+      sendResult(requestId, { sources, sampleCount: (samples || []).length });
+    } catch (err) {
+      sendResult(requestId, { error: err?.message || "Impossibile analizzare le origini dei passi." });
+    }
+  }, [sendResult]);
+
   const onMessage = useCallback((event) => {
     try {
       const message = JSON.parse(event.nativeEvent.data || "{}");
@@ -196,11 +240,13 @@ export default function App() {
         cancelDailyReminders(message.requestId);
       } else if (message.type === "CASHUP_GET_TODAY_STEPS" && typeof message.requestId === "string") {
         readTodaySteps(message.requestId);
+      } else if (message.type === "CASHUP_GET_STEP_SOURCES" && typeof message.requestId === "string") {
+        readTodayStepSources(message.requestId);
       }
     } catch (_) {
       // Ignore malformed messages from the embedded page.
     }
-  }, [readTodaySteps, scheduleDailyReminders, cancelDailyReminders]);
+  }, [readTodaySteps, readTodayStepSources, scheduleDailyReminders, cancelDailyReminders]);
 
   const allowNavigation = useCallback((request) => {
     return request.url === TRUSTED_ORIGIN || request.url.startsWith(TRUSTED_ORIGIN + "/");
