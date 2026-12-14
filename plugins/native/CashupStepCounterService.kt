@@ -48,6 +48,13 @@ class CashupStepCounterService : Service(), SensorEventListener {
     }
 
     if (!registered) {
+      // A fresh user-initiated start establishes a new baseline; a system START_STICKY restart keeps it.
+      if (intent != null) {
+        preferences.edit()
+          .putLong("last_raw_total", -1L)
+          .putLong("last_elapsed_ns", -1L)
+          .apply()
+      }
       registered = sensorManager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL)
       preferences.edit().putBoolean("tracking_active", registered).apply()
     }
@@ -114,7 +121,11 @@ class CashupStepCounterService : Service(), SensorEventListener {
   private fun stopTracking() {
     if (registered) sensorManager.unregisterListener(this)
     registered = false
-    preferences.edit().putBoolean("tracking_active", false).apply()
+    preferences.edit()
+      .putBoolean("tracking_active", false)
+      .putLong("last_raw_total", -1L)
+      .putLong("last_elapsed_ns", -1L)
+      .apply()
     stopForeground(STOP_FOREGROUND_REMOVE)
     stopSelf()
   }
