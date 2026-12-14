@@ -85,3 +85,11 @@ P3 — rollout progressivo, monitoraggio, backup e rollback.
 
 ## Definizione di completato
 CASHUP è pronto al lancio solo quando i flussi effettivamente esposti sono funzionanti, accessibili, sicuri, conformi, documentati e testati su dispositivi reali; i premi e il wallet non devono apparire come denaro reale finché non sono attivi; il contapassi non deve bloccare il resto dell'app; nessun concept viene contato come gioco completo senza build QA.
+
+
+## Verifica email aggiuntiva e avviso infrastruttura
+- PlanJapan ha confermato il percorso per siti/app/aziende: 10% per vendita, codice dedicato sconto 5%, feed JSON pubblico aggiornato, pagamento mensile senza minimo, nessun costo d'iscrizione/minimo/esclusiva. App e WebView sono sottoposti a revisione; l'ultimo messaggio CASHUP ha chiesto limiti tecnici, disclosure e valuta/metodo di pagamento. Non è ancora attivato.
+- AirOva conferma anche che è venditore ufficiale, gestisce pagamenti, consegna eSIM, rimborsi e supporto; copertura dichiarata 220+ destinazioni; feed JSON/CSV aggiornato ogni ora. Le commissioni sono soggette a cap per alcuni piani a basso margine e a storno in caso di rimborso.
+- Halo ha esplicitamente rifiutato la valutazione pre-lancio: riprendere il contatto solo quando CASHUP è live e può fornire audience e traffico misurati.
+- Supabase ha inviato il 4 dicembre 2026 un avviso che il progetto Free potrebbe essere messo in pausa se resta inattivo oltre il periodo di inattività previsto. Al momento del controllo il progetto era raggiungibile (query schema e issues riuscite), quindi non risultava in pausa. Nessun upgrade Pro è stato effettuato; non creare automazioni o costi per evitare la pausa senza valutare prima le opzioni.
+- La ricerca Gmail di inbox per CASHUP negli ultimi 30 giorni ha restituito otto thread pertinenti: cinque conversazioni partner (AirOva, Nomad, NUMU, Halo, PlanJapan), una risposta JNTO, un avviso Supabase di possibile pausa e un messaggio di approvazione OAuth Supabase. Non risultano altre conversazioni CASHUP in quella ricerca.
