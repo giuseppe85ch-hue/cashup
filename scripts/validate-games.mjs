@@ -57,7 +57,11 @@ for (const entry of index.files) {
   // Catalog batches may use prefixed IDs (CU-8001, CU2-00001); trust the
   // explicit range stored with the batch, falling back to numeric endpoints
   // only for legacy files that do not declare a range.
-  const expectedIds = data.range || (games[0].id + "–" + games[games.length - 1].id);
+  const expectedIds = typeof data.range === "string"
+    ? data.range
+    : (Array.isArray(data.range) && data.batch
+      ? data.batch + "-" + String(data.range[0]).padStart(5, "0") + "–" + data.batch + "-" + String(data.range[1]).padStart(5, "0")
+      : (games[0].id + "–" + games[games.length - 1].id));
   if (entry.ids !== expectedIds) throw new Error("Catalog index ID range mismatch for " + entry.path + ": expected " + expectedIds + ", found " + entry.ids);
   indexedTotal += entry.count;
 }
