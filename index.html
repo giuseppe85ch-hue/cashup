@@ -55,6 +55,40 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <div class="card"><div class="emoji">👛</div><h3>Wallet</h3><p>Qui potrai consultare il tuo saldo.</p></div>
 <div class="card"><div class="emoji">👤</div><h3>Profilo</h3><p>La tua area personale CASHUP.</p></div>
 </div>
+<section class="section" id="ecosystem">
+<h2>Esplora l'ecosistema CASHUP</h2>
+<p class="muted">Un unico accesso alle aree del progetto. Le sezioni non ancora collegate a servizi reali sono indicate chiaramente come in preparazione.</p>
+<label for="ecosystem-search">Cerca un'area</label>
+<input id="ecosystem-search" type="search" placeholder="Es. viaggi, negozi, sport, AI…" autocomplete="off">
+<div class="actions" id="ecosystem-filters" aria-label="Filtra aree CASHUP">
+<button class="secondary" type="button" data-ecosystem-filter="all">Tutte</button>
+<button class="secondary" type="button" data-ecosystem-filter="active">Disponibili</button>
+<button class="secondary" type="button" data-ecosystem-filter="planned">In preparazione</button>
+</div>
+<div class="grid" id="ecosystem-grid" aria-live="polite">
+<article class="card" data-ecosystem-card data-status="active" data-search="arcade giochi game puzzle quiz"><div class="emoji">🎮</div><h3>Arcade & Games</h3><p>Dieci prototipi giocabili disponibili nella versione di lavoro.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Apri i giochi</a></div></article>
+<article class="card" data-ecosystem-card data-status="active" data-search="passi movimento salute fitness"><div class="emoji">👟</div><h3>Steps & Movimento</h3><p>Contapassi in collaudo; i premi collegati restano sospesi.</p></article>
+<article class="card" data-ecosystem-card data-status="active" data-search="profilo account autenticazione"><div class="emoji">👤</div><h3>Account & Profilo</h3><p>Registrazione e accesso email disponibili.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="market negozi marketplace shopping"><div class="emoji">🛍️</div><h3>Market</h3><p>Marketplace e catalogo venditori da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="luxury lusso moda brand"><div class="emoji">💎</div><h3>Luxury</h3><p>Selezione premium e offerte partner in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="deals offerte sconti aste"><div class="emoji">🏷️</div><h3>Deals & Aste</h3><p>Offerte, promozioni e formato aste da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="seller venditori aziende"><div class="emoji">🏪</div><h3>Seller & Business</h3><p>Area aziende, negozi e gestione inserzioni da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="social amici community chat"><div class="emoji">👥</div><h3>Social & Community</h3><p>Profili sociali, gruppi e interazioni da realizzare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="creator contenuti video live"><div class="emoji">🎬</div><h3>Creator & Live</h3><p>Strumenti per creator, contenuti e dirette in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="media musica libri audiolibri"><div class="emoji">🎧</div><h3>Media</h3><p>Musica, libri, video e contenuti digitali da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="travel viaggi hotel voli esim"><div class="emoji">✈️</div><h3>Travel</h3><p>Viaggi, connettività e servizi partner da collegare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="food cibo ristoranti ricette"><div class="emoji">🍽️</div><h3>Food</h3><p>Ristorazione, ricette e offerte locali da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="home casa energia arredamento"><div class="emoji">🏡</div><h3>Home</h3><p>Casa, arredo, servizi ed energia in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="auto motor veicoli mobilita"><div class="emoji">🚘</div><h3>Auto & Motor</h3><p>Veicoli, accessori, mobilità e servizi da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="fishing pesca nautica"><div class="emoji">🎣</div><h3>Fishing</h3><p>Attrezzatura, community e contenuti dedicati.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="sports sport fitness competizioni"><div class="emoji">🏆</div><h3>Sports</h3><p>Sport, sfide e simulazioni da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="kids bambini famiglia educativo"><div class="emoji">🧸</div><h3>Kids & Family</h3><p>Esperienze adatte ai minori con protezioni dedicate da progettare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="jobs lavoro formazione"><div class="emoji">💼</div><h3>Jobs & Learning</h3><p>Competenze, formazione e opportunità professionali.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="brain ai intelligenza artificiale agenti"><div class="emoji">🧠</div><h3>CASHUP BRAIN & AI</h3><p>Architettura predisposta; agenti autonomi non attivi.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="translate lingue traduzione valute global"><div class="emoji">🌍</div><h3>Global & Translate</h3><p>Internazionalizzazione, traduzioni e valute da completare.</p></article>
+</div>
+<p class="muted" id="ecosystem-count" aria-live="polite">20 aree mostrate.</p>
+</section>
 <div class="section notice">Registrazione e accesso email disponibili. Su Android CASHUP Steps usa il sensore hardware del telefono; su iPhone usa Apple Salute. Premi e pagamenti reali non sono attivi.</div>
 </section>
 <section id="steps" class="page">
