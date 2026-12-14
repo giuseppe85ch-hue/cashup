@@ -54,7 +54,11 @@ for (const entry of index.files) {
   if (!Array.isArray(games) || entry.count !== games.length) {
     throw new Error("Catalog index count mismatch for " + entry.path);
   }
-  // Catalog batches may use prefixed IDs (CU-8001, CU2-00001); trust the\n  // explicit range stored with the batch, falling back to numeric endpoints\n  // only for legacy files that do not declare a range.\n  const expectedIds = data.range || (games[0].id + "–" + games[games.length - 1].id);\n  if (entry.ids !== expectedIds) throw new Error("Catalog index ID range mismatch for " + entry.path + ": expected " + expectedIds + ", found " + entry.ids);
+  // Catalog batches may use prefixed IDs (CU-8001, CU2-00001); trust the
+  // explicit range stored with the batch, falling back to numeric endpoints
+  // only for legacy files that do not declare a range.
+  const expectedIds = data.range || (games[0].id + "–" + games[games.length - 1].id);
+  if (entry.ids !== expectedIds) throw new Error("Catalog index ID range mismatch for " + entry.path + ": expected " + expectedIds + ", found " + entry.ids);
   indexedTotal += entry.count;
 }
 if (indexedPaths.size !== expectedPaths.size) throw new Error("Catalog index is missing one or more source files");
