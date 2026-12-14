@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main, cashup-native-steps, fix/android-embedded-js-bundle]
+    branches: [main, cashup-native-steps, fix/android-embedded-js-bundle, feature/cashup-200k-games-200-launch]
   pull_request:
     branches: [main]
     paths:
@@ -34,6 +34,8 @@ jobs:
         run: npm install
       - name: Validate CASHUP Games catalog
         run: node scripts/validate-games.mjs
+      - name: Check native step-counter config plugin syntax
+        run: node --check plugins/withCashupStepCounter.js
       - name: Check mini-game JavaScript syntax
         run: node --check games/arcade.js
       - name: Check cloud progress module syntax
