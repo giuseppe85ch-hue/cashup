@@ -62,3 +62,12 @@ Before a complete public launch:
 - No paid external game studios, freelancers or creators for game production; games are developed internally.
 - No spend, subscription, recurring fee, exclusivity, minimum guarantee, advance or binding contract without specific approval.
 - Never claim a feature, game, build, partner integration or release is complete unless its implementation and required tests are evidenced.
+
+## Master roadmap and new business divisions
+
+The consolidated product portfolio, commercial priorities, international market sequence, security/legal release gates and truthful implementation status are maintained in:
+- [CASHUP master blueprint and release control](docs/CASHUP-MASTER-BLUEPRINT-AND-RELEASE-CONTROL-2026-12-15.md)
+- [Fragrance and global payments ecosystem](docs/CASHUP-FRAGRANCE-AND-GLOBAL-PAYMENTS-ECOSYSTEM.md)
+- [15-million logical agent fleet architecture](docs/CASHUP-BRAIN-15M-AGENT-FLEET-ARCHITECTURE.md)
+
+These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
