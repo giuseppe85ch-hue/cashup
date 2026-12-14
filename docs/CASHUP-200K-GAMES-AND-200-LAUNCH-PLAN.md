@@ -15,7 +15,7 @@
 - Non gonfiare il numero con semplici cambi di colore, nome, personaggio o parametri minimi.
 - Tenere contatori separati e pubblicamente comprensibili: idee, concept validati, prototipi, giochi in sviluppo, giochi QA, giochi pronti e giochi pubblicati.
 - Crescita per fasi: prima tassonomia e qualità dati, poi generazione assistita e revisione, deduplicazione automatica e controlli editoriali; nessuna pubblicazione automatica senza verifica.
-- Il catalogo può includere giochi originali CASHUP, progetti di sviluppatori indipendenti e titoli di partner/licenziati, sempre chiaramente identificati.
+- Il catalogo è basato prioritariamente su giochi originali ideati, progettati, sviluppati e mantenuti internamente da CASHUP. Non è previsto pagare studi, sviluppatori o creator esterni per produrre i giochi.
 
 ## Pubblico e fasce d'età
 - Bambini: esperienze adatte all'età, educative e creative, senza pubblicità comportamentale, acquisti sollecitati o chat aperte; profili e controlli genitore/tutore dove richiesto.
@@ -113,19 +113,29 @@
 6. Valutare sicurezza, contenuti, classificazione d'età, moderazione e protezione dei minori prima della pubblicazione.
 7. Le schede catalogo non devono essere presentate come giochi disponibili finché non superano i gate previsti.
 
+## Modello di sviluppo interno CASHUP
+- Principio guida: CASHUP crea i propri giochi con il lavoro e gli strumenti interni; non pagare studi, sviluppatori freelance o creator esterni per realizzare i giochi.
+- Costruire un motore e una base tecnica comuni, librerie di componenti, sistemi di livelli, grafica originale riutilizzabile, audio originale o con licenze valide e strumenti di test automatico.
+- Procedere per famiglie: sviluppare prima un nucleo solido di meccaniche e strumenti, poi creare esperienze realmente diverse sopra tali basi; non contare semplici reskin o cloni come giochi distinti.
+- Usare automazione e strumenti di AI come supporto alla progettazione, al codice, alla grafica provvisoria, alla traduzione e ai test, con revisione umana, controllo qualità e verifica dei diritti prima della pubblicazione.
+- Sviluppare per lotti e priorità: giochi semplici e robusti prima, poi esperienze più complesse; i giochi lunghi e multiplayer saranno pianificati con tempi e infrastruttura realistici.
+- Nessun abbonamento a strumenti, servizio cloud a pagamento, acquisto di asset o spesa ricorrente senza valutazione e approvazione esplicita del fondatore.
+- Collaborazioni esterne non sono necessarie per raggiungere l'obiettivo. Eventuali contributi gratuiti o contenuti già autorizzati potranno essere considerati solo se non comportano costi, obblighi o perdita di controllo e dopo approvazione.
+- La quantità non deve prevalere sulla qualità: pubblicare soltanto ciò che supera test funzionali, prestazionali, di sicurezza, accessibilità, privacy e compatibilità.
+
 ## Piano di produzione dei 1.000 giochi al lancio
 - Selezionare un portafoglio di 1.000 titoli bilanciato per generi, durata, fasce d'età, dispositivi, lingue e accessibilità, con quote controllate per evitare che un solo genere domini il lancio: puzzle/logica, arcade/abilità, parole/quiz, strategia/board, corse, simulatori, sport, social/co-op, kids con tutela specifica, giochi accessibili, casual, creativi, educativi e originali CASHUP.
 - Includere sia giochi da pochi minuti sia giochi con progressione di lungo periodo, campagne, gestionali, mondi persistenti, stagioni e modalità cooperative; evitare che la progressione richieda presenza continua o penalizzi le pause.
 - Organizzare il lancio in ondate e lotti QA, con una matrice che garantisca copertura di tutte le principali famiglie, esperienze brevi/medie/lunghe, single-player/co-op/multiplayer e opzioni accessibili.
 - Realizzare prima un nucleo di giochi semplici, riutilizzando motori e componenti comuni senza duplicare esperienze; la riutilizzazione tecnica non deve produrre cloni.
-- Aggiungere titoli di partner/indie solo con diritti, compatibilità, qualità e condizioni economiche verificate.
+- Realizzare internamente i titoli selezionati; non acquistare sviluppo esterno e non affidare a pagamento la produzione dei giochi.
 - Gate di pubblicazione: build installabile, test funzionali, prestazioni, accessibilità, sicurezza, privacy, localizzazione, analytics, moderazione se social, monetizzazione conforme e test anti-frode.
 - Pubblicare in ondate se non superano tutti i controlli; non abbassare i criteri per rispettare una data.
 
 ## Strategia di scala per il catalogo da due milioni
 - Trattare i due milioni come obiettivo progressivo di catalogo, non come produzione immediata né come numero di giochi già disponibili.
 - Ogni elemento deve avere una scheda verificabile e valore distintivo; idee preliminari, varianti minime e contenuti duplicati non contano come giochi distinti.
-- Costruire pipeline per contributi di studi, sviluppatori indipendenti, università, creator e partner, con verifica di identità, diritti, sicurezza, qualità e compatibilità.
+- Costruire una pipeline interna di ideazione, prototipazione, sviluppo, test, localizzazione e pubblicazione. Il catalogo da due milioni è un obiettivo progressivo e non richiede l'acquisto di giochi o lo sviluppo commissionato a terzi.
 - Usare strumenti assistiti per classificazione, traduzione e rilevamento duplicati, mantenendo revisione umana prima dell'approvazione.
 - Suddividere il catalogo in: giochi completi, giochi partner, prototipi, concept e idee; mostrare chiaramente lo stato agli utenti.
 - Espansione per mercati e lingue solo dopo localizzazione, rating, moderazione e assistenza adeguati.
@@ -160,7 +170,7 @@
 6. Obiettivi alternativi e controlli adattivi per accessibilità.
 7. Eventi locali e globali con partner, senza obbligo di geolocalizzazione.
 8. Marketplace di contenuti creati dagli utenti, solo dopo moderazione, licenze e pagamenti sicuri.
-9. Programma sviluppatori/indie con revenue share trasparente.
+9. Strumenti interni riutilizzabili per accelerare la produzione senza pagare sviluppatori esterni.
 10. Pannello per brand per creare campagne misurabili senza accedere a dati personali identificativi.
 11. Programma famiglia con profili separati e controlli parentali.
 12. Cross-play e cross-progression dove possibile e consentito.
@@ -185,7 +195,7 @@
 ## Sequenza consigliata
 1. Stabilizzare e verificare il catalogo già esistente.
 2. Definire tassonomia, schema e pipeline per il catalogo da 2.000.000 voci con deduplicazione e stati verificabili.
-3. Produrre e collaudare 1.000 giochi completi con gate QA, varietà di durata, generi, fasce d'età e accessibilità.
+3. Produrre internamente e collaudare 1.000 giochi completi con gate QA, componenti riutilizzabili, varietà di durata, generi, fasce d'età e accessibilità.
 4. Implementare Reward Passport e missioni/obiettivi essenziali.
 5. Attivare monetizzazione e campagne partner soltanto dopo test, conformità e verifica dei costi.
 6. Espandere creator marketplace, famiglia, strumenti brand e catalogo globale dopo la validazione iniziale.
