@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
-import { ActivityIndicator, Platform, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, NativeModules, PermissionsAndroid, Platform, StatusBar, StyleSheet, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { WebView } from "react-native-webview";
@@ -166,6 +166,34 @@ export default function App() {
 
   const readTodaySteps = useCallback(async (requestId) => {
     try {
+      if (Platform.OS === "android") {
+        if (Number(Platform.Version) >= 29) {
+          const permission = await PermissionsAndroid.request(
+            PermissionsAndroid.PERMISSIONS.ACTIVITY_RECOGNITION,
+            {
+              title: "Permesso contapassi CASHUP",
+              message: "CASHUP usa il sensore dei passi del telefono per leggere il conteggio giornaliero.",
+              buttonPositive: "Consenti",
+              buttonNegative: "Non consentire"
+            }
+          );
+          if (permission !== PermissionsAndroid.RESULTS.GRANTED) {
+            throw new Error("Per usare il contapassi hardware devi consentire il riconoscimento dell'attività fisica.");
+          }
+        }
+        const counter = NativeModules.CashupStepCounter;
+        if (!counter || typeof counter.getTodaySteps !== "function") {
+          throw new Error("Il modulo del contapassi hardware non è presente in questa versione dell'app. Aggiorna CASHUP.");
+        }
+        const hardwareResult = await counter.getTodaySteps();
+        sendResult(requestId, {
+          steps: Math.max(0, Math.floor(Number(hardwareResult?.steps) || 0)),
+          source: hardwareResult?.source || "android.TYPE_STEP_COUNTER",
+          sensorName: hardwareResult?.sensorName || "TYPE_STEP_COUNTER"
+        });
+        return;
+      }
+
       if (!HealthKit.isAvailable()) {
         throw new Error(
           Platform.OS === "android"
