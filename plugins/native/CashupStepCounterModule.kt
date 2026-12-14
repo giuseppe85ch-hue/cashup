@@ -65,7 +65,11 @@ class CashupStepCounterModule(
   @ReactMethod
   fun stopTracking(promise: Promise) {
     val stopped = appContext.stopService(Intent(appContext, CashupStepCounterService::class.java))
-    preferences.edit().putBoolean("tracking_active", false).apply()
+    preferences.edit()
+      .putBoolean("tracking_active", false)
+      .putLong("last_raw_total", -1L)
+      .putLong("last_elapsed_ns", -1L)
+      .apply()
     promise.resolve(stopped)
   }
 
