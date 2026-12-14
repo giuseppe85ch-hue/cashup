@@ -47,6 +47,10 @@ const HEALTH_BRIDGE = `
         return Array.isArray(result.sources) ? result.sources : [];
       });
     }
+    ,
+    stopTracking: function () {
+      return this.request("CASHUP_STOP_NATIVE_STEPS");
+    }
   };
   window.addEventListener("cashup:native-steps-result", function (event) {
     var result = event.detail || {};
@@ -181,6 +185,20 @@ export default function App() {
             throw new Error("Per usare il contapassi hardware devi consentire il riconoscimento dell'attività fisica.");
           }
         }
+        if (Number(Platform.Version) >= 33) {
+          const notificationPermission = await PermissionsAndroid.request(
+            "android.permission.POST_NOTIFICATIONS",
+            {
+              title: "Notifica contapassi CASHUP",
+              message: "Per continuare a contare i passi in background, Android deve mostrare una notifica persistente. Puoi fermare il conteggio dalla notifica o da CASHUP.",
+              buttonPositive: "Consenti",
+              buttonNegative: "Non consentire"
+            }
+          );
+          if (notificationPermission !== PermissionsAndroid.RESULTS.GRANTED) {
+            throw new Error("Per il conteggio in background devi consentire la notifica persistente di CASHUP.");
+          }
+        }
         const counter = NativeModules.CashupStepCounter;
         if (!counter || typeof counter.getTodaySteps !== "function") {
           throw new Error("Il modulo del contapassi hardware non è presente in questa versione dell'app. Aggiorna CASHUP.");
@@ -222,6 +240,19 @@ export default function App() {
       sendResult(requestId, { steps: Math.max(0, Math.floor(result?.sum || 0)) });
     } catch (err) {
       sendResult(requestId, { error: err?.message || "Impossibile leggere i passi dal servizio Salute." });
+    }
+  }, [sendResult]);
+
+  const stopStepTracking = useCallback(async (requestId) => {
+    try {
+      const counter = NativeModules.CashupStepCounter;
+      if (!counter || typeof counter.stopTracking !== "function") {
+        throw new Error("Il controllo del contapassi non è disponibile in questa versione.");
+      }
+      await counter.stopTracking();
+      sendResult(requestId, { stopped: true });
+    } catch (err) {
+      sendResult(requestId, { error: err?.message || "Impossibile fermare il contapassi in background." });
     }
   }, [sendResult]);
 
@@ -269,11 +300,13 @@ export default function App() {
         readTodaySteps(message.requestId);
       } else if (message.type === "CASHUP_GET_STEP_SOURCES" && typeof message.requestId === "string") {
         readTodayStepSources(message.requestId);
+      } else if (message.type === "CASHUP_STOP_NATIVE_STEPS" && typeof message.requestId === "string") {
+        stopStepTracking(message.requestId);
       }
     } catch (_) {
       // Ignore malformed messages from the embedded page.
     }
-  }, [readTodaySteps, readTodayStepSources, scheduleDailyReminders, cancelDailyReminders]);
+  }, [readTodaySteps, readTodayStepSources, stopStepTracking, scheduleDailyReminders, cancelDailyReminders]);
 
   const allowNavigation = useCallback((request) => {
     return request.url === TRUSTED_ORIGIN || request.url.startsWith(TRUSTED_ORIGIN + "/");
