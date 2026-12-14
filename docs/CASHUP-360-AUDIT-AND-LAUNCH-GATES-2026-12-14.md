@@ -53,3 +53,16 @@ CASHUP è un prototipo web/PWA con backend Supabase e shell mobile Expo. Non è 
 - Nessuna affermazione di 1.000 giochi pronti finché non esistono 1.000 build complete con QA.
 - Nessuna pubblicazione o merge automatico come conseguenza di un'approvazione generica.
 - Ogni correzione deve avere test e prova verificabile.
+
+## Correzioni applicate nel branch dopo l'audit
+- Aggiornato `.github/workflows/native-app-check.yml`: Android SDK action da v3 a v4 e `cancel-in-progress: false`, così i controlli nativi non vengono annullati automaticamente da un nuovo commit sullo stesso branch.
+- Allineato `games/catalog-index.json` a 20.000 concept in 19 file effettivi; escluso dal conteggio l'archivio legacy `catalog-1000.json`.
+- Allineato `games/catalog-350-categories-plan.json` a 20.000 concept attuali, 600 categorie e obiettivo separato di 1.000 giochi completi/QA al lancio.
+- Aggiornato README con il numero corretto di concept, file e tipo di build Android.
+- Rafforzato `scripts/validate-games.mjs`: oltre a ID univoci e 20.000 concept, ora verifica coerenza del catalog index, conteggi per file, intervalli ID e metadati del piano categorie.
+- Aggiunta diagnostica locale delle origini Health Connect/HealthKit nella schermata Steps: raggruppa i campioni per origine dati e non invia il dettaglio al backend. È diagnostica, non un filtro automatico né una soluzione anti-frode; serve a identificare la fonte che genera falsi passi su un dispositivo reale.
+- Aggiornata `NATIVE_STEPS.md` con le modalità di verifica e le limitazioni della diagnostica.
+
+## Limiti di configurazione che non posso cambiare senza piano/permessi
+- Supabase documenta la protezione contro password compromesse come disponibile dal piano Pro in su. Il progetto è sul piano Free: non è stata attivata e non verrà avviato un upgrade o un costo senza consenso. Fonte: https://supabase.com/docs/guides/auth/password-security
+- Le tre funzioni SECURITY DEFINER sono mantenute perché sono RPC intenzionali per claim verificati e visite, con controllo dell'utente autenticato e search_path fissato. Il linter le segnala perché gli utenti autenticati possono eseguirle: serve mantenere test di ownership, idempotenza e replay prima di aprire i premi; non revocarle senza sostituire i flussi.
