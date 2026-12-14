@@ -13,10 +13,10 @@ CASHUP is an international-first rewards and engagement platform prototype. The 
 - Rewards, cash wallet, partner shops, referral payouts and withdrawals are not live. The displayed balance and step points are demonstrative.
 
 ### CASHUP GAMES
-- 10,000 catalog concepts are stored in nine JSON files and loaded by the games page.
+- 20,000 catalog concepts are stored in 19 JSON files and loaded by the games page; `catalog-1000.json` is a legacy archive excluded from the official count.
 - 600 categories are planned; 100 currently have catalog entries and 500 are marked as planned.
 - Four playable prototypes are available: Reflexes, Memory, Math Challenge and Quick Quiz.
-- Catalog concepts are not 10,000 finished games. New games need to be implemented, tested and connected to secure progress storage before being described as playable.
+- Catalog concepts are not 20,000 finished games. New games need to be implemented, tested and connected to secure progress storage before being described as playable.
 - Prototype scores and play counts are stored locally; when the player is signed in, best score and play-count records are also synchronized to that player's Supabase row under RLS. They are not cash rewards and are not anti-cheat verified.
 
 ## Native Android build
@@ -32,7 +32,7 @@ cd android
 ./gradlew assembleDebug
 ```
 
-The GitHub Actions workflow validates the catalog and mini-game JavaScript, checks Expo dependencies, runs Expo Doctor and builds an installable Android debug APK.
+The GitHub Actions workflow validates the catalog and mini-game JavaScript, checks Expo dependencies, runs Expo Doctor and builds an installable Android release APK and checks that the JavaScript bundle is embedded.
 
 ## Backend and security
 
