@@ -1,8 +1,8 @@
-# CASHUP — Piano catalogo 800.000 e 200 giochi completi al lancio
+# CASHUP — Piano catalogo 1.500.000 e 600 giochi completi al lancio
 
 ## Obiettivi approvati
-- Catalogo-obiettivo: **800.000 schede/progetti di gioco distinti** nell'ecosistema, raggiunti progressivamente con contenuti curati e verificabili.
-- Lancio: **200 giochi completi, giocabili e collaudati**; non contare idee, schede, cloni o prototipi come giochi pronti.
+- Catalogo-obiettivo: **1.500.000 schede/progetti di gioco distinti** nell'ecosistema, raggiunti progressivamente con contenuti curati e verificabili.
+- Lancio: **600 giochi completi, giocabili e collaudati**; non contare idee, schede, cloni o prototipi come giochi pronti.
 - Pubblico: bambini, ragazzi, giovani adulti, adulti, persone anziane e persone con disabilità. Nessun gruppo deve essere trattato come un pubblico di serie B.
 - Offerta bilanciata: giochi rapidi, esperienze di lunga durata, gestionali/simulatori, avventure e multiplayer/cooperativi.
 - Conservare tutte le categorie e idee già definite nel progetto, incluse aste e nuove sezioni dell'ecosistema.
@@ -10,7 +10,7 @@
 - Stati ammessi: idea, concept_validato, prototipo, sviluppo, qa, pronto, pubblicato, sospeso. Solo "pronto" e "pubblicato" contano nel traguardo dei giochi completi.
 
 ## Cosa significa il traguardo di 800.000
-- 800.000 è un obiettivo di ampiezza del catalogo, non una dichiarazione che esistano già 800.000 giochi realizzati.
+- 1.500.000 è un obiettivo di ampiezza del catalogo, non una dichiarazione che esistano già 800.000 giochi realizzati.
 - Le schede devono rappresentare esperienze realmente distinguibili: meccaniche, obiettivi, contenuti, modalità o progetti con valore autonomo.
 - Non gonfiare il numero con semplici cambi di colore, nome, personaggio o parametri minimi.
 - Tenere contatori separati e pubblicamente comprensibili: idee, concept validati, prototipi, giochi in sviluppo, giochi QA, giochi pronti e giochi pubblicati.
@@ -51,6 +51,38 @@
 14. Social, cooperativi, squadre, community, tornei e modalità asincrone.
 15. Esperienze accessibili, rilassanti, cognitive e a ritmo personalizzabile.
 16. Nuove categorie internazionali e giochi culturali locali, con revisione linguistica e rispetto delle culture.
+17. Cucina, pasticceria, ristorazione, gestione di food truck e creazione di ricette virtuali.
+18. Moda, arredamento, interior design, architettura, giardinaggio e paesaggistica.
+19. Musica, DJ, composizione originale, danza, ritmo e produzione audio creativa.
+20. Fotografia, cinema, animazione, montaggio e storytelling interattivo.
+21. Scienza, astronomia, spazio, robotica, coding e laboratori STEM.
+22. Geografia, viaggi, esplorazione di città, monumenti e culture del mondo.
+23. Storia, archeologia, musei, civiltà antiche e ricostruzioni educative.
+24. Economia simulata, commercio, logistica, catene produttive e imprenditoria.
+25. Aviazione, aeroporti, ferrovie, navigazione, porti e gestione dei trasporti.
+26. Soccorso e professioni: protezione civile, medicina simulata non clinica, veterinaria e servizi alla comunità.
+27. Mistero, investigazione, escape room, deduzione e giochi investigativi non violenti.
+28. Collezionismo, carte originali, catalogazione, scambio virtuale e personalizzazione.
+29. Giochi idle/incrementali con progressione equilibrata e limiti salutari.
+30. Giochi di ruolo da tavolo digitali, narrazione condivisa e campagne cooperative.
+31. Sport manageriali: club, campionati, scouting, allenamento e gestione di atleti virtuali.
+32. Acqua e avventura: vela, canoa, immersioni simulate, surf e sport acquatici.
+33. Neve e montagna: sci, snowboard, slittino, alpinismo simulato e gestione di resort.
+34. Veicoli speciali e lavoro: mezzi agricoli, edilizia, manutenzione, consegne e cantieri.
+35. Animali domestici, fauna, biodiversità, conservazione e gestione di habitat.
+36. Benessere non clinico: respirazione guidata, attenzione, rilassamento e giochi tranquilli.
+37. Party game, giochi da salotto, feste, quiz di gruppo e attività intergenerazionali.
+38. Realtà aumentata o nuove interfacce, soltanto dove dispositivi, sicurezza e accessibilità lo consentono.
+39. Giochi offline e a basso consumo dati per connessioni lente e dispositivi meno recenti.
+40. Esperienze narrative episodiche, mondi persistenti, stagioni e contenuti creati dalla community con moderazione.
+
+## Principi di varietà e scoperta
+- Non concentrare il catalogo su un solo genere o modello economico: stabilire quote-obiettivo per famiglie di generi e controllarle periodicamente.
+- Ogni utente deve poter trovare esperienze brevi, medie e lunghe, single-player, cooperative e competitive, online e offline ove possibile.
+- Offrire percorsi di scoperta personalizzabili, filtri e suggerimenti spiegabili; niente feed che massimizzino soltanto il tempo trascorso.
+- Includere giochi leggeri per telefoni economici e connessioni lente, oltre a esperienze più ricche per dispositivi potenti.
+- Localizzare controlli, tutorial, contenuti e riferimenti culturali; tradurre le sole etichette non basta.
+- Le categorie sensibili per età devono avere cataloghi, impostazioni, pubblicità e funzioni social separate secondo le norme applicabili.
 
 ## Regole di qualità e catalogo
 1. Deduplicare per meccanica, contenuto, nome e asset; varianti cosmetiche non diventano giochi distinti.
@@ -61,9 +93,9 @@
 6. Valutare sicurezza, contenuti, classificazione d'età, moderazione e protezione dei minori prima della pubblicazione.
 7. Le schede catalogo non devono essere presentate come giochi disponibili finché non superano i gate previsti.
 
-## Piano di produzione dei 200 giochi al lancio
-- Selezionare un portafoglio bilanciato: puzzle/logica, arcade/abilità, parole/quiz, strategia/board, corse e simulazione leggera, sport, social/co-op, kids con tutela specifica, accessibili, casual e giochi originali CASHUP.
-- Includere sia giochi da pochi minuti sia giochi con progressione di lungo periodo, campagne, gestionali, mondi persistenti e stagioni.
+## Piano di produzione dei 600 giochi al lancio
+- Selezionare un portafoglio di 600 titoli bilanciato per generi, durata, fasce d'età, dispositivi, lingue e accessibilità: puzzle/logica, arcade/abilità, parole/quiz, strategia/board, corse, simulatori, sport, social/co-op, kids con tutela specifica, giochi accessibili, casual, creativi, educativi e originali CASHUP.
+- Includere sia giochi da pochi minuti sia giochi con progressione di lungo periodo, campagne, gestionali, mondi persistenti, stagioni e modalità cooperative; evitare che la progressione richieda presenza continua o penalizzi le pause.
 - Realizzare prima un nucleo di giochi semplici, riutilizzando motori e componenti comuni senza duplicare esperienze.
 - Aggiungere titoli di partner/indie solo con diritti, compatibilità, qualità e condizioni economiche verificate.
 - Gate di pubblicazione: build installabile, test funzionali, prestazioni, accessibilità, sicurezza, privacy, localizzazione, analytics, moderazione se social, monetizzazione conforme e test anti-frode.
@@ -123,11 +155,11 @@
 
 ## Sequenza consigliata
 1. Stabilizzare e verificare il catalogo già esistente.
-2. Definire tassonomia, schema e pipeline per il catalogo da 800.000 voci con deduplicazione e stati verificabili.
-3. Produrre e collaudare i primi 200 giochi con gate QA, varietà di durata e accessibilità.
+2. Definire tassonomia, schema e pipeline per il catalogo da 1.500.000 voci con deduplicazione e stati verificabili.
+3. Produrre e collaudare 600 giochi completi con gate QA, varietà di durata, generi, fasce d'età e accessibilità.
 4. Implementare Reward Passport e missioni/obiettivi essenziali.
 5. Attivare monetizzazione e campagne partner soltanto dopo test, conformità e verifica dei costi.
 6. Espandere creator marketplace, famiglia, strumenti brand e catalogo globale dopo la validazione iniziale.
 
 ## Stato
-Questo documento definisce obiettivi e criteri. Non dichiara che 800.000 giochi siano già catalogati né che 200 giochi siano già pronti o pubblicati. Il numero di schede catalogate e il numero di giochi completi devono essere sempre comunicati separatamente.
+Questo documento definisce obiettivi e criteri. Non dichiara che 800.000 giochi siano già catalogati né che 600 giochi siano già pronti o pubblicati. Il numero di schede catalogate e il numero di giochi completi devono essere sempre comunicati separatamente.
