@@ -31,7 +31,32 @@ for (const file of files) {
   }
 }
 if (total !== 20000) throw new Error("Expected 20000 catalog concepts, found " + total);
+const index = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-index.json"), "utf8"));
+if (index.total_concepts !== total) {
+  throw new Error("Catalog index total_concepts mismatch: expected " + total + ", found " + index.total_concepts);
+}
+if (!Array.isArray(index.files) || index.files.length !== files.length) {
+  throw new Error("Catalog index file list mismatch: expected " + files.length + " files");
+}
+const indexedPaths = new Set();
+let indexedTotal = 0;
+for (const entry of index.files) {
+  if (!entry.path || indexedPaths.has(entry.path)) throw new Error("Missing or duplicate catalog index path: " + entry.path);
+  indexedPaths.add(entry.path);
+  const data = JSON.parse(fs.readFileSync(path.join(root, "games", path.basename(entry.path)), "utf8"));
+  const games = data.games;
+  if (!Array.isArray(games) || entry.count !== games.length) {
+    throw new Error("Catalog index count mismatch for " + entry.path);
+  }
+  const expectedIds = games[0].id + "–" + games[games.length - 1].id;
+  if (entry.ids !== expectedIds) throw new Error("Catalog index ID range mismatch for " + entry.path);
+  indexedTotal += entry.count;
+}
+if (indexedTotal !== total) throw new Error("Catalog index file counts sum to " + indexedTotal + ", expected " + total);
 const plan = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-350-categories-plan.json"), "utf8"));
+if (plan.currently_authored_concepts !== total) {
+  throw new Error("Category plan concept count mismatch: expected " + total + ", found " + plan.currently_authored_concepts);
+}
 if (plan.categories?.length !== 600) throw new Error("Expected 600 planned categories");
 const existing = plan.categories.filter((item) => item.status === "existing_category").length;
 const planned = plan.categories.filter((item) => item.status === "planned_category").length;
