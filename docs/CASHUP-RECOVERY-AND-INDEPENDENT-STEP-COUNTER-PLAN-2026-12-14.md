@@ -93,3 +93,36 @@ CASHUP è pronto al lancio solo quando i flussi effettivamente esposti sono funz
 - Halo ha esplicitamente rifiutato la valutazione pre-lancio: riprendere il contatto solo quando CASHUP è live e può fornire audience e traffico misurati.
 - Supabase ha inviato il 4 dicembre 2026 un avviso che il progetto Free potrebbe essere messo in pausa se resta inattivo oltre il periodo di inattività previsto. Al momento del controllo il progetto era raggiungibile (query schema e issues riuscite), quindi non risultava in pausa. Nessun upgrade Pro è stato effettuato; non creare automazioni o costi per evitare la pausa senza valutare prima le opzioni.
 - La ricerca Gmail di inbox per CASHUP negli ultimi 30 giorni ha restituito otto thread pertinenti: cinque conversazioni partner (AirOva, Nomad, NUMU, Halo, PlanJapan), una risposta JNTO, un avviso Supabase di possibile pausa e un messaggio di approvazione OAuth Supabase. Non risultano altre conversazioni CASHUP in quella ricerca.
+
+
+## Stato esecuzione aggiornato — 14 dicembre 2026, 17:15 UTC
+
+### Contapassi Android: implementazione iniziale nel branch
+- Aggiunto `plugins/withCashupStepCounter.js`, che registra il modulo Kotlin e dichiara `android.permission.ACTIVITY_RECOGNITION` durante Expo prebuild.
+- Aggiunti `plugins/native/CashupStepCounterModule.kt` e `CashupStepCounterPackage.kt`, con lettura diretta di `Sensor.TYPE_STEP_COUNTER`, persistenza locale del totale giornaliero e controllo delle variazioni rispetto al timestamp monotono del sensore.
+- Aggiornato `App.js`: Android usa il modulo hardware e richiede il permesso al momento della lettura; iOS continua a usare HealthKit. Health Connect non è più la fonte primaria del totale Android.
+- Il primo evento stabilisce la base e non importa il totale cumulativo del telefono; il conteggio giornaliero comincia dalla prima attivazione del sensore CASHUP. Il modulo non somma origini diverse.
+- Limite noto: il listener resta attivo finché il processo nativo resta vivo; non è stato aggiunto un foreground service persistente. Force-stop, processo terminato, riavvio, cambio di giorno/fuso e gestione energetica Xiaomi richiedono test fisici. Il modulo non è ancora una soluzione dichiarabile come verificata.
+- Nessun punto spendibile o premio in denaro può dipendere da questo dato finché non supererà test sul Poco M7 4G e controlli anti-manomissione server-side.
+
+### CI e PR
+- PR #28 resta aperta, in bozza, non unita: `https://github.com/giuseppe85ch-hue/cashup/pull/28`.
+- Head attuale al momento della nota: `f8fd8802dac9a93c92aa420f63b4a81f3cb8808d`.
+- Run `49344310395` (CASHUP native app validation): avviato; job `expo-check` in esecuzione. Il job Android release non è ancora disponibile nei risultati.
+- Run `49344328990` (CASHUP cross-platform checks): web/PWA in completamento con i controlli principali già passati; job iOS ancora in coda.
+- Run `49341204393` ha completato con successo il build APK Android e l'emulatore, ma usa il vecchio commit `d1de27a43290ef417ae17443bcab0673345768b2` e NON contiene il nuovo modulo hardware.
+- Nessun APK con il nuovo modulo è ancora stato prodotto o installato sul telefono.
+
+### Email CASHUP
+- Ricerca inbox degli ultimi 90 giorni: 8 conversazioni in entrata pertinenti al progetto, escluse le notifiche automatiche GitHub.
+- Inviate risposte di follow-up il 14 dicembre a Nomad, AirOva, NUMU e JNTO. Le risposte chiedono conferme tecniche/contrattuali senza registrare account, accettare termini, acquistare servizi o assumere impegni.
+- PlanJapan: ultima risposta già inviata da CASHUP, in attesa di chiarimenti su WebView, disclosure e pagamenti.
+- Halo eSIM: ha chiesto di ricontattare il programma dopo il lancio con traffico reale; nessun ulteriore invio necessario ora.
+- Avviso Supabase di possibile pausa e notifica OAuth sono automatici; non richiedono risposta email. Il progetto Supabase era raggiungibile nell'ultimo controllo; nessun upgrade attivato.
+
+### Supabase — verifica delle RPC e delle policy
+- Le tre RPC `cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission` e `cashup_record_app_visit` hanno `auth.uid()` obbligatorio e `search_path` fissato a `pg_catalog, auth, pg_temp`.
+- Le prime due bloccano la riga proprietaria con `FOR UPDATE`, richiedono stato `verified` e `claimed_at IS NULL`, registrano il ledger e impostano la data di claim nella stessa transazione.
+- `cashup_record_app_visit` limita a tre visite al giorno, separa le visite di almeno 30 minuti e assegna zero punti.
+- Le policy RLS lette limitano i record personali a `auth.uid()`; le tabelle `daily_steps` e `cashup_daily_steps` consentono comunque all'utente di inserire/aggiornare il proprio conteggio. Perciò tali totali client-side non sono una prova anti-frode e non devono sbloccare premi o denaro.
+- Nessuna modifica distruttiva o revoca di RPC è stata effettuata.
