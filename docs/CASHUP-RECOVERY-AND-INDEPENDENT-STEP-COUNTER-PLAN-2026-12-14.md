@@ -126,3 +126,11 @@ CASHUP è pronto al lancio solo quando i flussi effettivamente esposti sono funz
 - `cashup_record_app_visit` limita a tre visite al giorno, separa le visite di almeno 30 minuti e assegna zero punti.
 - Le policy RLS lette limitano i record personali a `auth.uid()`; le tabelle `daily_steps` e `cashup_daily_steps` consentono comunque all'utente di inserire/aggiornare il proprio conteggio. Perciò tali totali client-side non sono una prova anti-frode e non devono sbloccare premi o denaro.
 - Nessuna modifica distruttiva o revoca di RPC è stata effettuata.
+
+
+### Contapassi: estensione background con notifica persistente
+- Aggiunta la classe `CashupStepCounterService` come foreground service Android di tipo `health`, con notifica persistente e comando `Ferma` sia nella notifica sia nella pagina CASHUP Steps.
+- Il servizio viene avviato soltanto quando l'utente attiva il contapassi e concede il permesso attività fisica; su Android 13+ viene richiesto anche il permesso notifiche per rendere visibile il servizio. Il servizio usa `START_STICKY` e conserva il totale giornaliero localmente.
+- Il primo evento del sensore stabilisce la base; non vengono recuperati i passi precedenti all'attivazione. Il servizio non si riavvia automaticamente dopo il riavvio del telefono e non può garantire il conteggio dopo un force-stop. Le restrizioni batteria Xiaomi vanno provate sul Poco M7.
+- La notifica persistente è intenzionale e interrompibile dall'utente; il consumo batteria e la continuità del sensore devono essere misurati prima del rilascio.
+- Questa estensione è ancora nel branch PR #28; non è inclusa nell'app pubblicata e non è stata ancora compilata/installata/testata sul telefono.
