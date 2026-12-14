@@ -245,6 +245,9 @@ export default function App() {
 
   const stopStepTracking = useCallback(async (requestId) => {
     try {
+      if (Platform.OS !== "android") {
+        throw new Error("Su iPhone CASHUP usa Apple Salute e non avvia un servizio contapassi persistente.");
+      }
       const counter = NativeModules.CashupStepCounter;
       if (!counter || typeof counter.stopTracking !== "function") {
         throw new Error("Il controllo del contapassi non è disponibile in questa versione.");
