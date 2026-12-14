@@ -20,6 +20,14 @@ The app does not run its own motion-sensor algorithm. The phone OS / Health Conn
 - The website currently stores daily step totals in the CASHUP database. This is not a tamper-proof proof-of-steps system. Step totals and the displayed 0–100 points remain demonstrative; do not enable cash rewards, redeemable points, or payouts until server-side anti-fraud validation and end-to-end tests are implemented.
 - The app refreshes the daily aggregate when opened / when the user presses refresh. The operating system may continue collecting steps while CASHUP is closed; background delivery and periodic server sync have not been implemented or tested.
 
+## Diagnostica origini dati (aggiunta in branch, non ancora pubblicata)
+La schermata CASHUP Steps include ora un'azione facoltativa **Analizza le fonti dei passi**. La versione nativa legge le registrazioni giornaliere dettagliate tramite `queryQuantitySamples` e raggruppa localmente i campioni per `sourceId` / `sourceName`. Il riepilogo resta sul dispositivo e non viene sincronizzato con CASHUP.
+- Usare la diagnostica prima e dopo una prova controllata (riposo, movimento del braccio senza camminare, camminata reale).
+- Confrontare quale origine dati aumenta e verificare se più origini registrano intervalli sovrapposti.
+- La somma dei campioni per origine può contenere sovrapposizioni e non deve sostituire il totale ufficiale né generare punti.
+- Non impostare ancora un filtro `sources`: prima occorre identificare la fonte corretta sul dispositivo reale. Il filtro del provider può eliminare dati legittimi se scelto senza verifica.
+- La diagnostica non risolve da sola i falsi positivi e non costituisce un sistema anti-frode.
+
 ## Build and device verification
 
 Requires Node.js 20+, npm, Android SDK/Android Studio for local Android builds, and Xcode + an Apple Developer App ID with HealthKit capability for iOS.
