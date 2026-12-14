@@ -5,7 +5,7 @@ Commit verificato: 0a1c90392114c6c183be8abd232be1bbbe2cb294
 Ambito: repository GitHub, CI GitHub Actions, schema e controlli Supabase, documentazione e build/configurazione applicativa.
 
 ## Esito sintetico
-CASHUP è un prototipo web/PWA con backend Supabase e shell mobile Expo. Non è ancora pronto per un lancio commerciale completo né per promettere premi, cashback o pagamenti. Il controllo web/PWA del commit esaminato è riuscito; Expo Doctor e il controllo compatibilità dipendenze sono riusciti. Le verifiche di build Android release e bundle iOS risultavano ancora in coda al momento dell'audit. Nessun test su dispositivi fisici o approvazione degli store è dimostrato da questi risultati.
+CASHUP è un prototipo web/PWA con backend Supabase e shell mobile Expo. Non è ancora pronto per un lancio commerciale completo né per promettere premi, cashback o pagamenti. Il controllo web/PWA del commit esaminato è riuscito; Expo Doctor e il controllo compatibilità dipendenze sono riusciti. Il job Android release è stato annullato durante setup-android e iOS project/bundle risulta ancora in coda. Nessun test su dispositivi fisici o approvazione degli store è dimostrato da questi risultati.
 
 ## Problemi e azioni prioritarie
 
@@ -13,7 +13,7 @@ CASHUP è un prototipo web/PWA con backend Supabase e shell mobile Expo. Non è 
 1. **Contapassi e anti-frode non convalidati end-to-end.** È già stato osservato un falso conteggio di movimenti del braccio. La documentazione NATIVE_STEPS dichiara che il valore letto da Health Connect/HealthKit non è prova anti-manomissione e che i punti sono sospesi. Azione: mantenere premi e riscatti disabilitati; testare la fonte dati reale su più dispositivi e verificare duplicazioni, aggregazioni, data locale, permessi, revoche e aggiornamenti. Non considerare sufficiente la sola lettura dell'aggregato.
 2. **Ricompense e wallet sono dimostrativi/non attivi.** La UI stessa dichiara saldo dimostrativo, premi non attivi e wallet senza transazioni. Azione: nessuna promessa economica o saldo spendibile prima di ledger, riconciliazione, limiti, antifrode, termini e test end-to-end.
 3. **Privacy e conformità pre-lancio da completare.** Nel tree principale esaminato non risultano pagine pubbliche dedicate a privacy policy, termini, contatto/supporto e richiesta/cancellazione account. La UI contiene registrazione email, dati profilo, preferenze, passi e funzioni native. Azione: inventario dati/SDK e flussi reali, policy coerente, diritti e retention, cancellazione account e dati, consenso e dichiarazioni Play/App Store. Richiede revisione legale/privacy qualificata prima della distribuzione.
-4. **iOS e Android non ancora provati come release candidate su dispositivi fisici.** I job osservati erano: Web/PWA success; Expo check success; iOS bundle e Android release ancora queued. Azione: completare build, installazione pulita, test su device, test permessi, aggiornamenti, offline e crash prima della submission.
+4. **iOS e Android non ancora provati come release candidate su dispositivi fisici.** I job osservati sono: Web/PWA success; Expo check success; Android release cancelled durante setup-android (i passaggi successivi sono stati saltati); iOS bundle queued. Azione: completare build, installazione pulita, test su device, test permessi, aggiornamenti, offline e crash prima della submission.
 
 ### P1 — Correzioni tecniche e coerenza necessarie
 5. **Conteggi catalogo discordanti.** README e pagina web descrivono 10.000 concept, il validator verifica 20.000 concept e il catalog-index riporta 10.000; il piano categorie indica 600 categorie ma solo 100 con contenuti. Alcuni metadati dichiarano 7.000 titoli. Azione: una sola fonte di verità generata automaticamente; separare concept, prototipi, giochi completi QA e giochi pubblicati. I 1.000 giochi completi al lancio restano un obiettivo, non uno stato dimostrato.
@@ -32,6 +32,7 @@ CASHUP è un prototipo web/PWA con backend Supabase e shell mobile Expo. Non è 
 ## Controlli positivi osservati
 - Tutte le tabelle pubbliche restituite da list_tables hanno RLS abilitato.
 - Il controllo CI Web/PWA del commit esaminato è passato.
+- Il job Android release è stato annullato durante setup-android; il job iOS bundle risulta ancora in coda.
 - Expo Doctor e controllo dipendenze Expo sono passati.
 - Le funzioni SECURITY DEFINER esaminate hanno search_path fissato e controlli auth.uid() / ownership.
 - Le funzioni di ricompensa attualmente scrivono punti solo dopo verifica server-side; i punti non sono comunque convertibili in denaro o premi attivi.
