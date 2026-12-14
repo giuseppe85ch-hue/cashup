@@ -2,7 +2,7 @@ name: CASHUP native app validation
 
 concurrency:
   group: cashup-native-${{ github.event_name }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 on:
   push:
@@ -51,6 +51,7 @@ jobs:
   android-release:
     needs: expo-check
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
