@@ -46,8 +46,7 @@ const HEALTH_BRIDGE = `
       return this.request("CASHUP_GET_STEP_SOURCES").then(function (result) {
         return Array.isArray(result.sources) ? result.sources : [];
       });
-    }
-    ,
+    },
     stopTracking: function () {
       return this.request("CASHUP_STOP_NATIVE_STEPS");
     }
