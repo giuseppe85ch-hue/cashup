@@ -1,7 +1,7 @@
 {
   "project": "CASHUP",
-  "catalog_version": 8,
-  "total_concepts": 10000,
+  "catalog_version": 9,
+  "total_concepts": 20000,
   "files": [
     {
       "path": "games/catalog.json",
@@ -31,6 +31,71 @@
     {
       "path": "games/catalog-6001-7000.json",
       "ids": "CU-6001–CU-7000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-7001-8000.json",
+      "ids": "CU-7001–CU-8000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-8001-9000.json",
+      "ids": "8001–9000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-9001-10000.json",
+      "ids": "9001–10000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-10001-11000.json",
+      "ids": "CU2-00001–CU2-01000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-11001-12000.json",
+      "ids": "CU2-01001–CU2-02000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-12001-13000.json",
+      "ids": "CU2-02001–CU2-03000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-13001-14000.json",
+      "ids": "CU2-03001–CU2-04000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-14001-15000.json",
+      "ids": "CU2-04001–CU2-05000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-15001-16000.json",
+      "ids": "CU2-05001–CU2-06000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-16001-17000.json",
+      "ids": "CU2-06001–CU2-07000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-17001-18000.json",
+      "ids": "CU2-07001–CU2-08000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-18001-19000.json",
+      "ids": "CU2-08001–CU2-09000",
+      "count": 1000
+    },
+    {
+      "path": "games/catalog-19001-20000.json",
+      "ids": "CU2-09001–CU2-10000",
       "count": 1000
     }
   ],
@@ -3636,748 +3701,9 @@
       "status": "planned_category"
     }
   ],
-  "category_groups": [
-    {
-      "theme": "Acqua e pesca avanzata",
-      "categories": [
-        "Acquari e pesci tropicali",
-        "Pesca sportiva",
-        "Pesca sul ghiaccio",
-        "Creature degli abissi",
-        "Barriere coralline",
-        "Sottomarini e relitti",
-        "Surf e bodyboard",
-        "Kayak e canoa",
-        "Rafting e rapide",
-        "Salvataggio marino"
-      ]
-    },
-    {
-      "theme": "Aria e spazio operativo",
-      "categories": [
-        "Elicotteri e soccorso aereo",
-        "Aerei commerciali",
-        "Aerei acrobatici",
-        "Controllo del traffico aereo",
-        "Droni e robot volanti",
-        "Astronautica",
-        "Stazioni spaziali",
-        "Colonizzazione di pianeti",
-        "Astrofisica e astronomia",
-        "Esplorazione di galassie"
-      ]
-    },
-    {
-      "theme": "Trasporti e logistica",
-      "categories": [
-        "Metropolitane e autobus",
-        "Porti e container",
-        "Aeroporti e terminal",
-        "Corrieri e consegne",
-        "Logistica e magazzini",
-        "Trasporto pubblico",
-        "Macchine da cantiere",
-        "Mezzi agricoli",
-        "Taxi e mobilità urbana",
-        "Gestione flotte"
-      ]
-    },
-    {
-      "theme": "Sport individuali",
-      "categories": [
-        "Atletica leggera",
-        "Maratona e corsa",
-        "Nuoto e tuffi",
-        "Ginnastica artistica",
-        "Ginnastica ritmica",
-        "Scherma",
-        "Tiro con l'arco sportivo",
-        "Arrampicata sportiva",
-        "Equitazione",
-        "Canottaggio"
-      ]
-    },
-    {
-      "theme": "Sport di squadra",
-      "categories": [
-        "Rugby",
-        "Pallamano",
-        "Hockey su ghiaccio",
-        "Hockey su prato",
-        "Baseball e softball",
-        "Cricket",
-        "Football americano",
-        "Football australiano",
-        "Pallanuoto",
-        "Ultimate frisbee"
-      ]
-    },
-    {
-      "theme": "Sport da tavolo e precisione",
-      "categories": [
-        "Bowling",
-        "Freccette",
-        "Snooker",
-        "Bocce e pétanque",
-        "Ping pong",
-        "Shuffleboard",
-        "Minigolf",
-        "Disc golf",
-        "Calcio balilla",
-        "Air hockey"
-      ]
-    },
-    {
-      "theme": "Combattimento e arti",
-      "categories": [
-        "Judo",
-        "Karate",
-        "Taekwondo",
-        "Kickboxing",
-        "MMA sportiva",
-        "Wrestling sportivo",
-        "Capoeira",
-        "Kendo",
-        "Pugilato tecnico",
-        "Allenamento marziale"
-      ]
-    },
-    {
-      "theme": "Avventure storiche",
-      "categories": [
-        "Antico Egitto",
-        "Impero romano",
-        "Grecia antica",
-        "Vichinghi",
-        "Medioevo europeo",
-        "Rinascimento",
-        "Rotte della seta",
-        "Esplorazioni polari",
-        "Archeologia",
-        "Civiltà precolombiane"
-      ]
-    },
-    {
-      "theme": "Mondi fantastici",
-      "categories": [
-        "Draghi e cavalieri",
-        "Streghe e alchimia",
-        "Fate e creature magiche",
-        "Vampiri e licantropi",
-        "Regni sottomarini fantastici",
-        "Scuole di magia",
-        "Creature leggendarie",
-        "Portali dimensionali",
-        "Eroi e superpoteri",
-        "Fiabe interattive"
-      ]
-    },
-    {
-      "theme": "Mistero e investigazione",
-      "categories": [
-        "Gialli classici",
-        "Agenti segreti",
-        "Spionaggio",
-        "Criptogrammi e codici",
-        "Indagini scientifiche",
-        "Processi e tribunali",
-        "Casi irrisolti",
-        "Furti e recuperi",
-        "Archeomisteri",
-        "Thriller psicologico"
-      ]
-    },
-    {
-      "theme": "Horror e tensione",
-      "categories": [
-        "Case infestate",
-        "Zombie e apocalisse",
-        "Mostri e creature",
-        "Horror cosmico",
-        "Laboratori segreti",
-        "Foreste oscure",
-        "Navi fantasma",
-        "Fuga notturna",
-        "Leggende urbane",
-        "Sopravvivenza estrema"
-      ]
-    },
-    {
-      "theme": "Puzzle specialistici",
-      "categories": [
-        "Puzzle tridimensionali",
-        "Tangram e incastri",
-        "Labirinti complessi",
-        "Circuiti e connessioni",
-        "Enigmi visivi",
-        "Puzzle acustici",
-        "Puzzle geometrici",
-        "Deduzione logica",
-        "Sequenze e pattern",
-        "Puzzle cooperativi"
-      ]
-    },
-    {
-      "theme": "Parole e apprendimento",
-      "categories": [
-        "Lingue straniere",
-        "Vocabolario",
-        "Grammatica e sintassi",
-        "Etimologia",
-        "Ortografia",
-        "Letteratura e libri",
-        "Geografia e mappe",
-        "Scienze naturali",
-        "Chimica e laboratorio",
-        "Fisica interattiva"
-      ]
-    },
-    {
-      "theme": "Matematica e scienza",
-      "categories": [
-        "Algebra",
-        "Geometria",
-        "Probabilità e statistica",
-        "Calcolo mentale",
-        "Astronomia educativa",
-        "Biologia",
-        "Genetica educativa",
-        "Ecologia scientifica",
-        "Elettronica di base",
-        "Metodo scientifico"
-      ]
-    },
-    {
-      "theme": "Creatività digitale",
-      "categories": [
-        "Pixel art",
-        "Illustrazione digitale",
-        "Fumetti e manga",
-        "Animazione 2D",
-        "Modellazione 3D",
-        "Fotografia creativa",
-        "Montaggio video",
-        "Produzione musicale",
-        "Composizione sonora",
-        "Scrittura creativa"
-      ]
-    },
-    {
-      "theme": "Musica e spettacolo",
-      "categories": [
-        "Pianoforte e tastiere",
-        "Chitarra e corde",
-        "Batteria e percussioni",
-        "DJ e mixing",
-        "Canto e intonazione",
-        "Danza classica",
-        "Danza moderna",
-        "Coreografia",
-        "Teatro e improvvisazione",
-        "Circo e giocoleria"
-      ]
-    },
-    {
-      "theme": "Moda e lifestyle",
-      "categories": [
-        "Sfilate e passerelle",
-        "Stilismo e sartoria",
-        "Accessori e gioielli",
-        "Make-up creativo",
-        "Acconciature",
-        "Interior fashion",
-        "Organizzazione eventi",
-        "Matrimoni e cerimonie",
-        "Collezioni vintage",
-        "Personal styling"
-      ]
-    },
-    {
-      "theme": "Casa e vita pratica",
-      "categories": [
-        "Ristrutturazione casa",
-        "Fai da te",
-        "Restauro mobili",
-        "Pulizia e organizzazione",
-        "Cura del giardino",
-        "Orto urbano",
-        "Cura delle piante",
-        "Architettura sostenibile",
-        "Domotica domestica",
-        "Gestione della casa"
-      ]
-    },
-    {
-      "theme": "Animali e natura",
-      "categories": [
-        "Cani e addestramento",
-        "Gatti e cura",
-        "Cavalli e scuderie",
-        "Uccelli e voliere",
-        "Insetti e biodiversità",
-        "Fauna selvatica",
-        "Safari fotografico",
-        "Riserve naturali",
-        "Soccorso animali",
-        "Veterinaria educativa"
-      ]
-    },
-    {
-      "theme": "Cibo e ospitalità",
-      "categories": [
-        "Pasticceria",
-        "Panificazione",
-        "Caffetteria",
-        "Street food",
-        "Cucina internazionale",
-        "Cucina vegetariana",
-        "Gestione hotel",
-        "Gestione resort",
-        "Gestione ristoranti",
-        "Critica gastronomica"
-      ]
-    },
-    {
-      "theme": "Imprese e finanza educativa",
-      "categories": [
-        "Startup e innovazione",
-        "Marketing e pubblicità",
-        "Commercio internazionale",
-        "Borsa simulata educativa",
-        "Budget personale",
-        "Contabilità di base",
-        "Negoziazione",
-        "Gestione progetti",
-        "Catene di negozi",
-        "Imprenditoria sociale"
-      ]
-    },
-    {
-      "theme": "Tecnologia e informatica",
-      "categories": [
-        "Coding per principianti",
-        "Sviluppo web",
-        "Sicurezza informatica educativa",
-        "Reti e telecomunicazioni",
-        "Intelligenza artificiale educativa",
-        "Machine learning concettuale",
-        "Database e dati",
-        "Sistemi operativi",
-        "Cloud e server",
-        "Realtà aumentata"
-      ]
-    },
-    {
-      "theme": "Robotica e ingegneria",
-      "categories": [
-        "Robot industriali",
-        "Robot domestici",
-        "Robot esploratori",
-        "Meccatronica",
-        "Ingegneria aerospaziale",
-        "Ingegneria navale",
-        "Ingegneria civile",
-        "Circuiti elettronici",
-        "Energia rinnovabile",
-        "Invenzioni e prototipi"
-      ]
-    },
-    {
-      "theme": "Viaggi e culture",
-      "categories": [
-        "Viaggi in Europa",
-        "Viaggi in Asia",
-        "Viaggi in Africa",
-        "Viaggi nelle Americhe",
-        "Viaggi in Oceania",
-        "Culture del mondo",
-        "Monumenti e patrimoni",
-        "Lingue e tradizioni",
-        "Treni panoramici",
-        "Itinerari e mappe"
-      ]
-    },
-    {
-      "theme": "Comunità e relazioni",
-      "categories": [
-        "Amicizia e collaborazione",
-        "Organizzazione di comunità",
-        "Volontariato",
-        "Eventi di quartiere",
-        "Festival internazionali",
-        "Giochi di conoscenza",
-        "Sfide tra famiglie",
-        "Cooperazione scolastica",
-        "Club e associazioni",
-        "Costruzione di comunità"
-      ]
-    },
-    {
-      "theme": "Benessere e movimento",
-      "categories": [
-        "Yoga e flessibilità",
-        "Pilates",
-        "Meditazione guidata",
-        "Respirazione e concentrazione",
-        "Allenamento funzionale",
-        "Danza fitness",
-        "Percorsi a ostacoli",
-        "Orientamento e trekking",
-        "Camminata sportiva",
-        "Abitudini salutari"
-      ]
-    },
-    {
-      "theme": "Professioni e servizi",
-      "categories": [
-        "Vigili del fuoco",
-        "Polizia e sicurezza pubblica",
-        "Ambulanze e primo soccorso",
-        "Medici e ospedali",
-        "Ricerca e soccorso",
-        "Gestione emergenze",
-        "Scuola e insegnamento",
-        "Musei e curatela",
-        "Biblioteche e archivi",
-        "Giornalismo e media"
-      ]
-    },
-    {
-      "theme": "Sport olimpici e atletica",
-      "categories": [
-        "Pentathlon moderno",
-        "Decathlon",
-        "Salto con l'asta",
-        "Salto in alto",
-        "Salto in lungo",
-        "Lancio del disco",
-        "Lancio del giavellotto",
-        "Lancio del martello",
-        "Marcia atletica",
-        "Staffette e velocità"
-      ]
-    },
-    {
-      "theme": "Sport con racchetta",
-      "categories": [
-        "Badminton",
-        "Squash",
-        "Padel",
-        "Racquetball",
-        "Tennis da tavolo avanzato",
-        "Tennis su erba",
-        "Tennis su terra rossa",
-        "Doppio e tornei",
-        "Allenamento al servizio",
-        "Strategie di racchetta"
-      ]
-    },
-    {
-      "theme": "Sport acquatici",
-      "categories": [
-        "Nuoto sincronizzato",
-        "Nuoto in acque libere",
-        "Pallanuoto tattica",
-        "Tuffi olimpici",
-        "Nuoto di fondo",
-        "Vela da regata",
-        "Windsurf",
-        "Kitesurf",
-        "Immersioni tecniche",
-        "Apnea sportiva"
-      ]
-    },
-    {
-      "theme": "Sport invernali",
-      "categories": [
-        "Sci alpino",
-        "Sci di fondo",
-        "Biathlon",
-        "Combinata nordica",
-        "Salto con gli sci",
-        "Bob e skeleton",
-        "Slittino",
-        "Curling",
-        "Pattinaggio artistico",
-        "Pattinaggio di velocità"
-      ]
-    },
-    {
-      "theme": "Sport da combattimento",
-      "categories": [
-        "Judo olimpico",
-        "Lotta greco-romana",
-        "Lotta libera",
-        "Scherma olimpica",
-        "Karate kata",
-        "Karate kumite",
-        "Taekwondo forme",
-        "Grappling sportivo",
-        "Difesa personale educativa",
-        "Preparazione atletica da ring"
-      ]
-    },
-    {
-      "theme": "Sport motoristici",
-      "categories": [
-        "Formula monoposto",
-        "Endurance automobilistica",
-        "Rally raid",
-        "Rallycross",
-        "Drifting",
-        "Motocross",
-        "Supercross",
-        "Trial motociclistico",
-        "Kart endurance",
-        "Simulazione pit stop"
-      ]
-    },
-    {
-      "theme": "Trasporti e guida",
-      "categories": [
-        "Guida autobus urbani",
-        "Guida pullman turistici",
-        "Guida tram",
-        "Guida metropolitana",
-        "Guida locomotori merci",
-        "Guida treni ad alta velocità",
-        "Guida traghetti",
-        "Guida navi cargo",
-        "Guida mezzi antincendio",
-        "Scuola guida simulata"
-      ]
-    },
-    {
-      "theme": "Aviazione specializzata",
-      "categories": [
-        "Elicotteri civili",
-        "Elicotteri antincendio",
-        "Voli cargo",
-        "Voli sanitari",
-        "Alianti e volo a vela",
-        "Aerei storici",
-        "Idrovolanti",
-        "Aeromodellismo",
-        "Simulatore torre di controllo",
-        "Manutenzione aeronautica"
-      ]
-    },
-    {
-      "theme": "Animali e allevamento",
-      "categories": [
-        "Allevamento cavalli",
-        "Cura dei puledri",
-        "Ippica e trotto",
-        "Ippica e galoppo",
-        "Salto ostacoli equestre",
-        "Dressage",
-        "Pony club",
-        "Allevamento cani",
-        "Allevamento ovini",
-        "Apicoltura e apiari"
-      ]
-    },
-    {
-      "theme": "Animali e fauna",
-      "categories": [
-        "Clinica veterinaria",
-        "Riabilitazione animali",
-        "Canili e rifugi",
-        "Centri recupero fauna",
-        "Ornitologia",
-        "Osservazione mammiferi",
-        "Rettili e terrari",
-        "Anfibi e habitat",
-        "Insetti impollinatori",
-        "Fotografia naturalistica"
-      ]
-    },
-    {
-      "theme": "Pesca e ambiente",
-      "categories": [
-        "Pesca a mosca",
-        "Pesca in mare dalla barca",
-        "Pesca dalla riva",
-        "Pesca al carp fishing",
-        "Pesca al spinning",
-        "Gestione laghetti di pesca",
-        "Allevamento ittico",
-        "Biologia dei fiumi",
-        "Conservazione delle coste",
-        "Ecologia delle zone umide"
-      ]
-    },
-    {
-      "theme": "Simulazione d'impresa",
-      "categories": [
-        "Gestione pizzeria",
-        "Gestione bar",
-        "Gestione pasticceria",
-        "Gestione gelateria",
-        "Gestione panificio",
-        "Gestione supermercato",
-        "Gestione centro commerciale",
-        "Gestione negozio di abbigliamento",
-        "Gestione libreria",
-        "Gestione officina"
-      ]
-    },
-    {
-      "theme": "Ospitalità e tempo libero",
-      "categories": [
-        "Gestione stabilimento balneare",
-        "Gestione piscina pubblica",
-        "Gestione parco acquatico",
-        "Gestione campeggio",
-        "Gestione villaggio turistico",
-        "Gestione agriturismo",
-        "Gestione cinema",
-        "Gestione teatro",
-        "Gestione parco divertimenti",
-        "Gestione sala giochi"
-      ]
-    },
-    {
-      "theme": "Cucina e alimentazione",
-      "categories": [
-        "Ricette regionali italiane",
-        "Cucina asiatica",
-        "Cucina mediterranea",
-        "Cucina vegana",
-        "Cucina senza glutine",
-        "Pianificazione pasti",
-        "Tecniche di pasticceria",
-        "Decorazione torte",
-        "Caffè e latte art",
-        "Sicurezza alimentare"
-      ]
-    },
-    {
-      "theme": "Salute e fitness",
-      "categories": [
-        "Allenamento in palestra",
-        "Sollevamento pesi tecnico",
-        "Ginnastica posturale",
-        "Mobilità articolare",
-        "Preparazione per gare",
-        "Allenamento a corpo libero",
-        "Corsa su tapis roulant",
-        "Ciclismo indoor",
-        "Nutrizione educativa",
-        "Primo soccorso interattivo"
-      ]
-    },
-    {
-      "theme": "Bellezza e cura personale",
-      "categories": [
-        "Trucco professionale",
-        "Skincare educativa",
-        "Nail art",
-        "Acconciatura professionale",
-        "Barber shop",
-        "Profumeria e fragranze",
-        "Consulenza d'immagine",
-        "Moda sostenibile",
-        "Design di gioielli",
-        "Gestione centro estetico"
-      ]
-    },
-    {
-      "theme": "Bambini e famiglia",
-      "categories": [
-        "Giochi prescolari",
-        "Prime parole e lettura",
-        "Numeri per bambini",
-        "Colori e forme",
-        "Puzzle per famiglie",
-        "Storie interattive per bambini",
-        "Scienza per bambini",
-        "Musica per bambini",
-        "Creatività e lavoretti",
-        "Giochi cooperativi genitori e figli"
-      ]
-    },
-    {
-      "theme": "Libri e conoscenza",
-      "categories": [
-        "Biblioteca interattiva",
-        "Club del libro",
-        "Quiz letterari",
-        "Classici della letteratura",
-        "Fumetti e graphic novel",
-        "Audiolibri e narrazione",
-        "Enciclopedie interattive",
-        "Atlanti e geografia",
-        "Storia dell'arte",
-        "Filosofia per tutti"
-      ]
-    },
-    {
-      "theme": "Musica e media",
-      "categories": [
-        "Riconoscimento musicale educativo",
-        "Storia della musica",
-        "Composizione per principianti",
-        "Coro e armonia",
-        "Strumenti a fiato",
-        "Strumenti ad arco",
-        "Produzione podcast",
-        "Radio e conduzione",
-        "Video musicali",
-        "Editing audio"
-      ]
-    },
-    {
-      "theme": "Scienza e tecnologia",
-      "categories": [
-        "Esperimenti di fisica",
-        "Laboratorio di chimica sicuro",
-        "Robotica educativa",
-        "Elettronica creativa",
-        "Programmazione per ragazzi",
-        "Intelligenza artificiale creativa",
-        "Cybersecurity consapevole",
-        "Esplorazione oceanografica",
-        "Meteorologia",
-        "Energie pulite"
-      ]
-    },
-    {
-      "theme": "Gestione di servizi e strutture",
-      "categories": [
-        "Gestione aeroporto regionale",
-        "Gestione stazione ferroviaria",
-        "Gestione porto turistico",
-        "Gestione centro sportivo",
-        "Gestione maneggio equestre"
-      ]
-    }
-  ],
-  "note": "10.000 concept catalogati in 100 categorie, 100 per categoria. Sono idee catalogate, non giochi già sviluppati, giocabili o testati.",
-  "category_count": 600,
-  "launch_catalog_titles": 7000,
-  "internationalization": {
-    "language_tag_standard": "BCP-47",
-    "translation_policy": "Human-reviewed translations; locale fallback to English then source language",
-    "initial_ui_locales": [
-      "it",
-      "en",
-      "es",
-      "fr",
-      "de",
-      "pt",
-      "ar",
-      "zh-Hans",
-      "ja",
-      "hi"
-    ],
-    "direction_aware": true,
-    "additional_locales": "Expandable language registry; do not claim every language translated until reviewed"
-  },
-  "currency": {
-    "standard": "ISO-4217",
-    "selection": "User-selectable currency code",
-    "formatting": "Intl.NumberFormat with selected locale and currency",
-    "exchange_rates": "Must be supplied by a verified current-rate provider; no hardcoded conversion rates"
-  }
+  "notes": [
+    "Il catalogo contiene concept, non giochi completi o giocabili.",
+    "Conteggiare come pronti al lancio soltanto giochi con build funzionante, test e QA superati.",
+    "games/catalog-1000.json è un archivio legacy e non fa parte del conteggio ufficiale."
+  ]
 }
