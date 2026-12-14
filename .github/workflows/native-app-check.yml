@@ -1,12 +1,12 @@
 name: CASHUP native app validation
 
 concurrency:
-  group: cashup-validation-${{ github.ref }}
+  group: cashup-native-${{ github.event_name }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 on:
   push:
-    branches: [main, cashup-native-steps, fix/android-embedded-js-bundle, feature/cashup-200k-games-200-launch]
+    branches: [main, cashup-native-steps, fix/android-embedded-js-bundle]
   pull_request:
     branches: [main]
     paths:
@@ -16,6 +16,7 @@ on:
       - "package.json"
       - "index.html"
       - "NATIVE_STEPS.md"
+      - "plugins/**"
       - "games/**"
       - "scripts/**"
       - "sw.js"
