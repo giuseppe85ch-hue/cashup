@@ -49,7 +49,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
 
     if (!registered) {
       // A fresh user-initiated start establishes a new baseline; a system START_STICKY restart keeps it.
-      if (intent != null) {
+      if (intent != null && !preferences.getBoolean("tracking_active", false)) {
         preferences.edit()
           .putLong("last_raw_total", -1L)
           .putLong("last_elapsed_ns", -1L)
