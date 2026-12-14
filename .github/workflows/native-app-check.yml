@@ -69,6 +69,28 @@ jobs:
         run: npx expo install babel-preset-expo
       - name: Generate Android native project
         run: npx expo prebuild --platform android --non-interactive
+      - name: Use the preinstalled JDK without the Foojay resolver plugin
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+
+          settings = Path("android/settings.gradle")
+          content = settings.read_text()
+          plugin = 'id("org.gradle.toolchains.foojay-resolver-convention") version "0.5.0"'
+          count = content.count(plugin)
+          if count == 0:
+              print("Foojay resolver plugin is absent; no patch needed.")
+              sys.exit(0)
+          if count != 1:
+              raise SystemExit(f"Expected one Foojay resolver declaration, found {count}.")
+          content = content.replace(
+              plugin,
+              "// Foojay resolver disabled in CI: Java 17 is provisioned by setup-java."
+          )
+          settings.write_text(content)
+          print("Disabled the optional Foojay resolver; CI uses its provisioned Java 17.")
+          PY
       - name: Export standalone Android JavaScript bundle
         run: |
           mkdir -p android/app/src/main/assets
