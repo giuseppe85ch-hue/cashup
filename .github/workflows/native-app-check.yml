@@ -38,7 +38,9 @@ jobs:
       - name: Check native step-counter config plugin syntax
         run: node --check plugins/withCashupStepCounter.js
       - name: Check mini-game JavaScript syntax
-        run: node --check games/arcade.js
+        run: |
+          node --check games/arcade.js
+          node --check games/extra-arcade.js
       - name: Check cloud progress module syntax
         run: node --input-type=module --check < games/cloud-progress.js
       - name: Check Expo dependency compatibility
