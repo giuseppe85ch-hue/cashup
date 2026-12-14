@@ -12,7 +12,7 @@ The app does not run its own motion-sensor algorithm. The phone OS / Health Conn
 
 ## Important limitations before release
 
-- The native integration is merged into `main`. The Android debug APK has been built successfully in GitHub Actions and is available as the `cashup-android-debug` artifact (workflow run 44531101728). It has not yet been installed or tested on a physical phone.
+- The earlier WebView/HealthKit bridge baseline is present in `main`; the new direct Android `TYPE_STEP_COUNTER` module and config plugin are currently only on the feature branch. This new hardware module has not yet completed a clean Android release build or a physical-phone test. A previous debug APK for the older Health Connect integration exists as artifact `cashup-android-debug` (workflow run 44531101728), but it does not contain this new hardware implementation.
 - HealthKit requires the HealthKit capability enabled for the final iOS App ID and user permission.
 - Health Connect requires a supported Android device and user permission. Play Console requires a Health Connect declaration and a privacy policy before production release.
 - The package identifier `com.cashup.mobile` is provisional. Confirm the final application identifier before publishing; changing it after store publication is not straightforward.
