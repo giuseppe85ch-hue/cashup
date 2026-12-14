@@ -40,12 +40,12 @@
     },
     {
       "path": "games/catalog-8001-9000.json",
-      "ids": "8001–9000",
+      "ids": "CU-8001–CU-9000",
       "count": 1000
     },
     {
       "path": "games/catalog-9001-10000.json",
-      "ids": "9001–10000",
+      "ids": "CU-9001–CU-10000",
       "count": 1000
     },
     {
