@@ -1,12 +1,12 @@
 {
   "project": "CASHUP",
   "catalog_version": 8,
-  "status": "600_categories_7000_catalog_titles",
+  "status": "600_categories_20000_catalog_concepts",
   "generated_on": "2026-11-19",
   "category_count": 600,
   "target_concepts": 60000,
   "target_per_category": 100,
-  "currently_authored_concepts": 10000,
+  "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
   "additional_categories_planned": 500,
   "id_scheme": {
@@ -4957,14 +4957,15 @@
     ]
   },
   "note": "Le prime 100 categorie hanno concept già catalogati. Le categorie 101–600 sono pianificate e saranno popolate, localizzate e validate progressivamente.",
-  "launch_target_titles": 7000,
+  "launch_target_titles": 20000,
   "notes": [
-    "Obiettivo aggiornato: 600 categorie e 7.000 titoli nel catalogo CASHUP GAMES (4.000 precedenti + 3.000 aggiuntivi).",
-    "I titoli catalogati sono concept: non equivalgono a giochi già sviluppati, giocabili o testati.",
-    "Le categorie 101–600 sono pianificate; la disponibilità di titoli giocabili dipende da sviluppo e collaudo.",
+    "Obiettivo catalogo aggiornato: 20.000 concept in 600 categorie; obiettivo progressivo di catalogo fino a 60.000 concept.",
+    "I 20.000 titoli catalogati sono concept: non equivalgono a giochi già sviluppati, giocabili o testati.",
+    "Obiettivo separato al lancio: almeno 1.000 giochi completi, giocabili e collaudati; non dichiararli pronti finché non superano QA.",
+    "Le categorie 1–100 hanno concept già catalogati; le categorie 101–600 sono pianificate e saranno popolate, localizzate e validate progressivamente.",
     "Il prodotto è predisposto per la localizzazione internazionale; le traduzioni devono essere completate e verificate lingua per lingua.",
     "Valute e formati locali devono usare codici ISO 4217 e formattazione locale; i cambi richiedono una fonte aggiornata.",
-    "Contenuti editoriali e multimediali richiedono diritti e licenze verificati.",
-    "La pagina CASHUP GAMES carica i primi 7.000 titoli catalogati; le schede planned non sono giochi pubblicati."
-  ]
+    "Contenuti editoriali e multimediali richiedono diritti e licenze verificati."
+  ],
+  "launch_target_playable_games": 1000
 }
