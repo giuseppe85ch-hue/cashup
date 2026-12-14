@@ -83,7 +83,12 @@ class CashupStepCounterService : Service(), SensorEventListener {
       PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
-    val notification = Notification.Builder(this, CHANNEL_ID)
+    val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      Notification.Builder(this, CHANNEL_ID)
+    } else {
+      Notification.Builder(this)
+    }
+    val notification = builder
       .setSmallIcon(android.R.drawable.ic_menu_directions)
       .setContentTitle("CASHUP Steps attivo")
       .setContentText("Conteggio passi in background. Tocca Ferma per interrompere.")
