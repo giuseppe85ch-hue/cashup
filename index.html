@@ -592,9 +592,11 @@ if ("serviceWorker" in navigator) {
    sources.forEach(source=>{
     const card=document.createElement('div');card.className='card';
     const name=document.createElement('strong');name.textContent=source.sourceName||source.sourceId||'Origine non indicata';
+    const origin=document.createElement('p');origin.className='muted';
+    origin.textContent='Identificativo origine: '+String(source.sourceId||'non disponibile');
     const detail=document.createElement('p');detail.className='muted';
     detail.textContent=String(source.samples||0)+' registrazioni · somma campioni: '+Math.round(Number(source.steps)||0).toLocaleString('it-IT')+' passi';
-    card.append(name,detail);diagnosticsList.append(card);
+    card.append(name,origin,detail);diagnosticsList.append(card);
    });
    diagnosticsStatus.textContent='Trovate '+sources.length+' origini dati. Confronta le origini prima e dopo una prova: la somma dei campioni può includere registrazioni sovrapposte e NON è il conteggio ufficiale.';
   }catch(e){
