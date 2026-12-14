@@ -212,7 +212,6 @@ export default function App() {
         unit: HealthKit.Unit.count,
         from: start,
         to: now,
-        limit: 5000,
         ascending: true
       });
       const grouped = new Map();
