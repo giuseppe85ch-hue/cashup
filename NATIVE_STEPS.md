@@ -12,7 +12,7 @@
 ## Conteggio e protezioni
 
 - Il primo evento hardware stabilisce il valore di partenza: il conteggio CASHUP inizia dalla prima attivazione del sensore e **non recupera i passi fatti prima dell'attivazione nella stessa giornata**.
-- Il totale giornaliero e l'ultimo valore del sensore sono conservati localmente; il conteggio viene aggiornato usando la differenza tra letture e il timestamp monotono del sensore.
+- Il totale giornaliero e l'ultimo valore del sensore sono conservati localmente; il conteggio viene aggiornato usando la differenza tra letture e il timestamp monotono del sensore. Una semplice richiesta di aggiornamento dalla schermata non azzera la base mentre il servizio è già attivo.
 - Il contatore viene azzerato al cambio del giorno locale. Il reset del contatore hardware dopo un riavvio è gestito come nuova base, con controllo di plausibilità.
 - Il servizio usa `START_STICKY` per richiedere il riavvio da parte di Android se il processo viene terminato dal sistema. **Non** è stato aggiunto un avvio automatico dopo il riavvio del telefono; un force-stop interrompe il servizio. Le politiche energetiche Xiaomi possono comunque limitarne la continuità.
 - L'utente può fermare il servizio dalla notifica persistente o dalla pagina CASHUP Steps. Quando lo ferma, CASHUP azzera la base del sensore: i passi compiuti mentre il conteggio è fermo non vengono recuperati alla riattivazione.
