@@ -1,84 +1,127 @@
 /**
- * CASHUP Procedural Game Catalogue
- *
- * Deterministic catalogue paging for large-scale original game variants.
- * A generated entry is a configured variant of a reusable game family, NOT
- * a separately authored, art-complete, QA-approved commercial game.
+ * CASHUP procedural game-variant catalogue.
+ * Entries are deterministic configurations, not individually authored,
+ * art-complete, playable, or QA-certified games.
  */
 const FAMILIES = [
-  { id: "logic-grid", category: "puzzle", mechanics: ["deduction", "pattern", "sequence"], modes: ["solo", "timed", "daily"], input: "tap" },
-  { id: "word-forge", category: "words", mechanics: ["anagram", "word-chain", "vocabulary"], modes: ["solo", "duel", "daily"], input: "keyboard" },
-  { id: "number-lab", category: "math", mechanics: ["arithmetic", "equations", "estimation"], modes: ["solo", "timed", "streak"], input: "tap" },
-  { id: "memory-orbit", category: "memory", mechanics: ["sequence-recall", "matching", "spatial-recall"], modes: ["solo", "timed", "daily"], input: "tap" },
-  { id: "strategy-arena", category: "strategy", mechanics: ["resource-control", "territory", "planning"], modes: ["solo", "duel", "tournament"], input: "tap" },
-  { id: "card-table", category: "cards", mechanics: ["draft", "trick-taking", "set-collection"], modes: ["solo", "duel", "multiplayer"], input: "tap" },
-  { id: "racing-lab", category: "racing", mechanics: ["time-trial", "lane-control", "checkpoint"], modes: ["solo", "ghost", "tournament"], input: "touch" },
-  { id: "fishing-quest", category: "fishing", mechanics: ["casting", "timing", "collection"], modes: ["solo", "season", "challenge"], input: "touch" },
-  { id: "sport-season", category: "sports", mechanics: ["precision", "reaction", "career-progression"], modes: ["solo", "duel", "season"], input: "touch" },
-  { id: "builder-sim", category: "simulation", mechanics: ["resource-loop", "construction", "optimization"], modes: ["solo", "scenario", "sandbox"], input: "tap" },
-  { id: "quiz-world", category: "trivia", mechanics: ["multiple-choice", "true-false", "rapid-fire"], modes: ["solo", "duel", "team"], input: "tap" },
-  { id: "rhythm-pulse", category: "music", mechanics: ["beat-match", "sequence", "timing"], modes: ["solo", "score-attack", "duel"], input: "touch" }
+  { id: "logic-grid", category: "puzzle", mechanics: "deduction,pattern,sequence".split(","), modes: "solo,timed,daily".split(","), input: "tap" },
+  { id: "word-forge", category: "words", mechanics: "anagram,word-chain,vocabulary".split(","), modes: "solo,duel,daily".split(","), input: "keyboard" },
+  { id: "number-lab", category: "math", mechanics: "arithmetic,equations,estimation".split(","), modes: "solo,timed,streak".split(","), input: "tap" },
+  { id: "memory-orbit", category: "memory", mechanics: "sequence-recall,matching,spatial-recall".split(","), modes: "solo,timed,daily".split(","), input: "tap" },
+  { id: "strategy-arena", category: "strategy", mechanics: "resource-control,territory,planning".split(","), modes: "solo,duel,tournament".split(","), input: "tap" },
+  { id: "card-table", category: "cards", mechanics: "draft,trick-taking,set-collection".split(","), modes: "solo,duel,multiplayer".split(","), input: "tap" },
+  { id: "racing-lab", category: "racing", mechanics: "time-trial,lane-control,checkpoint".split(","), modes: "solo,ghost,tournament".split(","), input: "touch" },
+  { id: "fishing-quest", category: "fishing", mechanics: "casting,timing,collection".split(","), modes: "solo,season,challenge".split(","), input: "touch" },
+  { id: "sport-season", category: "sports", mechanics: "precision,reaction,career-progression".split(","), modes: "solo,duel,season".split(","), input: "touch" },
+  { id: "builder-sim", category: "simulation", mechanics: "resource-loop,construction,optimization".split(","), modes: "solo,scenario,sandbox".split(","), input: "tap" },
+  { id: "quiz-world", category: "trivia", mechanics: "multiple-choice,true-false,rapid-fire".split(","), modes: "solo,duel,team".split(","), input: "tap" },
+  { id: "rhythm-pulse", category: "music", mechanics: "beat-match,sequence,timing".split(","), modes: "solo,score-attack,duel".split(","), input: "touch" },
+  { id: "chess-frontier", category: "board-games", mechanics: "opening,tactics,endgame".split(","), modes: "solo,duel,tournament".split(","), input: "tap" },
+  { id: "checkers-clash", category: "board-games", mechanics: "capture,kinging,positioning".split(","), modes: "solo,duel,tournament".split(","), input: "tap" },
+  { id: "mahjong-garden", category: "tiles", mechanics: "matching,sets,sequence".split(","), modes: "solo,daily,challenge".split(","), input: "tap" },
+  { id: "domino-district", category: "tiles", mechanics: "placement,blocking,scoring".split(","), modes: "solo,duel,team".split(","), input: "tap" },
+  { id: "sudoku-studio", category: "number-puzzles", mechanics: "constraint-solving,candidate-elimination".split(","), modes: "solo,timed,daily".split(","), input: "tap" },
+  { id: "nonogram-world", category: "picture-puzzles", mechanics: "row-column-logic,pixel-reveal".split(","), modes: "solo,daily,marathon".split(","), input: "tap" },
+  { id: "escape-vault", category: "adventure", mechanics: "clue-hunt,inventory,puzzle-chain".split(","), modes: "solo,co-op,episode".split(","), input: "tap" },
+  { id: "detective-files", category: "mystery", mechanics: "evidence-linking,deduction,interrogation".split(","), modes: "solo,episode,challenge".split(","), input: "tap" },
+  { id: "tower-defense", category: "strategy", mechanics: "path-planning,tower-upgrade,waves".split(","), modes: "solo,endless,challenge".split(","), input: "touch" },
+  { id: "kingdom-builder", category: "strategy", mechanics: "city-planning,economy,diplomacy".split(","), modes: "solo,campaign,sandbox".split(","), input: "tap" },
+  { id: "farm-life", category: "life-sim", mechanics: "planting,crafting,trade".split(","), modes: "solo,season,sandbox".split(","), input: "tap" },
+  { id: "restaurant-rush", category: "time-management", mechanics: "order-queue,preparation,service".split(","), modes: "solo,career,time-attack".split(","), input: "touch" },
+  { id: "airport-control", category: "management", mechanics: "routing,scheduling,capacity".split(","), modes: "solo,scenario,endless".split(","), input: "tap" },
+  { id: "train-network", category: "transport-sim", mechanics: "route-design,logistics,signals".split(","), modes: "solo,campaign,sandbox".split(","), input: "tap" },
+  { id: "truck-haul", category: "driving", mechanics: "delivery,parking,fuel-planning".split(","), modes: "solo,career,time-trial".split(","), input: "touch" },
+  { id: "motorcycle-trials", category: "motorsport", mechanics: "balance,stunts,terrain".split(","), modes: "solo,ghost,tournament".split(","), input: "touch" },
+  { id: "rally-raid", category: "motorsport", mechanics: "navigation,terrain,vehicle-setup".split(","), modes: "solo,stage,campaign".split(","), input: "touch" },
+  { id: "offroad-expedition", category: "driving", mechanics: "traction,recovery,route-choice".split(","), modes: "solo,expedition,challenge".split(","), input: "touch" },
+  { id: "sailing-regatta", category: "nautical", mechanics: "wind-reading,tacking,buoy-rounding".split(","), modes: "solo,duel,season".split(","), input: "touch" },
+  { id: "subsea-explorer", category: "exploration", mechanics: "sonar,resource-scan,ecosystem-discovery".split(","), modes: "solo,mission,sandbox".split(","), input: "touch" },
+  { id: "wildlife-reserve", category: "nature-sim", mechanics: "habitat-balance,photography,conservation".split(","), modes: "solo,scenario,sandbox".split(","), input: "tap" },
+  { id: "horse-championship", category: "equestrian", mechanics: "rhythm,jumping,course-planning".split(","), modes: "solo,career,tournament".split(","), input: "touch" },
+  { id: "winter-summit", category: "winter-sports", mechanics: "carving,jump-timing,line-choice".split(","), modes: "solo,ghost,season".split(","), input: "touch" },
+  { id: "football-manager", category: "sports-management", mechanics: "tactics,transfers,training".split(","), modes: "solo,season,career".split(","), input: "tap" },
+  { id: "basketball-court", category: "sports", mechanics: "aim,timing,team-play".split(","), modes: "solo,duel,tournament".split(","), input: "touch" },
+  { id: "tennis-tour", category: "sports", mechanics: "serve,positioning,rally".split(","), modes: "solo,duel,career".split(","), input: "touch" },
+  { id: "cycling-peloton", category: "sports", mechanics: "pacing,drafting,sprint".split(","), modes: "solo,stage,season".split(","), input: "touch" },
+  { id: "martial-arts-dojo", category: "fighting", mechanics: "stance,combo,defense".split(","), modes: "solo,duel,tournament".split(","), input: "touch" },
+  { id: "dance-studio", category: "rhythm", mechanics: "choreography,beat-match,combo".split(","), modes: "solo,score-attack,duel".split(","), input: "touch" },
+  { id: "music-composer", category: "creative", mechanics: "melody,arrangement,harmony".split(","), modes: "solo,challenge,studio".split(","), input: "tap" },
+  { id: "fashion-house", category: "creative-sim", mechanics: "design,styling,trend-match".split(","), modes: "solo,career,challenge".split(","), input: "tap" },
+  { id: "interior-architect", category: "creative-sim", mechanics: "layout,color,harmony".split(","), modes: "solo,project,sandbox".split(","), input: "tap" },
+  { id: "robotics-lab", category: "engineering", mechanics: "assembly,circuit-logic,automation".split(","), modes: "solo,mission,sandbox".split(","), input: "tap" },
+  { id: "space-colony", category: "sci-fi-sim", mechanics: "life-support,resource-balancing,research".split(","), modes: "solo,campaign,sandbox".split(","), input: "tap" },
+  { id: "planet-defender", category: "arcade", mechanics: "aim,dodge,wave-survival".split(","), modes: "solo,endless,boss-rush".split(","), input: "touch" },
+  { id: "side-scroller", category: "platformer", mechanics: "jump,timing,collectibles".split(","), modes: "solo,speedrun,challenge".split(","), input: "touch" },
+  { id: "roguelite-depths", category: "adventure", mechanics: "procedural-levels,build-choice,permadeath".split(","), modes: "solo,run,daily".split(","), input: "touch" },
+  { id: "zombie-survival", category: "survival", mechanics: "scavenge,craft,defend".split(","), modes: "solo,co-op,waves".split(","), input: "touch" },
+  { id: "monster-tamer", category: "collection-rpg", mechanics: "capture,team-build,battle".split(","), modes: "solo,league,adventure".split(","), input: "tap" },
+  { id: "fantasy-quest", category: "role-playing", mechanics: "character-build,questing,turn-combat".split(","), modes: "solo,campaign,co-op".split(","), input: "tap" },
+  { id: "card-battler", category: "cards", mechanics: "deck-build,synergy,turn-combat".split(","), modes: "solo,duel,league".split(","), input: "tap" },
+  { id: "social-deduction", category: "social", mechanics: "hidden-role,discussion,voting".split(","), modes: "party,team,ranked".split(","), input: "tap" },
+  { id: "party-chaos", category: "party", mechanics: "reaction,mini-game,team-score".split(","), modes: "party,duel,tournament".split(","), input: "touch" },
+  { id: "co-op-rescue", category: "cooperative", mechanics: "role-coordination,route-planning,rescue".split(","), modes: "solo,co-op,mission".split(","), input: "touch" },
+  { id: "language-quest", category: "education", mechanics: "listening,vocabulary,translation".split(","), modes: "solo,daily,streak".split(","), input: "tap" },
+  { id: "science-lab", category: "education", mechanics: "experiment,hypothesis,measurement".split(","), modes: "solo,scenario,challenge".split(","), input: "tap" },
+  { id: "geography-globe", category: "trivia", mechanics: "map-location,flag-match,capital-quiz".split(","), modes: "solo,duel,daily".split(","), input: "tap" },
+  { id: "history-chronicle", category: "trivia", mechanics: "timeline,cause-effect,artifact-match".split(","), modes: "solo,episode,duel".split(","), input: "tap" },
+  { id: "coding-puzzle", category: "education", mechanics: "sequence,debugging,algorithm-design".split(","), modes: "solo,level,daily".split(","), input: "tap" },
+  { id: "business-tycoon", category: "economy-sim", mechanics: "pricing,inventory,investment".split(","), modes: "solo,campaign,sandbox".split(","), input: "tap" },
+  { id: "stock-market-sim", category: "finance-sim", mechanics: "portfolio-risk,market-events,allocation".split(","), modes: "solo,scenario,challenge".split(","), input: "tap" },
+  { id: "pet-care", category: "life-sim", mechanics: "feeding,training,habitat-care".split(","), modes: "solo,season,challenge".split(","), input: "tap" },
+  { id: "beauty-studio", category: "creative-sim", mechanics: "color-match,style-design,client-brief".split(","), modes: "solo,career,challenge".split(","), input: "tap" },
+  { id: "photo-safari", category: "photography", mechanics: "framing,focus,subject-tracking".split(","), modes: "solo,expedition,challenge".split(","), input: "touch" },
+  { id: "cooking-lab", category: "cooking", mechanics: "recipe-sequence,heat-control,ingredient-match".split(","), modes: "solo,career,time-attack".split(","), input: "touch" },
+  { id: "fishing-angler-pro", category: "fishing", mechanics: "lure-selection,weather-reading,fight-control".split(","), modes: "solo,career,tournament".split(","), input: "touch" },
+  { id: "golf-links", category: "sports", mechanics: "club-selection,wind-reading,putting".split(","), modes: "solo,duel,season".split(","), input: "touch" },
+  { id: "pool-hall", category: "cue-sports", mechanics: "angle,spin,positioning".split(","), modes: "solo,duel,league".split(","), input: "touch" },
+  { id: "bowling-tour", category: "sports", mechanics: "aim,spin,timing".split(","), modes: "solo,duel,tournament".split(","), input: "touch" },
+  { id: "ski-resort-manager", category: "management", mechanics: "lift-capacity,slope-grooming,guest-flow".split(","), modes: "solo,season,sandbox".split(","), input: "tap" },
+  { id: "construction-crew", category: "simulation", mechanics: "vehicle-control,site-planning,resource-delivery".split(","), modes: "solo,contract,sandbox".split(","), input: "touch" },
+  { id: "delivery-network", category: "logistics", mechanics: "route-optimization,dispatch,capacity".split(","), modes: "solo,scenario,endless".split(","), input: "tap" },
+  { id: "eco-city", category: "city-builder", mechanics: "pollution-control,energy-grid,zoning".split(","), modes: "solo,campaign,sandbox".split(","), input: "tap" },
+  { id: "mystery-museum", category: "adventure", mechanics: "artifact-search,logic-locks,story-branch".split(","), modes: "solo,episode,daily".split(","), input: "tap" },
+  { id: "arcade-survival", category: "arcade", mechanics: "dodge,upgrade,wave-patterns".split(","), modes: "solo,endless,boss-rush".split(","), input: "touch" },
+  { id: "precision-aim", category: "skill", mechanics: "target-tracking,reaction,accuracy".split(","), modes: "solo,time-attack,duel".split(","), input: "touch" },
+  { id: "balance-works", category: "physics-puzzle", mechanics: "gravity,weight-distribution,stability".split(","), modes: "solo,level,daily".split(","), input: "touch" },
+  { id: "water-park", category: "management", mechanics: "guest-flow,ride-design,safety".split(","), modes: "solo,career,sandbox".split(","), input: "tap" },
+  { id: "theme-park", category: "management", mechanics: "attraction-layout,queue-design,economy".split(","), modes: "solo,campaign,sandbox".split(","), input: "tap" },
+  { id: "space-racing", category: "racing", mechanics: "orbital-lines,boost-management,obstacles".split(","), modes: "solo,ghost,tournament".split(","), input: "touch" },
+  { id: "drone-pilot", category: "simulation", mechanics: "flight-control,precision-landing,obstacle-course".split(","), modes: "solo,mission,time-trial".split(","), input: "touch" },
+  { id: "scooter-city", category: "mobility", mechanics: "traffic-awareness,route-choice,parking".split(","), modes: "solo,challenge,career".split(","), input: "touch" },
+  { id: "ice-hockey", category: "sports", mechanics: "passing,shooting,positioning".split(","), modes: "solo,duel,season".split(","), input: "touch" },
+  { id: "volleyball-arena", category: "sports", mechanics: "serve,block,team-rotation".split(","), modes: "solo,duel,tournament".split(","), input: "touch" },
+  { id: "cricket-league", category: "sports", mechanics: "batting,bowling,field-placement".split(","), modes: "solo,season,duel".split(","), input: "touch" },
+  { id: "rugby-tactics", category: "sports", mechanics: "passing,kicking,territory".split(","), modes: "solo,duel,season".split(","), input: "touch" },
+  { id: "climbing-route", category: "outdoor", mechanics: "grip-selection,stamina,route-reading".split(","), modes: "solo,challenge,expedition".split(","), input: "touch" },
+  { id: "camping-survival", category: "outdoor", mechanics: "shelter,firecraft,resource-management".split(","), modes: "solo,scenario,expedition".split(","), input: "tap" },
+  { id: "sudoku-killer", category: "number-puzzles", mechanics: "sum-constraints,elimination,region-logic".split(","), modes: "solo,daily,marathon".split(","), input: "tap" },
+  { id: "word-cross", category: "words", mechanics: "clue-solving,intersections,theme-discovery".split(","), modes: "solo,daily,timed".split(","), input: "keyboard" },
+  { id: "cryptogram-lab", category: "cipher", mechanics: "substitution,pattern-analysis,frequency".split(","), modes: "solo,episode,daily".split(","), input: "tap" },
+  { id: "alchemy-craft", category: "crafting", mechanics: "element-combination,discovery,recipe-chain".split(","), modes: "solo,collection,sandbox".split(","), input: "tap" },
+  { id: "gem-match", category: "match-three", mechanics: "swap,chain-reaction,board-clear".split(","), modes: "solo,level,marathon".split(","), input: "touch" },
+  { id: "bubble-trajectory", category: "arcade", mechanics: "angle,ricochet,color-match".split(","), modes: "solo,level,endless".split(","), input: "touch" },
+  { id: "pinball-circuit", category: "arcade", mechanics: "flipper-timing,combo,table-objectives".split(","), modes: "solo,score-attack,challenge".split(","), input: "touch" },
+  { id: "mini-golf-world", category: "sports", mechanics: "terrain-reading,putting,obstacles".split(","), modes: "solo,course,duel".split(","), input: "touch" },
+  { id: "snowboard-freeride", category: "winter-sports", mechanics: "trick-combo,landing,terrain-choice".split(","), modes: "solo,ghost,season".split(","), input: "touch" },
+  { id: "desert-rally-team", category: "motorsport", mechanics: "navigation,repair,co-driver-calls".split(","), modes: "solo,stage,career".split(","), input: "touch" },
+  { id: "classic-car-restorer", category: "automotive", mechanics: "diagnosis,part-selection,restoration".split(","), modes: "solo,project,collection".split(","), input: "tap" },
+  { id: "marine-rescue", category: "nautical", mechanics: "navigation,weather,response-coordination".split(","), modes: "solo,mission,scenario".split(","), input: "touch" },
+  { id: "farm-machinery", category: "simulation", mechanics: "field-planning,vehicle-control,harvest-timing".split(","), modes: "solo,season,career".split(","), input: "touch" },
+  { id: "fashion-runway", category: "creative", mechanics: "outfit-composition,theme-match,judging".split(","), modes: "solo,season,challenge".split(","), input: "tap" },
+  { id: "interstellar-trader", category: "economy-sim", mechanics: "trade-routes,price-arbitrage,ship-upgrade".split(","), modes: "solo,campaign,sandbox".split(","), input: "tap" },
+  { id: "museum-curator", category: "management", mechanics: "collection-layout,authenticity,visitor-flow".split(","), modes: "solo,project,sandbox".split(","), input: "tap" },
+  { id: "wild-angler", category: "fishing", mechanics: "species-identification,habitat,catch-release".split(","), modes: "solo,expedition,challenge".split(","), input: "touch" }
 ];
-
-const THEMES = [
-  "cosmic", "ancient-worlds", "future-city", "wild-nature", "deep-ocean",
-  "mountain-trails", "royal-kingdoms", "desert-rally", "neon-arcade", "mystery"
-];
-const DIFFICULTIES = ["easy", "normal", "hard", "expert"];
-const RULESETS = ["classic", "precision", "survival", "endurance", "marathon"];
-
-function hash32(value) {
-  let h = 2166136261;
-  for (let i = 0; i < value.length; i++) {
-    h ^= value.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
+const THEMES = ["cosmic","ancient-worlds","future-city","wild-nature","deep-ocean","mountain-trails","royal-kingdoms","desert-rally","neon-arcade","mystery","underwater-cities","rainforest","arctic-frontier","medieval-market","cyberpunk","volcanic-islands","steampunk","safari","olympic-village","haunted-manor","floating-islands","solar-system","lost-civilizations","crystal-caverns","island-archipelago","future-mars","enchanted-forest","urban-night","highland-castles","polar-expedition"];
+const DIFFICULTIES = ["easy","normal","hard","expert","master"];
+const RULESETS = ["classic","precision","survival","endurance","marathon","zen","ironman","time-attack"];
+function hash32(value) { let h=2166136261; for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619);} return h>>>0; }
+function choose(list,seed,salt){return list[hash32(seed+":"+salt)%list.length];}
+function gameAt(index){
+ if(!Number.isSafeInteger(index)||index<0||index>=10_000_000) throw new RangeError("Game index must be between 0 and 9,999,999.");
+ const id="CUP-"+String(index+1).padStart(8,"0"), family=FAMILIES[index%FAMILIES.length], seed=id+":"+family.id;
+ const theme=choose(THEMES,seed,"theme");
+ return {id,title:theme.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ")+" — "+family.category+" "+(index+1),familyId:family.id,category:family.category,mechanic:choose(family.mechanics,seed,"mechanic"),mode:choose(family.modes,seed,"mode"),theme,difficulty:choose(DIFFICULTIES,seed,"difficulty"),ruleset:choose(RULESETS,seed,"ruleset"),levelCount:10+(hash32(seed+":levels")%91),input:family.input,status:"generated-variant",playable:false,releaseGates:["gameplay-implementation","original-art-and-audio","content-rights","accessibility","device-qa","anti-cheat-review"]};
 }
-function choose(list, seed, salt) {
-  return list[(hash32(seed + ":" + salt) % list.length)];
-}
-function gameAt(index) {
-  if (!Number.isSafeInteger(index) || index < 0 || index >= 2_000_000) {
-    throw new RangeError("Game index must be between 0 and 1,999,999.");
-  }
-  const id = "CUP-" + String(index + 1).padStart(7, "0");
-  const family = FAMILIES[index % FAMILIES.length];
-  const seed = id + ":" + family.id;
-  const mechanic = choose(family.mechanics, seed, "mechanic");
-  const mode = choose(family.modes, seed, "mode");
-  const theme = choose(THEMES, seed, "theme");
-  const difficulty = choose(DIFFICULTIES, seed, "difficulty");
-  const ruleset = choose(RULESETS, seed, "ruleset");
-  const levelCount = 10 + (hash32(seed + ":levels") % 91);
-  return {
-    id,
-    title: theme.split("-").map(x => x[0].toUpperCase() + x.slice(1)).join(" ") +
-      " — " + family.category[0].toUpperCase() + family.category.slice(1) + " " + (index + 1),
-    familyId: family.id,
-    category: family.category,
-    mechanic,
-    mode,
-    theme,
-    difficulty,
-    ruleset,
-    levelCount,
-    input: family.input,
-    status: "generated-variant",
-    playable: false,
-    releaseGates: ["implementation", "assets-rights", "accessibility", "device-qa", "anti-cheat-review"]
-  };
-}
-function getGamePage({ offset = 0, limit = 50 } = {}) {
-  if (!Number.isSafeInteger(offset) || offset < 0 || offset >= 2_000_000) {
-    throw new RangeError("offset must be in [0, 1,999,999].");
-  }
-  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 500) {
-    throw new RangeError("limit must be in [1, 500].");
-  }
-  const end = Math.min(2_000_000, offset + limit);
-  const items = [];
-  for (let i = offset; i < end; i++) items.push(gameAt(i));
-  return { total: 2_000_000, offset, limit: items.length, items };
-}
-module.exports = { FAMILIES, gameAt, getGamePage, TOTAL_VARIANTS: 2_000_000 };
+function getGamePage({offset=0,limit=50}={}){if(!Number.isSafeInteger(offset)||offset<0||offset>=10_000_000)throw new RangeError("offset must be in [0, 9,999,999].");if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError("limit must be in [1, 500].");const items=[];for(let i=offset;i<Math.min(10_000_000,offset+limit);i++)items.push(gameAt(i));return{total:10_000_000,offset,limit:items.length,items};}
+module.exports={FAMILIES,gameAt,getGamePage,TOTAL_VARIANTS:10_000_000};
