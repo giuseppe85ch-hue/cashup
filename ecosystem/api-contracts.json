@@ -9,13 +9,8 @@
   "sharedEndpoints": [
     {
       "method": "GET",
-      "path": "/modules",
-      "purpose": "List enabled module registry and availability."
-    },
-    {
-      "method": "GET",
-      "path": "/modules/{moduleId}",
-      "purpose": "Read module definition and capability flags."
+      "path": "/health",
+      "purpose": "Service health and version; no secrets."
     },
     {
       "method": "GET",
@@ -26,6 +21,36 @@
       "method": "GET",
       "path": "/me/activity",
       "purpose": "Read paginated activity and audit-safe history."
+    },
+    {
+      "method": "GET",
+      "path": "/modules",
+      "purpose": "List enabled module registry and availability."
+    },
+    {
+      "method": "GET",
+      "path": "/modules/{moduleId}",
+      "purpose": "Read module definition and capability flags."
+    },
+    {
+      "method": "GET",
+      "path": "/modules/{moduleId}/records",
+      "purpose": "Read cursor-paginated records owned by the authenticated user; public published records only for active modules."
+    },
+    {
+      "method": "POST",
+      "path": "/modules/{moduleId}/records",
+      "purpose": "Create an owner-scoped private draft record with validated module key and JSON payload."
+    },
+    {
+      "method": "DELETE",
+      "path": "/modules/{moduleId}/records/{recordId}",
+      "purpose": "Delete an owned draft or archived record only."
+    },
+    {
+      "method": "PATCH",
+      "path": "/modules/{moduleId}/records/{recordId}",
+      "purpose": "Update an owned draft or permitted non-published record; published content requires a reviewed publishing workflow."
     },
     {
       "method": "GET",
@@ -41,11 +66,6 @@
       "method": "GET",
       "path": "/search",
       "purpose": "Search public, visible records across allowed domains."
-    },
-    {
-      "method": "GET",
-      "path": "/health",
-      "purpose": "Service health and version; no secrets."
     }
   ],
   "moduleRecordModel": [
