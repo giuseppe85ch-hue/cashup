@@ -5,8 +5,8 @@ import * as Notifications from "expo-notifications";
 import { WebView } from "react-native-webview";
 import * as HealthKit from "@appeeky/expo-healthkit";
 
-const CASHUP_URL = "https://cashup-859.pages.dev/";
-const TRUSTED_ORIGIN = "https://cashup-859.pages.dev";
+const CASHUP_URL = process.env.EXPO_PUBLIC_CASHUP_URL || "https://cashup-859.pages.dev/";
+const TRUSTED_ORIGIN = CASHUP_URL.match(/^https:\/\/[^/]+/)?.[0] || "https://cashup-859.pages.dev";
 const REMINDER_IDS_KEY = "cashup.daily.reminder.ids.v1";
 
 Notifications.setNotificationHandler({
