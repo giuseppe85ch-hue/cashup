@@ -1,5 +1,5 @@
 {
-  "count": 279,
+  "count": 331,
   "families": [
     {
       "id": "logic-grid",
@@ -4195,6 +4195,786 @@
         "mission",
         "team",
         "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "beach-volleyball",
+      "category": "sports",
+      "mechanics": [
+        "sand-positioning",
+        "serve-receive",
+        "team-rotation"
+      ],
+      "modes": [
+        "duel",
+        "team",
+        "tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "water-volleyball",
+      "category": "water-sports",
+      "mechanics": [
+        "floating-positioning",
+        "set-play",
+        "team-rotation"
+      ],
+      "modes": [
+        "team",
+        "league",
+        "cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "swim-marathon",
+      "category": "water-sports",
+      "mechanics": [
+        "distance-pacing",
+        "feeding-stations",
+        "navigation"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "series"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "ice-water-rescue-sport",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "rescue-relay",
+        "precision-swim",
+        "team-coordination"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sailing-catamaran",
+      "category": "nautical",
+      "mechanics": [
+        "foil-balance",
+        "wind-trim",
+        "mark-rounding"
+      ],
+      "modes": [
+        "solo",
+        "crew",
+        "regatta"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sailing-foiling",
+      "category": "nautical",
+      "mechanics": [
+        "foil-control",
+        "wind-reading",
+        "course-speed"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sailing-tall-ship",
+      "category": "nautical-sim",
+      "mechanics": [
+        "crew-roles",
+        "sail-sequence",
+        "navigation"
+      ],
+      "modes": [
+        "crew",
+        "voyage",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "coastal-ferry-captain",
+      "category": "nautical-sim",
+      "mechanics": [
+        "schedule",
+        "passenger-flow",
+        "harbor-maneuvers"
+      ],
+      "modes": [
+        "career",
+        "scenario",
+        "sandbox"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "harbor-logistics",
+      "category": "nautical-sim",
+      "mechanics": [
+        "berth-allocation",
+        "cargo-routing",
+        "tug-coordination"
+      ],
+      "modes": [
+        "career",
+        "co-op",
+        "scenario"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "submarine-exploration",
+      "category": "underwater-sim",
+      "mechanics": [
+        "sonar-mapping",
+        "ecosystem-survey",
+        "mission-planning"
+      ],
+      "modes": [
+        "solo",
+        "crew",
+        "campaign"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "underwater-photography",
+      "category": "underwater-sim",
+      "mechanics": [
+        "species-spotting",
+        "camera-composition",
+        "dive-planning"
+      ],
+      "modes": [
+        "solo",
+        "challenge",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "aquarium-ecosystem-manager",
+      "category": "aquatic-sim",
+      "mechanics": [
+        "habitat-balance",
+        "species-care",
+        "water-quality"
+      ],
+      "modes": [
+        "career",
+        "sandbox",
+        "co-op"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "marine-biologist-expedition",
+      "category": "science-sim",
+      "mechanics": [
+        "field-observation",
+        "species-identification",
+        "data-analysis"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "coastal-cleanup-crew",
+      "category": "eco-sim",
+      "mechanics": [
+        "waste-sorting",
+        "route-planning",
+        "team-efficiency"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "global-event"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "whitewater-rafting",
+      "category": "paddlesports",
+      "mechanics": [
+        "rapid-reading",
+        "crew-synchrony",
+        "route-choice"
+      ],
+      "modes": [
+        "crew",
+        "league",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "river-tubing-race",
+      "category": "paddlesports",
+      "mechanics": [
+        "current-reading",
+        "gate-navigation",
+        "balance"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "festival"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "paddleboard-racing",
+      "category": "paddlesports",
+      "mechanics": [
+        "balance",
+        "stroke-rhythm",
+        "buoy-course"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sprint-triathlon",
+      "category": "endurance-sports",
+      "mechanics": [
+        "transition-speed",
+        "pacing",
+        "split-strategy"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "series"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "aquathlon",
+      "category": "endurance-sports",
+      "mechanics": [
+        "swim-run-transition",
+        "pace",
+        "course-choice"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "open-water-team-relay",
+      "category": "water-sports",
+      "mechanics": [
+        "swimmer-order",
+        "drafting",
+        "handoff"
+      ],
+      "modes": [
+        "team",
+        "club-cup",
+        "world-series"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "synchronized-diving",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "paired-timing",
+        "rotation-sync",
+        "entry-scoring"
+      ],
+      "modes": [
+        "duet",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "high-diving",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "takeoff-control",
+        "rotation",
+        "entry-precision"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "world-tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "finswimming",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "kick-rhythm",
+        "underwater-speed",
+        "turns"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "freediving-sport-simulation",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "breath-control-meter",
+        "depth-planning",
+        "safety-scoring"
+      ],
+      "modes": [
+        "solo",
+        "league",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "canoe-marathon",
+      "category": "paddlesports",
+      "mechanics": [
+        "endurance-pacing",
+        "portage-planning",
+        "crew-strategy"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "series"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "ocean-surf-rescue",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "wave-assessment",
+        "rescue-route",
+        "team-relay"
+      ],
+      "modes": [
+        "team",
+        "league",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "water-basketball",
+      "category": "water-sports",
+      "mechanics": [
+        "passing",
+        "floating-shots",
+        "team-positioning"
+      ],
+      "modes": [
+        "team",
+        "league",
+        "cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "underwater-rugby",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "three-dimensional-positioning",
+        "team-passing",
+        "goal-defense"
+      ],
+      "modes": [
+        "team",
+        "league",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sailboard-slalom",
+      "category": "surf-sports",
+      "mechanics": [
+        "wind-angle",
+        "buoy-rounding",
+        "speed-control"
+      ],
+      "modes": [
+        "solo",
+        "fleet",
+        "tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "ocean-navigation-rally",
+      "category": "nautical-sim",
+      "mechanics": [
+        "waypoint-routing",
+        "weather-strategy",
+        "crew-fatigue"
+      ],
+      "modes": [
+        "solo",
+        "crew",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-carriage-marathon",
+      "category": "equestrian",
+      "mechanics": [
+        "pace-management",
+        "obstacle-navigation",
+        "horse-welfare"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-vaulting",
+      "category": "equestrian",
+      "mechanics": [
+        "routine-memory",
+        "balance",
+        "precision-scoring"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-trail-riding",
+      "category": "equestrian",
+      "mechanics": [
+        "terrain-choice",
+        "pace",
+        "horse-condition"
+      ],
+      "modes": [
+        "solo",
+        "duo",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-cross-country",
+      "category": "equestrian",
+      "mechanics": [
+        "course-reading",
+        "pace-control",
+        "penalty-management"
+      ],
+      "modes": [
+        "career",
+        "team",
+        "event"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-ranch-rodeo",
+      "category": "equestrian",
+      "mechanics": [
+        "ranch-task-sequence",
+        "riding-control",
+        "time-scoring"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-polo-arena-manager",
+      "category": "sports-management",
+      "mechanics": [
+        "team-roster",
+        "training",
+        "match-tactics"
+      ],
+      "modes": [
+        "career",
+        "club",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "greyhound-track-sport",
+      "category": "racing",
+      "mechanics": [
+        "race-pacing",
+        "track-position",
+        "season-management"
+      ],
+      "modes": [
+        "career",
+        "league",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "dog-agility-course",
+      "category": "animal-sports",
+      "mechanics": [
+        "obstacle-sequence",
+        "handler-timing",
+        "precision"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "club-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "falconry-flight-display",
+      "category": "animal-sports",
+      "mechanics": [
+        "flight-patterns",
+        "recall-training",
+        "welfare"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "showcase"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sporting-clays-five-stand",
+      "category": "target-sports",
+      "mechanics": [
+        "target-sequence",
+        "reaction-scoring",
+        "round-strategy"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "archery-field-team-relay",
+      "category": "archery",
+      "mechanics": [
+        "team-order",
+        "target-scoring",
+        "course-navigation"
+      ],
+      "modes": [
+        "team",
+        "club",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "archery-3d-hunter-course",
+      "category": "archery",
+      "mechanics": [
+        "range-estimation",
+        "terrain-angles",
+        "scoring"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "biathlon-sprint-relay",
+      "category": "winter-sports",
+      "mechanics": [
+        "ski-pacing",
+        "transition-time",
+        "target-score"
+      ],
+      "modes": [
+        "team",
+        "relay",
+        "world-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "modern-pentathlon",
+      "category": "multi-sport",
+      "mechanics": [
+        "discipline-switching",
+        "time-management",
+        "cumulative-score"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "decathlon-manager",
+      "category": "sports-management",
+      "mechanics": [
+        "athlete-development",
+        "event-strategy",
+        "recovery"
+      ],
+      "modes": [
+        "career",
+        "team",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sport-climbing-bouldering",
+      "category": "climbing",
+      "mechanics": [
+        "route-reading",
+        "grip-sequence",
+        "attempt-management"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sport-climbing-lead",
+      "category": "climbing",
+      "mechanics": [
+        "route-planning",
+        "stamina",
+        "clip-sequence"
+      ],
+      "modes": [
+        "solo",
+        "final",
+        "world-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "speed-climbing",
+      "category": "climbing",
+      "mechanics": [
+        "reaction-start",
+        "movement-sequence",
+        "precision"
+      ],
+      "modes": [
+        "duel",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "parkour-time-trial",
+      "category": "urban-sports",
+      "mechanics": [
+        "route-flow",
+        "landing-precision",
+        "combo"
+      ],
+      "modes": [
+        "solo",
+        "ghost",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "drone-racing-sport",
+      "category": "racing",
+      "mechanics": [
+        "gate-navigation",
+        "flight-line",
+        "lap-strategy"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "robot-combat-arena",
+      "category": "robotics-sport",
+      "mechanics": [
+        "build-balance",
+        "arena-positioning",
+        "match-strategy"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "e-sailing-regatta",
+      "category": "esports",
+      "mechanics": [
+        "wind-strategy",
+        "fleet-positioning",
+        "race-management"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "world-series"
       ],
       "input": "touch"
     }
