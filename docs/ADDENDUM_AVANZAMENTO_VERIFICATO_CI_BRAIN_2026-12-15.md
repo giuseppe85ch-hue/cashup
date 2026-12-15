@@ -74,3 +74,9 @@ Progetto Supabase `fzcricigqqpzcujrenkf`, regione `eu-west-1`, stato `ACTIVE_HEA
 - Le 27 missioni core più brevi sono state ampliate alla v2; verifica 550 missioni, 550 confini, 550 acceptance test, 550 input/output contracts completi.
 - 550 allowlist vuote, 550 budget 0 EUR, nessun provider/modello assegnato, autonomia off ed emergency stop on.
 - Carta operativa comune documentata in `docs/CASHUP_BRAIN_AGENT_OPERATING_CHARTER_2026-12-15.md` nel branch archivio PR #29.
+
+
+### Verifica live finale delle istruzioni agenti
+- Le regole comuni sono state inserite nel campo `boundaries` di tutte le 550 specifiche, non soltanto nella documentazione.
+- Query di controllo: 550/550 con guardrail universali; 550/550 con esplicita approvazione del fondatore; 550/550 con protezione di password/token/chiavi/credenziali; 550/550 senza azioni esterne o modifiche di produzione.
+- Versioni delle specifiche: da 2 a 3. Stato invariato: 550 designed, zero validated/staged/operational; strumenti vuoti, budget 0 EUR, modelli non assegnati.
