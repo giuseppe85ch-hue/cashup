@@ -7,7 +7,7 @@ concurrency:
 on:
   workflow_dispatch:
   push:
-    branches: [main, cashup-native-steps, fix/android-embedded-js-bundle]
+    branches: [main, "feature/**", cashup-native-steps, fix/android-embedded-js-bundle]
   pull_request:
     branches: [main]
     paths:
@@ -68,7 +68,10 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v4
         with:
-          packages: platform-tools platforms;android-36 build-tools;36.0.0
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
       - name: Wait for the matching CASHUP branch preview
         run: |
           for attempt in $(seq 1 30); do
