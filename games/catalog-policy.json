@@ -20,7 +20,7 @@
     "targetCount": 20000
   },
   "taxonomy": {
-    "currentFamilyCount": 335,
+    "currentFamilyCount": 345,
     "expandedDomains": [
       "classic-and-modern-board-games",
       "chess-and-regional-chess",
@@ -190,8 +190,20 @@
       "cue-sports",
       "racket-sports",
       "target-sports",
-      "winter-sports"
-    ]
+      "winter-sports",
+      "culinary-baking-and-pastry",
+      "fashion-design-and-textiles",
+      "architecture-and-spatial-design",
+      "aviation-and-flight-simulation",
+      "astronomy-and-space-science",
+      "archaeology-and-cultural-heritage",
+      "diplomacy-and-international-relations",
+      "cybersecurity-and-network-resilience",
+      "renewable-energy-and-smart-grids",
+      "medical-science-and-health-education"
+    ],
+    "currentCategoryCount": 100,
+    "categoryTarget": 100
   },
   "huntingAndAnimalWelfare": {
     "approach": "Authentic simulation, fieldcraft, species identification, habitat knowledge, safety, legal season awareness and responsible animal handling.",
