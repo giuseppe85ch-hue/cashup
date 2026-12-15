@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "product": "CASHUP",
+  "stage": "ecosystem-scaffold",
+  "moduleCount": 76,
+  "categories": [
+    "ai",
+    "business",
+    "commerce",
+    "community",
+    "core",
+    "creator",
+    "events",
+    "family",
+    "finance",
+    "games",
+    "global",
+    "hobbies",
+    "learning",
+    "media",
+    "mobility",
+    "movement",
+    "productivity",
+    "rewards",
+    "services",
+    "sports",
+    "technology",
+    "travel"
+  ],
+  "modules": [
+    {
+      "id": "steps",
+      "name": "CASHUP Steps",
+      "category": "movement",
+      "description": "Activity tracking adapter; rewards remain disabled until anti-fraud validation.",
+      "path": "/steps",
+      "status": "beta"
+    },
+    {
+      "id": "games",
+      "name": "CASHUP Games",
+      "category": "games",
+      "description": "Playable prototypes and expanding internally-developed catalogue.",
+      "path": "/games",
+      "status": "beta"
+    },
+    {
+      "id": "account",
+      "name": "Account & Profile",
+      "category": "core",
+      "description": "Email authentication and personal profile.",
+      "path": "/profile",
+      "status": "active"
+    },
+    {
+      "id": "wallet",
+      "name": "Wallet",
+      "category": "finance",
+      "description": "Wallet interface foundation; no stored value or payouts are enabled.",
+      "path": "/wallet",
+      "status": "planned"
+    },
+    {
+      "id": "rewards",
+      "name": "Rewards",
+      "category": "rewards",
+      "description": "Partner-funded rewards and verified points, pending compliance and antifraud gates.",
+      "path": "/rewards",
+      "status": "planned"
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "category": "commerce",
+      "description": "Marketplace storefront and listing foundation.",
+      "path": "/market",
+      "status": "planned"
+    },
+    {
+      "id": "luxury",
+      "name": "Luxury",
+      "category": "commerce",
+      "description": "Curated premium offers and brand partnerships.",
+      "path": "/luxury",
+      "status": "planned"
+    },
+    {
+      "id": "deals-auctions",
+      "name": "Deals & Auctions",
+      "category": "commerce",
+      "description": "Deals, sponsored offers and auction workflow foundation.",
+      "path": "/deals",
+      "status": "planned"
+    },
+    {
+      "id": "seller",
+      "name": "Seller & Business",
+      "category": "commerce",
+      "description": "Seller stores, business accounts and paid visibility workflows.",
+      "path": "/seller",
+      "status": "planned"
+    },
+    {
+      "id": "social",
+      "name": "Social & Community",
+      "category": "community",
+      "description": "Profiles, follows, posts, reporting and moderation foundation.",
+      "path": "/social",
+      "status": "planned"
+    },
+    {
+      "id": "creator",
+      "name": "Creator Studio",
+      "category": "media",
+      "description": "Creator publishing and monetization workflows.",
+      "path": "/creator",
+      "status": "planned"
+    },
+    {
+      "id": "live",
+      "name": "Live",
+      "category": "media",
+      "description": "Live event and broadcast integration layer.",
+      "path": "/live",
+      "status": "planned"
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "category": "media",
+      "description": "Licensed media catalogue and progress tracking foundation.",
+      "path": "/media",
+      "status": "planned"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "category": "services",
+      "description": "Travel affiliate and service discovery.",
+      "path": "/travel",
+      "status": "planned"
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "category": "services",
+      "description": "Food, recipes, dining and local offers.",
+      "path": "/food",
+      "status": "planned"
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "category": "services",
+      "description": "Home products, services and partner discovery.",
+      "path": "/home",
+      "status": "planned"
+    },
+    {
+      "id": "motor",
+      "name": "Auto & Motor",
+      "category": "mobility",
+      "description": "Vehicles, mobility products and services.",
+      "path": "/motor",
+      "status": "planned"
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "category": "hobbies",
+      "description": "Fishing gear, guides, events and community.",
+      "path": "/fishing",
+      "status": "planned"
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "category": "sports",
+      "description": "Sports challenges, events and simulations.",
+      "path": "/sports",
+      "status": "planned"
+    },
+    {
+      "id": "kids-family",
+      "name": "Kids & Family",
+      "category": "family",
+      "description": "Protected family experiences; disabled pending age-safety design.",
+      "path": "/kids",
+      "status": "planned"
+    },
+    {
+      "id": "jobs-learning",
+      "name": "Jobs & Learning",
+      "category": "learning",
+      "description": "Learning catalogue and opportunity discovery.",
+      "path": "/learning",
+      "status": "planned"
+    },
+    {
+      "id": "brain-ai",
+      "name": "CASHUP BRAIN & AI",
+      "category": "ai",
+      "description": "Governed agent orchestration; agent profiles remain inactive by default.",
+      "path": "/brain",
+      "status": "planned"
+    },
+    {
+      "id": "global-translate",
+      "name": "Global & Translate",
+      "category": "global",
+      "description": "Locale, translation, currency and country configuration foundation.",
+      "path": "/global",
+      "status": "planned"
+    },
+    {
+      "id": "events",
+      "name": "Events & Challenges",
+      "category": "community",
+      "description": "Global events, registration and challenge scheduling.",
+      "path": "/events",
+      "status": "planned"
+    },
+    {
+      "id": "everyday",
+      "name": "CASHUP Everyday",
+      "category": "services",
+      "description": "Daily-life hub for shopping, household organization, bills, subscriptions, returns and practical tools.",
+      "path": "/everyday",
+      "status": "planned"
+    },
+    {
+      "id": "fragrance",
+      "name": "CASHUP Fragrance",
+      "category": "commerce",
+      "description": "Perfumes, niche fragrance, oud, discovery kits, gift sets and authorized seller offers.",
+      "path": "/fragrance",
+      "status": "planned"
+    },
+    {
+      "id": "beauty-care",
+      "name": "CASHUP Beauty & Care",
+      "category": "commerce",
+      "description": "Skincare, haircare, grooming, cosmetics and personal-care discovery with product-safety controls.",
+      "path": "/beauty",
+      "status": "planned"
+    },
+    {
+      "id": "fashion",
+      "name": "CASHUP Fashion",
+      "category": "commerce",
+      "description": "Clothing, footwear, bags, accessories, sizing, collections and fashion offers.",
+      "path": "/fashion",
+      "status": "planned"
+    },
+    {
+      "id": "watches-jewelry",
+      "name": "CASHUP Watches & Jewelry",
+      "category": "commerce",
+      "description": "Watches, jewelry, precious accessories and verified premium sellers.",
+      "path": "/watches",
+      "status": "planned"
+    },
+    {
+      "id": "electronics",
+      "name": "CASHUP Electronics",
+      "category": "commerce",
+      "description": "Consumer electronics, computers, phones, accessories and price comparison.",
+      "path": "/electronics",
+      "status": "planned"
+    },
+    {
+      "id": "books-knowledge",
+      "name": "CASHUP Books & Knowledge",
+      "category": "media",
+      "description": "Books, ebooks, encyclopedias, reference works and learning collections.",
+      "path": "/books",
+      "status": "planned"
+    },
+    {
+      "id": "music-audio",
+      "name": "CASHUP Music & Audio",
+      "category": "media",
+      "description": "Music discovery, licensed listening links, audio recognition, podcasts and audio tools.",
+      "path": "/music",
+      "status": "planned"
+    },
+    {
+      "id": "video-cinema",
+      "name": "CASHUP Video & Cinema",
+      "category": "media",
+      "description": "Video, cinema, series, programs, trailers and licensed provider discovery.",
+      "path": "/video",
+      "status": "planned"
+    },
+    {
+      "id": "office-studio",
+      "name": "CASHUP Office & Document Studio",
+      "category": "productivity",
+      "description": "Documents, spreadsheets, presentations, PDF workflows, templates and collaboration tools.",
+      "path": "/office",
+      "status": "planned"
+    },
+    {
+      "id": "image-studio",
+      "name": "CASHUP Image Studio",
+      "category": "creator",
+      "description": "Image creation, editing, asset management and licensed creative resources.",
+      "path": "/image-studio",
+      "status": "planned"
+    },
+    {
+      "id": "video-studio",
+      "name": "CASHUP Video Studio",
+      "category": "creator",
+      "description": "Video editing, publishing preparation, captions, formats and creator workflows.",
+      "path": "/video-studio",
+      "status": "planned"
+    },
+    {
+      "id": "music-studio",
+      "name": "CASHUP Music Studio",
+      "category": "creator",
+      "description": "Original music creation workflows, audio production, rights metadata and creator publishing.",
+      "path": "/music-studio",
+      "status": "planned"
+    },
+    {
+      "id": "health-wellness",
+      "name": "CASHUP Health & Wellness",
+      "category": "services",
+      "description": "Wellness information, activity routines and provider discovery; no diagnosis or unlicensed clinical service.",
+      "path": "/wellness",
+      "status": "planned"
+    },
+    {
+      "id": "fitness-training",
+      "name": "CASHUP Fitness & Training",
+      "category": "sports",
+      "description": "Training plans, exercise logging, goals, coaching content and activity integrations.",
+      "path": "/fitness",
+      "status": "planned"
+    },
+    {
+      "id": "pets",
+      "name": "CASHUP Pets",
+      "category": "services",
+      "description": "Pet products, grooming, boarding and veterinary appointment discovery without diagnosis.",
+      "path": "/pets",
+      "status": "planned"
+    },
+    {
+      "id": "local-services",
+      "name": "CASHUP Local Services",
+      "category": "services",
+      "description": "Discovery and booking referrals for repairs, cleaning, trades, beauty and other local services.",
+      "path": "/services",
+      "status": "planned"
+    },
+    {
+      "id": "resale-circular",
+      "name": "CASHUP Resale & Circular",
+      "category": "commerce",
+      "description": "Second-hand goods, refurbishment, repair, trade-in and circular commerce.",
+      "path": "/resale",
+      "status": "planned"
+    },
+    {
+      "id": "tickets-experiences",
+      "name": "CASHUP Tickets & Experiences",
+      "category": "events",
+      "description": "Sports, entertainment, attractions, local experiences and ticket-provider referrals.",
+      "path": "/tickets",
+      "status": "planned"
+    },
+    {
+      "id": "mobility-transport",
+      "name": "CASHUP Mobility & Transport",
+      "category": "mobility",
+      "description": "Parking, public transport, charging, rentals and mobility-provider discovery.",
+      "path": "/mobility",
+      "status": "planned"
+    },
+    {
+      "id": "property-real-estate",
+      "name": "CASHUP Property",
+      "category": "services",
+      "description": "Property discovery, rentals, listings and real-estate service referrals.",
+      "path": "/property",
+      "status": "planned"
+    },
+    {
+      "id": "garden-outdoor",
+      "name": "CASHUP Garden & Outdoor",
+      "category": "services",
+      "description": "Garden, outdoor living, tools, equipment, guides and service discovery.",
+      "path": "/garden",
+      "status": "planned"
+    },
+    {
+      "id": "smart-home",
+      "name": "CASHUP Smart Home",
+      "category": "technology",
+      "description": "Smart-home products, compatibility information, setup guides and partner services.",
+      "path": "/smart-home",
+      "status": "planned"
+    },
+    {
+      "id": "home-energy",
+      "name": "CASHUP Home Energy",
+      "category": "services",
+      "description": "Energy-saving products, efficiency information and qualified installer referrals.",
+      "path": "/energy",
+      "status": "planned"
+    },
+    {
+      "id": "education-courses",
+      "name": "CASHUP Education",
+      "category": "learning",
+      "description": "Courses, micro-learning, tutoring discovery, credentials and learning progress.",
+      "path": "/education",
+      "status": "planned"
+    },
+    {
+      "id": "languages",
+      "name": "CASHUP Languages",
+      "category": "learning",
+      "description": "Language learning, practice, translation support and localized learning content.",
+      "path": "/languages",
+      "status": "planned"
+    },
+    {
+      "id": "business-suite",
+      "name": "CASHUP Business Suite",
+      "category": "business",
+      "description": "Merchant workspace for catalogues, customers, orders, appointments, quotes and analytics.",
+      "path": "/business",
+      "status": "planned"
+    },
+    {
+      "id": "business-procurement",
+      "name": "CASHUP Business Procurement",
+      "category": "business",
+      "description": "Supplier discovery, quote comparison and repeat purchasing workflows for businesses.",
+      "path": "/procurement",
+      "status": "planned"
+    },
+    {
+      "id": "payments-network",
+      "name": "CASHUP Payments Network",
+      "category": "finance",
+      "description": "Provider-hosted checkout discovery, payment status, merchant reconciliation and payment analytics; no custody by default.",
+      "path": "/payments",
+      "status": "planned"
+    },
+    {
+      "id": "finance-tools",
+      "name": "CASHUP Finance Tools",
+      "category": "finance",
+      "description": "Personal and small-business expense organization, budgets and financial document tools; no regulated advice.",
+      "path": "/finance-tools",
+      "status": "planned"
+    },
+    {
+      "id": "esim-connectivity",
+      "name": "CASHUP eSIM & Connectivity",
+      "category": "travel",
+      "description": "International connectivity, eSIM plan discovery and authorized provider referrals.",
+      "path": "/connectivity",
+      "status": "planned"
+    },
+    {
+      "id": "motor-sport",
+      "name": "CASHUP Motorsport",
+      "category": "sports",
+      "description": "Motorsport coverage, racing games, calendars, results and community across car and motorcycle disciplines.",
+      "path": "/motorsport",
+      "status": "planned"
+    },
+    {
+      "id": "nautical",
+      "name": "CASHUP Nautical",
+      "category": "sports",
+      "description": "Boating, sailing, offshore, marine equipment, guides and nautical events.",
+      "path": "/nautical",
+      "status": "planned"
+    },
+    {
+      "id": "equestrian",
+      "name": "CASHUP Equestrian",
+      "category": "sports",
+      "description": "Horse riding, equestrian disciplines, race information, equipment and community.",
+      "path": "/equestrian",
+      "status": "planned"
+    },
+    {
+      "id": "outdoor-adventure",
+      "name": "CASHUP Outdoor & Adventure",
+      "category": "sports",
+      "description": "Hiking, camping, cycling, outdoor equipment, routes and organized experiences.",
+      "path": "/outdoor",
+      "status": "planned"
+    },
+    {
+      "id": "family-parenting",
+      "name": "CASHUP Family & Parenting",
+      "category": "family",
+      "description": "Family organization, age-appropriate content, parent controls and child-safe experiences.",
+      "path": "/family",
+      "status": "planned"
+    },
+    {
+      "id": "restaurant-discovery",
+      "name": "CASHUP Restaurants",
+      "category": "services",
+      "description": "Restaurant discovery, menus, offers and booking/order referrals through approved providers.",
+      "path": "/restaurants",
+      "status": "planned"
+    },
+    {
+      "id": "food-delivery",
+      "name": "CASHUP Food Delivery",
+      "category": "services",
+      "description": "Food-order discovery and partner delivery handoff; fulfilment remains with the contracted provider.",
+      "path": "/food-delivery",
+      "status": "planned"
+    },
+    {
+      "id": "warranty-repair",
+      "name": "CASHUP Warranty & Repair",
+      "category": "services",
+      "description": "Warranty records, authorized repair discovery, spare parts and service referrals.",
+      "path": "/repair",
+      "status": "planned"
+    },
+    {
+      "id": "product-passport",
+      "name": "CASHUP Product Passport",
+      "category": "business",
+      "description": "Participating-brand product provenance, authenticity, warranty and repair history records.",
+      "path": "/passport",
+      "status": "planned"
+    },
+    {
+      "id": "accessibility-commerce",
+      "name": "CASHUP Accessibility Commerce",
+      "category": "commerce",
+      "description": "Accessible shopping filters, plain-language product information and assisted discovery.",
+      "path": "/accessible-commerce",
+      "status": "planned"
+    },
+    {
+      "id": "creator-commerce",
+      "name": "CASHUP Creator Commerce",
+      "category": "commerce",
+      "description": "Creator storefronts, affiliate collections and disclosed commerce attribution.",
+      "path": "/creator-commerce",
+      "status": "planned"
+    },
+    {
+      "id": "digital-goods",
+      "name": "CASHUP Digital Goods",
+      "category": "commerce",
+      "description": "Licensed digital downloads, templates, ebooks, creative assets and game add-ons.",
+      "path": "/digital-goods",
+      "status": "planned"
+    },
+    {
+      "id": "advertising-network",
+      "name": "CASHUP Advertising Network",
+      "category": "business",
+      "description": "Ad inventory, campaign management, sponsored placements and consent-aware measurement.",
+      "path": "/advertising",
+      "status": "planned"
+    },
+    {
+      "id": "partner-network",
+      "name": "CASHUP Partner Network",
+      "category": "business",
+      "description": "Partner onboarding, verification, offers, affiliate terms and commercial performance records.",
+      "path": "/partners",
+      "status": "planned"
+    },
+    {
+      "id": "business-intelligence",
+      "name": "CASHUP Business Intelligence",
+      "category": "business",
+      "description": "Privacy-preserving aggregated merchant insights and campaign reporting.",
+      "path": "/intelligence",
+      "status": "planned"
+    },
+    {
+      "id": "ai-agents-market",
+      "name": "CASHUP AI & Agent Tools",
+      "category": "ai",
+      "description": "AI utilities, governed agent workflows, tool catalogue and human approval controls.",
+      "path": "/ai-tools",
+      "status": "planned"
+    },
+    {
+      "id": "developer-platform",
+      "name": "CASHUP Developer Platform",
+      "category": "technology",
+      "description": "Documented APIs, webhooks, sandbox tooling, app integrations and partner developer resources.",
+      "path": "/developers",
+      "status": "planned"
+    },
+    {
+      "id": "security-privacy-center",
+      "name": "CASHUP Security & Privacy Center",
+      "category": "core",
+      "description": "Security settings, privacy controls, consent history, data export and account lifecycle workflows.",
+      "path": "/security",
+      "status": "planned"
+    },
+    {
+      "id": "support-center",
+      "name": "CASHUP Support Center",
+      "category": "core",
+      "description": "Help center, support requests, dispute routing, status information and user feedback.",
+      "path": "/support",
+      "status": "planned"
+    },
+    {
+      "id": "maps-discovery",
+      "name": "CASHUP Maps & Discovery",
+      "category": "global",
+      "description": "Opt-in nearby discovery for participating businesses, events and services.",
+      "path": "/discover",
+      "status": "planned"
+    },
+    {
+      "id": "rewards-business",
+      "name": "CASHUP Business Rewards",
+      "category": "rewards",
+      "description": "Employer- and merchant-funded loyalty, gift and reward campaigns with funding verification.",
+      "path": "/business-rewards",
+      "status": "planned"
+    }
+  ]
+}
