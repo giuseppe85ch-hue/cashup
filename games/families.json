@@ -1,0 +1,1608 @@
+{
+  "count": 107,
+  "families": [
+    {
+      "id": "logic-grid",
+      "category": "puzzle",
+      "mechanics": [
+        "deduction",
+        "pattern",
+        "sequence"
+      ],
+      "modes": [
+        "solo",
+        "timed",
+        "daily"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "word-forge",
+      "category": "words",
+      "mechanics": [
+        "anagram",
+        "word-chain",
+        "vocabulary"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "daily"
+      ],
+      "input": "keyboard"
+    },
+    {
+      "id": "number-lab",
+      "category": "math",
+      "mechanics": [
+        "arithmetic",
+        "equations",
+        "estimation"
+      ],
+      "modes": [
+        "solo",
+        "timed",
+        "streak"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "memory-orbit",
+      "category": "memory",
+      "mechanics": [
+        "sequence-recall",
+        "matching",
+        "spatial-recall"
+      ],
+      "modes": [
+        "solo",
+        "timed",
+        "daily"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "strategy-arena",
+      "category": "strategy",
+      "mechanics": [
+        "resource-control",
+        "territory",
+        "planning"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "card-table",
+      "category": "cards",
+      "mechanics": [
+        "draft",
+        "trick-taking",
+        "set-collection"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "multiplayer"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "racing-lab",
+      "category": "racing",
+      "mechanics": [
+        "time-trial",
+        "lane-control",
+        "checkpoint"
+      ],
+      "modes": [
+        "solo",
+        "ghost",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "fishing-quest",
+      "category": "fishing",
+      "mechanics": [
+        "casting",
+        "timing",
+        "collection"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sport-season",
+      "category": "sports",
+      "mechanics": [
+        "precision",
+        "reaction",
+        "career-progression"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "builder-sim",
+      "category": "simulation",
+      "mechanics": [
+        "resource-loop",
+        "construction",
+        "optimization"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "quiz-world",
+      "category": "trivia",
+      "mechanics": [
+        "multiple-choice",
+        "true-false",
+        "rapid-fire"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "rhythm-pulse",
+      "category": "music",
+      "mechanics": [
+        "beat-match",
+        "sequence",
+        "timing"
+      ],
+      "modes": [
+        "solo",
+        "score-attack",
+        "duel"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "chess-frontier",
+      "category": "board-games",
+      "mechanics": [
+        "opening",
+        "tactics",
+        "endgame"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "checkers-clash",
+      "category": "board-games",
+      "mechanics": [
+        "capture",
+        "kinging",
+        "positioning"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "mahjong-garden",
+      "category": "tiles",
+      "mechanics": [
+        "matching",
+        "sets",
+        "sequence"
+      ],
+      "modes": [
+        "solo",
+        "daily",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "domino-district",
+      "category": "tiles",
+      "mechanics": [
+        "placement",
+        "blocking",
+        "scoring"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "sudoku-studio",
+      "category": "number-puzzles",
+      "mechanics": [
+        "constraint-solving",
+        "candidate-elimination"
+      ],
+      "modes": [
+        "solo",
+        "timed",
+        "daily"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "nonogram-world",
+      "category": "picture-puzzles",
+      "mechanics": [
+        "row-column-logic",
+        "pixel-reveal"
+      ],
+      "modes": [
+        "solo",
+        "daily",
+        "marathon"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "escape-vault",
+      "category": "adventure",
+      "mechanics": [
+        "clue-hunt",
+        "inventory",
+        "puzzle-chain"
+      ],
+      "modes": [
+        "solo",
+        "co-op",
+        "episode"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "detective-files",
+      "category": "mystery",
+      "mechanics": [
+        "evidence-linking",
+        "deduction",
+        "interrogation"
+      ],
+      "modes": [
+        "solo",
+        "episode",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "tower-defense",
+      "category": "strategy",
+      "mechanics": [
+        "path-planning",
+        "tower-upgrade",
+        "waves"
+      ],
+      "modes": [
+        "solo",
+        "endless",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "kingdom-builder",
+      "category": "strategy",
+      "mechanics": [
+        "city-planning",
+        "economy",
+        "diplomacy"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "farm-life",
+      "category": "life-sim",
+      "mechanics": [
+        "planting",
+        "crafting",
+        "trade"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "restaurant-rush",
+      "category": "time-management",
+      "mechanics": [
+        "order-queue",
+        "preparation",
+        "service"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "time-attack"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "airport-control",
+      "category": "management",
+      "mechanics": [
+        "routing",
+        "scheduling",
+        "capacity"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "endless"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "train-network",
+      "category": "transport-sim",
+      "mechanics": [
+        "route-design",
+        "logistics",
+        "signals"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "truck-haul",
+      "category": "driving",
+      "mechanics": [
+        "delivery",
+        "parking",
+        "fuel-planning"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "time-trial"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "motorcycle-trials",
+      "category": "motorsport",
+      "mechanics": [
+        "balance",
+        "stunts",
+        "terrain"
+      ],
+      "modes": [
+        "solo",
+        "ghost",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "rally-raid",
+      "category": "motorsport",
+      "mechanics": [
+        "navigation",
+        "terrain",
+        "vehicle-setup"
+      ],
+      "modes": [
+        "solo",
+        "stage",
+        "campaign"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "offroad-expedition",
+      "category": "driving",
+      "mechanics": [
+        "traction",
+        "recovery",
+        "route-choice"
+      ],
+      "modes": [
+        "solo",
+        "expedition",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sailing-regatta",
+      "category": "nautical",
+      "mechanics": [
+        "wind-reading",
+        "tacking",
+        "buoy-rounding"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "subsea-explorer",
+      "category": "exploration",
+      "mechanics": [
+        "sonar",
+        "resource-scan",
+        "ecosystem-discovery"
+      ],
+      "modes": [
+        "solo",
+        "mission",
+        "sandbox"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "wildlife-reserve",
+      "category": "nature-sim",
+      "mechanics": [
+        "habitat-balance",
+        "photography",
+        "conservation"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "horse-championship",
+      "category": "equestrian",
+      "mechanics": [
+        "rhythm",
+        "jumping",
+        "course-planning"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "winter-summit",
+      "category": "winter-sports",
+      "mechanics": [
+        "carving",
+        "jump-timing",
+        "line-choice"
+      ],
+      "modes": [
+        "solo",
+        "ghost",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "football-manager",
+      "category": "sports-management",
+      "mechanics": [
+        "tactics",
+        "transfers",
+        "training"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "career"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "basketball-court",
+      "category": "sports",
+      "mechanics": [
+        "aim",
+        "timing",
+        "team-play"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "tennis-tour",
+      "category": "sports",
+      "mechanics": [
+        "serve",
+        "positioning",
+        "rally"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "cycling-peloton",
+      "category": "sports",
+      "mechanics": [
+        "pacing",
+        "drafting",
+        "sprint"
+      ],
+      "modes": [
+        "solo",
+        "stage",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "martial-arts-dojo",
+      "category": "fighting",
+      "mechanics": [
+        "stance",
+        "combo",
+        "defense"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "dance-studio",
+      "category": "rhythm",
+      "mechanics": [
+        "choreography",
+        "beat-match",
+        "combo"
+      ],
+      "modes": [
+        "solo",
+        "score-attack",
+        "duel"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "music-composer",
+      "category": "creative",
+      "mechanics": [
+        "melody",
+        "arrangement",
+        "harmony"
+      ],
+      "modes": [
+        "solo",
+        "challenge",
+        "studio"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "fashion-house",
+      "category": "creative-sim",
+      "mechanics": [
+        "design",
+        "styling",
+        "trend-match"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "interior-architect",
+      "category": "creative-sim",
+      "mechanics": [
+        "layout",
+        "color",
+        "harmony"
+      ],
+      "modes": [
+        "solo",
+        "project",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "robotics-lab",
+      "category": "engineering",
+      "mechanics": [
+        "assembly",
+        "circuit-logic",
+        "automation"
+      ],
+      "modes": [
+        "solo",
+        "mission",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "space-colony",
+      "category": "sci-fi-sim",
+      "mechanics": [
+        "life-support",
+        "resource-balancing",
+        "research"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "planet-defender",
+      "category": "arcade",
+      "mechanics": [
+        "aim",
+        "dodge",
+        "wave-survival"
+      ],
+      "modes": [
+        "solo",
+        "endless",
+        "boss-rush"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "side-scroller",
+      "category": "platformer",
+      "mechanics": [
+        "jump",
+        "timing",
+        "collectibles"
+      ],
+      "modes": [
+        "solo",
+        "speedrun",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "roguelite-depths",
+      "category": "adventure",
+      "mechanics": [
+        "procedural-levels",
+        "build-choice",
+        "permadeath"
+      ],
+      "modes": [
+        "solo",
+        "run",
+        "daily"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "zombie-survival",
+      "category": "survival",
+      "mechanics": [
+        "scavenge",
+        "craft",
+        "defend"
+      ],
+      "modes": [
+        "solo",
+        "co-op",
+        "waves"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "monster-tamer",
+      "category": "collection-rpg",
+      "mechanics": [
+        "capture",
+        "team-build",
+        "battle"
+      ],
+      "modes": [
+        "solo",
+        "league",
+        "adventure"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "fantasy-quest",
+      "category": "role-playing",
+      "mechanics": [
+        "character-build",
+        "questing",
+        "turn-combat"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "co-op"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "card-battler",
+      "category": "cards",
+      "mechanics": [
+        "deck-build",
+        "synergy",
+        "turn-combat"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "social-deduction",
+      "category": "social",
+      "mechanics": [
+        "hidden-role",
+        "discussion",
+        "voting"
+      ],
+      "modes": [
+        "party",
+        "team",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "party-chaos",
+      "category": "party",
+      "mechanics": [
+        "reaction",
+        "mini-game",
+        "team-score"
+      ],
+      "modes": [
+        "party",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "co-op-rescue",
+      "category": "cooperative",
+      "mechanics": [
+        "role-coordination",
+        "route-planning",
+        "rescue"
+      ],
+      "modes": [
+        "solo",
+        "co-op",
+        "mission"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "language-quest",
+      "category": "education",
+      "mechanics": [
+        "listening",
+        "vocabulary",
+        "translation"
+      ],
+      "modes": [
+        "solo",
+        "daily",
+        "streak"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "science-lab",
+      "category": "education",
+      "mechanics": [
+        "experiment",
+        "hypothesis",
+        "measurement"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "geography-globe",
+      "category": "trivia",
+      "mechanics": [
+        "map-location",
+        "flag-match",
+        "capital-quiz"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "daily"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "history-chronicle",
+      "category": "trivia",
+      "mechanics": [
+        "timeline",
+        "cause-effect",
+        "artifact-match"
+      ],
+      "modes": [
+        "solo",
+        "episode",
+        "duel"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "coding-puzzle",
+      "category": "education",
+      "mechanics": [
+        "sequence",
+        "debugging",
+        "algorithm-design"
+      ],
+      "modes": [
+        "solo",
+        "level",
+        "daily"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "business-tycoon",
+      "category": "economy-sim",
+      "mechanics": [
+        "pricing",
+        "inventory",
+        "investment"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "stock-market-sim",
+      "category": "finance-sim",
+      "mechanics": [
+        "portfolio-risk",
+        "market-events",
+        "allocation"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "pet-care",
+      "category": "life-sim",
+      "mechanics": [
+        "feeding",
+        "training",
+        "habitat-care"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "beauty-studio",
+      "category": "creative-sim",
+      "mechanics": [
+        "color-match",
+        "style-design",
+        "client-brief"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "photo-safari",
+      "category": "photography",
+      "mechanics": [
+        "framing",
+        "focus",
+        "subject-tracking"
+      ],
+      "modes": [
+        "solo",
+        "expedition",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "cooking-lab",
+      "category": "cooking",
+      "mechanics": [
+        "recipe-sequence",
+        "heat-control",
+        "ingredient-match"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "time-attack"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "fishing-angler-pro",
+      "category": "fishing",
+      "mechanics": [
+        "lure-selection",
+        "weather-reading",
+        "fight-control"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "golf-links",
+      "category": "sports",
+      "mechanics": [
+        "club-selection",
+        "wind-reading",
+        "putting"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "pool-hall",
+      "category": "cue-sports",
+      "mechanics": [
+        "angle",
+        "spin",
+        "positioning"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "bowling-tour",
+      "category": "sports",
+      "mechanics": [
+        "aim",
+        "spin",
+        "timing"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "ski-resort-manager",
+      "category": "management",
+      "mechanics": [
+        "lift-capacity",
+        "slope-grooming",
+        "guest-flow"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "construction-crew",
+      "category": "simulation",
+      "mechanics": [
+        "vehicle-control",
+        "site-planning",
+        "resource-delivery"
+      ],
+      "modes": [
+        "solo",
+        "contract",
+        "sandbox"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "delivery-network",
+      "category": "logistics",
+      "mechanics": [
+        "route-optimization",
+        "dispatch",
+        "capacity"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "endless"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "eco-city",
+      "category": "city-builder",
+      "mechanics": [
+        "pollution-control",
+        "energy-grid",
+        "zoning"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "mystery-museum",
+      "category": "adventure",
+      "mechanics": [
+        "artifact-search",
+        "logic-locks",
+        "story-branch"
+      ],
+      "modes": [
+        "solo",
+        "episode",
+        "daily"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "arcade-survival",
+      "category": "arcade",
+      "mechanics": [
+        "dodge",
+        "upgrade",
+        "wave-patterns"
+      ],
+      "modes": [
+        "solo",
+        "endless",
+        "boss-rush"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "precision-aim",
+      "category": "skill",
+      "mechanics": [
+        "target-tracking",
+        "reaction",
+        "accuracy"
+      ],
+      "modes": [
+        "solo",
+        "time-attack",
+        "duel"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "balance-works",
+      "category": "physics-puzzle",
+      "mechanics": [
+        "gravity",
+        "weight-distribution",
+        "stability"
+      ],
+      "modes": [
+        "solo",
+        "level",
+        "daily"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "water-park",
+      "category": "management",
+      "mechanics": [
+        "guest-flow",
+        "ride-design",
+        "safety"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "theme-park",
+      "category": "management",
+      "mechanics": [
+        "attraction-layout",
+        "queue-design",
+        "economy"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "space-racing",
+      "category": "racing",
+      "mechanics": [
+        "orbital-lines",
+        "boost-management",
+        "obstacles"
+      ],
+      "modes": [
+        "solo",
+        "ghost",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "drone-pilot",
+      "category": "simulation",
+      "mechanics": [
+        "flight-control",
+        "precision-landing",
+        "obstacle-course"
+      ],
+      "modes": [
+        "solo",
+        "mission",
+        "time-trial"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "scooter-city",
+      "category": "mobility",
+      "mechanics": [
+        "traffic-awareness",
+        "route-choice",
+        "parking"
+      ],
+      "modes": [
+        "solo",
+        "challenge",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "ice-hockey",
+      "category": "sports",
+      "mechanics": [
+        "passing",
+        "shooting",
+        "positioning"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "volleyball-arena",
+      "category": "sports",
+      "mechanics": [
+        "serve",
+        "block",
+        "team-rotation"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "cricket-league",
+      "category": "sports",
+      "mechanics": [
+        "batting",
+        "bowling",
+        "field-placement"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "duel"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "rugby-tactics",
+      "category": "sports",
+      "mechanics": [
+        "passing",
+        "kicking",
+        "territory"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "climbing-route",
+      "category": "outdoor",
+      "mechanics": [
+        "grip-selection",
+        "stamina",
+        "route-reading"
+      ],
+      "modes": [
+        "solo",
+        "challenge",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "camping-survival",
+      "category": "outdoor",
+      "mechanics": [
+        "shelter",
+        "firecraft",
+        "resource-management"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "expedition"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "sudoku-killer",
+      "category": "number-puzzles",
+      "mechanics": [
+        "sum-constraints",
+        "elimination",
+        "region-logic"
+      ],
+      "modes": [
+        "solo",
+        "daily",
+        "marathon"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "word-cross",
+      "category": "words",
+      "mechanics": [
+        "clue-solving",
+        "intersections",
+        "theme-discovery"
+      ],
+      "modes": [
+        "solo",
+        "daily",
+        "timed"
+      ],
+      "input": "keyboard"
+    },
+    {
+      "id": "cryptogram-lab",
+      "category": "cipher",
+      "mechanics": [
+        "substitution",
+        "pattern-analysis",
+        "frequency"
+      ],
+      "modes": [
+        "solo",
+        "episode",
+        "daily"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "alchemy-craft",
+      "category": "crafting",
+      "mechanics": [
+        "element-combination",
+        "discovery",
+        "recipe-chain"
+      ],
+      "modes": [
+        "solo",
+        "collection",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "gem-match",
+      "category": "match-three",
+      "mechanics": [
+        "swap",
+        "chain-reaction",
+        "board-clear"
+      ],
+      "modes": [
+        "solo",
+        "level",
+        "marathon"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "bubble-trajectory",
+      "category": "arcade",
+      "mechanics": [
+        "angle",
+        "ricochet",
+        "color-match"
+      ],
+      "modes": [
+        "solo",
+        "level",
+        "endless"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "pinball-circuit",
+      "category": "arcade",
+      "mechanics": [
+        "flipper-timing",
+        "combo",
+        "table-objectives"
+      ],
+      "modes": [
+        "solo",
+        "score-attack",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "mini-golf-world",
+      "category": "sports",
+      "mechanics": [
+        "terrain-reading",
+        "putting",
+        "obstacles"
+      ],
+      "modes": [
+        "solo",
+        "course",
+        "duel"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "snowboard-freeride",
+      "category": "winter-sports",
+      "mechanics": [
+        "trick-combo",
+        "landing",
+        "terrain-choice"
+      ],
+      "modes": [
+        "solo",
+        "ghost",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "desert-rally-team",
+      "category": "motorsport",
+      "mechanics": [
+        "navigation",
+        "repair",
+        "co-driver-calls"
+      ],
+      "modes": [
+        "solo",
+        "stage",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "classic-car-restorer",
+      "category": "automotive",
+      "mechanics": [
+        "diagnosis",
+        "part-selection",
+        "restoration"
+      ],
+      "modes": [
+        "solo",
+        "project",
+        "collection"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "marine-rescue",
+      "category": "nautical",
+      "mechanics": [
+        "navigation",
+        "weather",
+        "response-coordination"
+      ],
+      "modes": [
+        "solo",
+        "mission",
+        "scenario"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "farm-machinery",
+      "category": "simulation",
+      "mechanics": [
+        "field-planning",
+        "vehicle-control",
+        "harvest-timing"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "fashion-runway",
+      "category": "creative",
+      "mechanics": [
+        "outfit-composition",
+        "theme-match",
+        "judging"
+      ],
+      "modes": [
+        "solo",
+        "season",
+        "challenge"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "interstellar-trader",
+      "category": "economy-sim",
+      "mechanics": [
+        "trade-routes",
+        "price-arbitrage",
+        "ship-upgrade"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "museum-curator",
+      "category": "management",
+      "mechanics": [
+        "collection-layout",
+        "authenticity",
+        "visitor-flow"
+      ],
+      "modes": [
+        "solo",
+        "project",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "wild-angler",
+      "category": "fishing",
+      "mechanics": [
+        "species-identification",
+        "habitat",
+        "catch-release"
+      ],
+      "modes": [
+        "solo",
+        "expedition",
+        "challenge"
+      ],
+      "input": "touch"
+    }
+  ]
+}
