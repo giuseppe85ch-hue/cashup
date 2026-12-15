@@ -109,3 +109,8 @@ jobs:
           PGPASSWORD: postgres
         run: |
           psql --host localhost --username postgres --dbname postgres --set ON_ERROR_STOP=1 --file supabase/tests/auth_account_deletion_history_test.sql
+      - name: Verify unified module records RLS and lifecycle
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql --host localhost --username postgres --dbname postgres --set ON_ERROR_STOP=1 --file supabase/tests/unified_module_records_rls_test.sql
