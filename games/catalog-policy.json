@@ -16,7 +16,7 @@
     "excludedFromMainGamesTarget": true
   },
   "taxonomy": {
-    "currentFamilyCount": 229,
+    "currentFamilyCount": 249,
     "expandedDomains": [
       "classic-and-modern-board-games",
       "chess-and-regional-chess",
@@ -103,7 +103,28 @@
       "team-battue-hunting-simulation",
       "hunting-dog-field-trials",
       "tracking-leagues",
-      "conservation-and-wildlife-photography"
+      "conservation-and-wildlife-photography",
+      "equestrian-sports",
+      "horse-racing-gallop",
+      "horse-racing-trot",
+      "sulky-and-harness-racing",
+      "palio-and-historic-horse-races",
+      "polo",
+      "show-jumping",
+      "dressage",
+      "eventing",
+      "carriage-driving",
+      "western-riding-and-reining",
+      "horse-endurance",
+      "stable-and-equine-management",
+      "clay-target-sports",
+      "skeet-and-trap-simulation",
+      "sporting-clays",
+      "target-archery",
+      "field-archery",
+      "3d-archery",
+      "compound-archery",
+      "biathlon"
     ]
   },
   "huntingAndAnimalWelfare": {
@@ -250,6 +271,79 @@
       "claw and prize games",
       "virtual sports",
       "cooperative score attack"
+    ]
+  },
+  "equestrianSports": {
+    "scope": "A broad, original horse-sport simulation collection. Race and competition formats are represented as sports simulations, with horse welfare, fair play and responsible care built into scoring.",
+    "disciplines": [
+      "palio-di-siena-inspired-historic-city-race",
+      "flat-racing-gallop",
+      "harness-racing-trot",
+      "sulky-and-cart-racing",
+      "endurance-riding",
+      "polo",
+      "show-jumping",
+      "dressage",
+      "eventing",
+      "carriage-driving",
+      "western-riding",
+      "reining",
+      "cross-country",
+      "vaulting",
+      "trail-riding",
+      "horse-training",
+      "stable-management",
+      "breeding-and-bloodlines"
+    ],
+    "competitionFormats": [
+      "individual",
+      "pairs",
+      "team-relay",
+      "stable-versus-stable",
+      "club-league",
+      "regional-cup",
+      "national-championship",
+      "international-cup",
+      "seasonal-circuit",
+      "career-mode",
+      "time-trial",
+      "historical-event-mode"
+    ],
+    "welfareRules": [
+      "Horse health, rest, conditioning and safe workload affect performance.",
+      "No reward for abusive handling or unsafe training.",
+      "Palio-inspired mode is fictionalized and respectful; no claim of official affiliation or licensed event assets.",
+      "Use original names, tracks, art, music and branding unless licensed."
+    ]
+  },
+  "precisionTargetSports": {
+    "scope": "Non-graphic, rules-based digital simulations of precision target sports. They do not teach real-world weapon handling.",
+    "disciplines": [
+      "clay-target-skeet",
+      "clay-target-trap",
+      "sporting-clays-course",
+      "archery-olympic-recurve",
+      "archery-compound",
+      "field-archery",
+      "3d-archery",
+      "indoor-target-archery",
+      "biathlon-target-stage",
+      "precision-target-challenges"
+    ],
+    "modes": [
+      "solo-practice",
+      "precision-score-attack",
+      "head-to-head",
+      "team-relay",
+      "club-league",
+      "national-cup",
+      "international-championship",
+      "daily-challenges"
+    ],
+    "guardrails": [
+      "Digital target-sport gameplay only; no real-world weapon construction, modification or operational instruction.",
+      "Use abstract controls, target timing, scoring rules and sportsmanship.",
+      "No real-money wagering or gambling mechanics."
     ]
   }
 }
