@@ -60,6 +60,9 @@ Locale-aware dates, numbers and currencies; translation workflow; right-to-left 
 11. Load/performance tests, observability, backup restore, incident response and rollback rehearsal.
 12. Store metadata, screenshots, accessibility review and release approval.
 
+### Account deletion migration update (15 December 2026)
+The development branch contains `supabase/migrations/20261215040000_cashup_auth_account_deletion_history.sql`. It converts the BRAIN actor/creator foreign keys to `ON DELETE SET NULL` and relaxes three attribution columns to nullable, so deletion of an Auth identity no longer has to erase historical approvals, task records, memory records or audit events. This is only the database-side dependency fix: the migration has not been applied to the live project; a user-facing authenticated deletion endpoint, personal-data erasure/retention classification, export workflow and end-to-end deletion test remain required. Do not mark account deletion complete until those gates pass.
+
 ## Current known blockers to close
 - Android release build and artifact verification on the current commit.
 - iOS project/bundle validation, Apple signing credentials and physical-device test.
