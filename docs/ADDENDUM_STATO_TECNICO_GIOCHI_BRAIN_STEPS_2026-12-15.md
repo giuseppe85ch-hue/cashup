@@ -92,3 +92,32 @@ Al controllo documentale del 15 dicembre:
 - Nessuna delle due PR equivale a rilascio in produzione.
 - Merge, pubblicazione, spesa e accettazione di contratti richiedono verifiche/approvazioni separate.
 
+
+## 4. Revisione statica aggiuntiva del contapassi e del webhook pubblicitario
+
+### Contapassi Android
+File esaminati nel branch operativo `feature/cashup-200k-games-200-launch`: `App.js`, `plugins/native/CashupStepCounterModule.kt`, `plugins/native/CashupStepCounterService.kt`, `plugins/withCashupStepCounter.js`, `app.json`, `index.html`.
+- Il bridge WebView accetta messaggi per lettura passi, diagnostica fonti e stop del servizio; la navigazione è limitata all'origine CASHUP.
+- Android richiede `ACTIVITY_RECOGNITION` su API 29+ e notifica su API 33+ prima di avviare il tracking.
+- Il modulo usa `Sensor.TYPE_STEP_COUNTER`; non somma `TYPE_STEP_DETECTOR`.
+- Il plugin dichiara `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_HEALTH`, `ACTIVITY_RECOGNITION`, `POST_NOTIFICATIONS`, e il servizio foreground type `health`.
+- Il servizio mantiene il totale giornaliero e il baseline del contatore hardware in SharedPreferences. La lettura nativa restituisce il totale salvato; la registrazione del listener è asincrona.
+- La schermata Web legge il valore su richiesta dell'utente; il valore può essere quello persistito al momento della lettura e aggiornarsi al successivo refresh. Non c'è prova di aggiornamento visivo in tempo reale.
+- Non è presente nel plugin un receiver BOOT_COMPLETED che riattivi il servizio dopo riavvio. La ripresa dopo reboot non è quindi dimostrata; il documento di recovery già lo segnala.
+- La logica di baseline ignora il valore cumulativo iniziale quando il servizio viene attivato per la prima volta: non recupera i passi precedenti all'attivazione, come dichiarato nel piano.
+- Il controllo di plausibilità del delta è un filtro euristico, non prova anti-frode e non corregge falsi positivi prodotti dal sensore stesso.
+
+**Esito revisione statica:** architettura coerente per un prototipo Android con servizio visibile, ma non sufficiente a dichiarare il contapassi accurato o pronto per premi. Restano obbligatori test fisici sullo Xiaomi Poco M7: telefono fermo, oscillazioni del braccio, camminata reale di riferimento, tasca/mano, scale, background, batteria, processo terminato, riavvio e cambio giorno/fuso.
+
+### Webhook premi pubblicitari
+File esaminato: `supabase/functions/cashup-ad-reward-verify/index.ts`.
+- Richiede `CASHUP_AD_PROVIDER_SECRET`, `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`; senza configurazione restituisce 503.
+- Verifica HMAC-SHA256 su stringa canonica provider, event ID, user ID, placement e punti.
+- Limita i punti a interi da 1 a 100 e valida gli identificativi.
+- Gestisce il conflitto DB 23505 come evento duplicato, quindi l'idempotenza dipende anche da un vincolo univoco sul provider/event ID nella tabella.
+- Non include timestamp o nonce esplicito nella firma; la protezione replay dipende dal vincolo univoco e dalla corretta gestione dell'ID evento del provider. Va verificata con test end-to-end.
+- La funzione usa service-role key e non deve essere invocabile con segreti esposti nel client. Il provider deve firmare gli eventi; non accettare chiamate client-side come prova di visualizzazione.
+- CORS `*` non sostituisce autenticazione: la sicurezza qui dipende dalla firma e dai segreti. La configurazione effettiva del secret e del provider non è provata dal solo codice.
+- Il codice crea eventi `verified`; ciò non dimostra che un provider sia integrato, che i punti siano spendibili o che il webhook sia distribuito in produzione.
+
+**Esito revisione statica:** non attivare rewarded ads né attribuire premi finché non siano verificati secret, vincolo univoco, firma del provider, replay, importi, riconciliazione, log, RLS e flusso di ledger end-to-end.
