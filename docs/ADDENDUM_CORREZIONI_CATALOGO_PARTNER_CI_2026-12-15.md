@@ -76,3 +76,10 @@ Al momento della verifica iniziale entrambi erano queued; il loro esito va recup
 
 ## 6. Regola di accuratezza
 Un obiettivo non è un risultato. Un concept non è un gioco completo. Una build su emulatore non è un test su dispositivo fisico. Un'email non è un contratto. Una candidatura non è un'approvazione. Una commissione nominale non è un ricavo finché una vendita valida non viene riconosciuta e pagata.
+
+## 7. Deploy preview Cloudflare — distinguere commit pubblicati
+Le notifiche Cloudflare Pages via GitHub hanno confermato deploy preview riusciti su commit precedenti:
+- PR #28: commit `4f1c46a`, preview `https://feature-cashup-200k-games-20.cashup-859.pages.dev`.
+- PR #29: commit `3438b27`, preview `https://archive-master-history-2026.cashup-859.pages.dev`.
+
+Queste notifiche dimostrano che quei commit sono stati compilati e pubblicati come **preview di branch**, non che i commit più recenti siano già deployati e non che la produzione `main` sia stata aggiornata. I branch hanno ricevuto ulteriori commit dopo le notifiche; occorre una nuova conferma Cloudflare riferita all'head corrente prima di dichiarare aggiornate le rispettive preview.
