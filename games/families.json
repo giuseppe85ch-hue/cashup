@@ -1,5 +1,5 @@
 {
-  "count": 331,
+  "count": 335,
   "families": [
     {
       "id": "logic-grid",
@@ -4977,11 +4977,74 @@
         "world-series"
       ],
       "input": "touch"
+    },
+    {
+      "id": "billiards-cue-sports",
+      "category": "cue-sports",
+      "mechanics": [
+        "aim-and-angle",
+        "spin-control",
+        "table-positioning"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "table-tennis-world-tour",
+      "category": "racket-sports",
+      "mechanics": [
+        "serve-return",
+        "rally-timing",
+        "spin-placement"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "doubles",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "target-archery-league",
+      "category": "target-sports",
+      "mechanics": [
+        "aim-stability",
+        "wind-compensation",
+        "release-timing"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "winter-biathlon-circuit",
+      "category": "winter-sports",
+      "mechanics": [
+        "cross-country-endurance",
+        "precision-shooting-simulation",
+        "transition-management"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "time-trial",
+        "tournament"
+      ],
+      "input": "touch"
     }
   ],
   "catalogPolicy": {
     "mainGamesTarget": 60000000,
-    "miniGamesMaximum": 3000,
+    "miniGamesMaximum": 20000,
     "miniGamesCountedSeparately": true,
     "mainCatalogExcludesMiniGames": true,
     "qualityRule": "A catalogue entry is not a completed playable game until its own gameplay, content, rights, accessibility, device QA and anti-cheat/release gates pass.",
