@@ -295,7 +295,9 @@ create policy "published events readable" on public.cashup_events for select to 
 create policy "published content readable" on public.cashup_content_catalog for select to authenticated using (status='published');
 
 -- User-owned rows: only the owner can read or mutate their own participation/profile/follow/report/order/registration/notification data.
-create policy "own mission participations" on public.cashup_mission_participations for all to authenticated using (user_id=auth.uid()) with check (user_id=auth.uid());
+create policy "own mission participations read" on public.cashup_mission_participations for select to authenticated using (user_id=auth.uid());
+create policy "own mission participation start" on public.cashup_mission_participations for insert to authenticated with check (user_id=auth.uid() and status in ('started','submitted') and verified_at is null and claimed_at is null);
+create policy "own mission participation update" on public.cashup_mission_participations for update to authenticated using (user_id=auth.uid() and status in ('started','submitted')) with check (user_id=auth.uid() and status in ('started','submitted') and verified_at is null and claimed_at is null);
 create policy "own referrals readable" on public.cashup_referrals for select to authenticated using (inviter_user_id=auth.uid() or invitee_user_id=auth.uid());
 create policy "own social profile manage" on public.cashup_social_profiles for all to authenticated using (user_id=auth.uid()) with check (user_id=auth.uid());
 create policy "own follows manage" on public.cashup_social_follows for all to authenticated using (follower_id=auth.uid()) with check (follower_id=auth.uid());
@@ -307,7 +309,9 @@ create policy "buyer orders read create" on public.cashup_market_orders for sele
 create policy "buyer order create" on public.cashup_market_orders for insert to authenticated with check (buyer_user_id=auth.uid() and status='created');
 create policy "own auction bids read create" on public.cashup_auction_bids for select to authenticated using (bidder_user_id=auth.uid());
 create policy "own auction bid create" on public.cashup_auction_bids for insert to authenticated with check (bidder_user_id=auth.uid() and status='placed');
-create policy "event registrations manage" on public.cashup_event_registrations for all to authenticated using (user_id=auth.uid()) with check (user_id=auth.uid());
+create policy "own event registrations read" on public.cashup_event_registrations for select to authenticated using (user_id=auth.uid());
+create policy "own event registrations create" on public.cashup_event_registrations for insert to authenticated with check (user_id=auth.uid() and status in ('registered','waitlisted'));
+create policy "own event registrations cancel" on public.cashup_event_registrations for update to authenticated using (user_id=auth.uid() and status in ('registered','waitlisted')) with check (user_id=auth.uid() and status='cancelled');
 create policy "own notifications read update" on public.cashup_user_notifications for select to authenticated using (user_id=auth.uid());
 create policy "own notification mark read" on public.cashup_user_notifications for update to authenticated using (user_id=auth.uid()) with check (user_id=auth.uid());
 
