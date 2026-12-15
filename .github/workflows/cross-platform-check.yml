@@ -23,6 +23,7 @@ on:
       - "globalization.js"
       - "games/**"
       - "scripts/**"
+      - "supabase/**"
       - ".github/workflows/cross-platform-check.yml"
 
 jobs:
@@ -68,3 +69,30 @@ jobs:
           mkdir -p /tmp/cashup-ios-assets
           npx expo export:embed --platform ios --dev false --entry-file index.js --bundle-output /tmp/cashup-ios.bundle --assets-dest /tmp/cashup-ios-assets
           test -s /tmp/cashup-ios.bundle
+
+  account-deletion-migration-test:
+    name: PostgreSQL account deletion migration regression
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply migration and verify preserved history
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql --host localhost --username postgres --dbname postgres --set ON_ERROR_STOP=1 --file supabase/tests/auth_account_deletion_history_test.sql
