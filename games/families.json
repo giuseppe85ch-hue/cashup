@@ -1,5 +1,5 @@
 {
-  "count": 249,
+  "count": 279,
   "families": [
     {
       "id": "logic-grid",
@@ -3747,11 +3747,461 @@
         "showcase"
       ],
       "input": "tap"
+    },
+    {
+      "id": "water-polo-arena",
+      "category": "water-sports",
+      "mechanics": [
+        "passing",
+        "positioning",
+        "goalkeeping"
+      ],
+      "modes": [
+        "team",
+        "league",
+        "world-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "open-water-swimming",
+      "category": "water-sports",
+      "mechanics": [
+        "pace",
+        "drafting",
+        "course-navigation"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sea-swimming-crossings",
+      "category": "water-sports",
+      "mechanics": [
+        "current-reading",
+        "stamina",
+        "route-planning"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "pool-swimming-sprint",
+      "category": "water-sports",
+      "mechanics": [
+        "start-reaction",
+        "stroke-rhythm",
+        "turn-precision"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "meet"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "swimming-medley",
+      "category": "water-sports",
+      "mechanics": [
+        "stroke-transitions",
+        "pacing",
+        "split-management"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "freestyle-relay",
+      "category": "water-sports",
+      "mechanics": [
+        "team-order",
+        "exchange-timing",
+        "pace"
+      ],
+      "modes": [
+        "team",
+        "club-league",
+        "world-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "ocean-kayak-racing",
+      "category": "paddlesports",
+      "mechanics": [
+        "stroke-cadence",
+        "wave-reading",
+        "buoy-rounding"
+      ],
+      "modes": [
+        "solo",
+        "pairs",
+        "regatta"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "canoe-sprint",
+      "category": "paddlesports",
+      "mechanics": [
+        "synchronization",
+        "stroke-power",
+        "lane-control"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "canoe-slalom",
+      "category": "paddlesports",
+      "mechanics": [
+        "gate-sequence",
+        "current-reading",
+        "time-penalties"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "world-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "rowing-regatta",
+      "category": "rowing",
+      "mechanics": [
+        "crew-synchronization",
+        "stroke-rate",
+        "race-pacing"
+      ],
+      "modes": [
+        "solo",
+        "crew",
+        "regatta"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "coastal-rowing",
+      "category": "rowing",
+      "mechanics": [
+        "wave-management",
+        "beach-start",
+        "navigation"
+      ],
+      "modes": [
+        "solo",
+        "crew",
+        "sea-championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "dragon-boat-racing",
+      "category": "paddlesports",
+      "mechanics": [
+        "crew-rhythm",
+        "drummer-cadence",
+        "sprint-pacing"
+      ],
+      "modes": [
+        "team",
+        "club-cup",
+        "festival"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "surfing-world-tour",
+      "category": "surf-sports",
+      "mechanics": [
+        "wave-selection",
+        "maneuver-combinations",
+        "heat-strategy"
+      ],
+      "modes": [
+        "career",
+        "heat",
+        "world-tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "bodyboarding-challenge",
+      "category": "surf-sports",
+      "mechanics": [
+        "wave-positioning",
+        "trick-execution",
+        "heat-scoring"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "windsurf-racing",
+      "category": "surf-sports",
+      "mechanics": [
+        "wind-angle",
+        "sail-trim",
+        "course-rounding"
+      ],
+      "modes": [
+        "solo",
+        "fleet",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "kitesurf-freestyle",
+      "category": "surf-sports",
+      "mechanics": [
+        "airtime",
+        "trick-sequences",
+        "landing-control"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sailing-offshore-ocean",
+      "category": "nautical",
+      "mechanics": [
+        "weather-routing",
+        "crew-management",
+        "endurance"
+      ],
+      "modes": [
+        "solo",
+        "crew",
+        "ocean-race"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "powerboat-circuit",
+      "category": "water-motorsport",
+      "mechanics": [
+        "throttle-control",
+        "buoy-lines",
+        "racecraft"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "offshore-powerboat-racing",
+      "category": "water-motorsport",
+      "mechanics": [
+        "sea-state",
+        "navigation",
+        "endurance"
+      ],
+      "modes": [
+        "crew",
+        "team",
+        "offshore-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "jet-ski-racing",
+      "category": "water-motorsport",
+      "mechanics": [
+        "buoy-course",
+        "balance",
+        "sprint-control"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "water-ski-slalom",
+      "category": "water-sports",
+      "mechanics": [
+        "buoy-line",
+        "edge-control",
+        "timing"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "wakeboard-park",
+      "category": "water-sports",
+      "mechanics": [
+        "obstacle-lines",
+        "trick-combinations",
+        "landing"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tour"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "diving-platform",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "takeoff",
+        "rotation",
+        "entry-precision"
+      ],
+      "modes": [
+        "solo",
+        "synchronized",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "synchronized-swimming",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "team-synchrony",
+        "routine-memory",
+        "precision-scoring"
+      ],
+      "modes": [
+        "solo",
+        "duet",
+        "team"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "underwater-hockey",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "breath-timing",
+        "team-positioning",
+        "puck-control"
+      ],
+      "modes": [
+        "team",
+        "league",
+        "cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "lifesaving-sport",
+      "category": "aquatic-sports",
+      "mechanics": [
+        "rescue-course",
+        "swim-speed",
+        "team-relay"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "triathlon-coast",
+      "category": "endurance-sports",
+      "mechanics": [
+        "swim-bike-run-transitions",
+        "pacing",
+        "course-management"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "sailing-match-race",
+      "category": "nautical",
+      "mechanics": [
+        "tactical-duels",
+        "wind-reading",
+        "mark-rounding"
+      ],
+      "modes": [
+        "duel",
+        "team",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "fishing-big-game-sport",
+      "category": "fishing",
+      "mechanics": [
+        "species-tracking",
+        "line-management",
+        "catch-and-release"
+      ],
+      "modes": [
+        "solo",
+        "crew",
+        "offshore-tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "marine-rescue-coastguard",
+      "category": "nautical-simulation",
+      "mechanics": [
+        "incident-prioritization",
+        "route-planning",
+        "crew-coordination"
+      ],
+      "modes": [
+        "mission",
+        "team",
+        "career"
+      ],
+      "input": "touch"
     }
   ],
   "catalogPolicy": {
     "mainGamesTarget": 60000000,
-    "miniGamesMaximum": 1500,
+    "miniGamesMaximum": 3000,
     "miniGamesCountedSeparately": true,
     "mainCatalogExcludesMiniGames": true,
     "qualityRule": "A catalogue entry is not a completed playable game until its own gameplay, content, rights, accessibility, device QA and anti-cheat/release gates pass.",
