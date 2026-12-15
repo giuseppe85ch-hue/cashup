@@ -63,6 +63,10 @@ Before a complete public launch:
 - No spend, subscription, recurring fee, exclusivity, minimum guarantee, advance or binding contract without specific approval.
 - Never claim a feature, game, build, partner integration or release is complete unless its implementation and required tests are evidenced.
 
+## Master completion control
+
+The consolidated scope, architecture, cross-platform requirements, revenue and reward safeguards, privacy/security controls, and release evidence checklist are maintained in [CASHUP completion blueprint](docs/CASHUP_COMPLETION_BLUEPRINT.md). It is the working control baseline; each requirement still needs implementation and evidence before it can be marked complete.
+
 ## Master roadmap and new business divisions
 
 The consolidated product portfolio, commercial priorities, international market sequence, security/legal release gates and truthful implementation status are maintained in:
