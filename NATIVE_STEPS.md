@@ -31,7 +31,7 @@
 7. cambio di giorno, cambio fuso orario, riavvio e revoca/ripristino permessi;
 8. prova su un secondo Android.
 
-Un APK QA con il nuovo servizio hardware è stato compilato sul commit `b53df3b`, ha verificato il bundle embedded ed è stato installato/avviato con successo nell'emulatore Android (run `49431798065`). Questo non equivale al test sul telefono fisico. La nuova build con Node 22, `npm ci` e patch Expo/tar v8 è in corso sul commit `b475eafa`. Nessun APK con il servizio hardware è stato ancora installato sullo Xiaomi Poco M7 4G.
+Un APK QA con il servizio hardware è stato compilato sul commit `56417e4e`, ha verificato il bundle embedded ed è stato installato/avviato con successo nell'emulatore Android (run `49455216271`, job `android-release`). Il commit successivo `55374ba9` corregge la conservazione dello stato `tracking_active` durante la distruzione/ricreazione sticky del servizio; la relativa build e i controlli sono in corso (run `49457006212`). Questo non equivale al test sul telefono fisico. Nessun APK con il servizio hardware è stato ancora collaudato sullo Xiaomi Poco M7 4G.
 
 ## Diagnostica origini dati
 
