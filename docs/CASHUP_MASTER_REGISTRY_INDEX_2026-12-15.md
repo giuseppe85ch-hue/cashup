@@ -375,3 +375,7 @@ Documento: `docs/CASHUP_BRAIN_AGENT_OPERATING_CHARTER_2026-12-15.md`. Definisce 
 
 ## 28. Addendum di avanzamento verificato — CI, BRAIN e sicurezza
 Fonte aggiornata: `docs/ADDENDUM_AVANZAMENTO_VERIFICATO_CI_BRAIN_2026-12-15.md`. Questo addendum supersede i soli stati tecnici precedenti che risultano superati; mantiene invariata la cronologia. Riporta il fix WebView/preview, i run CI 49431798065 e 49431798063, l'audit BRAIN live, l'interpretazione dei warning SECURITY DEFINER, i test reward ancora mancanti e l'assenza del lockfile.
+
+
+## 29. Aggiornamento finale di verifica — 15 dicembre 2026
+L'addendum `docs/ADDENDUM_AVANZAMENTO_VERIFICATO_CI_BRAIN_2026-12-15.md` è stato esteso con le correzioni Memory/Matematica, la toolchain Node 22/tar v8, il lockfile e audit a zero vulnerabilità sul commit 181b653, lo stato CI aggiornato e la verifica live dei 550 profili BRAIN. Gli esiti ancora pendenti sono marcati come tali; nessun merge o deploy produzione.
