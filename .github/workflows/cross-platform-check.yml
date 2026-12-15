@@ -50,6 +50,7 @@ jobs:
           node --check engagement.js
           node --check globalization.js
           node --check games/arcade.js
+          node --check games/catalog-browser.js
           node --input-type=module --check < games/cloud-progress.js
       - name: Verify deployed CASHUP website and manifest
         run: |
