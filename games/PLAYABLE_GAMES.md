@@ -5,8 +5,8 @@ Status: 10 playable arcade prototypes are implemented in the feature branch. Thi
 | ID | Game | Implementation | Required QA before production |
 |---|---|---|---|
 | reflex | Riflessi CASHUP | 30-second target tapping | timer boundaries, touch accuracy, duplicate start prevention, accessibility |
-| memory | Memory CASHUP | 8 symbol pairs | matching, mismatch reset, restart, completion exactly once |
-| math | Sfida matematica | 30-second arithmetic | answer validation, timer cleanup, restart, scoring |
+| memory | Memory CASHUP | 8 symbol pairs | matching, mismatch reset, restart during pending mismatch timeout, completion exactly once |
+| math | Sfida matematica | 30-second arithmetic | reject empty/non-integer answers (including zero-result questions), negative subtraction answers, timer cleanup, restart, scoring |
 | quiz | Quiz rapido | 5 randomized questions | answer correctness, no duplicate scoring, restart |
 | words | Parole in disordine | 5 word rounds | case/space handling, round completion, empty input |
 | sequence | Sequenza logica | memory sequence rounds | timeout/restart race, digit entry, sequence length |
