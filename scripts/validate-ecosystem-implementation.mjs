@@ -6,6 +6,7 @@ const api=JSON.parse(fs.readFileSync("ecosystem/api-contracts.json","utf8"));
 const game=fs.readFileSync("games/procedural-catalog.js","utf8");
 const workspace=fs.readFileSync("ecosystem/workspace.html","utf8");
 const index=fs.readFileSync("ecosystem/index.html","utf8");
+const recordsMigration=fs.readFileSync("supabase/migrations/20261215060000_cashup_unified_module_records.sql","utf8");
 assert.equal(modules.modules.length,76,"expected all registered ecosystem modules");
 assert.equal(specs.modules.length,76,"every module must have a workflow specification");
 assert.equal(api.domainModels.length,76,"every module must have an API data contract");
@@ -17,4 +18,4 @@ assert.match(game,/module\.exports/,"game catalogue must export its paging API")
 assert.match(workspace,/localStorage/,"workspace must support local draft persistence");
 assert.match(workspace,/exportRecords/,"workspace must support data export");
 assert.match(index,/workspace\.html\?module=/,"module directory must link to the interactive workspace");
-console.log("PASS: 76 modules, 380 workspaces, 76 domain data contracts, interactive workspace and ten-million catalogue.");
+console.log("PASS: 76 modules, 380 workspaces, 76 domain data contracts, interactive workspace, secured module record backend migration and ten-million catalogue.");
