@@ -10,7 +10,8 @@
     "prebuild": "expo prebuild",
     "build:android:apk": "eas build --platform android --profile preview",
     "build:android:store": "eas build --platform android --profile production",
-    "postinstall": "node scripts/patch-expo-cli-tar-v8.cjs"
+    "postinstall": "node scripts/patch-expo-cli-tar-v8.cjs",
+    "test:game-catalog": "node scripts/test-procedural-game-catalog.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
