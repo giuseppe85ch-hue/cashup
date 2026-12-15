@@ -106,3 +106,19 @@ BRAIN resta in modalità sicura: autonomia disabilitata, emergency stop attivo, 
 Primo traguardo: deduplicare i 550, preparare 10.000 profili distinti con istruzioni e test, poi avviare un pilot misurato di 25 agenti quando provider e credenziali siano autorizzati. Scalare progressivamente verso 10.000 e successivamente verso 15 milioni di identità logiche.
 
 Questo documento è una specifica architetturale e non prova che la flotta sia già attiva.
+
+
+## Aggiornamento di verifica live — 15 dicembre 2026
+Questa sezione aggiorna la fotografia del 14 dicembre senza cancellarne la cronologia.
+
+- Il progetto Supabase CASHUP `fzcricigqqpzcujrenkf` è `ACTIVE_HEALTHY` in `eu-west-1`.
+- Sono presenti 550 profili in `public.brain_agents` e 550 specifiche in `private.brain_agent_specs`.
+- Tutti i 550 profili sono ancora `planned`; tutte le specifiche sono `designed`. Conteggio live: 0 validated, 0 staged, 0 operational.
+- 287 profili richiedono approvazione umana; 263 sono read-only.
+- 27 missioni core che erano sotto 100 caratteri sono state ampliate alla versione 2 con responsabilità specifiche per reparto.
+- Verifica qualità: 550 missioni sopra la soglia minima; 550 confini completi; 550 acceptance test completi; 550 input contract e 550 output contract presenti.
+- Tutti i 550 hanno `allowed_tools=[]`, `max_spend_eur=0`, `model_provider=null` e `model_id=null`.
+- Autonomia false, emergency stop true, spesa automatica massima 0 EUR e approvazione umana per attività finanziarie/ad alto rischio.
+- La carta comune è documentata in `docs/CASHUP_BRAIN_AGENT_OPERATING_CHARTER_2026-12-15.md` nel branch archivio PR #29; definisce mandato, input/output, limiti, divieti, regole di reparto e gate di attivazione.
+
+Questa verifica non autorizza il passaggio a validated/staged/operational. Il pilot AI consultivo resta disabilitato senza budget esplicitamente autorizzato e provider configurato. La priorità è deduplicare e completare i profili prioritari, poi testare un pilot piccolo e misurabile prima di aumentare la flotta.
