@@ -4,7 +4,7 @@
 **Destinazione:** branch archivio `archive/master-history-2026-12-15`.
 
 ## 1. Conteggi dei giochi: tre livelli distinti
-- **Catalogo presente nel branch PR #28:** `games/catalog-index.json` dichiara 20.000 concept in 19 file, con 200 categorie nominali? No: il documento di audit del 14 dicembre indica 600 categorie previste, 100 popolate e 500 pianificate. Il piano catalogo deve quindi essere letto insieme al validator e al piano categorie; non sommare o confondere questi contatori.
+- **Catalogo presente nel branch PR #28:** `games/catalog-index.json` dichiara 20.000 concept distribuiti in 19 file. Il documento di audit del 14 dicembre indica inoltre 600 categorie previste, delle quali 100 popolate e 500 pianificate. I due conteggi descrivono dimensioni diverse e non vanno confusi.
 - **Obiettivo strategico successivo:** 2.000.000 schede/progetti distinti nel catalogo.
 - **Obiettivo di lancio:** 1.000 giochi completi, giocabili e collaudati.
 - **Prototipi nel branch PR #28:** il registro `games/PLAYABLE_GAMES.md` elenca 10 prototipi giocabili, ma li esclude espressamente dal conteggio dei giochi pronti per la produzione.
