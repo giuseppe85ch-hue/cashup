@@ -88,3 +88,15 @@ Apply only to distributable profit after operating costs, taxes and mandatory re
 
 ## Change control
 All work is developed on feature branches and validated by CI. Production remains unchanged until the owner explicitly approves merge and deployment. This document is a control baseline; implementation and evidence must be tracked separately.
+
+
+## Game catalogue expansion — 2026-12-15
+
+- Target catalogue: 10,000,000 deterministic game variants, addressable by stable IDs and paginated.
+- Current procedural catalogue: 107 game families across puzzle, words, mathematics, memory, strategy, board and card games, racing, motorsport, sports, simulation, fishing, nautical, education, creative, management, adventure, survival and additional categories.
+- The generator creates reproducible metadata/configurations; it does not mean ten million separately authored, fully playable, art-complete and quality-assured games exist. Each family/variant still requires actual gameplay implementation, original assets, rights review, accessibility and device QA before it can be represented as playable.
+
+## Domain workflow specification
+
+- `ecosystem/module-specifications.json` defines five workflow workspaces for each of the 76 registered ecosystem modules, including lifecycle, access roles, integration slots and quality gates (380 workspace definitions total).
+- These specifications are implementation blueprints; they do not represent completed UI, backend logic or live provider connections.
