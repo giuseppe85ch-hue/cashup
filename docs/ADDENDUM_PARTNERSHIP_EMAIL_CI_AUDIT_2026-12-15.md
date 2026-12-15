@@ -169,3 +169,13 @@ Ricerca eseguita: `CASHUP (affiliate OR partnership OR publisher OR advertising 
 36. DMS — seconda richiesta publisher monetization MENA, inviata l'11 dicembre.
 
 Nota: i due thread DMS sono due messaggi distinti allo stesso potenziale partner, non due aziende. I 36 thread non rappresentano 36 partnership né 36 risposte; rappresentano il perimetro della ricerca Gmail con i criteri sopra indicati. Un thread con più messaggi non equivale automaticamente a risposta positiva: classificazione basata sul mittente effettivo dei messaggi.
+
+## 8. Distinzione contabile: commissioni incassate vs commissioni trattenute
+Questa distinzione evita di classificare un costo di piattaforma come ricavo CASHUP:
+- **AirOva:** il 10% (eventualmente ridotto su piani a basso margine, o 12% dal mese successivo al raggiungimento della soglia indicata) è presentato dal partner come commissione dovuta al publisher CASHUP su vendite attribuite e validate. Ricavo potenziale, non ancora maturato.
+- **PlanJapan:** il 10% per vendita è presentato come commissione del publisher CASHUP. Ricavo potenziale, non ancora maturato.
+- **Nomad:** il 10% su nuovi clienti e 5% su clienti esistenti sono le aliquote iniziali indicate per l'affiliato. Ricavo potenziale, non ancora maturato.
+- **Halo:** il 10% sul primo ordine di nuovi clienti è una commissione publisher, ma CASHUP non è ammissibile prima di traffico reale e lancio.
+- **NUMU:** il 25% è la commissione che NUMU trattiene/applica sugli ordini completati tramite la piattaforma. Per CASHUP, che si candiderebbe come publisher venditore di inventory, va trattata come costo/commissione della piattaforma trattenuta sul valore dell'ordine, non come ricavo o commissione pagata a CASHUP. Occorre verificare nel contratto base di calcolo, IVA, eventuali processing fee, rimborsi e valuta.
+- **JNTO:** nessuna commissione, sponsorizzazione o pagamento è stato offerto nella risposta; sono state fornite risorse informative.
+Il ricavo netto CASHUP va calcolato dopo commissioni trattenute da piattaforme, rimborsi, costi PSP/FX, imposte e costi di supporto. Non usare mai la percentuale nominale come margine netto.
