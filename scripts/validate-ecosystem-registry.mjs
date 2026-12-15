@@ -24,12 +24,12 @@ for (const file of migrations) {
     records.push({ key, status, file });
     count++;
   }
-  const expected = file.includes("15030100") ? 24 : 50;
+  const expected = file.includes("15030100") ? 24 : 52;
   if (count !== expected) throw new Error(file + ": expected " + expected + " module records, found " + count);
 }
 const expanded = records.filter((item) => item.file.includes("15050000"));
 if (expanded.some((item) => item.status !== "planned")) {
   throw new Error("New domains must remain planned until implementation and release gates pass");
 }
-if (records.length !== 76) throw new Error("Expected 74 distinct registry entries, found " + records.length);
+if (records.length !== 76) throw new Error("Expected 76 distinct registry entries, found " + records.length);
 console.log("CASHUP ecosystem registry OK: 24 initial + 52 expanded = 76 unique modules; all new domains remain planned.");
