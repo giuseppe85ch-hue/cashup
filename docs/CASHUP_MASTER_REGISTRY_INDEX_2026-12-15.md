@@ -367,3 +367,7 @@ Le liste 56, 44, 54, 35 idee globali, 15 idee differenzianti, 26 prodotti quotid
 - priorità e criterio go/no-go;
 - stato tecnico/commerciale verificato.
 Nessuna voce va cancellata durante la deduplicazione: si collegano gli alias e si conserva la provenienza.
+
+
+## 27. Carta operativa BRAIN — istruzioni comuni
+Documento: `docs/CASHUP_BRAIN_AGENT_OPERATING_CHARTER_2026-12-15.md`. Definisce mandato, input/output, limiti, divieti, regole per reparto, criteri di validazione e rollout progressivo per tutti i profili BRAIN. Stato live verificato il 15 dicembre: 550 profili planned / 550 specifiche designed; 27 missioni core ampliate alla versione 2; 550 allowlist vuote e budget massimo per agente pari a 0 EUR; nessuna attivazione automatica. La carta non trasforma i profili in agenti attivi.
