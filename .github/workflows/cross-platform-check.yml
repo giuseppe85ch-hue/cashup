@@ -39,8 +39,10 @@ jobs:
           node-version: 22
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
-      - name: Test ten-million game variant catalogue
+      - name: Test ten-million game variant catalogue (not full-game count)
         run: npm run test:game-catalog
+      - name: Validate expanded full-game taxonomy and separate mini-game cap
+        run: node scripts/validate-game-catalog-policy.cjs
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Validate ecosystem implementation contracts and workspaces
