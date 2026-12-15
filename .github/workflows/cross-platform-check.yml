@@ -1,4 +1,9 @@
 name: CASHUP cross-platform checks
+
+concurrency:
+  group: cashup-cross-platform-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
