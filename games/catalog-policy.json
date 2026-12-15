@@ -11,15 +11,16 @@
     "launchReleasePolicy": "Release only individually tested titles; never represent concepts or generated variants as playable games."
   },
   "miniGames": {
-    "maximum": 3000,
+    "maximum": 20000,
     "separateCatalog": true,
     "excludedFromMainGamesTarget": true,
     "catalogPath": "games/mini-games/catalog.json",
     "sectionTitle": "CASHUP Mini-Games",
-    "sectionIsSeparate": true
+    "sectionIsSeparate": true,
+    "targetCount": 20000
   },
   "taxonomy": {
-    "currentFamilyCount": 331,
+    "currentFamilyCount": 335,
     "expandedDomains": [
       "classic-and-modern-board-games",
       "chess-and-regional-chess",
@@ -185,7 +186,11 @@
       "parkour",
       "drone-racing",
       "robot-combat-sport",
-      "e-sailing"
+      "e-sailing",
+      "cue-sports",
+      "racket-sports",
+      "target-sports",
+      "winter-sports"
     ]
   },
   "huntingAndAnimalWelfare": {
