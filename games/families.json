@@ -1,5 +1,5 @@
 {
-  "count": 107,
+  "count": 173,
   "families": [
     {
       "id": "logic-grid",
@@ -1603,6 +1603,1016 @@
         "challenge"
       ],
       "input": "touch"
+    },
+    {
+      "id": "chess-variants",
+      "category": "board-games",
+      "mechanics": [
+        "classical-chess",
+        "rapid",
+        "blitz",
+        "960",
+        "problem-solving"
+      ],
+      "modes": [
+        "solo",
+        "ranked",
+        "tournament",
+        "club"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "international-checkers",
+      "category": "board-games",
+      "mechanics": [
+        "international-draughts",
+        "english-checkers",
+        "russian-checkers",
+        "giveaway"
+      ],
+      "modes": [
+        "solo",
+        "ranked",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "backgammon-suite",
+      "category": "board-games",
+      "mechanics": [
+        "race",
+        "blocking",
+        "doubling-cube",
+        "match-play"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "go-strategy",
+      "category": "board-games",
+      "mechanics": [
+        "territory",
+        "life-and-death",
+        "ko",
+        "handicap"
+      ],
+      "modes": [
+        "solo",
+        "ranked",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "shogi-arena",
+      "category": "board-games",
+      "mechanics": [
+        "promotion",
+        "drops",
+        "mate-problems"
+      ],
+      "modes": [
+        "solo",
+        "ranked",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "xiangqi-palace",
+      "category": "board-games",
+      "mechanics": [
+        "river-control",
+        "cannon-lines",
+        "palace-check"
+      ],
+      "modes": [
+        "solo",
+        "ranked",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "reversi-othello",
+      "category": "board-games",
+      "mechanics": [
+        "disc-flipping",
+        "mobility",
+        "corner-control"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "mancala-kingdom",
+      "category": "board-games",
+      "mechanics": [
+        "sowing",
+        "capture",
+        "store-strategy"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "nine-mens-morris",
+      "category": "board-games",
+      "mechanics": [
+        "mill-formation",
+        "blocking",
+        "piece-movement"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "ludo-parcheesi",
+      "category": "board-games",
+      "mechanics": [
+        "race",
+        "safe-squares",
+        "team-play"
+      ],
+      "modes": [
+        "solo",
+        "family",
+        "multiplayer"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "snakes-ladders",
+      "category": "board-games",
+      "mechanics": [
+        "dice-race",
+        "risk",
+        "race-to-finish"
+      ],
+      "modes": [
+        "solo",
+        "family",
+        "multiplayer"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "battleship-fleet",
+      "category": "board-games",
+      "mechanics": [
+        "hidden-information",
+        "deduction",
+        "fleet-placement"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "stratego-command",
+      "category": "board-games",
+      "mechanics": [
+        "hidden-ranks",
+        "bluff",
+        "territory"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "risk-world-conquest",
+      "category": "board-games",
+      "mechanics": [
+        "area-control",
+        "alliances",
+        "logistics"
+      ],
+      "modes": [
+        "solo",
+        "campaign",
+        "multiplayer"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "catan-settlers",
+      "category": "board-games",
+      "mechanics": [
+        "resource-trading",
+        "settlement-building",
+        "route-control"
+      ],
+      "modes": [
+        "solo",
+        "multiplayer",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "ticket-to-ride-rails",
+      "category": "board-games",
+      "mechanics": [
+        "route-claiming",
+        "set-collection",
+        "network-building"
+      ],
+      "modes": [
+        "solo",
+        "multiplayer",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "carcassonne-landscape",
+      "category": "board-games",
+      "mechanics": [
+        "tile-placement",
+        "area-majority",
+        "meeple-control"
+      ],
+      "modes": [
+        "solo",
+        "multiplayer",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "scrabble-wordcraft",
+      "category": "board-games",
+      "mechanics": [
+        "word-building",
+        "letter-values",
+        "board-control"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "keyboard"
+    },
+    {
+      "id": "boggle-word-hunt",
+      "category": "board-games",
+      "mechanics": [
+        "grid-search",
+        "word-discovery",
+        "speed"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "cribbage-table",
+      "category": "cards",
+      "mechanics": [
+        "pegging",
+        "hand-scoring",
+        "crib"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "bridge-contract",
+      "category": "cards",
+      "mechanics": [
+        "bidding",
+        "trick-taking",
+        "partnership-signals"
+      ],
+      "modes": [
+        "solo",
+        "partnership",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "poker-tournament",
+      "category": "cards",
+      "mechanics": [
+        "hand-ranking",
+        "betting-strategy",
+        "table-position"
+      ],
+      "modes": [
+        "solo",
+        "private-table",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "blackjack-casino",
+      "category": "cards",
+      "mechanics": [
+        "hand-management",
+        "probability",
+        "dealer-play"
+      ],
+      "modes": [
+        "solo",
+        "table",
+        "practice"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "canasta-club",
+      "category": "cards",
+      "mechanics": [
+        "melds",
+        "wild-cards",
+        "partnership"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "rummy-family",
+      "category": "cards",
+      "mechanics": [
+        "runs",
+        "sets",
+        "discard-strategy"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "multiplayer"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "briscola-italiana",
+      "category": "cards",
+      "mechanics": [
+        "trick-taking",
+        "trump-management",
+        "card-counting"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "scopa-italiana",
+      "category": "cards",
+      "mechanics": [
+        "capture",
+        "sweep",
+        "endgame-count"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "tressette-table",
+      "category": "cards",
+      "mechanics": [
+        "trick-taking",
+        "signals",
+        "partnership"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "tarot-card-game",
+      "category": "cards",
+      "mechanics": [
+        "bidding",
+        "trick-taking",
+        "contract"
+      ],
+      "modes": [
+        "solo",
+        "multiplayer",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "hearts-spades-euchre",
+      "category": "cards",
+      "mechanics": [
+        "trick-avoidance",
+        "trump-calls",
+        "partnership"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "mahjong-riichi",
+      "category": "tiles",
+      "mechanics": [
+        "riichi",
+        "yaku",
+        "tile-efficiency"
+      ],
+      "modes": [
+        "solo",
+        "ranked",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "domino-classics",
+      "category": "tiles",
+      "mechanics": [
+        "draw",
+        "block",
+        "all-fives"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "dice-yacht",
+      "category": "dice-games",
+      "mechanics": [
+        "reroll",
+        "combination-scoring",
+        "risk"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "dice-poker",
+      "category": "dice-games",
+      "mechanics": [
+        "category-scoring",
+        "probability",
+        "reroll"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "backgammon-dice",
+      "category": "dice-games",
+      "mechanics": [
+        "movement",
+        "hit-and-run",
+        "doubling"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "bocce-volo",
+      "category": "bocce",
+      "mechanics": "[precision-throw,point-control,team-tactics]",
+      "modes": [
+        "solo",
+        "pairs",
+        "teams",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "bocce-raffa",
+      "category": "bocce",
+      "mechanics": [
+        "raffa-shot",
+        "volo-shot",
+        "point-measurement"
+      ],
+      "modes": [
+        "solo",
+        "pairs",
+        "teams",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "petanque-world",
+      "category": "bocce",
+      "mechanics": [
+        "pointing",
+        "shooting",
+        "terrain-reading"
+      ],
+      "modes": [
+        "solo",
+        "pairs",
+        "triples",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "bowls-lawn",
+      "category": "bocce",
+      "mechanics": [
+        "bias-control",
+        "line-and-weight",
+        "jack-control"
+      ],
+      "modes": [
+        "solo",
+        "pairs",
+        "teams",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-stalking-sim",
+      "category": "hunting",
+      "mechanics": [
+        "fieldcraft",
+        "wind-reading",
+        "ethical-shot-discipline",
+        "species-identification"
+      ],
+      "modes": [
+        "career",
+        "expedition",
+        "scenario"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-waterfowl",
+      "category": "hunting",
+      "mechanics": [
+        "wetland-reading",
+        "decoy-placement",
+        "retrieval"
+      ],
+      "modes": [
+        "career",
+        "season",
+        "scenario"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-upland-birds",
+      "category": "hunting",
+      "mechanics": [
+        "habitat-reading",
+        "dog-work",
+        "retrieval"
+      ],
+      "modes": [
+        "career",
+        "field-trial",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-big-game",
+      "category": "hunting",
+      "mechanics": [
+        "tracking",
+        "terrain-navigation",
+        "species-knowledge"
+      ],
+      "modes": [
+        "career",
+        "expedition",
+        "scenario"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-small-game",
+      "category": "hunting",
+      "mechanics": [
+        "habitat-identification",
+        "tracking",
+        "field-safety"
+      ],
+      "modes": [
+        "career",
+        "season",
+        "scenario"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-wild-boar",
+      "category": "hunting",
+      "mechanics": [
+        "tracking",
+        "team-coordination",
+        "safety-zones"
+      ],
+      "modes": [
+        "scenario",
+        "career",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-fox-and-predator",
+      "category": "hunting",
+      "mechanics": [
+        "track-reading",
+        "call-selection",
+        "species-management"
+      ],
+      "modes": [
+        "scenario",
+        "career",
+        "expedition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-bow-traditional",
+      "category": "hunting",
+      "mechanics": [
+        "archery-form",
+        "range-estimation",
+        "wind-reading"
+      ],
+      "modes": [
+        "practice",
+        "career",
+        "field-course"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-dog-pointers",
+      "category": "animal-training",
+      "mechanics": [
+        "pointing",
+        "steadiness",
+        "recall",
+        "handler-signals"
+      ],
+      "modes": [
+        "training",
+        "field-test",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-dog-retrievers",
+      "category": "animal-training",
+      "mechanics": [
+        "marking",
+        "blind-retrieve",
+        "delivery-to-hand"
+      ],
+      "modes": [
+        "training",
+        "field-test",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-dog-spaniels",
+      "category": "animal-training",
+      "mechanics": [
+        "quartering",
+        "flush-control",
+        "recall"
+      ],
+      "modes": [
+        "training",
+        "field-test",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-dog-scent-hounds",
+      "category": "animal-training",
+      "mechanics": [
+        "scent-trailing",
+        "track-aging",
+        "indication"
+      ],
+      "modes": [
+        "training",
+        "field-test",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "working-dog-obedience",
+      "category": "animal-training",
+      "mechanics": [
+        "heel",
+        "stay",
+        "recall",
+        "impulse-control"
+      ],
+      "modes": [
+        "training",
+        "trial",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "search-rescue-dogs",
+      "category": "animal-training",
+      "mechanics": [
+        "area-search",
+        "scent-discrimination",
+        "handler-teamwork"
+      ],
+      "modes": [
+        "training",
+        "mission",
+        "certification"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "herding-dog-training",
+      "category": "animal-training",
+      "mechanics": [
+        "flanking",
+        "gathering",
+        "driving",
+        "stock-pressure"
+      ],
+      "modes": [
+        "training",
+        "trial",
+        "farm-career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "service-dog-training",
+      "category": "animal-training",
+      "mechanics": [
+        "task-chaining",
+        "public-access",
+        "calm-behavior"
+      ],
+      "modes": [
+        "training",
+        "scenario",
+        "assessment"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "agility-dog-sport",
+      "category": "animal-training",
+      "mechanics": [
+        "obstacle-sequencing",
+        "handling",
+        "speed-control"
+      ],
+      "modes": [
+        "training",
+        "league",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-training-academy",
+      "category": "animal-training",
+      "mechanics": [
+        "groundwork",
+        "desensitization",
+        "gait-development",
+        "rider-cues"
+      ],
+      "modes": [
+        "training",
+        "career",
+        "competition"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "falconry-and-raptors",
+      "category": "animal-training",
+      "mechanics": [
+        "recall-conditioning",
+        "flight-conditioning",
+        "welfare-monitoring"
+      ],
+      "modes": [
+        "training",
+        "field-demonstration",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "livestock-training",
+      "category": "animal-training",
+      "mechanics": [
+        "low-stress-handling",
+        "habituation",
+        "이동"
+      ],
+      "modes": [
+        "training",
+        "farm-management",
+        "assessment"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "cat-behavior-training",
+      "category": "animal-training",
+      "mechanics": [
+        "target-training",
+        "recall",
+        "enrichment",
+        "cooperative-care"
+      ],
+      "modes": [
+        "training",
+        "home-scenarios",
+        "progression"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "small-animal-training",
+      "category": "animal-training",
+      "mechanics": [
+        "habituation",
+        "targeting",
+        "enrichment"
+      ],
+      "modes": [
+        "training",
+        "care-scenarios",
+        "progression"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "marine-mammal-care",
+      "category": "animal-training",
+      "mechanics": [
+        "cooperative-care",
+        "recall",
+        "husbandry-training"
+      ],
+      "modes": [
+        "training",
+        "conservation",
+        "assessment"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "wildlife-rehabilitation",
+      "category": "animal-care",
+      "mechanics": [
+        "rescue-assessment",
+        "rehabilitation",
+        "release-readiness"
+      ],
+      "modes": [
+        "career",
+        "casework",
+        "sanctuary"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "animal-behavior-science",
+      "category": "animal-training",
+      "mechanics": [
+        "learning-theory",
+        "reinforcement-plans",
+        "behavior-observation"
+      ],
+      "modes": [
+        "study",
+        "clinic-scenarios",
+        "certification"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "veterinary-simulation",
+      "category": "animal-care",
+      "mechanics": [
+        "diagnostics",
+        "triage",
+        "preventive-care"
+      ],
+      "modes": [
+        "career",
+        "casework",
+        "clinic-management"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "animal-sanctuary-manager",
+      "category": "animal-care",
+      "mechanics": [
+        "habitat-design",
+        "welfare-monitoring",
+        "species-care"
+      ],
+      "modes": [
+        "career",
+        "scenario",
+        "sandbox"
+      ],
+      "input": "tap"
     }
-  ]
+  ],
+  "catalogPolicy": {
+    "mainGamesTarget": 20000000,
+    "miniGamesMaximum": 30,
+    "miniGamesCountedSeparately": true,
+    "mainCatalogExcludesMiniGames": true,
+    "qualityRule": "A catalogue entry is not a completed playable game until its gameplay, original assets, content rights, accessibility, device QA and anti-cheat gates pass.",
+    "noProceduralReskinAsCompleteGame": true
+  }
 }
