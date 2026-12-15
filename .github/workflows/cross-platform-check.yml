@@ -37,6 +37,8 @@ jobs:
           node-version: 22
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
+      - name: Validate complete ecosystem module registry
+        run: node scripts/validate-ecosystem-registry.mjs
       - name: Check web JavaScript syntax
         run: |
           node --check sw.js
