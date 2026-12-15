@@ -11,12 +11,12 @@
     "launchReleasePolicy": "Release only individually tested titles; never represent concepts or generated variants as playable games."
   },
   "miniGames": {
-    "maximum": 1500,
+    "maximum": 3000,
     "separateCatalog": true,
     "excludedFromMainGamesTarget": true
   },
   "taxonomy": {
-    "currentFamilyCount": 249,
+    "currentFamilyCount": 279,
     "expandedDomains": [
       "classic-and-modern-board-games",
       "chess-and-regional-chess",
@@ -124,7 +124,31 @@
       "field-archery",
       "3d-archery",
       "compound-archery",
-      "biathlon"
+      "biathlon",
+      "water-polo",
+      "pool-and-open-water-swimming",
+      "sea-crossing-races",
+      "swimming-relays",
+      "canoe-and-kayak-racing",
+      "canoe-slalom",
+      "rowing-and-coastal-rowing",
+      "dragon-boat",
+      "surfing-and-bodyboarding",
+      "windsurfing",
+      "kitesurfing",
+      "offshore-sailing",
+      "powerboat-racing",
+      "jet-ski-racing",
+      "water-skiing",
+      "wakeboarding",
+      "diving",
+      "artistic-swimming",
+      "underwater-hockey",
+      "lifesaving-sport",
+      "coastal-triathlon",
+      "sailing-match-racing",
+      "big-game-sport-fishing",
+      "coastguard-and-marine-rescue-simulation"
     ]
   },
   "huntingAndAnimalWelfare": {
@@ -344,6 +368,66 @@
       "Digital target-sport gameplay only; no real-world weapon construction, modification or operational instruction.",
       "Use abstract controls, target timing, scoring rules and sportsmanship.",
       "No real-money wagering or gambling mechanics."
+    ]
+  },
+  "aquaticAndMarineSports": {
+    "scope": "Distinct digital sports simulations across pools, rivers, lakes and open sea, including individual, crew and team competitions.",
+    "disciplines": [
+      "water-polo",
+      "pool-sprint-and-distance-swimming",
+      "open-water-swimming",
+      "sea-crossing-races",
+      "medley-and-freestyle-relays",
+      "canoe-sprint",
+      "canoe-slalom",
+      "kayak-and-sea-kayak-racing",
+      "rowing-regattas",
+      "coastal-rowing",
+      "dragon-boat-racing",
+      "surfing",
+      "bodyboarding",
+      "windsurfing",
+      "kitesurfing",
+      "offshore-sailing",
+      "match-racing",
+      "powerboat-circuit",
+      "offshore-powerboat-racing",
+      "jet-ski-racing",
+      "water-ski-slalom",
+      "wakeboarding",
+      "platform-and-springboard-diving",
+      "artistic-synchronized-swimming",
+      "underwater-hockey",
+      "lifesaving-sport",
+      "coastal-triathlon",
+      "sport-fishing",
+      "marine-rescue-simulation"
+    ],
+    "raceEnvironments": [
+      "swimming-pools",
+      "rivers",
+      "lakes",
+      "harbors",
+      "coastal-waters",
+      "open-sea",
+      "offshore-courses"
+    ],
+    "competitionFormats": [
+      "time-trials",
+      "heats-and-finals",
+      "head-to-head",
+      "crew-races",
+      "relay",
+      "club-leagues",
+      "team-cups",
+      "national-championships",
+      "international-tours",
+      "season-rankings"
+    ],
+    "guardrails": [
+      "Sea and weather conditions are simulated for gameplay; no real-world navigation or rescue advice.",
+      "Sport fishing modes emphasize conservation and catch-and-release where appropriate.",
+      "Marine rescue is a fictional coordination and logistics simulation."
     ]
   }
 }
