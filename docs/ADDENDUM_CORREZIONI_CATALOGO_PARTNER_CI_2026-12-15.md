@@ -118,3 +118,22 @@ Queste relazioni possono impedire la cancellazione Auth finché non viene proget
 - Issue di tracking creata: https://github.com/giuseppe85ch-hue/cashup/issues/30
 
 **Nessun deploy di produzione, merge, upgrade Supabase, modifica schema, attivazione partner o spesa eseguita.**
+
+## 9. CASHUP BRAIN — stato vivo verificato nel database
+Query read-only eseguite su Supabase il 15 dicembre:
+- `public.brain_agents`: 550 righe.
+- `private.brain_agent_specs`: 550 righe.
+- Lifecycle di tutte le 550 specifiche: `designed`.
+- Provider/modello assegnati: 0.
+- Agenti con strumenti autorizzati: 0.
+- Profili con spesa massima non zero: 0.
+- Impostazioni: `autonomy_enabled=false`, `emergency_stop=true`, `max_automated_spend_eur=0`, approvazione umana per azioni finanziarie e ad alto rischio attiva.
+Quindi i 550 sono specifiche progettate nel database, non 550 agenti AI attivi. Le funzioni BRAIN live sono consultive e/o dry-run, protette da JWT, MFA AAL2 e accesso founder. Nessuna chiamata a modello esterno va considerata attiva senza flag, credenziali e autorizzazione di spesa.
+
+## 10. Reward ads — vincolo di idempotenza verificato
+La funzione live `cashup-ad-reward-verify` è ACTIVE versione 1 con `verify_jwt=false` e codice HMAC-SHA256. La tabella `public.cashup_ad_reward_events` contiene un vincolo univoco su `(provider, provider_event_id)`; il duplicato esatto viene gestito come evento già ricevuto. La RPC di claim blocca la riga, richiede utente autenticato, stato verified e claimed_at nullo, inserisce il ledger e marca l'evento come claimed nella stessa transazione.
+Resta da provare end-to-end: segreto configurato senza leggerlo/esporlo, provider reale, firma esatta, evento valido, firma errata, replay identico, ID diverso, claim concorrenti, ledger e riconciliazione. Il vincolo univoco protegge la ripetizione dello stesso event ID, non sostituisce un test completo del provider. Non è stato eseguito alcun test che assegni punti reali.
+
+## 11. Tracciamento operativo
+Issue P0 aperta per riunire i gate di rilascio, senza autorizzare merge, deploy, spesa o attivazione di pagamenti:
+https://github.com/giuseppe85ch-hue/cashup/issues/30
