@@ -124,3 +124,48 @@ Run e log:
 5. Le campagne sponsorizzate MENA richiedono inventory reale, formati e metriche dimostrabili; NUMU non è un pagamento garantito per iscriversi.
 6. JNTO è una fonte istituzionale, non un partner finanziatore in questo momento.
 7. Riportare nel cruscotto partner: paese, verticale, tipo ricavo, commissione, finestra attribuzione, rimborsi, payout, fee, requisiti, stato, prossimo passo e fonte email.
+
+## 7. Riconciliazione completa della ricerca Gmail — 36 thread commerciali
+Ricerca eseguita: `CASHUP (affiliate OR partnership OR publisher OR advertising OR sponsor) -from:notifications@github.com`, 15 dicembre 2026. La ricerca ha restituito 36 thread. I thread con risposta di controparte identificata sono AirOva, PlanJapan, Nomad, NUMU, Halo e JNTO Dubai. Gli altri sono contatti inviati senza risposta di controparte nella ricerca eseguita.
+
+### Thread con risposta ricevuta
+1. AirOva — eSIM, risposta con condizioni affiliate; follow-up CASHUP del 14 dicembre.
+2. PlanJapan/esimjp — eSIM Giappone, risposta con 10%, codice 5%, feed JSON e pagamento mensile; follow-up CASHUP.
+3. Nomad eSIM — invito al programma Impact, risposta con aliquote iniziali 10% nuovi/5% esistenti; follow-up CASHUP in attesa di chiarimenti.
+4. NUMU — marketplace publisher MENA, registrazione dichiarata gratuita e 25% su ordini completati; follow-up CASHUP.
+5. Halo eSIM — termini affiliate 10% primo ordine nuovi clienti, ma ammissione solo dopo lancio e traffico reale.
+6. JNTO Dubai — risorse ufficiali, media kit e directory; campagne FY corrente/FY2027 già definite.
+
+### Thread inviati senza risposta di controparte individuata
+7. DMS — richiesta publisher monetization MENA del 14 dicembre.
+8. GameDistribution — richiesta partnership publisher giochi HTML5 del 14 dicembre.
+9. Everflow Marketplace — richiesta requisiti publisher e costi marketplace del 14 dicembre.
+10. ArabyAds — richiesta monetizzazione publisher e campagne sponsorizzate MENA del 14 dicembre.
+11. Mediawrkz — richiesta monetizzazione app/web/video e vendite dirette.
+12. Sunsy — richiesta affiliate eSIM/app.
+13. eSimply — richiesta affiliate travel eSIM.
+14. UAE motorsport contact — richiesta partnership digitale motorsport e attivazioni branded.
+15. AdinPlay — richiesta monetizzazione giochi HTML5.
+16. Gamezop — richiesta contenuti giochi e monetizzazione publisher.
+17. Lonely Planet — richiesta partnership contenuti travel.
+18. JNTO Italy — richiesta partnership contenuti turismo Giappone.
+19. Saudi Tourism Authority — richiesta idoneità publisher e partnership turismo.
+20. Accor — richiesta idoneità app nel programma affiliate.
+21. Saudi Motorsport — richiesta partnership digitale motorsport e attivazioni branded.
+22. Roambee — richiesta affiliate app.
+23. SimAbove — richiesta affiliate/co-branded eSIM.
+24. Qatar Airways — richiesta idoneità publisher app per affiliate globale.
+25. Etihad — richiesta idoneità publisher app per affiliate.
+26. i-mobile — richiesta monetizzazione publisher e requisiti Giappone.
+27. Arabella — richiesta monetizzazione app/video/web e campagne dirette.
+28. PubScale by GreedyGame — richiesta monetizzazione app e giochi.
+29. Readwhere — richiesta monetizzazione publisher app/web.
+30. Saily — richiesta affiliate publisher app.
+31. Ubigi — richiesta affiliate e app.
+32. Airalo — richiesta affiliate/app e mercati internazionali.
+33. ShowHeroes — richiesta monetizzazione publisher app/web.
+34. Dormknight — richiesta monetizzazione app/video/web per Asia.
+35. Fluct — richiesta monetizzazione app/web per Giappone e Singapore.
+36. DMS — seconda richiesta publisher monetization MENA, inviata l'11 dicembre.
+
+Nota: i due thread DMS sono due messaggi distinti allo stesso potenziale partner, non due aziende. I 36 thread non rappresentano 36 partnership né 36 risposte; rappresentano il perimetro della ricerca Gmail con i criteri sopra indicati. Un thread con più messaggi non equivale automaticamente a risposta positiva: classificazione basata sul mittente effettivo dei messaggi.
