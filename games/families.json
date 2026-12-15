@@ -1,5 +1,5 @@
 {
-  "count": 173,
+  "count": 229,
   "families": [
     {
       "id": "logic-grid",
@@ -2609,14 +2609,852 @@
         "sandbox"
       ],
       "input": "tap"
+    },
+    {
+      "id": "arcade-pinball",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "flipper-control",
+        "table-physics",
+        "multiball"
+      ],
+      "modes": [
+        "solo",
+        "score-attack",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-basketball-hoop",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "shot-timing",
+        "streaks",
+        "accuracy"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-air-hockey",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "puck-physics",
+        "reflex",
+        "angle-play"
+      ],
+      "modes": [
+        "duel",
+        "ranked",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-whack-a-mole",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "target-recognition",
+        "reaction",
+        "combo"
+      ],
+      "modes": [
+        "solo",
+        "score-attack"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-claw-machine",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "precision-control",
+        "timing",
+        "prize-physics"
+      ],
+      "modes": [
+        "solo",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-rhythm-drum",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "rhythm-lanes",
+        "timing-windows",
+        "combo"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-dance-stage",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "step-sequences",
+        "rhythm",
+        "stamina"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "crew-battle"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-racing-cabinet",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "drift",
+        "boost",
+        "racing-line"
+      ],
+      "modes": [
+        "solo",
+        "ghost",
+        "grand-prix"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-light-gun-gallery",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "target-tracking",
+        "precision",
+        "reload-timing"
+      ],
+      "modes": [
+        "solo",
+        "score-attack",
+        "team"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-skee-ball",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "launch-angle",
+        "force-control",
+        "target-zones"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-bowling",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "spin",
+        "lane-oil",
+        "pin-action"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-mini-golf",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "putting",
+        "bank-shots",
+        "course-reading"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-fighting",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "combos",
+        "spacing",
+        "defense"
+      ],
+      "modes": [
+        "solo",
+        "versus",
+        "bracket"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-beat-em-up",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "crowd-control",
+        "co-op-combat",
+        "boss-patterns"
+      ],
+      "modes": [
+        "solo",
+        "co-op",
+        "score-attack"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-shoot-em-up",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "bullet-patterns",
+        "dodging",
+        "power-ups"
+      ],
+      "modes": [
+        "solo",
+        "co-op",
+        "boss-rush"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-maze-chase",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "maze-routing",
+        "enemy-patterns",
+        "risk-reward"
+      ],
+      "modes": [
+        "solo",
+        "co-op",
+        "time-attack"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-platform-classic",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "jump-precision",
+        "enemy-patterns",
+        "secrets"
+      ],
+      "modes": [
+        "solo",
+        "speedrun",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-breakout",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "paddle-control",
+        "angles",
+        "brick-effects"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "marathon"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-bubble-shooter",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "color-matching",
+        "bank-shots",
+        "chain-reactions"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "daily"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-frog-crossing",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "traffic-timing",
+        "lane-reading",
+        "risk"
+      ],
+      "modes": [
+        "solo",
+        "co-op",
+        "score-attack"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-crane-digger",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "crane-physics",
+        "precision",
+        "resource-management"
+      ],
+      "modes": [
+        "solo",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-rhythm-guitar",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "note-tracking",
+        "fretting",
+        "strumming"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "band"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-virtual-sports",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "motion-control",
+        "accuracy",
+        "reaction"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-table-soccer",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "passing",
+        "formation",
+        "reflex"
+      ],
+      "modes": [
+        "duel",
+        "doubles",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "arcade-table-tennis",
+      "category": "arcade-cabinet",
+      "mechanics": [
+        "spin",
+        "placement",
+        "reaction"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "board-go-variants",
+      "category": "board-games",
+      "mechanics": [
+        "territory",
+        "capture",
+        "handicap"
+      ],
+      "modes": [
+        "solo",
+        "ranked",
+        "team-league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-abalone",
+      "category": "board-games",
+      "mechanics": [
+        "marble-push",
+        "formation",
+        "edge-control"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-hex",
+      "category": "board-games",
+      "mechanics": [
+        "connection",
+        "bridge-building",
+        "strategy"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-blokus",
+      "category": "board-games",
+      "mechanics": [
+        "polyomino-placement",
+        "area-control",
+        "blocking"
+      ],
+      "modes": [
+        "solo",
+        "multiplayer",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-quoridor",
+      "category": "board-games",
+      "mechanics": [
+        "maze-building",
+        "route-planning",
+        "blocking"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-tak",
+      "category": "board-games",
+      "mechanics": [
+        "road-building",
+        "stacking",
+        "positioning"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-pachisi",
+      "category": "board-games",
+      "mechanics": [
+        "race",
+        "safe-zones",
+        "team-play"
+      ],
+      "modes": [
+        "solo",
+        "family",
+        "multiplayer"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-mancala-oware",
+      "category": "board-games",
+      "mechanics": [
+        "sowing",
+        "capture",
+        "counting"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "championship"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-fanorona",
+      "category": "board-games",
+      "mechanics": [
+        "approach-capture",
+        "withdrawal-capture",
+        "mobility"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-hnefatafl",
+      "category": "board-games",
+      "mechanics": [
+        "asymmetric-strategy",
+        "escape",
+        "surround"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-senet",
+      "category": "board-games",
+      "mechanics": [
+        "race",
+        "blocking",
+        "ancient-rules"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "history-mode"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-nine-mens-morris",
+      "category": "board-games",
+      "mechanics": [
+        "mills",
+        "movement",
+        "blocking"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-three-mens-morris",
+      "category": "board-games",
+      "mechanics": [
+        "alignment",
+        "blocking",
+        "tactics"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "family"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-four-in-a-row",
+      "category": "board-games",
+      "mechanics": [
+        "alignment",
+        "threat-planning",
+        "blocking"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "board-reversi",
+      "category": "board-games",
+      "mechanics": [
+        "flanking",
+        "mobility",
+        "corner-control"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "ranked"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "cards-shedding-games",
+      "category": "cards",
+      "mechanics": [
+        "hand-emptying",
+        "turn-order",
+        "special-cards"
+      ],
+      "modes": [
+        "solo",
+        "multiplayer",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "cards-trick-taking-world",
+      "category": "cards",
+      "mechanics": [
+        "trick-taking",
+        "trump-management",
+        "partnership"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "world-cup"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "cards-collectible-deck",
+      "category": "cards",
+      "mechanics": [
+        "deck-construction",
+        "synergy",
+        "counterplay"
+      ],
+      "modes": [
+        "campaign",
+        "ranked",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "dice-liars-dice",
+      "category": "dice-games",
+      "mechanics": [
+        "bluffing",
+        "probability",
+        "challenge"
+      ],
+      "modes": [
+        "solo",
+        "table",
+        "tournament"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "dice-perudo",
+      "category": "dice-games",
+      "mechanics": [
+        "hidden-dice",
+        "bidding",
+        "bluff"
+      ],
+      "modes": [
+        "duel",
+        "team",
+        "league"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "bocce-team-circuit",
+      "category": "bocce",
+      "mechanics": [
+        "precision",
+        "team-order",
+        "tactical-placement"
+      ],
+      "modes": [
+        "pairs",
+        "triples",
+        "quadruples",
+        "team-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-pack-field-trials",
+      "category": "hunting",
+      "mechanics": [
+        "team-navigation",
+        "field-observation",
+        "ethical-simulation"
+      ],
+      "modes": [
+        "squad",
+        "club-league",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-driven-game-sim",
+      "category": "hunting",
+      "mechanics": [
+        "team-coordination",
+        "terrain-awareness",
+        "safety-zones"
+      ],
+      "modes": [
+        "battue-team",
+        "club-cup",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-dog-field-trials",
+      "category": "animal-training",
+      "mechanics": [
+        "search-pattern",
+        "pointing-steadiness",
+        "handler-coordination"
+      ],
+      "modes": [
+        "solo-handler",
+        "team-relay",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-retriever-team-trials",
+      "category": "animal-training",
+      "mechanics": [
+        "marked-retrieve",
+        "blind-retrieve",
+        "delivery"
+      ],
+      "modes": [
+        "pairs",
+        "team-relay",
+        "national-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-scent-tracking-league",
+      "category": "animal-training",
+      "mechanics": [
+        "track-following",
+        "scent-discrimination",
+        "indication"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-wildlife-photography",
+      "category": "nature-sim",
+      "mechanics": [
+        "species-identification",
+        "stealth-photography",
+        "habitat-conservation"
+      ],
+      "modes": [
+        "expedition",
+        "team-challenge",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "hunting-conservation-manager",
+      "category": "nature-sim",
+      "mechanics": [
+        "population-balance",
+        "habitat-restoration",
+        "seasonal-planning"
+      ],
+      "modes": [
+        "career",
+        "co-op",
+        "scenario"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "hunting-dog-breeding-genetics",
+      "category": "animal-sim",
+      "mechanics": [
+        "health-traits",
+        "temperament",
+        "welfare-first-breeding"
+      ],
+      "modes": [
+        "career",
+        "kennel-management",
+        "showcase"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "animal-training-multi-species",
+      "category": "animal-training",
+      "mechanics": [
+        "positive-reinforcement",
+        "species-specific-enrichment",
+        "welfare-tracking"
+      ],
+      "modes": [
+        "academy",
+        "team-assessment",
+        "career"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "animal-training-farm-herd",
+      "category": "animal-training",
+      "mechanics": [
+        "low-stress-handling",
+        "herd-flow",
+        "habituation"
+      ],
+      "modes": [
+        "farm-career",
+        "team-trials",
+        "assessment"
+      ],
+      "input": "touch"
     }
   ],
   "catalogPolicy": {
-    "mainGamesTarget": 20000000,
-    "miniGamesMaximum": 30,
+    "mainGamesTarget": 60000000,
+    "miniGamesMaximum": 1500,
     "miniGamesCountedSeparately": true,
     "mainCatalogExcludesMiniGames": true,
-    "qualityRule": "A catalogue entry is not a completed playable game until its gameplay, original assets, content rights, accessibility, device QA and anti-cheat gates pass.",
+    "qualityRule": "A catalogue entry is not a completed playable game until its own gameplay, content, rights, accessibility, device QA and anti-cheat/release gates pass.",
     "noProceduralReskinAsCompleteGame": true
   }
 }
