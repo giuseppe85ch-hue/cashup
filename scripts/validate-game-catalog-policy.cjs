@@ -11,11 +11,14 @@ const failures = [];
 if (families.count !== families.families.length) failures.push("family count mismatch");
 if (new Set(ids).size !== ids.length) failures.push("duplicate family IDs");
 for (const category of required) if (!categories.has(category)) failures.push("missing category: " + category);
-for (const id of ["chess-variants","international-checkers","backgammon-suite","go-strategy","shogi-arena","xiangqi-palace","briscola-italiana","scopa-italiana","tressette-table","dice-yacht","bocce-volo","petanque-world","hunting-waterfowl","hunting-upland-birds","hunting-big-game","hunting-small-game","hunting-wild-boar","hunting-dog-pointers","hunting-dog-retrievers","search-rescue-dogs","horse-training-academy","falconry-and-raptors","equestrian-palio-siena","horse-racing-gallop","horse-racing-trot","horse-racing-sulky","equestrian-polo","equestrian-show-jumping","equestrian-dressage","equestrian-eventing","equestrian-carriage-driving","target-sport-clay-pigeon","target-sport-sporting-clays","archery-olympic-target","archery-field-course","archery-3d-course"]) {
+for (const id of ["chess-variants","international-checkers","backgammon-suite","go-strategy","shogi-arena","xiangqi-palace","briscola-italiana","scopa-italiana","tressette-table","dice-yacht","bocce-volo","petanque-world","hunting-waterfowl","hunting-upland-birds","hunting-big-game","hunting-small-game","hunting-wild-boar","hunting-dog-pointers","hunting-dog-retrievers","search-rescue-dogs","horse-training-academy","falconry-and-raptors","water-polo-arena","open-water-swimming","sea-swimming-crossings","ocean-kayak-racing","canoe-sprint","canoe-slalom","rowing-regatta","dragon-boat-racing","surfing-world-tour","powerboat-circuit","jet-ski-racing","wakeboard-park","underwater-hockey","lifesaving-sport","equestrian-palio-siena","horse-racing-gallop","horse-racing-trot","horse-racing-sulky","equestrian-polo","equestrian-show-jumping","equestrian-dressage","equestrian-eventing","equestrian-carriage-driving","target-sport-clay-pigeon","target-sport-sporting-clays","archery-olympic-target","archery-field-course","archery-3d-course"]) {
   if (!ids.includes(id)) failures.push("missing family: " + id);
 }
 if (policy.mainCatalog.targetFullGames !== 60000000) failures.push("main catalog target must be 60 million");
-if (policy.miniGames.maximum !== 1500 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game separation/cap incorrect");
+if (policy.miniGames.maximum !== 3000 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game separation/cap must be 3000");
+if (policy.taxonomy.currentFamilyCount !== families.count) failures.push("taxonomy family count mismatch");
+if (!policy.aquaticAndMarineSports.disciplines.includes("water-polo")) failures.push("water polo missing");
+if (!policy.aquaticAndMarineSports.disciplines.includes("offshore-sailing")) failures.push("offshore sea sports missing");
 if (policy.mainCatalog.countIncludesMiniGames !== false) failures.push("mini-games must be excluded from main count");
 if (policy.mainCatalog.generationPolicy.includes("never count") === false) failures.push("procedural variants must not count as complete games");
 if (hunting.length < 25) failures.push("hunting and animal-training coverage too small");
