@@ -16,6 +16,13 @@ assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,76,"domain model 
 assert.match(game,/10_000_000/,"game catalogue must expose ten million entries");
 assert.match(game,/module\.exports/,"game catalogue must export its paging API");
 assert.match(workspace,/localStorage/,"workspace must support local draft persistence");
+assert.match(workspace,/createClient\(/,"workspace must initialize the shared Supabase client");
+assert.match(workspace,/cashup_module_records/,"workspace must support server-side module records");
+assert.match(workspace,/owner_user_id/,"cloud records must be explicitly owner-scoped");
+assert.match(workspace,/visibility:"private"/,"cloud records must default to private visibility");
+assert.match(workspace,/initializePersistence/,"workspace must detect session and backend availability");
+assert.match(recordsMigration,/enable row level security/i,"module records must enforce RLS");
+assert.match(recordsMigration,/owner_user_id=auth\.uid\(\)/,"module record policies must enforce owner identity");
 assert.match(workspace,/exportRecords/,"workspace must support data export");
 assert.match(index,/workspace\.html\?module=/,"module directory must link to the interactive workspace");
-console.log("PASS: 76 modules, 380 workspaces, 76 domain data contracts, interactive workspace, secured module record backend migration and ten-million catalogue.");
+console.log("PASS: 76 modules, 380 workspaces, 76 domain contracts, local/cloud owner-scoped workspace, RLS migration and ten-million catalogue.");
