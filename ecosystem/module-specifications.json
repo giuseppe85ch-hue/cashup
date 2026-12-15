@@ -1,0 +1,5176 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "CASHUP",
+  "moduleCount": 76,
+  "notice": "This is a complete domain specification scaffold, not evidence that every workflow or external integration is implemented.",
+  "modules": [
+    {
+      "moduleId": "steps",
+      "displayName": "CASHUP Steps",
+      "domain": "movement",
+      "route": "/steps",
+      "readiness": "beta",
+      "workspaces": [
+        {
+          "id": "steps-1",
+          "name": "activity permissions",
+          "order": 1
+        },
+        {
+          "id": "steps-2",
+          "name": "device data ingestion",
+          "order": 2
+        },
+        {
+          "id": "steps-3",
+          "name": "goal configuration",
+          "order": 3
+        },
+        {
+          "id": "steps-4",
+          "name": "activity history",
+          "order": 4
+        },
+        {
+          "id": "steps-5",
+          "name": "fraud and anomaly review",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "games",
+      "displayName": "CASHUP Games",
+      "domain": "games",
+      "route": "/games",
+      "readiness": "beta",
+      "workspaces": [
+        {
+          "id": "games-1",
+          "name": "game discovery",
+          "order": 1
+        },
+        {
+          "id": "games-2",
+          "name": "rules and tutorial",
+          "order": 2
+        },
+        {
+          "id": "games-3",
+          "name": "session lifecycle",
+          "order": 3
+        },
+        {
+          "id": "games-4",
+          "name": "progress and achievements",
+          "order": 4
+        },
+        {
+          "id": "games-5",
+          "name": "leaderboards and tournaments",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "account",
+      "displayName": "Account & Profile",
+      "domain": "core",
+      "route": "/profile",
+      "readiness": "active",
+      "workspaces": [
+        {
+          "id": "account-1",
+          "name": "account onboarding",
+          "order": 1
+        },
+        {
+          "id": "account-2",
+          "name": "identity and preferences",
+          "order": 2
+        },
+        {
+          "id": "account-3",
+          "name": "personal dashboard",
+          "order": 3
+        },
+        {
+          "id": "account-4",
+          "name": "security and privacy controls",
+          "order": 4
+        },
+        {
+          "id": "account-5",
+          "name": "data export and deletion",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "wallet",
+      "displayName": "Wallet",
+      "domain": "finance",
+      "route": "/wallet",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "wallet-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "wallet-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "wallet-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "wallet-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "wallet-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "rewards",
+      "displayName": "Rewards",
+      "domain": "rewards",
+      "route": "/rewards",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "rewards-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "rewards-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "rewards-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "rewards-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "rewards-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "market",
+      "displayName": "Market",
+      "domain": "commerce",
+      "route": "/market",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "market-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "market-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "market-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "market-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "market-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "luxury",
+      "displayName": "Luxury",
+      "domain": "commerce",
+      "route": "/luxury",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "luxury-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "luxury-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "luxury-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "luxury-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "luxury-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "deals-auctions",
+      "displayName": "Deals & Auctions",
+      "domain": "commerce",
+      "route": "/deals",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "deals-auctions-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "deals-auctions-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "deals-auctions-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "deals-auctions-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "deals-auctions-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "seller",
+      "displayName": "Seller & Business",
+      "domain": "commerce",
+      "route": "/seller",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "seller-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "seller-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "seller-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "seller-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "seller-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "social",
+      "displayName": "Social & Community",
+      "domain": "community",
+      "route": "/social",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "social-1",
+          "name": "profile and discovery",
+          "order": 1
+        },
+        {
+          "id": "social-2",
+          "name": "follow and group membership",
+          "order": 2
+        },
+        {
+          "id": "social-3",
+          "name": "content publishing",
+          "order": 3
+        },
+        {
+          "id": "social-4",
+          "name": "reporting and moderation",
+          "order": 4
+        },
+        {
+          "id": "social-5",
+          "name": "community events",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "creator",
+      "displayName": "Creator Studio",
+      "domain": "media",
+      "route": "/creator",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "creator-1",
+          "name": "content discovery",
+          "order": 1
+        },
+        {
+          "id": "creator-2",
+          "name": "player or viewer experience",
+          "order": 2
+        },
+        {
+          "id": "creator-3",
+          "name": "library and favourites",
+          "order": 3
+        },
+        {
+          "id": "creator-4",
+          "name": "creator publishing",
+          "order": 4
+        },
+        {
+          "id": "creator-5",
+          "name": "rights and moderation",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "live",
+      "displayName": "Live",
+      "domain": "media",
+      "route": "/live",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "live-1",
+          "name": "content discovery",
+          "order": 1
+        },
+        {
+          "id": "live-2",
+          "name": "player or viewer experience",
+          "order": 2
+        },
+        {
+          "id": "live-3",
+          "name": "library and favourites",
+          "order": 3
+        },
+        {
+          "id": "live-4",
+          "name": "creator publishing",
+          "order": 4
+        },
+        {
+          "id": "live-5",
+          "name": "rights and moderation",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "media",
+      "displayName": "Media",
+      "domain": "media",
+      "route": "/media",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "media-1",
+          "name": "content discovery",
+          "order": 1
+        },
+        {
+          "id": "media-2",
+          "name": "player or viewer experience",
+          "order": 2
+        },
+        {
+          "id": "media-3",
+          "name": "library and favourites",
+          "order": 3
+        },
+        {
+          "id": "media-4",
+          "name": "creator publishing",
+          "order": 4
+        },
+        {
+          "id": "media-5",
+          "name": "rights and moderation",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "travel",
+      "displayName": "Travel",
+      "domain": "services",
+      "route": "/travel",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "travel-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "travel-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "travel-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "travel-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "travel-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "food",
+      "displayName": "Food",
+      "domain": "services",
+      "route": "/food",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "food-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "food-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "food-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "food-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "food-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "home",
+      "displayName": "Home",
+      "domain": "services",
+      "route": "/home",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "home-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "home-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "home-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "home-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "home-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "motor",
+      "displayName": "Auto & Motor",
+      "domain": "mobility",
+      "route": "/motor",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "motor-1",
+          "name": "vehicle or route discovery",
+          "order": 1
+        },
+        {
+          "id": "motor-2",
+          "name": "trip planning",
+          "order": 2
+        },
+        {
+          "id": "motor-3",
+          "name": "service and safety information",
+          "order": 3
+        },
+        {
+          "id": "motor-4",
+          "name": "booking or purchase handoff",
+          "order": 4
+        },
+        {
+          "id": "motor-5",
+          "name": "history and support",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "fishing",
+      "displayName": "Fishing",
+      "domain": "hobbies",
+      "route": "/fishing",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "fishing-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "fishing-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "fishing-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "fishing-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "fishing-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "sports",
+      "displayName": "Sports",
+      "domain": "sports",
+      "route": "/sports",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "sports-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "sports-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "sports-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "sports-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "sports-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "kids-family",
+      "displayName": "Kids & Family",
+      "domain": "family",
+      "route": "/kids",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "kids-family-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "kids-family-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "kids-family-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "kids-family-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "kids-family-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "jobs-learning",
+      "displayName": "Jobs & Learning",
+      "domain": "learning",
+      "route": "/learning",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "jobs-learning-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "jobs-learning-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "jobs-learning-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "jobs-learning-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "jobs-learning-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "brain-ai",
+      "displayName": "CASHUP BRAIN & AI",
+      "domain": "ai",
+      "route": "/brain",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "brain-ai-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "brain-ai-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "brain-ai-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "brain-ai-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "brain-ai-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "global-translate",
+      "displayName": "Global & Translate",
+      "domain": "global",
+      "route": "/global",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "global-translate-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "global-translate-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "global-translate-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "global-translate-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "global-translate-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "events",
+      "displayName": "Events & Challenges",
+      "domain": "community",
+      "route": "/events",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "events-1",
+          "name": "profile and discovery",
+          "order": 1
+        },
+        {
+          "id": "events-2",
+          "name": "follow and group membership",
+          "order": 2
+        },
+        {
+          "id": "events-3",
+          "name": "content publishing",
+          "order": 3
+        },
+        {
+          "id": "events-4",
+          "name": "reporting and moderation",
+          "order": 4
+        },
+        {
+          "id": "events-5",
+          "name": "community events",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "everyday",
+      "displayName": "CASHUP Everyday",
+      "domain": "services",
+      "route": "/everyday",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "everyday-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "everyday-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "everyday-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "everyday-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "everyday-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "fragrance",
+      "displayName": "CASHUP Fragrance",
+      "domain": "commerce",
+      "route": "/fragrance",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "fragrance-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "fragrance-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "fragrance-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "fragrance-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "fragrance-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "beauty-care",
+      "displayName": "CASHUP Beauty & Care",
+      "domain": "commerce",
+      "route": "/beauty",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "beauty-care-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "beauty-care-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "beauty-care-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "beauty-care-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "beauty-care-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "fashion",
+      "displayName": "CASHUP Fashion",
+      "domain": "commerce",
+      "route": "/fashion",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "fashion-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "fashion-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "fashion-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "fashion-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "fashion-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "watches-jewelry",
+      "displayName": "CASHUP Watches & Jewelry",
+      "domain": "commerce",
+      "route": "/watches",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "watches-jewelry-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "watches-jewelry-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "watches-jewelry-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "watches-jewelry-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "watches-jewelry-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "electronics",
+      "displayName": "CASHUP Electronics",
+      "domain": "commerce",
+      "route": "/electronics",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "electronics-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "electronics-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "electronics-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "electronics-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "electronics-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "books-knowledge",
+      "displayName": "CASHUP Books & Knowledge",
+      "domain": "media",
+      "route": "/books",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "books-knowledge-1",
+          "name": "content discovery",
+          "order": 1
+        },
+        {
+          "id": "books-knowledge-2",
+          "name": "player or viewer experience",
+          "order": 2
+        },
+        {
+          "id": "books-knowledge-3",
+          "name": "library and favourites",
+          "order": 3
+        },
+        {
+          "id": "books-knowledge-4",
+          "name": "creator publishing",
+          "order": 4
+        },
+        {
+          "id": "books-knowledge-5",
+          "name": "rights and moderation",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "music-audio",
+      "displayName": "CASHUP Music & Audio",
+      "domain": "media",
+      "route": "/music",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "music-audio-1",
+          "name": "content discovery",
+          "order": 1
+        },
+        {
+          "id": "music-audio-2",
+          "name": "player or viewer experience",
+          "order": 2
+        },
+        {
+          "id": "music-audio-3",
+          "name": "library and favourites",
+          "order": 3
+        },
+        {
+          "id": "music-audio-4",
+          "name": "creator publishing",
+          "order": 4
+        },
+        {
+          "id": "music-audio-5",
+          "name": "rights and moderation",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "video-cinema",
+      "displayName": "CASHUP Video & Cinema",
+      "domain": "media",
+      "route": "/video",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "video-cinema-1",
+          "name": "content discovery",
+          "order": 1
+        },
+        {
+          "id": "video-cinema-2",
+          "name": "player or viewer experience",
+          "order": 2
+        },
+        {
+          "id": "video-cinema-3",
+          "name": "library and favourites",
+          "order": 3
+        },
+        {
+          "id": "video-cinema-4",
+          "name": "creator publishing",
+          "order": 4
+        },
+        {
+          "id": "video-cinema-5",
+          "name": "rights and moderation",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "office-studio",
+      "displayName": "CASHUP Office & Document Studio",
+      "domain": "productivity",
+      "route": "/office",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "office-studio-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "office-studio-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "office-studio-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "office-studio-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "office-studio-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "image-studio",
+      "displayName": "CASHUP Image Studio",
+      "domain": "creator",
+      "route": "/image-studio",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "image-studio-1",
+          "name": "profile and discovery",
+          "order": 1
+        },
+        {
+          "id": "image-studio-2",
+          "name": "follow and group membership",
+          "order": 2
+        },
+        {
+          "id": "image-studio-3",
+          "name": "content publishing",
+          "order": 3
+        },
+        {
+          "id": "image-studio-4",
+          "name": "reporting and moderation",
+          "order": 4
+        },
+        {
+          "id": "image-studio-5",
+          "name": "community events",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "video-studio",
+      "displayName": "CASHUP Video Studio",
+      "domain": "creator",
+      "route": "/video-studio",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "video-studio-1",
+          "name": "profile and discovery",
+          "order": 1
+        },
+        {
+          "id": "video-studio-2",
+          "name": "follow and group membership",
+          "order": 2
+        },
+        {
+          "id": "video-studio-3",
+          "name": "content publishing",
+          "order": 3
+        },
+        {
+          "id": "video-studio-4",
+          "name": "reporting and moderation",
+          "order": 4
+        },
+        {
+          "id": "video-studio-5",
+          "name": "community events",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "music-studio",
+      "displayName": "CASHUP Music Studio",
+      "domain": "creator",
+      "route": "/music-studio",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "music-studio-1",
+          "name": "profile and discovery",
+          "order": 1
+        },
+        {
+          "id": "music-studio-2",
+          "name": "follow and group membership",
+          "order": 2
+        },
+        {
+          "id": "music-studio-3",
+          "name": "content publishing",
+          "order": 3
+        },
+        {
+          "id": "music-studio-4",
+          "name": "reporting and moderation",
+          "order": 4
+        },
+        {
+          "id": "music-studio-5",
+          "name": "community events",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "health-wellness",
+      "displayName": "CASHUP Health & Wellness",
+      "domain": "services",
+      "route": "/wellness",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "health-wellness-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "health-wellness-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "health-wellness-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "health-wellness-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "health-wellness-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "fitness-training",
+      "displayName": "CASHUP Fitness & Training",
+      "domain": "sports",
+      "route": "/fitness",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "fitness-training-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "fitness-training-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "fitness-training-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "fitness-training-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "fitness-training-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "pets",
+      "displayName": "CASHUP Pets",
+      "domain": "services",
+      "route": "/pets",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "pets-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "pets-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "pets-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "pets-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "pets-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "local-services",
+      "displayName": "CASHUP Local Services",
+      "domain": "services",
+      "route": "/services",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "local-services-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "local-services-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "local-services-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "local-services-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "local-services-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "resale-circular",
+      "displayName": "CASHUP Resale & Circular",
+      "domain": "commerce",
+      "route": "/resale",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "resale-circular-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "resale-circular-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "resale-circular-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "resale-circular-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "resale-circular-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "tickets-experiences",
+      "displayName": "CASHUP Tickets & Experiences",
+      "domain": "events",
+      "route": "/tickets",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "tickets-experiences-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "tickets-experiences-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "tickets-experiences-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "tickets-experiences-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "tickets-experiences-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "mobility-transport",
+      "displayName": "CASHUP Mobility & Transport",
+      "domain": "mobility",
+      "route": "/mobility",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "mobility-transport-1",
+          "name": "vehicle or route discovery",
+          "order": 1
+        },
+        {
+          "id": "mobility-transport-2",
+          "name": "trip planning",
+          "order": 2
+        },
+        {
+          "id": "mobility-transport-3",
+          "name": "service and safety information",
+          "order": 3
+        },
+        {
+          "id": "mobility-transport-4",
+          "name": "booking or purchase handoff",
+          "order": 4
+        },
+        {
+          "id": "mobility-transport-5",
+          "name": "history and support",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "property-real-estate",
+      "displayName": "CASHUP Property",
+      "domain": "services",
+      "route": "/property",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "property-real-estate-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "property-real-estate-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "property-real-estate-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "property-real-estate-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "property-real-estate-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "garden-outdoor",
+      "displayName": "CASHUP Garden & Outdoor",
+      "domain": "services",
+      "route": "/garden",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "garden-outdoor-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "garden-outdoor-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "garden-outdoor-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "garden-outdoor-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "garden-outdoor-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "smart-home",
+      "displayName": "CASHUP Smart Home",
+      "domain": "technology",
+      "route": "/smart-home",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "smart-home-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "smart-home-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "smart-home-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "smart-home-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "smart-home-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "home-energy",
+      "displayName": "CASHUP Home Energy",
+      "domain": "services",
+      "route": "/energy",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "home-energy-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "home-energy-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "home-energy-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "home-energy-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "home-energy-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "education-courses",
+      "displayName": "CASHUP Education",
+      "domain": "learning",
+      "route": "/education",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "education-courses-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "education-courses-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "education-courses-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "education-courses-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "education-courses-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "languages",
+      "displayName": "CASHUP Languages",
+      "domain": "learning",
+      "route": "/languages",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "languages-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "languages-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "languages-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "languages-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "languages-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "business-suite",
+      "displayName": "CASHUP Business Suite",
+      "domain": "business",
+      "route": "/business",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "business-suite-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "business-suite-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "business-suite-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "business-suite-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "business-suite-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "business-procurement",
+      "displayName": "CASHUP Business Procurement",
+      "domain": "business",
+      "route": "/procurement",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "business-procurement-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "business-procurement-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "business-procurement-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "business-procurement-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "business-procurement-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "payments-network",
+      "displayName": "CASHUP Payments Network",
+      "domain": "finance",
+      "route": "/payments",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "payments-network-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "payments-network-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "payments-network-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "payments-network-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "payments-network-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "finance-tools",
+      "displayName": "CASHUP Finance Tools",
+      "domain": "finance",
+      "route": "/finance-tools",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "finance-tools-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "finance-tools-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "finance-tools-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "finance-tools-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "finance-tools-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "esim-connectivity",
+      "displayName": "CASHUP eSIM & Connectivity",
+      "domain": "travel",
+      "route": "/connectivity",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "esim-connectivity-1",
+          "name": "destination discovery",
+          "order": 1
+        },
+        {
+          "id": "esim-connectivity-2",
+          "name": "itinerary builder",
+          "order": 2
+        },
+        {
+          "id": "esim-connectivity-3",
+          "name": "booking handoff",
+          "order": 3
+        },
+        {
+          "id": "esim-connectivity-4",
+          "name": "trip documents",
+          "order": 4
+        },
+        {
+          "id": "esim-connectivity-5",
+          "name": "reviews and saved places",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "motor-sport",
+      "displayName": "CASHUP Motorsport",
+      "domain": "sports",
+      "route": "/motorsport",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "motor-sport-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "motor-sport-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "motor-sport-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "motor-sport-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "motor-sport-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "nautical",
+      "displayName": "CASHUP Nautical",
+      "domain": "sports",
+      "route": "/nautical",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "nautical-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "nautical-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "nautical-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "nautical-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "nautical-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "equestrian",
+      "displayName": "CASHUP Equestrian",
+      "domain": "sports",
+      "route": "/equestrian",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "equestrian-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "equestrian-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "equestrian-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "equestrian-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "equestrian-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "outdoor-adventure",
+      "displayName": "CASHUP Outdoor & Adventure",
+      "domain": "sports",
+      "route": "/outdoor",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "outdoor-adventure-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "outdoor-adventure-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "outdoor-adventure-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "outdoor-adventure-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "outdoor-adventure-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "family-parenting",
+      "displayName": "CASHUP Family & Parenting",
+      "domain": "family",
+      "route": "/family",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "family-parenting-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "family-parenting-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "family-parenting-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "family-parenting-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "family-parenting-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "restaurant-discovery",
+      "displayName": "CASHUP Restaurants",
+      "domain": "services",
+      "route": "/restaurants",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "restaurant-discovery-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "restaurant-discovery-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "restaurant-discovery-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "restaurant-discovery-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "restaurant-discovery-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "food-delivery",
+      "displayName": "CASHUP Food Delivery",
+      "domain": "services",
+      "route": "/food-delivery",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "food-delivery-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "food-delivery-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "food-delivery-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "food-delivery-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "food-delivery-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "warranty-repair",
+      "displayName": "CASHUP Warranty & Repair",
+      "domain": "services",
+      "route": "/repair",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "warranty-repair-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "warranty-repair-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "warranty-repair-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "warranty-repair-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "warranty-repair-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "product-passport",
+      "displayName": "CASHUP Product Passport",
+      "domain": "business",
+      "route": "/passport",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "product-passport-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "product-passport-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "product-passport-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "product-passport-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "product-passport-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "accessibility-commerce",
+      "displayName": "CASHUP Accessibility Commerce",
+      "domain": "commerce",
+      "route": "/accessible-commerce",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "accessibility-commerce-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "accessibility-commerce-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "accessibility-commerce-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "accessibility-commerce-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "accessibility-commerce-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "creator-commerce",
+      "displayName": "CASHUP Creator Commerce",
+      "domain": "commerce",
+      "route": "/creator-commerce",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "creator-commerce-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "creator-commerce-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "creator-commerce-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "creator-commerce-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "creator-commerce-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "digital-goods",
+      "displayName": "CASHUP Digital Goods",
+      "domain": "commerce",
+      "route": "/digital-goods",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "digital-goods-1",
+          "name": "catalogue discovery",
+          "order": 1
+        },
+        {
+          "id": "digital-goods-2",
+          "name": "product detail and comparison",
+          "order": 2
+        },
+        {
+          "id": "digital-goods-3",
+          "name": "cart and checkout preparation",
+          "order": 3
+        },
+        {
+          "id": "digital-goods-4",
+          "name": "order tracking",
+          "order": 4
+        },
+        {
+          "id": "digital-goods-5",
+          "name": "returns and disputes",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "advertising-network",
+      "displayName": "CASHUP Advertising Network",
+      "domain": "business",
+      "route": "/advertising",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "advertising-network-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "advertising-network-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "advertising-network-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "advertising-network-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "advertising-network-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "partner-network",
+      "displayName": "CASHUP Partner Network",
+      "domain": "business",
+      "route": "/partners",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "partner-network-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "partner-network-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "partner-network-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "partner-network-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "partner-network-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "business-intelligence",
+      "displayName": "CASHUP Business Intelligence",
+      "domain": "business",
+      "route": "/intelligence",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "business-intelligence-1",
+          "name": "business onboarding",
+          "order": 1
+        },
+        {
+          "id": "business-intelligence-2",
+          "name": "catalogue or service management",
+          "order": 2
+        },
+        {
+          "id": "business-intelligence-3",
+          "name": "campaign configuration",
+          "order": 3
+        },
+        {
+          "id": "business-intelligence-4",
+          "name": "performance analytics",
+          "order": 4
+        },
+        {
+          "id": "business-intelligence-5",
+          "name": "billing and compliance workspace",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "ai-agents-market",
+      "displayName": "CASHUP AI & Agent Tools",
+      "domain": "ai",
+      "route": "/ai-tools",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "ai-agents-market-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "ai-agents-market-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "ai-agents-market-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "ai-agents-market-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "ai-agents-market-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "developer-platform",
+      "displayName": "CASHUP Developer Platform",
+      "domain": "technology",
+      "route": "/developers",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "developer-platform-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "developer-platform-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "developer-platform-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "developer-platform-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "developer-platform-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "security-privacy-center",
+      "displayName": "CASHUP Security & Privacy Center",
+      "domain": "core",
+      "route": "/security",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "security-privacy-center-1",
+          "name": "account onboarding",
+          "order": 1
+        },
+        {
+          "id": "security-privacy-center-2",
+          "name": "identity and preferences",
+          "order": 2
+        },
+        {
+          "id": "security-privacy-center-3",
+          "name": "personal dashboard",
+          "order": 3
+        },
+        {
+          "id": "security-privacy-center-4",
+          "name": "security and privacy controls",
+          "order": 4
+        },
+        {
+          "id": "security-privacy-center-5",
+          "name": "data export and deletion",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "support-center",
+      "displayName": "CASHUP Support Center",
+      "domain": "core",
+      "route": "/support",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "support-center-1",
+          "name": "account onboarding",
+          "order": 1
+        },
+        {
+          "id": "support-center-2",
+          "name": "identity and preferences",
+          "order": 2
+        },
+        {
+          "id": "support-center-3",
+          "name": "personal dashboard",
+          "order": 3
+        },
+        {
+          "id": "support-center-4",
+          "name": "security and privacy controls",
+          "order": 4
+        },
+        {
+          "id": "support-center-5",
+          "name": "data export and deletion",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "maps-discovery",
+      "displayName": "CASHUP Maps & Discovery",
+      "domain": "global",
+      "route": "/discover",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "maps-discovery-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "maps-discovery-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "maps-discovery-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "maps-discovery-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "maps-discovery-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "rewards-business",
+      "displayName": "CASHUP Business Rewards",
+      "domain": "rewards",
+      "route": "/business-rewards",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "rewards-business-1",
+          "name": "workspace creation",
+          "order": 1
+        },
+        {
+          "id": "rewards-business-2",
+          "name": "editor or tool session",
+          "order": 2
+        },
+        {
+          "id": "rewards-business-3",
+          "name": "project library",
+          "order": 3
+        },
+        {
+          "id": "rewards-business-4",
+          "name": "sharing and export",
+          "order": 4
+        },
+        {
+          "id": "rewards-business-5",
+          "name": "usage and permission controls",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests"
+      ]
+    }
+  ]
+}

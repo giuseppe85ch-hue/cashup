@@ -1,37 +1,59 @@
-# CASHUP native app and real step-count source
+# CASHUP Steps — stato tecnico del contapassi
 
-## Chosen implementation
+## Architettura attuale nel branch
 
-CASHUP Steps uses the existing `@appeeky/expo-healthkit` native bridge:
-- Android: Google Health Connect, reading only `READ_STEPS`.
-- iOS: Apple HealthKit, reading only `stepCount`.
-- No health data is written back to Health Connect or HealthKit.
-- The embedded CASHUP website requests today's total through a restricted WebView bridge. The native app reads the system's daily aggregate and returns only the integer step total.
+- **Android:** modulo Kotlin CASHUP che legge direttamente `Sensor.TYPE_STEP_COUNTER` tramite `SensorManager`. Non usa più il totale Health Connect come fonte primaria Android.
+- **Background Android:** servizio nativo `CashupStepCounterService` di tipo foreground `health`, avviato soltanto quando l'utente attiva il contapassi. Mostra una notifica persistente con azione **Ferma**; la pagina CASHUP Steps offre un secondo comando per fermarlo.
+- **Permessi Android:** `ACTIVITY_RECOGNITION`; su Android 13+ anche `POST_NOTIFICATIONS`; nel manifest sono dichiarati `FOREGROUND_SERVICE` e `FOREGROUND_SERVICE_HEALTH`.
+- **iOS:** continua a usare Apple HealthKit per leggere `stepCount`; non viene richiesto accesso a dati sanitari non necessari.
+- **Web/PWA:** non può leggere direttamente il sensore hardware; il contapassi nativo richiede l'app Android/iOS.
+- Non vengono sommati i dati di più provider. La diagnostica Health Connect/HealthKit resta separata e facoltativa.
 
-The app does not run its own motion-sensor algorithm. The phone OS / Health Connect / Apple Health collects and aggregates the steps; CASHUP reads the total after the user grants permission. On Android 14+ with SDK Extension 20+, Health Connect can collect on-device steps after an app receives READ_STEPS. Older Android devices may need another compatible source to write steps to Health Connect.
+## Conteggio e protezioni
 
-## Important limitations before release
+- Il primo evento hardware stabilisce il valore di partenza: il conteggio CASHUP inizia dalla prima attivazione del sensore e **non recupera i passi fatti prima dell'attivazione nella stessa giornata**.
+- Il totale giornaliero e l'ultimo valore del sensore sono conservati localmente; il conteggio viene aggiornato usando la differenza tra letture e il timestamp monotono del sensore. Una semplice richiesta di aggiornamento dalla schermata non azzera la base mentre il servizio è già attivo.
+- Il contatore viene azzerato al cambio del giorno locale. Il reset del contatore hardware dopo un riavvio è gestito come nuova base, con controllo di plausibilità.
+- Il servizio usa `START_STICKY` per richiedere il riavvio da parte di Android se il processo viene terminato dal sistema. **Non** è stato aggiunto un avvio automatico dopo il riavvio del telefono; un force-stop interrompe il servizio. Le politiche energetiche Xiaomi possono comunque limitarne la continuità.
+- L'utente può fermare il servizio dalla notifica persistente o dalla pagina CASHUP Steps. Quando lo ferma, CASHUP azzera la base del sensore: i passi compiuti mentre il conteggio è fermo non vengono recuperati alla riattivazione.
+- I totali nelle tabelle `daily_steps` e `cashup_daily_steps` possono essere scritti dall'utente autenticato e non costituiscono prova anti-frode. Non usarli per premi, denaro o punti riscattabili.
+- I punti restano sospesi. Nessun premio in denaro, cashback o prelievo dipende dal contapassi.
 
-- The native integration is merged into `main`. The Android debug APK has been built successfully in GitHub Actions and is available as the `cashup-android-debug` artifact (workflow run 44531101728). It has not yet been installed or tested on a physical phone.
-- HealthKit requires the HealthKit capability enabled for the final iOS App ID and user permission.
-- Health Connect requires a supported Android device and user permission. Play Console requires a Health Connect declaration and a privacy policy before production release.
-- The package identifier `com.cashup.mobile` is provisional. Confirm the final application identifier before publishing; changing it after store publication is not straightforward.
-- The web-only PWA cannot access Health Connect or Apple Health directly. Real step reading is available only in this native shell.
-- The website currently stores daily step totals in the CASHUP database. This is not a tamper-proof proof-of-steps system. Step totals and the displayed 0–100 points remain demonstrative; do not enable cash rewards, redeemable points, or payouts until server-side anti-fraud validation and end-to-end tests are implemented.
-- The app refreshes the daily aggregate when opened / when the user presses refresh. The operating system may continue collecting steps while CASHUP is closed; background delivery and periodic server sync have not been implemented or tested.
+## Stato di verifica
 
-## Build and device verification
+**Non dichiarare il contapassi risolto prima dei test fisici.** Il modulo hardware e il servizio foreground sono stati aggiunti al branch PR #28, ma devono ancora superare:
+1. build Android release pulita con Expo prebuild;
+2. installazione e test sullo Xiaomi Poco M7 4G;
+3. confronto camminata reale con un contapassi di riferimento;
+4. prova a riposo e movimento del braccio senza camminare;
+5. prova con CASHUP in primo piano, in background, dopo swipe via, dopo terminazione processo e dopo force-stop;
+6. verifica della notifica persistente, del comando Ferma, del consumo batteria e delle restrizioni MIUI;
+7. cambio di giorno, cambio fuso orario, riavvio e revoca/ripristino permessi;
+8. prova su un secondo Android.
 
-Requires Node.js 20+, npm, Android SDK/Android Studio for local Android builds, and Xcode + an Apple Developer App ID with HealthKit capability for iOS.
+Un APK QA con il servizio hardware è stato compilato sul commit `56417e4e`, ha verificato il bundle embedded ed è stato installato/avviato con successo nell'emulatore Android (run `49455216271`, job `android-release`). Il commit successivo `55374ba9` corregge la conservazione dello stato `tracking_active` durante la distruzione/ricreazione sticky del servizio; la relativa build e i controlli sono in corso (run `49457006212`). Questo non equivale al test sul telefono fisico. Nessun APK con il servizio hardware è stato ancora collaudato sullo Xiaomi Poco M7 4G.
 
-1. `npm install`
-2. `npx expo-doctor`
-3. `npx expo prebuild`
-4. Android: `npx expo run:android` (or download the `cashup-android-debug` artifact from the GitHub Actions workflow run)
-5. iOS (macOS only): `npx expo run:ios`
+## Diagnostica origini dati
 
-On the phone, open CASHUP Steps, press **Collega Salute e leggi i passi**, grant only step-count permission, walk, then refresh. Compare against the Health Connect / Apple Health daily total. Test date rollover, denied/revoked permission, no-data state, offline mode, duplicate reads, and user logout.
+La schermata CASHUP Steps conserva l'azione facoltativa **Analizza le fonti dei passi**. La versione nativa può leggere le registrazioni giornaliere dettagliate tramite `queryQuantitySamples` e raggruppare localmente i campioni per `sourceId` / `sourceName`.
+- Il riepilogo resta sul dispositivo e non viene sincronizzato.
+- Le somme per origine possono contenere intervalli sovrapposti; non sostituiscono il contatore hardware e non generano punti.
+- Non impostare filtri provider senza aver prima verificato la fonte corretta sul dispositivo reale.
 
-## Privacy and licensing
+## Privacy e rilascio
 
-The integration requests only step-count read access. It does not request heart rate, sleep, location, workouts, or write permissions. The library is licensed under PolyForm Shield 1.0.0; its upstream README says it may be used inside commercial apps, but it may not be repackaged as a competing HealthKit/Health Connect library. Review the full license before release.
+- Android usa soltanto il sensore hardware dei passi e il permesso attività fisica; la notifica persistente rende visibile il conteggio in background.
+- iOS legge solo il tipo HealthKit `stepCount`.
+- Non vengono richiesti frequenza cardiaca, sonno, posizione, allenamenti o permessi di scrittura.
+- La pubblicazione richiede ancora test di sicurezza, informativa privacy, termini, cancellazione account e verifica dei requisiti degli store.
+- Il package identifier corrente è `com.cashup.mobile`; va confermato prima della pubblicazione negli store.
+
+## Criteri di accettazione proposti per la prova fisica
+Questi sono target interni di QA, non risultati già ottenuti:
+- **Riposo:** telefono appoggiato e immobile per 15 minuti → 0 passi aggiunti.
+- **Movimento del braccio senza camminare:** 100 oscillazioni controllate → massimo 2 passi falsi; oltre 2 il test fallisce e si corregge il filtro/uso del sensore.
+- **Camminata di riferimento:** 1.000 passi contati con un riferimento affidabile → obiettivo di scostamento massimo ±5%; oltre ±10% il test fallisce e va investigata la causa.
+- **Background:** con servizio attivo, schermo spento e app in background, il conteggio deve continuare e la notifica restare visibile.
+- **Stop:** dopo aver premuto Ferma, nessun passo viene aggiunto; alla riattivazione la base riparte senza recuperare i passi del periodo fermo.
+- **Fonti:** il conteggio primario usa solo TYPE_STEP_COUNTER; Health Connect/HealthKit sono diagnostici e non si sommano al sensore.
+- **Premi:** restano disattivati finché tutti i test essenziali, anti-frode e di integrità server non sono superati.

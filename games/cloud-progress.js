@@ -12,7 +12,7 @@ const pendingEvents = [];
 
 async function saveProgress(detail) {
   const gameId = String(detail.key || "");
-  if (!/^(reflex|memory|math|quiz)$/.test(gameId) || !currentUser) return;
+  if (!/^(reflex|memory|math|quiz|words|sequence|guess|rps|tic|colors)$/.test(gameId) || !currentUser) return;
   const best = Math.max(0, Math.floor(Number(detail.best ?? detail.score) || 0));
   const score = Math.max(0, Math.floor(Number(detail.score) || 0));
   const plays = Math.max(1, Math.floor(Number(detail.plays) || 1));

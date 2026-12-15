@@ -1,7 +1,13 @@
 name: CASHUP cross-platform checks
+
+concurrency:
+  group: cashup-cross-platform-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
   pull_request:
     branches: [main]
     paths:
@@ -9,13 +15,17 @@ on:
       - "app.json"
       - "index.js"
       - "package.json"
+      - "package-lock.json"
       - "index.html"
       - "manifest.webmanifest"
       - "sw.js"
       - "engagement.js"
       - "globalization.js"
       - "games/**"
+      - "ecosystem/**"
+      - "agents/**"
       - "scripts/**"
+      - "supabase/**"
       - ".github/workflows/cross-platform-check.yml"
 
 jobs:
@@ -26,15 +36,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
+      - name: Test ten-million game variant catalogue (not full-game count)
+        run: npm run test:game-catalog
+      - name: Validate expanded full-game taxonomy and separate mini-game cap
+        run: node scripts/validate-game-catalog-policy.cjs
+      - name: Validate complete ecosystem module registry
+        run: node scripts/validate-ecosystem-registry.mjs
+      - name: Validate ecosystem implementation contracts and workspaces
+        run: node scripts/validate-ecosystem-implementation.mjs
+      - name: Validate CASHUP BRAIN agent governance
+        run: node scripts/validate-agent-governance.mjs
+      - name: Parse inline scripts in ecosystem pages
+        run: node scripts/validate-inline-html-scripts.mjs
       - name: Check web JavaScript syntax
         run: |
           node --check sw.js
           node --check engagement.js
           node --check globalization.js
           node --check games/arcade.js
+          node --check games/catalog-browser.js
           node --input-type=module --check < games/cloud-progress.js
       - name: Verify deployed CASHUP website and manifest
         run: |
@@ -49,15 +72,54 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Check Expo dependencies
         run: npx expo install --check
       - name: Generate iOS native project
-        run: npx expo prebuild --platform ios --non-interactive
+        run: CI=1 npx expo prebuild --platform ios --non-interactive
       - name: Bundle JavaScript for iOS
         run: |
           mkdir -p /tmp/cashup-ios-assets
           npx expo export:embed --platform ios --dev false --entry-file index.js --bundle-output /tmp/cashup-ios.bundle --assets-dest /tmp/cashup-ios-assets
           test -s /tmp/cashup-ios.bundle
+
+  account-deletion-migration-test:
+    name: PostgreSQL account deletion migration regression
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply migration and verify preserved history
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql --host localhost --username postgres --dbname postgres --set ON_ERROR_STOP=1 --file supabase/tests/auth_account_deletion_history_test.sql
+      - name: Verify unified module records RLS and lifecycle
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_module_records_test
+          psql --host localhost --username postgres --dbname cashup_module_records_test --set ON_ERROR_STOP=1 --file supabase/tests/unified_module_records_rls_test.sql
+      - name: Verify reward RPC grants and security boundaries
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_reward_rpc_test
+          psql --host localhost --username postgres --dbname cashup_reward_rpc_test --set ON_ERROR_STOP=1 --file supabase/tests/reward_rpc_security_test.sql

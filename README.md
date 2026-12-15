@@ -2,54 +2,82 @@
 
 **IL MOVIMENTO PREMIA**
 
-CASHUP is an international-first rewards and engagement platform prototype. The current public web build is deployed at https://cashup-859.pages.dev/.
+CASHUP is an international-first app and web platform in active development. The public web/PWA build is at https://cashup-859.pages.dev/. The public deployment and the feature branch are separate: changes in this branch are not live until reviewed, merged and deployed.
 
-## Current project status
+## Verified implementation status
 
-### Web app
-- Email sign-up, sign-in and profile storage use Supabase Auth and the `profiles` table.
-- CASHUP Steps has a web/native bridge. The native Expo app uses `@appeeky/expo-healthkit` to read step totals from Android Health Connect and Apple HealthKit after permission is granted.
-- Daily engagement and reminder preferences have database support. Native daily reminders require an installed native build and notification permission. The web session refresh now loads saved notification preferences once (duplicate request removed).
-- Rewards, cash wallet, partner shops, referral payouts and withdrawals are not live. The displayed balance and step points are demonstrative.
+### Accounts and web app
+- Email sign-up/sign-in and profile storage use Supabase Auth and the profiles table.
+- Daily engagement and reminder preferences have database support. Actual notification delivery requires the native app and granted notification permission.
+- The PWA is accessible in a browser. Browser JavaScript cannot directly read the phone's hardware step-counter sensor.
+
+### CASHUP Steps
+- **Android feature branch:** a native Kotlin module reads Sensor.TYPE_STEP_COUNTER; a user-started foreground service displays an ongoing notification and can be stopped from the notification or CASHUP Steps page.
+- Android asks for ACTIVITY_RECOGNITION; Android 13+ also requires notification permission for the visible notification. The foreground service declares the Android health type.
+- The first activation sets the hardware counter baseline; CASHUP does not backfill steps recorded before activation or while tracking is stopped. iOS continues to use Apple HealthKit.
+- This hardware implementation is not yet a release candidate: the Android APK build and physical-device tests on the Xiaomi Poco M7 4G must pass before the pedometer is described as verified. Force-stop, reboot, MIUI battery management and false-positive tests remain open.
+- Step totals are not anti-fraud proof. Points, cash rewards and withdrawals remain disabled until server-side validation and physical tests pass.
 
 ### CASHUP GAMES
-- 10,000 catalog concepts are stored in nine JSON files and loaded by the games page.
-- 600 categories are planned; 100 currently have catalog entries and 500 are marked as planned.
-- Four playable prototypes are available: Reflexes, Memory, Math Challenge and Quick Quiz.
-- Catalog concepts are not 10,000 finished games. New games need to be implemented, tested and connected to secure progress storage before being described as playable.
-- Prototype scores and play counts are stored locally; when the player is signed in, best score and play-count records are also synchronized to that player's Supabase row under RLS. They are not cash rewards and are not anti-cheat verified.
+- The validator checks 20,000 distinct catalog concepts across 19 JSON files. These are ideas/catalog entries, not 20,000 finished games.
+- The roadmap contains 600 categories: 100 populated and 500 planned.
+- Ten playable arcade prototypes are currently implemented: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe and Color Match. They are prototypes, not a substitute for complete, tested commercial games.
+- Local best scores/play counts can be synchronized to the signed-in user's Supabase progress under RLS. They are not cash rewards and are not anti-cheat verified.
+- Launch target: 1,000 complete, original, accessible, tested games built internally by CASHUP. This is a target, not a current achievement. Game counts must distinguish concept, prototype, QA-passed, and published.
 
-## Native Android build
+### Wallet, rewards and monetization
+- The displayed balance and step points are demonstrative. Cash wallet, redemptions, payouts and referral payments are not live.
+- No cash gift, CASHUP-funded cashback, or guaranteed user earnings are promised. Any future reward must be funded by a verified partner and backed by anti-fraud, ledger and redemption controls.
+- Advertising, affiliate and sponsored placements are not considered active until the provider account, legal disclosures, placement, tracking and server-side verification have passed end-to-end tests.
 
-The Expo project is configured for Android and iOS. Android Health Connect and local notifications require a native build; they do not work in a browser/PWA.
+## Native builds
 
-```bash
-npm install
-npx expo install --check
-npx expo-doctor
-npx expo prebuild --platform android
-cd android
-./gradlew assembleDebug
-```
+The Expo project targets Android and iOS. Android hardware steps require a native build; the PWA alone cannot provide this functionality.
 
-The GitHub Actions workflow validates the catalog and mini-game JavaScript, checks Expo dependencies, runs Expo Doctor and builds an installable Android debug APK.
+Commands: npm install; npx expo install --check; npx expo-doctor; npx expo prebuild --platform android; cd android; ./gradlew assembleRelease.
+
+GitHub Actions checks catalog integrity, JavaScript syntax, Expo dependency compatibility, Expo Doctor, Android release compilation, embedded JS bundle, and emulator launch. A successful CI build still does not replace physical-device testing or store approval.
 
 ## Backend and security
 
-Supabase provides authentication, profile data, daily step totals, engagement records, verified mission/ad reward events, point ledger entries and per-user game/content progress storage. Row Level Security is enabled on the public tables. Reward claims must only be issued after trusted server-side verification.
+Supabase provides authentication, profiles, daily step totals, engagement, verified mission/ad reward events, point-ledger and per-user game/content progress storage. RLS is enabled on public tables; every policy and privileged RPC must be reviewed against its actual ownership and server-verification model.
 
-A real advertising provider, its application/placement IDs and server callback secret are not configured. Affiliate merchants and sponsored offers require approved partner accounts and verified commercial terms. Payments and withdrawals require a compliant payment provider, legal review, fraud controls and operational approval.
+The ad reward webhook is not a live advertising integration merely because its endpoint exists. A real provider, placement IDs, securely configured callback secret, signature/replay tests and approved commercial terms are required.
 
 ## Release blockers
 
-Before a public international launch:
-1. Complete physical-device Android tests for Health Connect and notifications.
-2. Complete iOS build and HealthKit tests on an eligible Apple developer setup.
-3. Connect and test an advertising provider; configure its secret securely.
-4. Sign real affiliate/sponsor agreements and import only verified offers.
-5. Finish reward, referral, payout, fraud-prevention and customer-support workflows.
-6. Complete privacy policy, terms, data deletion/export flows and applicable store declarations.
-7. Translate the full user interface and test right-to-left layouts and currency formatting.
-8. Test the deployed production build end to end.
+Before a complete public launch:
+1. Pass Android release build and install/launch tests; then run the physical test matrix on the Xiaomi Poco M7 4G and a second Android.
+2. Build and test iOS/HealthKit on an eligible Apple developer setup and physical iPhone.
+3. Complete anti-fraud, reward ledger, partner-funded redemption and support workflows before enabling any value-bearing reward.
+4. Complete privacy policy, terms, support contacts, data export/deletion and retention workflows; obtain appropriate legal/privacy review.
+5. Review database RLS, privileged RPCs, webhook signatures/replay protection and dependency vulnerabilities.
+6. Reconcile PWA/native behavior, accessibility, translations, currencies, RTL layouts and offline/update handling.
+7. Connect and test advertising/affiliate partners only after reviewing terms; no fee, subscription, exclusivity or minimum guarantee without specific approval.
+8. Complete store listing, age ratings, data-safety declarations, account ownership, signing and store review.
+9. Run production end-to-end tests, monitoring, backups and rollback.
 
-Never promise cash rewards, cashback rates or earnings until the funding partner, verification and redemption path are live and tested.
+## Cost and delivery controls
+
+- No paid external game studios, freelancers or creators for game production; games are developed internally.
+- No spend, subscription, recurring fee, exclusivity, minimum guarantee, advance or binding contract without specific approval.
+- Never claim a feature, game, build, partner integration or release is complete unless its implementation and required tests are evidenced.
+
+## Master completion control
+
+The consolidated scope, architecture, cross-platform requirements, revenue and reward safeguards, privacy/security controls, and release evidence checklist are maintained in [CASHUP completion blueprint](docs/CASHUP_COMPLETION_BLUEPRINT.md). It is the working control baseline; each requirement still needs implementation and evidence before it can be marked complete.
+
+## Master roadmap and new business divisions
+
+The consolidated product portfolio, commercial priorities, international market sequence, security/legal release gates and truthful implementation status are maintained in:
+- [CASHUP master blueprint and release control](docs/CASHUP-MASTER-BLUEPRINT-AND-RELEASE-CONTROL-2026-12-15.md)
+- [Fragrance and global payments ecosystem](docs/CASHUP-FRAGRANCE-AND-GLOBAL-PAYMENTS-ECOSYSTEM.md)
+- [15-million logical agent fleet architecture](docs/CASHUP-BRAIN-15M-AGENT-FLEET-ARCHITECTURE.md)
+
+These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
+
+## Global ecosystem foundation (15 December 2026)
+
+The development branch now includes an additive Supabase migration foundation for the global ecosystem: module registry, locale/translation metadata, partner offers and ad campaign records, missions and participation, referrals, social profiles/follows/posts/reports, seller stores, marketplace listings/orders/auction bids, events/registrations, notifications, content catalogue and feature flags. A separate seed migration defines the CASHUP area registry and initial locale metadata. Row-level security is enabled on every new table; public catalogue reads are limited to explicitly active/published records, and client-controlled mission/event records cannot self-verify or self-award. These SQL migrations are committed but **not applied to the live Supabase project**, and are not yet wired to every UI module or external provider. No payment, payout, ad network, partner contract, locale rollout, or paid service has been activated.
+
+Privacy and terms pages are present as drafts and require legal completion before launch. A further additive migration (`20261215040000_cashup_auth_account_deletion_history.sql`) changes BRAIN creator/actor references to `ON DELETE SET NULL`, preserving historical records while removing the Auth-user deletion blocker. It is committed to this development branch but has **not** been applied to the live database; the account-deletion request flow and end-to-end deletion test are still not implemented. The branch is development-only; production has not been changed.
