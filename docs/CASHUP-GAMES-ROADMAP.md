@@ -1,11 +1,14 @@
 # CASHUP GAMES — riepilogo idee e roadmap
 
-## Obiettivo
-- Catalogo precedente: 10.000 concept.
-- Nuova espansione: altri 10.000 concept, identificativi CU2-00001–CU2-10000.
-- Catalogo complessivo previsto: 20.000 concept.
-- Requisito minimo di lancio: 100 giochi completi, giocabili e testati.
-- Un concept catalogato non è un gioco sviluppato: lo stato resta `planned` finché non viene implementato e verificato.
+## Obiettivi e cronologia — versione aggiornata al 15 dicembre 2026
+- **Obiettivi storici:** 10.000 concept iniziali + 10.000 concept aggiuntivi = 20.000 concept. Questo lotto è oggi presente nel branch applicativo e viene verificato dal validatore.
+- **Ultimo obiettivo strategico approvato:** 2.000.000 di concept/progetti distinti, distribuiti su 600 categorie.
+- **Stato effettivo del catalogo:** 20.000 concept presenti; 100 categorie popolate e 500 pianificate. Il target di 2 milioni è un obiettivo progressivo, non il numero già realizzato.
+- **Obiettivi storici di lancio:** 100 giochi completi, poi ampliato nelle decisioni successive.
+- **Ultimo obiettivo di lancio approvato:** 1.000 giochi completi, giocabili, localizzati e QA-passed.
+- **Stato effettivo dei giochi:** 10 prototipi giocabili censiti; 0 giochi certificati completi per la produzione nel registro.
+- Concept, categoria, prototipo, gioco completo e gioco pubblicato sono stati distinti e non vanno conteggiati come sinonimi.
+- I giochi vengono sviluppati internamente da CASHUP; non pagare studi, freelance o creator esterni per produrli.
 
 ## Idee e generi indicati dall'utente da preservare
 1. Arcade, abilità, riflessi, puzzle, logica, memoria, quiz, matematica, parole, strategia e giochi casual.
