@@ -117,3 +117,9 @@ jobs:
         run: |
           createdb --host localhost --username postgres cashup_module_records_test
           psql --host localhost --username postgres --dbname cashup_module_records_test --set ON_ERROR_STOP=1 --file supabase/tests/unified_module_records_rls_test.sql
+      - name: Verify reward RPC grants and security boundaries
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_reward_rpc_test
+          psql --host localhost --username postgres --dbname cashup_reward_rpc_test --set ON_ERROR_STOP=1 --file supabase/tests/reward_rpc_security_test.sql
