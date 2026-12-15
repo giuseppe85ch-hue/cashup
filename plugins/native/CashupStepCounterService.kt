@@ -179,7 +179,8 @@ class CashupStepCounterService : Service(), SensorEventListener {
   override fun onDestroy() {
     if (registered) sensorManager.unregisterListener(this)
     registered = false
-    preferences.edit().putBoolean("tracking_active", false).apply()
+    // Do not clear tracking_active here: Android may recreate a START_STICKY service.
+    // Only an explicit user stop (stopTracking) or a failed sensor start clears the flag.
     super.onDestroy()
   }
 
