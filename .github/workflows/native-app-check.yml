@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Validate CASHUP Games catalog
         run: node scripts/validate-games.mjs
       - name: Check native step-counter config plugin syntax
@@ -82,7 +82,7 @@ jobs:
           echo "Matching CASHUP preview did not become ready with bridge v2."
           exit 1
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Generate Android native project
         run: CI=1 npx expo prebuild --platform android --non-interactive
       - name: Use the preinstalled JDK without the Foojay resolver plugin
