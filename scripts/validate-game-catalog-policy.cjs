@@ -22,8 +22,11 @@ if (!policy.aquaticAndMarineSports.disciplines.includes("offshore-sailing")) fai
 if (policy.taxonomy.currentFamilyCount !== families.count) failures.push("taxonomy family count mismatch");
 if (policy.miniGames.catalogPath !== "games/mini-games/catalog.json") failures.push("mini-game section path missing");
 const miniCatalog = JSON.parse(fs.readFileSync(path.join(root, policy.miniGames.catalogPath), "utf8"));
-if (miniCatalog.count !== 3000 || miniCatalog.games.length !== 3000) failures.push("mini-game catalog must contain 3000 indexed entries");
-if (miniCatalog.games.some((x) => x.playable !== false || x.status !== "concept")) failures.push("mini-game implementation status must remain explicit");
+const miniShards = miniCatalog.shards.map((file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8")));
+const miniGames = miniShards.flatMap((shard) => shard.games);
+if (miniCatalog.count !== 20000 || miniGames.length !== 20000) failures.push("mini-game catalog must contain 20000 indexed entries");
+if (new Set(miniGames.map((x) => x.id)).size !== 20000) failures.push("mini-game IDs must be unique");
+if (miniGames.some((x) => x.playable !== false || x.status !== "concept")) failures.push("mini-game implementation status must remain explicit");
 if (policy.mainCatalog.countIncludesMiniGames !== false) failures.push("mini-games must be excluded from main count");
 if (policy.mainCatalog.generationPolicy.includes("never count") === false) failures.push("procedural variants must not count as complete games");
 if (hunting.length < 25) failures.push("hunting and animal-training coverage too small");
