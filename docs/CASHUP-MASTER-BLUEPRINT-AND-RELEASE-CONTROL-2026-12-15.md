@@ -179,3 +179,9 @@ The founder has approved the product direction and ideation. This does not autho
 - Adyen pricing: https://www.adyen.com/pricing/
 
 This is a consolidated strategy, audit and governance specification. It is not a finished product or proof that all listed capabilities exist.
+ 
+## Expanded product-domain registry — 15 December 2026
+
+A new additive migration, `supabase/migrations/20261215050000_cashup_full_domain_registry.sql`, extends the shared module registry with 50 further product domains, including Everyday, Fragrance, Beauty, Fashion, Watches & Jewelry, Electronics, Books & Knowledge, Music & Audio, Video & Cinema, Office/Document Studio, Image/Video/Music Studio, Health & Wellness, Fitness, Pets, Local Services, Resale/Circular, Tickets & Experiences, Mobility, Property, Garden, Smart Home, Home Energy, Education, Languages, Business Suite, Procurement, Payments Network, Finance Tools, eSIM/Connectivity, Motorsport, Nautical, Equestrian, Outdoor/Adventure, Family, Restaurants, Food Delivery, Warranty/Repair, Product Passport, Accessibility Commerce, Creator Commerce, Digital Goods, Advertising Network, Partner Network, Business Intelligence, AI/Agent Tools, Developer Platform, Security/Privacy Center, Support Center, Maps/Discovery and Business Rewards.
+
+All 50 entries are seeded as `planned`; this expands the database registry and navigation/product inventory only. It does not create their screens, APIs, provider connections, legal permissions, commercial agreements or working workflows. The migration is committed to the feature branch and is not applied to production. The existing 24 top-level entries plus these 50 domain entries provide 74 registry entries before any future submodule expansion. CI and database migration validation remain required.
