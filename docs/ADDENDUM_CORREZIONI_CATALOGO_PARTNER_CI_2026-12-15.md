@@ -83,3 +83,38 @@ Le notifiche Cloudflare Pages via GitHub hanno confermato deploy preview riuscit
 - PR #29: commit `3438b27`, preview `https://archive-master-history-2026.cashup-859.pages.dev`.
 
 Queste notifiche dimostrano che quei commit sono stati compilati e pubblicati come **preview di branch**, non che i commit più recenti siano già deployati e non che la produzione `main` sia stata aggiornata. I branch hanno ricevuto ulteriori commit dopo le notifiche; occorre una nuova conferma Cloudflare riferita all'head corrente prima di dichiarare aggiornate le rispettive preview.
+
+## 8. Verifica diretta Supabase produzione — 15 dicembre 2026
+Progetto rilevato: `fzcricigqqpzcujrenkf`, stato `ACTIVE_HEALTHY`, regione `eu-west-1`, PostgreSQL 17.12. Nessuna modifica al database è stata eseguita durante questa verifica.
+- 20 tabelle rilevate tra schemi `public` e `private`; RLS risulta abilitato su tutte le 20.
+- Nessun grant diretto a `anon` sulle tabelle controllate. I grant `authenticated` sono limitati: in prevalenza SELECT; INSERT/UPDATE soltanto per profilo, passi giornalieri e preferenze; DELETE per progressi di gioco/contenuti.
+- 4 Edge Functions attive: `cashup-brain-status` (verify_jwt=true), `cashup-brain-ai-review` (true), `cashup-brain-free-planner` (true), `cashup-ad-reward-verify` (false, firma HMAC prevista nel codice).
+- Migrazioni registrate: 16, incluse hardening RLS/least privilege, MFA AAL2, RPC atomiche/audit, lock-down scritture profilo/passi, 550 specifiche agenti e ricerca_path hardening.
+- Supabase Issues: leaked-password protection disattivata (warning) e tre RPC SECURITY DEFINER eseguibili da authenticated (warning); 13 indici inutilizzati (info).
+- Le tre RPC SECURITY DEFINER sono state ispezionate: `auth.uid()` obbligatorio, ownership limitata alla riga dell'utente, `search_path` fissato a `pg_catalog, auth, pg_temp`; i grant ad authenticated sono intenzionali per claim atomico di premi già verificati e conteggio visite. Non revocare senza sostituire i flussi.
+- La leaked-password protection è indicata come non disponibile sul piano Free nel precedente audit; nessun upgrade è stato effettuato.
+- Le tabelle hanno RLS, ma questo non equivale a test completo di ogni percorso, funzione, view o endpoint; mantenere i test per ogni nuova feature.
+
+### Cancellazione account — dipendenze DB verificate
+La lettura di `pg_constraint` ha rilevato cinque relazioni `NO ACTION` verso `auth.users`:
+- `brain_approvals.requested_by` e `brain_approvals.decided_by`;
+- `brain_audit_log.actor_user_id`;
+- `brain_memory.created_by`;
+- `brain_settings.updated_by`;
+- `brain_tasks.created_by`.
+Queste relazioni possono impedire la cancellazione Auth finché non viene progettata una strategia coerente di anonimizzazione/cancellazione e conservazione dell'audit. Le altre relazioni utente esaminate sono in gran parte CASCADE o SET NULL. Non è stato lanciato alcun DELETE e nessun vincolo è stato modificato.
+
+### Collegamento app nativa ↔ sito web — gate importante
+- `App.js` carica in modo fisso `https://cashup-859.pages.dev/` e limita la navigazione a quell'origine.
+- La PR #28 modifica sia la bridge nativa `App.js` sia la pagina web `index.html`. La compilazione APK non dimostra che l'app stia caricando il nuovo `index.html`: finché il sito di produzione non contiene la versione corrispondente, l'APK può avviare il sito vecchio.
+- Quindi il test d'integrazione deve avvenire solo dopo preview/deploy del commit corrispondente e deve verificare messaggi bridge in entrambe le direzioni. Il deploy preview Cloudflare visto in precedenza apparteneva a un commit più vecchio, non al commit corrente.
+
+### CI — commit `f8021cf56c596591bbcef851d9d644902fc99693`
+- Job Web/PWA: success.
+- Job Expo checks: success.
+- Build APK release: in corso durante la verifica.
+- Job iOS project/bundle: queued.
+- Nessuna prova fisica su Xiaomi Poco M7 o iPhone.
+- Issue di tracking creata: https://github.com/giuseppe85ch-hue/cashup/issues/30
+
+**Nessun deploy di produzione, merge, upgrade Supabase, modifica schema, attivazione partner o spesa eseguita.**
