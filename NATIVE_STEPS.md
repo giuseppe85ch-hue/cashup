@@ -31,7 +31,7 @@
 7. cambio di giorno, cambio fuso orario, riavvio e revoca/ripristino permessi;
 8. prova su un secondo Android.
 
-Il primo APK Android già prodotto in un workflow precedente appartiene alla vecchia integrazione Health Connect e **non** contiene il nuovo servizio hardware. Nessun APK con la nuova implementazione è stato ancora installato sul telefono.
+Un APK QA con il nuovo servizio hardware è stato compilato sul commit `b53df3b`, ha verificato il bundle embedded ed è stato installato/avviato con successo nell'emulatore Android (run `49431798065`). Questo non equivale al test sul telefono fisico. La nuova build con Node 22, `npm ci` e patch Expo/tar v8 è in corso sul commit `b475eafa`. Nessun APK con il servizio hardware è stato ancora installato sullo Xiaomi Poco M7 4G.
 
 ## Diagnostica origini dati
 
@@ -47,3 +47,13 @@ La schermata CASHUP Steps conserva l'azione facoltativa **Analizza le fonti dei 
 - Non vengono richiesti frequenza cardiaca, sonno, posizione, allenamenti o permessi di scrittura.
 - La pubblicazione richiede ancora test di sicurezza, informativa privacy, termini, cancellazione account e verifica dei requisiti degli store.
 - Il package identifier corrente è `com.cashup.mobile`; va confermato prima della pubblicazione negli store.
+
+## Criteri di accettazione proposti per la prova fisica
+Questi sono target interni di QA, non risultati già ottenuti:
+- **Riposo:** telefono appoggiato e immobile per 15 minuti → 0 passi aggiunti.
+- **Movimento del braccio senza camminare:** 100 oscillazioni controllate → massimo 2 passi falsi; oltre 2 il test fallisce e si corregge il filtro/uso del sensore.
+- **Camminata di riferimento:** 1.000 passi contati con un riferimento affidabile → obiettivo di scostamento massimo ±5%; oltre ±10% il test fallisce e va investigata la causa.
+- **Background:** con servizio attivo, schermo spento e app in background, il conteggio deve continuare e la notifica restare visibile.
+- **Stop:** dopo aver premuto Ferma, nessun passo viene aggiunto; alla riattivazione la base riparte senza recuperare i passi del periodo fermo.
+- **Fonti:** il conteggio primario usa solo TYPE_STEP_COUNTER; Health Connect/HealthKit sono diagnostici e non si sommano al sensore.
+- **Premi:** restano disattivati finché tutti i test essenziali, anti-frode e di integrità server non sono superati.
