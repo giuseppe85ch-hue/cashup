@@ -9,6 +9,7 @@ on:
       - "app.json"
       - "index.js"
       - "package.json"
+      - "package-lock.json"
       - "index.html"
       - "manifest.webmanifest"
       - "sw.js"
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
       - name: Check web JavaScript syntax
@@ -49,13 +50,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
         run: npm install
       - name: Check Expo dependencies
         run: npx expo install --check
       - name: Generate iOS native project
-        run: npx expo prebuild --platform ios --non-interactive
+        run: CI=1 npx expo prebuild --platform ios --non-interactive
       - name: Bundle JavaScript for iOS
         run: |
           mkdir -p /tmp/cashup-ios-assets
