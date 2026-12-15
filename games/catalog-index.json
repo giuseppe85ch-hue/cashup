@@ -3705,5 +3705,14 @@
     "Il catalogo contiene concept, non giochi completi o giocabili.",
     "Conteggiare come pronti al lancio soltanto giochi con build funzionante, test e QA superati.",
     "games/catalog-1000.json è un archivio legacy e non fa parte del conteggio ufficiale."
-  ]
+  ],
+  "target_concepts": 2000000,
+  "target_categories": 600,
+  "currently_authored_concepts": 20000,
+  "currently_authored_categories": 100,
+  "planned_categories": 500,
+  "launch_target_complete_games": 1000,
+  "currently_complete_games": 0,
+  "currently_playable_prototypes": 10,
+  "category_target_distribution": "Category IDs 001–200: 3,334 concepts each; category IDs 201–600: 3,333 concepts each; total exactly 2,000,000."
 }
