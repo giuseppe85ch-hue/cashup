@@ -92,7 +92,7 @@ if (index.target_concepts !== plan.target_concepts || index.target_categories !=
 const categoryIds = new Set();
 let categoryTargetTotal = 0;
 for (const category of plan.categories) {
-  if (!/^\\d{3}$/.test(String(category.category_id)) || categoryIds.has(String(category.category_id))) {
+  if (!/^\d{3}$/.test(String(category.category_id)) || categoryIds.has(String(category.category_id))) {
     throw new Error("Missing or duplicate category ID: " + category.category_id);
   }
   categoryIds.add(String(category.category_id));
@@ -100,6 +100,11 @@ for (const category of plan.categories) {
     throw new Error("Invalid concept target for category " + category.category_id);
   }
   categoryTargetTotal += category.target_concepts;
+}
+for (let id = 1; id <= 600; id++) {
+  if (!categoryIds.has(String(id).padStart(3, "0"))) {
+    throw new Error("Missing category ID: " + String(id).padStart(3, "0"));
+  }
 }
 const target3334 = plan.categories.filter((item) => item.target_concepts === 3334).length;
 const target3333 = plan.categories.filter((item) => item.target_concepts === 3333).length;
