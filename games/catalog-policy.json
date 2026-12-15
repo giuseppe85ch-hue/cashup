@@ -13,10 +13,13 @@
   "miniGames": {
     "maximum": 3000,
     "separateCatalog": true,
-    "excludedFromMainGamesTarget": true
+    "excludedFromMainGamesTarget": true,
+    "catalogPath": "games/mini-games/catalog.json",
+    "sectionTitle": "CASHUP Mini-Games",
+    "sectionIsSeparate": true
   },
   "taxonomy": {
-    "currentFamilyCount": 279,
+    "currentFamilyCount": 331,
     "expandedDomains": [
       "classic-and-modern-board-games",
       "chess-and-regional-chess",
@@ -148,7 +151,41 @@
       "coastal-triathlon",
       "sailing-match-racing",
       "big-game-sport-fishing",
-      "coastguard-and-marine-rescue-simulation"
+      "coastguard-and-marine-rescue-simulation",
+      "beach-and-water-volleyball",
+      "swim-marathons",
+      "ice-water-rescue-sport",
+      "catamaran-and-foiling",
+      "tall-ship-and-ferry-simulation",
+      "harbor-logistics",
+      "submarine-and-underwater-exploration",
+      "underwater-photography",
+      "aquarium-management",
+      "marine-biology",
+      "coastal-cleanup",
+      "whitewater-rafting",
+      "river-racing",
+      "paddleboard-racing",
+      "aquathlon-and-sprint-triathlon",
+      "synchronized-and-high-diving",
+      "finswimming",
+      "freediving-sport-simulation",
+      "underwater-rugby",
+      "ocean-navigation-rally",
+      "horse-vaulting",
+      "horse-trail-and-cross-country",
+      "ranch-rodeo",
+      "greyhound-track-sport",
+      "dog-agility",
+      "falconry-flight-sport",
+      "five-stand-clays",
+      "modern-pentathlon",
+      "decathlon",
+      "sport-climbing",
+      "parkour",
+      "drone-racing",
+      "robot-combat-sport",
+      "e-sailing"
     ]
   },
   "huntingAndAnimalWelfare": {
