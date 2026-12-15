@@ -1,0 +1,267 @@
+# CASHUP — Registro centrale dell'intero ecosistema
+**Edizione di ricomposizione:** 15 dicembre 2026  
+**Scopo:** indice integrato delle decisioni, dei prodotti, delle idee approvate, dei requisiti e dello stato verificato.  
+**Regola:** questo documento collega e organizza le fonti storiche; non sostituisce i documenti originari e non trasforma obiettivi in funzioni operative.
+
+## 1. Regole per non perdere più nulla
+Ogni elemento CASHUP deve avere uno dei seguenti stati:
+- **Idea approvata / backlog:** da conservare, ma non ancora specificata o costruita.
+- **Specificato:** requisiti e criteri documentati.
+- **In sviluppo:** codice o contenuto presente in un branch, non necessariamente distribuito.
+- **Prototipo:** esiste una versione dimostrabile, non necessariamente pronta.
+- **Verificato:** test pertinente superato con evidenza.
+- **Operativo:** disponibile nel servizio pubblico e controllato in produzione.
+- **Bloccato:** dipende da test fisici, provider, costi, permessi, contratto, licenza o revisione.
+- **Ritirato/sostituito:** soltanto se una decisione successiva lo sostituisce; conservare la cronologia.
+
+Non cancellare una decisione precedente quando cambia il numero o la priorità: registrare la versione storica e la decisione più recente. Una categoria, un'idea, un prototipo, una build e un prodotto live non sono sinonimi.
+
+## 2. Identità e ambizione
+- Marchio: **CASHUP**.
+- Slogan: **IL MOVIMENTO PREMIA**.
+- Principio: ecosistema internazionale, modulare, multilingue e multipiattaforma, non una semplice app contapassi.
+- Web, Android e iOS devono essere un unico ecosistema con account, dati e progressi coerenti.
+- Obiettivo strategico: costruire un'azienda e una piattaforma di valore globale, con ambizione di milioni e successivamente miliardi. È un'ambizione, non una previsione o una promessa di ricavi.
+- Mercati da sviluppare: Italia/Europa, USA/Canada, UAE, Arabia Saudita, Kuwait, Qatar, Bahrain, Oman, Giappone, Singapore, Cina, India, Corea, Brasile e altri paesi secondo fattibilità, lingua, leggi e partner.
+- Lingue e valute: architettura internazionale; priorità iniziali italiano e inglese, poi arabo/giapponese e localizzazioni ulteriori secondo mercato.
+
+## 3. Mappa dei settori originari
+Le 26 divisioni iniziali da mantenere nell'ecosistema:
+1. CASHUP Core
+2. STEPS
+3. MARKET
+4. LUXURY
+5. LIVE
+6. DEALS
+7. SELLER
+8. ARCADE / GAMES
+9. MOTOR
+10. FISHING
+11. KIDS
+12. SPORTS
+13. SIM
+14. SOCIAL
+15. CREATOR
+16. MEDIA
+17. TRAVEL
+18. FOOD
+19. HOME
+20. AUTO
+21. JOBS
+22. BRAIN
+23. LABS
+24. STUDIO
+25. TRANSLATE
+26. AGENTS
+
+Estensioni approvate da conservare: musica e audio; fotografia e video; istruzione e formazione; animali; immobiliare; ristoranti; moda e bellezza; tecnologia; produttività; servizi locali; mobilità; ambiente e sostenibilità; intrattenimento. Il portafoglio può crescere ulteriormente senza eliminare le divisioni originarie.
+
+## 4. CASHUP Core — funzioni trasversali
+- Account, autenticazione, recupero, profilo, preferenze, paese, lingua, valuta e consensi.
+- Wallet/ledger, punti, crediti promozionali, cashback e premi separati contabilmente.
+- Referral, amici, squadre, community, reputazione, moderazione e ricorsi.
+- Notifiche, calendario, missioni, eventi globali, livelli, progressi, classifiche e Hall of Fame.
+- Ricerca, suggerimenti, preferiti, liste, cronologia, supporto e centro privacy.
+- Mappe e negozi vicini con geolocalizzazione facoltativa e consenso.
+- Analytics minimizzati, attribuzione partner, audit, antifrode e controlli qualità.
+- Portabilità dei progressi tra web, Android e iOS.
+
+## 5. Commercio e marketplace
+### CASHUP MARKET
+Vetrina affiliata internazionale ampia, simile per ampiezza di categorie a un marketplace generalista, senza assumere automaticamente il ruolo logistico del venditore. Ricerca, schede, filtri, comparazione, wishlist, offerte, feed/API, prezzi e disponibilità aggiornati, link tracciati e disclosure affiliate. Nel modello affiliato checkout, stock, consegna, resi e assistenza restano al venditore secondo i suoi termini.
+
+Categorie: elettronica, computer, telefoni, accessori, gaming, TV/audio, fotografia, elettrodomestici, casa, cucina, arredo, bricolage, giardino, moda, scarpe, borse, orologi, gioielli, bellezza, cura personale, sport, outdoor, pesca, giocattoli, bambini, libri, auto, moto, ricambi, animali, viaggi e tempo libero.
+
+### Tre modelli da non confondere
+1. Vetrina affiliata: l'acquisto avviene dal partner; CASHUP matura una commissione solo su conversione attribuita e convalidata.
+2. Marketplace con venditori terzi: onboarding e verifica venditori, catalogo, ordini, resi, dispute, commissioni e responsabilità definite.
+3. Checkout/integrations: solo con provider autorizzato e contratto; nessuna custodia fondi o split settlement improvvisato.
+
+### Altri moduli commerce
+- LUXURY: orologi, gioielli, moda premium, borse, auto di lusso, collezionismo e beni esclusivi.
+- DEALS: coupon, flash deal, offerte stagionali, promozioni e cashback partner-finanziato.
+- SELLER: vetrine, cataloghi, inventario, ordini, campagne, analytics e strumenti B2B.
+- LIVE: dirette di venditori, presentazioni prodotto, acquisto a prezzo fisso e aste; offerte, timer, rilanci, anti-sniping, moderazione, pagamenti e protezione dispute.
+- Aste: conservare il requisito storico; prevedere regole pubbliche, identità venditore, offerte vincolanti, deposito solo tramite provider autorizzato se legalmente necessario, log e tutela acquirente.
+
+## 6. CASHUP CONNECT e social
+CASHUP CONNECT è il livello sociale e multiplayer trasversale:
+- identità, profilo, stato presenza, amici, follow e inviti;
+- incontri casuali e matchmaking;
+- gruppi, clan, squadre, community e tornei;
+- chat testuale, voce e comunicazione in tempo reale, con blocco/segnalazione e moderazione;
+- inviti e sessioni cross-game; tornei asincroni per fusi orari;
+- progressi e identità condivisi tra giochi e settori;
+- controlli privacy: profilo pubblico/privato, chi può contattare/invitare, opt-out, blocco e cancellazione;
+- protezione minori, parental controls, anti-abuso, anti-spam, segnalazioni e conservazione dati limitata.
+La voce/chat non va attivata senza moderazione, sicurezza, costi, privacy e requisiti per minori.
+
+## 7. ARCADE, giochi e simulazioni
+### Catalogo e obiettivi storici
+Nel tempo sono stati considerati obiettivi di 150, 300, 1.000, 10.000, 20.000, 200.000 e successivamente 2.000.000 concept. Conservare la cronologia; l'ultima pianificazione esaminata indica 2 milioni di concept su 600 categorie, ma il repository contiene 20.000 concept effettivi, 100 categorie popolate, 500 pianificate, 10 prototipi giocabili e 0 giochi certificati completi nel registro. Obiettivo di lancio: 1.000 giochi completi e QA-passed, non ancora raggiunto.
+- I giochi devono essere sviluppati internamente, senza pagare studi, freelance o creator esterni per produrli.
+- Non contare varianti cosmetiche come giochi distinti: servono meccaniche, obiettivi e contenuti sostanzialmente differenti.
+- Engine comune, authoring tool, card di gioco, tutorial, regole, timer, livelli, griglie, carte, quiz, parole, obiettivi, inventario, progressi, classifiche, salvataggi e test automatici.
+- Per ogni gioco: avvio, tutorial, regole, punteggio, vittoria/sconfitta, restart, mobile, accessibilità, salvataggi, diritti, protezione minori, QA automatica e manuale.
+
+### Generi da preservare
+Puzzle, logica, trivia, matematica, parole, anagrammi, memoria, sudoku, nonogram, sequenze, tangram, labirinti, carte, scacchi, dama, giochi da tavolo, strategia, quiz, geografia, musica, cucina, città, corse, fishing, sport, kids/family, simulazioni, multiplayer, giochi sociali, carriera, tornei e contenuti educativi.
+
+### MOTOR e motorsport
+Verticali dedicate: MOTOR, MOTOR CLASSIC, RALLY, 4X4, ELECTRIC, DAKAR, NASCAR, MOTO GP, MOTOCROSS, ENDURO, OFFSHORE e SAILING.
+- Auto storiche e moderne, stradali, sportive, pista, salita, prototipi e discipline regionali/mondiali.
+- Carriera, livelli, campionati, sfide amici, matchmaking, classifiche, multiplayer, prove a tempo, eliminazione, circuiti, rally, salita, raid, desert racing, neve e ghiaccio.
+- Garage e preparazioni: motore, turbo, aspirazione/scarico, cambio/trasmissione/differenziale, trazione, freni, sospensioni, pneumatici, aerodinamica, peso, carrozzeria, livree e interni.
+- Moto: Superbike, Supersport, motocross, supercross, trial, enduro, hard enduro, raid e freestyle.
+- Mare: offshore, motoscafi, vela, foiling, catamarani, equipaggi e regate, compresi scenari competitivi ispirati alla vela di Coppa America.
+- Licenze reali di marchi, veicoli, serie e competizioni da ottenere prima dell'uso commerciale; fino ad allora asset e nomi originali autorizzati.
+
+## 8. STEPS, movimento, fitness e premi
+- Android: sensore hardware TYPE_STEP_COUNTER nella nuova implementazione; iOS: HealthKit; Health Connect/HealthKit come fonti da diagnosticare senza sommare dati sovrapposti.
+- Falsi positivi da movimenti del braccio già osservati nella versione precedente; la nuova versione deve essere testata sul dispositivo reale.
+- Servizio Android in background con notifica persistente, baseline iniziale, stop utente e persistenza locale; riavvio, force-stop e ottimizzazione batteria Xiaomi non ancora convalidati.
+- Scala storica proposta fino a 100 punti al giorno (1.000 passi 10 punti; 3.000 30; 5.000 50; 8.000 80; 10.000+ 100), non attiva finché antifrode e fonti non sono verificate.
+- Sfide movimento inclusive, obiettivi personalizzabili, modalità alternative accessibili, pause e promemoria non manipolativi.
+- Premi solo partner-finanziati, con copertura, termini, ledger, limiti, rimborsi e verifica. Nessun denaro regalato per nulla e nessun cashback finanziato da CASHUP.
+
+## 9. Media, musica, audio, immagini e video
+### Music ID
+Riconoscimento brani da breve campione con titolo/artista/album/metadati, cronologia, preferiti e, se possibile e lecito, offline. Tecnologie/fornitori discussi come candidati: ShazamKit, AudD, ACRCloud; nessun provider scelto o contratto verificato. Usare fingerprinting e cataloghi autorizzati; non copiare database o audio.
+
+### Music / Audio Studio
+- Creazione e produzione di musica originale, editing, mix, mastering e strumenti creativi.
+- Pulizia audio, rimozione rumore, separazione/isolamento dove consentito, miglioramento voce.
+- Registrazione, taglio, conversione, trascrizione, riconoscimento parlato, sottotitoli, traduzione, doppiaggio, voice-over e text-to-speech.
+- Podcast, audiolibri, musica, radio e contenuti educativi; diritti, licenze, royalties e distribuzione obbligatoriamente verificati.
+- Riconoscimento non equivale a diritto di riproduzione o download.
+
+### Image / Video Studio
+- Generazione/modifica immagini, loghi, grafica, materiali promozionali e immagini prodotto.
+- Ritocco, rimozione sfondo, ridimensionamento, kit brand, editor visuale.
+- Creazione, montaggio, animazioni, timeline, template, clip social, sottotitoli, voice-over e video aziendali.
+- Diritti di immagini, voci, musica, filmati, font e modelli da verificare; etichettatura sintetici dove richiesta.
+
+### Media Publishing
+Libri, ebook, audiolibri, podcast, newsletter, enciclopedia/knowledge base, contenuti educativi, traduzione, fact-checking, sottotitoli e gestione diritti.
+
+## 10. Office, documenti, produttività e AI tools
+- PDF, DOCX/Word, XLSX/Excel, PPTX/PowerPoint, CSV, testo, OCR, scansione, conversione, confronto, moduli, firme elettroniche via provider conforme, archiviazione e ricerca semantica.
+- Universal File Rescue, export aperto, interoperabilità, backup, document vault e versioning.
+- Image/Video/Presentation/Brand Studio; modelli, kit grafici, contenuti e documenti aziendali.
+- API, SDK, plugin, sandbox, developer portal e automazioni.
+- Traduzione e localizzazione multilingue, con revisione umana per contenuti legali/sicurezza.
+
+## 11. BRAIN, LABS, STUDIO e AGENTS
+- Visione architetturale: fino a 15 milioni di identità logiche/configurazioni on-demand; 10.000 profili prioritari da progettare/validare/attivare progressivamente, non 15 milioni di processi contemporanei.
+- Database live: 550 righe brain_agents e 550 specifiche private; tutte 550 in lifecycle designed; provider/modello assegnati 0, strumenti assegnati 0, spesa non zero 0.
+- Autonomia disattivata, emergency stop attivo, spesa automatica massima 0, approvazione umana per azioni finanziarie e ad alto rischio.
+- BRAIN status read-only, planner dry-run, AI review condizionale e disabilitata senza flag/provider autorizzato.
+- Agenti possono analizzare, progettare, verificare e proporre; nessuna firma, pagamento, modifica accessi, payout, spesa o azione irreversibile senza approvazione umana.
+- Ripartizione progettuale dei 10.000 profili: product/strategy/research 1.200; engineering/platform 1.400; QA/reliability 1.000; security/privacy/trust 900; growth/marketing/community 900; sales/partnerships/ads 800; finance/revenue/pricing 700; internationalization 700; games/sim 700; support/accessibility 600; data/analytics 600; operations/governance/docs 500. Totale 10.000.
+
+## 12. Profumi, beauty e cura personale
+- Designer, luxury, niche, indie, emergenti, profumeria araba/Golfo (oud, ambra, muschio, rosa, zafferano, incenso, gourmand), fragranze quotidiane, kit scoperta, campioni, travel size, gift set, home fragrance, refill.
+- AI scent finder, famiglie olfattive, confronti profilo senza false equivalenze, wishlist, guardaroba personale, regali, recensioni verificate, riacquisto e subscription box opzionale.
+- Beauty: skincare, haircare, grooming, cosmetica e cura personale.
+- B2B per profumerie, distributori e brand verificati; affiliate, marketplace fee, campagne, sampling e abbonamenti.
+- Supply chain, fatture, EAN/GTIN, lotti, etichette, ingredienti/allergeni, documentazione cosmetica UE, responsabile, notifiche, sicurezza, resi e trasporto merci pericolose da verificare.
+- Private label CASHUP solo dopo domanda, produttore responsabile, safety assessment, PIF, responsible person, notifica e conformità. Nessuno stock o marchio proprio senza autorizzazione.
+
+## 13. CASHUP Pay Network e merchant finance
+- Metodi da valutare per territorio: Visa/Mastercard/AmEx, PayPal, Apple/Google Pay, bonifici/SEPA/SEPA Instant, Satispay, Klarna, Scalapay, Alma, Oney, Clearpay/Afterpay, Affirm, Tabby, Tamara, Alipay, WeChat Pay, PayPay, UPI, Pix e circuiti locali.
+- Provider da sottoporre a due diligence: Stripe, Adyen, Checkout.com, Nuvei, Mollie, PayPal Complete Payments e altri provider autorizzati.
+- CASHUP non custodisce fondi, non emette stored value, non concede credito e non gestisce money transfer senza specifica autorizzazione e analisi normativa.
+- Hosted/tokenized checkout, KYC/KYB dal provider, webhook firmati, idempotenza, replay protection, riconciliazione, chargeback, rimborsi, valute e seller-of-record.
+- Fee processing PSP normalmente costo merchant; ricavo CASHUP soltanto se referral share, SaaS o fee piattaforma sono contrattualmente dovuti a CASHUP.
+
+## 14. Servizi quotidiani e prodotti differenzianti
+### 26 prodotti quotidiani già elencati
+1 Home Ledger; 2 Utility Watch; 3 Appliance Passport; 4 Home Repair Planner; 5 Shared Household; 6 Pantry & Expiry; 7 Smart Basket; 8 Meal Planner; 9 Food Waste Saver; 10 Household Refill; 11 Daily Desk; 12 Subscription Radar; 13 Returns & Warranty; 14 Package Hub; 15 Errand Optimizer; 16 Personal Vault; 17 Family & Care Organizer; 18 Pet Passport; 19 Accessibility Companion; 20 Senior Simple; 21 Vehicle Wallet; 22 Mobility Cost; 23 Repair Match; 24 Home Hub; 25 Smart Labels; 26 Accessibility Kit.
+
+### 15 opportunità differenzianti
+Intent-to-Outcome; Life Admin Vault; Universal File Rescue; Accessibility Twin; Small Business Autopilot; Skill-to-Work Simulator; Product Passport; Local Capacity Exchange; Universal Meeting Memory; Price & Contract Clarity; Repair Before Replace; Personal Data Portability; Creator-to-Commerce Kit; Offline-First Community; Verified Opportunity Radar.
+
+### Business OS / micro-SaaS
+AI Billing Guard; AI Permission Vault; AI Output Review; AI Trace; AI Model Router; AI Fallback; AI Knowledge Sync; AI Contract Monitor; Cashflow Radar; Payment Match; Expense Evidence; Customer Deposit; Late Payment Desk; Micro ERP Connect; Profit per Job; Tender Radar; Access Review; Vendor Risk File; Phishing Drill; Recovery Drill; Device Lifecycle; Incident Communicator; Data Retention Map; Service Status Page; Product Data Hub; Marketplace Sync; Trade Document Kit; Landed Cost Estimator; Supplier Onboarding; Warranty Network; Product Repair Passport; Reseller Portal; Building Meter; Solar Return; Leak Response; Home Maintenance Score; Waste Pickup; Shared Facility; Plain Language; Form Accessibility; Skill Path Builder; Care Visit Log; Interpreter Desk; Public Form Guide. Ulteriori idee: Care Shift, Safe Visit, Medical Appointment Pack, Accessible Commerce, Voice First, Care Translate, Memory Book, Skill Proof, Micro-Apprentice, Shift Exchange, Field Crew, Knowledge Handover, Multilingual Front Desk, Verified Local, Community Procurement, Service Warranty, Event Operations, Tourism Host Desk, Audio Rights, Creator Localizer, Video Repurpose, Story Engine, Design System Factory, Knowledge Publisher, Heat Ready, Flood File, Water Leak Network, Solar Share Desk, Repair Parts Finder, Material Exchange, E-Waste Trace, Farm Water Planner.
+
+## 15. User Lab, community e crescita
+- Sondaggi brevi facoltativi, votazioni pubbliche, proponi-idea, beta tester volontari, interviste, test usabilità e report mensile "Avete chiesto / abbiamo fatto / non faremo ancora".
+- Reward Passport, Choice Rewards, Community Impact Goals, Skill Seasons, Time-Respecting Missions, Cross-Game Story Worlds, Creator Quest Exchange, Real-World Discovery Passport, Accessible Challenge Modes, Skill-Based Matchmaking, Family Co-op, Local Business Quest, Creator Royalties, Open Innovation Challenges, Portable Progress.
+- Crescita: referral autentici, ambassador con contributi verificati, campagne sponsorizzate, community, social media mondiali, contenuti condivisibili, creator commerce, eventi e viral loops non basati su spam.
+- Accessibilità per bambini, ragazzi, adulti, anziani e persone con disabilità; modalità alternative e nessuna penalità per chi non può svolgere attività fisica.
+
+## 16. Monetizzazione e disciplina finanziaria
+Fonti da conservare: affiliazioni; pubblicità (banner/native/interstitial in pause naturali/rewarded video); offerwall; sponsorizzazioni; missioni/eventi finanziati dai partner; paid listing/brand visibility; merchant subscriptions; marketplace commission; B2B SaaS; API/licenze/white-label; servizi digitali; creator marketplace; VIP/abbonamenti; cosmetici, pack e stagioni; aste/live commerce; lead generation; servizi professionali; ricerche di mercato aggregate e privacy-preserving.
+- Nessun denaro regalato agli utenti per nulla.
+- Nessun cashback finanziato da CASHUP.
+- Rewarded ads e offerwall solo se provider approva traffico incentivato e webhook/anti-frode sono verificati.
+- Nessun costo fisso, fee nascosta, canone, deposito, minimo, esclusiva, stock, pubblicità pagata o contratto senza approvazione specifica.
+- Priorità iniziale: commission-only, sponsor prepagati, paid placement e partner che pagano CASHUP.
+- Ricavo netto va calcolato dopo rimborsi, chargeback, fee, costi variabili, imposte e costi di supporto.
+
+### Ripartizione ufficiale dell'utile distribuibile
+Dopo costi, imposte e riserve obbligatorie:
+- 30% compenso fondatore.
+- 25% reinvestimento e sviluppo.
+- 20% riserva aziendale.
+- 15% marketing e acquisizione.
+- 10% innovazione e tecnologia.
+Non applicare questa ripartizione al fatturato lordo.
+
+## 17. Partner e pipeline commerciale
+- Contatti e risposte verificati nel registro separato del 15 dicembre: AirOva, PlanJapan, Nomad, NUMU, Halo, JNTO; contatti inviati senza risposta includono DMS, GameDistribution, Everflow, ArabyAds, Mediawrkz, Saily, Airalo, Ubigi, ShowHeroes, PubScale, Readwhere, i-mobile, eSIM providers, travel, airlines, tourism, gaming and ad networks.
+- Commissioni affiliate potenziali non sono ricavi finché vendite sono attribuite, convalidate e pagate.
+- NUMU 25% è costo trattenuto dalla piattaforma sul valore dell'ordine, non ricavo CASHUP.
+- Ogni partner deve avere scheda: paese, verticale, modello, commissione, base di calcolo, finestra, rimborsi, payout, fee, requisiti, stato, fonte e prossimo passo.
+- Nessun account o contratto attivato senza controllo termini e approvazione specifica.
+
+## 18. Identità visiva e UX
+- Palette approvata: verde smeraldo, oro, nero, ciano.
+- Logo completo nell'app; launcher icon semplice, senza globo e senza testo.
+- Mascotte KIDS.
+- Messaggi di brand: "OVUNQUE CON TE", "SICURO E AFFIDABILE", "VELOCE E SEMPLICE", "PREMI VERI", "PIÙ VALORE PER TE" — utilizzare claim sui premi soltanto quando il programma è realmente attivo e verificato.
+- Esperienza ricca ma chiara; non mostrare aree vuote come servizi attivi; dichiarare demo, beta e funzioni in sviluppo.
+
+## 19. Stato tecnico reale al 15 dicembre 2026
+### Verificato
+- Sito PWA pubblico: https://cashup-859.pages.dev/
+- Repository: https://github.com/giuseppe85ch-hue/cashup
+- Supabase attivo in eu-west-1; 20 tabelle public/private e RLS abilitato su tutte le 20; nessun grant diretto anon alle tabelle verificate.
+- Quattro Edge Functions attive: brain-status, brain-ai-review, brain-free-planner, ad-reward-verify.
+- MFA AAL2 per le funzioni BRAIN founder; 550 agent specs progettate; spesa automatica 0 e autonomia disabilitata.
+- Web/PWA validation riuscita sul commit PR #28 verificato.
+- Expo Doctor, dipendenze Expo e controlli statici nativi riusciti; una precedente build APK ha compilato e avviato su emulatore.
+
+### Non ancora concluso / blocchi
+- PR #28 applicativa aperta e draft; PR #29 archivio aperta e draft; nessuna merge in main.
+- Sul commit `f8021cf56c596591bbcef851d9d644902fc99693`, job Android release ancora in corso e job iOS in coda nell'ultima lettura.
+- APK non installato sullo Xiaomi Poco M7 con la nuova implementazione; test falsi positivi, background, force-stop, reboot e batteria Xiaomi mancanti.
+- `App.js` carica l'origine di produzione `https://cashup-859.pages.dev/`; finché la pagina web corrispondente non viene deployata, un APK nuovo può aprire la vecchia pagina e non verificare la nuova bridge.
+- Privacy policy pubblica, termini e cancellazione account da completare. Cinque relazioni FK NO ACTION su brain_approvals, brain_audit_log, brain_memory, brain_settings e brain_tasks possono bloccare la cancellazione Auth finché non è definita una strategia.
+- Leaked-password protection Auth disattivata; il precedente audit indica indisponibilità nel piano Free. Nessun upgrade eseguito.
+- Reward webhook HMAC attivo come funzione ma provider e segreto non verificati end-to-end; nessun reward reale abilitato.
+- 20.000 concept non equivalgono a 20.000 giochi; 10 prototipi non equivalgono a 1.000 giochi completi.
+- Nessun partner è confermato come contratto attivo o fonte di ricavi.
+- Nessun merge, deploy di produzione, spesa, upgrade o contratto eseguito in questa verifica.
+
+## 20. Issue P0 di controllo rilascio
+Issue aperta: https://github.com/giuseppe85ch-hue/cashup/issues/30  
+Raccoglie test fisici, sincronizzazione app/sito, cancellazione account, privacy, CI iOS/Android, webhook, giochi e gate commerciali.
+
+## 21. Fonti documentali principali
+- `docs/CASHUP_MASTER_PLAN.md` — visione e decisioni originarie.
+- `docs/CASHUP_ECOSYSTEM_BLUEPRINT.md` — architettura, MARKET, LIVE, CONNECT, CLUB, PRICE, MISSIONS, VIP, games.
+- `docs/DEVELOPMENT_REGISTER.md` e `docs/SECTOR_DELIVERY_ROADMAP.md` — registro e roadmap.
+- `docs/CASHUP_EXECUTION_ORDER_NO_IDEA_DROPPED_2026-12-11.md` — decisione di preservare l'intera roadmap e fare fast-first.
+- `docs/CASHUP-360-OPPORTUNITY-MAP.md` — opportunità trasversali.
+- `docs/CASHUP-ECOSYSTEM-OPPORTUNITIES-USER-LAB.md` — User Lab e 15 idee differenzianti.
+- `docs/CASHUP-NEW-OPPORTUNITIES-AND-PRODUCT-BACKLOG-2027.md` — 44 prodotti business e opportunità regionali.
+- `docs/CASHUP-GLOBAL-ECOSYSTEM-OPPORTUNITY-AND-IP-STRATEGY.md` — Music ID, Image/Video Studio, Office, IP.
+- `docs/CASHUP-FRAGRANCE-AND-GLOBAL-PAYMENTS-ECOSYSTEM.md` — profumi, beauty e pagamenti.
+- `docs/CASHUP-BRAIN-15M-AGENT-FLEET-ARCHITECTURE.md` — architettura BRAIN.
+- `docs/CASHUP-INTERNAL-GAME-FACTORY-ROADMAP.md` e `docs/CASHUP-GAMES-ROADMAP.md` — giochi e produzione interna.
+- `docs/CASHUP-RECOVERY-AND-INDEPENDENT-STEP-COUNTER-PLAN-2026-12-14.md` e `NATIVE_STEPS.md` — STEPS.
+- Addenda archivio del 15 dicembre — riconciliazione fonti, partnership/email/CI, catalogo e Supabase live audit.
+
+## 22. Regola finale di gestione
+La strategia è completa come portafoglio di idee e requisiti soltanto quando le fonti storiche sono state riconciliate; il prodotto è completo soltanto quando ogni settore ha software, contenuti, test, diritti, sicurezza, privacy, supporto e operatività. Mantenere sempre due dashboard distinte: **completezza strategica** e **completezza tecnica/commerciale**. Nessuna delle due deve essere dichiarata 100% sulla base di un documento.
