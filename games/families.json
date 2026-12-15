@@ -2138,7 +2138,11 @@
     {
       "id": "bocce-volo",
       "category": "bocce",
-      "mechanics": "[precision-throw,point-control,team-tactics]",
+      "mechanics": [
+        "precision-throw",
+        "point-control",
+        "team-tactics"
+      ],
       "modes": [
         "solo",
         "pairs",
