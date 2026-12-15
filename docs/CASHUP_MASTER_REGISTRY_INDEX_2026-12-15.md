@@ -265,3 +265,79 @@ Raccoglie test fisici, sincronizzazione app/sito, cancellazione account, privacy
 
 ## 22. Regola finale di gestione
 La strategia è completa come portafoglio di idee e requisiti soltanto quando le fonti storiche sono state riconciliate; il prodotto è completo soltanto quando ogni settore ha software, contenuti, test, diritti, sicurezza, privacy, supporto e operatività. Mantenere sempre due dashboard distinte: **completezza strategica** e **completezza tecnica/commerciale**. Nessuna delle due deve essere dichiarata 100% sulla base di un documento.
+
+## 23. Recupero delle liste di opportunità numerate — fonti originarie
+
+### Catalogo di 56 opportunità globali
+Recuperato integralmente da `docs/CASHUP-GLOBAL-OPPORTUNITIES-AND-NEW-MARKETS.md`. I numeri sono gli ID originali del catalogo, non 56 prodotti già costruiti:
+1 Inbox Zero; 2 Quote to Cash; 3 Meeting to Action; 4 Form Pilot; 5 Policy Translator; 6 Agent Control Room; 7 Data Clean Room; 8 Document Diff.
+9 Family Scam Check; 10 Domain Watch; 11 Privacy Dashboard; 12 Incident Kit; 13 Seller Trust; 14 Consent Manager; 15 Backup Proof.
+16 Subscription Exit; 17 Fee Finder; 18 Repair or Replace; 19 Shared Buy; 20 Price Alert Network; 21 Food Rescue; 22 Tool Library.
+23 Skill Proof; 24 Micro Apprentice; 25 Shift Swap; 26 Freelance Desk; 27 Return to Work; 28 Local Expert; 29 Job Match Accessible.
+30 Return Desk; 31 Stock Rescue; 32 Delivery Exception; 33 Pack Optimizer; 34 Recall Alert; 35 Reuse Supply; 36 Catalog Localizer.
+37 Neighbor Help; 38 Building Desk; 39 Access Map; 40 Community Assets; 41 Public Service Guide; 42 Disaster Check-in.
+43 Creator Rights; 44 Audio Notes; 45 Knowledge Cards; 46 Language Exchange; 47 Access Media; 48 Music Rights Desk.
+49 Clinic Admin; 50 Care Home Ops; 51 Construction Log; 52 Inspection Trail; 53 Marina Desk; 54 Tour Operator Kit; 55 Venue Energy; 56 Equipment Rental.
+
+### Catalogo di 44 opportunità Business OS / prodotti 2027
+Recuperato da `docs/CASHUP-NEW-OPPORTUNITIES-AND-PRODUCT-BACKLOG-2027.md`; numerazione 1–44:
+1 AI Billing Guard; 2 AI Permission Vault; 3 AI Output Review; 4 AI Trace; 5 AI Model Router; 6 AI Fallback; 7 AI Knowledge Sync; 8 AI Contract Monitor.
+9 Cashflow Radar; 10 Payment Match; 11 Expense Evidence; 12 Customer Deposit; 13 Late Payment Desk; 14 Micro ERP Connect; 15 Profit per Job; 16 Tender Radar.
+17 Access Review; 18 Vendor Risk File; 19 Phishing Drill; 20 Recovery Drill; 21 Device Lifecycle; 22 Incident Communicator; 23 Data Retention Map; 24 Service Status Page.
+25 Product Data Hub; 26 Marketplace Sync; 27 Trade Document Kit; 28 Landed Cost Estimator; 29 Supplier Onboarding; 30 Warranty Network; 31 Product Repair Passport; 32 Reseller Portal.
+33 Building Meter; 34 Solar Return; 35 Leak Response; 36 Home Maintenance Score; 37 Waste Pickup; 38 Shared Facility.
+39 Plain Language; 40 Form Accessibility; 41 Skill Path Builder; 42 Care Visit Log; 43 Interpreter Desk; 44 Public Form Guide.
+La stessa fonte elenca ulteriori proposte successive: Care Shift, Safe Visit, Medical Appointment Pack, Accessible Commerce, Voice First, Care Translate, Memory Book, Skill Proof, Micro-Apprentice, Shift Exchange, Field Crew, Knowledge Handover, Multilingual Front Desk, Verified Local, Community Procurement, Service Warranty, Event Operations, Tourism Host Desk, Audio Rights, Creator Localizer, Video Repurpose, Story Engine, Design System Factory, Knowledge Publisher, Heat Ready, Flood File, Water Leak Network, Solar Share Desk, Repair Parts Finder, Material Exchange, E-Waste Trace e Farm Water Planner. Queste voci si collegano anche ad altri cataloghi, non vanno duplicate come prodotti distinti senza un ID comune.
+
+### Catalogo di 54 opportunità di espansione globale
+Recuperato da `docs/CASHUP-GLOBAL-OPPORTUNITY-EXPANSION-2026.md`, numerazione originale 1–54:
+1 Borderless Desk; 2 Landed Cost; 3 Returns Router; 4 Seller Localizer; 5 Trade Docs; 6 Supply Watch; 7 Product Passport; 8 Market Entry Map.
+9 Invoice Bridge; 10 Expense Capture; 11 Cashflow Radar; 12 Subscription Auditor; 13 Payment Reconciler; 14 Multi-Entity Desk; 15 Grant & Tender Radar.
+16 Trust Profile; 17 Consent Vault; 18 Vendor Risk Desk; 19 AI Audit Trail; 20 Content Rights Desk; 21 Incident Playbook; 22 Accessibility Auditor.
+23 Heat Ready; 24 Flood File; 25 Water Leak Network; 26 Solar Share Desk; 27 Repair Parts Finder; 28 Material Exchange; 29 E-Waste Trace; 30 Farm Water Planner.
+31 Care Shift; 32 Safe Visit; 33 Medical Appointment Pack; 34 Accessible Commerce; 35 Voice First; 36 Care Translate; 37 Memory Book.
+38 Skill Proof; 39 Micro-Apprentice; 40 Shift Exchange; 41 Field Crew; 42 Knowledge Handover; 43 Multilingual Front Desk.
+44 Verified Local; 45 Community Procurement; 46 Service Warranty; 47 Event Operations; 48 Tourism Host Desk.
+49 Audio Rights; 50 Creator Localizer; 51 Video Repurpose; 52 Story Engine; 53 Design System Factory; 54 Knowledge Publisher.
+
+### Altri 12 modelli di ricavo/espansione commerciale
+Dal documento `CASHUP_NEW_REVENUE_OPPORTUNITIES_SCAN_2026-12-11.md` e dalla sua espansione: commerce media network; campagne QR/NFC offline-to-online; travel booking/experience storefronts; contratti destination marketing/tourism board; branded mini-games/game licensing; employee engagement/workforce learning; education/institutional gamification; merchant operating tools; permissioned lead-generation marketplace; mobility/energy partner commerce; creator content licensing/UGC campaigns; recurring partner-funded loyalty subscriptions. Sono opportunità commerciali da validare, non partner o prodotti live.
+
+## 24. CASHUP CONNECT — specifica integrale recuperata
+La specifica approvata il 22 novembre 2026 è più ampia di una semplice lista amici:
+- Account CASHUP unico, nickname, avatar, profilo e preferenze sociali.
+- Richieste/lista amici, preferiti, blocco, rimozione e segnalazione; presenza online/offline/occupato/non disturbare/invisibile configurabile.
+- Ricerca per nickname o ID pubblico, mai esposizione di email/telefono; inviti con link CASHUP, share sheet e canali esterni solo se supportati e scelti dall'utente; inviti revocabili, con scadenza e anti-spam.
+- Matchmaking casuale opt-in con lingua/regione/preferenze/livello; code e lobby, regole, posti, stato, riconnessione; server autorevole per assegnazioni e risultati; modalità amici, casuale e privata; niente posizione precisa di default.
+- Gruppi/clan persistenti o temporanei, nome/descrizione/immagine, proprietario, admin, moderatori, membri e ospiti; richieste di accesso, ricerca, calendario, chat, attività condivise e ritrovo successivo.
+- Chat privata, di gruppo e lobby; voce in lobby/partita con mute individuale/globale, volume, uscita rapida e push-to-talk dove supportato. Nessuna registrazione audio per default; eventuale registrazione richiede base giuridica e informativa.
+- Games: inviti, sfide, matchmaking, lobby pubbliche/private, partite singole/a squadre, rematch, clan, tornei, eventi, statistiche e classifiche; sync cloud e riconnessione; anti-cheat e server authoritative.
+- Riutilizzo in viaggi, musica, creator, LIVE, gruppi d'acquisto, sport e STEPS; abilitare solo le funzioni utili a ogni verticale.
+- Privacy granulare, impostazioni conservative, rate limit, anti-harassment, moderazione umana/automatica, escalation/appello, protezioni minori, no email/telefono/posizione precisa pubblica, notifiche controllate e retention limitata.
+- Architettura: profilo pubblico separato dai dati privati, social graph, presence, invitations, groups, matchmaking, chat, voice signaling, moderation, notifications; RLS, controlli server, audit e rate limits.
+- Sequenza approvata: MVP testuale e inviti; poi presenza/matchmaking; poi voce e tornei solo se domanda e costi lo giustificano. Nessun servizio a pagamento senza approvazione.
+- KPI: inviti inviati/accettati, amici e gruppi attivi, match completati, tempi matchmaking, riconnessioni, minuti vocali, latenza, crash, segnalazioni e tempi moderazione.
+
+## 25. Giochi classici, carte e tornei — requisiti recuperati
+La specifica approvata il 22 novembre include:
+- Tavolo/strategia: scacchi rapidi/classici, rating, private matches, tornei e analisi; dama con varianti regionali; backgammon, domino, dama cinese, mahjong con varianti distinte, forza 4, tris, battaglia navale, parole e puzzle competitivi.
+- Biliardo: 8-ball, 9-ball, 10-ball, snooker e carambola, regole e fisica specifiche per modalità.
+- Carte: Texas Hold'em e Omaha senza puntate in denaro nella fase iniziale; Briscola, Tressette, Scopa, Scala 40, Burraco, Ramino, Pinnacola, Canasta, Hearts, Spades, Whist, Bridge, Euchre, Klondike, Spider, FreeCell e solitari; giochi tipo UNO soltanto con regole/grafica originali o licenza.
+- Tornei giornalieri, settimanali, stagionali e speciali; aperti, a invito o qualificazione; eliminazione singola/doppia, gironi, round-robin, campionato punti, Swiss, squadre; lobby, bracket, turni, replay ove supportato, rating, statistiche, contestazioni, disconnessioni e anti-collusione.
+- Risultati/premi server-verified; nessuna puntata o scommessa in denaro come requisito. Premi di valore solo dopo revisione legale per paese, finanziamento, regole e approvazione.
+- MVP storico suggerito: scacchi, dama, biliardo 8-ball, Scopa, Briscola, Burraco, Scala 40 e solitario.
+
+## 26. Roadmap di settore recuperata
+Il file `docs/SECTOR_DELIVERY_ROADMAP.md` contiene **173 righe** ed è mantenuto come fonte originale. La sequenza completa è:
+- Fase 0 fondazioni e release gates.
+- Fase 1 primo motore commerciale verificabile: Market affiliate, Deals, Missions, Steps, Wallet/Rewards/Referral.
+- Fase 2 Seller, marketplace, Club, Price, Connect, Social e Creator.
+- Fase 3 Live commerce, aste, Media, Music e Photo/Studio.
+- Fase 4 Arcade e giochi.
+- Fase 5 Motor e verticali sport/simulazione/fishing.
+- Fase 6 Luxury, Travel, Food, Home, Auto, Jobs, Kids, Education, Pets, Real Estate, Beauty, Tech, Productivity, Local, Mobility, Green e Finance informativo.
+- Fase 7 BRAIN, Labs, Translate, Agents e Studio.
+- Fase 8 internazionalizzazione, distribuzione e crescita.
+- Ogni fase ha criteri di uscita, dipendenze e limiti; leggere il file originale per i dettagli e non sostituirlo con questo riepilogo.
+
+**Nota di riconciliazione:** le liste 56, 44 e 54 hanno sovrapposizioni intenzionali. Vanno mantenute come fonti/versioni storiche e successivamente normalizzate in un catalogo unico con ID, alias, settore, pagatore, modello ricavo, dipendenze e stato, senza cancellare la provenienza originaria.
