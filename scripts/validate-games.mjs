@@ -77,4 +77,33 @@ const planned = plan.categories.filter((item) => item.status === "planned_catego
 if (existing !== 100 || planned !== 500) {
   throw new Error("Unexpected category status counts: " + existing + " existing, " + planned + " planned");
 }
-console.log("CASHUP GAMES catalog OK:", total, "unique concepts;", existing, "categories populated;", planned, "planned.");
+if (plan.target_concepts !== 2000000) {
+  throw new Error("Expected strategic target of 2,000,000 concepts");
+}
+if (plan.launch_target_complete_games !== 1000) {
+  throw new Error("Expected launch target of 1,000 complete games");
+}
+if (plan.currently_playable_prototypes !== 10 || plan.currently_complete_games !== 0) {
+  throw new Error("Prototype and production-ready game counts must remain separate and explicit");
+}
+if (index.target_concepts !== plan.target_concepts || index.target_categories !== 600) {
+  throw new Error("Catalog index strategic target does not match the category plan");
+}
+const categoryIds = new Set();
+let categoryTargetTotal = 0;
+for (const category of plan.categories) {
+  if (!/^\\d{3}$/.test(String(category.category_id)) || categoryIds.has(String(category.category_id))) {
+    throw new Error("Missing or duplicate category ID: " + category.category_id);
+  }
+  categoryIds.add(String(category.category_id));
+  if (!Number.isInteger(category.target_concepts) || category.target_concepts < 1) {
+    throw new Error("Invalid concept target for category " + category.category_id);
+  }
+  categoryTargetTotal += category.target_concepts;
+}
+const target3334 = plan.categories.filter((item) => item.target_concepts === 3334).length;
+const target3333 = plan.categories.filter((item) => item.target_concepts === 3333).length;
+if (categoryTargetTotal !== 2000000 || target3334 !== 200 || target3333 !== 400) {
+  throw new Error("Category targets must sum to 2,000,000 (200 x 3,334 and 400 x 3,333); found " + categoryTargetTotal);
+}
+console.log("CASHUP GAMES catalog OK:", total, "unique concepts;", existing, "categories populated;", planned, "planned;", categoryTargetTotal, "concept target across 600 categories.");
