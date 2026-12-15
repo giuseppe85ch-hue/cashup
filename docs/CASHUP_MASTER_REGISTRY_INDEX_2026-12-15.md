@@ -371,3 +371,7 @@ Nessuna voce va cancellata durante la deduplicazione: si collegano gli alias e s
 
 ## 27. Carta operativa BRAIN — istruzioni comuni
 Documento: `docs/CASHUP_BRAIN_AGENT_OPERATING_CHARTER_2026-12-15.md`. Definisce mandato, input/output, limiti, divieti, regole per reparto, criteri di validazione e rollout progressivo per tutti i profili BRAIN. Stato live verificato il 15 dicembre: 550 profili planned / 550 specifiche designed; 27 missioni core ampliate alla versione 2; 550 allowlist vuote e budget massimo per agente pari a 0 EUR; nessuna attivazione automatica. La carta non trasforma i profili in agenti attivi.
+
+
+## 28. Addendum di avanzamento verificato — CI, BRAIN e sicurezza
+Fonte aggiornata: `docs/ADDENDUM_AVANZAMENTO_VERIFICATO_CI_BRAIN_2026-12-15.md`. Questo addendum supersede i soli stati tecnici precedenti che risultano superati; mantiene invariata la cronologia. Riporta il fix WebView/preview, i run CI 49431798065 e 49431798063, l'audit BRAIN live, l'interpretazione dei warning SECURITY DEFINER, i test reward ancora mancanti e l'assenza del lockfile.
