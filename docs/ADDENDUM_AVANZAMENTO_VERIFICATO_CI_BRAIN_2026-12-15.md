@@ -52,3 +52,25 @@ Progetto Supabase `fzcricigqqpzcujrenkf`, regione `eu-west-1`, stato `ACTIVE_HEA
 - HMAC/reward end-to-end, backup/restore e revisione policy RLS continuativa.
 - 1.000 giochi completi QA-passed: obiettivo non raggiunto; 10 prototipi e 20.000 concept non equivalgono a 1.000 giochi completi.
 - Nessun merge, deploy produzione, spesa, upgrade o contratto autorizzato/eseguito in questo aggiornamento.
+
+
+## Aggiornamento successivo — 15 dicembre 2026, integrazione sicurezza e QA
+### Codice e giochi
+- Branch applicativo PR #28 aggiornato al commit `181b65347ca1c7fc8b4f2b37bb0458abf72b0c3a`.
+- Corretti due casi limite in `games/arcade.js`: il timer di mismatch Memory viene cancellato e invalidato quando si riavvia una partita; Sfida matematica rifiuta input vuoto/non intero anche quando la risposta corretta è zero.
+- La matrice `games/PLAYABLE_GAMES.md` ora include questi casi di regressione.
+- Roadmap giochi riallineata: 20.000 concept presenti oggi; obiettivo progressivo 2.000.000 su 600 categorie; obiettivo di lancio 1.000 giochi completi. Registro corrente: 10 prototipi, 0 giochi certificati completi.
+
+### Dipendenze e pipeline
+- Integrata nel branch PR #28 la toolchain già verificata nella PR #26: Node 22, `tar@8.1.5`, patch postinstall per compatibilità Expo tar v8, override `image-size@2.0.4`, `postcss@8.5.34`, `glob@14.0.8`, `minimatch@11.0.11`.
+- Generato e committato `package-lock.json`; tutti i workflow attivi usano `npm ci`.
+- Run dependency-security `49433911512` sul commit `181b653`: installazione pulita riuscita, audit completo con 0 info, 0 low, 0 moderate, 0 high, 0 critical.
+- Run cross-platform `49433911961`: Web/PWA SUCCESS; iOS Simulator ancora in coda all'ultimo controllo.
+- Run native `49433911514`: in attesa di avvio all'ultimo controllo. Il run precedente `49431798065` ha già compilato APK, verificato bundle, installato e avviato su emulatore, ma sul commit precedente `b53df3b`; attendere il nuovo run sul commit `181b653`.
+- Nessun merge, deploy produzione o pubblicazione store eseguiti.
+
+### BRAIN
+- 550 profili e 550 specifiche live; tutti planned/designed, 287 approval_required e 263 read_only.
+- Le 27 missioni core più brevi sono state ampliate alla v2; verifica 550 missioni, 550 confini, 550 acceptance test, 550 input/output contracts completi.
+- 550 allowlist vuote, 550 budget 0 EUR, nessun provider/modello assegnato, autonomia off ed emergency stop on.
+- Carta operativa comune documentata in `docs/CASHUP_BRAIN_AGENT_OPERATING_CHARTER_2026-12-15.md` nel branch archivio PR #29.
