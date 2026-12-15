@@ -327,7 +327,7 @@ export default function App() {
       <WebView
         ref={webView}
         source={{ uri: CASHUP_URL }}
-        originWhitelist={["https://cashup-859.pages.dev"]}
+        originWhitelist={[TRUSTED_ORIGIN]}
         onShouldStartLoadWithRequest={allowNavigation}
         onMessage={onMessage}
         injectedJavaScript={HEALTH_BRIDGE + NOTIFICATIONS_BRIDGE}
