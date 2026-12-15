@@ -1,22 +1,22 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "catalogName": "CASHUP Main Games",
   "mainCatalog": {
-    "targetFullGames": 20000000,
+    "targetFullGames": 60000000,
     "countIncludesMiniGames": false,
     "unit": "distinct complete game products",
     "qualityStandard": "A title counts only after its own implemented gameplay loop, controls, progression, content, original or licensed assets, audio, save state, accessibility, multiplayer/security where applicable, device QA and release approval are complete.",
     "generationPolicy": "Procedural seeds, reskins, difficulty changes, map rotations, rule presets and cosmetic variations never count as separate complete games.",
-    "currentStatus": "target-and-taxonomy-defined; not 20 million completed playable titles",
+    "currentStatus": "target-and-expanded-taxonomy-defined; not 60 million completed playable titles",
     "launchReleasePolicy": "Release only individually tested titles; never represent concepts or generated variants as playable games."
   },
   "miniGames": {
-    "maximum": 30,
+    "maximum": 1500,
     "separateCatalog": true,
     "excludedFromMainGamesTarget": true
   },
   "taxonomy": {
-    "currentFamilyCount": 173,
+    "currentFamilyCount": 229,
     "expandedDomains": [
       "classic-and-modern-board-games",
       "chess-and-regional-chess",
@@ -78,7 +78,32 @@
       "creative-and-music",
       "education-and-science",
       "survival-and-exploration",
-      "multiplayer-and-cooperative"
+      "multiplayer-and-cooperative",
+      "arcade-cabinet-classics",
+      "pinball",
+      "air-hockey",
+      "rhythm-arcade",
+      "dance-arcade",
+      "racing-arcade",
+      "light-gun-gallery",
+      "skeeball",
+      "arcade-bowling",
+      "mini-golf-arcade",
+      "fighting-arcade",
+      "beat-em-up",
+      "shoot-em-up",
+      "maze-chase",
+      "breakout",
+      "bubble-shooter",
+      "crane-and-prize-machines",
+      "table-soccer",
+      "table-tennis-arcade",
+      "international-abstract-board-games",
+      "regional-traditional-board-games",
+      "team-battue-hunting-simulation",
+      "hunting-dog-field-trials",
+      "tracking-leagues",
+      "conservation-and-wildlife-photography"
     ]
   },
   "huntingAndAnimalWelfare": {
@@ -120,6 +145,26 @@
       "No real-world hunting instructions that facilitate illegal activity.",
       "Include animal welfare, humane training, handler safety, conservation and local-law awareness.",
       "Animal-training gameplay uses positive reinforcement and species-appropriate care."
+    ],
+    "teamModes": [
+      "individual-field-challenge",
+      "handler-and-dog-pair",
+      "dog-team-relay",
+      "club-versus-club",
+      "squad-expedition",
+      "simulated-battue-team-event",
+      "seasonal-league",
+      "regional-and-international-cups",
+      "cooperative-conservation-challenges",
+      "wildlife-photography-team-events"
+    ],
+    "competitiveRules": [
+      "simulation-only environments",
+      "species and habitat knowledge",
+      "ethical and legal scenario scoring",
+      "animal welfare and conservation scoring",
+      "team coordination and safety-zone awareness",
+      "no real-world illegal hunting guidance"
     ]
   },
   "boardAndTableGames": {
@@ -160,6 +205,51 @@
       "petanque",
       "lawn-bowls",
       "regional-bowls"
+    ],
+    "tournamentFormats": [
+      "Swiss-system",
+      "round-robin",
+      "single-elimination",
+      "double-elimination",
+      "ladder",
+      "team-league",
+      "club-championship",
+      "national-cup",
+      "international-cup",
+      "seasonal-ranking",
+      "daily-weekly-monthly-events",
+      "cross-platform-ranked",
+      "private-friends-lobbies",
+      "spectator-and-replay"
+    ]
+  },
+  "arcadeCoverage": {
+    "principle": "Cover the major genres and cabinet-style experiences historically found in arcades; develop original CASHUP games and avoid unlicensed copies of protected titles, art, music or branding.",
+    "genres": [
+      "pinball",
+      "racing cabinets",
+      "motorcycle racing",
+      "air hockey",
+      "basketball hoops",
+      "skeeball",
+      "crane machines",
+      "rhythm and dance",
+      "drum and guitar rhythm",
+      "light-gun target galleries",
+      "table soccer",
+      "table tennis",
+      "bowling",
+      "mini golf",
+      "fighting games",
+      "beat-em-ups",
+      "shoot-em-ups",
+      "maze chasers",
+      "platformers",
+      "breakout and brick breakers",
+      "bubble shooters",
+      "claw and prize games",
+      "virtual sports",
+      "cooperative score attack"
     ]
   }
 }
