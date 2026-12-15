@@ -52,6 +52,9 @@ jobs:
     needs: expo-check
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      # CI device tests must exercise the matching PR preview, not the old production page.
+      EXPO_PUBLIC_CASHUP_URL: https://feature-cashup-200k-games-20.cashup-859.pages.dev/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -64,6 +67,19 @@ jobs:
       - uses: android-actions/setup-android@v4
         with:
           packages: platform-tools platforms;android-36 build-tools;36.0.0
+      - name: Wait for the matching CASHUP branch preview
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error "$EXPO_PUBLIC_CASHUP_URL" -o /tmp/cashup-preview.html &&
+              grep -Fq 'name="cashup-native-steps-bridge" content="v2"' /tmp/cashup-preview.html; then
+              echo "CASHUP preview is live and exposes native steps bridge v2."
+              exit 0
+            fi
+            echo "Preview not ready yet (attempt $attempt/30)."
+            sleep 10
+          done
+          echo "Matching CASHUP preview did not become ready with bridge v2."
+          exit 1
       - name: Install dependencies
         run: npm install
       - name: Install Expo Babel preset
