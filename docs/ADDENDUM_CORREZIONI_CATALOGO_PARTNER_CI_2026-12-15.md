@@ -137,3 +137,17 @@ Resta da provare end-to-end: segreto configurato senza leggerlo/esporlo, provide
 ## 11. Tracciamento operativo
 Issue P0 aperta per riunire i gate di rilascio, senza autorizzare merge, deploy, spesa o attivazione di pagamenti:
 https://github.com/giuseppe85ch-hue/cashup/issues/30
+
+## 12. Correzione del collegamento WebView e test preview — 15 dicembre
+Nel branch applicativo PR #28:
+- `App.js` usa `EXPO_PUBLIC_CASHUP_URL` quando fornito; altrimenti mantiene il sito di produzione come default.
+- `TRUSTED_ORIGIN`, la navigazione consentita e `originWhitelist` sono derivati dalla stessa origine configurata, evitando che una build QA punti alla preview ma blocchi la navigazione per whitelist hardcoded.
+- `index.html` espone il marker `cashup-native-steps-bridge=v2`.
+- Il job CI Android imposta la preview di branch e attende che la pagina risponda con il marker v2 prima di compilare il pacchetto QA. Il test di emulatore deve quindi caricare la pagina Web corrispondente al codice nativo, non la produzione vecchia.
+- Il default per una build store resta la produzione; la variabile di ambiente è un override di build, non un cambio del dominio di produzione.
+- Questo elimina il disallineamento nel test automatico, ma non sostituisce la prova su Xiaomi Poco M7, la verifica dei falsi positivi, il test background/reboot o il controllo di produzione dopo merge autorizzato.
+
+Commit applicativi interessati:
+- configurazione URL/bridge e marker: `becb8da`, `18804ae`, `06d0e59`, `b53df3b`.
+- Preview Cloudflare del commit `b53df3b`: build in corso nell'ultima lettura.
+- Nuovi workflow associati al commit `b53df3b`: Web/PWA in esecuzione, iOS in coda, Android in attesa; non anticipare gli esiti.
