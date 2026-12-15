@@ -5,7 +5,7 @@
 </style></head>
 <body><header><b style="color:var(--green);letter-spacing:2px">CASHUP</b><a href="/ecosystem/">← Ecosistema</a></header><main>
 <section class="hero"><div class="eyebrow" id="domain"></div><h1 id="name">Caricamento workspace…</h1><p class="muted" id="description"></p><div class="row"><span class="tag" id="readiness"></span><span class="tag" id="route"></span></div></section>
-<div class="notice">Workspace applicativo predisposto con interazioni locali dimostrative. I dati creati qui restano nel browser di questo dispositivo: non sono ancora sincronizzati con CASHUP, non costituiscono ordini, pagamenti, prenotazioni o pubblicazioni reali e non attivano servizi esterni.</div>
+<div class="notice" id="storageStatus">Verifica della sessione CASHUP e della disponibilità della sincronizzazione…</div>
 <nav class="tabs" id="tabs" aria-label="Sezioni workspace"></nav>
 <section id="overview" class="panel"></section>
 <section id="workspace" class="panel hidden"></section>
@@ -33,7 +33,7 @@ async function initializePersistence(){
   if(queryError){
     loadLocalRecords();
     persistence="local";
-    setStorageStatus("Salvataggio locale: archivio cloud non ancora disponibile ("+esc(queryError.code||"errore")+"). I dati restano su questo dispositivo.");
+    setStorageStatus("Salvataggio locale: archivio cloud non ancora disponibile ("+(queryError.code||"errore")+"). I dati restano su questo dispositivo.");
     return;
   }
   persistence="cloud";
@@ -69,7 +69,7 @@ async function saveRecord(){
  finally{button.disabled=false;}
 }
 async function deleteRecord(recordId){
- if(persistence==="cloud"&&ownerId){const {error}=await supabase.from("cashup_module_records").delete().eq("id",recordId).eq("owner_user_id",ownerId);if(error){setStorageStatus("Eliminazione non riuscita: "+esc(error.message));return;}records=records.filter(r=>r.id!==recordId);}
+ if(persistence==="cloud"&&ownerId){const {error}=await supabase.from("cashup_module_records").delete().eq("id",recordId).eq("owner_user_id",ownerId);if(error){setStorageStatus("Eliminazione non riuscita: "+(error.message||"errore"));return;}records=records.filter(r=>r.id!==recordId);}
  else{records=records.filter(r=>r.id!==recordId);saveLocal();}
  if(editingId===recordId)editingId=null;renderOverview();renderRecords();
 }
@@ -85,8 +85,7 @@ Promise.all([fetch("/ecosystem/modules.json").then(r=>r.json()),fetch("/ecosyste
  moduleSpec=(specs.modules||[]).find(x=>x.moduleId===id);const m=(catalog.modules||[]).find(x=>x.id===id);if(!m||!moduleSpec)throw Error("Modulo non trovato");
  document.title="CASHUP · "+m.name;$("#domain").textContent=m.category;$("#name").textContent=m.name;$("#description").textContent=m.description;$("#readiness").textContent="Stato: "+m.status;$("#route").textContent=m.path;
  $("#tabs").innerHTML='<button data-tab="overview" aria-selected="true">Panoramica</button><button data-tab="workspace" aria-selected="false">Strumenti</button><button data-tab="records" aria-selected="false">I miei elementi</button><button data-tab="settings" aria-selected="false">Gestione e qualità</button>';
- await initializePersistence();$("#storageStatus")||(()=>{const n=document.createElement("p");n.id="storageStatus";n.className="notice";document.querySelector("main").insertBefore(n,document.querySelector("#tabs"));})();
- setStorageStatus($("#storageStatus").textContent|| (persistence==="cloud"?"Cloud attivo":"Modalità locale"));
+ await initializePersistence();
  renderOverview();renderWorkspace();renderRecords();renderSettings();
 }).catch(e=>{$("#name").textContent="Workspace non disponibile";$("#description").textContent=e.message;});
 </script></body></html>
