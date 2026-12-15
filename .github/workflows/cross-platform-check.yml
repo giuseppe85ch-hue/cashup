@@ -113,4 +113,5 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: |
-          psql --host localhost --username postgres --dbname postgres --set ON_ERROR_STOP=1 --file supabase/tests/unified_module_records_rls_test.sql
+          createdb --host localhost --username postgres cashup_module_records_test
+          psql --host localhost --username postgres --dbname cashup_module_records_test --set ON_ERROR_STOP=1 --file supabase/tests/unified_module_records_rls_test.sql
