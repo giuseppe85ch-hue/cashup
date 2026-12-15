@@ -21,6 +21,7 @@ create table public.cashup_ecosystem_modules (
 );
 insert into public.cashup_ecosystem_modules(module_key,title,sector,status)
 values ('account','Account','core','active'),('market','Market','commerce','planned');
+grant select on public.cashup_ecosystem_modules to authenticated;
 insert into auth.users(id) values
  ('11111111-1111-4111-8111-111111111111'),
  ('22222222-2222-4222-8222-222222222222');
