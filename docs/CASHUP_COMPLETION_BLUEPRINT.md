@@ -63,6 +63,13 @@ Locale-aware dates, numbers and currencies; translation workflow; right-to-left 
 ### Account deletion migration update (15 December 2026)
 The development branch contains `supabase/migrations/20261215040000_cashup_auth_account_deletion_history.sql`. It converts the BRAIN actor/creator foreign keys to `ON DELETE SET NULL` and relaxes three attribution columns to nullable, so deletion of an Auth identity no longer has to erase historical approvals, task records, memory records or audit events. This is only the database-side dependency fix: the migration has not been applied to the live project; a user-facing authenticated deletion endpoint, personal-data erasure/retention classification, export workflow and end-to-end deletion test remain required. Do not mark account deletion complete until those gates pass.
 
+
+### Reward RPC security hardening — 15 December 2026
+
+The three live reward/engagement RPCs were inspected directly in Supabase. They are intentionally `SECURITY DEFINER` because clients need a narrow server-authorized path to claim already-verified rewards and record engagement. Each pins `search_path` to `pg_catalog, auth, pg_temp`, derives identity from `auth.uid()`, scopes reward claims to that user, and does not award points for an app open. The live ACLs grant execution to `authenticated` and not to `anon` or `PUBLIC`.
+
+The development branch now codifies these definitions in `20261215070000_cashup_reward_claims.sql` and adds `reward_rpc_security_test.sql` to CI. The Supabase linter's three SECURITY DEFINER warnings are therefore documented, reviewed exceptions rather than blindly suppressed. The separate Auth warning for disabled leaked-password protection remains open; enabling it changes live sign-in policy and must be explicitly approved and tested. The new migration has not been applied to production.
+
 ## Current known blockers to close
 - Android release build and artifact verification on the current commit.
 - iOS project/bundle validation, Apple signing credentials and physical-device test.
