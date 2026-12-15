@@ -31,6 +31,10 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts
       - name: Verify clean dependency installation
         run: npm ci --ignore-scripts
+      - name: Apply non-breaking dependency security fixes
+        run: npm audit fix --ignore-scripts
+      - name: Verify clean install after security fixes
+        run: npm ci --ignore-scripts
       - name: Audit dependency tree and print advisory summary
         run: |
           npm audit --json > /tmp/cashup-audit-all.json || true
@@ -41,7 +45,7 @@ jobs:
             const report = JSON.parse(fs.readFileSync(file, "utf8"));
             console.log("AUDIT " + label + ": " + JSON.stringify(report.metadata?.vulnerabilities || {}));
             for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
-              console.log(JSON.stringify({ name, severity: item.severity, direct: item.isDirect, range: item.range, fixAvailable: item.fixAvailable }));
+              console.log(JSON.stringify({ name, severity: item.severity, direct: item.isDirect, range: item.range, fixAvailable: item.fixAvailable, via: item.via }));
             }
           }
           NODE
@@ -53,7 +57,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
+          git add package.json package-lock.json
           git commit -m "build: add reproducible npm lockfile"
           git fetch origin feature/cashup-200k-games-200-launch
           git rebase origin/feature/cashup-200k-games-200-launch
