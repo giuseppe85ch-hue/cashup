@@ -100,3 +100,14 @@ All work is developed on feature branches and validated by CI. Production remain
 
 - `ecosystem/module-specifications.json` defines five workflow workspaces for each of the 76 registered ecosystem modules, including lifecycle, access roles, integration slots and quality gates (380 workspace definitions total).
 - These specifications are implementation blueprints; they do not represent completed UI, backend logic or live provider connections.
+
+
+## Ecosystem implementation wave — 2026-12-15
+
+- `ecosystem/index.html` provides searchable/filterable navigation for the 76 registered domains.
+- `ecosystem/workspace.html` provides a reusable interactive workspace for each registered module: local draft creation, listing, deletion and JSON export, with module-specific workflow definitions and integration slots. These records are browser-local demonstrations, not server-synced production data.
+- `ecosystem/api-contracts.json` defines 76 domain record models, shared authenticated API endpoint contracts, commerce lifecycle outlines and security requirements. It is a contract, not a deployed API.
+- `games/catalog-browser.js` and `games/families.json` expose the ten-million deterministic variant catalogue in a paginated, searchable UI across 107 game families. Generated entries remain explicitly non-playable until actual game implementations and QA exist.
+- `agents/registry-550.json` contains 550 CASHUP BRAIN agent profiles across 58 role families. All are designed and inactive: no model, tools, permissions or approved budget. `agents/index.html` is a read-only registry view. Activation remains subject to explicit approval.
+- Automated validators cover ecosystem module/workspace contracts and the agent governance defaults; CI is configured to run them. Passing status must be confirmed from GitHub Actions for the latest commit before treating the checks as green.
+- None of these changes has been merged to `main` or deployed to production. Supabase migrations remain unapplied; provider integrations, payments, affiliate tracking, ad serving, live social features, server-side workspace persistence, native store releases and production operations are not active.
