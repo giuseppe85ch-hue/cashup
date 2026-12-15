@@ -75,3 +75,9 @@ The consolidated product portfolio, commercial priorities, international market 
 - [15-million logical agent fleet architecture](docs/CASHUP-BRAIN-15M-AGENT-FLEET-ARCHITECTURE.md)
 
 These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
+
+## Global ecosystem foundation (15 December 2026)
+
+The development branch now includes an additive Supabase migration foundation for the global ecosystem: module registry, locale/translation metadata, partner offers and ad campaign records, missions and participation, referrals, social profiles/follows/posts/reports, seller stores, marketplace listings/orders/auction bids, events/registrations, notifications, content catalogue and feature flags. A separate seed migration defines the CASHUP area registry and initial locale metadata. Row-level security is enabled on every new table; public catalogue reads are limited to explicitly active/published records, and client-controlled mission/event records cannot self-verify or self-award. These SQL migrations are committed but **not applied to the live Supabase project**, and are not yet wired to every UI module or external provider. No payment, payout, ad network, partner contract, locale rollout, or paid service has been activated.
+
+Privacy and terms pages are present as drafts and require legal completion before launch. The branch is development-only; production has not been changed.
