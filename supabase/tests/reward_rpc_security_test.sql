@@ -9,6 +9,31 @@ $$;
 grant usage on schema auth to authenticated;
 grant execute on function auth.uid() to authenticated;
 
+create table public.cashup_ad_reward_events (
+  id uuid primary key,
+  user_id uuid not null,
+  status text not null,
+  claimed_at timestamptz,
+  reward_points integer not null
+);
+create table public.cashup_mission_verifications (
+  id uuid primary key,
+  user_id uuid not null,
+  activity_date date not null,
+  mission_key text not null,
+  status text not null,
+  claimed_at timestamptz,
+  points integer not null
+);
+create table public.cashup_engagement_daily (
+  user_id uuid not null,
+  activity_date date not null,
+  visits_count integer not null,
+  last_visit_at timestamptz,
+  updated_at timestamptz,
+  primary key(user_id, activity_date)
+);
+
 \ir ../migrations/20261215070000_cashup_reward_claims.sql
 
 do $$
