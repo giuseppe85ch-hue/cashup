@@ -260,7 +260,27 @@ export default function App() {
 
   const readTodayStepSources = useCallback(async (requestId) => {
     try {
-      if (!HealthKit.isAvailable()) throw new Error("Il servizio Salute non è disponibile.");
+      if (Platform.OS === "android") {
+        const counter = NativeModules.CashupStepCounter;
+        if (!counter || typeof counter.getTodaySteps !== "function") {
+          throw new Error("Il modulo del contapassi hardware non è disponibile in questa versione.");
+        }
+        const result = await counter.getTodaySteps();
+        const steps = Math.max(0, Math.floor(Number(result?.steps) || 0));
+        sendResult(requestId, {
+          sources: [{
+            sourceId: result?.source || "android.TYPE_STEP_COUNTER",
+            sourceName: result?.sensorName || "Sensore passi Android",
+            vendor: result?.sensorVendor || "Android",
+            samples: 0,
+            steps
+          }],
+          sampleCount: 0
+        });
+        return;
+      }
+
+      if (!HealthKit.isAvailable()) throw new Error("Apple Salute non è disponibile.");
       await HealthKit.requestAuthorization({
         toRead: [HealthKit.QuantityType.stepCount],
         toShare: []
