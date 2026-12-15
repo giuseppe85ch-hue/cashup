@@ -47,6 +47,8 @@ jobs:
         run: node scripts/validate-ecosystem-implementation.mjs
       - name: Validate CASHUP BRAIN agent governance
         run: node scripts/validate-agent-governance.mjs
+      - name: Parse inline scripts in ecosystem pages
+        run: node scripts/validate-inline-html-scripts.mjs
       - name: Check web JavaScript syntax
         run: |
           node --check sw.js
