@@ -23,6 +23,7 @@ on:
       - "globalization.js"
       - "games/**"
       - "ecosystem/**"
+      - "agents/**"
       - "scripts/**"
       - "supabase/**"
       - ".github/workflows/cross-platform-check.yml"
@@ -44,6 +45,8 @@ jobs:
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Validate ecosystem implementation contracts and workspaces
         run: node scripts/validate-ecosystem-implementation.mjs
+      - name: Validate CASHUP BRAIN agent governance
+        run: node scripts/validate-agent-governance.mjs
       - name: Check web JavaScript syntax
         run: |
           node --check sw.js
