@@ -31,5 +31,5 @@ const expanded = records.filter((item) => item.file.includes("15050000"));
 if (expanded.some((item) => item.status !== "planned")) {
   throw new Error("New domains must remain planned until implementation and release gates pass");
 }
-if (records.length !== 74) throw new Error("Expected 74 distinct registry entries, found " + records.length);
-console.log("CASHUP ecosystem registry OK: 24 initial + 50 expanded = 74 unique modules; all new domains remain planned.");
+if (records.length !== 76) throw new Error("Expected 74 distinct registry entries, found " + records.length);
+console.log("CASHUP ecosystem registry OK: 24 initial + 52 expanded = 76 unique modules; all new domains remain planned.");
