@@ -1,0 +1,78 @@
+# CASHUP — Addendum correzioni di coerenza e verifica operativa
+**Data:** 15 dicembre 2026  
+**Branch operativo:** `feature/cashup-200k-games-200-launch`  
+**Branch archivio:** `archive/master-history-2026-12-15`
+
+## 1. Correzione del piano catalogo giochi
+L'audit del branch operativo ha rilevato una contraddizione nei metadati di `games/catalog-350-categories-plan.json`:
+- 600 categorie dichiarate;
+- 100 categorie esistenti e 500 pianificate;
+- 20.000 concept effettivamente catalogati;
+- obiettivo strategico successivo di 2.000.000 concept;
+- vecchio target globale 60.000 e schema categoria 001..400;
+- in alcune categorie era indicato un target di 20.000, in altre 100.
+
+La contraddizione è stata corretta nel branch `feature/cashup-200k-games-200-launch`:
+- `target_concepts = 2.000.000`;
+- 600 categorie, ID 001–600;
+- categorie 001–200 con obiettivo 3.334 concept ciascuna;
+- categorie 201–600 con obiettivo 3.333 concept ciascuna;
+- somma verificata esattamente: 2.000.000;
+- 20.000 concept effettivamente catalogati restano distinti dal target;
+- 100 categorie popolate e 500 pianificate restano distinti;
+- obiettivo 1.000 giochi completi al lancio distinto da 10 prototipi giocabili;
+- giochi completi attualmente certificati nel registro: 0.
+
+Commit che aggiornano il branch:
+- piano categorie: `8ade849a94aa71f7672a41f3f3d27d4897c00672`;
+- indice catalogo: `f8021cf56c596591bbcef851d9d644902fc99693`.
+
+Verifica successiva del contenuto:
+- categorie nel piano: 600;
+- distribuzione: 200 categorie × 3.334 + 400 categorie × 3.333;
+- totale obiettivo: 2.000.000 esatto;
+- concept effettivi: 20.000;
+- categorie popolate: 100;
+- categorie pianificate: 500;
+- target giochi completi al lancio: 1.000;
+- prototipi giocabili riportati: 10.
+La verifica strutturale è stata eseguita leggendo nuovamente entrambi i JSON dal branch. La nuova CI è stata avviata e, al momento della redazione, risultava in coda: non anticipare il suo esito.
+
+## 2. Partnership verificate tramite Gmail
+È stato creato un registro separato in `ADDENDUM_PARTNERSHIP_EMAIL_CI_AUDIT_2026-12-15.md`. Punti essenziali:
+- AirOva: app/PWA/WebView dichiarate eleggibili, commissione 10% base con condizioni e limiti; nessuna registrazione o approvazione attestata.
+- PlanJapan: 10% dichiarato, codice sconto 5%, feed JSON e pagamento mensile; approvazione del publisher richiesta, non attestata.
+- Nomad: programma Impact, 10% nuovi clienti/5% esistenti dichiarati; CASHUP ha chiesto conferma su PWA/app e condizioni prima di registrarsi.
+- NUMU: registrazione publisher dichiarata gratuita, commissione 25% su ordini completati, formati soprattutto editoriali; app/WebView da valutare individualmente quando live.
+- Halo: accetta publisher solo dopo lancio e traffico reale.
+- JNTO Dubai: fonti ufficiali e media kit; nessuna campagna aggiuntiva disponibile per i periodi indicati.
+- Mediawrkz e i contatti DMS, GameDistribution, Everflow, ArabyAds: richieste inviate, nessuna risposta positiva attestata nella ricerca eseguita.
+
+Nessun account partner è stato creato, nessun contratto accettato, nessuna spesa effettuata e nessun link commerciale pubblicato.
+
+## 3. CI esaminata
+Sul commit `1a3b69f6b3ff31df36606e0528ebafda7aa06fd0`:
+- run native validation `49422490123`: successo; Expo Doctor, dipendenze, APK release, bundle incorporato e avvio su emulatore Android riusciti;
+- run cross-platform `49422490139`: job Web/PWA riuscito, job iOS cancellato, workflow complessivo failure. Non è un test iOS completato.
+- il test su emulatore non sostituisce la prova sullo Xiaomi Poco M7 fisico.
+
+Dopo le correzioni al catalogo, sono stati avviati i run:
+- native: `49430451974`;
+- cross-platform: `49430451601`.
+Al momento della verifica iniziale entrambi erano queued; il loro esito va recuperato in seguito.
+
+## 4. Stato delle PR
+- PR #28: aperta, draft, non merged. Contiene le modifiche applicative e i metadati catalogo corretti.
+- PR #29: aperta, draft, non merged. Conserva gli addenda di archivio.
+- Nessun merge in `main` e nessun deploy delle modifiche di PR è stato effettuato.
+
+## 5. Prossime verifiche obbligatorie
+1. Recuperare esito e log dei due nuovi workflow e correggere eventuali errori.
+2. Verificare su dispositivo fisico Android il sensore, i falsi positivi, il conteggio a schermo spento, la persistenza e il riavvio.
+3. Verificare la build iOS su runner macOS e, successivamente, su iPhone fisico con HealthKit.
+4. Revisionare il codice del plugin nativo e la logica di lettura WebView; non attivare premi basati sui passi prima del test.
+5. Verificare termini integrali dei partner prima di qualunque registrazione o pubblicazione.
+6. Rivedere i gate di sicurezza, RLS, cancellazione account, wallet ledger, ad webhook, dipendenze e privacy prima di un rilascio commerciale.
+
+## 6. Regola di accuratezza
+Un obiettivo non è un risultato. Un concept non è un gioco completo. Una build su emulatore non è un test su dispositivo fisico. Un'email non è un contratto. Una candidatura non è un'approvazione. Una commissione nominale non è un ricavo finché una vendita valida non viene riconosciuta e pagata.
