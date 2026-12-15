@@ -42,6 +42,8 @@ jobs:
         run: npm run test:game-catalog
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
+      - name: Validate ecosystem implementation contracts and workspaces
+        run: node scripts/validate-ecosystem-implementation.mjs
       - name: Check web JavaScript syntax
         run: |
           node --check sw.js
