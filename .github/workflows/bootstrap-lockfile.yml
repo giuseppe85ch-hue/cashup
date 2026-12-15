@@ -31,6 +31,20 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts
       - name: Verify clean dependency installation
         run: npm ci --ignore-scripts
+      - name: Audit dependency tree and print advisory summary
+        run: |
+          npm audit --json > /tmp/cashup-audit-all.json || true
+          npm audit --omit=dev --json > /tmp/cashup-audit-production.json || true
+          node - <<'NODE'
+          const fs = require("node:fs");
+          for (const [label, file] of [["all", "/tmp/cashup-audit-all.json"], ["production", "/tmp/cashup-audit-production.json"]]) {
+            const report = JSON.parse(fs.readFileSync(file, "utf8"));
+            console.log("AUDIT " + label + ": " + JSON.stringify(report.metadata?.vulnerabilities || {}));
+            for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+              console.log(JSON.stringify({ name, severity: item.severity, direct: item.isDirect, range: item.range, fixAvailable: item.fixAvailable }));
+            }
+          }
+          NODE
       - name: Commit lockfile to feature branch
         run: |
           if [ -z "$(git status --porcelain -- package-lock.json)" ]; then
@@ -41,4 +55,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package-lock.json
           git commit -m "build: add reproducible npm lockfile"
+          git fetch origin feature/cashup-200k-games-200-launch
+          git rebase origin/feature/cashup-200k-games-200-launch
           git push origin HEAD:feature/cashup-200k-games-200-launch
