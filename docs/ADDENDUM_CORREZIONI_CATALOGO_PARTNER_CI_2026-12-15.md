@@ -151,3 +151,14 @@ Commit applicativi interessati:
 - configurazione URL/bridge e marker: `becb8da`, `18804ae`, `06d0e59`, `b53df3b`.
 - Preview Cloudflare del commit `b53df3b`: build in corso nell'ultima lettura.
 - Nuovi workflow associati al commit `b53df3b`: Web/PWA in esecuzione, iOS in coda, Android in attesa; non anticipare gli esiti.
+
+## 13. Esito aggiornato CI e preview sul commit `b53df3bb938b0f28a3b206ee3927dcd83ed294c2`
+Ultima verifica del 15 dicembre:
+- Cloudflare Pages: **success** sul commit esatto; branch preview https://feature-cashup-200k-games-20.cashup-859.pages.dev.
+- Web and PWA validation: **success** sul commit esatto.
+- Nello stesso job sono riusciti il nuovo validatore giochi (20.000 concept, 600 ID, obiettivo 2 milioni), sintassi Web/JS, sito e manifest.
+- Expo check: **success**; installazione dipendenze, validatore giochi, plugin contapassi, JS dei giochi, cloud progress, compatibilità dipendenze e Expo Doctor superati.
+- Android release: job creato e in coda, non ancora compilato sul commit b53.
+- iOS project/bundle: in coda, non ancora concluso.
+- Test fisico Android/iOS: non eseguito.
+La build Android QA, quando parte, deve attendere la preview e il marker bridge v2; il suo APK userà la preview. Il default di produzione rimane invariato per build store.
