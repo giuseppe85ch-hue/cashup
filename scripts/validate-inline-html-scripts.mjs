@@ -10,16 +10,16 @@ let count=0;
 try {
   for(const file of files){
     const html=fs.readFileSync(file,"utf8");
-    const scripts=[...html.matchAll(/<script([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+    const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)]
       .map(m=>({attributes:m[1]||"",source:m[2]}))
       .filter(s=>s.source.trim());
     for(let i=0;i<scripts.length;i++){
       const script=scripts[i], filename=file+"#inline-script-"+(i+1);
-      if(/\\btype\\s*=\\s*["']module["']/i.test(script.attributes)){
+      if(/\btype\s*=\s*["']module["']/i.test(script.attributes)){
         const modulePath=path.join(tempDir,"module-"+count+".mjs");
         fs.writeFileSync(modulePath,script.source);
         const checked=spawnSync(process.execPath,["--check",modulePath],{encoding:"utf8"});
-        if(checked.status!==0) throw new Error(filename+"\\n"+(checked.stderr||checked.stdout||"Module syntax check failed"));
+        if(checked.status!==0) throw new Error(filename+"\n"+(checked.stderr||checked.stdout||"Module syntax check failed"));
       } else {
         new vm.Script(script.source,{filename});
       }
