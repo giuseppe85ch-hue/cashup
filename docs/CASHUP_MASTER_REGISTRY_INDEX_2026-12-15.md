@@ -341,3 +341,29 @@ Il file `docs/SECTOR_DELIVERY_ROADMAP.md` contiene **173 righe** ed è mantenuto
 - Ogni fase ha criteri di uscita, dipendenze e limiti; leggere il file originale per i dettagli e non sostituirlo con questo riepilogo.
 
 **Nota di riconciliazione:** le liste 56, 44 e 54 hanno sovrapposizioni intenzionali. Vanno mantenute come fonti/versioni storiche e successivamente normalizzate in un catalogo unico con ID, alias, settore, pagatore, modello ricavo, dipendenze e stato, senza cancellare la provenienza originaria.
+
+## 27. Cronologia delle decisioni principali ricostruite
+- **17 novembre 2026:** prima demo CASHUP web con Steps, Rewards, Shops, Invite Friends, Wallet e Profile; saldo dimostrativo, passi e pagamenti non reali.
+- **18 novembre 2026:** ampliamento delle aree, incluse musica/audio, foto/video, education, pets, real estate, ristoranti, fashion/beauty, tech, produttività, servizi locali, mobilità, ambiente ed entertainment.
+- **20 novembre 2026:** Master Plan e blueprint dell'ecosistema; 26 divisioni iniziali; Market affiliato, marketplace, Luxury, Deals, Seller, Live e aste; Motor e verticali motorsport; BRAIN, Arcade e servizi comuni.
+- **22 novembre 2026:** approvazione requisito CASHUP CONNECT e specifica giochi classici/carte/tornei.
+- **23 novembre 2026:** roadmap settoriale di 173 righe, con fasi, dipendenze, criteri di completamento e registro per settore.
+- **8 dicembre 2026:** approvazione del motore ricavi unificato, della ricerca partner internazionale, del principio zero-cost-first, controllo costi e approvazione prima di contratti/integrazioni; esempi di offerte e opportunità B2B.
+- **11 dicembre 2026:** strategia fast-first senza ridurre la roadmap; outreach internazionale, eSIM, advertising, sponsor, merchant tools, 35 opportunità quotidiane/engagement e nuove opportunità globali; priorità alle entrate rapide ma sostenibili.
+- **12–14 dicembre 2026:** risposte da partner eSIM/monetizzazione, espansione profumi/beauty e pagamenti globali; aggiornamento del catalogo giochi, BRAIN e contapassi; audit tecnico e gate di lancio.
+- **14 dicembre 2026:** aggiornamento strategico del catalogo a 2 milioni di concept, 600 categorie e obiettivo di 1.000 giochi completi al lancio; 15 milioni di identità logiche BRAIN con 10.000 profili prioritari pianificati. Distinguere obiettivi dai risultati reali.
+- **15 dicembre 2026:** riconciliazione catalogo a 20.000 concept effettivi/600 categorie, correzione della distribuzione target 2 milioni, revisione di partnership, CI, Supabase live, contapassi e webhook; creazione del registro centrale e issue P0 #30.
+Questa cronologia è una sintesi dei documenti e dei messaggi recuperati; i file originari restano la fonte completa per ogni decisione specifica.
+
+## 28. Modello di gestione delle sovrapposizioni
+Le liste 56, 44, 54, 35 idee globali, 15 idee differenzianti, 26 prodotti quotidiani e le ulteriori famiglie business/AI/media sono cataloghi sovrapposti, non numeri da sommare come se fossero prodotti distinti. La fase di normalizzazione dovrà assegnare:
+- un ID canonico stabile per opportunità/prodotto;
+- nomi storici e alias;
+- fonte e data di origine;
+- settore primario e settori secondari;
+- cliente/utente/pagatore;
+- modello di ricavo e unit economics;
+- dipendenze tecniche, legali e partner;
+- priorità e criterio go/no-go;
+- stato tecnico/commerciale verificato.
+Nessuna voce va cancellata durante la deduplicazione: si collegano gli alias e si conserva la provenienza.
