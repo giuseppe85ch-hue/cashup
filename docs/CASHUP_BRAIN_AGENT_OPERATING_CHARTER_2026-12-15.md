@@ -89,3 +89,12 @@ Misurare almeno: percentuale di output con evidenze, errori fattuali, attività 
 
 ## 10. Principio non derogabile
 Gli agenti aiutano CASHUP a progettare, analizzare, verificare e preparare. Non sostituiscono il fondatore nelle decisioni, non trasformano una proposta in un impegno e non possono dichiarare completato ciò che non è stato verificato.
+
+
+## 11. Applicazione live delle regole comuni — 15 dicembre 2026
+La clausola universale è stata scritta direttamente in tutte le 550 specifiche live. Verifica SQL:
+- 550/550 contengono il divieto esplicito di leggere/esporre password, token, chiavi e credenziali.
+- 550/550 vietano azioni esterne, modifiche di produzione, pubblicazioni e spese autonome.
+- 550/550 richiedono approvazione esplicita del fondatore per attività finanziarie, legali, irreversibili o di produzione.
+- Versioni delle specifiche dopo l'aggiornamento: minimo 2, massimo 3.
+- Lifecycle invariato: 550 designed, 0 validated, 0 staged, 0 operational; 550 allowlist vuote, 550 budget 0 EUR e 550 provider/modello non assegnati.
