@@ -11,7 +11,7 @@ const failures = [];
 if (families.count !== families.families.length) failures.push("family count mismatch");
 if (new Set(ids).size !== ids.length) failures.push("duplicate family IDs");
 for (const category of required) if (!categories.has(category)) failures.push("missing category: " + category);
-for (const id of ["chess-variants","international-checkers","backgammon-suite","go-strategy","shogi-arena","xiangqi-palace","briscola-italiana","scopa-italiana","tressette-table","dice-yacht","bocce-volo","petanque-world","hunting-waterfowl","hunting-upland-birds","hunting-big-game","hunting-small-game","hunting-wild-boar","hunting-dog-pointers","hunting-dog-retrievers","search-rescue-dogs","horse-training-academy","falconry-and-raptors"]) {
+for (const id of ["chess-variants","international-checkers","backgammon-suite","go-strategy","shogi-arena","xiangqi-palace","briscola-italiana","scopa-italiana","tressette-table","dice-yacht","bocce-volo","petanque-world","hunting-waterfowl","hunting-upland-birds","hunting-big-game","hunting-small-game","hunting-wild-boar","hunting-dog-pointers","hunting-dog-retrievers","search-rescue-dogs","horse-training-academy","falconry-and-raptors","equestrian-palio-siena","horse-racing-gallop","horse-racing-trot","horse-racing-sulky","equestrian-polo","equestrian-show-jumping","equestrian-dressage","equestrian-eventing","equestrian-carriage-driving","target-sport-clay-pigeon","target-sport-sporting-clays","archery-olympic-target","archery-field-course","archery-3d-course"]) {
   if (!ids.includes(id)) failures.push("missing family: " + id);
 }
 if (policy.mainCatalog.targetFullGames !== 60000000) failures.push("main catalog target must be 60 million");
