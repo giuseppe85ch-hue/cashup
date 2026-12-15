@@ -1,5 +1,5 @@
 {
-  "count": 229,
+  "count": 249,
   "families": [
     {
       "id": "logic-grid",
@@ -3447,6 +3447,306 @@
         "assessment"
       ],
       "input": "touch"
+    },
+    {
+      "id": "equestrian-palio-siena",
+      "category": "equestrian",
+      "mechanics": [
+        "historic-city-course",
+        "team-contrade",
+        "race-strategy"
+      ],
+      "modes": [
+        "season",
+        "team",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-racing-gallop",
+      "category": "horse-racing",
+      "mechanics": [
+        "pace-management",
+        "track-position",
+        "finish-timing"
+      ],
+      "modes": [
+        "career",
+        "race-day",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-racing-trot",
+      "category": "horse-racing",
+      "mechanics": [
+        "trot-gait",
+        "pace-control",
+        "race-position"
+      ],
+      "modes": [
+        "career",
+        "race-day",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-racing-sulky",
+      "category": "horse-racing",
+      "mechanics": [
+        "sulky-driving",
+        "gait-control",
+        "track-strategy"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "horse-racing-endurance",
+      "category": "equestrian",
+      "mechanics": [
+        "stamina-management",
+        "route-planning",
+        "horse-welfare"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "season"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "equestrian-polo",
+      "category": "equestrian",
+      "mechanics": [
+        "team-positioning",
+        "riding-control",
+        "ball-strategy"
+      ],
+      "modes": [
+        "team",
+        "league",
+        "world-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "equestrian-show-jumping",
+      "category": "equestrian",
+      "mechanics": [
+        "jump-course",
+        "precision",
+        "fault-management"
+      ],
+      "modes": [
+        "career",
+        "duel",
+        "tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "equestrian-dressage",
+      "category": "equestrian",
+      "mechanics": [
+        "movement-sequences",
+        "rhythm",
+        "precision-scoring"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "equestrian-eventing",
+      "category": "equestrian",
+      "mechanics": [
+        "dressage-phase",
+        "cross-country-course",
+        "jumping-phase"
+      ],
+      "modes": [
+        "career",
+        "team",
+        "three-day-event"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "equestrian-carriage-driving",
+      "category": "equestrian",
+      "mechanics": [
+        "carriage-control",
+        "cone-course",
+        "precision"
+      ],
+      "modes": [
+        "solo",
+        "pairs",
+        "team-championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "equestrian-western-reining",
+      "category": "equestrian",
+      "mechanics": [
+        "pattern-riding",
+        "transitions",
+        "precision-scoring"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "target-sport-clay-pigeon",
+      "category": "target-sports",
+      "mechanics": [
+        "visual-tracking",
+        "reaction-timing",
+        "target-sequence"
+      ],
+      "modes": [
+        "solo",
+        "skeet-league",
+        "trap-championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "target-sport-sporting-clays",
+      "category": "target-sports",
+      "mechanics": [
+        "variable-target-paths",
+        "course-planning",
+        "precision-scoring"
+      ],
+      "modes": [
+        "solo",
+        "course",
+        "team-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "archery-olympic-target",
+      "category": "archery",
+      "mechanics": [
+        "aiming-routine",
+        "wind-estimation",
+        "scoring-rings"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "olympic-tournament"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "archery-field-course",
+      "category": "archery",
+      "mechanics": [
+        "distance-estimation",
+        "terrain-reading",
+        "target-sequence"
+      ],
+      "modes": [
+        "solo",
+        "team",
+        "field-championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "archery-3d-course",
+      "category": "archery",
+      "mechanics": [
+        "3d-target-scoring",
+        "angle-estimation",
+        "course-navigation"
+      ],
+      "modes": [
+        "solo",
+        "club-league",
+        "championship"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "archery-compound-league",
+      "category": "archery",
+      "mechanics": [
+        "precision-aim",
+        "shot-rhythm",
+        "cumulative-scoring"
+      ],
+      "modes": [
+        "solo",
+        "duel",
+        "league"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "biathlon-range-and-ski",
+      "category": "winter-sports",
+      "mechanics": [
+        "ski-pacing",
+        "target-precision",
+        "transition-management"
+      ],
+      "modes": [
+        "solo",
+        "relay",
+        "world-cup"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "equestrian-stable-manager",
+      "category": "animal-sim",
+      "mechanics": [
+        "horse-health",
+        "training-plan",
+        "stable-economy"
+      ],
+      "modes": [
+        "career",
+        "stable-management",
+        "co-op"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "equestrian-breeding-and-bloodlines",
+      "category": "animal-sim",
+      "mechanics": [
+        "genetics",
+        "temperament",
+        "welfare-first-care"
+      ],
+      "modes": [
+        "career",
+        "stud-management",
+        "showcase"
+      ],
+      "input": "tap"
     }
   ],
   "catalogPolicy": {
