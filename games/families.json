@@ -1,5 +1,5 @@
 {
-  "count": 335,
+  "count": 345,
   "families": [
     {
       "id": "logic-grid",
@@ -5040,6 +5040,156 @@
         "tournament"
       ],
       "input": "touch"
+    },
+    {
+      "id": "artisan-bakery-challenge",
+      "category": "culinary-baking",
+      "mechanics": [
+        "recipe-sequencing",
+        "dough-timing",
+        "presentation-scoring"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "daily-challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "couture-fashion-house",
+      "category": "fashion-design",
+      "mechanics": [
+        "silhouette-design",
+        "fabric-selection",
+        "trend-forecast"
+      ],
+      "modes": [
+        "solo",
+        "career",
+        "showcase"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "architectural-blueprint-lab",
+      "category": "architecture",
+      "mechanics": [
+        "spatial-planning",
+        "structural-constraints",
+        "budget-optimization"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "aviation-flight-academy",
+      "category": "aviation",
+      "mechanics": [
+        "route-planning",
+        "instrument-reading",
+        "flight-maneuver-simulation"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "challenge"
+      ],
+      "input": "touch"
+    },
+    {
+      "id": "cosmic-observatory",
+      "category": "astronomy",
+      "mechanics": [
+        "constellation-mapping",
+        "orbital-patterns",
+        "celestial-discovery"
+      ],
+      "modes": [
+        "solo",
+        "daily",
+        "expedition"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "heritage-archaeology-quest",
+      "category": "archaeology",
+      "mechanics": [
+        "artifact-classification",
+        "stratigraphy-puzzles",
+        "site-reconstruction"
+      ],
+      "modes": [
+        "solo",
+        "episode",
+        "expedition"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "world-diplomacy-council",
+      "category": "diplomacy",
+      "mechanics": [
+        "negotiation",
+        "coalition-building",
+        "resource-agreements"
+      ],
+      "modes": [
+        "solo",
+        "multiplayer",
+        "campaign"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "cyber-defense-puzzle-grid",
+      "category": "cybersecurity",
+      "mechanics": [
+        "logic-gates",
+        "threat-prioritization",
+        "network-resilience"
+      ],
+      "modes": [
+        "solo",
+        "timed",
+        "team"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "renewable-energy-tycoon",
+      "category": "renewable-energy",
+      "mechanics": [
+        "grid-balancing",
+        "storage-planning",
+        "clean-generation"
+      ],
+      "modes": [
+        "solo",
+        "scenario",
+        "sandbox"
+      ],
+      "input": "tap"
+    },
+    {
+      "id": "medical-discovery-simulator",
+      "category": "medical-science",
+      "mechanics": [
+        "anatomy-learning",
+        "diagnostic-reasoning",
+        "evidence-matching"
+      ],
+      "modes": [
+        "solo",
+        "lesson",
+        "challenge"
+      ],
+      "input": "tap"
     }
   ],
   "catalogPolicy": {
