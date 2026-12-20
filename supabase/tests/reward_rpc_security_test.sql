@@ -58,7 +58,11 @@ begin
     if not (select prosecdef from pg_proc where oid = v_oid) then
       raise exception 'RPC must remain SECURITY DEFINER: %', v_name;
     end if;
-    if not ('search_path=pg_catalog, auth, pg_temp' = any(v_config)) then
+    if not exists (
+      select 1
+      from unnest(coalesce(v_config, array[]::text[])) as cfg
+      where regexp_replace(cfg, '\\s+', '', 'g') = 'search_path=pg_catalog,auth,pg_temp'
+    ) then
       raise exception 'RPC must pin search_path: %', v_name;
     end if;
     if has_function_privilege('anon', v_oid, 'EXECUTE') then
