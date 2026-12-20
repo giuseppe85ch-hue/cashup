@@ -53,6 +53,8 @@ jobs:
         run: npm run test:ecosystem
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
+      - name: Test native step-counter diagnostics and anti-double-counting
+        run: npm run test:native-steps
       - name: Validate ecosystem implementation contracts and workspaces
         run: node scripts/validate-ecosystem-implementation.mjs
       - name: Validate CASHUP BRAIN agent governance
