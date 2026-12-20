@@ -24,6 +24,6 @@ const functionBodies=sqlLines.filter(line=>line.trim()==="as $$").length;
 const functionClosures=sqlLines.filter(line=>line.trim()==="$$;").length;
 if(functionBodies!==functionClosures)throw new Error("Unbalanced PL/pgSQL function bodies: "+functionBodies+" / "+functionClosures);
 const testLines=testSql.split(/\\r?\\n/);
-if(testLines.some(line=>line.trim()==="end $" || line.trim()==="as $" || line.includes(" as $ select") || line.trim()==="$;"))throw new Error("Malformed dollar quote in financial PostgreSQL test harness");
+if(testLines.some(line=>line.trim()==="end $;" || line.trim()==="as $" || line.includes(" as $ select") || line.trim()==="$;"))throw new Error("Malformed dollar quote in financial PostgreSQL test harness");
 if(!testSql.includes("create or replace function auth.role()") || !testSql.includes("request.jwt.claim.role"))throw new Error("Financial PostgreSQL test harness is missing its service-role auth stub");
 console.log("CASHUP financial schema: tables, integer money, idempotency, RLS, read-only access, append-only entries and balanced journal posting verified.");
