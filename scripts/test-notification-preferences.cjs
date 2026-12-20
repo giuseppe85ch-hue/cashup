@@ -9,6 +9,9 @@ assert.ok(html.includes("00|15|30|45"),"reminder times must match the database's
 assert.ok(html.includes("local_times,timezone"),"preferences must load timezone and saved times");
 assert.ok(html.includes("daily_count:enabled?times.length:0"),"daily count must match selected reminders");
 assert.ok(html.includes(".upsert(payload,{onConflict:'user_id'})"),"preferences must upsert by authenticated owner");
+assert.ok(html.includes("CASHUP_NATIVE_NOTIFICATIONS.scheduleDailyReminders(times)"),"native app must schedule the saved reminder times");
+assert.ok(html.includes("CASHUP_NATIVE_NOTIFICATIONS.cancelDailyReminders()"),"native app must cancel reminders when disabled");
+assert.ok(html.includes("Per ricevere promemoria con CASHUP chiusa"),"browser-only preference save must not claim device scheduling");
 const callback=html.slice(html.indexOf("supabase.auth.onAuthStateChange"),html.indexOf("refreshSession();"));
 assert.ok(callback.includes("loadNotificationPreferences(session.user)"),"sign-in/session changes must refresh cloud preferences");
 assert.ok(callback.includes("loadNotificationPreferences(null)"),"sign-out must clear the account preference view");
