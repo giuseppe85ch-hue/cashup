@@ -26,13 +26,16 @@ declare fn oid := 'public.cashup_submit_trust_report(text,text,text,text,text)':
 begin
  if has_function_privilege('anon',fn,'EXECUTE') then raise exception 'anon must not submit reports'; end if;
  if not has_function_privilege('authenticated',fn,'EXECUTE') then raise exception 'authenticated submit grant missing'; end if;
- if has_table_privilege('authenticated','public.cashup_trust_reports','INSERT') then raise exception 'direct client inserts must be revoked'; end if;
+ if not has_table_privilege('authenticated','public.cashup_trust_reports','INSERT') then raise exception 'authenticated insert grant missing'; end if;
+ if not exists(select 1 from pg_policies where schemaname='public' and tablename='cashup_trust_reports' and policyname='Users submit own trust reports' and cmd='INSERT') then raise exception 'owner-only insert policy missing'; end if;
  if has_table_privilege('authenticated','public.cashup_trust_reports','UPDATE') then raise exception 'client updates must be revoked'; end if;
  if has_table_privilege('authenticated','public.cashup_trust_reports','DELETE') then raise exception 'client deletes must be revoked'; end if;
  if not has_table_privilege('authenticated','public.cashup_trust_reports','SELECT') then raise exception 'owner read grant missing'; end if;
- if not (select prosecdef from pg_proc where oid=fn) then raise exception 'submit RPC must be SECURITY DEFINER'; end if;
+ if (select prosecdef from pg_proc where oid=fn) then raise exception 'public submit RPC must be SECURITY INVOKER'; end if;
+ if not (select prosecdef from pg_proc where oid='private.cashup_enforce_trust_report_rate_limit()'::regprocedure) then raise exception 'private rate limit trigger must be SECURITY DEFINER'; end if;
  if has_function_privilege('authenticated',review_fn,'EXECUTE') or has_function_privilege('anon',review_fn,'EXECUTE') then raise exception 'client roles must not review reports'; end if;
  if not has_function_privilege('service_role',review_fn,'EXECUTE') then raise exception 'service role review grant missing'; end if;
+ if (select prosecdef from pg_proc where oid=review_fn) then raise exception 'moderator RPC must be SECURITY INVOKER'; end if;
  if has_table_privilege('authenticated','public.cashup_trust_report_events','SELECT') then raise exception 'clients must not read moderator audit'; end if;
 end $$;
 
@@ -73,6 +76,7 @@ begin
  end;
 end $$;
 reset role;
+set role service_role;
 select set_config('request.jwt.claim.role','service_role',false);
 do $$
 declare v_report_id uuid;
