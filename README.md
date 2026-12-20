@@ -22,7 +22,7 @@ CASHUP is an international-first app and web platform in active development. The
 - The validator checks 20,000 distinct catalogue concepts across 19 JSON files. These are planning concepts, not finished games and not the separate mini-game section.
 - Approved product targets: **2,000,000 complete, original main-catalogue games** and **20,000 mini-games in a separate section**, not counted in the main catalogue. These are production targets, not current achievements.
 - The approved taxonomy target is 100 categories. The 345 game families are a separate classification layer and are not 345 finished games.
-- Fourteen playable arcade prototypes are currently implemented: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe, Color Match, Path Memory, Secret Word, Target Sum and Higher or Lower. They are prototypes, not complete commercial games.
+- Fifteen playable arcade prototypes are currently implemented: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe, Color Match, Path Memory, Secret Word, Target Sum and Higher or Lower. They are prototypes, not complete commercial games.
 - An internal game-package factory is available through `npm run game:scaffold -- --family <family-id> --id <game-id> --title "Game title"`; it creates a design scaffold with explicit release gates and never counts a scaffold as a completed game. See [games/FACTORY.md](games/FACTORY.md).
 - Local best scores/play counts can be synchronized to the signed-in user's Supabase progress under RLS. They are not cash rewards and are not anti-cheat verified.
 - Every count must distinguish concept, mini-game, prototype, complete game, QA-passed game and published game; only QA-passed and published games count as finished.
@@ -104,3 +104,11 @@ These are strategy/specification documents. Their presence does not mean the fea
 The development branch now includes an additive Supabase migration foundation for the global ecosystem: module registry, locale/translation metadata, partner offers and ad campaign records, missions and participation, referrals, social profiles/follows/posts/reports, seller stores, marketplace listings/orders/auction bids, events/registrations, notifications, content catalogue and feature flags. A separate seed migration defines the CASHUP area registry and initial locale metadata. Row-level security is enabled on every new table; public catalogue reads are limited to explicitly active/published records, and client-controlled mission/event records cannot self-verify or self-award. These SQL migrations are committed but **not applied to the live Supabase project**, and are not yet wired to every UI module or external provider. No payment, payout, ad network, partner contract, locale rollout, or paid service has been activated.
 
 Privacy and terms pages are present as drafts and require legal completion before launch. A further additive migration (`20261215040000_cashup_auth_account_deletion_history.sql`) changes BRAIN creator/actor references to `ON DELETE SET NULL`, preserving historical records while removing the Auth-user deletion blocker. It is committed to this development branch but has **not** been applied to the live database; the account-deletion request flow and end-to-end deletion test are still not implemented. The branch is development-only; production has not been changed.
+
+
+## Operations Control Center (20 December 2026)
+
+- Added `ecosystem/operations-control-center.html` and linked it from the ecosystem hub.
+- Provides a local operational register for tasks, decisions, risks, tests, approval requests, incidents and release preparation, with division, priority, owner/reference, status, edit/delete, filters and JSON export.
+- Added `npm run test:operations-control` and a cross-platform CI regression step.
+- Browser-local only: no server synchronization, automated approval, financial authorization, external actions or secret storage. It is an internal coordination tool, not a production governance or accounting system.
