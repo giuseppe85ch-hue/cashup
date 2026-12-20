@@ -128,3 +128,11 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - Includes priority/status lifecycle, edit/delete, filters and JSON export.
 - Browser-local prototype only: no ticket delivery, account enforcement, moderation action, notification or secure case storage. Do not enter personal or sensitive information. Production use requires authenticated server storage, role-based access, audit logging, retention controls and privacy workflows.
 - Regression: `npm run test:support-trust`.
+
+
+## Travel & Local Desk
+
+- Added `ecosystem/travel-local-desk.html` to organize lodging, restaurants, transport, experiences, tours, mobility, local services and events.
+- Includes date-range and guest validation, manually maintained status, budget estimates, filters, editing and JSON export.
+- Browser-local planner only: no supplier availability lookup, booking, ticketing, checkout or payment. A manually marked confirmed status is not a supplier confirmation.
+- Regression: `npm run test:travel-local`.
