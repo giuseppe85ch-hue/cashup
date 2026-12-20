@@ -12,6 +12,7 @@ for (const id of ids) {
 for (const id of ["path-memory", "secret-word", "target-sum", "higher-lower", "number-race"]) {
   assert.ok(source.includes('"'+id+'"'), "missing score key: "+id);
 }
+assert.match(source, /available\.splice\(Math\.floor\(Math\.random\(\)\s*\*\s*available\.length\),\s*1\)/, "path-memory sequence must use unique cells so every shown cell can be selected once");
 for (const id of ["cashup-arcade-expansion", "path-grid", "hang-letters", "sum-grid", "higher-up", "higher-down", "race-question", "race-answer", "race-submit", "race-start"]) {
   assert.ok(source.includes(id), "missing UI contract: "+id);
 }
