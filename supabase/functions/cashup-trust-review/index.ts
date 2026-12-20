@@ -43,7 +43,14 @@ Deno.serve(async (req) => {
       .select("id,reporter_user_id,category,module_key,target_reference,summary,details,status,created_at,updated_at")
       .order("created_at", { ascending: false }).limit(100);
     if (error) return json({ error: "Unable to load reports" }, 500, origin);
-    return json({ reports: data || [] }, 200, origin);
+    const ids = (data || []).map((item) => item.id);
+    const { data: events, error: eventError } = ids.length
+      ? await admin.from("cashup_trust_report_events")
+          .select("report_id,from_status,to_status,note,created_at")
+          .in("report_id", ids).order("created_at", { ascending: true })
+      : { data: [], error: null };
+    if (eventError) return json({ error: "Unable to load review history" }, 500, origin);
+    return json({ reports: data || [], events: events || [] }, 200, origin);
   }
 
   const length = Number(req.headers.get("content-length") || "0");
