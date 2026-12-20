@@ -6,7 +6,7 @@ Public web app: https://cashup-859.pages.dev/
 PR: https://github.com/giuseppe85ch-hue/cashup/pull/28
 
 ## Executive finding
-CASHUP is not complete and is not ready for a full commercial launch. The repository contains a published web/PWA, an Expo WebView shell, Supabase foundations, a native Android step-counter plugin, a growing concept catalog, ten playable arcade prototypes, and extensive product/revenue documentation. It does not yet contain a production-complete international ecosystem. The feature branch is separate from the public deployment; PR #28 remains open, draft and unmerged at the time of this audit.
+CASHUP is not complete and is not ready for a full commercial launch. The repository contains a published web/PWA, an Expo WebView shell, Supabase foundations, a native Android step-counter plugin, a growing concept catalog, fourteen playable arcade prototypes, and extensive product/revenue documentation. It does not yet contain a production-complete international ecosystem. The feature branch is separate from the public deployment; PR #28 remains open, draft and unmerged at the time of this audit.
 
 ## Evidence-based implementation status
 
@@ -30,7 +30,7 @@ CASHUP is not complete and is not ready for a full commercial launch. The reposi
 - games/catalog-index.json indexes 20,000 catalog concepts across 19 JSON files. The 2,000,000 target is not reached.
 - The mini-game index separately declares 20,000 concepts and explicitly says they are not 20,000 completed playable games.
 - games/catalog-350-categories-plan.json currently says 600 categories, 100 authored and 500 planned. The file name "350" is stale/misleading and should be renamed only after all references are updated.
-- games/PLAYABLE_GAMES.md registers ten playable prototypes: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe and Color Match. The register explicitly says they are prototypes, not production-ready.
+- games/PLAYABLE_GAMES.md registers fourteen playable prototypes: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe, Color Match, Path Memory, Secret Word, Target Sum and Higher or Lower. The four additional games are integrated in games/index.html through games/arcade-expansion.js; CI now includes a dedicated syntax and integration check. The register explicitly says they are prototypes, not production-ready.
 - The 1,000 complete launch games remain a target, not a current achievement. Concept count must not be used as a substitute for playable game count.
 
 ### Backend, security and payments
@@ -82,3 +82,11 @@ The documentation describes Market, Luxury, Live, Deals, Seller, Arcade, Motor, 
 - Fully operational ecosystem: not achieved.
 - Commercial revenue: no guaranteed or verified CASHUP revenue established by this audit.
 - PR #28: open, draft, unmerged; no integration into the public app until reviewed, merged and deployed.
+
+## Follow-up implementation — 20 December 2026
+- Added four original playable arcade prototypes in `games/arcade-expansion.js`: Percorso lampo, La parola segreta, Somma bersaglio and Più alto o più basso.
+- Mounted the new game pack in `games/index.html`; each game records local best/play data and emits the existing `cashup:game-played` event. No cash, redeemable points or guaranteed rewards are issued.
+- Updated the playable register and product-facing game counts from ten to fourteen prototypes. The prototypes still require device, accessibility, gameplay regression and anti-cheat review before production status.
+- Added `scripts/test-arcade-expansion.cjs` and `npm run test:arcade-expansion`; cross-platform CI now runs the integration check and JavaScript syntax checks for the new arcade scripts.
+- Reconciled the main complete-game target in `games/catalog-policy.json` and its validator to 2,000,000, while retaining 20,000 mini-game concepts as a separate catalog. This is a target correction, not a claim that either catalog has been implemented as complete games.
+- Latest branch commits are visible at https://github.com/giuseppe85ch-hue/cashup/commits/feature/cashup-200k-games-200-launch. CI runs triggered by these changes were pending when this follow-up was recorded; no new green result is claimed here.
