@@ -68,7 +68,7 @@ begin
     if not exists (
       select 1
       from unnest(coalesce(v_config, array[]::text[])) as cfg
-      where regexp_replace(cfg, '\\s+', '', 'g') = 'search_path=pg_catalog,auth,pg_temp'
+      where regexp_replace(cfg, '\s+', '', 'g') = 'search_path=pg_catalog,auth,pg_temp'
     ) then
       raise exception 'RPC must pin search_path: %', v_name;
     end if;
