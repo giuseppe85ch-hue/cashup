@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08110c">
+<title>CASHUP · Commerce & Business Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#08110c;--panel:#111f16;--line:#294333;--green:#42e890;--muted:#a4b8aa;--gold:#e7c56a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4fff7;font:15px/1.5 system-ui,Arial,sans-serif}
+a{color:var(--green)}header{padding:16px max(16px,calc((100vw - 1100px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+main{max-width:1100px;margin:auto;padding:22px 16px 70px}.hero{padding:22px;border:1px solid #286b43;border-radius:18px;background:linear-gradient(130deg,#16482d,#0d2115)}
+h1{font-size:clamp(27px,5vw,40px);margin:8px 0}.muted{color:var(--muted)}.notice{padding:13px;border-left:3px solid var(--gold);background:#1a1b12;color:#d9d3b6;margin:16px 0}
+.stats,.tabs,.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.stat,.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.stat strong{display:block;color:var(--green);font-size:22px}.tabs button,button{border:1px solid #42634b;background:#17271c;color:#e6f5e9;border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}
+.tabs button[aria-selected=true],button.primary{background:var(--green);color:#062012;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.field{display:grid;gap:5px;margin:12px 0}
+label{color:#c4d6c9;font-size:13px}input,textarea,select{width:100%;padding:12px;border:1px solid #42634b;background:#0b150e;color:white;border-radius:10px;font:inherit}
+textarea{min-height:90px} .hidden{display:none!important}.item{margin:10px 0}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#203b29;color:#baf6ce;font-size:11px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.metric{font-size:25px;font-weight:800;color:var(--green)}footer{margin-top:35px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><b style="color:var(--green);letter-spacing:2px">CASHUP</b><a href="/ecosystem/">← Ecosistema completo</a></header>
+<main>
+<section class="hero"><div class="tag">AREA OPERATIVA · COMMERCE & BUSINESS</div><h1>Commerce & Business Desk</h1>
+<p class="muted">Un unico banco di lavoro per preparare prodotti, negozi, aste, offerte partner e servizi. Le bozze vengono salvate in questo browser e possono essere esportate; non vengono pubblicate né inviate a clienti o partner.</p>
+<div class="stats"><div class="stat"><strong id="countAll">0</strong>schede create</div><div class="stat"><strong id="countProducts">0</strong>prodotti</div><div class="stat"><strong id="countAuctions">0</strong>aste</div><div class="stat"><strong id="countOffers">0</strong>offerte</div></div></section>
+<div class="notice"><b>Limite operativo:</b> questa prima area consente di creare e gestire bozze locali. Non esegue checkout, incassi, spedizioni, aste pubbliche, verifica venditori o cashback. Queste funzioni richiedono backend live, provider autorizzati, controlli antifrode e collaudi.</div>
+<nav class="tabs" aria-label="Sezioni commerce">
+<button data-tab="create" aria-selected="true">Crea scheda</button><button data-tab="records" aria-selected="false">Archivio</button><button data-tab="model" aria-selected="false">Flussi commerciali</button>
+</nav>
+<section id="create" class="panel">
+<h2>Nuova scheda commerciale</h2>
+<div class="field"><label for="kind">Tipo di scheda</label><select id="kind"><option value="product">Prodotto / inserzione Market</option><option value="store">Negozio / venditore</option><option value="auction">Asta / vendita competitiva</option><option value="offer">Offerta / campagna partner</option><option value="service">Servizio / richiesta preventivo</option></select></div>
+<div class="grid">
+<div class="field"><label for="title">Titolo *</label><input id="title" maxlength="160" placeholder="Es. Orologio automatico"></div>
+<div class="field"><label for="category">Categoria</label><input id="category" maxlength="80" placeholder="Es. Orologi, casa, elettronica"></div>
+<div class="field"><label for="price">Prezzo indicativo (€)</label><input id="price" type="number" min="0" max="100000000" step="0.01" placeholder="0,00"></div>
+<div class="field"><label for="reference">Venditore / partner / riferimento</label><input id="reference" maxlength="160" placeholder="Nome o riferimento interno"></div>
+</div>
+<div class="field"><label for="description">Descrizione e condizioni</label><textarea id="description" maxlength="5000" placeholder="Caratteristiche, condizioni, commissioni ipotizzate, requisiti e note…"></textarea></div>
+<div class="grid" id="auctionFields">
+<div class="field"><label for="startPrice">Prezzo di partenza (€)</label><input id="startPrice" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="duration">Durata prevista (ore)</label><input id="duration" type="number" min="1" max="720" step="1" value="24"></div>
+</div>
+<div class="field"><label for="status">Stato della bozza</label><select id="status"><option value="draft">Bozza</option><option value="review">Da verificare</option><option value="blocked">Bloccata / dati mancanti</option></select></div>
+<div class="actions"><button class="primary" id="save">Salva scheda</button><button id="reset">Pulisci</button><button id="export">Esporta archivio JSON</button></div><p id="message" class="muted" aria-live="polite"></p>
+</section>
+<section id="records" class="panel hidden"><div class="row"><h2>Archivio locale</h2><button id="export2">Esporta JSON</button></div><div id="list"></div></section>
+<section id="model" class="panel hidden"><h2>Flussi commerciali CASHUP</h2><div class="grid">
+<article class="item"><h3>Market & Luxury</h3><p class="muted">Catalogo autorizzato → ricerca e confronto → rinvio al checkout del partner → attribuzione commissione → riconciliazione.</p><span class="tag">Da integrare con feed/API partner</span></article>
+<article class="item"><h3>Seller & Business</h3><p class="muted">Registrazione venditore → verifica identità/attività → negozio → inserzioni → ordini → assistenza e contestazioni.</p><span class="tag">Verifica venditore non attiva</span></article>
+<article class="item"><h3>Deals & Auctions</h3><p class="muted">Regolamento → asta server-authoritative → offerte atomiche → chiusura verificata → pagamento provider → gestione controversie.</p><span class="tag">Aste pubbliche non attive</span></article>
+<article class="item"><h3>Partner & Rewards</h3><p class="muted">Due diligence → accordo → budget premio finanziato → campagna → evento verificato → riscatto → rendicontazione.</p><span class="tag">Nessun partner attivato</span></article>
+<article class="item"><h3>Pagamenti</h3><p class="muted">Provider autorizzato → checkout ospitato → webhook firmato → idempotenza → riconciliazione → rimborso/disputa.</p><span class="tag">Nessun incasso reale</span></article>
+<article class="item"><h3>Servizi e preventivi</h3><p class="muted">Richiesta → selezione fornitori → preventivi → consenso al contatto → presa in carico dal fornitore.</p><span class="tag">Richieste solo in bozza</span></article>
+</div></section>
+<footer>CASHUP · IL MOVIMENTO PREMIA · Le schede restano su questo dispositivo. Non inserire dati personali sensibili o credenziali.</footer>
+</main>
+<script>
+const KEY="cashup_commerce_desk_v1";const $=s=>document.querySelector(s);let records=[];let editing=null;
+const labels={product:"Prodotto",store:"Negozio",auction:"Asta",offer:"Offerta partner",service:"Servizio"};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");records=Array.isArray(x)?x:[]}catch{records=[]}renderStats();renderList()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(records));renderStats();renderList()}
+function renderStats(){$("#countAll").textContent=records.length;$("#countProducts").textContent=records.filter(x=>x.kind==="product"||x.kind==="store").length;$("#countAuctions").textContent=records.filter(x=>x.kind==="auction").length;$("#countOffers").textContent=records.filter(x=>x.kind==="offer").length}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderList(){const el=$("#list");if(!records.length){el.innerHTML='<p class="muted">Nessuna scheda salvata. Crea la prima bozza.</p>';return}el.innerHTML=records.slice().reverse().map(x=>'<article class="item"><div class="row"><b>'+esc(x.title)+'</b><span class="tag">'+esc(labels[x.kind])+' · '+esc(x.status)+'</span></div><p class="muted">'+esc(x.category||"Senza categoria")+' · '+(x.price!==""?esc(x.price)+" €":"Prezzo non indicato")+'</p><p>'+esc(x.description)+'</p><div class="row"><small class="muted">'+new Date(x.updatedAt).toLocaleString("it-IT")+'</small><span><button data-edit="'+esc(x.id)+'">Modifica</button> <button data-delete="'+esc(x.id)+'">Elimina</button></span></div></article>').join("")}
+function clearForm(){$("#kind").value="product";$("#title").value="";$("#category").value="";$("#price").value="";$("#reference").value="";$("#description").value="";$("#startPrice").value="";$("#duration").value="24";$("#status").value="draft";editing=null;$("#save").textContent="Salva scheda";$("#message").textContent="";toggleAuction()}
+function toggleAuction(){$("#auctionFields").classList.toggle("hidden",$("#kind").value!=="auction")}
+function exportData(){const blob=new Blob([JSON.stringify({product:"CASHUP Commerce Desk",exportedAt:new Date().toISOString(),records},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="cashup-commerce-desk.json";a.click();URL.revokeObjectURL(url)}
+$("#kind").addEventListener("change",toggleAuction);$("#reset").addEventListener("click",clearForm);$("#export").addEventListener("click",exportData);$("#export2").addEventListener("click",exportData);
+$("#save").addEventListener("click",()=>{const title=$("#title").value.trim(),price=$("#price").value;if(!title){$("#message").textContent="Inserisci il titolo obbligatorio.";return}if(price!==""&&(!Number.isFinite(Number(price))||Number(price)<0)){$("#message").textContent="Controlla il prezzo indicativo.";return}const now=new Date().toISOString();const item={id:editing||("local-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),kind:$("#kind").value,title,category:$("#category").value.trim(),price,reference:$("#reference").value.trim(),description:$("#description").value.trim(),status:$("#status").value,startPrice:$("#startPrice").value,duration:$("#duration").value,createdAt:editing?(records.find(x=>x.id===editing)?.createdAt||now):now,updatedAt:now};if(editing)records=records.map(x=>x.id===editing?item:x);else records.push(item);persist();clearForm();$("#message").textContent="Bozza salvata in questo browser. Non è pubblicata.";});
+document.addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const x=records.find(r=>r.id===edit.dataset.edit);if(!x)return;editing=x.id;$("#kind").value=x.kind;$("#title").value=x.title;$("#category").value=x.category;$("#price").value=x.price;$("#reference").value=x.reference;$("#description").value=x.description;$("#status").value=x.status;$("#startPrice").value=x.startPrice||"";$("#duration").value=x.duration||24;$("#save").textContent="Aggiorna bozza";toggleAuction();document.querySelector('[data-tab="create"]').click();window.scrollTo(0,0)}if(del&&confirm("Eliminare questa bozza locale?")){records=records.filter(r=>r.id!==del.dataset.delete);persist()}});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["create","records","model"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="records")renderList()}));
+load();toggleAuction();
+</script></body></html>
