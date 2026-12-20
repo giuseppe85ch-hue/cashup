@@ -6,7 +6,12 @@ const required = [
   'id="kind"', 'value="product"', 'value="store"', 'value="auction"',
   'value="offer"', 'value="service"', 'id="save"', 'id="records"',
   'localStorage', 'cashup-commerce-desk.json', 'data-edit=', 'data-delete=',
-  'Non esegue checkout', 'Nessun partner attivato'
+  'Non esegue checkout', 'Nessun partner attivato',
+  'id="sellerType"', 'id="sellerRef"', 'id="sku"', 'id="condition"',
+  'id="quantity"', 'id="commissionRate"', 'id="shippingPolicy"', 'id="returnPolicy"',
+  "function validAuction()", "Inserisci il prezzo di riserva per questa modalità",
+  "Inserisci il prezzo di acquisto immediato per questa modalità",
+  "Commissione ipotizzata:", "Bozza salvata in questo browser. Non è pubblicata."
 ];
 for (const token of required) {
   if (!html.includes(token)) throw new Error("Commerce Desk missing required feature: " + token);
@@ -14,4 +19,4 @@ for (const token of required) {
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
 if (scripts.length !== 1) throw new Error("Expected one inline application script.");
 new Function(scripts[0][1]);
-console.log("CASHUP Commerce Desk: structure, CRUD controls, local persistence, export and safety disclosures verified.");
+console.log("CASHUP Commerce Desk: CRUD, local persistence, export, seller/listing metadata, auction validation and safety disclosures verified.");
