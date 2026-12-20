@@ -53,6 +53,7 @@ Deno.serve(async (req) => {
     const placement = String(body.placement || "").slice(0, 80);
     const points = Number(body.reward_points);
     const signature = String(req.headers.get("x-cashup-signature") || "").toLowerCase();
+    const timestamp = String(req.headers.get("x-cashup-timestamp") || "");
 
     if (
       !/^[a-zA-Z0-9._-]{2,60}$/.test(provider) ||
@@ -60,12 +61,14 @@ Deno.serve(async (req) => {
       !/^[0-9a-f-]{36}$/i.test(userId) ||
       !/^[a-zA-Z0-9._-]{2,80}$/.test(placement) ||
       !Number.isInteger(points) || points < 1 || points > 100 ||
+      !/^\\d{10}$/.test(timestamp) ||
+      Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300 ||
       !/^[0-9a-f]{64}$/.test(signature)
     ) {
       return new Response(JSON.stringify({ error: "Invalid reward event" }), { status: 400, headers: cors });
     }
 
-    const canonical = [provider, providerEventId, userId, placement, String(points)].join("|");
+    const canonical = [timestamp, provider, providerEventId, userId, placement, String(points)].join("|");
     const expected = await sign(secret, canonical);
     if (!safeEqual(signature, expected)) {
       return new Response(JSON.stringify({ error: "Invalid provider signature" }), { status: 401, headers: cors });
