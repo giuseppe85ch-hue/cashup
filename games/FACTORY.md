@@ -1,0 +1,51 @@
+# CASHUP Internal Game Factory
+
+This factory supports CASHUP-owned game development. It does not purchase third-party game production, license external game IP, or turn procedural variations into separate products.
+
+## Approved catalogue targets
+
+- Main catalogue: 2,000,000 distinct complete games.
+- Launch objective: 1,000 individually completed and tested games.
+- Mini-games: a separate section capped at 20,000; never included in the main-game count.
+- Current family taxonomy: 345 game families across 100 categories.
+- Current main catalogue: 20,000 design concepts.
+- Current playable register: 14 arcade prototypes. They are not certified production releases.
+
+## Create an internal game package
+
+From the repository root:
+
+```bash
+npm run game:scaffold -- --family logic-grid --id cashup-example-puzzle --title "CASHUP Example Puzzle"
+```
+
+The command creates `games/products/<id>/game.json`, `README.md`, and `src/index.js`. It links the package to an approved family, carries its mechanics/modes/input model forward, and starts in `design` status. It explicitly sets `playable=false`, `productionReady=false`, and `countsTowardTwoMillion=false`.
+
+## Mandatory completion gates
+
+A package can only be promoted after its own implementation and evidence exist for:
+
+1. Original gameplay loop, rules, controls, win/loss states and progression.
+2. Complete original CASHUP-owned content and art/audio rights.
+3. Save/load, offline behavior and recovery from interrupted sessions.
+4. Accessibility, localization, age suitability and device layouts.
+5. Multiplayer integrity and server-side anti-cheat where relevant.
+6. Privacy, security, moderation and abuse controls where relevant.
+7. Automated tests, regression tests and real-device QA.
+8. Release review, versioning, support and rollback plan.
+
+Do not set `playable`, `productionReady`, or `countsTowardTwoMillion` to true merely because a scaffold, concept, seed, reskin, map rotation, difficulty preset or procedural variant exists.
+
+## Batch production
+
+Use a family-based queue, not a bulk generator that invents titles. Each game is a separate owned product with a design owner, acceptance criteria, implementation, assets, test evidence and release approval. A batch may be automated for scaffolding, linting and test orchestration; gameplay, content quality and release approval remain individual gates.
+
+## Validation
+
+```bash
+npm run test:game-factory
+npm run test:arcade-expansion
+node scripts/validate-game-catalog-policy.cjs
+```
+
+The checks validate factory behavior and catalogue integrity. They do not certify every game as production-ready.
