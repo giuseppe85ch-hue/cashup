@@ -78,6 +78,13 @@ The consolidated product portfolio, commercial priorities, international market 
 
 These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
 
+## Everyday Studio (20 December 2026)
+
+- Added `ecosystem/everyday-studio.html` and linked it from the ecosystem hub.
+- Provides local CRUD, filters, priorities, completion tracking and JSON export for tasks, manually annotated expenses, shopping lists, trip plans, home maintenance, appointments, document references, events and support requests.
+- Added `npm run test:everyday-studio` and a cross-platform CI regression step.
+- Explicitly local-only: no bank/card sync, travel bookings, calendar sync, file storage, supplier contact or live support integration.
+
 ## Commerce and Business Desk (20 December 2026)
 
 - Added `ecosystem/commerce-desk.html`, linked from the ecosystem hub, as a unified workspace for product listings, seller/store profiles, auction drafts, partner offers and service/quote requests.
