@@ -340,8 +340,20 @@ saveNotificationsButton.addEventListener('click', async () => {
       notificationStatusEl.textContent = result.reason === 'sign_in_required'
         ? 'Prima accedi al tuo account CASHUP.'
         : 'Preferenze non salvate. Riprova.';
+    } else if (window.CASHUP_NATIVE_NOTIFICATIONS) {
+      try {
+        if (notificationEnabledEl.checked) {
+          await window.CASHUP_NATIVE_NOTIFICATIONS.scheduleDailyReminders(times);
+          notificationStatusEl.textContent = 'Preferenze salvate e promemoria programmati su questo dispositivo.';
+        } else {
+          await window.CASHUP_NATIVE_NOTIFICATIONS.cancelDailyReminders();
+          notificationStatusEl.textContent = 'Preferenze salvate e promemoria disattivati su questo dispositivo.';
+        }
+      } catch (nativeError) {
+        notificationStatusEl.textContent = 'Preferenze salvate nel tuo account, ma programmazione sul dispositivo non riuscita: ' + readableError(nativeError);
+      }
     } else {
-      notificationStatusEl.textContent = 'Preferenze salvate nel tuo account CASHUP.';
+      notificationStatusEl.textContent = 'Preferenze salvate nel tuo account. Per ricevere promemoria con CASHUP chiusa, attivali dall’app installata.';
     }
   } catch (error) {
     notificationStatusEl.textContent = 'Salvataggio non riuscito: ' + readableError(error);
