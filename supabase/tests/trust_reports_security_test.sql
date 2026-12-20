@@ -6,12 +6,12 @@ do $$ begin
 end $$;
 create schema auth;
 create table auth.users(id uuid primary key);
-create or replace function auth.uid() returns uuid language sql stable as $
+create or replace function auth.uid() returns uuid language sql stable as $test$
  select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid
-$;
-create or replace function auth.role() returns text language sql stable as $
+$test$;
+create or replace function auth.role() returns text language sql stable as $test$
  select nullif(current_setting('request.jwt.claim.role',true),'')
-$;
+$test$;
 grant usage on schema auth to authenticated;
 grant execute on function auth.uid() to authenticated, service_role;
 grant execute on function auth.role() to service_role;
