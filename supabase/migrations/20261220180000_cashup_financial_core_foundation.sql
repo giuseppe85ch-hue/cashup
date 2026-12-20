@@ -164,6 +164,73 @@ create trigger cashup_financial_payment_intent_order_guard
 before insert on public.cashup_financial_payment_intents
 for each row execute function public.cashup_financial_validate_payment_intent();
 
+
+-- Freeze order commercial terms once a payment intent exists and allow only explicit state transitions.
+create or replace function public.cashup_financial_guard_order_update()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+begin
+  if (new.owner_user_id, new.seller_user_id, new.amount_minor, new.currency, new.idempotency_key)
+     is distinct from
+     (old.owner_user_id, old.seller_user_id, old.amount_minor, old.currency, old.idempotency_key)
+     and exists (select 1 from public.cashup_financial_payment_intents p where p.order_id = old.id) then
+    raise exception 'Order owner, seller, amount, currency and idempotency key are immutable after payment intent creation';
+  end if;
+  if new.status <> old.status and not (
+    (old.status = 'draft' and new.status in ('awaiting_payment','cancelled')) or
+    (old.status = 'awaiting_payment' and new.status in ('paid','cancelled','refund_pending','disputed')) or
+    (old.status = 'paid' and new.status in ('fulfilment_pending','refund_pending','partially_refunded','refunded','disputed')) or
+    (old.status = 'fulfilment_pending' and new.status in ('fulfilled','refund_pending','disputed')) or
+    (old.status = 'fulfilled' and new.status in ('refund_pending','partially_refunded','refunded','disputed')) or
+    (old.status = 'refund_pending' and new.status in ('partially_refunded','refunded','disputed')) or
+    (old.status = 'partially_refunded' and new.status in ('partially_refunded','refunded','disputed')) or
+    (old.status = 'disputed' and new.status in ('refund_pending','partially_refunded','refunded'))
+  ) then
+    raise exception 'Invalid financial order status transition: % -> %', old.status, new.status;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$;
+revoke all on function public.cashup_financial_guard_order_update() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_order_update_guard on public.cashup_financial_orders;
+create trigger cashup_financial_order_update_guard
+before update on public.cashup_financial_orders
+for each row execute function public.cashup_financial_guard_order_update();
+
+create or replace function public.cashup_financial_guard_payment_intent_update()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+begin
+  if (new.order_id, new.owner_user_id, new.provider, new.amount_minor, new.currency, new.idempotency_key)
+     is distinct from
+     (old.order_id, old.owner_user_id, old.provider, old.amount_minor, old.currency, old.idempotency_key) then
+    raise exception 'Payment intent commercial identity is immutable';
+  end if;
+  if new.status <> old.status and not (
+    (old.status = 'created' and new.status in ('requires_action','processing','failed','cancelled','expired')) or
+    (old.status = 'requires_action' and new.status in ('processing','failed','cancelled','expired')) or
+    (old.status = 'processing' and new.status in ('succeeded','failed','cancelled')) or
+    (old.status = 'succeeded' and new.status in ('partially_refunded','refunded'))
+  ) then
+    raise exception 'Invalid payment intent status transition: % -> %', old.status, new.status;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$;
+revoke all on function public.cashup_financial_guard_payment_intent_update() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_payment_intent_update_guard on public.cashup_financial_payment_intents;
+create trigger cashup_financial_payment_intent_update_guard
+before update on public.cashup_financial_payment_intents
+for each row execute function public.cashup_financial_guard_payment_intent_update();
+
 -- Validate a journal at the exact moment it is posted.
 create or replace function public.cashup_financial_assert_balanced_journal()
 returns trigger
