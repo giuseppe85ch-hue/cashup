@@ -16,5 +16,8 @@ const required=[
 ];
 for(const token of required)if(!sql.toLowerCase().includes(token.toLowerCase()))throw new Error("Financial schema missing: "+token);
 if(/grant\s+(insert|update|delete|all)\s+on\s+public\.cashup_financial_/i.test(sql))throw new Error("Client write privilege detected");
-if(sql.includes("\\n$;\\n"))throw new Error("Malformed PL/pgSQL dollar quote");
+if(/^\\s*\\$;\\s*$/m.test(sql))throw new Error("Malformed PL/pgSQL dollar quote terminator");
+const functionBodies=(sql.match(/\\bas \\\$\\$/g)||[]).length;
+const functionClosures=(sql.match(/^\\$\\$;$/gm)||[]).length;
+if(functionBodies!==functionClosures)throw new Error("Unbalanced PL/pgSQL dollar-quoted function bodies: "+functionBodies+" / "+functionClosures);
 console.log("CASHUP financial schema: tables, integer money, idempotency, RLS, read-only access, append-only entries and balanced journal posting verified.");
