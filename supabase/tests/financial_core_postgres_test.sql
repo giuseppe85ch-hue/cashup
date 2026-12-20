@@ -28,6 +28,18 @@ begin
   exception when unique_violation then null;
   end;
 
+  insert into public.cashup_financial_payment_intents(order_id,owner_user_id,provider,amount_minor,currency,idempotency_key)
+  values(v_order,v_owner,'test-provider',1250,'EUR','test-payment-0001');
+
+  begin
+    insert into public.cashup_financial_payment_intents(order_id,owner_user_id,provider,amount_minor,currency,idempotency_key)
+    values(v_order,v_owner,'test-provider',1251,'EUR','test-payment-0002');
+    raise exception 'payment intent with altered amount was accepted';
+  exception when raise_exception then
+    if sqlerrm = 'payment intent with altered amount was accepted' then raise; end if;
+    if position('match its order owner' in sqlerrm)=0 then raise; end if;
+  end;
+
   insert into public.cashup_financial_wallet_accounts(owner_user_id,currency,ledger_kind)
   values(v_owner,'EUR','fiat') returning id into v_wallet;
 
