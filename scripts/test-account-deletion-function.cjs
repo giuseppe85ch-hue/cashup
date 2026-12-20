@@ -16,6 +16,17 @@ has(/if \(revokeError\)[\s\S]*?return reply\(500/, "deletion must fail closed if
 has(/Access-Control-Allow-Headers.*authorization/i, "CORS must permit the authorization header");
 assert.doesNotMatch(source, /console\.(log|error).*?(token|password|serviceRoleKey)/i, "secrets must not be logged");
 
+
+
+const app = fs.readFileSync("index.html", "utf8");
+assert.match(app, /id="account-deletion-card"/, "profile must expose an account deletion section");
+assert.match(app, /id="delete-account-btn"/, "account deletion must require an explicit user action");
+assert.match(app, /window\.confirm\([\s\S]*?irreversibile/i, "the UI must explain irreversibility before proceeding");
+assert.match(app, /window\.prompt\([\s\S]*?ELIMINA/, "the UI must require typed confirmation");
+assert.match(app, /functions\.invoke\('cashup-account-delete'/, "the UI must call the authenticated server function");
+assert.match(app, /body: \{ confirm: true, user_id: user\.id \}/, "the UI must bind deletion to the current authenticated user");
+assert.match(app, /data\?\.deleted !== true/, "the UI must require server confirmation before reporting success");
+
 console.log("CASHUP account deletion security contract: PASS");
 console.log("Verified: authenticated user lookup, explicit confirmation, owner match, server-only admin deletion, no secret logging.");
 console.log("Runtime gate: deploy the function and test against a disposable account before enabling the UI.");
