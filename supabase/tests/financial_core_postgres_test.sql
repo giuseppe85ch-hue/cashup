@@ -18,6 +18,8 @@ declare
   v_wallet uuid;
   v_journal uuid;
   v_order uuid;
+  v_payment uuid;
+  v_refund jsonb;
   v_failed boolean := false;
 begin
   perform set_config('request.jwt.claim.role','service_role',true);
@@ -53,7 +55,7 @@ begin
   end;
 
   insert into public.cashup_financial_payment_intents(order_id,owner_user_id,provider,amount_minor,currency,idempotency_key)
-  values(v_order,v_owner,'test-provider',1250,'EUR','test-payment-0001');
+  values(v_order,v_owner,'test-provider',1250,'EUR','test-payment-0001') returning id into v_payment;
 
   begin
     insert into public.cashup_financial_payment_intents(order_id,owner_user_id,provider,amount_minor,currency,idempotency_key)
@@ -80,6 +82,39 @@ begin
     if position('Invalid financial order status transition' in sqlerrm)=0 then raise; end if;
   end;
   update public.cashup_financial_orders set status='awaiting_payment' where id=v_order;
+  update public.cashup_financial_orders set status='paid' where id=v_order;
+  update public.cashup_financial_payment_intents set status='processing' where id=v_payment;
+  update public.cashup_financial_payment_intents set status='succeeded' where id=v_payment;
+
+  v_refund := public.cashup_financial_record_confirmed_refund(v_payment,'provider-refund-0001',400,'EUR','refund-idem-0001');
+  if (v_refund->>'refunded_total_minor')::bigint <> 400
+     or v_refund->>'payment_status' <> 'partially_refunded' then
+    raise exception 'partial refund was not recorded correctly';
+  end if;
+  v_refund := public.cashup_financial_record_confirmed_refund(v_payment,'provider-refund-0001',400,'EUR','refund-idem-0001');
+  if (v_refund->>'idempotent_replay')::boolean is distinct from true then
+    raise exception 'refund retry was not idempotent';
+  end if;
+
+  begin
+    perform public.cashup_financial_record_confirmed_refund(v_payment,'provider-refund-overflow',900,'EUR','refund-idem-overflow');
+    raise exception 'over-refund was accepted';
+  exception when raise_exception then
+    if sqlerrm = 'over-refund was accepted' then raise; end if;
+    if position('Cumulative refunds exceed' in sqlerrm)=0 then raise; end if;
+  end;
+
+  v_refund := public.cashup_financial_record_confirmed_refund(v_payment,'provider-refund-0002',850,'EUR','refund-idem-0002');
+  if (v_refund->>'refunded_total_minor')::bigint <> 1250
+     or v_refund->>'payment_status' <> 'refunded' then
+    raise exception 'full refund did not close payment';
+  end if;
+  if (select status from public.cashup_financial_orders where id=v_order) <> 'refunded' then
+    raise exception 'full refund did not update order status';
+  end if;
+  if (select status from public.cashup_financial_payment_intents where id=v_payment) <> 'refunded' then
+    raise exception 'full refund did not update payment status';
+  end if;
 
   insert into public.cashup_financial_wallet_accounts(owner_user_id,currency,ledger_kind)
   values(v_owner,'EUR','fiat') returning id into v_wallet;
@@ -154,6 +189,13 @@ begin
   end if;
   if has_table_privilege('authenticated','public.cashup_financial_orders','INSERT') then
     raise exception 'authenticated unexpectedly has financial INSERT';
+  end if;
+  if has_function_privilege('authenticated','public.cashup_financial_record_confirmed_refund(uuid,text,bigint,character,text)','EXECUTE') then
+    raise exception 'authenticated can execute server-only refund recorder';
+  end if;
+  if not exists(select 1 from pg_trigger where tgname='cashup_financial_refunds_no_update' and not tgisinternal)
+     or not exists(select 1 from pg_trigger where tgname='cashup_financial_refunds_no_delete' and not tgisinternal) then
+    raise exception 'refund immutability triggers missing';
   end if;
   if not has_table_privilege('authenticated','public.cashup_financial_orders','SELECT') then
     raise exception 'authenticated is missing financial SELECT';
