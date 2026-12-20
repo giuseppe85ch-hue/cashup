@@ -67,6 +67,10 @@ jobs:
         run: npm run test:travel-local
       - name: Test CASHUP Motor and Mobility Desk
         run: npm run test:motor-mobility
+      - name: Test CASHUP Jobs and Opportunities Desk
+        run: npm run test:jobs-opportunities
+      - name: Test CASHUP Social and Community Desk
+        run: npm run test:social-community
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
