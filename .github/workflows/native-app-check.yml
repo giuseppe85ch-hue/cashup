@@ -39,6 +39,8 @@ jobs:
         run: node scripts/validate-games.mjs
       - name: Check native step-counter config plugin syntax
         run: node --check plugins/withCashupStepCounter.js
+      - name: Test native step-counter diagnostics and anti-double-counting
+        run: npm run test:native-steps
       - name: Check mini-game JavaScript syntax
         run: |
           node --check games/arcade.js
