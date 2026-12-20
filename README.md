@@ -112,3 +112,11 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - Provides a local operational register for tasks, decisions, risks, tests, approval requests, incidents and release preparation, with division, priority, owner/reference, status, edit/delete, filters and JSON export.
 - Added `npm run test:operations-control` and a cross-platform CI regression step.
 - Browser-local only: no server synchronization, automated approval, financial authorization, external actions or secret storage. It is an internal coordination tool, not a production governance or accounting system.
+
+
+## Partner & Revenue Desk
+
+- Added `ecosystem/partner-revenue-desk.html` for tracking sponsorships, advertisers, affiliate offers, partner-funded cashback, sellers, B2B customers and distribution/licensing leads.
+- Tracks pipeline stages, manually estimated opportunity values and commission rates, with local editing, filtering and JSON export.
+- Values are estimates only. This browser-local register does not contact partners, activate advertising, create contracts, calculate earned revenue or process payments. Verify legal, tax, privacy and commercial terms before any real agreement.
+- Regression: `npm run test:partner-revenue`.
