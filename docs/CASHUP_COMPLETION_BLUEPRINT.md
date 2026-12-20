@@ -118,3 +118,13 @@ All work is developed on feature branches and validated by CI. Production remain
 - `agents/registry-550.json` contains 550 CASHUP BRAIN agent profiles across 58 role families. All are designed and inactive: no model, tools, permissions or approved budget. `agents/index.html` is a read-only registry view. Activation remains subject to explicit approval.
 - Automated validators cover ecosystem module/workspace contracts and the agent governance defaults; CI is configured to run them. Passing status must be confirmed from GitHub Actions for the latest commit before treating the checks as green.
 - None of these changes has been merged to `main` or deployed to production. Supabase migrations remain unapplied; provider integrations, payments, affiliate tracking, ad serving, live social features, server-side workspace persistence, native store releases and production operations are not active.
+
+## Core commerce and financial ledger — 20 December 2026
+- Added `ecosystem/financial-core-contract.json` as the provider-neutral contract for orders, payment intents, append-only double-entry ledger, separate points/partner-funded cashback, seller settlements and partner commissions.
+- Added integer minor-unit money representation, per-currency balancing, immutable posted entries, reversal-based corrections, idempotency, signed/replay-protected provider webhooks, server-authoritative amounts and no direct client writes.
+- Added shared API endpoints for orders, provider-hosted payment intents, payment webhooks, read-only wallet ledger, reward claims and seller payout approval.
+- Added `docs/CASHUP_CORE_COMMERCE_LEDGER_SPEC.md`, regression test `npm run test:financial-core-contract`, and CI integration.
+- This is a design/API contract and static regression only. It does not create live tables or process money. No provider has been selected or connected; no cash wallet, checkout, refund or payout is active.
+- Live Supabase inspection on 20 December 2026 found 16 applied migrations, 19 public tables with RLS enabled and four active Edge Functions. The live schema has points/ad/mission ledgers and affiliate attribution, but no production money wallet, order/payment-intent ledger or seller-payout system.
+- Six ecosystem migrations exist on the feature branch but are not present in the live migration history. Do not apply them to production without a separately reviewed migration reconciliation and explicit release approval.
+- Current security warnings: leaked-password protection disabled; three authenticated-executable SECURITY DEFINER RPC warnings. Review bodies, grants and ownership checks; do not revoke blindly. No production security setting or schema was changed by this work.
