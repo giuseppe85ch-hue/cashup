@@ -89,8 +89,8 @@ begin
   if position('user_id = v_user' in pg_get_functiondef('public.cashup_claim_verified_mission(text)'::regprocedure)) = 0 then
     raise exception 'Mission claim must be scoped to auth.uid() owner';
   end if;
-  if position('points_awarded', pg_get_functiondef('public.cashup_record_app_visit()'::regprocedure)) = 0
-     or position('App opens alone do not generate points', pg_get_functiondef('public.cashup_record_app_visit()'::regprocedure)) = 0 then
+  if strpos(pg_get_functiondef('public.cashup_record_app_visit()'::regprocedure), 'points_awarded') = 0
+     or strpos(pg_get_functiondef('public.cashup_record_app_visit()'::regprocedure), 'App opens alone do not generate points') = 0 then
     raise exception 'App visit must not award points';
   end if;
 end $$;
