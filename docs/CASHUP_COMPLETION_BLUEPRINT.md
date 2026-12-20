@@ -128,3 +128,8 @@ All work is developed on feature branches and validated by CI. Production remain
 - Live Supabase inspection on 20 December 2026 found 16 applied migrations, 19 public tables with RLS enabled and four active Edge Functions. The live schema has points/ad/mission ledgers and affiliate attribution, but no production money wallet, order/payment-intent ledger or seller-payout system.
 - Six ecosystem migrations exist on the feature branch but are not present in the live migration history. Do not apply them to production without a separately reviewed migration reconciliation and explicit release approval.
 - Current security warnings: leaked-password protection disabled; three authenticated-executable SECURITY DEFINER RPC warnings. Review bodies, grants and ownership checks; do not revoke blindly. No production security setting or schema was changed by this work.
+
+### SECURITY DEFINER RPC review — live read-only inspection
+- Inspected the three flagged live RPC definitions and effective execute privileges. All three deny `anon`, allow `authenticated`, explicitly reject a null `auth.uid()`, bind reads/updates to that caller's own rows, use row locks for one-time reward claims, and pin `search_path` to `pg_catalog, auth, pg_temp`.
+- `cashup_claim_verified_ad_reward` and `cashup_claim_verified_mission` only claim verified, unclaimed rows and insert the corresponding points-ledger entry; `cashup_record_app_visit` caps counted visits and explicitly awards zero points.
+- The Supabase linter warnings remain because these are SECURITY DEFINER functions executable by authenticated users. This is a deliberate privileged RPC pattern but still requires careful ongoing review; no grants were changed and no functions were revoked.
