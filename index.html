@@ -133,6 +133,12 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 </div>
 <p id="auth-status" class="auth-status" aria-live="polite">Controllo dello stato dell'account…</p>
 </div>
+<div class="auth-card" id="account-deletion-card">
+<h2 style="margin-top:0">Elimina account</h2>
+<p class="muted">Puoi richiedere la cancellazione del tuo account CASHUP. L'operazione è irreversibile. Prima di procedere, salva i dati che desideri conservare. I dati eventualmente soggetti a obblighi legali di conservazione e i file conservati separatamente possono richiedere una gestione distinta.</p>
+<div class="actions"><button class="secondary" id="delete-account-btn" type="button">Elimina il mio account</button></div>
+<p id="delete-account-status" class="auth-status" aria-live="polite">Accedi per visualizzare la procedura di cancellazione.</p>
+</div>
 <div class="auth-card" id="notification-settings">
 <h2 style="margin-top:0">Notifiche CASHUP 🔔</h2>
 <p class="muted">Imposta fino a due orari preferiti. Per ora salviamo soltanto le tue preferenze: l'invio delle notifiche non è ancora attivo.</p>
@@ -541,6 +547,39 @@ document.getElementById('signout-btn').addEventListener('click', async () => {
     showStatus(readableError(error));
   } else {
     showStatus('Sei uscito dal tuo account CASHUP.');
+  }
+});
+
+const deleteAccountButton = document.getElementById('delete-account-btn');
+const deleteAccountStatus = document.getElementById('delete-account-status');
+deleteAccountButton.addEventListener('click', async () => {
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  const user = sessionData?.session?.user;
+  if (sessionError || !user) {
+    deleteAccountStatus.textContent = 'Accedi nuovamente per richiedere la cancellazione.';
+    return;
+  }
+  const confirmed = window.confirm('ATTENZIONE: la cancellazione dell’account CASHUP è irreversibile. Vuoi continuare?');
+  if (!confirmed) return;
+  const typed = window.prompt('Per confermare, scrivi ELIMINA.');
+  if (typed !== 'ELIMINA') {
+    deleteAccountStatus.textContent = 'Cancellazione annullata: conferma non valida.';
+    return;
+  }
+  deleteAccountButton.disabled = true;
+  deleteAccountStatus.textContent = 'Richiesta di cancellazione in corso…';
+  try {
+    const { data, error } = await supabase.functions.invoke('cashup-account-delete', {
+      body: { confirm: true, user_id: user.id }
+    });
+    if (error) throw error;
+    if (!data?.ok || data?.deleted !== true) throw new Error('Il server non ha confermato la cancellazione.');
+    await supabase.auth.signOut({ scope: 'local' });
+    deleteAccountStatus.textContent = 'Account cancellato. La sessione locale è stata chiusa.';
+    showStatus('Account CASHUP cancellato.');
+  } catch (error) {
+    deleteAccountStatus.textContent = 'Cancellazione non completata: ' + readableError(error) + '. Se il problema persiste, contatta il supporto.';
+    deleteAccountButton.disabled = false;
   }
 });
 
