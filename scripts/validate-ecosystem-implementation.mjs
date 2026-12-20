@@ -4,6 +4,7 @@ const modules=JSON.parse(fs.readFileSync("ecosystem/modules.json","utf8"));
 const specs=JSON.parse(fs.readFileSync("ecosystem/module-specifications.json","utf8"));
 const api=JSON.parse(fs.readFileSync("ecosystem/api-contracts.json","utf8"));
 const game=fs.readFileSync("games/procedural-catalog.js","utf8");
+const gamePolicy=JSON.parse(fs.readFileSync("games/catalog-policy.json","utf8"));
 const workspace=fs.readFileSync("ecosystem/workspace.html","utf8");
 const index=fs.readFileSync("ecosystem/index.html","utf8");
 const recordsMigration=fs.readFileSync("supabase/migrations/20261215060000_cashup_unified_module_records.sql","utf8");
@@ -13,7 +14,10 @@ assert.equal(api.domainModels.length,76,"every module must have an API data cont
 assert.equal(specs.modules.reduce((n,m)=>n+m.workspaces.length,0),380,"five workspaces per module");
 assert.equal(new Set(modules.modules.map(m=>m.id)).size,76,"module IDs must be unique");
 assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,76,"domain model IDs must be unique");
-assert.match(game,/10_000_000/,"game catalogue must expose ten million entries");
+assert.match(game,/10_000_000/,"separate procedural variant index must expose ten million variants");
+assert.equal(gamePolicy.mainCatalog.targetFullGames,2_000_000,"approved main catalogue target must be two million complete games");
+assert.equal(gamePolicy.mainCatalog.countIncludesMiniGames,false,"mini-games must remain excluded from the main catalogue target");
+assert.equal(gamePolicy.miniGames.maximum,20_000,"mini-game cap must remain a separate twenty-thousand section");
 assert.match(game,/module\.exports/,"game catalogue must export its paging API");
 assert.match(workspace,/localStorage/,"workspace must support local draft persistence");
 assert.match(workspace,/createClient\(/,"workspace must initialize the shared Supabase client");
@@ -25,4 +29,4 @@ assert.match(recordsMigration,/enable row level security/i,"module records must 
 assert.match(recordsMigration,/owner_user_id=auth\.uid\(\)/,"module record policies must enforce owner identity");
 assert.match(workspace,/exportRecords/,"workspace must support data export");
 assert.match(index,/workspace\.html\?module=/,"module directory must link to the interactive workspace");
-console.log("PASS: 76 modules, 380 workspaces, 76 domain contracts, local/cloud owner-scoped workspace, RLS migration and ten-million catalogue.");
+console.log("PASS: 76 modules, 380 workspaces, 76 domain contracts, owner-scoped workspace, RLS migration, 2M complete-game target and separate 10M procedural variant index.");
