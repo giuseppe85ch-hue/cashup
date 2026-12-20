@@ -12,7 +12,9 @@
     "build:android:store": "eas build --platform android --profile production",
     "postinstall": "node scripts/patch-expo-cli-tar-v8.cjs",
     "test:game-catalog": "node scripts/test-procedural-game-catalog.cjs",
-    "test:arcade-expansion": "node --check games/arcade-expansion.js && node scripts/test-arcade-expansion.cjs"
+    "test:arcade-expansion": "node --check games/arcade-expansion.js && node scripts/test-arcade-expansion.cjs",
+    "game:scaffold": "node scripts/new-game-package.mjs",
+    "test:game-factory": "node --check scripts/new-game-package.mjs && node scripts/test-game-package-factory.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
