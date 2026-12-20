@@ -43,7 +43,8 @@
     "test:shared-commerce-contract": "node scripts/test-shared-commerce-contract.cjs",
     "test:globalization": "node scripts/test-globalization.cjs",
     "test:ecosystem-hub": "node scripts/test-ecosystem-hub.cjs",
-    "test:notification-preferences": "node scripts/test-notification-preferences.cjs"
+    "test:notification-preferences": "node scripts/test-notification-preferences.cjs",
+    "test:ecosystem-search": "node scripts/test-ecosystem-search.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
