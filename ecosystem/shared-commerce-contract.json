@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "CASHUP",
+  "status": "shared-commerce-contract-not-live",
+  "purpose": "Shared logical contract connecting Market, Luxury, Seller, Deals, Auctions and Partner Revenue. Design only; no live API, sync, payments, publishing or verification.",
+  "identifiers": {
+    "id": "UUID generated server-side",
+    "ownerId": "Authenticated Supabase user UUID, server-derived",
+    "sellerId": "Verified seller record UUID",
+    "listingId": "Server-created listing UUID",
+    "offerId": "Server-created offer UUID",
+    "currency": "ISO 4217 uppercase code",
+    "money": "Integer minor units only"
+  },
+  "entities": [
+    {
+      "id": "seller",
+      "module": "seller",
+      "primaryKey": "id",
+      "fields": [
+        "owner_id",
+        "legal_status",
+        "display_name",
+        "country_code",
+        "verification_status",
+        "payout_eligibility",
+        "created_at",
+        "updated_at"
+      ],
+      "states": [
+        "draft",
+        "submitted",
+        "under_review",
+        "verified",
+        "rejected",
+        "suspended"
+      ],
+      "rules": [
+        "owner_id is assigned from authenticated identity, never client input",
+        "KYC/KYB and payout checks are server-side; local Seller Desk checklist is not verification",
+        "seller cannot publish until verified and approved"
+      ]
+    },
+    {
+      "id": "listing",
+      "module": "market",
+      "primaryKey": "id",
+      "fields": [
+        "seller_id",
+        "title",
+        "description",
+        "category_id",
+        "condition",
+        "currency",
+        "price_minor",
+        "quantity",
+        "fulfilment_policy_id",
+        "return_policy_id",
+        "status",
+        "visibility"
+      ],
+      "states": [
+        "draft",
+        "review",
+        "published",
+        "paused",
+        "sold_out",
+        "archived",
+        "rejected"
+      ],
+      "rules": [
+        "seller_id must reference verified seller",
+        "price and inventory are validated server-side",
+        "only approved listings from verified sellers can be public",
+        "product rights, safety and prohibited-goods checks precede publication"
+      ]
+    },
+    {
+      "id": "luxury_item",
+      "module": "luxury",
+      "primaryKey": "listing_id",
+      "fields": [
+        "brand",
+        "model_reference",
+        "condition",
+        "provenance_reference",
+        "authenticity_review_status",
+        "insurance_value_minor"
+      ],
+      "states": [
+        "draft",
+        "review",
+        "approved",
+        "rejected",
+        "published",
+        "archived"
+      ],
+      "rules": [
+        "luxury items reuse listing identity and seller ownership",
+        "provenance and authenticity claims are not treated as verified without evidence review",
+        "high-value orders require enhanced fraud and dispute controls"
+      ]
+    },
+    {
+      "id": "deal",
+      "module": "deals",
+      "primaryKey": "id",
+      "fields": [
+        "merchant_seller_id",
+        "listing_id",
+        "offer_type",
+        "discount_basis_points",
+        "coupon_reference",
+        "starts_at",
+        "ends_at",
+        "usage_limit",
+        "terms_version",
+        "status"
+      ],
+      "states": [
+        "draft",
+        "review",
+        "approved",
+        "scheduled",
+        "active",
+        "paused",
+        "expired",
+        "rejected"
+      ],
+      "rules": [
+        "offer must reference a verified merchant or approved affiliate contract",
+        "discount and availability are validated against authoritative catalogue data",
+        "client-side coupon validation never proves redemption"
+      ]
+    },
+    {
+      "id": "partner_funding",
+      "module": "partner-revenue",
+      "primaryKey": "id",
+      "fields": [
+        "partner_id",
+        "deal_id",
+        "funding_amount_minor",
+        "currency",
+        "contract_reference",
+        "funding_status",
+        "reconciled_amount_minor"
+      ],
+      "states": [
+        "proposed",
+        "contract_pending",
+        "funding_pending",
+        "funded",
+        "reconciled",
+        "released",
+        "reversed"
+      ],
+      "rules": [
+        "cashback is unavailable until partner funding is documented and reconciled",
+        "CASHUP operating funds must not subsidize partner cashback",
+        "funding is immutable after reconciliation; corrections are auditable"
+      ]
+    },
+    {
+      "id": "auction",
+      "module": "market",
+      "primaryKey": "id",
+      "fields": [
+        "listing_id",
+        "seller_id",
+        "starts_at",
+        "ends_at",
+        "opening_price_minor",
+        "reserve_price_minor",
+        "minimum_increment_minor",
+        "buy_now_price_minor",
+        "currency",
+        "status",
+        "winning_bid_id"
+      ],
+      "states": [
+        "draft",
+        "scheduled",
+        "open",
+        "ended",
+        "awaiting_payment",
+        "settled",
+        "cancelled",
+        "disputed"
+      ],
+      "rules": [
+        "auction clock and bid ordering are server-authoritative",
+        "bids require authenticated eligible bidder and atomic concurrency-safe acceptance",
+        "seller cannot bid on own auction; bid edits and deletions are prohibited",
+        "reserve and buy-now rules are immutable once auction opens",
+        "winner does not equal paid order until verified settlement"
+      ]
+    },
+    {
+      "id": "order",
+      "module": "financial-core",
+      "primaryKey": "id",
+      "fields": [
+        "buyer_id",
+        "seller_id",
+        "listing_id",
+        "deal_id",
+        "quantity",
+        "unit_price_minor",
+        "tax_minor",
+        "shipping_minor",
+        "total_minor",
+        "currency",
+        "idempotency_key",
+        "status"
+      ],
+      "states": [
+        "draft",
+        "awaiting_payment",
+        "paid",
+        "fulfilment_pending",
+        "fulfilled",
+        "cancelled",
+        "refund_pending",
+        "partially_refunded",
+        "refunded",
+        "disputed"
+      ],
+      "rules": [
+        "order totals are computed server-side and immutable after payment authorization",
+        "one idempotency key cannot be reused with changed payload",
+        "fulfilment requires verified settlement, not client redirect"
+      ]
+    },
+    {
+      "id": "commission",
+      "module": "partner-revenue",
+      "primaryKey": "id",
+      "fields": [
+        "order_id",
+        "beneficiary_id",
+        "basis_minor",
+        "rate_basis_points",
+        "amount_minor",
+        "currency",
+        "contract_version",
+        "status"
+      ],
+      "states": [
+        "tracked",
+        "pending_validation",
+        "approved",
+        "invoiced",
+        "paid",
+        "reversed",
+        "rejected"
+      ],
+      "rules": [
+        "commission basis and rate are snapshotted from approved contract",
+        "clicks and local drafts are not earned revenue",
+        "commission is reconciled against provider and merchant statements"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "seller",
+      "to": "listing",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "listing",
+      "to": "luxury_item",
+      "cardinality": "one-to-zero-or-one"
+    },
+    {
+      "from": "listing",
+      "to": "deal",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "deal",
+      "to": "partner_funding",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "listing",
+      "to": "auction",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "listing",
+      "to": "order",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "order",
+      "to": "commission",
+      "cardinality": "one-to-many"
+    }
+  ],
+  "api": {
+    "status": "proposed-not-deployed",
+    "endpoints": [
+      [
+        "POST",
+        "/api/v1/sellers",
+        "Create private seller application"
+      ],
+      [
+        "GET",
+        "/api/v1/sellers/me",
+        "Read own seller status"
+      ],
+      [
+        "POST",
+        "/api/v1/listings",
+        "Create owner-scoped listing draft"
+      ],
+      [
+        "GET",
+        "/api/v1/listings",
+        "Read approved public listings"
+      ],
+      [
+        "PATCH",
+        "/api/v1/listings/{id}",
+        "Update owned draft; publishing requires review"
+      ],
+      [
+        "POST",
+        "/api/v1/deals",
+        "Create deal draft tied to verified merchant"
+      ],
+      [
+        "POST",
+        "/api/v1/auctions",
+        "Create auction draft"
+      ],
+      [
+        "POST",
+        "/api/v1/auctions/{id}/bids",
+        "Atomic server-side bid acceptance"
+      ],
+      [
+        "POST",
+        "/api/v1/orders",
+        "Create server-priced idempotent order"
+      ],
+      [
+        "POST",
+        "/api/v1/partner-funding/{id}/reconcile",
+        "Operator-controlled funding reconciliation"
+      ]
+    ],
+    "security": [
+      "JWT signature, issuer, audience and expiry verified server-side",
+      "RLS owner-scoped access; public read only for approved published records",
+      "Service-role secrets never exposed to clients",
+      "Rate limits and abuse detection on seller applications, coupon attempts and bids",
+      "Append-only audit events for approvals, money and state transitions"
+    ]
+  },
+  "frontendBoundaries": {
+    "sellerDesk": "Local preparation only; no KYC/KYB",
+    "commerceDesk": "Local product and auction drafts only; no live bids",
+    "dealsDesk": "Local offer drafts only; no coupon redemption or cashback",
+    "luxuryDesk": "Local premium catalogue drafts only; no authenticity certification",
+    "partnerRevenueDesk": "Local opportunity estimates only; no provider attribution or recognized revenue"
+  },
+  "launchGates": [
+    "Legal and tax model approved per launch jurisdiction",
+    "Seller identity and business verification provider selected and tested",
+    "Product/category policy and prohibited goods review operational",
+    "Payment provider and webhook signatures tested in sandbox",
+    "Order, refund, dispute, commission and seller settlement integration tested",
+    "Partner contracts and funding reconciliation proven",
+    "Security, privacy, accessibility and load tests passed",
+    "Explicit founder approval before production activation"
+  ]
+}
