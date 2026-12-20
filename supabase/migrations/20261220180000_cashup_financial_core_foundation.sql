@@ -125,7 +125,7 @@ as $$
 begin
   raise exception 'Financial ledger records are append-only; create a reversal instead';
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_reject_mutation() from public, anon, authenticated;
 
 
@@ -156,7 +156,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_validate_payment_intent() from public, anon, authenticated;
 
 drop trigger if exists cashup_financial_payment_intent_order_guard on public.cashup_financial_payment_intents;
@@ -193,7 +193,7 @@ begin
   new.updated_at := now();
   return new;
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_guard_order_update() from public, anon, authenticated;
 
 drop trigger if exists cashup_financial_order_update_guard on public.cashup_financial_orders;
@@ -223,7 +223,7 @@ begin
   new.updated_at := now();
   return new;
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_guard_payment_intent_update() from public, anon, authenticated;
 
 drop trigger if exists cashup_financial_payment_intent_update_guard on public.cashup_financial_payment_intents;
@@ -256,7 +256,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_validate_journal_wallet() from public, anon, authenticated;
 
 drop trigger if exists cashup_financial_journal_wallet_guard on public.cashup_financial_journals;
@@ -289,7 +289,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_guard_journal_update() from public, anon, authenticated;
 
 drop trigger if exists cashup_financial_journal_update_guard on public.cashup_financial_journals;
@@ -320,7 +320,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_assert_balanced_journal() from public, anon, authenticated;
 
 create or replace function public.cashup_financial_check_entry_owner_currency()
@@ -341,7 +341,7 @@ begin
   if v_status <> 'pending' then raise exception 'Entries may only be added to pending journals'; end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_check_entry_owner_currency() from public, anon, authenticated;
 
 drop trigger if exists cashup_financial_entry_owner_currency on public.cashup_financial_entries;
