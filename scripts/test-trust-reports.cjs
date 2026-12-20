@@ -1,0 +1,13 @@
+const fs=require("node:fs"),assert=require("node:assert/strict");
+const migration=fs.readFileSync("supabase/migrations/20261220210000_cashup_trust_reports.sql","utf8");
+const page=fs.readFileSync("ecosystem/report.html","utf8");
+const desk=fs.readFileSync("ecosystem/support-trust-desk.html","utf8");
+for(const token of ["enable row level security","Users read own trust reports","reporter_user_id = (select auth.uid())","pg_advisory_xact_lock","interval '1 hour'","Hourly report limit reached","revoke all on public.cashup_trust_reports from public, anon, authenticated","grant execute on function public.cashup_submit_trust_report"])assert.ok(migration.toLowerCase().includes(token.toLowerCase()),"migration missing "+token);
+for(const token of ["cashup_submit_trust_report","cashup_trust_reports","getSession()","reportForm","maxlength=\"2000\"","disabled=!user","non inserire dati personali"])assert.ok(page.toLowerCase().includes(token.toLowerCase()),"report page missing "+token);
+assert.ok(desk.includes('href="/ecosystem/report.html"'),"trust desk must link to authenticated reporting");
+const start=page.indexOf('<script type="module">'),end=page.indexOf("</script>",start);
+assert.ok(start>=0&&end>start,"module script missing");
+const source=page.slice(start+'<script type="module">'.length,end).split("\n").slice(1).join("\n");
+new Function(source);
+assert.ok(migration.includes("on delete set null"),"report history must survive account deletion");
+console.log("CASHUP Trust Reports: PASS — migration guards, owner-only read, hourly cap, auth-gated form, safe limits and syntax.");
