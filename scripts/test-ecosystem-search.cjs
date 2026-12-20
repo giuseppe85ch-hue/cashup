@@ -5,7 +5,7 @@ const hub=fs.readFileSync("ecosystem/index.html","utf8");
 const start=page.indexOf('<script type="module">');
 const end=page.indexOf("</script>",start);
 assert.ok(start>=0&&end>start,"global search module script must exist");
-const moduleSource=page.slice(start+'<script type="module">'.length,end).split("\n").slice(1).join("\n");
+const moduleSource=page.slice(start+'<script type="module">'.length,end).split("\n").slice(2).join("\n");
 new Function(moduleSource);
 for(const token of ['cashup_workspace_','cashup_module_records','eq("owner_user_id",activeUser.id)','limit(1000)','origin:"locale"','origin:"cloud"'])assert.ok(page.includes(token),"missing search behavior: "+token);
 assert.ok(page.includes("initialize().catch"),"search initialization errors must be shown");
