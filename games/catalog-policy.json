@@ -2,12 +2,12 @@
   "schemaVersion": 3,
   "catalogName": "CASHUP Main Games",
   "mainCatalog": {
-    "targetFullGames": 60000000,
+    "targetFullGames": 2000000,
     "countIncludesMiniGames": false,
     "unit": "distinct complete game products",
     "qualityStandard": "A title counts only after its own implemented gameplay loop, controls, progression, content, original or licensed assets, audio, save state, accessibility, multiplayer/security where applicable, device QA and release approval are complete.",
     "generationPolicy": "Procedural seeds, reskins, difficulty changes, map rotations, rule presets and cosmetic variations never count as separate complete games.",
-    "currentStatus": "target-and-expanded-taxonomy-defined; not 60 million completed playable titles",
+    "currentStatus": "2-million-main-game-target-defined; current catalog contains concepts and playable prototypes, not 2 million completed games",
     "launchReleasePolicy": "Release only individually tested titles; never represent concepts or generated variants as playable games."
   },
   "miniGames": {
