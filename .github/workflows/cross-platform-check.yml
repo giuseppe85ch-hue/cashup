@@ -63,6 +63,8 @@ jobs:
         run: npm run test:shared-commerce-contract
       - name: Test CASHUP globalization and currency display
         run: npm run test:globalization
+      - name: Test account notification preference sync
+        run: npm run test:notification-preferences
       - name: Test CASHUP Everyday Studio
         run: npm run test:everyday-studio
       - name: Test CASHUP Creator and Office Studio
