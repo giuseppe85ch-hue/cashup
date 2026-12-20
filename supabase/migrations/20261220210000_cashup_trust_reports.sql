@@ -2,7 +2,7 @@
 -- Staff review remains service-role-only until a separately audited operator-role system exists.
 create table if not exists public.cashup_trust_reports (
   id uuid primary key default gen_random_uuid(),
-  reporter_user_id uuid not null references auth.users(id) on delete set null,
+  reporter_user_id uuid references auth.users(id) on delete set null,
   category text not null check (category in ('abuse','harassment','fraud','scam','spam','unsafe_content','impersonation','privacy','security','accessibility','other')),
   module_key text not null check (module_key ~ '^[a-z0-9][a-z0-9-]{0,63}$'),
   target_reference text check (target_reference is null or length(target_reference) <= 100),
