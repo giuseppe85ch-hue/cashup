@@ -77,6 +77,8 @@ jobs:
         run: npm run test:partner-revenue
       - name: Test CASHUP Support and Trust Desk
         run: npm run test:support-trust
+      - name: Test authenticated trust report intake
+        run: npm run test:trust-reports
       - name: Test CASHUP Travel and Local Desk
         run: npm run test:travel-local
       - name: Test CASHUP Motor and Mobility Desk
@@ -218,3 +220,31 @@ jobs:
         run: |
           createdb --host localhost --username postgres cashup_financial_test
           psql --host localhost --username postgres --dbname cashup_financial_test --set ON_ERROR_STOP=1 --file supabase/tests/financial_core_postgres_test.sql
+
+  trust-reports-postgres-test:
+    name: PostgreSQL trust report security tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply trust report migration and verify access controls
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_trust_reports_test
+          psql --host localhost --username postgres --dbname cashup_trust_reports_test --set ON_ERROR_STOP=1 --file supabase/tests/trust_reports_security_test.sql
