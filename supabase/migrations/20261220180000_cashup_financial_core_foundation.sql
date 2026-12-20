@@ -128,6 +128,64 @@ end;
 $;
 revoke all on function public.cashup_financial_reject_mutation() from public, anon, authenticated;
 
+
+-- Validate a journal at the exact moment it is posted.
+create or replace function public.cashup_financial_assert_balanced_journal()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+declare
+  v_count bigint;
+  v_currency_count bigint;
+  v_debits numeric;
+  v_credits numeric;
+begin
+  if new.status <> 'posted' or old.status = 'posted' then return new; end if;
+  select count(*), count(distinct e.currency),
+         coalesce(sum(e.amount_minor) filter (where e.entry_side = 'debit'),0),
+         coalesce(sum(e.amount_minor) filter (where e.entry_side = 'credit'),0)
+    into v_count, v_currency_count, v_debits, v_credits
+  from public.cashup_financial_entries e where e.journal_id = new.id;
+  if v_count < 2 or v_currency_count <> 1 or v_debits <> v_credits then
+    raise exception 'Journal % cannot be posted: entries must balance in one currency', new.id;
+  end if;
+  return new;
+end;
+$;
+revoke all on function public.cashup_financial_assert_balanced_journal() from public, anon, authenticated;
+
+create or replace function public.cashup_financial_check_entry_owner_currency()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+declare
+  v_owner uuid;
+  v_currency char(3);
+  v_status text;
+begin
+  select j.owner_user_id, j.currency, j.status into v_owner, v_currency, v_status
+  from public.cashup_financial_journals j where j.id = new.journal_id for update;
+  if not found or v_owner <> new.owner_user_id or v_currency <> new.currency then
+    raise exception 'Ledger entry owner and currency must match its journal';
+  end if;
+  if v_status <> 'pending' then raise exception 'Entries may only be added to pending journals'; end if;
+  return new;
+end;
+$;
+revoke all on function public.cashup_financial_check_entry_owner_currency() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_entry_owner_currency on public.cashup_financial_entries;
+create trigger cashup_financial_entry_owner_currency
+before insert on public.cashup_financial_entries
+for each row execute function public.cashup_financial_check_entry_owner_currency();
+
+drop trigger if exists cashup_financial_journal_balance_check on public.cashup_financial_journals;
+create trigger cashup_financial_journal_balance_check
+before update of status on public.cashup_financial_journals
+for each row execute function public.cashup_financial_assert_balanced_journal();
+
 drop trigger if exists cashup_financial_entries_no_update on public.cashup_financial_entries;
 create trigger cashup_financial_entries_no_update
 before update or delete on public.cashup_financial_entries
