@@ -66,6 +66,41 @@
       "method": "GET",
       "path": "/search",
       "purpose": "Search public, visible records across allowed domains."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "purpose": "Create an order from server-validated catalogue, seller, price, tax and shipping data; idempotency required."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/{orderId}",
+      "purpose": "Read order state for the owner or authorized seller."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payment-intents",
+      "purpose": "Create a provider-hosted payment intent bound to one immutable order amount and currency; idempotency required."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/payments/{provider}",
+      "purpose": "Provider-signature authenticated callback with replay protection and unique provider event ID."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/ledger",
+      "purpose": "Read-only owner-scoped ledger and derived balance; no client writes."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rewards/{rewardId}/claims",
+      "purpose": "Idempotent one-time claim after server-side eligibility, anti-fraud and partner-funding checks."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller-payouts/{payoutId}/approve",
+      "purpose": "Step-up authenticated operator approval after settlement reconciliation and compliance checks."
     }
   ],
   "moduleRecordModel": [
@@ -11237,5 +11272,6 @@
       "authorization": "owner-scoped; public reads only when visibility=public and status=active",
       "audit": true
     }
-  ]
+  ],
+  "financialCoreContract": "financial-core-contract.json"
 }
