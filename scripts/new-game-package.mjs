@@ -26,7 +26,7 @@ const pkg={
   counting:{countsTowardTwoMillion:false,reason:"A game is counted only after its individual gameplay, content, assets, accessibility, security, device QA and release approval are complete."}
 };
 fs.mkdirSync(path.join(target,"src"),{recursive:true});
-fs.writeFileSync(path.join(target,"game.json"),JSON.stringify(pkg,null,2)+"\\n");
-fs.writeFileSync(path.join(target,"README.md"),"# "+title+"\\n\\nCASHUP original game package.\\n\\n- Family: `"+family.id+"`\\n- Category: `"+family.category+"`\\n- Status: design only; not playable or counted.\\n\\n## Acceptance gates\\n\\nComplete every gate in `game.json` before release. Do not mark the game playable or count it toward the 2,000,000 target until it passes individual QA and release approval.\\n");
-fs.writeFileSync(path.join(target,"src","index.js"),'export function createGame() {\\n  throw new Error("Game implementation pending: complete the approved design and gameplay loop.");\\n}\\n');
+fs.writeFileSync(path.join(target,"game.json"),JSON.stringify(pkg,null,2)+"\n");
+fs.writeFileSync(path.join(target,"README.md"),"# "+title+"\n\nCASHUP original game package.\n\n- Family: `"+family.id+"`\n- Category: `"+family.category+"`\n- Status: design only; not playable or counted.\n\n## Acceptance gates\n\nComplete every gate in `game.json` before release. Do not mark the game playable or count it toward the 2,000,000 target until it passes individual QA and release approval.\n");
+fs.writeFileSync(path.join(target,"src","index.js"),'export function createGame() {\n  throw new Error("Game implementation pending: complete the approved design and gameplay loop.");\n}\n');
 console.log(JSON.stringify({created:path.relative(root,target),id:gameId,family:family.id,category:family.category,status:"design",countsTowardTwoMillion:false},null,2));
