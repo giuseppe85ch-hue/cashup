@@ -45,6 +45,8 @@ jobs:
         run: npm run test:arcade-expansion
       - name: Validate expanded full-game taxonomy and separate mini-game cap
         run: node scripts/validate-game-catalog-policy.cjs
+      - name: Test internal game package factory
+        run: npm run test:game-factory
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Validate ecosystem implementation contracts and workspaces
@@ -61,6 +63,7 @@ jobs:
           node --check games/arcade.js
           node --check games/extra-arcade.js
           node --check games/arcade-expansion.js
+          node --check scripts/new-game-package.mjs
           node --check games/catalog-browser.js
           node --input-type=module --check < games/cloud-progress.js
       - name: Verify deployed CASHUP website and manifest
