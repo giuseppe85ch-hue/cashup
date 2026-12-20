@@ -71,6 +71,12 @@ jobs:
         run: npm run test:jobs-opportunities
       - name: Test CASHUP Social and Community Desk
         run: npm run test:social-community
+      - name: Test CASHUP Sports and Performance Desk
+        run: npm run test:sports-performance
+      - name: Test CASHUP Fishing and Outdoor Desk
+        run: npm run test:fishing-outdoor
+      - name: Test CASHUP Kids and Family Desk
+        run: npm run test:kids-family
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
