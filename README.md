@@ -78,6 +78,13 @@ The consolidated product portfolio, commercial priorities, international market 
 
 These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
 
+## Commerce and Business Desk (20 December 2026)
+
+- Added `ecosystem/commerce-desk.html`, linked from the ecosystem hub, as a unified workspace for product listings, seller/store profiles, auction drafts, partner offers and service/quote requests.
+- Supports local draft creation, editing, deletion, status labels, basic validation, counts and JSON export. Browser-local only; no server synchronization, public listing, seller verification, checkout, payment, live auction, partner connection or cashback activation.
+- Added `npm run test:commerce-desk` and a cross-platform CI step to check required flows, local persistence, export and safety disclosures.
+- This is a working internal preparation tool, not a live marketplace or revenue integration.
+
 ## Global ecosystem foundation (15 December 2026)
 
 The development branch now includes an additive Supabase migration foundation for the global ecosystem: module registry, locale/translation metadata, partner offers and ad campaign records, missions and participation, referrals, social profiles/follows/posts/reports, seller stores, marketplace listings/orders/auction bids, events/registrations, notifications, content catalogue and feature flags. A separate seed migration defines the CASHUP area registry and initial locale metadata. Row-level security is enabled on every new table; public catalogue reads are limited to explicitly active/published records, and client-controlled mission/event records cannot self-verify or self-award. These SQL migrations are committed but **not applied to the live Supabase project**, and are not yet wired to every UI module or external provider. No payment, payout, ad network, partner contract, locale rollout, or paid service has been activated.
