@@ -135,7 +135,7 @@ create or replace function public.cashup_financial_validate_payment_intent()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 declare
   v_owner uuid;
   v_amount bigint;
@@ -170,7 +170,7 @@ create or replace function public.cashup_financial_guard_order_update()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 begin
   if (new.owner_user_id, new.seller_user_id, new.amount_minor, new.currency, new.idempotency_key)
      is distinct from
@@ -205,7 +205,7 @@ create or replace function public.cashup_financial_guard_payment_intent_update()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 begin
   if (new.order_id, new.owner_user_id, new.provider, new.amount_minor, new.currency, new.idempotency_key)
      is distinct from
@@ -237,7 +237,7 @@ create or replace function public.cashup_financial_validate_journal_wallet()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 declare
   v_owner uuid;
   v_currency char(3);
@@ -268,7 +268,7 @@ create or replace function public.cashup_financial_guard_journal_update()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 begin
   if (new.wallet_account_id, new.owner_user_id, new.currency, new.source_type, new.source_id, new.idempotency_key)
      is distinct from
@@ -302,7 +302,7 @@ create or replace function public.cashup_financial_assert_balanced_journal()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 declare
   v_count bigint;
   v_currency_count bigint;
@@ -327,7 +327,7 @@ create or replace function public.cashup_financial_check_entry_owner_currency()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, public
-as $
+as $$
 declare
   v_owner uuid;
   v_currency char(3);
