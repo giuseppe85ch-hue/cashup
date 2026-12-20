@@ -16,7 +16,8 @@
     "game:scaffold": "node scripts/new-game-package.mjs",
     "test:game-factory": "node --check scripts/new-game-package.mjs && node scripts/test-game-package-factory.cjs",
     "test:ecosystem": "node scripts/test-ecosystem-catalog.cjs",
-    "test:ad-webhook": "node scripts/test-ad-reward-webhook.cjs"
+    "test:ad-webhook": "node scripts/test-ad-reward-webhook.cjs",
+    "test:native-steps": "node scripts/test-native-step-diagnostics.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
