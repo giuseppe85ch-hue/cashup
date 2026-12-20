@@ -128,3 +128,40 @@ Do not compare headline commission percentages alone. Compare expected net contr
 
 ## I. Approval boundary
 This plan does not create accounts, accept network terms, submit applications, integrate SDKs, activate tracking, publish advertising, issue invoices, promise user rewards, send new outreach, spend money or sign contracts. Each consequential action requires its own approval. CASHUP's existing constraint against paid external game development remains unchanged.
+
+
+## J. Additional candidates from the expanded market scan (20 Dec 2026)
+
+These are research candidates, not approved integrations or confirmed publisher acceptance. Use official documentation and direct commercial confirmation before any application.
+
+### Additional app advertising demand / mediation
+- **InMobi** — international mobile advertising demand and mediation; worth checking for Japan, South Korea, India, Southeast Asia and Middle East coverage. Official partner list: https://admob.google.com/home/bidding/bidding-partners/ . Validate app approval, country-level fill, SDK/adapter requirements and payment terms.
+- **Moloco** — machine-learning advertising demand that can be accessed through supported mediation stacks. Validate publisher onboarding and the precise product/SDK fit; do not assume direct SDK eligibility.
+- **Liftoff Monetize** — app monetization demand with rewarded and interstitial video inventory; check supported mediation adapters, store availability and app review.
+- **Mintegral** — global app/game advertising demand and bidding integrations; review traffic quality, data processing, country coverage and SDK footprint.
+- **Pangle** — mobile advertising formats and regional demand; eligibility and supported formats vary by market, so check exact geography and store rules.
+- **Meta Audience Network** — additional bidding demand for eligible apps; eligibility and app distribution requirements can be restrictive. Confirm current publisher policy before implementation.
+- **Start.io** — another mobile app demand candidate; verify app compatibility, ad quality, privacy disclosures and payout terms.
+- **Mondiad** — potential Android-only app demand candidate; not a core cross-platform choice until iOS support and format suitability are confirmed.
+- **Elo** — contextual native ad concept for conversational AI interfaces; potentially relevant to CASHUP AI tools, but requires careful privacy and contextual data minimisation review. Never transmit private chat content to ad targeting.
+
+Google's current bidding partner directory is a useful starting point for verifying supported demand integrations: https://admob.google.com/home/bidding/bidding-partners/ . Third-party network roundups are leads only, not proof of acceptance or earnings.
+
+### Additional affiliate networks for Italy / Europe / mobile
+- **TradeDoubler** — European performance marketing network with retail, travel and services campaigns; evaluate Italy coverage and mobile app channel acceptance.
+- **Webgains** — retail and lifestyle affiliate network with country-specific advertiser programmes; evaluate app and WebView traffic permissions.
+- **Kwanko** — CPA/CPL/CPI/CPS campaigns and mobile acquisition possibilities; check minimum payout, country coverage, app attribution and permitted traffic sources.
+- **TradeTracker** — country-specific campaigns in retail, travel and services; each advertiser approval and channel policy must be checked.
+- **Adtraction** — European affiliate network with strong Nordic footprint and expanding regional coverage; check Italian advertiser availability and payment threshold.
+- **Rakuten Advertising** — international retail and travel affiliate opportunity; confirm publisher requirements and regional availability.
+- **Partnerize** — enterprise partnership marketing platform; potentially useful for larger direct brand relationships, but likely more suitable after CASHUP has measurable traffic and a commercial track record.
+
+### Prioritisation for CASHUP
+1. Keep the existing no-fixed-fee direct affiliate leads (AirOva, PlanJapan, Saily) in the first validation group, subject to eligibility and tax/invoice requirements.
+2. Apply to one broad affiliate network at a time after the public CASHUP property and publisher factsheet are ready; compare Awin, CJ, impact.com, Admitad and TradeDoubler first.
+3. For app advertising, avoid integrating a long list of SDKs. First establish store-ready apps, consent/privacy implementation, ad placement inventory and a working measurement baseline; then evaluate AdMob mediation with a small number of bidding partners.
+4. For games, test rewarded video only at natural breaks and never reward ad clicks. For AI/chat tools, do not send conversation content to advertising providers; contextual placements must use minimal, non-sensitive signals.
+5. For the web/PWA, test only formats permitted by each network and avoid intrusive push, pop-under and forced redirect formats.
+
+### Source quality note
+The candidate list combines official network partner directories and product pages with current industry comparison articles. Official partner and policy documentation takes precedence. Industry articles are useful for discovering candidates, but claims about rankings, payouts, minimums or performance must be independently checked with the network.
