@@ -51,6 +51,8 @@ jobs:
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
         run: npm run test:ecosystem
+      - name: Test ecosystem hub routing and specialist desks
+        run: npm run test:ecosystem-hub
       - name: Test CASHUP Commerce and Business Desk
         run: npm run test:commerce-desk
       - name: Test CASHUP Seller Desk
