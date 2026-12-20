@@ -2,6 +2,7 @@ const fs=require("node:fs");
 const assert=require("node:assert/strict");
 const page=fs.readFileSync("ecosystem/search.html","utf8");
 const hub=fs.readFileSync("ecosystem/index.html","utf8");
+const workspace=fs.readFileSync("ecosystem/workspace.html","utf8");
 const start=page.indexOf('<script type="module">');
 const end=page.indexOf("</script>",start);
 assert.ok(start>=0&&end>start,"global search module script must exist");
@@ -13,4 +14,5 @@ assert.ok(page.includes("encodeURIComponent(r.module_key)"),"workspace destinati
 assert.ok(page.includes("esc(r.title)")&&page.includes("esc(r.description.slice(0,500))"),"record content must be escaped before rendering");
 assert.ok(page.includes('const k=r.module_key+":"+r.id'),"cloud/local duplicates must be deduplicated");
 assert.ok(hub.includes('href="/ecosystem/search.html"'),"ecosystem hub must link to global search");
+assert.ok(workspace.includes('href="/ecosystem/search.html"'),"every workspace must link to global search");
 console.log("CASHUP global search: PASS — script syntax, owner-scoped cloud query, local fallback, safe rendering, deduplication and hub navigation.");
