@@ -275,8 +275,8 @@ begin
      (old.wallet_account_id, old.owner_user_id, old.currency, old.source_type, old.source_id, old.idempotency_key) then
     raise exception 'Journal identity is immutable';
   end if;
-  if old.status = 'posted' and new.status <> 'reversed' then
-    raise exception 'Posted journals cannot be changed; use a reversal';
+  if old.status = 'posted' then
+    raise exception 'Posted journals are immutable; create a separate reversal journal';
   end if;
   if old.status = 'reversed' and new.status <> old.status then
     raise exception 'Reversed journals are terminal';
