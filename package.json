@@ -26,7 +26,9 @@
     "test:partner-revenue": "node scripts/test-partner-revenue-desk.cjs",
     "test:support-trust": "node scripts/test-support-trust-desk.cjs",
     "test:travel-local": "node scripts/test-travel-local-desk.cjs",
-    "test:motor-mobility": "node scripts/test-motor-mobility-desk.cjs"
+    "test:motor-mobility": "node scripts/test-motor-mobility-desk.cjs",
+    "test:jobs-opportunities": "node scripts/test-jobs-opportunities-desk.cjs",
+    "test:social-community": "node scripts/test-social-community-desk.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
