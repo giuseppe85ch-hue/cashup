@@ -23,7 +23,8 @@
     "test:everyday-studio": "node scripts/test-everyday-studio.cjs",
     "test:creator-office-studio": "node scripts/test-creator-office-studio.cjs",
     "test:operations-control": "node scripts/test-operations-control-center.cjs",
-    "test:partner-revenue": "node scripts/test-partner-revenue-desk.cjs"
+    "test:partner-revenue": "node scripts/test-partner-revenue-desk.cjs",
+    "test:support-trust": "node scripts/test-support-trust-desk.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
