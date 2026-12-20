@@ -40,6 +40,23 @@ begin
     if position('match its order owner' in sqlerrm)=0 then raise; end if;
   end;
 
+  begin
+    update public.cashup_financial_orders set amount_minor=1300 where id=v_order;
+    raise exception 'order amount changed after payment intent creation';
+  exception when raise_exception then
+    if sqlerrm = 'order amount changed after payment intent creation' then raise; end if;
+    if position('immutable after payment intent' in sqlerrm)=0 then raise; end if;
+  end;
+
+  begin
+    update public.cashup_financial_orders set status='paid' where id=v_order;
+    raise exception 'invalid order status transition was accepted';
+  exception when raise_exception then
+    if sqlerrm = 'invalid order status transition was accepted' then raise; end if;
+    if position('Invalid financial order status transition' in sqlerrm)=0 then raise; end if;
+  end;
+  update public.cashup_financial_orders set status='awaiting_payment' where id=v_order;
+
   insert into public.cashup_financial_wallet_accounts(owner_user_id,currency,ledger_kind)
   values(v_owner,'EUR','fiat') returning id into v_wallet;
 
