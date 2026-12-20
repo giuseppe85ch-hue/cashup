@@ -7,7 +7,7 @@ for(const token of ["cashup_submit_trust_report","cashup_trust_reports","getSess
 assert.ok(desk.includes('href="/ecosystem/report.html"'),"trust desk must link to authenticated reporting");
 const start=page.indexOf('<script type="module">'),end=page.indexOf("</script>",start);
 assert.ok(start>=0&&end>start,"module script missing");
-const source=page.slice(start+'<script type="module">'.length,end).split("\n").slice(1).join("\n");
+const source=page.slice(start+'<script type="module">'.length,end).split("\n").slice(2).join("\n");
 new Function(source);
 assert.ok(migration.includes("on delete set null"),"report history must survive account deletion");
 console.log("CASHUP Trust Reports: PASS — migration guards, owner-only read, hourly cap, auth-gated form, safe limits and syntax.");
