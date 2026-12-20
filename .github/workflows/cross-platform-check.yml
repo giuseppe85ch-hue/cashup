@@ -53,6 +53,8 @@ jobs:
         run: npm run test:ecosystem
       - name: Test CASHUP Commerce and Business Desk
         run: npm run test:commerce-desk
+      - name: Test CASHUP Seller Desk
+        run: npm run test:seller-desk
       - name: Test CASHUP Everyday Studio
         run: npm run test:everyday-studio
       - name: Test CASHUP Creator and Office Studio
