@@ -24,6 +24,38 @@ drop policy if exists "Users read own trust reports" on public.cashup_trust_repo
 create policy "Users read own trust reports"
   on public.cashup_trust_reports for select to authenticated
   using (reporter_user_id = (select auth.uid()));
+drop policy if exists "Users submit own trust reports" on public.cashup_trust_reports;
+create policy "Users submit own trust reports"
+  on public.cashup_trust_reports for insert to authenticated
+  with check (reporter_user_id = (select auth.uid()));
+
+-- Rate-limit trigger lives outside exposed schemas. The table policy still binds
+-- every insert to auth.uid(); the trigger serializes parallel submissions.
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+create or replace function private.cashup_enforce_trust_report_rate_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $trigger$
+begin
+  if new.reporter_user_id is null or new.reporter_user_id <> (select auth.uid()) then
+    raise exception 'Reporter identity mismatch';
+  end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(new.reporter_user_id::text, 0));
+  if (select count(*) from public.cashup_trust_reports
+      where reporter_user_id = new.reporter_user_id
+        and created_at > pg_catalog.now() - interval '1 hour') >= 10 then
+    raise exception 'Hourly report limit reached';
+  end if;
+  return new;
+end;
+$trigger$;
+drop trigger if exists cashup_trust_report_rate_limit on public.cashup_trust_reports;
+create trigger cashup_trust_report_rate_limit
+before insert on public.cashup_trust_reports
+for each row execute function private.cashup_enforce_trust_report_rate_limit();
 
 create or replace function public.cashup_submit_trust_report(
   p_category text,
@@ -34,7 +66,7 @@ create or replace function public.cashup_submit_trust_report(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = pg_catalog, public, auth, pg_temp
 as $function$
 declare
@@ -56,13 +88,6 @@ begin
   end if;
   if p_target_reference is not null and length(p_target_reference) > 100 then
     raise exception 'Target reference is too long';
-  end if;
-
-  -- Serialize submissions per reporter so parallel requests cannot bypass the hourly cap.
-  perform pg_advisory_xact_lock(hashtextextended(v_user::text, 0));
-  if (select count(*) from public.cashup_trust_reports
-      where reporter_user_id = v_user and created_at > now() - interval '1 hour') >= 10 then
-    raise exception 'Hourly report limit reached';
   end if;
 
   insert into public.cashup_trust_reports(
@@ -98,8 +123,9 @@ create index if not exists cashup_trust_report_events_report_created_idx
   on public.cashup_trust_report_events(report_id, created_at desc);
 alter table public.cashup_trust_report_events enable row level security;
 revoke all on public.cashup_trust_report_events from public, anon, authenticated;
-grant select on public.cashup_trust_reports to service_role;
-grant select on public.cashup_trust_report_events to service_role;
+grant select, update on public.cashup_trust_reports to service_role;
+grant select, insert on public.cashup_trust_report_events to service_role;
+grant insert on public.cashup_trust_reports to authenticated;
 
 create or replace function public.cashup_trust_review_report(
   p_report_id uuid,
@@ -109,13 +135,13 @@ create or replace function public.cashup_trust_review_report(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = pg_catalog, public, auth, pg_temp
 as $function$
 declare
   v_report public.cashup_trust_reports%rowtype;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if current_user <> 'service_role' then
     raise exception 'Server role required';
   end if;
   if p_actor_user_id is null then raise exception 'Moderator identity required'; end if;
