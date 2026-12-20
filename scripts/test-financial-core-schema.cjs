@@ -1,5 +1,6 @@
 const fs=require("node:fs");
 const sql=fs.readFileSync("supabase/migrations/20261220180000_cashup_financial_core_foundation.sql","utf8");
+const testSql=fs.readFileSync("supabase/tests/financial_core_postgres_test.sql","utf8");
 const required=[
   "cashup_financial_orders","cashup_financial_payment_intents","cashup_financial_provider_events",
   "cashup_financial_create_order","server role required","idempotent_replay",
@@ -22,4 +23,7 @@ if(sqlLines.some(line=>line.trim()==="as $" || line.trim()==="$;"))throw new Err
 const functionBodies=sqlLines.filter(line=>line.trim()==="as $$").length;
 const functionClosures=sqlLines.filter(line=>line.trim()==="$$;").length;
 if(functionBodies!==functionClosures)throw new Error("Unbalanced PL/pgSQL function bodies: "+functionBodies+" / "+functionClosures);
+const testLines=testSql.split(/\\r?\\n/);
+if(testLines.some(line=>line.trim()==="end $" || line.trim()==="as $" || line.includes(" as $ select") || line.trim()==="$;"))throw new Error("Malformed dollar quote in financial PostgreSQL test harness");
+if(!testSql.includes("create or replace function auth.role()") || !testSql.includes("request.jwt.claim.role"))throw new Error("Financial PostgreSQL test harness is missing its service-role auth stub");
 console.log("CASHUP financial schema: tables, integer money, idempotency, RLS, read-only access, append-only entries and balanced journal posting verified.");
