@@ -6,6 +6,10 @@
 
 Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Operativo**. La presenza di codice non equivale a una funzione collaudata o pronta per gli utenti.
 
+> **Nota di aggiornamento — 20 dicembre 2026 (prevale sulle righe storiche più sotto).** Questo registro contiene sezioni storiche non ancora riscritte; per evitare di usare numeri superati, lo stato corrente è: 20.000 concept del catalogo principale; obiettivo 2.000.000; 20.000 concept mini-giochi separati; 600 categorie previste, 100 popolate e 500 pianificate; 10 prototipi arcade giocabili registrati, non production-ready; obiettivo 1.000 giochi completi al lancio, non raggiunto. Il sito/PWA pubblico è disponibile, ma il branch di lavoro non è integrato nella distribuzione. L'Expo WebView shell e il plugin contapassi Android esistono, ma Android e iOS non sono release verificate su dispositivi fisici; il contapassi non è dichiarato affidabile finché non passano i test reali. Wallet, premi in denaro, riscatti, pagamenti, referral payout e reti pubblicitarie non sono operativi. Nessun partner è ancora attivato. La PR #28 è aperta, in bozza e non unita. La CI cross-platform più recente ha fallito per la creazione duplicata del ruolo PostgreSQL globale; il test è stato corretto con creazione idempotente dei ruoli e la nuova esecuzione è in corso, quindi non va ancora marcata come superata.
+>
+> Fonte di verità tecnica e audit dettagliato: [CASHUP-IMPLEMENTATION-AND-ECOSYSTEM-AUDIT-2026-12-20.md](CASHUP-IMPLEMENTATION-AND-ECOSYSTEM-AUDIT-2026-12-20.md). Le righe più sotto che riportano 10.000 concept, quattro giochi o build Android già verificate si riferiscono a stati precedenti e non descrivono l'attuale release candidate.
+
 ## 1. Piattaforma web e account
 
 | Area | Stato | Evidenza / lavoro residuo |
