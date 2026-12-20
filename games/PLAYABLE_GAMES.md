@@ -1,6 +1,6 @@
 # CASHUP GAMES — playable prototype register
 
-Status: 14 playable arcade prototypes are implemented in the feature branch. Four additional prototypes were added in the arcade expansion; this register does not count catalog concepts as games and does not declare prototypes production-ready. This register does not count catalog concepts as games and does not declare these prototypes production-ready.
+Status: 14 playable arcade prototypes are implemented in the feature branch. Four additional prototypes were added in the arcade expansion; this register does not count catalog concepts as games and does not declare prototypes production-ready.
 
 | ID | Game | Implementation | Required QA before production |
 |---|---|---|---|
