@@ -6,9 +6,12 @@ const required=[
   "cashup_financial_partner_funding","amount_minor bigint","unique (provider, provider_event_id)",
   "enable row level security","revoke all","grant select",
   "cashup_financial_reject_mutation","before update or delete",
+  "cashup_financial_assert_balanced_journal","v_count < 2","v_debits <> v_credits",
+  "cashup_financial_check_entry_owner_currency","entries may only be added to pending journals",
   "ledger_kind in ('fiat','points','promotional_credit','partner_cashback')",
   "account_status text not null default 'disabled'"
 ];
 for(const token of required)if(!sql.toLowerCase().includes(token.toLowerCase()))throw new Error("Financial schema missing: "+token);
 if(/grant\s+(insert|update|delete|all)\s+on\s+public\.cashup_financial_/i.test(sql))throw new Error("Client write privilege detected");
-console.log("CASHUP financial schema: tables, integer money, idempotency, RLS, read-only client access and append-only entries verified.");
+if(sql.includes("\\n$;\\n"))throw new Error("Malformed PL/pgSQL dollar quote");
+console.log("CASHUP financial schema: tables, integer money, idempotency, RLS, read-only access, append-only entries and balanced journal posting verified.");
