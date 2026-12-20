@@ -6,7 +6,7 @@
 
 Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Operativo**. La presenza di codice non equivale a una funzione collaudata o pronta per gli utenti.
 
-> **Nota di aggiornamento — 20 dicembre 2026 (prevale sulle righe storiche più sotto).** Questo registro contiene sezioni storiche non ancora riscritte; per evitare di usare numeri superati, lo stato corrente è: 20.000 concept del catalogo principale; obiettivo 2.000.000; 20.000 concept mini-giochi separati; 600 categorie previste, 100 popolate e 500 pianificate; 10 prototipi arcade giocabili registrati, non production-ready; obiettivo 1.000 giochi completi al lancio, non raggiunto. Il sito/PWA pubblico è disponibile, ma il branch di lavoro non è integrato nella distribuzione. L'Expo WebView shell e il plugin contapassi Android esistono, ma Android e iOS non sono release verificate su dispositivi fisici; il contapassi non è dichiarato affidabile finché non passano i test reali. Wallet, premi in denaro, riscatti, pagamenti, referral payout e reti pubblicitarie non sono operativi. Nessun partner è ancora attivato. La PR #28 è aperta, in bozza e non unita. La CI cross-platform più recente ha fallito per la creazione duplicata del ruolo PostgreSQL globale; il test è stato corretto con creazione idempotente dei ruoli e la nuova esecuzione è in corso, quindi non va ancora marcata come superata.
+> **Nota di aggiornamento — 20 dicembre 2026 (prevale sulle righe storiche più sotto).** Questo registro contiene sezioni storiche non ancora riscritte; per evitare di usare numeri superati, lo stato corrente è: 20.000 concept del catalogo principale; obiettivo 2.000.000; 20.000 concept mini-giochi separati; 600 categorie previste, 100 popolate e 500 pianificate; 14 prototipi arcade giocabili registrati, non production-ready; obiettivo 1.000 giochi completi al lancio, non raggiunto. Il sito/PWA pubblico è disponibile, ma il branch di lavoro non è integrato nella distribuzione. L'Expo WebView shell e il plugin contapassi Android esistono, ma Android e iOS non sono release verificate su dispositivi fisici; il contapassi non è dichiarato affidabile finché non passano i test reali. Wallet, premi in denaro, riscatti, pagamenti, referral payout e reti pubblicitarie non sono operativi. Nessun partner è ancora attivato. La PR #28 è aperta, in bozza e non unita. La CI cross-platform più recente ha fallito per la creazione duplicata del ruolo PostgreSQL globale; il test è stato corretto con creazione idempotente dei ruoli e la nuova esecuzione è in corso, quindi non va ancora marcata come superata.
 >
 > Fonte di verità tecnica e audit dettagliato: [CASHUP-IMPLEMENTATION-AND-ECOSYSTEM-AUDIT-2026-12-20.md](CASHUP-IMPLEMENTATION-AND-ECOSYSTEM-AUDIT-2026-12-20.md). Le righe più sotto che riportano 10.000 concept, quattro giochi o build Android già verificate si riferiscono a stati precedenti e non descrivono l'attuale release candidate.
 
@@ -36,13 +36,13 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 
 | Area | Stato | Evidenza / lavoro residuo |
 |---|---|---|
-| Catalogo concettuale giochi | Verificato | README registra 10.000 concetti in nove file JSON |
+| Catalogo concettuale giochi | Verificato | L'indice corrente registra 20.000 concept in 19 file JSON |
 | Categorie giochi | In sviluppo | README registra 100 categorie con voci e 500 pianificate, per 600 previste |
-| Quattro prototipi giocabili | Verificato | Reflexes, Memory, Math Challenge, Quick Quiz |
+| Quattordici prototipi giocabili | Verificato | Reflexes, Memory, Math Challenge, Quick Quiz |
 | Salvataggio locale punteggi/partite | Verificato | Prototipi con persistenza locale |
 | Sincronizzazione cloud progressi | In sviluppo | Modulo Supabase presente; test end-to-end, RLS e integrità da completare |
 | Anticheat e premi monetari nei giochi | Pianificato | Non attribuire premi in denaro a punteggi non verificati |
-| Catalogo ampio di giochi realmente giocabili al lancio | Pianificato | I 10.000 concetti non sono 10.000 giochi finiti; serve piano di produzione e QA |
+| Catalogo ampio di giochi realmente giocabili al lancio | Pianificato | I 20.000 concetti non sono 20.000 giochi finiti; serve piano di produzione e QA |
 
 ## 4. Backend, sicurezza e monetizzazione
 
