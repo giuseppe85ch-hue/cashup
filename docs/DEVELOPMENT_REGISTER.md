@@ -294,3 +294,20 @@ Fonte macchina: `ecosystem/modules.json` e `ecosystem/module-specifications.json
 ### Regola unica di avanzamento
 
 Ogni modulo passa da Planned a Beta solo con route e flusso funzionante, dati/backend e permessi coerenti, test automatici e prova manuale. Passa a Active/Operativo solo dopo QA, sicurezza, accessibilità, privacy, localizzazione e dipendenze commerciali verificate. Il conteggio dei moduli registrati non va mai presentato come conteggio dei moduli completati.
+
+
+## 14. Verifica backend Supabase e CI sicurezza — 20 dicembre 2026
+
+Verifica live del progetto Supabase CASHUP:
+
+- **19/19 tabelle pubbliche** elencate dal progetto hanno RLS abilitata.
+- **Nessun finding critico** restituito dai controlli Supabase al momento della verifica.
+- Un warning di configurazione: **Leaked Password Protection disabilitata**. La funzione va attivata nelle impostazioni Auth del progetto; non è stata modificata automaticamente.
+- Tre RPC `SECURITY DEFINER` risultano segnalate perché eseguibili da utenti autenticati: `cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission`, `cashup_record_app_visit`. Sono intenzionali e mantengono controllo `auth.uid()`, `search_path` fissato e grant negato ad `anon`; i test SQL di regressione verificano queste condizioni. Non revocare i grant senza sostituire i flussi applicativi.
+- Il catalogo di 550 agenti è presente nel database, ma i record non significano agenti autonomi attivi: restano governati da permessi e approvazioni.
+
+### Nuovi test automatici CI
+
+- Il workflow cross-platform ora esegue anche `npm run test:ecosystem` e `npm run test:ad-webhook`, oltre ai controlli già presenti.
+- Commit workflow: `4cd72f6376f04cbfa0dcf9f2a97a1f441469bc9f`.
+- I nuovi test sono in attesa di una run CI riferita a questo commit; non vengono dichiarati superati finché il run non termina con esito positivo.
