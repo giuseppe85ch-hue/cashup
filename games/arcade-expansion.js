@@ -33,7 +33,6 @@ let highRound=0,highScore=0,currentNumber=0,highActive=false;
 function renderHigher(){$("higher-current").textContent="Numero attuale: "+currentNumber;$("higher-status").textContent="Round "+(highRound+1)+" / 10 · Punteggio: "+highScore;} function nextHigher(){currentNumber=1+Math.floor(Math.random()*99);renderHigher();}
 function chooseHigher(direction){if(!highActive||highRound>=10)return;const next=1+Math.floor(Math.random()*99);if((direction==="up"&&next>currentNumber)||(direction==="down"&&next<currentNumber))highScore++;highRound++;if(highRound===10){highActive=false;$("higher-current").textContent="Partita conclusa · ultimo numero "+next;$("higher-status").textContent="Risposte corrette: "+highScore+" / 10";record("higher-lower",highScore);}else{currentNumber=next;renderHigher();}}
 $("higher-up").onclick=()=>chooseHigher("up");$("higher-down").onclick=()=>chooseHigher("down");$("higher-start").onclick=()=>{highRound=0;highScore=0;highActive=true;nextHigher();};
-})();
 // Corsa numerica: dieci quesiti aritmetici, risposta singola e stato terminale.
 let raceRound=0,raceScore=0,raceExpected=0,raceActive=false,raceTimer=null,raceDeadline=0;
 function nextRace(){raceRound++;const a=1+Math.floor(Math.random()*30),b=1+Math.floor(Math.random()*30),op=Math.random()<.5?"+":"−";raceExpected=op==="+"?a+b:a-b;$("race-question").textContent=a+" "+op+" "+b+" = ?";$("race-answer").value="";$("race-answer").disabled=false;$("race-submit").disabled=false;$("race-answer").focus();$("race-status").textContent="Domanda "+raceRound+" / 10 · Punteggio "+raceScore;}
@@ -42,3 +41,4 @@ function submitRace(){if(!raceActive)return;const raw=$("race-answer").value.tri
 $("race-start").onclick=()=>{clearInterval(raceTimer);raceRound=0;raceScore=0;raceActive=true;raceDeadline=Date.now()+90000;nextRace();raceTimer=setInterval(()=>{if(Date.now()>=raceDeadline)finishRace();},250);};
 $("race-submit").onclick=submitRace;
 $("race-answer").addEventListener("keydown",e=>{if(e.key==="Enter")submitRace();});
+})();
