@@ -2,6 +2,7 @@ const fs=require("node:fs");
 const sql=fs.readFileSync("supabase/migrations/20261220180000_cashup_financial_core_foundation.sql","utf8");
 const required=[
   "cashup_financial_orders","cashup_financial_payment_intents","cashup_financial_provider_events",
+  "cashup_financial_create_order","server role required","idempotent_replay",
   "cashup_financial_wallet_accounts","cashup_financial_journals","cashup_financial_entries",
   "cashup_financial_partner_funding","amount_minor bigint","unique (provider, provider_event_id)",
   "enable row level security","revoke all","grant select",
