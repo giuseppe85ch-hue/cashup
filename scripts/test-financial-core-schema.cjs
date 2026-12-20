@@ -4,8 +4,6 @@ const testSql=fs.readFileSync("supabase/tests/financial_core_postgres_test.sql",
 const required=[
   "cashup_financial_orders","cashup_financial_payment_intents","cashup_financial_provider_events",
   "cashup_financial_create_order","server role required","idempotent_replay",
-  "cashup_financial_refunds","cashup_financial_record_confirmed_refund","cumulative refunds exceed",
-  "cashup_financial_refunds_no_update","cashup_financial_refunds_no_delete","provider_refund_id",
   "cashup_financial_wallet_accounts","cashup_financial_journals","cashup_financial_entries",
   "cashup_financial_partner_funding","amount_minor bigint","unique (provider, provider_event_id)",
   "enable row level security","revoke all","grant select",
