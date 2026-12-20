@@ -1,0 +1,14 @@
+const fs=require("node:fs");
+const assert=require("node:assert/strict");
+const page=fs.readFileSync("ecosystem/search.html","utf8");
+const hub=fs.readFileSync("ecosystem/index.html","utf8");
+const scripts=[...page.matchAll(/<script type="module">([\\s\\S]*?)<\\/script>/gi)];
+assert.equal(scripts.length,1,"global search module script must exist");
+new Function(scripts[0][1].replace(/^\\s*import\\s+[\\s\\S]*?;\\s*/m,""));
+for(const token of ['cashup_workspace_','cashup_module_records','eq("owner_user_id",activeUser.id)','limit(1000)','origin:"locale"','origin:"cloud"'])assert.ok(page.includes(token),"missing search behavior: "+token);
+assert.ok(page.includes('initialize().catch'),"search initialization errors must be shown");
+assert.ok(page.includes('encodeURIComponent(r.module_key)'),"workspace destination must be encoded");
+assert.ok(page.includes('esc(r.title)')&&page.includes('esc(r.description.slice(0,500))'),"record content must be escaped before rendering");
+assert.ok(page.includes('const k=r.module_key+":"+r.id'),"cloud/local duplicates must be deduplicated");
+assert.ok(hub.includes('href="/ecosystem/search.html"'),"ecosystem hub must link to global search");
+console.log("CASHUP global search: PASS — script syntax, owner-scoped cloud query, local fallback, safe rendering, deduplication and hub navigation.");
