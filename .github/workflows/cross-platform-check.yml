@@ -53,6 +53,8 @@ jobs:
         run: npm run test:ecosystem
       - name: Test CASHUP Commerce and Business Desk
         run: npm run test:commerce-desk
+      - name: Test CASHUP Everyday Studio
+        run: npm run test:everyday-studio
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
