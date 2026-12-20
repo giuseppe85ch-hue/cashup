@@ -19,6 +19,8 @@ class CashupStepCounterModule(
 ) : ReactContextBaseJavaModule(appContext) {
   private val sensorManager = appContext.getSystemService(Context.SENSOR_SERVICE) as SensorManager
   private val stepSensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
+  private val detectorSensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
+  private val accelerometer: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
   private val preferences = appContext.getSharedPreferences("cashup_hardware_steps_v1", Context.MODE_PRIVATE)
 
   override fun getName(): String = "CashupStepCounter"
@@ -51,13 +53,19 @@ class CashupStepCounterModule(
 
     val today = currentLocalDay()
     val storedDay = preferences.getString("day", "")
-    val total = if (storedDay == today) preferences.getLong("today_steps", 0L) else 0L
     val result = Arguments.createMap().apply {
-      putDouble("steps", total.toDouble())
+      putDouble("steps", (if (storedDay == today) preferences.getLong("today_steps", 0L) else 0L).toDouble())
       putString("source", "android.TYPE_STEP_COUNTER")
       putString("sensorName", sensor.name)
       putString("sensorVendor", sensor.vendor)
       putBoolean("backgroundTrackingRequested", true)
+      putBoolean("stepDetectorAvailable", detectorSensor != null)
+      putBoolean("accelerometerAvailable", accelerometer != null)
+      putDouble("detectorEventsToday", preferences.getLong("detector_events_today", 0L).toDouble())
+      putDouble("accelerometerSamplesToday", preferences.getLong("accelerometer_samples_today", 0L).toDouble())
+      putDouble("lastRawCounterDelta", preferences.getLong("last_raw_delta", 0L).toDouble())
+      putDouble("lastCounterIntervalSeconds", preferences.getFloat("last_delta_seconds", 0f).toDouble())
+      putDouble("maxLinearAcceleration", preferences.getFloat("max_linear_acceleration", 0f).toDouble())
     }
     promise.resolve(result)
   }
