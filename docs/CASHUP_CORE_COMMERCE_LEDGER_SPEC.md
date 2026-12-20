@@ -23,7 +23,7 @@ The customer app never decides whether money was received, a reward was earned, 
 - Posted entries cannot be updated or deleted. Use reversal plus replacement entries with a link to the original.
 - Never trust amount, owner, seller, commission, reward points or payment status supplied by the client.
 - Enforce unique idempotency keys for financial commands and unique (provider, provider_event_id) for webhooks.
-- Verify webhook signatures over the raw request body, provider account, timestamp and replay window before persisting or processing. A redirect to a success page is not proof of payment.
+- Verify webhook signatures over a provider-defined canonical payload, provider account, timestamp and replay window before persisting or processing. A redirect to a success page is not proof of payment. The existing CASHUP ad reward webhook now requires `x-cashup-timestamp`, includes it in the HMAC-SHA256 canonical message, and rejects timestamps more than five minutes from server time; duplicate provider event IDs remain idempotent.
 - Use row locks or equivalent serialization for concurrent capture, refund, claim and payout transitions.
 
 ## State machines
