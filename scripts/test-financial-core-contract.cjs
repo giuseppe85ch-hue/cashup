@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const c=JSON.parse(fs.readFileSync("ecosystem/financial-core-contract.json","utf8"));
+assert.equal(c.status,"design-contract-not-live");
+for(const id of ["orders","payment_intents","wallet_ledger","rewards_cashback","seller_settlement","partner_commissions"])assert.ok(c.domains.some(x=>x.id===id),"missing domain "+id);
+assert.ok(c.invariants.some(x=>x.includes("unbalanced")));
+assert.ok(c.invariants.some(x=>x.includes("replay-protected")));
+assert.ok(c.invariants.some(x=>x.includes("RLS")));
+assert.ok(c.releaseGates.some(x=>x.includes("PSD2")));
+assert.equal(c.providerPolicy.status,"not-selected-not-connected");
+for(const e of c.endpoints)if(e.path.includes("payment-intents")||e.path==="/api/v1/orders")assert.equal(e.idempotency,"required");
+assert.ok(c.moneyRepresentation.amount.includes("Integer minor units"));
+console.log("CASHUP financial core contract: domains, money representation, idempotency, ledger invariants, release gates PASS.");
