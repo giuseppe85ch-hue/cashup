@@ -5,9 +5,11 @@ create extension if not exists pgcrypto;
 do $$ begin
   if not exists (select 1 from pg_roles where rolname='anon') then create role anon nologin; end if;
   if not exists (select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if;
-end $$;
+  if not exists (select 1 from pg_roles where rolname='service_role') then create role service_role nologin bypassrls; end if;
+end $;
 create schema if not exists auth;
-create or replace function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
+create or replace function auth.uid() returns uuid language sql stable as $ select null::uuid $;
+create or replace function auth.role() returns text language sql stable as $ select current_setting('request.jwt.claim.role',true) $;
 \ir ../migrations/20261220180000_cashup_financial_core_foundation.sql
 
 do $$
@@ -18,6 +20,28 @@ declare
   v_order uuid;
   v_failed boolean := false;
 begin
+  perform set_config('request.jwt.claim.role','service_role',true);
+  if not has_function_privilege('service_role','public.cashup_financial_create_order(uuid,uuid,bigint,character,text,jsonb)','EXECUTE') then
+    raise exception 'service_role cannot execute order creation RPC';
+  end if;
+  if has_function_privilege('authenticated','public.cashup_financial_create_order(uuid,uuid,bigint,character,text,jsonb)','EXECUTE') then
+    raise exception 'authenticated can execute server-only order creation RPC';
+  end if;
+  if (public.cashup_financial_create_order(v_owner,null,1250,'EUR','rpc-order-0001','{}'::jsonb)->>'idempotent_replay')::boolean then
+    raise exception 'first order creation incorrectly marked as replay';
+  end if;
+  if not (public.cashup_financial_create_order(v_owner,null,1250,'EUR','rpc-order-0001','{}'::jsonb)->>'idempotent_replay')::boolean then
+    raise exception 'repeated order creation not marked as replay';
+  end if;
+
+  begin
+    perform public.cashup_financial_create_order(v_owner,null,1251,'EUR','rpc-order-0001','{}'::jsonb);
+    raise exception 'order idempotency key accepted different amount';
+  exception when raise_exception then
+    if sqlerrm = 'order idempotency key accepted different amount' then raise; end if;
+    if position('different order details' in sqlerrm)=0 then raise; end if;
+  end;
+
   insert into public.cashup_financial_orders(owner_user_id,amount_minor,currency,idempotency_key)
   values(v_owner,1250,'EUR','test-order-0001') returning id into v_order;
 
