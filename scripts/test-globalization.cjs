@@ -14,6 +14,8 @@ assert.ok(source.includes("safeStorage"),"storage access must be failure-safe");
 assert.ok(source.includes("Number.isFinite(amount)"),"invalid monetary display values must be rejected");
 assert.ok(source.includes("cashup:localechange")&&source.includes("cashup:currencychange"),"locale/currency change events must be exposed to modules");
 assert.ok(source.includes("no FX conversion or live rates"),"display currency must not imply exchange conversion");
+for(const token of ['cashup-text-size','cashup-contrast','cashup-motion','cashup_text_size','cashup_contrast','cashup_motion','cashup:accessibilitychange','prefers-reduced-motion','cashup-text-largest','cashup-high-contrast','cashup-reduce-motion'])assert.ok(source.includes(token),"accessibility preference missing: "+token);
+
 assert.ok(source.includes('["ar","he","fa","ur"]'),"RTL languages must be handled");
 for(const code of ["EUR","USD","GBP","AED","SAR","JPY","CNY","SGD"])assert.doesNotThrow(()=>new Intl.NumberFormat("en",{style:"currency",currency:code}).format(12.34),code+" must format");
 console.log("CASHUP globalization: PASS — "+languages.length+" language choices, locale normalization, RTL, storage safety, finite amount checks and display-only currency verified.");
