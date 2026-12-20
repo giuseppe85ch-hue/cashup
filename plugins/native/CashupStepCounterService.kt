@@ -17,11 +17,18 @@ import android.os.IBinder
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.sqrt
 
 class CashupStepCounterService : Service(), SensorEventListener {
   private lateinit var sensorManager: SensorManager
   private var stepSensor: Sensor? = null
+  private var detectorSensor: Sensor? = null
+  private var accelerometer: Sensor? = null
   private var registered = false
+  private var detectorRegistered = false
+  private var accelerometerRegistered = false
+  private val gravity = FloatArray(3)
+  private var maxLinearAcceleration = 0.0
   private val preferences by lazy {
     getSharedPreferences("cashup_hardware_steps_v1", Context.MODE_PRIVATE)
   }
@@ -30,6 +37,8 @@ class CashupStepCounterService : Service(), SensorEventListener {
     super.onCreate()
     sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
     stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
+    detectorSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
+    accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
   }
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -63,6 +72,21 @@ class CashupStepCounterService : Service(), SensorEventListener {
       stopSelf()
       return START_NOT_STICKY
     }
+
+    detectorSensor?.let {
+      if (!detectorRegistered) {
+        detectorRegistered = sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
+      }
+    }
+    accelerometer?.let {
+      if (!accelerometerRegistered) {
+        accelerometerRegistered = sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
+      }
+    }
+    preferences.edit()
+      .putBoolean("step_detector_available", detectorSensor != null)
+      .putBoolean("accelerometer_available", accelerometer != null)
+      .apply()
     return START_STICKY
   }
 
@@ -118,9 +142,17 @@ class CashupStepCounterService : Service(), SensorEventListener {
     }
   }
 
-  private fun stopTracking() {
-    if (registered) sensorManager.unregisterListener(this)
+  private fun unregisterSensors() {
+    if (registered || detectorRegistered || accelerometerRegistered) {
+      sensorManager.unregisterListener(this)
+    }
     registered = false
+    detectorRegistered = false
+    accelerometerRegistered = false
+  }
+
+  private fun stopTracking() {
+    unregisterSensors()
     preferences.edit()
       .putBoolean("tracking_active", false)
       .putLong("last_raw_total", -1L)
@@ -132,8 +164,36 @@ class CashupStepCounterService : Service(), SensorEventListener {
 
   override fun onSensorChanged(event: SensorEvent?) {
     val sample = event ?: return
-    if (sample.sensor.type != Sensor.TYPE_STEP_COUNTER || sample.values.isEmpty()) return
+    when (sample.sensor.type) {
+      Sensor.TYPE_STEP_DETECTOR -> {
+        if (sample.values.isNotEmpty() && sample.values[0] > 0f) {
+          preferences.edit()
+            .putLong("detector_events_today", preferences.getLong("detector_events_today", 0L) + 1L)
+            .putLong("last_detector_event_ns", sample.timestamp)
+            .apply()
+        }
+      }
+      Sensor.TYPE_ACCELEROMETER -> {
+        if (sample.values.size >= 3) {
+          val alpha = 0.8f
+          for (i in 0..2) gravity[i] = alpha * gravity[i] + (1f - alpha) * sample.values[i]
+          val x = sample.values[0] - gravity[0]
+          val y = sample.values[1] - gravity[1]
+          val z = sample.values[2] - gravity[2]
+          val linearMagnitude = sqrt((x * x + y * y + z * z).toDouble())
+          if (linearMagnitude > maxLinearAcceleration) maxLinearAcceleration = linearMagnitude
+          preferences.edit()
+            .putLong("accelerometer_samples_today", preferences.getLong("accelerometer_samples_today", 0L) + 1L)
+            .putFloat("max_linear_acceleration", maxLinearAcceleration.toFloat())
+            .apply()
+        }
+      }
+      Sensor.TYPE_STEP_COUNTER -> recordStepCounter(sample)
+    }
+  }
 
+  private fun recordStepCounter(sample: SensorEvent) {
+    if (sample.values.isEmpty()) return
     val rawTotal = sample.values[0].toLong().coerceAtLeast(0L)
     val today = currentLocalDay()
     val previousDay = preferences.getString("day", "")
@@ -143,30 +203,41 @@ class CashupStepCounterService : Service(), SensorEventListener {
 
     if (previousDay != today) {
       todayTotal = 0L
+      maxLinearAcceleration = 0.0
       preferences.edit()
         .putString("day", today)
         .putLong("last_raw_total", rawTotal)
         .putLong("last_elapsed_ns", sample.timestamp)
         .putLong("today_steps", todayTotal)
+        .putLong("detector_events_today", 0L)
+        .putLong("accelerometer_samples_today", 0L)
+        .putLong("last_raw_delta", 0L)
+        .putFloat("last_delta_seconds", 0f)
+        .putFloat("max_linear_acceleration", 0f)
         .apply()
     } else {
+      var delta = 0L
+      var elapsedSeconds = 0.0
       if (previousRaw >= 0L) {
         if (rawTotal >= previousRaw) {
-          val delta = rawTotal - previousRaw
-          val elapsedSeconds = if (previousElapsed >= 0L && sample.timestamp >= previousElapsed) {
+          delta = rawTotal - previousRaw
+          elapsedSeconds = if (previousElapsed >= 0L && sample.timestamp >= previousElapsed) {
             (sample.timestamp - previousElapsed) / 1_000_000_000.0
-          } else {
-            0.0
-          }
+          } else 0.0
           val maximumPlausibleDelta = (elapsedSeconds * 4.0).toLong() + 30L
           if (delta <= maximumPlausibleDelta) todayTotal += delta
         } else {
           val secondsSinceBoot = sample.timestamp / 1_000_000_000.0
           val maximumSinceBoot = (secondsSinceBoot * 4.0).toLong() + 30L
-          if (rawTotal <= maximumSinceBoot) todayTotal += rawTotal
+          if (rawTotal <= maximumSinceBoot) {
+            delta = rawTotal
+            todayTotal += rawTotal
+          }
         }
       }
       preferences.edit()
+        .putLong("last_raw_delta", delta)
+        .putFloat("last_delta_seconds", elapsedSeconds.toFloat())
         .putLong("last_raw_total", rawTotal)
         .putLong("last_elapsed_ns", sample.timestamp)
         .putLong("today_steps", todayTotal)
@@ -177,8 +248,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
   override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
   override fun onDestroy() {
-    if (registered) sensorManager.unregisterListener(this)
-    registered = false
+    unregisterSensors()
     // Do not clear tracking_active here: Android may recreate a START_STICKY service.
     // Only an explicit user stop (stopTracking) or a failed sensor start clears the flag.
     super.onDestroy()
