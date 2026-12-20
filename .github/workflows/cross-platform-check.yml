@@ -83,6 +83,8 @@ jobs:
         run: npm run test:luxury
       - name: Test CASHUP AI and Agents Studio
         run: npm run test:ai-agents
+      - name: Test central CASHUP ecosystem readiness dashboard
+        run: npm run test:ecosystem-readiness
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
