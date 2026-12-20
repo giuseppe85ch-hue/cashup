@@ -130,7 +130,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = pg_catalog, public, auth, pg_temp
-as $
+as $$
 declare
   v_order public.cashup_financial_orders%rowtype;
   v_inserted boolean := false;
@@ -459,7 +459,7 @@ comment on table public.cashup_financial_partner_funding is 'Server-only partner
   end if;
   return jsonb_build_object('order_id',v_order.id,'status',v_order.status,'idempotent_replay',not v_inserted);
 end;
-$;
+$$;
 revoke all on function public.cashup_financial_create_order(uuid,uuid,bigint,char,text,jsonb) from public, anon, authenticated;
 grant execute on function public.cashup_financial_create_order(uuid,uuid,bigint,char,text,jsonb) to service_role;
 
