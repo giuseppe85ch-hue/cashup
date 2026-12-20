@@ -22,6 +22,7 @@ CASHUP is an international-first app and web platform in active development. The
 - The validator checks 20,000 distinct catalog concepts across 19 JSON files. These are ideas/catalog entries, not 20,000 finished games.
 - The roadmap contains 600 categories: 100 populated and 500 planned.
 - Fourteen playable arcade prototypes are currently implemented: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe, Color Match, Path Memory, Secret Word, Target Sum and Higher or Lower. They are prototypes, not a substitute for complete, tested commercial games.
+- An internal game-package factory is available through `npm run game:scaffold -- --family <family-id> --id <game-id> --title "Game title"`; it creates a design scaffold with explicit release gates and never counts a scaffold as a completed game. See [games/FACTORY.md](games/FACTORY.md).
 - Local best scores/play counts can be synchronized to the signed-in user's Supabase progress under RLS. They are not cash rewards and are not anti-cheat verified.
 - Launch target: 1,000 complete, original, accessible, tested games built internally by CASHUP. This is a target, not a current achievement. Game counts must distinguish concept, prototype, QA-passed, and published.
 
