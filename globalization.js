@@ -37,11 +37,35 @@
   if (!header || document.getElementById("cashup-global-controls")) return;
   const controls = document.createElement("div");
   controls.id = "cashup-global-controls";
-  controls.innerHTML = '<label for="cashup-language">🌐</label><select id="cashup-language" aria-label="Language / Lingua"></select><label for="cashup-currency">💱</label><select id="cashup-currency" aria-label="Currency / Valuta"></select><small id="cashup-global-note">Lingua preferita · valuta visualizzata; nessun cambio valuta o tasso live / Preferred language · display currency only; no FX conversion or live rates</small>';
+  controls.innerHTML = '<label for="cashup-language">🌐</label><select id="cashup-language" aria-label="Language / Lingua"></select><label for="cashup-currency">💱</label><select id="cashup-currency" aria-label="Currency / Valuta"></select><label for="cashup-text-size">Aa</label><select id="cashup-text-size" aria-label="Dimensione testo"><option value="normal">Testo</option><option value="large">Testo grande</option><option value="largest">Testo extra grande</option></select><label for="cashup-contrast">◐</label><select id="cashup-contrast" aria-label="Contrasto"><option value="normal">Contrasto</option><option value="high">Contrasto alto</option></select><label for="cashup-motion">↝</label><select id="cashup-motion" aria-label="Animazioni"><option value="system">Movimento sistema</option><option value="reduce">Riduci movimento</option></select><small id="cashup-global-note">Lingua preferita · valuta visualizzata; nessun cambio valuta o tasso live / Preferred language · display currency only; no FX conversion or live rates</small>';
   header.appendChild(controls);
   const style = document.createElement("style");
-  style.textContent = '#cashup-global-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto;font-size:11px}#cashup-global-controls label{margin:0;color:#a4b8aa}#cashup-global-controls select{max-width:145px;width:auto;padding:7px 8px;background:#0b150e;color:#fff;border:1px solid #42634b;border-radius:8px;font-size:12px}#cashup-global-note{display:none;color:#a4b8aa}@media(max-width:560px){header{flex-wrap:wrap}#cashup-global-controls{width:100%;margin:8px 0 0}#cashup-global-controls select{flex:1;min-width:100px}}';
+  style.textContent = '#cashup-global-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto;font-size:11px}#cashup-global-controls label{margin:0;color:#a4b8aa}#cashup-global-controls select{max-width:145px;width:auto;padding:7px 8px;background:#0b150e;color:#fff;border:1px solid #42634b;border-radius:8px;font-size:12px}#cashup-global-note{display:none;color:#a4b8aa}#cashup-global-controls select{max-width:145px}html.cashup-text-large{font-size:112.5%}html.cashup-text-largest{font-size:125%}html.cashup-high-contrast{filter:contrast(1.18)}html.cashup-high-contrast a,html.cashup-high-contrast button,html.cashup-high-contrast input,html.cashup-high-contrast select,html.cashup-high-contrast textarea{outline-color:currentColor}html.cashup-reduce-motion *,html.cashup-reduce-motion *::before,html.cashup-reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}@media(max-width:560px){header{flex-wrap:wrap}#cashup-global-controls{width:100%;margin:8px 0 0}#cashup-global-controls select{flex:1;min-width:100px}}';
   document.head.appendChild(style);
+  const textSizeSelect=controls.querySelector("#cashup-text-size");
+  const contrastSelect=controls.querySelector("#cashup-contrast");
+  const motionSelect=controls.querySelector("#cashup-motion");
+  let textSize=safeStorage.get("cashup_text_size","normal");
+  let contrast=safeStorage.get("cashup_contrast","normal");
+  let motion=safeStorage.get("cashup_motion","system");
+  if(!["normal","large","largest"].includes(textSize))textSize="normal";
+  if(!["normal","high"].includes(contrast))contrast="normal";
+  if(!["system","reduce"].includes(motion))motion="system";
+  function applyAccessibility(){
+    document.documentElement.classList.toggle("cashup-text-large",textSize==="large");
+    document.documentElement.classList.toggle("cashup-text-largest",textSize==="largest");
+    document.documentElement.classList.toggle("cashup-high-contrast",contrast==="high");
+    document.documentElement.classList.toggle("cashup-reduce-motion",motion==="reduce" || (motion==="system" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
+    textSizeSelect.value=textSize;contrastSelect.value=contrast;motionSelect.value=motion;
+    safeStorage.set("cashup_text_size",textSize);safeStorage.set("cashup_contrast",contrast);safeStorage.set("cashup_motion",motion);
+    document.dispatchEvent(new CustomEvent("cashup:accessibilitychange",{detail:{textSize,contrast,motion}}));
+  }
+  textSizeSelect.addEventListener("change",()=>{textSize=textSizeSelect.value;applyAccessibility()});
+  contrastSelect.addEventListener("change",()=>{contrast=contrastSelect.value;applyAccessibility()});
+  motionSelect.addEventListener("change",()=>{motion=motionSelect.value;applyAccessibility()});
+  const motionPreference=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  motionPreference?.addEventListener?.("change",()=>{if(motion==="system")applyAccessibility()});
+  applyAccessibility();
   const langSelect = controls.querySelector("#cashup-language");
   const currencySelect = controls.querySelector("#cashup-currency");
   languages.forEach(([code,name])=>{const option=document.createElement("option");option.value=code;option.textContent=name;langSelect.appendChild(option)});
