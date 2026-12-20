@@ -143,3 +143,17 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - Includes CRUD, status tracking, 30-day deadline view, search, local persistence and JSON export.
 - Browser-local organizer only: no vehicle registry lookup, insurance, inspection, listing publication, rental, payment or booking.
 - Regression: `npm run test:motor-mobility`.
+
+## Jobs & Opportunities Desk
+
+- Local organizer for job offers, applications, projects, collaborations, training and volunteering.
+- CRUD, categories, status lifecycle, date tracking, search, local persistence and JSON export.
+- Does not publish vacancies, submit applications, verify employers or provide recruitment services.
+- Regression: `npm run test:jobs-opportunities`.
+
+## Social & Community Desk
+
+- Local planner for groups, events, challenges, content, moderation/report workflows and campaigns.
+- CRUD, categories, status lifecycle, date tracking, search, local persistence and JSON export.
+- Does not provide public profiles, feeds, chat, event publishing or live moderation.
+- Regression: `npm run test:social-community`.
