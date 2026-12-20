@@ -1,0 +1,190 @@
+-- CASHUP financial core foundation.
+-- Schema only: no provider is connected, no money is moved, and no wallet is enabled.
+-- All writes are server-controlled; client roles receive read-only owner-scoped access.
+
+create table if not exists public.cashup_financial_orders (
+  id uuid primary key default gen_random_uuid(),
+  owner_user_id uuid not null,
+  seller_user_id uuid,
+  status text not null default 'draft'
+    check (status in ('draft','awaiting_payment','paid','fulfilment_pending','fulfilled','cancelled','refund_pending','partially_refunded','refunded','disputed')),
+  amount_minor bigint not null check (amount_minor >= 0),
+  currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
+  idempotency_key text not null check (length(idempotency_key) between 8 and 200),
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (owner_user_id, idempotency_key)
+);
+
+create index if not exists cashup_financial_orders_owner_created_idx
+  on public.cashup_financial_orders (owner_user_id, created_at desc);
+create index if not exists cashup_financial_orders_seller_created_idx
+  on public.cashup_financial_orders (seller_user_id, created_at desc)
+  where seller_user_id is not null;
+
+create table if not exists public.cashup_financial_payment_intents (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.cashup_financial_orders(id) on delete restrict,
+  owner_user_id uuid not null,
+  provider text not null check (length(provider) between 2 and 80),
+  provider_intent_id text,
+  status text not null default 'created'
+    check (status in ('created','requires_action','processing','succeeded','failed','cancelled','expired','partially_refunded','refunded')),
+  amount_minor bigint not null check (amount_minor > 0),
+  currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
+  idempotency_key text not null check (length(idempotency_key) between 8 and 200),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (owner_user_id, idempotency_key),
+  unique (provider, provider_intent_id)
+);
+
+create index if not exists cashup_financial_payment_intents_order_idx
+  on public.cashup_financial_payment_intents (order_id, created_at desc);
+create index if not exists cashup_financial_payment_intents_owner_idx
+  on public.cashup_financial_payment_intents (owner_user_id, created_at desc);
+
+create table if not exists public.cashup_financial_provider_events (
+  id uuid primary key default gen_random_uuid(),
+  provider text not null,
+  provider_event_id text not null,
+  event_type text not null,
+  payload_sha256 text not null check (payload_sha256 ~ '^[0-9a-f]{64}$'),
+  signature_verified boolean not null default false,
+  received_at timestamptz not null default now(),
+  processed_at timestamptz,
+  processing_status text not null default 'received'
+    check (processing_status in ('received','verified','processed','rejected','failed')),
+  unique (provider, provider_event_id)
+);
+
+create table if not exists public.cashup_financial_wallet_accounts (
+  id uuid primary key default gen_random_uuid(),
+  owner_user_id uuid not null,
+  currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
+  ledger_kind text not null check (ledger_kind in ('fiat','points','promotional_credit','partner_cashback')),
+  account_status text not null default 'disabled'
+    check (account_status in ('disabled','pending_review','active','frozen','closed')),
+  created_at timestamptz not null default now(),
+  unique (owner_user_id, currency, ledger_kind)
+);
+
+create table if not exists public.cashup_financial_journals (
+  id uuid primary key default gen_random_uuid(),
+  wallet_account_id uuid not null references public.cashup_financial_wallet_accounts(id) on delete restrict,
+  owner_user_id uuid not null,
+  currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
+  status text not null default 'pending' check (status in ('pending','posted','reversed')),
+  source_type text not null,
+  source_id text not null,
+  idempotency_key text not null check (length(idempotency_key) between 8 and 200),
+  created_at timestamptz not null default now(),
+  posted_at timestamptz,
+  unique (owner_user_id, idempotency_key)
+);
+
+create table if not exists public.cashup_financial_entries (
+  id uuid primary key default gen_random_uuid(),
+  journal_id uuid not null references public.cashup_financial_journals(id) on delete restrict,
+  owner_user_id uuid not null,
+  currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
+  entry_side text not null check (entry_side in ('debit','credit')),
+  amount_minor bigint not null check (amount_minor > 0),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists cashup_financial_journals_owner_idx
+  on public.cashup_financial_journals (owner_user_id, created_at desc);
+create index if not exists cashup_financial_entries_journal_idx
+  on public.cashup_financial_entries (journal_id, created_at);
+create index if not exists cashup_financial_entries_owner_idx
+  on public.cashup_financial_entries (owner_user_id, created_at desc);
+
+create table if not exists public.cashup_financial_partner_funding (
+  id uuid primary key default gen_random_uuid(),
+  partner_id text not null,
+  campaign_id text not null,
+  currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
+  amount_minor bigint not null check (amount_minor > 0),
+  reconciled_amount_minor bigint not null default 0
+    check (reconciled_amount_minor >= 0 and reconciled_amount_minor <= amount_minor),
+  funding_status text not null default 'pending'
+    check (funding_status in ('pending','received','reconciled','held','reversed')),
+  evidence_reference text,
+  created_at timestamptz not null default now(),
+  unique (partner_id, campaign_id, currency)
+);
+
+-- Posted accounting records are append-only. Corrections must use reversals.
+create or replace function public.cashup_financial_reject_mutation()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+begin
+  raise exception 'Financial ledger records are append-only; create a reversal instead';
+end;
+$$;
+
+drop trigger if exists cashup_financial_entries_no_update on public.cashup_financial_entries;
+create trigger cashup_financial_entries_no_update
+before update or delete on public.cashup_financial_entries
+for each row execute function public.cashup_financial_reject_mutation();
+
+drop trigger if exists cashup_financial_journals_no_delete on public.cashup_financial_journals;
+create trigger cashup_financial_journals_no_delete
+before delete on public.cashup_financial_journals
+for each row execute function public.cashup_financial_reject_mutation();
+
+alter table public.cashup_financial_orders enable row level security;
+alter table public.cashup_financial_payment_intents enable row level security;
+alter table public.cashup_financial_provider_events enable row level security;
+alter table public.cashup_financial_wallet_accounts enable row level security;
+alter table public.cashup_financial_journals enable row level security;
+alter table public.cashup_financial_entries enable row level security;
+alter table public.cashup_financial_partner_funding enable row level security;
+
+drop policy if exists "Owners read own financial orders" on public.cashup_financial_orders;
+create policy "Owners read own financial orders"
+on public.cashup_financial_orders for select to authenticated
+using ((select auth.uid()) = owner_user_id or (select auth.uid()) = seller_user_id);
+
+drop policy if exists "Owners read own payment intents" on public.cashup_financial_payment_intents;
+create policy "Owners read own payment intents"
+on public.cashup_financial_payment_intents for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+drop policy if exists "Owners read own wallet accounts" on public.cashup_financial_wallet_accounts;
+create policy "Owners read own wallet accounts"
+on public.cashup_financial_wallet_accounts for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+drop policy if exists "Owners read own journals" on public.cashup_financial_journals;
+create policy "Owners read own journals"
+on public.cashup_financial_journals for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+drop policy if exists "Owners read own entries" on public.cashup_financial_entries;
+create policy "Owners read own entries"
+on public.cashup_financial_entries for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+revoke all on public.cashup_financial_orders from anon, authenticated;
+revoke all on public.cashup_financial_payment_intents from anon, authenticated;
+revoke all on public.cashup_financial_provider_events from anon, authenticated;
+revoke all on public.cashup_financial_wallet_accounts from anon, authenticated;
+revoke all on public.cashup_financial_journals from anon, authenticated;
+revoke all on public.cashup_financial_entries from anon, authenticated;
+revoke all on public.cashup_financial_partner_funding from anon, authenticated;
+
+grant select on public.cashup_financial_orders to authenticated;
+grant select on public.cashup_financial_payment_intents to authenticated;
+grant select on public.cashup_financial_wallet_accounts to authenticated;
+grant select on public.cashup_financial_journals to authenticated;
+grant select on public.cashup_financial_entries to authenticated;
+
+comment on table public.cashup_financial_orders is 'Schema foundation only; no live checkout or fulfilment.';
+comment on table public.cashup_financial_wallet_accounts is 'Disabled-by-default ledger accounts; not a stored-value wallet.';
+comment on table public.cashup_financial_provider_events is 'Server-only idempotent provider event inbox; no provider connected.';
+comment on table public.cashup_financial_partner_funding is 'Server-only partner funding reconciliation; no partner funds recognized until verified.';
