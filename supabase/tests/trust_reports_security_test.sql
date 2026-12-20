@@ -73,12 +73,15 @@ begin
  end;
 end $$;
 reset role;
-set role service_role;
 select set_config('request.jwt.claim.role','service_role',false);
-select public.cashup_trust_review_report((select id from public.cashup_trust_reports where reporter_user_id='00000000-0000-4000-8000-000000000001' order by created_at limit 1),'00000000-0000-4000-8000-000000000002','triage','Prima valutazione');
-do $ begin
+do $$
+declare v_report_id uuid;
+begin
+ select id into v_report_id from public.cashup_trust_reports
+ where reporter_user_id='00000000-0000-4000-8000-000000000001'
+ order by created_at limit 1;
+ perform public.cashup_trust_review_report(v_report_id,'00000000-0000-4000-8000-000000000002','triage','Prima valutazione');
  if (select count(*) from public.cashup_trust_report_events) <> 1 then raise exception 'moderator transition must create an audit event'; end if;
- if (select status from public.cashup_trust_reports where reporter_user_id='00000000-0000-4000-8000-000000000001' order by created_at limit 1) <> 'triage' then raise exception 'review status must update'; end if;
-end $;
-reset role;
+ if (select status from public.cashup_trust_reports where id=v_report_id) <> 'triage' then raise exception 'review status must update'; end if;
+end $$;
 select 'PASS: authenticated report submission, owner-only reads, no client mutation, hourly cap, service-only review and audit history.' as result;
