@@ -60,6 +60,8 @@ begin
   insert into public.cashup_financial_wallet_accounts(owner_user_id,currency,ledger_kind)
   values(v_owner,'EUR','fiat') returning id into v_wallet;
 
+  update public.cashup_financial_wallet_accounts set account_status='active' where id=v_wallet;
+
   insert into public.cashup_financial_journals(wallet_account_id,owner_user_id,currency,source_type,source_id,idempotency_key)
   values(v_wallet,v_owner,'EUR','test','balanced','test-journal-0001') returning id into v_journal;
 
@@ -78,6 +80,14 @@ begin
   insert into public.cashup_financial_entries(journal_id,owner_user_id,currency,entry_side,amount_minor)
   values(v_journal,v_owner,'EUR','credit',1);
   update public.cashup_financial_journals set status='posted',posted_at=now() where id=v_journal;
+
+  begin
+    update public.cashup_financial_journals set source_id='tampered' where id=v_journal;
+    raise exception 'posted journal identity was mutable';
+  exception when raise_exception then
+    if sqlerrm = 'posted journal identity was mutable' then raise; end if;
+    if position('Journal identity is immutable' in sqlerrm)=0 then raise; end if;
+  end;
 
   begin
     update public.cashup_financial_entries set amount_minor=200
