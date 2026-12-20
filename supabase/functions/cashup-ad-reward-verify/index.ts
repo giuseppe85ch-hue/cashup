@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       !/^[0-9a-f-]{36}$/i.test(userId) ||
       !/^[a-zA-Z0-9._-]{2,80}$/.test(placement) ||
       !Number.isInteger(points) || points < 1 || points > 100 ||
-      !/^\\d{10}$/.test(timestamp) ||
+      !/^\d{10}$/.test(timestamp) ||
       Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300 ||
       !/^[0-9a-f]{64}$/.test(signature)
     ) {
