@@ -14,4 +14,4 @@ for (const id of ["cashup-arcade-expansion", "path-grid", "hang-letters", "sum-g
 assert.ok(page.includes('id="cashup-arcade-expansion"'), "arcade expansion is not mounted");
 assert.ok(page.includes('src="/games/arcade-expansion.js"'), "arcade expansion script is not loaded");
 assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,5,"expected five additional game panels");
-process.stdout.write("PASS: four additional CASHUP arcade prototypes are registered and mounted.\n");
+process.stdout.write("PASS: five additional CASHUP arcade prototypes are registered and mounted.\n");
