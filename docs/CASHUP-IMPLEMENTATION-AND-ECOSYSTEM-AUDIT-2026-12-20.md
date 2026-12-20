@@ -90,3 +90,10 @@ The documentation describes Market, Luxury, Live, Deals, Seller, Arcade, Motor, 
 - Added `scripts/test-arcade-expansion.cjs` and `npm run test:arcade-expansion`; cross-platform CI now runs the integration check and JavaScript syntax checks for the new arcade scripts.
 - Reconciled the main complete-game target in `games/catalog-policy.json` and its validator to 2,000,000, while retaining 20,000 mini-game concepts as a separate catalog. This is a target correction, not a claim that either catalog has been implemented as complete games.
 - Latest branch commits are visible at https://github.com/giuseppe85ch-hue/cashup/commits/feature/cashup-200k-games-200-launch. CI runs triggered by these changes were pending when this follow-up was recorded; no new green result is claimed here.
+
+## Follow-up implementation — game production factory
+- Added `scripts/new-game-package.mjs`, exposed as `npm run game:scaffold`. It creates an original CASHUP package scaffold linked to one of the 345 approved game families and one of the 100 categories.
+- Every scaffold starts as design-only, non-playable and excluded from the two-million count. It includes explicit gameplay, controls, accessibility, save/load, offline, security, device-QA, regression and release gates.
+- Added a CI test that creates a temporary package, checks the family linkage and non-counting status, and removes the test artifact.
+- Added `games/FACTORY.md` describing the internal production pipeline and the rule that no procedural variant or scaffold can count as a finished game.
+- This is production tooling, not completion of the two-million-game target. The current playable register remains fourteen prototypes; none are certified as production releases by this change.
