@@ -269,3 +269,28 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 | Controllo Expo/Android sul commit `9cb29ec` | In corso all'ultimo controllo | Expo check superato; compilazione APK ed emulatore ancora in esecuzione; run https://github.com/giuseppe85ch-hue/cashup/actions/runs/45039792770 |
 | iOS sul commit `9cb29ec` | In corso all'ultimo controllo | Installazione dipendenze in corso; run https://github.com/giuseppe85ch-hue/cashup/actions/runs/45039792804 |
 
+
+
+## 13. Stato verificato del registro moduli — 20 dicembre 2026
+
+Fonte macchina: `ecosystem/modules.json` e `ecosystem/module-specifications.json`.
+
+- Moduli registrati: **76** in **22** categorie.
+- Stato del registro: **1 active**, **2 beta**, **73 planned**.
+- Active: Account & Profile.
+- Beta: CASHUP Steps e CASHUP Games. Beta non significa rilascio commerciale completo.
+- Tutti gli altri moduli restano pianificati: la specifica/workspace registrata non dimostra l'esistenza di un flusso utente funzionante.
+- La specifica dei moduli è una struttura di dominio e non una prova di implementazione completa.
+
+### Verifiche CI correnti sul branch di lavoro
+
+- Commit verificato: `b2ce7ce9c62de1380cf0c3c106736adf6436e4e6`.
+- Cross-platform checks: **success** (run 50649291239): validazione web/PWA, regressione PostgreSQL account deletion, progetto iOS e bundle JavaScript.
+- Dependency security verification: **success** (run 50649291231).
+- Native app validation: `expo-check` **success**; `android-release` ancora **in progress** nel run 50649291230 al momento dell'aggiornamento.
+- Il test diagnostico del contapassi è stato aggiunto alla pipeline nativa. Non equivale alla calibrazione su dispositivo fisico.
+- Nessun merge, deploy, pagamento, provider commerciale o spesa è autorizzato da questo aggiornamento.
+
+### Regola unica di avanzamento
+
+Ogni modulo passa da Planned a Beta solo con route e flusso funzionante, dati/backend e permessi coerenti, test automatici e prova manuale. Passa a Active/Operativo solo dopo QA, sicurezza, accessibilità, privacy, localizzazione e dipendenze commerciali verificate. Il conteggio dei moduli registrati non va mai presentato come conteggio dei moduli completati.
