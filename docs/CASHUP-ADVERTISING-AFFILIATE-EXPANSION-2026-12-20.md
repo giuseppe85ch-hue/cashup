@@ -1,0 +1,130 @@
+# CASHUP — Advertising, Affiliate & Commerce Media Expansion (2026-12-20)
+
+## Purpose and status
+This document expands CASHUP's revenue strategy for web, PWA, Android and iOS. It is a research and product-design plan, not an activated advertising account, signed partnership, approved integration or revenue forecast. All network participation remains subject to eligibility review, terms, privacy compliance and separate approval before any commitment or spend.
+
+## Executive direction
+Build a diversified monetization system rather than depending on one ad network:
+1. Programmatic in-app ads for eligible adult/general-audience inventory.
+2. Rewarded video and offerwalls with transparent, non-cash in-app benefits.
+3. Affiliate commerce and travel offers matched to user intent.
+4. Direct sponsored placements, sponsored missions and brand campaigns.
+5. CASHUP-owned advertiser marketplace and campaign dashboard over time.
+6. Retail/commerce media and local merchant advertising where measurable outcomes can be demonstrated.
+
+No revenue is guaranteed. Measure net cleared revenue after invalid traffic, refunds, attribution loss, network share, payment fees, taxes and operating costs.
+
+## A. Advertising demand and monetization candidates
+
+| Candidate | Inventory / model | Potential CASHUP use | Important qualification |
+|---|---|---|---|
+| Google AdMob | App ads, mediation, direct deals and house ads | Android/iOS ad units; test demand and formats | Free platform; earnings depend on valid ad activity and policy compliance. Verify current app eligibility and SDK fit. |
+| AppLovin MAX | Auction mediation, rewarded, interstitial, banner, native | Game inventory and eligible app placements | Publisher policies and SDK/platform integration must be checked; mediation does not guarantee uplift. |
+| Unity LevelPlay / Unity Ads / Tapjoy | Mediation, rewarded video, offerwall | Arcade, opt-in rewarded experiences, offerwall | Test each format and reward callback; protect children and avoid misleading rewards. |
+| RevContent | Native, display, newsletter and mobile-app ads | Web/PWA editorial or content areas; potentially app inventory | Application and each domain/property are reviewed; payout thresholds and international payment requirements matter. |
+| Regional demand partners | Local ad demand, app/web publisher deals | Japan, MENA and other target markets | Evaluate country coverage, app/WebView acceptance, consent, reporting, payout currency and minimums. Existing DMS outreach is pending. |
+| Direct brand campaigns | Flat-fee sponsorship, CPM, CPC, CPA or hybrid | Sponsored events, branded missions, featured offers | CASHUP controls placement, category exclusions, creative review, campaign cap and reporting. No guaranteed outcomes. |
+| Retail / commerce media | Sponsored product listings, retailer offers, measurable sales | CASHUP Market, Deals, Seller and shopping discovery | Needs actual purchase intent and clean attribution; never sell or export identifiable user data. |
+
+Official reference pages:
+- Google AdMob: https://support.google.com/admob/answer/7356092
+- AppLovin MAX: https://applovin.com/en/monetization
+- Unity monetization / LevelPlay / Tapjoy: https://unity.com/solutions/app-monetization
+- Unity implementation and test workflow: https://docs.unity.com/en-us/monetization/getting-started/process-overview
+- RevContent publisher monetization: https://www.revcontent.com/publishers
+- Google AdMob mediation network formats: https://developers.google.com/admob/unity/choose-networks
+
+## B. Affiliate and performance partnership candidates
+
+| Network / model | Published positioning | CASHUP opportunity | Due diligence |
+|---|---|---|---|
+| impact.com | Affiliate, mobile-app, creator and content publishers; CPA, flat fee, hybrid and performance campaigns | One partner marketplace for retail, travel, technology, lifestyle and service offers | Confirm app/WebView eligibility, account fees (if any), country coverage, attribution, tax onboarding and payout schedule. |
+| Awin | Broad brand marketplace; coupon, cashback, comparison and other publisher models | Market, Deals, cashback funded by merchant, price comparison and category hubs | Each advertiser approves publishers and traffic types separately; validate tracking and exclusions. |
+| CJ | Global publisher network, mobile/in-app and cross-channel tracking, APIs and multi-currency payouts | International travel, retail, finance and technology offers | Verify program-specific app approvals, commission reversals, payout rules and any account requirements. |
+| Admitad | Mobile app publishers, OEM, e-commerce, travel, fintech, utilities, gaming; tracking links and postbacks | App-first affiliate campaigns, smart links, coupons and offer discovery | Confirm country and vertical availability, MMP needs, traffic-source restrictions and payout terms. |
+| Direct affiliate programmes | Direct merchant agreements, including already contacted travel/eSIM partners | Better-fit offers and direct commercial relationships | Compare effective commission, conversion rate, reversals, attribution window, payout threshold and invoice/tax requirements. |
+
+Official reference pages:
+- impact.com publisher marketplace: https://impact.com/partners/affiliate-partners/
+- Awin publisher partner types: https://www.awin.com/us/publishers/other-partner-types
+- CJ publishers: https://www.cj.com/publisher
+- Admitad mobile publishers: https://www.admitad.com/mobile-publishers/
+- Admitad affiliates: https://www.admitad.com/affiliates
+
+## C. New CASHUP advertising products to sell directly
+
+1. **CASHUP Sponsored Missions** — a brand funds a clearly labelled mission; payment can be fixed-fee plus optional verified completion fee. The user receives only the disclosed partner-funded benefit.
+2. **CASHUP Local Spotlight** — paid, labelled local business placements with radius/category targeting based on user-selected location; no sale of precise location histories.
+3. **CASHUP Deal of the Day** — sponsored offer card with tracked outbound click and sale reporting.
+4. **CASHUP Brand Challenges** — branded non-cash challenge, team event or community goal, with capped campaign budget and clear participation rules.
+5. **CASHUP Creator Briefs** — brands pay CASHUP for a campaign brief; creators participate only under transparent terms, moderation and rights agreements.
+6. **CASHUP Product Passport Sponsorship** — paid placement in product discovery, warranty, repair and sustainability information, clearly separated from independent product facts.
+7. **CASHUP Travel Intent Offers** — eSIM, hotel, activity, transport and insurance offers shown when the user is actively planning a trip.
+8. **CASHUP Merchant Dashboard** — self-serve campaign creation, budget caps, creative upload, approval workflow, conversion reporting and invoice history.
+9. **CASHUP Sponsored Search / Category Boost** — merchants pay for clearly marked visibility; organic ranking remains separate and transparent.
+10. **CASHUP Research Panels** — businesses pay for voluntary, consent-based surveys or product feedback; no personal data resale and no coercive reward design.
+11. **CASHUP B2B Lead Referral** — qualified business enquiries routed to providers with explicit user consent; payment per validated lead or closed sale, with disclosure.
+12. **CASHUP White-label Campaign Toolkit** — sell campaign management software and reporting to merchants, agencies, tourism boards and event organisers.
+
+## D. Additional affiliate verticals
+
+- Everyday household: appliances, repair parts, energy-saving products, home services and consumables.
+- Mobility: vehicle parts, tyres, servicing, rentals, charging, public transport and roadside assistance.
+- Travel: accommodation, eSIM, activities, transfers, rail, car rental and luggage.
+- Food: meal kits, grocery delivery, kitchen equipment and restaurant bookings where programmes permit.
+- Sport and outdoors: equipment, events, lessons and memberships.
+- Learning and work: courses, books, productivity software, hosting, business software and professional tools.
+- Digital services: cloud storage, cybersecurity, software subscriptions, document tools and creator tools.
+- Family and accessibility: assistive products, accessible travel and family services, with strict suitability and privacy checks.
+
+Do not promote regulated financial products, gambling, alcohol, nicotine, unsafe supplements or other restricted categories without a dedicated legal and policy review. Children must not receive behavioural advertising or purchase pressure.
+
+## E. CASHUP's own advertising exchange — staged product concept
+Longer-term opportunity: build an owned marketplace connecting advertisers directly to CASHUP's placements:
+- Inventory catalogue: app, web, games, content, local, travel and event placements.
+- Advertiser onboarding: company verification, billing profile, creative review and category restrictions.
+- Campaign builder: geography at coarse level, language, context, placement, dates, frequency cap and budget cap.
+- Pricing: CPM, CPC, CPA, fixed sponsorship and hybrid; minimums only when clearly disclosed and separately accepted.
+- Attribution: campaign IDs, click IDs, postbacks, deduplication, refund/reversal handling and fraud checks.
+- Reporting: impressions, viewability where available, clicks, qualified leads, conversions, net payable amounts and audit trail.
+- Brand safety: blocked categories, age controls, content exclusions, ad review and rapid takedown.
+- Privacy: consent signals, data minimisation, retention limits, no sale of personal data, and no sensitive profiling.
+- Payments: pre-funded or invoiced campaign budgets only after legal/tax and payment-provider readiness; do not finance advertiser campaigns from CASHUP cash.
+
+## F. Ad experience and user trust rules
+- Ads are visibly labelled; sponsored ranking never masquerades as organic.
+- Rewarded video is always opt-in. The reward and eligibility are stated before the ad; reward only after a verified completion callback.
+- No reward for clicking an ad, no forced ad views, no self-clicks, no incentivised invalid traffic.
+- No ads in sensitive moments, account deletion, safety flows or payment confirmation.
+- Frequency caps and user controls; monitor complaints, retention and accessibility.
+- Separate child-directed surfaces and apply the stricter child privacy/ad rules. Do not use behavioural targeting for children.
+- Do not use paid randomised prize mechanics as a monetization shortcut.
+- Consent and privacy controls must be designed for EEA/UK and other applicable markets before production traffic.
+- Maintain app-ads.txt / sellers.json and ads.txt where relevant; verify each partner's required declarations and ownership.
+- Use test mode and real-device QA before live ads. Confirm SDK size, permissions, battery/network impact, WebView constraints and app-store rules.
+- Keep an ad-network kill switch and remote placement controls.
+
+## G. Measurement and partner selection
+Track each candidate using a common scorecard:
+- App + web + WebView eligibility; iOS and Android support.
+- Countries, languages and advertiser demand.
+- Revenue basis, eCPM / EPC / CPA transparency and actual net payout.
+- Attribution window, cross-device tracking, postback/API availability and deduplication.
+- Reversal/refund rules, payout minimum, payout currency, payment methods and tax documentation.
+- No setup fee, monthly minimum, prepaid balance, exclusivity or minimum guarantee unless separately approved.
+- Ad quality controls, blocked categories, child-safety options and privacy documentation.
+- Integration effort, SDK weight, support responsiveness and ability to exit without lock-in.
+
+Do not compare headline commission percentages alone. Compare expected net contribution per eligible session or purchase after conversion rate, reversals, payout friction and support costs. Never forecast revenue without actual audience, traffic and conversion data.
+
+## H. Immediate low-cost sequence
+1. Finish eligibility and commercial-term checks for existing replies (AirOva, PlanJapan, Saily, NUMU) and existing unanswered outreach. Do not resend duplicate cold emails.
+2. Prepare a publisher factsheet describing only verified live properties, actual audience/traffic (when measured), platform status, target countries, placements and privacy approach. Never invent audience numbers.
+3. Prioritise no-fixed-fee, no-minimum, non-exclusive, app-compatible affiliate programmes and ad networks.
+4. Design placement inventory and a direct sponsorship rate-card draft, but do not publish prices until audience and delivery capability are measured.
+5. Implement a privacy-safe event and attribution schema before activating live campaigns.
+6. Pilot one travel vertical and one everyday-commerce vertical; compare real net commissions and user experience.
+7. Build the merchant campaign dashboard only after direct advertiser interviews and at least three credible paid-pilot intentions.
+
+## I. Approval boundary
+This plan does not create accounts, accept network terms, submit applications, integrate SDKs, activate tracking, publish advertising, issue invoices, promise user rewards, send new outreach, spend money or sign contracts. Each consequential action requires its own approval. CASHUP's existing constraint against paid external game development remains unchanged.
