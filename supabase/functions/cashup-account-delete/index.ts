@@ -45,6 +45,11 @@ Deno.serve(async (req) => {
     const admin = createClient(supabaseUrl, serviceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+    const { error: revokeError } = await admin.auth.admin.signOut(tokenMatch[1], "global");
+    if (revokeError) {
+      return reply(500, { error: "Account sessions could not be revoked" });
+    }
+
     const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
     if (deleteError) {
       return reply(500, { error: "Account deletion could not be completed" });
