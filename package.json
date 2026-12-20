@@ -34,7 +34,8 @@
     "test:kids-family": "node scripts/test-kids-family-desk.cjs",
     "test:live-events": "node scripts/test-live-events-desk.cjs",
     "test:luxury": "node scripts/test-luxury-desk.cjs",
-    "test:ai-agents": "node scripts/test-ai-agents-studio.cjs"
+    "test:ai-agents": "node scripts/test-ai-agents-studio.cjs",
+    "test:ecosystem-readiness": "node scripts/test-ecosystem-readiness.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
