@@ -37,7 +37,8 @@
     "test:ai-agents": "node scripts/test-ai-agents-studio.cjs",
     "test:ecosystem-readiness": "node scripts/test-ecosystem-readiness.cjs",
     "test:financial-core-contract": "node scripts/test-financial-core-contract.cjs",
-    "test:financial-core-schema": "node scripts/test-financial-core-schema.cjs"
+    "test:financial-core-schema": "node scripts/test-financial-core-schema.cjs",
+    "test:seller-desk": "node scripts/test-seller-desk.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
