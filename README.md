@@ -78,6 +78,13 @@ The consolidated product portfolio, commercial priorities, international market 
 
 These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
 
+## Creator & Office Studio (20 December 2026)
+
+- Added `ecosystem/creator-office-studio.html` and linked it from the ecosystem hub.
+- Supports private local projects for documents, social posts, articles, video/podcast scripts, storyboards, presentations, translation drafts and editorial campaigns, with starter templates, search and Markdown/JSON export.
+- Added `npm run test:creator-office-studio` and a cross-platform CI regression step.
+- No AI model, image/video generation provider, translation engine, cloud file storage or social publishing integration is connected.
+
 ## Everyday Studio (20 December 2026)
 
 - Added `ecosystem/everyday-studio.html` and linked it from the ecosystem hub.
