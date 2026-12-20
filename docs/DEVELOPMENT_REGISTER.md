@@ -38,11 +38,12 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 |---|---|---|
 | Catalogo concettuale giochi | Verificato | L'indice corrente registra 20.000 concept in 19 file JSON |
 | Categorie giochi | In sviluppo | README registra 100 categorie con voci e 500 pianificate, per 600 previste |
-| Quattordici prototipi giocabili | Verificato | Reflexes, Memory, Math Challenge, Quick Quiz |
+| Quattordici prototipi arcade | In sviluppo | 14 prototipi registrati; quattro aggiunti nell'ultima espansione; QA di produzione ancora necessario |
 | Salvataggio locale punteggi/partite | Verificato | Prototipi con persistenza locale |
 | Sincronizzazione cloud progressi | In sviluppo | Modulo Supabase presente; test end-to-end, RLS e integrità da completare |
 | Anticheat e premi monetari nei giochi | Pianificato | Non attribuire premi in denaro a punteggi non verificati |
-| Catalogo ampio di giochi realmente giocabili al lancio | Pianificato | I 20.000 concetti non sono 20.000 giochi finiti; serve piano di produzione e QA |
+| Factory interna per nuovi giochi | In sviluppo | Generatore di pacchetti per 345 famiglie, con schede di design e gate obbligatori; non crea giochi finiti automaticamente |
+| Catalogo di 2.000.000 giochi completi | Pianificato | 20.000 concept attuali; il conteggio cresce solo dopo implementazione, contenuti, accessibilità, sicurezza, QA dispositivo e approvazione individuale |
 
 ## 4. Backend, sicurezza e monetizzazione
 
