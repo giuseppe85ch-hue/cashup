@@ -76,3 +76,13 @@ Questi sono target interni di QA, non risultati già ottenuti:
 - Esito: test di accuratezza fallito. Non applicare una correzione percentuale fissa sulla base di questo singolo campione; indagare il comportamento del sensore e introdurre una validazione del movimento prima di contare i delta.
 - Issue di tracciamento: https://github.com/giuseppe85ch-hue/cashup/issues/31
 - I premi restano disattivati fino a nuove build QA e verifiche fisiche superate.
+
+
+## Verifica CI aggiornata — 20/12/2026
+
+- Commit verificato: `b8891bf6b2661666cee54f94738a02d298c99e04`.
+- Workflow Web/PWA: **SUCCESS**. Sono passati i controlli del catalogo, dei prototipi, della factory giochi, del registro ecosistema, dei webhook reward, del contratto di cancellazione account, della diagnostica contapassi e della sintassi web.
+- Regressione PostgreSQL: **SUCCESS**. Sono passati i test delle migrazioni per cronologia cancellazione account, RLS dei moduli unificati e grants/sicurezza delle RPC reward.
+- Audit dipendenze: **SUCCESS**.
+- Validazione iOS: ancora in esecuzione durante la verifica; generazione progetto nativo in corso. Validazione Android: workflow in stato pending e job non ancora disponibili.
+- Questi risultati CI non sostituiscono la build/installazione e i test fisici sul Poco M7 4G. Il problema misurato di sovracontaggio (+90% nel campione da 20 passi) resta aperto; nessun premio viene abilitato.
