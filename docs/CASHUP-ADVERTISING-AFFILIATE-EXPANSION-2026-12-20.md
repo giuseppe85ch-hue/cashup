@@ -165,3 +165,29 @@ Google's current bidding partner directory is a useful starting point for verify
 
 ### Source quality note
 The candidate list combines official network partner directories and product pages with current industry comparison articles. Official partner and policy documentation takes precedence. Industry articles are useful for discovering candidates, but claims about rankings, payouts, minimums or performance must be independently checked with the network.
+
+
+## K. Official-source verification and quickest low-cost tests (20 Dec 2026)
+
+This section records a fresh check of official network documentation. It does not imply publisher approval, account creation, app integration or revenue.
+
+### Priority 1 — affiliate tests before SDK work
+- **Awin Publisher**: its Italian publisher pages state free registration and no activation/recurring platform fees for affiliate partners, and explicitly describe cashback, coupon, loyalty/reward and comparison publishers. Individual advertisers still approve each publisher and impose their own programme terms. Official sources: https://www.awin.com/it/pricing/affiliate-partners ; https://www.awin.com/it/publisher/other-partner-types ; https://www.awin.com/it/faq .
+- **Adtraction**: official partner onboarding describes a free account, channel review, brand applications, and commission on purchases attributed to approved links. Check which advertisers accept an app/PWA channel and whether Italy is available before relying on it. Official source: https://adtraction.com/partners .
+- **Direct affiliate partners already in the pipeline**: AirOva, PlanJapan and Saily remain candidates only; their programme terms and the app/site eligibility questions must be closed before any live promotion. NUMU remains subject to individual app/WebView review and fulfilment requirements.
+
+### Priority 2 — app advertising after release readiness
+- **Google AdMob**: official onboarding requires a Google account, an app/ad unit, payment details, app ownership verification and review. Google says review is typically up to 24 hours but can rarely take up to two weeks. Official sources: https://admob.google.com/home/get-started/ ; https://support.google.com/admob/answer/15948559?hl=en .
+- **AppLovin MAX**: official publisher page states MAX mediation is free to publishers; bidding networks pay AppLovin a fee on generated ad revenue. App eligibility and SDK integration still apply. Official source: https://www.applovin.com/en/monetization .
+- **InMobi**: official onboarding requires account, payment setup, inventory, ads.txt/app-ads.txt, integration and testing. Its publisher guidance states Net 60 payment and a configurable minimum threshold in the stated range of USD 300–10,000. This is not a first-choice quick-cash route. Official source: https://support.inmobi.com/monetize/getting-started/ .
+
+### Execution order and stop conditions
+1. Prepare truthful publisher descriptions for the public PWA and planned app channels; do not state unmeasured users, downloads or traffic.
+2. Check Awin and Adtraction channel eligibility and advertiser availability without accepting any paid service, exclusivity or minimum commitment.
+3. Close the pending direct-partner questions and keep only offers whose app/web traffic, commission attribution, reversals, payout currency, threshold and invoice/tax process are confirmed in writing.
+4. Defer SDK integrations until native app builds, consent/CMP, child-directed safeguards, app-ads.txt, ad placement controls and real-device QA pass.
+5. Reject any network that requires upfront spend, monthly minimums, prepaid balances, forced redirects, invalid incentivised clicks or data sharing beyond necessary consented ad signals.
+6. Start with one affiliate vertical and one ad format; compare net cleared revenue, not gross dashboard estimates.
+
+### Explicit current status
+No new account was created, no application was submitted, no advertiser programme was joined, no SDK was added, no campaign was activated and no commercial terms were accepted in this update. The public CASHUP property and native releases still have readiness gaps recorded in the implementation audit. Research documentation is not a completed monetization integration.
