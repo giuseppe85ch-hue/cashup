@@ -192,3 +192,11 @@ Privacy and terms pages are present as drafts and require legal completion befor
 ## Ecosystem Readiness dashboard
 
 Open `ecosystem/readiness.html` for a central view of all 76 registered modules, category and status filters, functional workspaces, quality gates and API data contracts. The dashboard cross-checks the three versioned registries before rendering. It reports registered maturity only; it does not claim that planned modules, payment providers, rewards, or external services are live. Run `npm run test:ecosystem-readiness` for its regression check.
+
+
+## Core commerce and financial ledger design
+
+- Added `ecosystem/financial-core-contract.json` and `docs/CASHUP_CORE_COMMERCE_LEDGER_SPEC.md` as the provider-neutral design baseline for orders, payment intents, append-only double-entry wallet ledger, points/partner-funded cashback, seller settlements and partner commissions.
+- Rules include integer minor-unit money, per-currency journal balancing, immutable posted entries, reversal-based corrections, idempotency, signed/replay-protected provider webhooks, server-authoritative amounts and no direct client writes.
+- Added `npm run test:financial-core-contract` and a CI regression step.
+- This is a contract/specification and static regression only. No payment provider was selected or connected; no money wallet, checkout, payout or new live database schema was activated.
