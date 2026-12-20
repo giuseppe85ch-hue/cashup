@@ -77,6 +77,12 @@ jobs:
         run: npm run test:fishing-outdoor
       - name: Test CASHUP Kids and Family Desk
         run: npm run test:kids-family
+      - name: Test CASHUP Live and Events Desk
+        run: npm run test:live-events
+      - name: Test CASHUP Luxury Desk
+        run: npm run test:luxury
+      - name: Test CASHUP AI and Agents Studio
+        run: npm run test:ai-agents
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
