@@ -9,6 +9,7 @@ has(/SUPABASE_SERVICE_ROLE_KEY/, "server-side service role key must be required"
 has(/crypto\.subtle\.importKey[\s\S]*?HMAC[\s\S]*?SHA-256/, "signature must use HMAC-SHA256");
 has(/x-cashup-signature/, "signature must arrive in the dedicated header");
 has(/x-cashup-timestamp/, "signed provider timestamp must arrive in a dedicated header");
+assert.ok(source.includes("!/^\\\\d{10}$/.test(timestamp)"), "timestamp must be exactly ten decimal digits");
 has(/Math\.abs\(Math\.floor\(Date\.now\(\) \/ 1000\) - Number\(timestamp\)\) > 300/, "provider callbacks outside the five-minute replay window must be rejected");
 has(/\[timestamp, provider, providerEventId, userId, placement, String\(points\)\]\.join\("\\|"\)/, "timestamp must be included in the HMAC canonical message");
 has(/safeEqual\(signature, expected\)/, "provider signature must be checked before database writes");
