@@ -2,16 +2,27 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const source = fs.readFileSync("games/arcade-expansion.js", "utf8");
 const page = fs.readFileSync("games/index.html", "utf8");
+const arcade = fs.readFileSync("games/arcade.js", "utf8");
+const extra = fs.readFileSync("games/extra-arcade.js", "utf8");
 const register = fs.readFileSync("games/PLAYABLE_GAMES.md", "utf8");
-const ids = ["path-memory", "secret-word", "target-sum", "higher-lower", "number-race"];
+const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race"];
 for (const id of ids) {
-  assert.ok(source.includes('"'+id+'"'), "missing score key: "+id);
   assert.ok(register.includes("| "+id+" |"), "missing playable register entry: "+id);
+}
+for (const id of ["path-memory", "secret-word", "target-sum", "higher-lower", "number-race"]) {
+  assert.ok(source.includes('"'+id+'"'), "missing score key: "+id);
 }
 for (const id of ["cashup-arcade-expansion", "path-grid", "hang-letters", "sum-grid", "higher-up", "higher-down", "race-question", "race-answer", "race-submit", "race-start"]) {
   assert.ok(source.includes(id), "missing UI contract: "+id);
 }
 assert.ok(page.includes('id="cashup-arcade-expansion"'), "arcade expansion is not mounted");
 assert.ok(page.includes('src="/games/arcade-expansion.js"'), "arcade expansion script is not loaded");
-assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,5,"expected five additional game panels");
-process.stdout.write("PASS: five additional CASHUP arcade prototypes are registered and mounted.\n");
+assert.ok(page.includes("Questi tre prototipi sono giocabili subito."), "first arcade section count must match arcade.js");
+assert.ok(page.includes("Altri cinque giochi CASHUP"), "second expansion heading must report five games");
+assert.ok(page.includes("Cinque prototipi aggiuntivi"), "second expansion description must report five games");
+assert.ok(arcade.includes("Memory CASHUP") && arcade.includes("Sfida matematica") && arcade.includes("Quiz rapido"), "the first arcade section must contain three games");
+assert.equal((extra.match(/NUOVO PROTOTIPO/g)||[]).length,6,"expected six games in the first expansion");
+assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,5,"expected five games in the second expansion");
+assert.equal(ids.length,15,"expected fifteen unique playable game IDs");
+assert.match(register, /Status: 15 playable arcade prototypes/);
+process.stdout.write("PASS: fifteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
