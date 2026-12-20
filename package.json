@@ -21,7 +21,8 @@
     "test:account-deletion": "node scripts/test-account-deletion-function.cjs",
     "test:commerce-desk": "node scripts/test-commerce-desk.cjs",
     "test:everyday-studio": "node scripts/test-everyday-studio.cjs",
-    "test:creator-office-studio": "node scripts/test-creator-office-studio.cjs"
+    "test:creator-office-studio": "node scripts/test-creator-office-studio.cjs",
+    "test:operations-control": "node scripts/test-operations-control-center.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
