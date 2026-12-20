@@ -51,6 +51,8 @@ jobs:
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
         run: npm run test:ecosystem
+      - name: Test CASHUP Commerce and Business Desk
+        run: npm run test:commerce-desk
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
