@@ -33,6 +33,17 @@
 
 Un APK QA con il servizio hardware è stato compilato sul commit `56417e4e`, ha verificato il bundle embedded ed è stato installato/avviato con successo nell'emulatore Android (run `49455216271`, job `android-release`). Il commit successivo `55374ba9` corregge la conservazione dello stato `tracking_active` durante la distruzione/ricreazione sticky del servizio; la relativa build e i controlli sono in corso (run `49457006212`). Questo non equivale al test sul telefono fisico. Nessun APK con il servizio hardware è stato ancora collaudato sullo Xiaomi Poco M7 4G.
 
+## Diagnostica incrociata sensori Android — 20/12/2026
+
+Il servizio foreground registra, quando disponibili, tre flussi separati:
+- `TYPE_STEP_COUNTER`: unica sorgente che alimenta attualmente il totale giornaliero CASHUP;
+- `TYPE_STEP_DETECTOR`: eventi di passo indipendenti, registrati solo come confronto diagnostico;
+- `TYPE_ACCELEROMETER`: campioni e massima accelerazione lineare osservata, registrati solo come diagnostica.
+
+Il bridge Android espone disponibilità dei sensori, numero eventi detector, numero campioni accelerometro, ultimo delta grezzo del contatore, durata dell'intervallo e massima accelerazione lineare. Questi dati servono a capire se la sovrastima nasce dal contatore del produttore o da un comportamento anomalo del sensore.
+
+**Importante:** il detector non viene sommato al contatore e non è ancora usato per scartare passi. Non è stato applicato alcun fattore correttivo fisso. Un filtro di accettazione basato sull'accelerometro richiede prima dati raccolti sul Poco M7 durante camminata reale, braccio mosso senza camminare, telefono fermo e diverse velocità; altrimenti rischierebbe di eliminare passi validi o confermare falsi positivi. I premi restano disattivati fino al superamento delle prove fisiche.
+
 ## Diagnostica origini dati
 
 La schermata CASHUP Steps conserva l'azione facoltativa **Analizza le fonti dei passi**. La versione nativa può leggere le registrazioni giornaliere dettagliate tramite `queryQuantitySamples` e raggruppare localmente i campioni per `sourceId` / `sourceName`.
