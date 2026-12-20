@@ -120,3 +120,11 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - Tracks pipeline stages, manually estimated opportunity values and commission rates, with local editing, filtering and JSON export.
 - Values are estimates only. This browser-local register does not contact partners, activate advertising, create contracts, calculate earned revenue or process payments. Verify legal, tax, privacy and commercial terms before any real agreement.
 - Regression: `npm run test:partner-revenue`.
+
+
+## Support & Trust Desk
+
+- Added `ecosystem/support-trust-desk.html` for internal triage of support, technical, safety, suspected fraud, privacy, payment, accessibility and partner cases.
+- Includes priority/status lifecycle, edit/delete, filters and JSON export.
+- Browser-local prototype only: no ticket delivery, account enforcement, moderation action, notification or secure case storage. Do not enter personal or sensitive information. Production use requires authenticated server storage, role-based access, audit logging, retention controls and privacy workflows.
+- Regression: `npm run test:support-trust`.
