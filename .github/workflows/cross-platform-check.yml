@@ -49,6 +49,10 @@ jobs:
         run: npm run test:game-factory
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
+      - name: Test ecosystem catalog consistency
+        run: npm run test:ecosystem
+      - name: Test signed ad reward webhook security
+        run: npm run test:ad-webhook
       - name: Validate ecosystem implementation contracts and workspaces
         run: node scripts/validate-ecosystem-implementation.mjs
       - name: Validate CASHUP BRAIN agent governance
