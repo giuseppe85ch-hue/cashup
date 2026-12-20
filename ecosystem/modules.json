@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "CASHUP",
   "stage": "ecosystem-scaffold",
-  "moduleCount": 76,
+  "moduleCount": 79,
   "categories": [
     "ai",
     "business",
@@ -635,6 +635,30 @@
       "description": "Employer- and merchant-funded loyalty, gift and reward campaigns with funding verification.",
       "path": "/business-rewards",
       "status": "planned"
+    },
+    {
+      "id": "live-events-desk",
+      "name": "Live & Events Desk",
+      "category": "events",
+      "description": "Local planning register for livestream concepts, events, webinars, tournaments and schedules.",
+      "path": "/ecosystem/live-events-desk.html",
+      "status": "beta"
+    },
+    {
+      "id": "luxury-desk",
+      "name": "Luxury Desk",
+      "category": "commerce",
+      "description": "Local premium-goods catalogue and draft listing workspace; no authentication, checkout or payments.",
+      "path": "/ecosystem/luxury-desk.html",
+      "status": "beta"
+    },
+    {
+      "id": "ai-agents-studio",
+      "name": "AI & Agents Studio",
+      "category": "ai",
+      "description": "Local agent design, governance and test workspace; no model connection or autonomous execution.",
+      "path": "/ecosystem/ai-agents-studio.html",
+      "status": "beta"
     }
   ]
 }
