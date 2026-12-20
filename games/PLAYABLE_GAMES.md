@@ -18,6 +18,7 @@ Status: 14 playable arcade prototypes are implemented in the feature branch. Fou
 | secret-word | La parola segreta | letter-by-letter word guessing | repeated letters, win/loss, keyboard accessibility, terminal state |
 | target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, terminal state |
 | higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
+| number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |
 
 ## Shared behavior
 
