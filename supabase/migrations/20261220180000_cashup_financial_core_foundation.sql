@@ -231,6 +231,72 @@ create trigger cashup_financial_payment_intent_update_guard
 before update on public.cashup_financial_payment_intents
 for each row execute function public.cashup_financial_guard_payment_intent_update();
 
+
+-- A journal must belong to an active wallet with matching owner and currency.
+create or replace function public.cashup_financial_validate_journal_wallet()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+declare
+  v_owner uuid;
+  v_currency char(3);
+  v_status text;
+begin
+  select w.owner_user_id, w.currency, w.account_status
+    into v_owner, v_currency, v_status
+  from public.cashup_financial_wallet_accounts w
+  where w.id = new.wallet_account_id
+  for update;
+  if not found or v_owner <> new.owner_user_id or v_currency <> new.currency then
+    raise exception 'Journal owner and currency must match its wallet';
+  end if;
+  if v_status <> 'active' then
+    raise exception 'Wallet must be active before creating a journal';
+  end if;
+  return new;
+end;
+$;
+revoke all on function public.cashup_financial_validate_journal_wallet() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_journal_wallet_guard on public.cashup_financial_journals;
+create trigger cashup_financial_journal_wallet_guard
+before insert on public.cashup_financial_journals
+for each row execute function public.cashup_financial_validate_journal_wallet();
+
+create or replace function public.cashup_financial_guard_journal_update()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+begin
+  if (new.wallet_account_id, new.owner_user_id, new.currency, new.source_type, new.source_id, new.idempotency_key)
+     is distinct from
+     (old.wallet_account_id, old.owner_user_id, old.currency, old.source_type, old.source_id, old.idempotency_key) then
+    raise exception 'Journal identity is immutable';
+  end if;
+  if old.status = 'posted' and new.status <> 'reversed' then
+    raise exception 'Posted journals cannot be changed; use a reversal';
+  end if;
+  if old.status = 'reversed' and new.status <> old.status then
+    raise exception 'Reversed journals are terminal';
+  end if;
+  if old.status = 'pending' and new.status not in ('pending','posted') then
+    raise exception 'Invalid journal status transition';
+  end if;
+  if new.status = 'posted' and new.posted_at is null then
+    raise exception 'Posted journal requires posted_at';
+  end if;
+  return new;
+end;
+$;
+revoke all on function public.cashup_financial_guard_journal_update() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_journal_update_guard on public.cashup_financial_journals;
+create trigger cashup_financial_journal_update_guard
+before update on public.cashup_financial_journals
+for each row execute function public.cashup_financial_guard_journal_update();
+
 -- Validate a journal at the exact moment it is posted.
 create or replace function public.cashup_financial_assert_balanced_journal()
 returns trigger
