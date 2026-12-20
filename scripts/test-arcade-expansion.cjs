@@ -13,6 +13,7 @@ for (const id of ["path-memory", "secret-word", "target-sum", "higher-lower", "n
   assert.ok(source.includes('"'+id+'"'), "missing score key: "+id);
 }
 assert.match(source, /available\.splice\(Math\.floor\(Math\.random\(\)\s*\*\s*available\.length\),\s*1\)/, "path-memory sequence must use unique cells so every shown cell can be selected once");
+assert.match(source, /if\(token===pathToken\)b\.classList\.remove\("matched"\)/, "path-memory flash cleanup must not modify a newer round");
 assert.match(source, /sumResolving=false/, "sum challenge must track the round-transition lock");
 assert.match(source, /if\(!sumActive\|\|sumResolving\|\|btn\.disabled\)return/, "sum challenge must ignore extra selections while resolving a round");
 assert.match(source, /querySelectorAll\("button"\)\.forEach\(x=>x\.disabled=true\)/, "sum challenge must disable remaining cells after two selections");
