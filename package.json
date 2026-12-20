@@ -28,7 +28,10 @@
     "test:travel-local": "node scripts/test-travel-local-desk.cjs",
     "test:motor-mobility": "node scripts/test-motor-mobility-desk.cjs",
     "test:jobs-opportunities": "node scripts/test-jobs-opportunities-desk.cjs",
-    "test:social-community": "node scripts/test-social-community-desk.cjs"
+    "test:social-community": "node scripts/test-social-community-desk.cjs",
+    "test:sports-performance": "node scripts/test-sports-performance-desk.cjs",
+    "test:fishing-outdoor": "node scripts/test-fishing-outdoor-desk.cjs",
+    "test:kids-family": "node scripts/test-kids-family-desk.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
