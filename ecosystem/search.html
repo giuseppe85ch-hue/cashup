@@ -27,7 +27,7 @@ async function initialize(){
  activeUser=session.data?.session?.user||null;
  if(activeUser){
   const {data,error}=await supabase.from("cashup_module_records").select("id,module_key,record_type,title,description,status,updated_at").eq("owner_user_id",activeUser.id).order("updated_at",{ascending:false}).limit(1000);
-  if(!error){cloudRows=(data||[]).map(r=>({...r,module_name:modules.find(m=>m.id===r.module_key)?.name||r.module_key,origin:"cloud"}));cloudReady=true;sourceMessage="Archivio cloud personale collegato. I risultati mostrano solo record del tuo account.";}
+  if(!error){cloudRows=(data||[]).map(r=>({...r,module_name:modules.find(m=>m.id===r.module_key)?.name||r.module_key,origin:"cloud"}));cloudReady=true;sourceMessage="Archivio cloud personale collegato. I risultati mostrano solo record del tuo account (massimo 1.000 record caricati).";}
   else sourceMessage="Archivio cloud non disponibile ("+String(error.code||"errore")+"). Ricerca limitata agli archivi locali di questo dispositivo.";
  }else sourceMessage="Accesso non effettuato: ricerca limitata agli archivi locali di questo dispositivo.";
  $("#status").textContent=sourceMessage;render();
@@ -36,7 +36,7 @@ function render(){
  const q=$("#query").value.trim().toLocaleLowerCase("it"),scope=$("#scope").value;
  if(!q){$("#results").textContent="Inserisci una parola da cercare.";$("#count").textContent="0";return;}
  const rows=[...cloudRows,...localRows()].filter(r=>(!scope||r.module_key===scope)&&((r.title+" "+r.description+" "+r.record_type+" "+r.module_name).toLocaleLowerCase("it").includes(q)));
- const unique=new Map();for(const r of rows){const k=r.origin+":"+r.module_key+":"+r.id;if(!unique.has(k))unique.set(k,r);}
+ const unique=new Map();for(const r of rows){const k=r.module_key+":"+r.id;const prior=unique.get(k);if(!prior||r.origin==="cloud")unique.set(k,r);}
  const found=[...unique.values()].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,100);
  $("#count").textContent=found.length+(unique.size>100?" · primi 100":"");
  $("#results").innerHTML=found.length?found.map(r=>'<article class="result"><div><span class="tag">'+esc(r.module_name)+'</span><span class="tag">'+esc(r.status)+'</span><span class="tag">'+(r.origin==="cloud"?"cloud":"locale")+'</span></div><h3>'+esc(r.title)+'</h3><p class="muted">'+esc(r.description.slice(0,500))+'</p><a href="/ecosystem/workspace.html?module='+encodeURIComponent(r.module_key)+'">Apri workspace →</a></article>').join(""):"Nessun risultato corrispondente.";
