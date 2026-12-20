@@ -83,3 +83,63 @@ $function$;
 
 revoke all on function public.cashup_submit_trust_report(text,text,text,text,text) from public, anon;
 grant execute on function public.cashup_submit_trust_report(text,text,text,text,text) to authenticated;
+
+-- Immutable review history. Client roles cannot read or mutate moderator decisions.
+create table if not exists public.cashup_trust_report_events (
+  id uuid primary key default gen_random_uuid(),
+  report_id uuid not null references public.cashup_trust_reports(id) on delete restrict,
+  actor_user_id uuid references auth.users(id) on delete set null,
+  from_status text not null,
+  to_status text not null check (to_status in ('triage','investigating','actioned','dismissed','closed')),
+  note text check (note is null or length(note) <= 1000),
+  created_at timestamptz not null default now()
+);
+create index if not exists cashup_trust_report_events_report_created_idx
+  on public.cashup_trust_report_events(report_id, created_at desc);
+alter table public.cashup_trust_report_events enable row level security;
+revoke all on public.cashup_trust_report_events from public, anon, authenticated;
+
+create or replace function public.cashup_trust_review_report(
+  p_report_id uuid,
+  p_actor_user_id uuid,
+  p_new_status text,
+  p_note text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = pg_catalog, public, auth, pg_temp
+as $function$
+declare
+  v_report public.cashup_trust_reports%rowtype;
+begin
+  if coalesce(auth.role(),'') <> 'service_role' then
+    raise exception 'Server role required';
+  end if;
+  if p_actor_user_id is null then raise exception 'Moderator identity required'; end if;
+  if p_new_status not in ('triage','investigating','actioned','dismissed','closed') then
+    raise exception 'Invalid review status';
+  end if;
+  if p_note is not null and length(p_note) > 1000 then raise exception 'Review note too long'; end if;
+
+  select * into v_report from public.cashup_trust_reports
+    where id = p_report_id for update;
+  if not found then raise exception 'Report not found'; end if;
+  if not (
+    (v_report.status = 'received' and p_new_status in ('triage','dismissed')) or
+    (v_report.status = 'triage' and p_new_status in ('investigating','dismissed')) or
+    (v_report.status = 'investigating' and p_new_status in ('actioned','dismissed')) or
+    (v_report.status = 'actioned' and p_new_status = 'closed') or
+    (v_report.status = 'dismissed' and p_new_status = 'closed')
+  ) then raise exception 'Invalid report status transition'; end if;
+
+  insert into public.cashup_trust_report_events(report_id,actor_user_id,from_status,to_status,note)
+  values (v_report.id,p_actor_user_id,v_report.status,p_new_status,nullif(btrim(p_note),''));
+  update public.cashup_trust_reports set status=p_new_status,updated_at=now()
+    where id=v_report.id;
+
+  return jsonb_build_object('success',true,'report_id',v_report.id,'status',p_new_status);
+end;
+$function$;
+revoke all on function public.cashup_trust_review_report(uuid,uuid,text,text) from public, anon, authenticated;
+grant execute on function public.cashup_trust_review_report(uuid,uuid,text,text) to service_role;
