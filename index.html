@@ -285,6 +285,10 @@ const saveNotificationsButton = document.getElementById('save-notifications-btn'
 
 async function loadNotificationPreferences(user) {
   if (!user) {
+    notificationEnabledEl.checked = false;
+    notificationTime1El.value = '10:00';
+    notificationTime2El.value = '15:00';
+    notificationTime3El.value = '';
     notificationStatusEl.textContent = 'Accedi per caricare e salvare le tue preferenze.';
     return;
   }
@@ -324,7 +328,7 @@ saveNotificationsButton.addEventListener('click', async () => {
     notificationStatusEl.textContent = 'Gli orari devono essere tutti diversi.';
     return;
   }
-  if (times.some(time => !/^([01]\\d|2[0-3]):(00|15|30|45)$/.test(time))) {
+  if (times.some(time => !/^([01]\d|2[0-3]):(00|15|30|45)$/.test(time))) {
     notificationStatusEl.textContent = 'Scegli orari a intervalli di 15 minuti.';
     return;
   }
