@@ -136,3 +136,10 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - Includes date-range and guest validation, manually maintained status, budget estimates, filters, editing and JSON export.
 - Browser-local planner only: no supplier availability lookup, booking, ticketing, checkout or payment. A manually marked confirmed status is not a supplier confirmation.
 - Regression: `npm run test:travel-local`.
+
+## Motor & Mobility Desk
+
+- Added `ecosystem/motor-mobility-desk.html` for vehicle records, maintenance, manually entered deadlines, fuel, charging, expenses and draft sale/rental listings.
+- Includes CRUD, status tracking, 30-day deadline view, search, local persistence and JSON export.
+- Browser-local organizer only: no vehicle registry lookup, insurance, inspection, listing publication, rental, payment or booking.
+- Regression: `npm run test:motor-mobility`.
