@@ -129,6 +129,41 @@ $;
 revoke all on function public.cashup_financial_reject_mutation() from public, anon, authenticated;
 
 
+
+-- A payment intent must exactly match its immutable server-created order snapshot.
+create or replace function public.cashup_financial_validate_payment_intent()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $
+declare
+  v_owner uuid;
+  v_amount bigint;
+  v_currency char(3);
+  v_status text;
+begin
+  select o.owner_user_id, o.amount_minor, o.currency, o.status
+    into v_owner, v_amount, v_currency, v_status
+  from public.cashup_financial_orders o
+  where o.id = new.order_id
+  for update;
+  if not found or v_owner <> new.owner_user_id
+     or v_amount <> new.amount_minor or v_currency <> new.currency then
+    raise exception 'Payment intent must match its order owner, amount and currency';
+  end if;
+  if v_status not in ('draft','awaiting_payment') then
+    raise exception 'Payment intent cannot be created for an order in its current state';
+  end if;
+  return new;
+end;
+$;
+revoke all on function public.cashup_financial_validate_payment_intent() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_payment_intent_order_guard on public.cashup_financial_payment_intents;
+create trigger cashup_financial_payment_intent_order_guard
+before insert on public.cashup_financial_payment_intents
+for each row execute function public.cashup_financial_validate_payment_intent();
+
 -- Validate a journal at the exact moment it is posted.
 create or replace function public.cashup_financial_assert_balanced_journal()
 returns trigger
