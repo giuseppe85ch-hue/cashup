@@ -39,7 +39,8 @@
     "test:financial-core-contract": "node scripts/test-financial-core-contract.cjs",
     "test:financial-core-schema": "node scripts/test-financial-core-schema.cjs",
     "test:seller-desk": "node scripts/test-seller-desk.cjs",
-    "test:deals-desk": "node scripts/test-deals-desk.cjs"
+    "test:deals-desk": "node scripts/test-deals-desk.cjs",
+    "test:shared-commerce-contract": "node scripts/test-shared-commerce-contract.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
