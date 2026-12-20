@@ -61,6 +61,8 @@ jobs:
         run: npm run test:operations-control
       - name: Test CASHUP Partner and Revenue Desk
         run: npm run test:partner-revenue
+      - name: Test CASHUP Support and Trust Desk
+        run: npm run test:support-trust
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
