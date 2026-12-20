@@ -133,6 +133,7 @@ set search_path = pg_catalog, public, auth, pg_temp
 as $
 declare
   v_order public.cashup_financial_orders%rowtype;
+  v_inserted boolean := false;
 begin
   if coalesce(auth.role(),'') <> 'service_role' then
     raise exception 'Server role required';
@@ -445,6 +446,7 @@ comment on table public.cashup_financial_partner_funding is 'Server-only partner
   insert into public.cashup_financial_orders(owner_user_id,seller_user_id,amount_minor,currency,idempotency_key,metadata)
   values(p_owner_user_id,p_seller_user_id,p_amount_minor,p_currency,p_idempotency_key,p_metadata)
   on conflict (owner_user_id,idempotency_key) do nothing;
+  v_inserted := found;
 
   select * into v_order from public.cashup_financial_orders
   where owner_user_id=p_owner_user_id and idempotency_key=p_idempotency_key
@@ -455,7 +457,7 @@ comment on table public.cashup_financial_partner_funding is 'Server-only partner
      or v_order.metadata <> p_metadata then
     raise exception 'Idempotency key already used with different order details';
   end if;
-  return jsonb_build_object('order_id',v_order.id,'status',v_order.status,'idempotent_replay',v_order.created_at < now() - interval '1 millisecond');
+  return jsonb_build_object('order_id',v_order.id,'status',v_order.status,'idempotent_replay',not v_inserted);
 end;
 $;
 revoke all on function public.cashup_financial_create_order(uuid,uuid,bigint,char,text,jsonb) from public, anon, authenticated;
