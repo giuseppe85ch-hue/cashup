@@ -57,3 +57,11 @@ Questi sono target interni di QA, non risultati già ottenuti:
 - **Stop:** dopo aver premuto Ferma, nessun passo viene aggiunto; alla riattivazione la base riparte senza recuperare i passi del periodo fermo.
 - **Fonti:** il conteggio primario usa solo TYPE_STEP_COUNTER; Health Connect/HealthKit sono diagnostici e non si sommano al sensore.
 - **Premi:** restano disattivati finché tutti i test essenziali, anti-frode e di integrità server non sono superati.
+
+## Nuova evidenza fisica — Xiaomi Poco M7 4G (20/12/2026)
+
+- Telefono in tasca, utente sdraiato e solo braccio in movimento: nessun passo aggiunto nel test riferito.
+- Camminata reale di 20 passi, telefono nella stessa tasca: CASHUP ha registrato 38 passi (+90%).
+- Esito: test di accuratezza fallito. Non applicare una correzione percentuale fissa sulla base di questo singolo campione; indagare il comportamento del sensore e introdurre una validazione del movimento prima di contare i delta.
+- Issue di tracciamento: https://github.com/giuseppe85ch-hue/cashup/issues/31
+- I premi restano disattivati fino a nuove build QA e verifiche fisiche superate.
