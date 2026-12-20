@@ -187,3 +187,8 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - `ecosystem/ai-agents-studio.html`: local agent design workspace for roles, inputs, outputs, tool permissions, limits and acceptance tests. It does not connect an AI model, execute agents or incur API costs.
 - Regression checks: `npm run test:live-events`, `npm run test:luxury`, and `npm run test:ai-agents`.
 - All three workspaces store records in the current browser only and support JSON export; they are internal preparation tools, not live external services.
+
+
+## Ecosystem Readiness dashboard
+
+Open `ecosystem/readiness.html` for a central view of all 76 registered modules, category and status filters, functional workspaces, quality gates and API data contracts. The dashboard cross-checks the three versioned registries before rendering. It reports registered maturity only; it does not claim that planned modules, payment providers, rewards, or external services are live. Run `npm run test:ecosystem-readiness` for its regression check.
