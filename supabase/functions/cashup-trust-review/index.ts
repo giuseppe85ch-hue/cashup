@@ -53,10 +53,11 @@ Deno.serve(async (req) => {
     return json({ reports: data || [], events: events || [] }, 200, origin);
   }
 
-  const length = Number(req.headers.get("content-length") || "0");
-  if (length > 8192) return json({ error: "Request too large" }, 413, origin);
+  const rawBody = await req.text();
+  if (new TextEncoder().encode(rawBody).length > 8192) return json({ error: "Request too large" }, 413, origin);
   let body: Record<string, unknown>;
-  try { body = await req.json(); } catch { return json({ error: "Invalid JSON" }, 400, origin); }
+  try { body = JSON.parse(rawBody); } catch { return json({ error: "Invalid JSON" }, 400, origin); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid request body" }, 400, origin);
   const reportId = typeof body.report_id === "string" ? body.report_id : "";
   const status = typeof body.status === "string" ? body.status : "";
   const note = typeof body.note === "string" ? body.note : null;
