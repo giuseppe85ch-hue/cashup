@@ -1,6 +1,9 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const c=JSON.parse(fs.readFileSync("ecosystem/financial-core-contract.json","utf8"));
+const api=JSON.parse(fs.readFileSync("ecosystem/api-contracts.json","utf8"));
+assert.equal(api.financialCoreContract,"financial-core-contract.json");
+for(const p of ["/api/v1/orders","/api/v1/payment-intents","/api/v1/webhooks/payments/{provider}","/api/v1/wallet/ledger","/api/v1/rewards/{rewardId}/claims","/api/v1/seller-payouts/{payoutId}/approve"])assert.ok(api.sharedEndpoints.some(e=>e.path===p),"API contract missing "+p);
 assert.equal(c.status,"design-contract-not-live");
 for(const id of ["orders","payment_intents","wallet_ledger","rewards_cashback","seller_settlement","partner_commissions"])assert.ok(c.domains.some(x=>x.id===id),"missing domain "+id);
 assert.ok(c.invariants.some(x=>x.includes("unbalanced")));
