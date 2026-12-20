@@ -157,3 +157,24 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - CRUD, categories, status lifecycle, date tracking, search, local persistence and JSON export.
 - Does not provide public profiles, feeds, chat, event publishing or live moderation.
 - Regression: `npm run test:social-community`.
+
+## Sports & Performance Desk
+
+- Local planner for disciplines, training sessions, teams, tournaments, goals, results and facilities.
+- Includes CRUD, statuses, date tracking, filtering, local storage and JSON export.
+- No live tournament management, bookings, federation integrations or medical coaching.
+- Regression: `npm run test:sports-performance`.
+
+## Fishing & Outdoor Desk
+
+- Local diary for outings, gear, maintenance, observations, events and safety checklists.
+- Includes CRUD, statuses, date tracking, filtering, local storage and JSON export.
+- Not a forecast, licensing or regulatory service; local laws and safety requirements must be checked.
+- Regression: `npm run test:fishing-outdoor`.
+
+## Kids & Family Desk
+
+- Adult-managed planner for educational activities, creative workshops, routines, games, reading and family events.
+- Includes CRUD, age-band planning, statuses, filtering, local storage and JSON export.
+- No child accounts, profiles, chat, tracking or public publishing.
+- Regression: `npm run test:kids-family`.
