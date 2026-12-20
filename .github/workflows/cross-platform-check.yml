@@ -57,6 +57,8 @@ jobs:
         run: npm run test:everyday-studio
       - name: Test CASHUP Creator and Office Studio
         run: npm run test:creator-office-studio
+      - name: Test CASHUP Operations Control Center
+        run: npm run test:operations-control
       - name: Test signed ad reward webhook security
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
