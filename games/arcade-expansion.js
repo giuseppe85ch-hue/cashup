@@ -29,7 +29,7 @@ function nextSum(){sumRound++;sumNumbers=Array.from({length:6},()=>1+Math.floor(
 $("sum-start").onclick=()=>{sumRound=0;sumScore=0;sumActive=true;nextSum();};
 // Più alto o più basso: pareggio non penalizza ma consuma il round.
 let highRound=0,highScore=0,currentNumber=0,highActive=false;
-function nextHigher(){currentNumber=1+Math.floor(Math.random()*99);$("higher-current").textContent="Numero attuale: "+currentNumber;$("higher-status").textContent="Round "+(highRound+1)+" / 10 · Punteggio: "+highScore;}
-function chooseHigher(direction){if(!highActive||highRound>=10)return;const next=1+Math.floor(Math.random()*99);if((direction==="up"&&next>currentNumber)||(direction==="down"&&next<currentNumber))highScore++;highRound++;if(highRound===10){highActive=false;$("higher-current").textContent="Partita conclusa · ultimo numero "+next;$("higher-status").textContent="Risposte corrette: "+highScore+" / 10";record("higher-lower",highScore);}else{currentNumber=next;nextHigher();}}
+function renderHigher(){$("higher-current").textContent="Numero attuale: "+currentNumber;$("higher-status").textContent="Round "+(highRound+1)+" / 10 · Punteggio: "+highScore;} function nextHigher(){currentNumber=1+Math.floor(Math.random()*99);renderHigher();}
+function chooseHigher(direction){if(!highActive||highRound>=10)return;const next=1+Math.floor(Math.random()*99);if((direction==="up"&&next>currentNumber)||(direction==="down"&&next<currentNumber))highScore++;highRound++;if(highRound===10){highActive=false;$("higher-current").textContent="Partita conclusa · ultimo numero "+next;$("higher-status").textContent="Risposte corrette: "+highScore+" / 10";record("higher-lower",highScore);}else{currentNumber=next;renderHigher();}}
 $("higher-up").onclick=()=>chooseHigher("up");$("higher-down").onclick=()=>chooseHigher("down");$("higher-start").onclick=()=>{highRound=0;highScore=0;highActive=true;nextHigher();};
 })();
