@@ -31,7 +31,10 @@
     "test:social-community": "node scripts/test-social-community-desk.cjs",
     "test:sports-performance": "node scripts/test-sports-performance-desk.cjs",
     "test:fishing-outdoor": "node scripts/test-fishing-outdoor-desk.cjs",
-    "test:kids-family": "node scripts/test-kids-family-desk.cjs"
+    "test:kids-family": "node scripts/test-kids-family-desk.cjs",
+    "test:live-events": "node scripts/test-live-events-desk.cjs",
+    "test:luxury": "node scripts/test-luxury-desk.cjs",
+    "test:ai-agents": "node scripts/test-ai-agents-studio.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
