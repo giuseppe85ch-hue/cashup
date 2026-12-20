@@ -98,6 +98,8 @@ create index if not exists cashup_trust_report_events_report_created_idx
   on public.cashup_trust_report_events(report_id, created_at desc);
 alter table public.cashup_trust_report_events enable row level security;
 revoke all on public.cashup_trust_report_events from public, anon, authenticated;
+grant select on public.cashup_trust_reports to service_role;
+grant select on public.cashup_trust_report_events to service_role;
 
 create or replace function public.cashup_trust_review_report(
   p_report_id uuid,
