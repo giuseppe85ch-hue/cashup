@@ -4,6 +4,7 @@ const page=fs.readFileSync("ecosystem/report.html","utf8");
 const desk=fs.readFileSync("ecosystem/support-trust-desk.html","utf8");
 const moderation=fs.readFileSync("ecosystem/moderation.html","utf8");
 const edge=fs.readFileSync("supabase/functions/cashup-trust-review/index.ts","utf8");
+const ops=fs.readFileSync("docs/CASHUP_TRUST_MODERATION_OPERATIONS.md","utf8");
 for(const token of ["enable row level security","Users read own trust reports","reporter_user_id = (select auth.uid())","pg_advisory_xact_lock","interval '1 hour'","Hourly report limit reached","revoke all on public.cashup_trust_reports from public, anon, authenticated","grant execute on function public.cashup_submit_trust_report","cashup_trust_report_events","cashup_trust_review_report","grant select on public.cashup_trust_report_events to service_role"])assert.ok(migration.toLowerCase().includes(token.toLowerCase()),"migration missing "+token);
 for(const token of ["cashup_submit_trust_report","cashup_trust_reports","getSession()","reportForm",'maxlength="2000"',"disabled=!user","non inserire dati personali"])assert.ok(page.toLowerCase().includes(token.toLowerCase()),"report page missing "+token);
 assert.ok(desk.includes('href="/ecosystem/report.html"'),"trust desk must link to authenticated reporting");
@@ -17,4 +18,5 @@ const ms=moderation.indexOf('<script type="module">'),me=moderation.indexOf("</s
 assert.ok(ms>=0&&me>ms,"moderation module script missing");
 new Function(moderation.slice(ms+'<script type="module">'.length,me).split("\n").slice(2).join("\n"));
 assert.ok(migration.includes("on delete set null"),"report history must survive account deletion");
+for(const token of ["app_metadata","cashup_roles","not yet","non ancora","non è distribuita"])assert.ok(ops.toLowerCase().includes(token.toLowerCase()),"operations guide missing "+token);
 console.log("CASHUP Trust Reports: PASS — intake, owner-only reads, rate limits, role-gated review, audit history, console and syntax.");
