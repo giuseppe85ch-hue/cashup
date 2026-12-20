@@ -1,6 +1,6 @@
 # CASHUP GAMES — playable prototype register
 
-Status: 14 playable arcade prototypes are implemented in the feature branch. Four additional prototypes were added in the arcade expansion; this register does not count catalog concepts as games and does not declare prototypes production-ready.
+Status: 15 playable arcade prototypes are implemented in the feature branch. Five additional prototypes are mounted in the arcade expansion; this register does not count catalog concepts as games and does not declare prototypes production-ready.
 
 | ID | Game | Implementation | Required QA before production |
 |---|---|---|---|
@@ -24,7 +24,8 @@ Status: 14 playable arcade prototypes are implemented in the feature branch. Fou
 
 - Scores and best scores are local prototype data; signed-in progress is synchronized to the user's own row by games/cloud-progress.js under the existing RLS model.
 - Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
-- The six new games use stable IDs: words, sequence, guess, rps, tic, colors.
+- The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
+- The five games in the second expansion use stable IDs: path-memory, secret-word, target-sum, higher-lower, number-race.
 - The catalog remains 20,000 concepts, not 20,000 executable builds.
 - A game may be counted as launch-ready only after production UX, accessibility, localization, device testing, save/load, security review and regression QA.
 
