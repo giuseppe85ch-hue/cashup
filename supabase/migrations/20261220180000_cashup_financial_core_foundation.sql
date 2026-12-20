@@ -159,6 +159,17 @@ end;
 $$;
 revoke all on function public.cashup_financial_reject_mutation() from public, anon, authenticated;
 
+drop trigger if exists cashup_financial_refunds_no_update on public.cashup_financial_refunds;
+create trigger cashup_financial_refunds_no_update
+before update on public.cashup_financial_refunds
+for each row execute function public.cashup_financial_reject_mutation();
+
+drop trigger if exists cashup_financial_refunds_no_delete on public.cashup_financial_refunds;
+create trigger cashup_financial_refunds_no_delete
+before delete on public.cashup_financial_refunds
+for each row execute function public.cashup_financial_reject_mutation();
+
+
 
 
 -- A payment intent must exactly match its immutable server-created order snapshot.
@@ -413,6 +424,11 @@ using ((select auth.uid()) = owner_user_id or (select auth.uid()) = seller_user_
 drop policy if exists "Owners read own payment intents" on public.cashup_financial_payment_intents;
 create policy "Owners read own payment intents"
 on public.cashup_financial_payment_intents for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+drop policy if exists "Owners read own financial refunds" on public.cashup_financial_refunds;
+create policy "Owners read own financial refunds"
+on public.cashup_financial_refunds for select to authenticated
 using ((select auth.uid()) = owner_user_id);
 
 drop policy if exists "Owners read own wallet accounts" on public.cashup_financial_wallet_accounts;
