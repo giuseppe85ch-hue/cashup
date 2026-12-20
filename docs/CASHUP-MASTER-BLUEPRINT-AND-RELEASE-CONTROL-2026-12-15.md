@@ -24,7 +24,9 @@ Operating rules:
 
 ### B. Games and interactive entertainment
 - Original internally built games across puzzle, logic, trivia, words, strategy, sport, simulation, racing, fishing, family and accessible play.
-- Current verified distinction: 20,000 catalog concepts are not finished games; 10 playable prototypes are not 1,000 launch-ready games. The target of 1,000 complete games remains a production goal.
+- Current verified distinction: 20,000 catalogue concepts are planning entries, not finished games and not the separate mini-game section. Fourteen playable arcade prototypes exist; prototypes are not complete, QA-approved games.
+- Approved product targets: 2,000,000 complete, original main-catalogue games plus 20,000 mini-games in a separate section, excluded from the main-game total. Both are production targets, not current achievements.
+- Each game must be created internally or use assets with documented rights; each release requires gameplay QA, accessibility, performance, age/content review, telemetry and anti-cheat where relevant.
 - Monetization: ads, optional non-pay-to-win cosmetics, premium packs, subscriptions, sponsored tournaments, licensing and B2B branded games.
 - Gate: rights, age ratings, accessibility, moderation, analytics, QA and platform compliance per game.
 
@@ -111,7 +113,7 @@ Priority 3 — later and gated:
 - Multi-provider payment orchestration and marketplace split settlement.
 - Stored value, credit, lending, insurance distribution or money movement (requires separate legal/regulatory analysis and authorized partners).
 - Large-scale autonomous BRAIN agents.
-- 1,000 complete games and the much larger long-term catalog.
+- 2,000,000 complete main-catalogue games, plus 20,000 separately counted mini-games.
 
 ## 4. Unit economics required before launch
 For each product or partner calculate:
@@ -156,7 +158,7 @@ Release gates:
 - The previous Android CI run produced an APK that launched in an emulator, but the latest Android workflow attempt was cancelled during native compilation. A previous successful artifact is not proof of the newest source build.
 - Web/PWA and Expo checks passed in the last observed run; iOS validation was still queued at the last status check.
 - Native Android step counter is not yet verified on the founder's Xiaomi Poco M7 4G; false arm-motion counts must be tested before points/rewards are enabled.
-- Current game inventory: 20,000 concepts, 10 playable prototypes; not 1,000 completed games.
+- Current game inventory: 20,000 planning concepts and 14 playable arcade prototypes; no evidence yet of 2,000,000 complete main-catalogue games or 20,000 finished mini-games.
 - Supabase BRAIN: 550 planned/design records, zero proof of active autonomous agent fleet; emergency stop and spend cap remain protective controls.
 - Rewards, wallet and payouts are not live; ad webhook source exists but real provider integration and end-to-end validation are not proven.
 - Privacy/terms/account deletion, full anti-fraud, store release and physical device testing remain launch gates.
