@@ -178,3 +178,12 @@ Privacy and terms pages are present as drafts and require legal completion befor
 - Includes CRUD, age-band planning, statuses, filtering, local storage and JSON export.
 - No child accounts, profiles, chat, tracking or public publishing.
 - Regression: `npm run test:kids-family`.
+
+
+## Live, Luxury and AI workspaces
+
+- `ecosystem/live-events-desk.html`: local planning register for livestream concepts, events, webinars, tournaments, hosts and schedules. It is not a streaming or ticketing platform.
+- `ecosystem/luxury-desk.html`: local register for premium goods and draft listings, including category, condition, provenance notes and indicative price. It does not authenticate goods or process sales/payments.
+- `ecosystem/ai-agents-studio.html`: local agent design workspace for roles, inputs, outputs, tool permissions, limits and acceptance tests. It does not connect an AI model, execute agents or incur API costs.
+- Regression checks: `npm run test:live-events`, `npm run test:luxury`, and `npm run test:ai-agents`.
+- All three workspaces store records in the current browser only and support JSON export; they are internal preparation tools, not live external services.
