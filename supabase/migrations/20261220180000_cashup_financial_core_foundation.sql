@@ -125,7 +125,8 @@ as $$
 begin
   raise exception 'Financial ledger records are append-only; create a reversal instead';
 end;
-$$;
+$;
+revoke all on function public.cashup_financial_reject_mutation() from public, anon, authenticated;
 
 drop trigger if exists cashup_financial_entries_no_update on public.cashup_financial_entries;
 create trigger cashup_financial_entries_no_update
