@@ -9,6 +9,8 @@ const required=[
   "cashup_financial_assert_balanced_journal","v_count < 2","v_debits <> v_credits",
   "cashup_financial_check_entry_owner_currency","entries may only be added to pending journals",
   "cashup_financial_validate_payment_intent","must match its order owner, amount and currency",
+  "cashup_financial_validate_journal_wallet","wallet must be active before creating a journal",
+  "cashup_financial_guard_journal_update","journal identity is immutable","posted journals cannot be changed",
   "ledger_kind in ('fiat','points','promotional_credit','partner_cashback')",
   "account_status text not null default 'disabled'"
 ];
