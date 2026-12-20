@@ -8,6 +8,7 @@ const required=[
   "cashup_financial_reject_mutation","before update or delete",
   "cashup_financial_assert_balanced_journal","v_count < 2","v_debits <> v_credits",
   "cashup_financial_check_entry_owner_currency","entries may only be added to pending journals",
+  "cashup_financial_validate_payment_intent","must match its order owner, amount and currency",
   "ledger_kind in ('fiat','points','promotional_credit','partner_cashback')",
   "account_status text not null default 'disabled'"
 ];
