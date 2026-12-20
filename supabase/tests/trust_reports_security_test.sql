@@ -2,14 +2,19 @@
 do $$ begin
   if not exists(select 1 from pg_roles where rolname='anon') then create role anon nologin; end if;
   if not exists(select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if;
+  if not exists(select 1 from pg_roles where rolname='service_role') then create role service_role nologin bypassrls; end if;
 end $$;
 create schema auth;
 create table auth.users(id uuid primary key);
-create or replace function auth.uid() returns uuid language sql stable as $$
+create or replace function auth.uid() returns uuid language sql stable as $
  select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid
-$$;
+$;
+create or replace function auth.role() returns text language sql stable as $
+ select nullif(current_setting('request.jwt.claim.role',true),'')
+$;
 grant usage on schema auth to authenticated;
-grant execute on function auth.uid() to authenticated;
+grant execute on function auth.uid() to authenticated, service_role;
+grant execute on function auth.role() to service_role;
 insert into auth.users(id) values
  ('00000000-0000-4000-8000-000000000001'),
  ('00000000-0000-4000-8000-000000000002');
@@ -17,6 +22,7 @@ insert into auth.users(id) values
 
 do $$
 declare fn oid := 'public.cashup_submit_trust_report(text,text,text,text,text)'::regprocedure;
+ review_fn oid := 'public.cashup_trust_review_report(uuid,uuid,text,text)'::regprocedure;
 begin
  if has_function_privilege('anon',fn,'EXECUTE') then raise exception 'anon must not submit reports'; end if;
  if not has_function_privilege('authenticated',fn,'EXECUTE') then raise exception 'authenticated submit grant missing'; end if;
@@ -25,6 +31,9 @@ begin
  if has_table_privilege('authenticated','public.cashup_trust_reports','DELETE') then raise exception 'client deletes must be revoked'; end if;
  if not has_table_privilege('authenticated','public.cashup_trust_reports','SELECT') then raise exception 'owner read grant missing'; end if;
  if not (select prosecdef from pg_proc where oid=fn) then raise exception 'submit RPC must be SECURITY DEFINER'; end if;
+ if has_function_privilege('authenticated',review_fn,'EXECUTE') or has_function_privilege('anon',review_fn,'EXECUTE') then raise exception 'client roles must not review reports'; end if;
+ if not has_function_privilege('service_role',review_fn,'EXECUTE') then raise exception 'service role review grant missing'; end if;
+ if has_table_privilege('authenticated','public.cashup_trust_report_events','SELECT') then raise exception 'clients must not read moderator audit'; end if;
 end $$;
 
 set role authenticated;
@@ -64,4 +73,12 @@ begin
  end;
 end $$;
 reset role;
-select 'PASS: authenticated report submission, owner-only reads, no client mutation, validation and hourly rate limit.' as result;
+set role service_role;
+select set_config('request.jwt.claim.role','service_role',false);
+select public.cashup_trust_review_report((select id from public.cashup_trust_reports where reporter_user_id='00000000-0000-4000-8000-000000000001' order by created_at limit 1),'00000000-0000-4000-8000-000000000002','triage','Prima valutazione');
+do $ begin
+ if (select count(*) from public.cashup_trust_report_events) <> 1 then raise exception 'moderator transition must create an audit event'; end if;
+ if (select status from public.cashup_trust_reports where reporter_user_id='00000000-0000-4000-8000-000000000001' order by created_at limit 1) <> 'triage' then raise exception 'review status must update'; end if;
+end $;
+reset role;
+select 'PASS: authenticated report submission, owner-only reads, no client mutation, hourly cap, service-only review and audit history.' as result;
