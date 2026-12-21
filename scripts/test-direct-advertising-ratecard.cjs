@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs');const path=require('path');const assert=require('assert');
+const file=path.join(__dirname,'..','ecosystem','direct-advertising-ratecard-2026-12-21.json');
+const d=JSON.parse(fs.readFileSync(file,'utf8'));
+assert.strictEqual(d.packages.length,8);
+assert.strictEqual(new Set(d.packages.map(x=>x.code)).size,8);
+assert.ok(d.salesStages.length>=10);
+assert.ok(d.minimumGoLiveChecklist.length>=8);
+assert.ok(d.pricingMethod.displayCpm&&d.pricingMethod.cpl&&d.pricingMethod.affiliate);
+assert.ok(d.packages.every(p=>p.deliveryGate&&p.kpis.length>=3));
+console.log('PASS: direct ad ratecard schema, 8 products, sales stages and go-live safeguards');
