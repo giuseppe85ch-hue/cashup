@@ -114,4 +114,5 @@ Promise.all([fetch("/ecosystem/modules.json").then(r=>r.json()),fetch("/ecosyste
  await initializePersistence();
  renderOverview();renderWorkspace();renderRecords();renderSettings();
 }).catch(e=>{$("#name").textContent="Workspace non disponibile";$("#description").textContent=e.message;});
-</script></body></html>
+</script>  <script src="../globalization.js" defer></script>
+</body></html>
