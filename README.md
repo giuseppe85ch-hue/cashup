@@ -509,3 +509,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Contratto dati: ecosystem/security-continuity-contract.json; manuale: docs/CASHUP-SECURITY-PRIVACY-CONTINUITY-2026-12-22.md.
 - Import JSON versionato, limite 2 MiB, deduplicazione per ID e nessuna sovrascrittura dei record esistenti. Non archivia segreti e non applica permessi tecnici.
 - Test: npm run test:security-continuity-desk. Branch-only; nessun controllo IAM, backup engine, security scanner o deploy produzione è stato attivato.
+
+
+## International Compliance Readiness (22/12/2026)
+- Registro preliminare per GDPR, DSA, consumer/e-commerce, accessibilità, AI Act, pubblicità/tracking, pagamenti, minori, giochi/premi, IP, country entry e app store.
+- Dataset: ecosystem/international-compliance-readiness.json; vista locale: ecosystem/international-compliance-desk.html; manuale: docs/CASHUP-INTERNATIONAL-COMPLIANCE-READINESS-2026-12-22.md.
+- Tutti i gate iniziano come not-assessed. Non è consulenza legale, certificazione o implementazione tecnica; serve verifica professionale per mercato e funzione.
+- Test: npm run test:international-compliance-readiness. Branch-only.
