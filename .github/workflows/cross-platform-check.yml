@@ -97,6 +97,8 @@ jobs:
         run: npm run test:direct-advertising-ratecard
       - name: Validate local advertising revenue estimator
         run: npm run test:advertising-revenue-estimator
+      - name: Validate ranked affiliate prospect register
+        run: npm run test:affiliate-prospect-priorities
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
