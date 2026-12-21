@@ -61,6 +61,8 @@ jobs:
         run: npm run test:profit-focused-opportunities
       - name: Validate 200 frontier ecosystem opportunities
         run: npm run test:frontier-expansion
+      - name: Validate 300 international advertising and affiliate concepts
+        run: npm run test:international-ad-affiliate-expansion
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
