@@ -6102,11 +6102,14 @@
     }
   ],
   "notes": [
-    "Il catalogo contiene concept, non giochi completi o giocabili.",
-    "Conteggiare come pronti al lancio soltanto giochi con build funzionante, test e QA superati.",
-    "games/catalog-1000.json è un archivio legacy e non fa parte del conteggio ufficiale.",
-    "The former fixed 2,000,000 concept target is retired. The main catalogue has no fixed upper limit; the current evidence remains 20,000 authored concepts, while complete-game launch and quality gates are defined in targets and games/catalog-policy.json.",
-    "Taxonomy hierarchy: 100 broad family-classification categories; 600 total detailed discovery-plan categories (100 authored + 500 planned); 400 additional indexed proposals, not approved. The 1,000 indexed records are not 1,000 active categories."
+    "The main catalogue currently contains 20,000 authored concepts, not 20,000 complete games.",
+    "The main catalogue ambition is open-ended above 25,000,000 complete original games; no upper limit is defined.",
+    "The main-game launch gate is 20,000,000 individually complete, playable, tested and quality-approved games.",
+    "Mini-games are a separate catalogue with a 6,500,000 launch-ready target; they are excluded from the main-game count.",
+    "The broad family taxonomy has 100 categories across 345 game families.",
+    "The detailed discovery index has 1,000 records: 100 existing/authored, 500 planned within the approved 600-record plan, and 400 proposals not yet approved or authored.",
+    "The former fixed 2,000,000 concept target and 1,000 complete-game launch target are retired.",
+    "Concepts, prototypes, complete games and release-ready games must never be counted as interchangeable."
   ],
   "target_concepts": null,
   "target_categories": 600,
@@ -6116,7 +6119,7 @@
   "launch_target_complete_games": 20000000,
   "currently_complete_games": 0,
   "currently_playable_prototypes": 15,
-  "category_target_distribution": "No fixed concept allocation by category. The approved discovery plan covers 600 total categories (100 authored + 500 planned); 400 further records are proposals only. Game completion targets are governed by games/catalog-policy.json.",
+  "category_target_distribution": null,
   "targets": {
     "mainCatalogMinimumCompleteGames": 25000001,
     "mainCatalogTotalCompleteGames": null,
@@ -6129,5 +6132,6 @@
     "totalApprovedPlanCategories": 600,
     "additionalProposedCategories": 400,
     "plannedAdditionalCategories": 500
-  }
+  },
+  "indexed_category_records": 1000
 }
