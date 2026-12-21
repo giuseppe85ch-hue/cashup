@@ -25,7 +25,7 @@ const valid=runDashboard({
  cashup_commerce_desk_v1:JSON.stringify([{id:"c1",title:"Item",kind:"product"}])
 });
 const health=valid.elements.get("#health").textContent;
-if(!health.includes("4 archivi validi")||!health.includes("5 con dati"))throw new Error("Valid archive fixture was not counted correctly: "+health);
+if(!health.includes("4 archivi validi")||!health.includes("4 con dati"))throw new Error("Valid archive fixture was not counted correctly: "+health);
 const malformed=runDashboard({cashup_deals_desk_v1:JSON.stringify([{id:"dup",title:"A",merchant:"B",terms:"x"},{id:"dup",title:"C",merchant:"D",terms:"y"}])});
 if(!malformed.elements.get("#health").textContent.includes("1 archivio/i con formato o record non valido"))throw new Error("Duplicate IDs were not reported as an archive error");
 console.log("CASHUP Commerce Control Center: four local stores, read-only snapshot, safe backup, unique IDs and inline JS syntax verified.");
