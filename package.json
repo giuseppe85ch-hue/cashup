@@ -50,7 +50,8 @@
     "test:shared-content-contract": "node scripts/test-shared-content-contract.cjs",
     "test:content-archive": "node scripts/test-content-archive.mjs",
     "test:content-governance": "node scripts/test-content-governance.cjs",
-    "test:game-taxonomy-expansion": "node scripts/test-game-taxonomy-expansion.cjs"
+    "test:game-taxonomy-expansion": "node scripts/test-game-taxonomy-expansion.cjs",
+    "test:opportunity-backlog": "node scripts/test-opportunity-backlog.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
