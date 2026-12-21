@@ -651,6 +651,14 @@
       "description": "Preliminary market-by-market compliance readiness register for privacy, marketplaces, AI, advertising, payments, minors and accessibility; not legal advice.",
       "path": "/ecosystem/international-compliance-desk.html",
       "status": "beta"
+    },
+    {
+      "id": "notice-appeals-desk",
+      "name": "CASHUP Notice & Appeals Desk",
+      "category": "core",
+      "description": "Local prototype for illegal-content notices, reasoned moderation decisions and human-reviewed complaints; not a live DSA mechanism.",
+      "path": "/ecosystem/notice-appeals-desk.html",
+      "status": "beta"
     }
   ]
 }
