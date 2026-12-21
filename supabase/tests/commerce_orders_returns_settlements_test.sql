@@ -109,10 +109,11 @@ select public.cashup_commerce_request_return(
 select (:'return_result'::jsonb->>'return_id') as return_id \gset
 select pg_temp.assert_true((:'return_result'::jsonb->>'idempotent_replay')::boolean is false,'Return request should be newly created');
 
-insert into public.cashup_commerce_refunds(
- return_case_id,financial_order_id,amount_minor,currency,idempotency_key
-) select :'return_id',financial_order_id,2000,'EUR','refund-test-key-0001'
-  from public.cashup_commerce_orders where id=:'order_id';
+update public.cashup_commerce_return_cases set status='approved' where id=:'return_id';
+select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_result \gset
+select pg_temp.assert_true((:'refund_result'::jsonb->>'provider_refund_not_sent')::boolean,'Refund RPC must not claim to contact a payment provider');
+select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_replay \gset
+select pg_temp.assert_true((:'refund_replay'::jsonb->>'idempotent_replay')::boolean,'Refund RPC replay was not idempotent');
 select pg_temp.expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
 
 select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
