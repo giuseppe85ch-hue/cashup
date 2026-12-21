@@ -15,7 +15,8 @@ for (const idea of data.ideas) {
   assert.ok(!ids.has(idea.id), 'duplicate ID: '+idea.id); ids.add(idea.id);
   assert.ok(!titles.has(idea.title), 'duplicate title: '+idea.title); titles.add(idea.title);
   perCategory.set(idea.category, (perCategory.get(idea.category)||0)+1);
-  for (const key of ['buyer','problem','proposedProduct','differentiationHypothesis','revenueArchitecture','validation','risk']) assert.ok(typeof idea[key]==='string' && idea[key].trim().length>12, idea.id+' missing '+key);\n  for (const key of ['monetization','geography']) assert.ok(typeof idea[key]==='string' && idea[key].trim().length>0, idea.id+' missing '+key);
+  for (const key of ['buyer','problem','proposedProduct','differentiationHypothesis','revenueArchitecture','validation','risk']) assert.ok(typeof idea[key]==='string' && idea[key].trim().length>12, idea.id+' missing '+key);
+  for (const key of ['monetization','geography']) assert.ok(typeof idea[key]==='string' && idea[key].trim().length>0, idea.id+' missing '+key);
   assert.equal(idea.status,'idea-backlog');
   assert.equal(idea.readiness,'not-implemented');
   assert.equal(idea.humanApprovalRequired,true);
