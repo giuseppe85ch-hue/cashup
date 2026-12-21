@@ -5,7 +5,7 @@ const html = fs.readFileSync(htmlPath, "utf8");
 const required = [
   'id="kind"', 'value="product"', 'value="store"', 'value="auction"',
   'value="offer"', 'value="service"', 'id="save"', 'id="records"',
-  'localStorage', 'cashup-commerce-desk.json', 'data-edit=', 'data-delete=',
+  'localStorage', 'cashup-commerce-desk.json','schemaVersion:1','id="import"','id="importFile"','parsed?.product!=="CASHUP Commerce Desk"','allowed.includes(x.kind)','Nessuna nuova scheda da importare','records=previous','if(!persist())return', 'data-edit=', 'data-delete=',
   'Non esegue checkout', 'Nessun partner attivato',
   'id="sellerType"', 'id="sellerRef"', 'id="sku"', 'id="condition"',
   'id="quantity"', 'id="commissionRate"', 'id="shippingPolicy"', 'id="returnPolicy"',
