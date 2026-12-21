@@ -15,7 +15,8 @@ const SUPABASE_URL="https://fzcricigqqpzcujrenkf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae";
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let modules=[],cloudRows=[],cloudReady=false,sourceMessage="",activeUser=null;
-function localRows(){return collectLocalContent(localStorage,modules);}
+function getLocalStorage(){try{return window.localStorage;}catch{return null;}}
+function localRows(){return collectLocalContent(getLocalStorage(),modules);}
 async function initialize(){
  const [catalog,session]=await Promise.all([fetch("/ecosystem/modules.json").then(r=>{if(!r.ok)throw Error("Catalogo non disponibile");return r.json();}),supabase.auth.getSession()]);
  modules=catalog.modules||[];
