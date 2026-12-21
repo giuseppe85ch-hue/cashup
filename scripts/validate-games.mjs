@@ -77,8 +77,9 @@ const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-poli
 if (plan.status !== "historical_superseded_600_category_plan_snapshot") {
   throw new Error("Legacy 600-category plan must remain explicitly historical");
 }
-if (plan.target_concepts !== null || plan.launch_target_complete_games !== null) {
-  throw new Error("Retired 2M concept and 1,000 launch-game targets must not be active");
+if (plan.target_concepts !== null || plan.target_per_category !== null || plan.launch_target_complete_games !== null ||
+    !String(plan.category_target_distribution).startsWith("Retired historical allocation:")) {
+  throw new Error("Retired historical concept allocation and launch-game targets must not be active");
 }
 if (plan.categories?.length !== 600) throw new Error("Historical snapshot must preserve its 600 category records");
 if (policy.taxonomy?.currentCategoryCount !== 100 || policy.taxonomy?.categoryTarget !== 100) {
