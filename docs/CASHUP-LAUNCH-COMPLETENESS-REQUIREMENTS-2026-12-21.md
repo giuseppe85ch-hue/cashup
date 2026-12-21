@@ -1,0 +1,33 @@
+# CASHUP — Requisiti vincolanti di completezza al lancio
+**Versione:** 21 dicembre 2026  
+**Stato:** requisiti approvati dall'utente; non rappresentano risultati già conseguiti.
+
+## 1. Soglie giochi
+| Perimetro | Target totale | Pronti al lancio | Regola di conteggio |
+|---|---:|---:|---|
+| Catalogo principale | 25.000.000 giochi completi | almeno 20.000.000 | Solo giochi distinti, implementati e QA pass |
+| Mini-giochi (sezione separata) | 6.500.000 | 6.500.000 | Conteggio separato, non duplicare giochi principali |
+
+Ogni titolo conteggiato deve avere un'esperienza realmente distinta, build eseguibile, contenuti, loop completo, onboarding, stati terminali, salvataggi, gestione errori, accessibilità dichiarata, localizzazione dichiarata, licenze verificate, sicurezza, performance e report di regressione. Reskin, duplicati, schede, prompt, concept e prototipi non contano.
+
+## 2. Gate ecosistema
+Nessun lancio dichiarato completo finché tutti i moduli previsti nel master plan non sono implementati e funzionanti: account, profili, passi, missioni, punti, premi, wallet, pagamenti, cashback finanziato da partner, Market, Luxury, Seller, Deals, aste, Live, Social, Creator, Media, Travel, Food, Home, Motor, Fishing, Kids, Sports, Sim, Jobs, AI/BRAIN, strumenti di creazione, ricerca, traduzione, supporto, notifiche, privacy, sicurezza, moderazione, assistenza e strumenti amministrativi.
+
+Per ogni modulo sono richiesti: specifica funzionale, UI completa, backend e schema live ove necessario, autorizzazioni minime, RLS, audit, gestione errori, logging, test automatici, test end-to-end, accessibilità, localizzazione, documentazione operativa e prova su piattaforme dichiarate.
+
+## 3. Piattaforme
+Android, iOS e Web devono avere release candidate separate, build riproducibili, firma dove necessaria, test su dispositivi reali, gestione aggiornamenti, deep link, notifiche, login, sessioni, offline/online e recupero errori. Huawei e ulteriori store/ambienti sono inclusi nel perimetro di compatibilità richiesto solo dopo verifica tecnica e policy specifiche; non dichiarare compatibilità universale senza test.
+
+## 4. Evidenze richieste
+- Registro univoco di ogni gioco e modulo, con ID, versione, hash della build, piattaforme, dipendenze, licenze e stato.
+- Report test automatici e manuali associati a una versione immutabile.
+- Deduplicazione semantica e tecnica, controlli anti-clone e verifica dei diritti.
+- Dashboard che separa idea, concept, prototipo, sviluppo, QA, pronto e pubblicato.
+- Conteggi calcolati dalle evidenze, mai inseriti manualmente come dichiarazioni.
+- Gate globale bloccante: se anche un requisito obbligatorio è incompleto, il lancio completo non è autorizzato.
+
+## 5. Sequenza di lavoro e vincoli
+Lo sviluppo interno può procedere in lotti e con automazione riutilizzabile, ma non si riducono le soglie e non si sposta lavoro essenziale a dopo il lancio. Nessun costo, assunzione, contratto, acquisto licenza, provider a pagamento, pubblicazione, deploy di produzione, merge o movimento di denaro viene autorizzato da questo documento: occorre approvazione specifica.
+
+## 6. Stato reale iniziale
+Alla data di questo aggiornamento il repository registra circa 20.000 concept nel catalogo principale e un numero molto limitato di prototipi arcade. Non esistono prove di 20 milioni di giochi principali pronti né di 6,5 milioni di mini-giochi completi. Pagamenti, wallet monetario, premi riscattabili, numerosi moduli e build native certificate restano gate aperti. Il requisito è quindi **non raggiunto** e il lancio completo resta bloccato.
