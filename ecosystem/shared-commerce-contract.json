@@ -539,23 +539,32 @@
       "actions": [
         "add_item",
         "remove_item",
-        "quote"
+        "quote",
+        "create_order_from_quote"
       ],
       "controls": [
-        "Cart ownership is derived from verified JWT",
-        "One seller and one currency per checkout",
+        "Cart owner derived from verified JWT",
+        "One verified seller and one currency per checkout",
         "Tax and shipping configuration is empty by default and server-only",
         "Missing or ambiguous jurisdiction rules fail closed",
         "Quote snapshots expire after ten minutes",
-        "Quote does not reserve inventory, create an order or process payment"
+        "Quote conversion revalidates seller, listings, prices, tax and shipping rule snapshots",
+        "Atomic multi-line inventory reservation under row locks",
+        "Idempotent quote consumption and order creation",
+        "Unpaid order reservation expires after fifteen minutes",
+        "Tax-inclusive price is not added twice",
+        "Cart lines clear only after successful order creation",
+        "Conversion does not initiate payment"
       ],
       "limitations": [
-        "No multi-seller cart",
-        "One configured tax rate per cart only; no statutory VAT/sales-tax rules engine",
-        "Shipping is base plus per-item estimate, not a carrier rate",
-        "No duties, customs, invoice, carrier booking, label or tracking integration",
-        "Quote-to-order atomic conversion not implemented"
-      ]
+        "No multi-seller cart or split seller checkout",
+        "Tax rules are operator-configured rates, not a complete statutory VAT/sales-tax engine",
+        "No reduced rates, exemptions, reverse charge, VAT OSS/IOSS, nexus, duties or fiscal invoices",
+        "Shipping is a configured estimate, not a carrier quote",
+        "No customs, carrier booking, label or live tracking integration",
+        "No payment provider, signed payment webhook, actual refund or seller payout"
+      ],
+      "conversionMigration": "supabase/migrations/20261221050000_cashup_quote_to_order_atomic_checkout.sql"
     }
   }
 }
