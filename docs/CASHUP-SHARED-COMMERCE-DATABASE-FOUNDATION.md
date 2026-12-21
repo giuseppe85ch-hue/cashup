@@ -45,7 +45,7 @@ The additive migration \`supabase/migrations/20261221030000_cashup_commerce_orde
 - \`cashup_commerce_return_cases\` and \`cashup_commerce_refunds\`: buyer return requests and refund records, with amount/currency/order consistency checks.
 - \`cashup_seller_settlements\` and \`cashup_seller_settlement_items\`: gross, commission, fee and net settlement records with immutable order allocation.
 
-Server-only RPCs create orders with an atomic 15-minute stock reservation, release expired/cancelled reservations exactly once, accept buyer return requests and record seller fulfilment updates. Order creation is idempotent and uses the existing financial-order snapshot. Order line data cannot be edited after creation. Seller settlement data is a calculation/audit foundation only: there is no payout provider or transfer of funds.
+Server-only RPCs create orders with an atomic 15-minute stock reservation, release expired/cancelled reservations exactly once, accept buyer return requests, record seller preparation/shipping updates and build seller settlement batches from locked, previously unsettled paid orders. Settlement commission and per-order processing fee are explicit trusted inputs; no default commission rate is assumed. Order creation is idempotent and uses the existing financial-order snapshot. Order line data cannot be edited after creation. Seller settlement data is a calculation/audit foundation only: there is no payout provider or transfer of funds.
 
 The Edge Function \`supabase/functions/cashup-commerce-orders/index.ts\` verifies the user's JWT and supports order creation, buyer cancellation of unpaid reservations, return requests and seller fulfilment updates. It is source-only and not deployed.
 
@@ -58,6 +58,6 @@ The PostgreSQL integration test is \`supabase/tests/commerce_orders_returns_sett
 - Stock reservations expire after 15 minutes, but automated scheduling of the expiry RPC is not configured yet.
 - Payment provider selection, sandbox checkout, signed payment webhooks, chargebacks and actual refunds are not implemented.
 - Return cases and refund records do not issue refunds.
-- Seller settlement records do not create a payout or bank transfer. A payout reference in tests is explicitly simulated.
+- Seller settlement records do not create a payout or bank transfer. A payout reference in tests is explicitly simulated. Sellers cannot mark an order delivered through the current endpoint; delivery confirmation must come from a trusted carrier or buyer-confirmation workflow, which is not yet implemented.
 - KYC/KYB, product compliance, shipping label purchase, delivery tracking integrations and operational dispute handling remain release gates.
 - Do not use this schema for live transactions until migrations, RLS tests, authenticated end-to-end tests, legal review and explicit production approval are complete.
