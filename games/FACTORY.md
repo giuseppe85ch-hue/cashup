@@ -7,10 +7,15 @@ This factory supports CASHUP-owned game development. It does not purchase third-
 - Main catalogue: an open-ended ambition exceeding 25,000,000 individually distinct complete games; no fixed upper limit.
 - Launch gate: at least 20,000,000 individually completed, playable, tested and quality-approved main games.
 - Mini-games: at least 6,500,000 complete and tested games required at launch, in a separate section and never included in the main-game count.
-- Current family taxonomy: 345 game families across 100 categories.
+- Current family taxonomy: 345 game families across 100 broad classification categories.
+- Detailed discovery taxonomy: 1,000 indexed records, comprising 100 authored categories, 500 categories in the approved 600-category expansion plan, and 400 additional proposals. The 400 proposals are not approved or authored categories.
 - Current main catalogue: 20,000 design concepts, not completed games.
 - Current playable register: 15 arcade prototypes, not certified production releases.
 - Current mini-game catalogue: 20,000 concepts; current playable count is 0. This current concept count is not the 6,500,000 launch target.
+
+## Taxonomy layers
+
+The 100 broad family-taxonomy categories classify game families. The detailed catalogue index contains 1,000 records: 100 authored categories, 500 planned categories in the approved 600-category plan, and 400 proposed expansion entries. The older `games/catalog-350-categories-plan.json` remains a historical planning snapshot for the 600-category target; it does not override the live index or turn proposed records into approved categories.
 
 ## Create an internal game package
 
@@ -20,7 +25,7 @@ From the repository root:
 npm run game:scaffold -- --family logic-grid --id cashup-example-puzzle --title "CASHUP Example Puzzle"
 ```
 
-The command creates `games/products/<id>/game.json`, `README.md`, and `src/index.js`. It links the package to an approved family, carries its mechanics/modes/input model forward, and starts in `design` status. It explicitly sets `playable=false`, `productionReady=false`, and `countsTowardTwoMillion=false`.
+The command creates `games/products/<id>/game.json`, `README.md`, and `src/index.js`. It links the package to an approved family, carries its mechanics/modes/input model forward, and starts in `design` status. It explicitly sets `playable=false` and `productionReady=false`; a scaffold never counts as a complete main-catalog game.
 
 ## Mandatory completion gates
 
@@ -35,7 +40,7 @@ A package can only be promoted after its own implementation and evidence exist f
 7. Automated tests, regression tests and real-device QA.
 8. Release review, versioning, support and rollback plan.
 
-Do not set `playable`, `productionReady`, or `countsTowardTwoMillion` to true merely because a scaffold, concept, seed, reskin, map rotation, difficulty preset or procedural variant exists.
+Do not set `playable` or `productionReady` to true merely because a scaffold, concept, seed, reskin, map rotation, difficulty preset or procedural variant exists.
 
 ## Batch production
 
