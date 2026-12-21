@@ -40,7 +40,7 @@ async function initializePersistence(){
   records=(rows||[]).map(toLocal);
   setStorageStatus("Sincronizzazione cloud attiva · account CASHUP collegato · massimo 200 elementi mostrati.");
 }
-function saveLocal(){if(!writeLocalContent(localStorage,id,records))setStorageStatus("Spazio locale non disponibile: esporta i dati e libera spazio nel browser.");}
+function saveLocal(){const saved=writeLocalContent(localStorage,id,records);if(!saved)setStorageStatus("Spazio locale non disponibile: esporta i dati e libera spazio nel browser.");return saved;}
 function setTab(tab){active=tab;["overview","workspace","records","settings"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==tab));$("#tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));if(tab==="workspace")renderWorkspace();if(tab==="records")renderRecords();if(tab==="settings")renderSettings();}
 function renderOverview(){const s=moduleSpec;const brainLink=s.moduleId==="brain-ai"?' <p><a href="/agents/">Apri il registro dei 550 agenti CASHUP BRAIN →</a></p>':"";$("#overview").innerHTML='<h2>Centro di controllo</h2><p class="muted">Spazi operativi definiti per '+esc(s.displayName)+'.</p>'+brainLink+'<div class="tiles"><div class="tile"><div class="metric">'+s.workspaces.length+'</div><div class="muted">aree funzionali</div></div><div class="tile"><div class="metric">'+records.length+'</div><div class="muted">elementi salvati</div></div><div class="tile"><div class="metric">'+s.qualityGates.length+'</div><div class="muted">controlli di qualità previsti</div></div></div><h3>Flussi del modulo</h3>'+s.workspaces.map((w,i)=>'<div class="record"><b>'+String(i+1).padStart(2,"0")+'. '+esc(w.name)+'</b><div class="muted">Area funzionale · '+esc(w.id)+'</div></div>').join("")+'<p class="row"><button class="primary" data-goto="workspace">Apri strumenti</button><button data-goto="records">Apri i miei elementi</button></p>';}
 function renderWorkspace(){const s=moduleSpec;const titles=s.workspaces.map(x=>x.name);$("#workspace").innerHTML='<h2>Strumenti del modulo</h2><p class="muted">Crea e gestisci bozze private. La sincronizzazione cloud è disponibile soltanto con sessione autenticata e tabella backend attiva.</p><div class="field"><label for="recordType">Area</label><select id="recordType">'+titles.map((x,i)=>'<option value="'+esc(s.workspaces[i].id)+'">'+esc(x)+'</option>').join("")+'</select></div><div class="field"><label for="recordTitle">Titolo</label><input id="recordTitle" maxlength="180" placeholder="Inserisci un titolo"></div><div class="field"><label for="recordDesc">Descrizione e dettagli</label><textarea id="recordDesc" maxlength="5000" placeholder="Aggiungi informazioni, note o contenuti…"></textarea></div><div class="row"><button class="primary" id="saveRecord">Crea bozza</button><button id="clearForm">Svuota</button></div><div id="formMessage" class="muted" aria-live="polite"></div><h3>Azioni previste per il settore</h3><div class="tiles">'+s.integrationSlots.map(x=>'<div class="tile"><b>'+esc(x.replaceAll("-"," "))+'</b><p class="muted">Punto di collegamento predisposto; nessun servizio esterno è attivo.</p></div>').join("")+'</div>';}
@@ -60,8 +60,8 @@ async function saveRecord(){
    const {data:rows,error}=await supabase.from("cashup_module_records").select("id,module_key,record_type,title,description,status,created_at,updated_at").eq("owner_user_id",ownerId).eq("module_key",id).order("updated_at",{ascending:false}).limit(200);
    if(error)throw error;records=(rows||[]).map(toLocal);$("#formMessage").textContent=editingId?"Bozza aggiornata nel cloud.":"Bozza salvata nel cloud.";
   }else{
-   if(editingId){const r=records.find(x=>x.id===editingId);if(r){r.type=type;r.title=title;r.description=description;r.updatedAt=new Date().toISOString();}$("#formMessage").textContent="Modifiche salvate in locale.";}
-   else{records.push(createLocalContentRecord({type,title,description}));$("#formMessage").textContent="Bozza salvata in locale.";}
+   if(editingId){const r=records.find(x=>x.id===editingId);if(r){r.type=type;r.title=title;r.description=description;r.updatedAt=new Date().toISOString();}if(!saveLocal())throw Error("Spazio locale non disponibile: modifica non salvata.");$("#formMessage").textContent="Modifiche salvate in locale.";}
+   else{records.push(createLocalContentRecord({type,title,description}));if(!saveLocal()){records.pop();throw Error("Spazio locale non disponibile: bozza non salvata.");}$("#formMessage").textContent="Bozza salvata in locale.";}
    saveLocal();
   }
   editingId=null;$("#saveRecord").textContent="Crea bozza";$("#recordTitle").value="";$("#recordDesc").value="";renderOverview();renderRecords();
@@ -70,7 +70,7 @@ async function saveRecord(){
 }
 async function deleteRecord(recordId){
  if(persistence==="cloud"&&ownerId){const {error}=await supabase.from("cashup_module_records").delete().eq("id",recordId).eq("owner_user_id",ownerId);if(error){setStorageStatus("Eliminazione non riuscita: "+(error.message||"errore"));return;}records=records.filter(r=>r.id!==recordId);}
- else{records=records.filter(r=>r.id!==recordId);saveLocal();}
+ else{const previous=records;records=records.filter(r=>r.id!==recordId);if(!saveLocal()){records=previous;setStorageStatus("Eliminazione non salvata: archivio locale non disponibile.");return;}}
  if(editingId===recordId)editingId=null;renderOverview();renderRecords();
 }
 document.addEventListener("click",async e=>{
