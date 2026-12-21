@@ -20,6 +20,7 @@ assert.ok(moderationPage.includes('roles.includes("content_moderator")'));
 assert.ok(workspace.includes("data-submit-review")&&workspace.includes('status:"pending"'));
 assert.ok(workspace.includes("governanceReady")&&workspace.includes('from("cashup_module_record_versions").select("id")'),"review/history UI must wait for governance schema");
 assert.ok(workspace.includes("cashup_module_record_versions")&&workspace.includes("data-history"));
+assert.ok(workspace.includes("cashup_module_moderation_events"),"owners must be able to inspect moderation decisions");
 assert.ok(workspace.includes('eq("updated_at",previous.updatedAt)'),"workspace edits must use optimistic concurrency");
 assert.ok(!fn.includes("user.user_metadata"));
 assert.ok(fn.includes('admin.rpc("cashup_moderate_module_record"'));
