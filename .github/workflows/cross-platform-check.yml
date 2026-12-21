@@ -53,6 +53,8 @@ jobs:
         run: npm run test:opportunity-backlog
       - name: Validate 160 international revenue opportunities
         run: npm run test:international-opportunities
+      - name: Validate 250 new ecosystem opportunities across 25 domains
+        run: npm run test:new-opportunity-wave
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
