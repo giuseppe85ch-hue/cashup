@@ -53,3 +53,16 @@ Queste modifiche sono state committate nel branch. La nuova esecuzione CI sul co
 
 ## Limiti dell'audit
 L'audit è una verifica tecnica del branch e del progetto Supabase collegato, non una certificazione di sicurezza, un penetration test, una revisione legale/fiscale o un collaudo di tutti i dispositivi/mercati. I warning e i gate aperti sopra non sono stati nascosti né marcati come risolti senza prova.
+
+
+## Secondo ciclo di audit — webhook premi pubblicitari
+- Confrontato il codice Edge Function presente su Supabase live con quello del branch: la versione live non controlla `x-cashup-timestamp` e non applica la finestra anti-replay di 5 minuti che il branch già richiedeva.
+- La versione live è attiva con `verify_jwt=false`; questa scelta è compatibile con callback server-to-server solo se l'autenticazione HMAC è robusta e configurata. Non sono stati verificati i secret di produzione perché non sono leggibili tramite gli strumenti disponibili.
+- Rafforzato nel branch `supabase/functions/cashup-ad-reward-verify/index.ts`: timestamp firmato e finestra di 300 secondi, payload massimo 16 KiB, JSON/object validation, UUID canonico, header CORS per timestamp, cache disabilitata e distinzione tra errori di input (4xx) e persistenza (500). Duplicati provider/event restano idempotenti.
+- Aggiornato `scripts/test-ad-reward-webhook.cjs` per verificare anche dimensione massima, no-store e distinzione degli errori.
+- Non deployato su Supabase live: prima occorre confermare il protocollo di firma del provider e configurare/ruotare il secret in modo sicuro, poi eseguire un test sandbox end-to-end. Nessuna campagna o provider risulta attivato.
+
+## Limiti di accesso e azioni non eseguibili automaticamente
+- Supabase Auth non espone, tra le azioni disponibili, un comando per modificare la protezione password compromesse; resta da attivare dalle impostazioni Auth e verificare con test registrazione/reset.
+- Il collegamento GitHub consente lettura di ruleset ma non accesso amministrativo alla branch protection; i ruleset API leggibili risultano vuoti. Non è stato possibile imporre required checks o review obbligatoria.
+- I workflow Actions più recenti risultano `pending` ma l'endpoint jobs restituisce zero job; non è una prova di test superati né un errore applicativo diagnosticabile dai log disponibili.
