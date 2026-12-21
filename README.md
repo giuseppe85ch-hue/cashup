@@ -229,3 +229,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Added `ecosystem/new-opportunity-wave-2026-12-21.json`, `docs/CASHUP-NEW-OPPORTUNITY-WAVE-2026-12-21.md` and `npm run test:new-opportunity-wave` to validate IDs, titles, categories and the explicit non-implemented status.
 - The wider recent opportunity waves also include 200 general ecosystem ideas and 160 international revenue ideas. Every entry remains a hypothesis until buyer demand, competition, unit economics, licensing, privacy and country compliance are validated.
 - These are not 250 functioning products or guaranteed income. No payment provider, partner contract, advertising campaign, purchase, subscription or production deployment is activated by these catalogues.
+
+
+## Global sector expansion — 21 December 2026
+
+- Added **400 additional international opportunity hypotheses across 40 sectors**, from industrial manufacturing, quality laboratories, global supply chains and professional services to healthcare administration, education, public services, climate, water, renewables, telecom, cloud, data governance, AI governance, robotics, aviation, rail, ports, fashion, beauty, media, music, publishing, tourism, finance operations, trade compliance, nonprofit impact and research.
+- Catalogue: `ecosystem/global-sector-expansion-2026-12-21.json`; strategy: `docs/CASHUP-GLOBAL-SECTOR-EXPANSION-2026-12-21.md`.
+- Validation command: `npm run test:global-sector-expansion`. Every entry is explicitly marked as an unimplemented idea requiring human approval and country/sector validation.
+- The four preceding opportunity waves plus this one total **1,124 catalogued hypotheses** (114 + 200 + 160 + 250 + 400); this is not a count of working products or revenue streams.
