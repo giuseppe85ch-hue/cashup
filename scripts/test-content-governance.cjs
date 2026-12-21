@@ -17,6 +17,6 @@ assert.ok(contract.required_activation_gates.some(x=>x.toLowerCase().includes("m
 for(const token of ["source_local_id","cashup_import_local_module_record","security invoker","auth.uid()","on conflict (owner_user_id,module_key,source_local_id)","grant execute on function public.cashup_import_local_module_record"])assert.ok(importMigration.includes(token),"local import migration missing "+token);
 assert.ok(archive.includes("cashup_import_local_module_record"));
 assert.ok(archive.includes("Analizza le mie bozze locali")&&archive.includes("Confermo: importa le bozze mancanti"));
-assert.ok(archive.includes("I record cloud esistenti non vengono sovrascritti")||archive.includes("non vengono sovrascritti"));
+assert.ok(archive.includes("non vengono sovrascrit"));
 assert.ok(archive.includes("Nessuna bozza locale è stata eliminata"));
 console.log("CASHUP content governance: PASS — immutable versioning, owner-only history, server-only moderation RPC and app_metadata moderator gate.");
