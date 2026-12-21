@@ -229,6 +229,35 @@ end $$;
 revoke all on function public.cashup_commerce_create_order_from_quote(uuid,uuid,text) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_create_order_from_quote(uuid,uuid,text) to service_role;
 
+create or replace function public.cashup_commerce_validate_return_case()
+returns trigger language plpgsql set search_path=pg_catalog,public as $
+declare v_buyer uuid; v_seller uuid; v_currency char(3); v_total bigint; v_status text;
+begin
+ select o.buyer_user_id,o.seller_user_id,o.currency,o.total_minor,o.status
+ into v_buyer,v_seller,v_currency,v_total,v_status
+ from public.cashup_commerce_orders o where o.id=new.order_id for update;
+ if not found or new.buyer_user_id<>v_buyer or new.seller_user_id<>v_seller
+  or new.currency<>v_currency or new.requested_amount_minor>v_total
+  or v_status not in ('paid','fulfilment_pending','shipped','delivered','refund_pending','partially_refunded','disputed') then
+  raise exception 'Return case must match an eligible paid order and its parties';
+ end if;
+ if tg_op='UPDATE' and (new.order_id,new.buyer_user_id,new.seller_user_id,new.reason_code,new.requested_amount_minor,new.currency)
+  is distinct from (old.order_id,old.buyer_user_id,old.seller_user_id,old.reason_code,old.requested_amount_minor,old.currency) then
+  raise exception 'Return case request identity is immutable';
+ end if;
+ if tg_op='UPDATE' and new.status<>old.status and not (
+  (old.status='requested' and new.status in ('under_review','approved','rejected','disputed')) or
+  (old.status='under_review' and new.status in ('approved','rejected','disputed')) or
+  (old.status='approved' and new.status in ('item_received','refund_pending','closed','disputed')) or
+  (old.status='item_received' and new.status in ('refund_pending','closed','disputed')) or
+  (old.status='refund_pending' and new.status in ('refunded','disputed')) or
+  (old.status='disputed' and new.status in ('under_review','approved','rejected','refund_pending','closed'))
+ ) then raise exception 'Invalid return case status transition'; end if;
+ new.updated_at:=now();
+ return new;
+end $;
+revoke all on function public.cashup_commerce_validate_return_case() from public,anon,authenticated;
+
 create or replace function public.cashup_commerce_request_return(
  p_buyer_user_id uuid,p_order_id uuid,p_reason_code text,p_description text,p_amount_minor bigint
 ) returns jsonb language plpgsql security definer
