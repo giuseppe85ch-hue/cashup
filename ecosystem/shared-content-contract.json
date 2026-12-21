@@ -92,14 +92,15 @@
     "history_access": "owner-only select; clients cannot insert/update/delete history",
     "moderation_rpc": "public.cashup_moderate_module_record",
     "moderation_rpc_access": "service_role only",
-    "moderator_authorization": "Edge Function validates server-managed user.app_metadata.cashup_role=moderator; user_metadata is not trusted",
+    "moderator_authorization": "Edge Functions validate server-managed user.app_metadata.cashup_roles includes content_moderator; user_metadata is not trusted",
     "decisions": {
       "approve": "pending to published; only if sector module is active; public or unlisted visibility",
       "reject": "pending/paused to archived private",
       "pause": "published to paused private"
     },
     "live_verified": false,
-    "moderator_claims_configured": false
+    "moderator_claims_configured": false,
+    "staff_console": "ecosystem/content-moderation.html; moderator-only queue and approval/rejection/pause actions"
   },
   "local_import": {
     "migration": "supabase/migrations/20261221100000_cashup_local_content_import.sql",
