@@ -3851,6 +3851,30 @@
       "fit": "Creator, business services, design and digital production",
       "status": "candidate-not-applied",
       "source": "https://www.fiverr.com/partnerships/affiliates"
+    },
+    {
+      "name": "AgencyAnalytics Affiliate Program",
+      "type": "B2B SaaS affiliate",
+      "publicTerms": "15–25% recurring commission on referred subscriptions for the first 12 months, according to the official programme page; tier and approval terms apply.",
+      "fit": "CASHUP Creator, Media, Merchant and marketing-agency audiences",
+      "status": "candidate-not-applied",
+      "source": "https://agencyanalytics.com/company/affiliateprogram"
+    },
+    {
+      "name": "RevContent Publisher Partnership",
+      "type": "native advertising publisher network",
+      "publicTerms": "Official publisher page states no minimum traffic, application/domain review, web/app/email inventory, and international PayPal payout minimum of USD 100 or wire minimum USD 1,000.",
+      "fit": "CASHUP editorial content, guides and media surfaces; eligibility and traffic quality review required",
+      "status": "candidate-not-applied",
+      "source": "https://www.revcontent.com/publishers"
+    },
+    {
+      "name": "Affinity Publisher Solutions",
+      "type": "publisher monetization and affiliate technology",
+      "publicTerms": "Official site describes ad network, yield, affiliate automation and commerce/rewards publisher solutions; commercial terms require direct qualification.",
+      "fit": "Potential future scale partner for cashback/rewards, commerce and app surfaces",
+      "status": "candidate-not-applied",
+      "source": "https://www.affinity.com/publishers"
     }
   ],
   "monetizationPrinciples": [
