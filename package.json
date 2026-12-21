@@ -45,7 +45,8 @@
     "test:ecosystem-hub": "node scripts/test-ecosystem-hub.cjs",
     "test:notification-preferences": "node scripts/test-notification-preferences.cjs",
     "test:ecosystem-search": "node scripts/test-ecosystem-search.cjs",
-    "test:trust-reports": "node scripts/test-trust-reports.cjs"
+    "test:trust-reports": "node scripts/test-trust-reports.cjs",
+    "test:content-service": "node scripts/test-content-service.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
