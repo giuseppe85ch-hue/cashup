@@ -11,7 +11,7 @@ L'obiettivo è passare da un catalogo generico di offerte a verticali con domand
 ### Evidenze di mercato
 
 - In Europa, la spesa pubblicitaria digitale 2025 è stata stimata in €131,1 miliardi (+10,5%); Retail Media +16,7% e video +19,6%. [IAB Europe](https://iabeurope.eu/knowledge_hub/iab-europe-adex-benchmark-2025-report/).
-- In MENA, la spesa pubblicitaria digitale 2025 è stata stimata in $8,185 miliardi (+17,8%); video e retail media sono canali in crescita. [IAB MENA](https://iabmena.com/2025-2025-mena-digital-adspend/).
+- In MENA, la spesa pubblicitaria digitale 2025 è stata stimata in $8,185 miliardi (+17,8%); video e retail media sono canali in crescita. [IAB MENA](https://iabmena.com/2026-2025-mena-digital-adspend/).
 - Per l'Asia-Pacifico, una previsione MPA indica $276,1 miliardi di spesa pubblicitaria nel 2026, con il digitale al 75% del totale. [Asia Video Industry Association / MPA](https://avia.org/mpa-report-asia-pacific-advertising-to-reach-us276-billion-in-2026-as-retail-media-grows-to-twice-the-size-of-linear-tv/).
 - Il commercio cross-border DHL rileva acquisti internazionali significativi in abbigliamento, calzature, elettronica, cosmetici, alimentari e arredo. [DHL E-Commerce Trends 2026](https://www.dhl.com/content/dam/dhl/local/global/dhl-ecommerce/documents/pdf/g0-ec-trends-report-2026.pdf).
 - La ricerca IAB MENA/eMarketer segnala interesse degli inserzionisti per social, programmatic, retail media e pubblicità su strumenti AI. [IAB MENA](https://iabmena.com/2026-emarketer-iab-mena-digital-advertising-trends/).
