@@ -85,8 +85,8 @@ select public.cashup_test_assert_true((select quantity=8 from public.cashup_list
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
 ) as replay_result \gset
-select pg_temp.assert_true((:'replay_result'::jsonb->>'idempotent_replay')::boolean,'Idempotent replay was not identified');
-select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Idempotent replay changed stock');
+select public.cashup_test_assert_true((:'replay_result'::jsonb->>'idempotent_replay')::boolean,'Idempotent replay was not identified');
+select public.cashup_test_assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Idempotent replay changed stock');
 select public.cashup_test_expect_idempotency_mismatch(:'listing_id'::uuid);
 
 update public.cashup_financial_orders f set status='paid'
@@ -96,31 +96,31 @@ update public.cashup_commerce_orders set status='paid' where id=:'order_id';
 select public.cashup_commerce_update_fulfilment(
  '10000000-0000-4000-8000-000000000001',:'order_id','shipped','DHL','TRACK-TEST-1','Test shipment'
 ) as fulfilment_result \gset
-select pg_temp.assert_true((:'fulfilment_result'::jsonb->>'status')='shipped','Seller fulfilment RPC did not ship the order');
+select public.cashup_test_assert_true((:'fulfilment_result'::jsonb->>'status')='shipped','Seller fulfilment RPC did not ship the order');
 
 select public.cashup_commerce_build_seller_settlement(
  :'seller_id'::uuid,now()-interval '1 day',now()+interval '1 day',1000,50
 ) as settlement_result \gset
 select (:'settlement_result'::jsonb->>'settlement_id') as settlement_id \gset
-select pg_temp.assert_true((:'settlement_result'::jsonb->>'net_minor')::bigint=4450,'Settlement RPC net calculation is incorrect');
-select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
+select public.cashup_test_assert_true((:'settlement_result'::jsonb->>'net_minor')::bigint=4450,'Settlement RPC net calculation is incorrect');
+select public.cashup_test_assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
 update public.cashup_seller_settlements set status='review' where id=:'settlement_id';
 
 select public.cashup_commerce_request_return(
  '20000000-0000-4000-8000-000000000002',:'order_id','damaged','Test return',2500
 ) as return_result \gset
 select (:'return_result'::jsonb->>'return_id') as return_id \gset
-select pg_temp.assert_true((:'return_result'::jsonb->>'idempotent_replay')::boolean is false,'Return request should be newly created');
-select pg_temp.assert_true((select status='held' from public.cashup_seller_settlements where id=:'settlement_id'),'Open seller settlement was not held after return request');
+select public.cashup_test_assert_true((:'return_result'::jsonb->>'idempotent_replay')::boolean is false,'Return request should be newly created');
+select public.cashup_test_assert_true((select status='held' from public.cashup_seller_settlements where id=:'settlement_id'),'Open seller settlement was not held after return request');
 
 update public.cashup_commerce_return_cases set status='approved' where id=:'return_id';
 select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_result \gset
-select pg_temp.assert_true((:'refund_result'::jsonb->>'provider_refund_not_sent')::boolean,'Refund RPC must not claim to contact a payment provider');
+select public.cashup_test_assert_true((:'refund_result'::jsonb->>'provider_refund_not_sent')::boolean,'Refund RPC must not claim to contact a payment provider');
 select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_replay \gset
-select pg_temp.assert_true((:'refund_replay'::jsonb->>'idempotent_replay')::boolean,'Refund RPC replay was not idempotent');
+select public.cashup_test_assert_true((:'refund_replay'::jsonb->>'idempotent_replay')::boolean,'Refund RPC replay was not idempotent');
 select public.cashup_test_expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
 
-select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
+select public.cashup_test_assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
 
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',1,'order-test-key-0002'
@@ -130,8 +130,8 @@ update public.cashup_commerce_orders set reservation_expires_at=now()-interval '
 where id=:'expiring_order_id';
 select public.cashup_commerce_release_order_reservations(null);
 select public.cashup_commerce_release_order_reservations(null);
-select pg_temp.assert_true((select status='cancelled' from public.cashup_commerce_orders where id=:'expiring_order_id'),'Expired order was not cancelled');
-select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Expired order stock was not restored exactly once');
+select public.cashup_test_assert_true((select status='cancelled' from public.cashup_commerce_orders where id=:'expiring_order_id'),'Expired order was not cancelled');
+select public.cashup_test_assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Expired order stock was not restored exactly once');
 
 reset role;
-select pg_temp.assert_true(not has_table_privilege('authenticated','public.cashup_commerce_orders','INSERT'),'Authenticated buyer unexpectedly has order INSERT privilege');
+select public.cashup_test_assert_true(not has_table_privilege('authenticated','public.cashup_commerce_orders','INSERT'),'Authenticated buyer unexpectedly has order INSERT privilege');
