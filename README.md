@@ -48,8 +48,8 @@ The ad reward webhook is not a live advertising integration merely because its e
 
 ### Shared commerce foundation (branch-only)
 - Added a database migration for seller applications, listings, deals, partner funding, auctions and bids: `supabase/migrations/20261221020000_cashup_shared_commerce_core.sql`.
-- All six tables enable RLS. Client-created records remain private drafts; seller verification, publication, offer activation, partner funding and auction opening are server-controlled.
-- Public client column grants omit owner/moderator UUIDs and private bid idempotency keys. Auction bids are accepted through the source-only `cashup-auction-bid` Edge Function and an atomic database trigger.
+- All seven tables enable RLS. Client-created records remain private drafts; seller verification, publication, offer activation, partner funding and auction opening are server-controlled.
+- Public client column grants omit owner/moderator UUIDs and private bid idempotency keys. Auction bids are accepted through the source-only `cashup-auction-bid` Edge Function and an atomic database trigger with a 10-bids-per-account-per-minute limit.
 - PostgreSQL integration test: `supabase/tests/shared_commerce_core_postgres_test.sql`; static test: `npm run test:shared-commerce-core`.
 - This migration and Edge Function are not deployed or applied to Supabase. Rate limiting, moderation operations, KYC/KYB, payments, settlement and end-to-end testing remain release gates.
 
