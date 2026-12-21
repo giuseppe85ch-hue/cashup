@@ -64,6 +64,11 @@ declare
   next_version bigint;
   operation_text text;
 begin
+  -- Account deletion cascades must not attempt to create a new history row
+  -- for an auth.users record that is already being removed.
+  if tg_op='DELETE' and not exists(select 1 from auth.users where id=old.owner_user_id) then
+    return old;
+  end if;
   if tg_op='DELETE' then
     row_data := to_jsonb(old);
     record_uuid := old.id;
