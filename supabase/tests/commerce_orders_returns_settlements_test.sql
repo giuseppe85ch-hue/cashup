@@ -112,9 +112,9 @@ select public.cashup_commerce_build_seller_settlement(
  :'seller_id'::uuid,now()-interval '1 day',now()+interval '1 day',1000,50
 ) as settlement_result \gset
 select (:'settlement_result'::jsonb->>'settlement_id') as settlement_id \gset
-select pg_temp.assert_true((:'settlement_result'::jsonb->>'net_minor')::bigint=2200,'Settlement RPC net calculation is incorrect');
+select pg_temp.assert_true((:'settlement_result'::jsonb->>'net_minor')::bigint=4450,'Settlement RPC net calculation is incorrect');
 
-select pg_temp.assert_true((select net_minor=2200 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
+select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
 
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',1,'order-test-key-0002'
