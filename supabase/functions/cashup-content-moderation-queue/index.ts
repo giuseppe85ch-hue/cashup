@@ -9,20 +9,21 @@ const corsHeaders = (origin: string | null) => ({
   "Vary": "Origin",
   "Content-Type": "application/json",
 });
-function reply(status: number, body: Record<string, unknown>) {
-  return new Response(JSON.stringify(body), { status, headers: corsHeaders(null) });
+function reply(status: number, body: Record<string, unknown>, origin: string | null) {
+  return new Response(JSON.stringify(body), { status, headers: corsHeaders(origin) });
 }
 
 // This endpoint exposes pending submissions only to server-provisioned content_moderator accounts.
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req.headers.get("origin")) });
-  if (req.method !== "GET") return reply(405, { error: "Method not allowed" });
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
+  if (req.method !== "GET") return reply(405, { error: "Method not allowed" }, origin);
   const match = (req.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
-  if (!match) return reply(401, { error: "Authentication required" });
+  if (!match) return reply(401, { error: "Authentication required" }, origin);
   const url = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !anonKey || !serviceKey) return reply(503, { error: "Moderation queue is not configured" });
+  if (!url || !anonKey || !serviceKey) return reply(503, { error: "Moderation queue is not configured" }, origin);
 
   try {
     const auth = createClient(url, anonKey, {
@@ -30,22 +31,23 @@ Deno.serve(async (req) => {
       global: { headers: { Authorization: `Bearer ${match[1]}` } },
     });
     const { data: { user }, error } = await auth.auth.getUser(match[1]);
-    if (error || !user) return reply(401, { error: "Invalid session" });
-    if (user.app_metadata?.cashup_role !== "moderator") return reply(403, { error: "Moderator role required" });
+    if (error || !user) return reply(401, { error: "Invalid session" }, origin);
+    const roles = user.app_metadata?.cashup_roles;
+    if (!Array.isArray(roles) || !roles.includes("content_moderator")) return reply(403, { error: "Moderator role required" }, origin);
 
     const admin = createClient(url, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const requestedStatus = new URL(req.url).searchParams.get("status") || "pending";
-    if (requestedStatus !== "pending" && requestedStatus !== "published") return reply(400, { error: "Invalid queue status" });
+    if (requestedStatus !== "pending" && requestedStatus !== "published") return reply(400, { error: "Invalid queue status" }, origin);
     let query = admin.from("cashup_module_records")
       .select("id,module_key,record_type,title,description,status,visibility,created_at,updated_at")
       .eq("status", requestedStatus);
     if (requestedStatus === "pending") query = query.eq("visibility", "private");
     const { data, error: queryError } = await query.order("created_at", { ascending: true }).limit(100);
-    if (queryError) return reply(503, { error: "Moderation queue is unavailable" });
-    return reply(200, { ok: true, status: requestedStatus, records: data || [] });
+    if (queryError) return reply(503, { error: "Moderation queue is unavailable" }, origin);
+    return reply(200, { ok: true, status: requestedStatus, records: data || [] }, origin);
   } catch {
-    return reply(400, { error: "Unable to load moderation queue" });
+    return reply(400, { error: "Unable to load moderation queue" }, origin);
   }
 });
