@@ -85,7 +85,8 @@
     "test:advertising-revenue-estimator": "node scripts/test-advertising-revenue-estimator.cjs",
     "test:affiliate-prospect-priorities": "node scripts/test-affiliate-prospect-priorities.cjs",
     "test:direct-brand-sponsorship-prospects": "node scripts/test-direct-brand-sponsorship-prospects.cjs",
-    "test:direct-sponsorship-sales-pipeline": "node scripts/test-direct-sponsorship-sales-pipeline.cjs"
+    "test:direct-sponsorship-sales-pipeline": "node scripts/test-direct-sponsorship-sales-pipeline.cjs",
+    "test:direct-sponsorship-sales-pipeline-ui": "node scripts/test-direct-sponsorship-sales-pipeline-ui.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
