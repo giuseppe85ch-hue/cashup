@@ -24,6 +24,8 @@ for(const control of [
   'p_seller_user_id:user.id','cashup_commerce_create_order',
   'cashup_commerce_release_order_reservations','cashup_commerce_request_return',
   'cashup_commerce_update_fulfilment','new TextEncoder().encode(raw).byteLength>4096',
+  'action==="create_from_quote"','p_quote_id:quoteId',
+  'cashup_commerce_create_order_from_quote','Invalid checkout quote input',
   'allowedOrigins'
 ]) if(!fn.includes(control)) throw Error("Missing commerce Edge Function control: "+control);
 if(fn.includes('"delivered"')) throw Error("Seller endpoint must not self-confirm delivery without a trusted carrier/buyer event");
