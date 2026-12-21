@@ -14,7 +14,7 @@ has(/Could not persist reward event/, "database failures must not be misreported
 has(/Cache-Control.*no-store/, "webhook responses must not be cached");
 assert.ok(source.includes("!/^\\d{10}$/.test(timestamp)"), "timestamp must be exactly ten decimal digits");
 has(/Math\.abs\(Math\.floor\(Date\.now\(\) \/ 1000\) - Number\(timestamp\)\) > 300/, "provider callbacks outside the five-minute replay window must be rejected");
-has(/\[timestamp, provider, providerEventId, userId, placement, String\(points\)\]\.join\("\\|"/, "timestamp must be included in the HMAC canonical message");
+assert.ok(source.includes('[timestamp, provider, providerEventId, userId, placement, String(points)].join("|")'), "timestamp must be included in the HMAC canonical message");
 has(/safeEqual\(signature, expected\)/, "provider signature must be checked before database writes");
 has(/points < 1 \|\| points > 100/, "reward points must have a strict upper and lower bound");
 has(/providerEventId[\s\S]*?\{4,180\}/, "provider event ID must be validated");
