@@ -83,6 +83,8 @@ jobs:
         run: npm run test:partner-sales-pipeline
       - name: Validate Creator Rights & Revenue Studio local prototype
         run: npm run test:creator-rights-revenue
+      - name: Validate Business Operations Center local read-only dashboard
+        run: npm run test:business-operations-center
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
