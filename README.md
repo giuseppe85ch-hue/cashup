@@ -20,7 +20,7 @@ CASHUP is an international-first app and web platform in active development. The
 
 ### CASHUP GAMES
 - The validator checks 20,000 distinct catalogue concepts across 19 JSON files. These are planning concepts, not finished games and not the separate mini-game section.
-- Latest approved product targets: **25,000,000 complete, original main-catalogue games in total**, with at least **20,000,000 complete, playable and QA-passed main games required at launch**, plus **6,500,000 complete mini-games required at launch** in a separate section, excluded from the main count. These are targets, not current achievements.
+- Latest approved product ambition: an **open-ended main catalogue exceeding 25,000,000 complete, original games, with no fixed upper limit**, and at least **20,000,000 complete, playable and QA-passed main games required at launch**, plus **6,500,000 complete mini-games required at launch** in a separate section, excluded from the main count. These are targets, not current achievements.
 - The latest taxonomy target is **1,000 categories**. Category counts and game-family classifications are not finished games.
 - Fifteen playable arcade prototypes are currently implemented: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe, Color Match, Path Memory, Secret Word, Target Sum, Higher or Lower and Number Race. They are prototypes, not complete commercial games.
 - An internal game-package factory is available through `npm run game:scaffold -- --family <family-id> --id <game-id> --title "Game title"`; it creates a design scaffold with explicit release gates and never counts a scaffold as a completed game. See [games/FACTORY.md](games/FACTORY.md).
@@ -87,7 +87,7 @@ The consolidated product portfolio, commercial priorities, international market 
 
 These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
 
-## Creator & Office Studio (20 December 2026)
+## Global research, audience growth and continuous improvement (22 December 2026)\n\n- [Global Game Intelligence & open-ended catalogue](docs/CASHUP-GLOBAL-GAME-INTELLIGENCE-AND-EXPANDING-CATALOG-2026-12-22.md): permanent worldwide study of publishers, studios and games; original CASHUP IP; no catalogue ceiling.\n- [Global ecosystem audience and growth architecture](docs/CASHUP-GLOBAL-ECOSYSTEM-AUDIENCE-AND-GROWTH-ARCHITECTURE-2026-12-22.md): million-scale ambition across all verticals, with separate definitions for reach, installs, registrations, active users and retention.\n- [Continuous improvement and product excellence](docs/CASHUP-CONTINUOUS-IMPROVEMENT-AND-PRODUCT-EXCELLENCE-2026-12-22.md): research, prioritization, experimentation, quality scorecards and release gates.\n- These are strategic operating documents, not proof of millions of users, finished games, live analytics, or completed integrations.\n\n## Creator & Office Studio (20 December 2026)
 
 - Added `ecosystem/creator-office-studio.html` and linked it from the ecosystem hub.
 - Supports private local projects for documents, social posts, articles, video/podcast scripts, storyboards, presentations, translation drafts and editorial campaigns, with starter templates, search and Markdown/JSON export.
