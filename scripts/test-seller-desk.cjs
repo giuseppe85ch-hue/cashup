@@ -1,0 +1,15 @@
+const fs=require("node:fs");
+const path=require("node:path");
+const html=fs.readFileSync(path.join(__dirname,"..","ecosystem","seller-desk.html"),"utf8");
+const required=["CASHUP · Seller Desk",'id="sellerName"','id="sellerKind"','id="country"','id="email"','id="website"','id="checklist"','id="saveChecks"','id="docRefs"','localStorage','cashup-seller-desk.json','Verifica non attiva','non vengono inviate né pubblicate','Elimina dati locali'];
+for(const token of required)if(!html.includes(token))throw new Error("Seller Desk missing: "+token);
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+if(scripts.length!==1)throw new Error("Expected one inline script");
+new Function(scripts[0][1]);
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+const dup=ids.filter((x,i)=>ids.indexOf(x)!==i);
+if(dup.length)throw new Error("Duplicate ids: "+dup.join(", "));
+const referenced=[...html.matchAll(/\$\("#([^"]+)"\)/g)].map(x=>x[1]);
+const missing=[...new Set(referenced)].filter(x=>!ids.includes(x));
+if(missing.length)throw new Error("Missing element ids: "+missing.join(", "));
+console.log("CASHUP Seller Desk: required fields, local-only disclosures, checklist, export, delete, unique IDs and inline JS syntax verified.");

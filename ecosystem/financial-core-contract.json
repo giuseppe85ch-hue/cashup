@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "design-contract-not-live",
+  "scope": "Provider-neutral commercial and financial core. Does not accept funds, execute payments or authorize payouts.",
+  "moneyRepresentation": {
+    "amount": "Integer minor units only; never floating point.",
+    "currency": "ISO 4217 uppercase code.",
+    "fx": "Preserve source amount/currency and record rate, source and timestamp separately.",
+    "tax": "Jurisdiction-specific tax and invoicing require approved configuration."
+  },
+  "domains": [
+    {
+      "id": "orders",
+      "purpose": "Marketplace, luxury, digital goods, bookings and auction settlement",
+      "states": [
+        "draft",
+        "awaiting_payment",
+        "paid",
+        "fulfilment_pending",
+        "fulfilled",
+        "cancelled",
+        "refund_pending",
+        "partially_refunded",
+        "refunded",
+        "disputed"
+      ],
+      "rules": [
+        "Order totals are immutable after payment authorization; changes require an auditable amendment or cancellation/recreation.",
+        "Only a verified provider event or approved non-payment settlement may move awaiting_payment to paid.",
+        "Fulfilment never trusts a client-supplied payment success flag.",
+        "Refunds reference the original order/payment; cumulative refunds cannot exceed captured amount."
+      ]
+    },
+    {
+      "id": "payment_intents",
+      "purpose": "Provider-hosted checkout orchestration",
+      "states": [
+        "created",
+        "requires_action",
+        "processing",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "expired",
+        "partially_refunded",
+        "refunded"
+      ],
+      "rules": [
+        "Create intents server-side with unique idempotency key and immutable order/currency/amount snapshot.",
+        "Never collect or store raw card numbers, CVV, bank credentials or provider secrets in CASHUP clients.",
+        "Provider redirect/client SDK completion is not settlement proof; verify signed server webhook and query provider when needed.",
+        "Same idempotency key and same payload returns original intent; different payload is rejected.",
+        "Only one successful capture settles an order unless installments are explicitly modeled."
+      ]
+    },
+    {
+      "id": "wallet_ledger",
+      "purpose": "Accounting-grade append-only record for any future payable balance",
+      "states": [
+        "pending",
+        "posted",
+        "reversed"
+      ],
+      "rules": [
+        "Balance derives from immutable posted entries; never store a client-editable balance.",
+        "Every posted journal transaction has at least two entries and debits equal credits per currency.",
+        "Entries are append-only; corrections use linked reversal and replacement entries.",
+        "Points, promotional credits, partner-funded cashback and fiat money use separate ledgers and cannot be silently converted.",
+        "No customer deposits, stored value, transfers, withdrawals or cash-wallet launch before legal classification, licensing/provider responsibilities and safeguarding requirements are approved."
+      ]
+    },
+    {
+      "id": "rewards_cashback",
+      "purpose": "Non-cash points and partner-funded benefits",
+      "states": [
+        "proposed",
+        "funding_pending",
+        "funded",
+        "eligible",
+        "claimed",
+        "redeemed",
+        "expired",
+        "reversed",
+        "rejected"
+      ],
+      "rules": [
+        "Partner-funded cashback is recognized only against validated partner funding and reconciled conversion events.",
+        "CASHUP operating funds are never used to promise or subsidize user cashback.",
+        "Steps, visits, game scores and client events are untrusted until server validation and anti-fraud checks pass.",
+        "Claims are one-time, user-scoped, idempotent and linked to funding source and eligibility evidence.",
+        "Points are not fiat and are not withdrawable by default; separate expiry, redemption and reversal rules apply."
+      ]
+    },
+    {
+      "id": "seller_settlement",
+      "purpose": "Seller commissions, refunds, reserves and payouts",
+      "states": [
+        "not_due",
+        "pending_review",
+        "approved",
+        "scheduled",
+        "paid",
+        "held",
+        "reversed"
+      ],
+      "rules": [
+        "Seller/business verification, sanctions/tax checks and provider capability precede payouts.",
+        "Gross sale, platform commission, tax, shipping, refunds, chargebacks and seller net are separately recorded.",
+        "Payout is never triggered by client action; it requires reconciled provider settlement and authorized server-side approval.",
+        "Disputes, chargebacks, returns and negative balances can hold settlement."
+      ]
+    },
+    {
+      "id": "partner_commissions",
+      "purpose": "Affiliate, advertiser and B2B revenue attribution",
+      "states": [
+        "tracked",
+        "pending_validation",
+        "approved",
+        "rejected",
+        "invoiced",
+        "paid",
+        "reversed"
+      ],
+      "rules": [
+        "Click/conversion identifiers are opaque, unique and deduplicated; attribution window and partner terms are versioned.",
+        "A client click or redirect is not earned revenue; accept only validated provider/merchant postbacks and reconciliation.",
+        "Commission calculation stores immutable basis, rate, currency, partner contract version and adjustments.",
+        "No partner contract, minimum guarantee, exclusivity or recurring spend without explicit founder approval."
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "auth": "authenticated",
+      "idempotency": "required",
+      "purpose": "Create draft order from server-validated catalogue prices, taxes, shipping and seller terms."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/{orderId}",
+      "auth": "owner-or-authorized-seller",
+      "purpose": "Read order and fulfilment state under server authorization."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payment-intents",
+      "auth": "authenticated",
+      "idempotency": "required",
+      "purpose": "Create provider-hosted payment intent for a fixed order amount and currency."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/payments/{provider}",
+      "auth": "provider-signature",
+      "idempotency": "provider-event-id unique",
+      "purpose": "Verify raw-body signature, timestamp/replay window and provider account; persist event before state transition."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/ledger",
+      "auth": "owner-only",
+      "purpose": "Read-only cursor-paginated posted entries and derived balance; no client mutation."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rewards/{rewardId}/claims",
+      "auth": "authenticated",
+      "idempotency": "required",
+      "purpose": "One-time claim after server eligibility, anti-fraud and partner-funding checks."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/seller-payouts/{payoutId}/approve",
+      "auth": "authorized-operator-with-step-up",
+      "idempotency": "required",
+      "purpose": "Approve reconciled payout after compliance checks and immutable audit record."
+    }
+  ],
+  "invariants": [
+    "No monetary amount is accepted from a client as authoritative; calculate or retrieve server-side.",
+    "All monetary writes occur in one database transaction with row locks or equivalent concurrency control.",
+    "Provider event is authenticated, replay-protected, idempotently persisted and reconciled before order/ledger state changes.",
+    "No posted ledger transaction may be unbalanced, mutated or deleted.",
+    "Order, payment, refund, commission and payout transitions use explicit allow-lists; invalid transitions fail closed.",
+    "Every financial mutation has actor, source, idempotency key, correlation id, timestamp, currency and amount where applicable.",
+    "RLS is enabled on exposed tables; users read only their own wallet/order data; no direct client writes to financial ledger tables.",
+    "Service-role and provider secrets remain server-side; never shipped in APK, web bundle or source-controlled config.",
+    "No provider or financial capability is active until sandbox tests, production credentials, webhook verification, reconciliation, refund/dispute handling and legal review are complete."
+  ],
+  "releaseGates": [
+    "Choose licensed payment provider and confirm supported countries, currencies, methods, marketplace/split-payment capability and fees.",
+    "Determine whether CASHUP is merchant of record, marketplace intermediary or technical platform for each flow.",
+    "Obtain Italian/EU legal, tax and privacy assessment before holding or transmitting funds, including PSD2/SCA and any e-money/payment-services perimeter.",
+    "Complete threat model, RLS tests, concurrency/idempotency tests, signature/replay tests, reconciliation, refunds, disputes, chargebacks and payout approval tests.",
+    "Run provider sandbox end-to-end, then controlled production canary with limits and monitoring.",
+    "Founder explicitly approves provider, terms, fees and recurring costs before activation."
+  ],
+  "providerPolicy": {
+    "status": "not-selected-not-connected",
+    "requirements": [
+      "Hosted checkout or provider tokenization",
+      "Signed webhooks with replay protection",
+      "Idempotency support",
+      "Refund and dispute APIs",
+      "Marketplace seller onboarding and split settlement if required",
+      "Country and currency coverage",
+      "Transparent fees and no unapproved minimum commitments"
+    ],
+    "prohibited": [
+      "Storing card PAN/CVV in CASHUP",
+      "Trusting client payment-success callbacks",
+      "Activating cash wallet or payouts from demo balances",
+      "CASHUP-funded cashback",
+      "Unapproved paid subscriptions or contracts"
+    ]
+  }
+}

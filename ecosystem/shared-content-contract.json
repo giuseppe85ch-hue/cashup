@@ -1,0 +1,124 @@
+{
+  "contract_version": "1.0.0",
+  "status": "design-contract-not-live",
+  "purpose": "Shared private content records for CASHUP sector workspaces and global search.",
+  "current_backend": {
+    "provider": "supabase",
+    "table": "public.cashup_module_records",
+    "migration": "supabase/migrations/20261215060000_cashup_unified_module_records.sql",
+    "live_verified": false
+  },
+  "fields": {
+    "id": "uuid",
+    "module_key": "text referencing cashup_ecosystem_modules.module_key",
+    "owner_user_id": "uuid referencing auth.users.id",
+    "record_type": "lowercase identifier, 2-64 characters",
+    "title": "1-180 characters",
+    "description": "0-10000 characters",
+    "status": [
+      "draft",
+      "pending",
+      "published",
+      "paused",
+      "archived"
+    ],
+    "visibility": [
+      "private",
+      "unlisted",
+      "public"
+    ],
+    "payload": "JSON object",
+    "created_at": "timestamptz",
+    "updated_at": "timestamptz"
+  },
+  "current_client_behavior": {
+    "local_storage_key": "cashup_workspace_<moduleId>",
+    "local_storage_scope": "current browser/device only",
+    "local_to_cloud_auto_migration": false,
+    "cloud_query_owner_scoped": true,
+    "global_search_cloud_limit": 1000,
+    "global_search_display_limit": 100,
+    "global_search_public_limit": 500,
+    "global_search_public_requires_authenticated_session": true,
+    "public_search_enabled_in_client": true,
+    "cloud_rows_require_rls": true,
+    "public_publication_enabled": false,
+    "public_search_requires_live_content_and_governance_migrations": true,
+    "moderation_service_live": false,
+    "realtime_sync_live": false,
+    "attachment_storage_live": false,
+    "local_to_cloud_explicit_import_ui": true
+  },
+  "rls_model": {
+    "owner_select": "authenticated owner only",
+    "public_select": "published public records only when module status is active; current migration policy targets authenticated role",
+    "owner_insert": "draft and private only",
+    "owner_update": "owner-controlled non-published states only",
+    "owner_delete": "draft or archived only",
+    "public_client_service_role": false
+  },
+  "lifecycle": {
+    "owner_create": [
+      "draft"
+    ],
+    "owner_update": [
+      "draft",
+      "pending",
+      "paused",
+      "archived"
+    ],
+    "publish": "reserved for a separately authorized moderation/server workflow",
+    "delete": [
+      "draft",
+      "archived"
+    ]
+  },
+  "required_activation_gates": [
+    "Apply migration only after explicit approval and backup.",
+    "Verify Data API grants and RLS in staging.",
+    "Test isolation with at least two separate user accounts.",
+    "Implement explicit local-to-cloud migration with preview, conflict handling and user consent.",
+    "Add version history and optimistic concurrency before multi-device editing.",
+    "Add moderator-only publication and audit trail before public visibility.",
+    "Run browser and Android device tests before deployment.",
+    "Apply the governance migration only after the base content table exists in staging and backup is confirmed.",
+    "Assign moderator role only through a trusted server-side admin process using app_metadata; never accept self-assigned user_metadata.",
+    "Deploy the moderation Edge Function only after JWT verification and moderator authorization tests pass.",
+    "Test revision capture, moderator approval/rejection/pause, and owner isolation in staging with separate accounts.",
+    "Deploy the local-import migration before enabling cloud import; the client reports unavailable schema without uploading any records.",
+    "Validate the explicit import flow with two test accounts and verify source_local_id uniqueness and RLS before production activation."
+  ],
+  "governance": {
+    "migration": "supabase/migrations/20261221090000_cashup_content_governance.sql",
+    "version_table": "public.cashup_module_record_versions",
+    "moderation_audit_table": "public.cashup_module_moderation_events",
+    "version_capture": "database trigger records insert/update/delete snapshots with monotonic per-record version numbers",
+    "history_access": "owner-only select; clients cannot insert/update/delete history",
+    "moderation_rpc": "public.cashup_moderate_module_record",
+    "moderation_rpc_access": "service_role only",
+    "moderator_authorization": "Edge Functions validate server-managed user.app_metadata.cashup_roles includes content_moderator; user_metadata is not trusted",
+    "decisions": {
+      "approve": "pending to published; only if sector module is active; public or unlisted visibility",
+      "reject": "pending/paused to archived private",
+      "pause": "published to paused private"
+    },
+    "live_verified": false,
+    "moderator_claims_configured": false,
+    "staff_console": "ecosystem/content-moderation.html; moderator-only queue and approval/rejection/pause actions",
+    "audit_identity": "verified moderator user ID is passed by the moderator-only Edge Function into the service-only RPC and recorded in moderation events and version snapshots",
+    "version_history_ui": "workspace owner can inspect the latest 20 revisions; optimistic updated_at check prevents stale edits"
+  },
+  "local_import": {
+    "migration": "supabase/migrations/20261221100000_cashup_local_content_import.sql",
+    "rpc": "public.cashup_import_local_module_record",
+    "direction": "browser local drafts to authenticated owner's private cloud drafts only",
+    "preview_required": true,
+    "explicit_user_confirmation_required": true,
+    "idempotency_key": "owner_user_id + module_key + source_local_id",
+    "conflict_policy": "existing cloud records are never overwritten; content differences are reported as conflicts and skipped",
+    "batch_limit": 500,
+    "local_records_retained": true,
+    "automatic_sync": false,
+    "live_verified": false
+  }
+}

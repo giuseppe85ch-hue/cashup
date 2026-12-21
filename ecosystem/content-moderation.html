@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08110c"><title>CASHUP · Moderazione contenuti</title>
+<style>
+:root{color-scheme:dark;--bg:#08110c;--panel:#111f16;--line:#294333;--green:#42e890;--muted:#a4b8aa;--gold:#e7c56a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4fff7;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--green)}header{padding:16px max(16px,calc((100vw - 980px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between}main{max-width:980px;margin:auto;padding:22px 16px 70px}.hero,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.hero{background:linear-gradient(130deg,#16482d,#0d2115);border-color:#286b43}h1{font-size:clamp(28px,5vw,40px);margin:8px 0}.muted{color:var(--muted)}button,select,textarea{font:inherit;border:1px solid #42634b;background:#17271c;color:#e6f5e9;border-radius:10px;padding:10px 12px}button{cursor:pointer}button.primary{background:var(--green);color:#062012;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--green);color:#062012}.field{display:grid;gap:5px;margin:10px 0}.field textarea{width:100%;min-height:70px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.notice{border-left:3px solid var(--gold);background:#1a1b12;color:#d9d3b6;padding:12px;margin:14px 0}
+</style></head><body><header><b style="color:var(--green);letter-spacing:2px">CASHUP · STAFF</b><a href="/ecosystem/">← Ecosistema</a></header><main>
+<section class="hero"><div class="muted">ACCESSO RISERVATO</div><h1>Moderazione contenuti</h1><p class="muted">Revisione delle bozze inviate dagli utenti e controllo dei contenuti pubblicati. Il server richiede il ruolo protetto content_moderator nei metadati amministrativi dell'account.</p></section>
+<div class="notice">Questa pagina non assegna ruoli e non concede privilegi. Se l'account non è autorizzato lato server, il servizio risponde con accesso negato. Non sono mostrati email o dati personali dei proprietari.</div>
+<section class="panel"><div class="tabs"><button data-status="pending" aria-pressed="true">In attesa</button><button data-status="published" aria-pressed="false">Pubblicati</button><button id="refresh" class="primary">Aggiorna elenco</button></div><p id="status" class="muted" role="status" aria-live="polite">Verifica sessione…</p><div id="queue"></div></section>
+</main><script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const supabase=createClient("https://fzcricigqqpzcujrenkf.supabase.co","sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae");
+const $=s=>document.querySelector(s),esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+let activeStatus="pending",busy=false;
+async function loadQueue(){
+ if(busy)return;busy=true;$("#status").textContent="Caricamento coda moderazione…";$("#queue").textContent="";
+ try{
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession(),user=sessionData?.session?.user;
+  if(sessionError||!user)throw Error("Accedi con un account CASHUP autorizzato.");
+  const roles=user.app_metadata?.cashup_roles;
+  if(!Array.isArray(roles)||!roles.includes("content_moderator"))throw Error("Accesso negato: ruolo content_moderator non assegnato.");
+  const {data,error}=await supabase.functions.invoke("cashup-content-moderation-queue?status="+activeStatus,{method:"GET"});
+  if(error)throw Error(error.message||"Coda non disponibile.");
+  if(!data?.ok||!Array.isArray(data.records))throw Error("Risposta della coda non valida.");
+  $("#status").textContent=data.records.length+" elementi "+(activeStatus==="pending"?"in attesa":"pubblicati")+" · massimo 100 mostrati.";
+  $("#queue").innerHTML=data.records.map(r=>'<article class="card" data-id="'+esc(r.id)+'"><div class="muted">'+esc(r.module_key)+' · '+esc(r.record_type)+' · '+esc(new Date(r.created_at).toLocaleString())+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p><div class="muted">Stato: '+esc(r.status)+' · Visibilità: '+esc(r.visibility)+'</div><div class="field"><label>Motivazione (facoltativa)</label><textarea data-reason maxlength="1000" placeholder="Nota interna della decisione…"></textarea></div>'+(activeStatus==="pending"?'<div class="field"><label>Visibilità in caso di approvazione</label><select data-visibility><option value="public">Pubblico</option><option value="unlisted">Non elencato</option></select></div>':'')+'<div class="row">'+(activeStatus==="pending"?'<button class="primary" data-decision="approve">Approva e pubblica</button><button data-decision="reject">Rifiuta e archivia</button>':'<button data-decision="pause">Sospendi e rendi privato</button>')+'</div></article>').join("")||'<p class="muted">Nessun contenuto in questa coda.</p>';
+ }catch(error){$("#status").textContent=error.message||"Accesso alla coda non riuscito.";}
+ finally{busy=false;}
+}
+document.querySelectorAll("[data-status]").forEach(button=>button.addEventListener("click",()=>{activeStatus=button.dataset.status;document.querySelectorAll("[data-status]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));loadQueue();}));
+$("#refresh").addEventListener("click",loadQueue);
+$("#queue").addEventListener("click",async event=>{
+ const button=event.target.closest("[data-decision]");if(!button||busy)return;
+ const card=button.closest("[data-id]"),decision=button.dataset.decision,reason=card.querySelector("[data-reason]")?.value||"",visibility=card.querySelector("[data-visibility]")?.value||"public";
+ const prompt=decision==="approve"?"Confermi la pubblicazione?":decision==="reject"?"Confermi il rifiuto e l'archiviazione privata?":"Confermi la sospensione e la rimozione dalla visibilità pubblica?";
+ if(!confirm(prompt))return;
+ busy=true;button.disabled=true;$("#status").textContent="Invio decisione al servizio sicuro…";
+ try{
+  const {data,error}=await supabase.functions.invoke("cashup-content-moderate",{body:{record_id:card.dataset.id,decision,reason,visibility}});
+  if(error||!data?.ok)throw Error(error?.message||"Decisione non confermata.");
+  $("#status").textContent="Decisione registrata. Aggiornamento coda…";
+  busy=false;
+  await loadQueue();
+ }catch(error){$("#status").textContent=error.message||"Decisione non applicata.";}
+ finally{busy=false;button.disabled=false;}
+});
+loadQueue();
+</script>  <script src="../globalization.js" defer></script>
+</body></html>

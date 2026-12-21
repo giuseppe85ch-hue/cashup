@@ -2,54 +2,247 @@
 
 **IL MOVIMENTO PREMIA**
 
-CASHUP is an international-first rewards and engagement platform prototype. The current public web build is deployed at https://cashup-859.pages.dev/.
+CASHUP is an international-first app and web platform in active development. The public web/PWA build is at https://cashup-859.pages.dev/. The public deployment and the feature branch are separate: changes in this branch are not live until reviewed, merged and deployed.
 
-## Current project status
+## Verified implementation status
 
-### Web app
-- Email sign-up, sign-in and profile storage use Supabase Auth and the `profiles` table.
-- CASHUP Steps has a web/native bridge. The native Expo app uses `@appeeky/expo-healthkit` to read step totals from Android Health Connect and Apple HealthKit after permission is granted.
-- Daily engagement and reminder preferences have database support. Native daily reminders require an installed native build and notification permission. The web session refresh now loads saved notification preferences once (duplicate request removed).
-- Rewards, cash wallet, partner shops, referral payouts and withdrawals are not live. The displayed balance and step points are demonstrative.
+### Accounts and web app
+- Email sign-up/sign-in and profile storage use Supabase Auth and the profiles table.
+- Daily engagement and reminder preferences have database support. Actual notification delivery requires the native app and granted notification permission.
+- The PWA is accessible in a browser. Browser JavaScript cannot directly read the phone's hardware step-counter sensor.
+
+### CASHUP Steps
+- **Android feature branch:** a native Kotlin module reads Sensor.TYPE_STEP_COUNTER; a user-started foreground service displays an ongoing notification and can be stopped from the notification or CASHUP Steps page.
+- Android asks for ACTIVITY_RECOGNITION; Android 13+ also requires notification permission for the visible notification. The foreground service declares the Android health type.
+- The first activation sets the hardware counter baseline; CASHUP does not backfill steps recorded before activation or while tracking is stopped. iOS continues to use Apple HealthKit.
+- This hardware implementation is not yet a release candidate: the Android APK build and physical-device tests on the Xiaomi Poco M7 4G must pass before the pedometer is described as verified. Force-stop, reboot, MIUI battery management and false-positive tests remain open.
+- Step totals are not anti-fraud proof. Points, cash rewards and withdrawals remain disabled until server-side validation and physical tests pass.
 
 ### CASHUP GAMES
-- 10,000 catalog concepts are stored in nine JSON files and loaded by the games page.
-- 600 categories are planned; 100 currently have catalog entries and 500 are marked as planned.
-- Four playable prototypes are available: Reflexes, Memory, Math Challenge and Quick Quiz.
-- Catalog concepts are not 10,000 finished games. New games need to be implemented, tested and connected to secure progress storage before being described as playable.
-- Prototype scores and play counts are stored locally; when the player is signed in, best score and play-count records are also synchronized to that player's Supabase row under RLS. They are not cash rewards and are not anti-cheat verified.
+- The validator checks 20,000 distinct catalogue concepts across 19 JSON files. These are planning concepts, not finished games and not the separate mini-game section.
+- Latest approved product targets: **25,000,000 complete, original main-catalogue games in total**, with at least **20,000,000 complete, playable and QA-passed main games required at launch**, plus **6,500,000 complete mini-games required at launch** in a separate section, excluded from the main count. These are targets, not current achievements.
+- The latest taxonomy target is **1,000 categories**. Category counts and game-family classifications are not finished games.
+- Fifteen playable arcade prototypes are currently implemented: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe, Color Match, Path Memory, Secret Word, Target Sum and Higher or Lower. They are prototypes, not complete commercial games.
+- An internal game-package factory is available through `npm run game:scaffold -- --family <family-id> --id <game-id> --title "Game title"`; it creates a design scaffold with explicit release gates and never counts a scaffold as a completed game. See [games/FACTORY.md](games/FACTORY.md).
+- Local best scores/play counts can be synchronized to the signed-in user's Supabase progress under RLS. They are not cash rewards and are not anti-cheat verified.
+- Every count must distinguish concept, mini-game, prototype, complete game, QA-passed game and published game; only QA-passed and published games count as finished.
 
-## Native Android build
+### Wallet, rewards and monetization
+- The displayed balance and step points are demonstrative. Cash wallet, redemptions, payouts and referral payments are not live.
+- No cash gift, CASHUP-funded cashback, or guaranteed user earnings are promised. Any future reward must be funded by a verified partner and backed by anti-fraud, ledger and redemption controls.
+- Advertising, affiliate and sponsored placements are not considered active until the provider account, legal disclosures, placement, tracking and server-side verification have passed end-to-end tests.
 
-The Expo project is configured for Android and iOS. Android Health Connect and local notifications require a native build; they do not work in a browser/PWA.
+## Native builds
 
-```bash
-npm install
-npx expo install --check
-npx expo-doctor
-npx expo prebuild --platform android
-cd android
-./gradlew assembleDebug
-```
+The Expo project targets Android and iOS. Android hardware steps require a native build; the PWA alone cannot provide this functionality.
 
-The GitHub Actions workflow validates the catalog and mini-game JavaScript, checks Expo dependencies, runs Expo Doctor and builds an installable Android debug APK.
+Commands: npm install; npx expo install --check; npx expo-doctor; npx expo prebuild --platform android; cd android; ./gradlew assembleRelease.
+
+GitHub Actions checks catalog integrity, JavaScript syntax, Expo dependency compatibility, Expo Doctor, Android release compilation, embedded JS bundle, and emulator launch. A successful CI build still does not replace physical-device testing or store approval.
 
 ## Backend and security
 
-Supabase provides authentication, profile data, daily step totals, engagement records, verified mission/ad reward events, point ledger entries and per-user game/content progress storage. Row Level Security is enabled on the public tables. Reward claims must only be issued after trusted server-side verification.
+Supabase provides authentication, profiles, daily step totals, engagement, verified mission/ad reward events, point-ledger and per-user game/content progress storage. RLS is enabled on public tables; every policy and privileged RPC must be reviewed against its actual ownership and server-verification model.
 
-A real advertising provider, its application/placement IDs and server callback secret are not configured. Affiliate merchants and sponsored offers require approved partner accounts and verified commercial terms. Payments and withdrawals require a compliant payment provider, legal review, fraud controls and operational approval.
+The ad reward webhook is not a live advertising integration merely because its endpoint exists. A real provider, placement IDs, securely configured callback secret, signature/replay tests and approved commercial terms are required.
 
 ## Release blockers
 
-Before a public international launch:
-1. Complete physical-device Android tests for Health Connect and notifications.
-2. Complete iOS build and HealthKit tests on an eligible Apple developer setup.
-3. Connect and test an advertising provider; configure its secret securely.
-4. Sign real affiliate/sponsor agreements and import only verified offers.
-5. Finish reward, referral, payout, fraud-prevention and customer-support workflows.
-6. Complete privacy policy, terms, data deletion/export flows and applicable store declarations.
-7. Translate the full user interface and test right-to-left layouts and currency formatting.
-8. Test the deployed production build end to end.
+Before a complete public launch:
+1. Pass Android release build and install/launch tests; then run the physical test matrix on the Xiaomi Poco M7 4G and a second Android.
+2. Build and test iOS/HealthKit on an eligible Apple developer setup and physical iPhone.
+3. Complete anti-fraud, reward ledger, partner-funded redemption and support workflows before enabling any value-bearing reward.
+4. Complete privacy policy, terms, support contacts, data export/deletion and retention workflows; obtain appropriate legal/privacy review.
+5. Review database RLS, privileged RPCs, webhook signatures/replay protection and dependency vulnerabilities.
+6. Reconcile PWA/native behavior, accessibility, translations, currencies, RTL layouts and offline/update handling.
+7. Connect and test advertising/affiliate partners only after reviewing terms; no fee, subscription, exclusivity or minimum guarantee without specific approval.
+8. Complete store listing, age ratings, data-safety declarations, account ownership, signing and store review.
+9. Run production end-to-end tests, monitoring, backups and rollback.
 
-Never promise cash rewards, cashback rates or earnings until the funding partner, verification and redemption path are live and tested.
+## Cost and delivery controls
+
+- No paid external game studios, freelancers or creators for game production; games are developed internally.
+- No spend, subscription, recurring fee, exclusivity, minimum guarantee, advance or binding contract without specific approval.
+- Never claim a feature, game, build, partner integration or release is complete unless its implementation and required tests are evidenced.
+
+## Master completion control
+
+The consolidated scope, architecture, cross-platform requirements, revenue and reward safeguards, privacy/security controls, and release evidence checklist are maintained in [CASHUP completion blueprint](docs/CASHUP_COMPLETION_BLUEPRINT.md). It is the working control baseline; each requirement still needs implementation and evidence before it can be marked complete.
+
+## Master roadmap and new business divisions
+
+The consolidated product portfolio, commercial priorities, international market sequence, security/legal release gates and truthful implementation status are maintained in:
+- [CASHUP master blueprint and release control](docs/CASHUP-MASTER-BLUEPRINT-AND-RELEASE-CONTROL-2026-12-15.md)
+- [Fragrance and global payments ecosystem](docs/CASHUP-FRAGRANCE-AND-GLOBAL-PAYMENTS-ECOSYSTEM.md)
+- [15-million logical agent fleet architecture](docs/CASHUP-BRAIN-15M-AGENT-FLEET-ARCHITECTURE.md)
+
+These are strategy/specification documents. Their presence does not mean the features, partner agreements, payment methods, agents or revenue streams are live. All launch gates in the master blueprint remain mandatory.
+
+## Creator & Office Studio (20 December 2026)
+
+- Added `ecosystem/creator-office-studio.html` and linked it from the ecosystem hub.
+- Supports private local projects for documents, social posts, articles, video/podcast scripts, storyboards, presentations, translation drafts and editorial campaigns, with starter templates, search and Markdown/JSON export.
+- Added `npm run test:creator-office-studio` and a cross-platform CI regression step.
+- No AI model, image/video generation provider, translation engine, cloud file storage or social publishing integration is connected.
+
+## Everyday Studio (20 December 2026)
+
+- Added `ecosystem/everyday-studio.html` and linked it from the ecosystem hub.
+- Provides local CRUD, filters, priorities, completion tracking and JSON export for tasks, manually annotated expenses, shopping lists, trip plans, home maintenance, appointments, document references, events and support requests.
+- Added `npm run test:everyday-studio` and a cross-platform CI regression step.
+- Explicitly local-only: no bank/card sync, travel bookings, calendar sync, file storage, supplier contact or live support integration.
+
+## Commerce and Business Desk (20 December 2026)
+
+- Added `ecosystem/commerce-desk.html`, linked from the ecosystem hub, as a unified workspace for product listings, seller/store profiles, auction drafts, partner offers and service/quote requests.
+- Supports local draft creation, editing, deletion, status labels, basic validation, counts and JSON export. Browser-local only; no server synchronization, public listing, seller verification, checkout, payment, live auction, partner connection or cashback activation.
+- Added `npm run test:commerce-desk` and a cross-platform CI step to check required flows, local persistence, export and safety disclosures.
+- This is a working internal preparation tool, not a live marketplace or revenue integration.
+
+## Global ecosystem foundation (15 December 2026)
+
+The development branch now includes an additive Supabase migration foundation for the global ecosystem: module registry, locale/translation metadata, partner offers and ad campaign records, missions and participation, referrals, social profiles/follows/posts/reports, seller stores, marketplace listings/orders/auction bids, events/registrations, notifications, content catalogue and feature flags. A separate seed migration defines the CASHUP area registry and initial locale metadata. Row-level security is enabled on every new table; public catalogue reads are limited to explicitly active/published records, and client-controlled mission/event records cannot self-verify or self-award. These SQL migrations are committed but **not applied to the live Supabase project**, and are not yet wired to every UI module or external provider. No payment, payout, ad network, partner contract, locale rollout, or paid service has been activated.
+
+Privacy and terms pages are present as drafts and require legal completion before launch. A further additive migration (`20261215040000_cashup_auth_account_deletion_history.sql`) changes BRAIN creator/actor references to `ON DELETE SET NULL`, preserving historical records while removing the Auth-user deletion blocker. It is committed to this development branch but has **not** been applied to the live database; the account-deletion request flow and end-to-end deletion test are still not implemented. The branch is development-only; production has not been changed.
+
+
+## Operations Control Center (20 December 2026)
+
+- Added `ecosystem/operations-control-center.html` and linked it from the ecosystem hub.
+- Provides a local operational register for tasks, decisions, risks, tests, approval requests, incidents and release preparation, with division, priority, owner/reference, status, edit/delete, filters and JSON export.
+- Added `npm run test:operations-control` and a cross-platform CI regression step.
+- Browser-local only: no server synchronization, automated approval, financial authorization, external actions or secret storage. It is an internal coordination tool, not a production governance or accounting system.
+
+
+## Partner & Revenue Desk
+
+- Added `ecosystem/partner-revenue-desk.html` for tracking sponsorships, advertisers, affiliate offers, partner-funded cashback, sellers, B2B customers and distribution/licensing leads.
+- Tracks pipeline stages, manually estimated opportunity values and commission rates, with local editing, filtering and JSON export.
+- Values are estimates only. This browser-local register does not contact partners, activate advertising, create contracts, calculate earned revenue or process payments. Verify legal, tax, privacy and commercial terms before any real agreement.
+- Regression: `npm run test:partner-revenue`.
+
+
+## Support & Trust Desk
+
+- Added `ecosystem/support-trust-desk.html` for internal triage of support, technical, safety, suspected fraud, privacy, payment, accessibility and partner cases.
+- Includes priority/status lifecycle, edit/delete, filters and JSON export.
+- Browser-local prototype only: no ticket delivery, account enforcement, moderation action, notification or secure case storage. Do not enter personal or sensitive information. Production use requires authenticated server storage, role-based access, audit logging, retention controls and privacy workflows.
+- Regression: `npm run test:support-trust`.
+
+
+## Travel & Local Desk
+
+- Added `ecosystem/travel-local-desk.html` to organize lodging, restaurants, transport, experiences, tours, mobility, local services and events.
+- Includes date-range and guest validation, manually maintained status, budget estimates, filters, editing and JSON export.
+- Browser-local planner only: no supplier availability lookup, booking, ticketing, checkout or payment. A manually marked confirmed status is not a supplier confirmation.
+- Regression: `npm run test:travel-local`.
+
+## Motor & Mobility Desk
+
+- Added `ecosystem/motor-mobility-desk.html` for vehicle records, maintenance, manually entered deadlines, fuel, charging, expenses and draft sale/rental listings.
+- Includes CRUD, status tracking, 30-day deadline view, search, local persistence and JSON export.
+- Browser-local organizer only: no vehicle registry lookup, insurance, inspection, listing publication, rental, payment or booking.
+- Regression: `npm run test:motor-mobility`.
+
+## Jobs & Opportunities Desk
+
+- Local organizer for job offers, applications, projects, collaborations, training and volunteering.
+- CRUD, categories, status lifecycle, date tracking, search, local persistence and JSON export.
+- Does not publish vacancies, submit applications, verify employers or provide recruitment services.
+- Regression: `npm run test:jobs-opportunities`.
+
+## Social & Community Desk
+
+- Local planner for groups, events, challenges, content, moderation/report workflows and campaigns.
+- CRUD, categories, status lifecycle, date tracking, search, local persistence and JSON export.
+- Does not provide public profiles, feeds, chat, event publishing or live moderation.
+- Regression: `npm run test:social-community`.
+
+## Sports & Performance Desk
+
+- Local planner for disciplines, training sessions, teams, tournaments, goals, results and facilities.
+- Includes CRUD, statuses, date tracking, filtering, local storage and JSON export.
+- No live tournament management, bookings, federation integrations or medical coaching.
+- Regression: `npm run test:sports-performance`.
+
+## Fishing & Outdoor Desk
+
+- Local diary for outings, gear, maintenance, observations, events and safety checklists.
+- Includes CRUD, statuses, date tracking, filtering, local storage and JSON export.
+- Not a forecast, licensing or regulatory service; local laws and safety requirements must be checked.
+- Regression: `npm run test:fishing-outdoor`.
+
+## Kids & Family Desk
+
+- Adult-managed planner for educational activities, creative workshops, routines, games, reading and family events.
+- Includes CRUD, age-band planning, statuses, filtering, local storage and JSON export.
+- No child accounts, profiles, chat, tracking or public publishing.
+- Regression: `npm run test:kids-family`.
+
+
+## Live, Luxury and AI workspaces
+
+- `ecosystem/live-events-desk.html`: local planning register for livestream concepts, events, webinars, tournaments, hosts and schedules. It is not a streaming or ticketing platform.
+- `ecosystem/luxury-desk.html`: local register for premium goods and draft listings, including category, condition, provenance notes and indicative price. It does not authenticate goods or process sales/payments.
+- `ecosystem/ai-agents-studio.html`: local agent design workspace for roles, inputs, outputs, tool permissions, limits and acceptance tests. It does not connect an AI model, execute agents or incur API costs.
+- Regression checks: `npm run test:live-events`, `npm run test:luxury`, and `npm run test:ai-agents`.
+- All three workspaces store records in the current browser only and support JSON export; they are internal preparation tools, not live external services.
+
+
+## Ecosystem Readiness dashboard
+
+Open `ecosystem/readiness.html` for a central view of all 76 registered modules, category and status filters, functional workspaces, quality gates and API data contracts. The dashboard cross-checks the three versioned registries before rendering. It reports registered maturity only; it does not claim that planned modules, payment providers, rewards, or external services are live. Run `npm run test:ecosystem-readiness` for its regression check.
+
+
+## Core commerce and financial ledger design
+
+- Added `ecosystem/financial-core-contract.json` and `docs/CASHUP_CORE_COMMERCE_LEDGER_SPEC.md` as the provider-neutral design baseline for orders, payment intents, append-only double-entry wallet ledger, points/partner-funded cashback, seller settlements and partner commissions.
+- Rules include integer minor-unit money, per-currency journal balancing, immutable posted entries, reversal-based corrections, idempotency, signed/replay-protected provider webhooks, server-authoritative amounts and no direct client writes.
+- Added `npm run test:financial-core-contract` and a CI regression step.
+- This is a contract/specification and static regression only. No payment provider was selected or connected; no money wallet, checkout, payout or new live database schema was activated.
+
+
+## Whole-ecosystem opportunity expansion (21 December 2026)
+
+- Added [CASHUP ecosystem opportunity expansion](docs/CASHUP-ECOSYSTEM-OPPORTUNITY-EXPANSION-2026-12-21.md), a cross-vertical strategy backlog covering 114 product ideas, shared platform engines, partner-funded monetization, safety/compliance gates and current market research.
+- This is a strategy and specification document, not evidence that these services, providers, integrations or revenue streams are live.
+
+
+## Further ecosystem expansion (21 December 2026)
+
+- Added `ecosystem/opportunity-backlog-2026-12-21.json`: 200 additional opportunity ideas across 20 domains, with explicit idea-only/not-implemented status and suggested revenue model / human-approval metadata.
+- Added `scripts/test-opportunity-backlog.cjs`, `npm run test:opportunity-backlog`, and a cross-platform CI step to validate IDs, titles, category coverage and truthful readiness labels.
+- The backlog is a discovery and product-specification input, not a claim that the 200 services are implemented or commercially active. See [market signals and product opportunity expansion](docs/CASHUP-OPPORTUNITY-RESEARCH-AND-EXPANSION-2026-12-21.md).
+
+
+## International revenue expansion (21 December 2026)
+
+- Added `ecosystem/international-opportunity-backlog-2026-12-21.json`: 160 additional ideas across 16 international revenue domains, with monetization and human-approval metadata.
+- Added `scripts/test-international-opportunity-backlog.cjs`, `npm run test:international-opportunities`, and a CI validation step.
+- Added `docs/CASHUP-INTERNATIONAL-REVENUE-STRATEGY-2026-12-21.md`: market research, country clusters, localization architecture, revenue priorities, guardrails and a validation plan.
+- Ideas and strategy are not live products, signed partnerships or active revenue. Market launch requires local legal, tax, privacy, payment and operational validation.
+
+
+## International ecosystem expansion and opportunity backlogs (21 December 2026)
+
+- Added a further **250 opportunity hypotheses across 25 new domains**, including energy, property operations, construction, food supply, pet services, repair/reuse, care coordination, accessibility, creator rights, logistics, hospitality, sport facilities, marine economy, agriculture, fleet mobility, local commerce, SME intelligence, cyber resilience and document workflows.
+- Added `ecosystem/new-opportunity-wave-2026-12-21.json`, `docs/CASHUP-NEW-OPPORTUNITY-WAVE-2026-12-21.md` and `npm run test:new-opportunity-wave` to validate IDs, titles, categories and the explicit non-implemented status.
+- The wider recent opportunity waves also include 200 general ecosystem ideas and 160 international revenue ideas. Every entry remains a hypothesis until buyer demand, competition, unit economics, licensing, privacy and country compliance are validated.
+- These are not 250 functioning products or guaranteed income. No payment provider, partner contract, advertising campaign, purchase, subscription or production deployment is activated by these catalogues.
+
+
+## Global sector expansion — 21 December 2026
+
+- Added **400 additional international opportunity hypotheses across 40 sectors**, from industrial manufacturing, quality laboratories, global supply chains and professional services to healthcare administration, education, public services, climate, water, renewables, telecom, cloud, data governance, AI governance, robotics, aviation, rail, ports, fashion, beauty, media, music, publishing, tourism, finance operations, trade compliance, nonprofit impact and research.
+- Catalogue: `ecosystem/global-sector-expansion-2026-12-21.json`; strategy: `docs/CASHUP-GLOBAL-SECTOR-EXPANSION-2026-12-21.md`.
+- Validation command: `npm run test:global-sector-expansion`. Every entry is explicitly marked as an unimplemented idea requiring human approval and country/sector validation.
+- The four preceding opportunity waves plus this one total **1,124 catalogued hypotheses** (114 + 200 + 160 + 250 + 400); this is not a count of working products or revenue streams.
+
+
+## Profit-focused global ecosystem expansion — 21 December 2026
+
+- Added **5,000 further opportunity hypotheses across 100 sectors** (50 per sector), prioritising recurring B2B SaaS, licensing, marketplace commissions, qualified leads, sponsored visibility and premium analytics.
+- Every record includes a buyer segment, proposed product, monetization model, qualitative priority, target market cluster and validation method.
+- Catalogue: `ecosystem/profit-focused-global-opportunities-2026-12-21.json` plus ten data shards under `ecosystem/profit-opportunities/`; strategy: `docs/CASHUP-5000-PROFIT-FOCUSED-GLOBAL-OPPORTUNITIES-2026-12-21.md`.
+- Regression: `npm run test:profit-focused-opportunities`, integrated into cross-platform CI.
+- These are unvalidated hypotheses, not 5,000 implemented products or guaranteed income. No provider, contract, paid service, external developer, production database or deployment is activated by this backlog.

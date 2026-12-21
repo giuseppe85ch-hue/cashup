@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08110c"><title>CASHUP · Workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#08110c;--panel:#111f16;--line:#294333;--green:#42e890;--muted:#a4b8aa;--gold:#e7c56a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4fff7;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--green)}header{padding:15px max(16px,calc((100vw - 1100px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between}main{max-width:1100px;margin:auto;padding:20px 16px 70px}.hero{padding:22px;border:1px solid #286b43;border-radius:18px;background:linear-gradient(130deg,#16482d,#0d2115)}h1{font-size:clamp(26px,5vw,40px);margin:8px 0}.muted{color:var(--muted)}.eyebrow,.state{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--gold)}.tabs{display:flex;gap:8px;overflow:auto;padding:15px 0}.tabs button,button,.action{border:1px solid #42634b;background:#17271c;color:#e6f5e9;border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}.tabs button[aria-selected=true],button.primary{background:var(--green);color:#062012;border-color:var(--green)}.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}.panel h2{margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.field{display:grid;gap:6px;margin:10px 0}input,textarea,select{width:100%;padding:12px;border:1px solid #42634b;background:#0b150e;color:white;border-radius:10px;font:inherit}textarea{min-height:90px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.notice{border-left:3px solid var(--gold);background:#1a1b12;color:#d9d3b6;padding:12px;margin:15px 0}.record{padding:12px;border-bottom:1px solid var(--line)}.record:last-child{border:0}.tag{display:inline-block;background:#203b29;border-radius:20px;padding:4px 8px;font-size:11px;color:#baf6ce}.metric{font-size:25px;font-weight:800;color:var(--green)}.hidden{display:none!important}footer{margin-top:35px;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:12px}@media(max-width:600px){header{align-items:center}.row>*{flex:1}}
+</style></head>
+<body><header><b style="color:var(--green);letter-spacing:2px">CASHUP</b><nav style="display:flex;gap:14px;flex-wrap:wrap"><a href="/ecosystem/search.html">Ricerca globale</a><a href="/ecosystem/archive.html">Archivio backup</a><a href="/ecosystem/">← Ecosistema</a></nav></header><main>
+<section class="hero"><div class="eyebrow" id="domain"></div><h1 id="name">Caricamento workspace…</h1><p class="muted" id="description"></p><div class="row"><span class="tag" id="readiness"></span><span class="tag" id="route"></span></div></section>
+<div class="notice" id="storageStatus">Verifica della sessione CASHUP e della disponibilità della sincronizzazione…</div>
+<nav class="tabs" id="tabs" aria-label="Sezioni workspace"></nav>
+<section id="overview" class="panel"></section>
+<section id="workspace" class="panel hidden"></section>
+<section id="records" class="panel hidden"></section>
+<section id="settings" class="panel hidden"></section>
+<footer>CASHUP · Dati dimostrativi locali · Nessun provider esterno collegato · Nessuna transazione reale.</footer>
+</main>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { escapeContentHtml as esc, readLocalContent, writeLocalContent, createLocalContentRecord } from "./content-service.mjs";
+const SUPABASE_URL="https://fzcricigqqpzcujrenkf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae";
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s), id=new URLSearchParams(location.search).get("module");
+let moduleSpec,records=[],active="overview",editingId=null,ownerId=null,persistence="local",governanceReady=false;
+function storeKey(){return "cashup_workspace_"+id;}
+function getLocalStorage(){try{return window.localStorage;}catch{return null;}}
+function setStorageStatus(message){const el=$("#storageStatus");if(el)el.textContent=message;}
+function loadLocalRecords(){records=readLocalContent(getLocalStorage(),id);}
+function toLocal(row){return {id:row.id,type:row.record_type,title:row.title,description:row.description||"",status:row.status,createdAt:row.created_at,updatedAt:row.updated_at};}
+async function initializePersistence(){
+  const {data,error}=await supabase.auth.getSession();
+  if(error||!data?.session?.user){governanceReady=false;loadLocalRecords();setStorageStatus("Salvataggio locale: accedi a CASHUP per usare la sincronizzazione cloud.");return;}
+  ownerId=data.session.user.id;
+  const {data:rows,error:queryError}=await supabase.from("cashup_module_records").select("id,module_key,record_type,title,description,status,created_at,updated_at").eq("owner_user_id",ownerId).eq("module_key",id).order("updated_at",{ascending:false}).limit(200);
+  if(queryError){
+    loadLocalRecords();
+    persistence="local";governanceReady=false;
+    setStorageStatus("Salvataggio locale: archivio cloud non ancora disponibile ("+(queryError.code||"errore")+"). I dati restano su questo dispositivo.");
+    return;
+  }
+  persistence="cloud";
+  const {error:governanceError}=await supabase.from("cashup_module_record_versions").select("id").eq("owner_user_id",ownerId).limit(1);
+  governanceReady=!governanceError;
+  records=(rows||[]).map(toLocal);
+  setStorageStatus("Sincronizzazione cloud attiva · account CASHUP collegato · massimo 200 elementi mostrati.");
+}
+function saveLocal(){const saved=writeLocalContent(getLocalStorage(),id,records);if(!saved)setStorageStatus("Spazio locale non disponibile: esporta i dati e libera spazio nel browser.");return saved;}
+function setTab(tab){active=tab;["overview","workspace","records","settings"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==tab));$("#tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));if(tab==="workspace")renderWorkspace();if(tab==="records")renderRecords();if(tab==="settings")renderSettings();}
+function renderOverview(){const s=moduleSpec;const brainLink=s.moduleId==="brain-ai"?' <p><a href="/agents/">Apri il registro dei 550 agenti CASHUP BRAIN →</a></p>':"";$("#overview").innerHTML='<h2>Centro di controllo</h2><p class="muted">Spazi operativi definiti per '+esc(s.displayName)+'.</p>'+brainLink+'<div class="tiles"><div class="tile"><div class="metric">'+s.workspaces.length+'</div><div class="muted">aree funzionali</div></div><div class="tile"><div class="metric">'+records.length+'</div><div class="muted">elementi salvati</div></div><div class="tile"><div class="metric">'+s.qualityGates.length+'</div><div class="muted">controlli di qualità previsti</div></div></div><h3>Flussi del modulo</h3>'+s.workspaces.map((w,i)=>'<div class="record"><b>'+String(i+1).padStart(2,"0")+'. '+esc(w.name)+'</b><div class="muted">Area funzionale · '+esc(w.id)+'</div></div>').join("")+'<p class="row"><button class="primary" data-goto="workspace">Apri strumenti</button><button data-goto="records">Apri i miei elementi</button></p>';}
+function renderWorkspace(){const s=moduleSpec;const titles=s.workspaces.map(x=>x.name);$("#workspace").innerHTML='<h2>Strumenti del modulo</h2><p class="muted">Crea e gestisci bozze private. La sincronizzazione cloud è disponibile soltanto con sessione autenticata e tabella backend attiva.</p><div class="field"><label for="recordType">Area</label><select id="recordType">'+titles.map((x,i)=>'<option value="'+esc(s.workspaces[i].id)+'">'+esc(x)+'</option>').join("")+'</select></div><div class="field"><label for="recordTitle">Titolo</label><input id="recordTitle" maxlength="180" placeholder="Inserisci un titolo"></div><div class="field"><label for="recordDesc">Descrizione e dettagli</label><textarea id="recordDesc" maxlength="5000" placeholder="Aggiungi informazioni, note o contenuti…"></textarea></div><div class="row"><button class="primary" id="saveRecord">Crea bozza</button><button id="clearForm">Svuota</button></div><div id="formMessage" class="muted" aria-live="polite"></div><h3>Azioni previste per il settore</h3><div class="tiles">'+s.integrationSlots.map(x=>'<div class="tile"><b>'+esc(x.replaceAll("-"," "))+'</b><p class="muted">Punto di collegamento predisposto; nessun servizio esterno è attivo.</p></div>').join("")+'</div>';}
+function renderRecords(){
+ if(!$("#records"))return;
+ $("#records").innerHTML='<div class="row" style="justify-content:space-between"><h2>I miei elementi</h2><span class="tag">'+records.length+(persistence==="cloud"?" cloud":" locali")+'</span></div><p class="muted">'+(persistence==="cloud"?"Bozze private sincronizzate con il tuo account.":"Record conservati soltanto in questo browser.")+'</p>'+(records.length?records.slice().reverse().map(r=>'<article class="record"><div class="row" style="justify-content:space-between"><b>'+esc(r.title)+'</b><span class="row"><button data-edit="'+esc(r.id)+'">Modifica</button><button data-delete="'+esc(r.id)+'">Elimina</button>'+(persistence==="cloud"&&governanceReady?'<button data-history="'+esc(r.id)+'">Cronologia</button>':'')+(persistence==="cloud"&&governanceReady&&r.status==="draft"?'<button data-submit-review="'+esc(r.id)+'">Invia a revisione</button>':'')+'</span></div><div class="muted">'+esc(r.type)+' · '+new Date(r.createdAt).toLocaleString()+'</div><p>'+esc(r.description)+'</p><span class="tag">'+esc(r.status)+'</span></article>').join(""):'<p class="muted">Non hai ancora creato elementi in questo workspace.</p>')+'<div id="recordHistory" class="notice hidden" aria-live="polite"></div>';
+}
+async function submitForReview(recordId){
+ const record=records.find(r=>r.id===recordId);
+ if(persistence!=="cloud"||!governanceReady||!ownerId||!record||record.status!=="draft")return;
+ if(!confirm("Inviare questa bozza privata alla revisione? Non sarà pubblicata automaticamente."))return;
+ const {data,error}=await supabase.from("cashup_module_records").update({status:"pending",visibility:"private",updated_at:new Date().toISOString()}).eq("id",recordId).eq("owner_user_id",ownerId).eq("status","draft").select("id,status").single();
+ if(error){setStorageStatus("Invio in revisione non riuscito: "+(error.message||"errore"));return;}
+ record.status=data.status;renderRecords();setStorageStatus("Bozza inviata alla revisione. Resta privata finché un moderatore non decide.");
+}
+async function viewRecordHistory(recordId){
+ if(!governanceReady)return;
+ const panel=$("#recordHistory");if(!panel)return;
+ panel.classList.remove("hidden");panel.textContent="Caricamento cronologia…";
+ const {data,error}=await supabase.from("cashup_module_record_versions").select("version_no,operation,snapshot,created_at").eq("record_id",recordId).eq("owner_user_id",ownerId).order("version_no",{ascending:false}).limit(20);
+ if(error){panel.textContent="Cronologia non disponibile: la migrazione versioni potrebbe non essere attiva.";return;}
+ const {data:decisions,error:decisionError}=await supabase.from("cashup_module_moderation_events").select("decision,resulting_status,resulting_visibility,reason,created_at").eq("record_id",recordId).eq("owner_user_id",ownerId).order("created_at",{ascending:false}).limit(10);
+ if(decisionError){panel.textContent="Cronologia versioni disponibile; registro decisioni non accessibile.";return;}
+ panel.innerHTML="<b>Cronologia versioni</b>"+((data||[]).map(v=>'<div class="record"><b>Versione '+esc(v.version_no)+'</b> · '+esc(v.operation)+' · '+esc(new Date(v.created_at).toLocaleString())+'<p>'+esc(v.snapshot?.title||"")+'</p><p class="muted">'+esc(String(v.snapshot?.description||"").slice(0,500))+'</p></div>').join("")||"<p>Nessuna versione disponibile.</p>")+"<h4>Decisioni di moderazione</h4>"+((decisions||[]).map(d=>'<div class="record"><b>'+esc(d.decision)+'</b> · '+esc(d.resulting_status)+' / '+esc(d.resulting_visibility)+' · '+esc(new Date(d.created_at).toLocaleString())+'<p class="muted">'+esc(d.reason||"Nessuna motivazione inserita.")+'</p></div>').join("")||"<p>Nessuna decisione registrata.</p>");
+}
+function renderSettings(){const s=moduleSpec;$("#settings").innerHTML='<h2>Configurazione e qualità</h2><div class="grid"><article class="tile"><h3>Ruoli previsti</h3>'+s.access.map(x=>'<p class="tag">'+esc(x)+'</p>').join("")+'</article><article class="tile"><h3>Ciclo di vita</h3>'+s.lifecycle.map(x=>'<p class="tag">'+esc(x)+'</p>').join("")+'</article><article class="tile"><h3>Controlli obbligatori</h3>'+s.qualityGates.map(x=>'<p>□ '+esc(x.replaceAll("-"," "))+'</p>').join("")+'</article></div><p class="notice">Le autorizzazioni server-side sono applicate da RLS. Pubblicazione, pagamenti, ordini e integrazioni esterne restano disattivati finché non superano le verifiche dedicate.</p><button id="exportRecords">Esporta i miei elementi JSON</button>';}
+async function saveRecord(){
+ const title=$("#recordTitle").value.trim(),description=$("#recordDesc").value.trim(),type=$("#recordType").value;
+ if(!title){$("#formMessage").textContent="Inserisci un titolo.";return;}
+ const button=$("#saveRecord");button.disabled=true;
+ try{
+  if(persistence==="cloud"&&ownerId){
+   const payload={module_key:id,owner_user_id:ownerId,record_type:type,title,description,status:"draft",visibility:"private",payload:{}};
+   let result;
+   if(editingId){const previous=records.find(r=>r.id===editingId);if(!previous)throw Error("Bozza non trovata: ricarica il workspace.");result=await supabase.from("cashup_module_records").update({record_type:type,title,description,updated_at:new Date().toISOString()}).eq("id",editingId).eq("owner_user_id",ownerId).eq("updated_at",previous.updatedAt).select("id").single();if(result.error?.code==="PGRST116")throw Error("Questa bozza è stata modificata da un altro dispositivo. Ricarica prima di riprovare.");}
+   else{result=await supabase.from("cashup_module_records").insert(payload).select("id").single();}
+   if(result.error)throw result.error;
+   const {data:rows,error}=await supabase.from("cashup_module_records").select("id,module_key,record_type,title,description,status,created_at,updated_at").eq("owner_user_id",ownerId).eq("module_key",id).order("updated_at",{ascending:false}).limit(200);
+   if(error)throw error;records=(rows||[]).map(toLocal);$("#formMessage").textContent=editingId?"Bozza aggiornata nel cloud.":"Bozza salvata nel cloud.";
+  }else{
+   if(editingId){const r=records.find(x=>x.id===editingId);if(r){r.type=type;r.title=title;r.description=description;r.updatedAt=new Date().toISOString();}if(!saveLocal())throw Error("Spazio locale non disponibile: modifica non salvata.");$("#formMessage").textContent="Modifiche salvate in locale.";}
+   else{records.push(createLocalContentRecord({type,title,description}));if(!saveLocal()){records.pop();throw Error("Spazio locale non disponibile: bozza non salvata.");}$("#formMessage").textContent="Bozza salvata in locale.";}
+   saveLocal();
+  }
+  editingId=null;$("#saveRecord").textContent="Crea bozza";$("#recordTitle").value="";$("#recordDesc").value="";renderOverview();renderRecords();
+ }catch(error){$("#formMessage").textContent="Salvataggio non riuscito: "+esc(error.message||"errore");}
+ finally{button.disabled=false;}
+}
+async function deleteRecord(recordId){
+ if(persistence==="cloud"&&ownerId){const {error}=await supabase.from("cashup_module_records").delete().eq("id",recordId).eq("owner_user_id",ownerId);if(error){setStorageStatus("Eliminazione non riuscita: "+(error.message||"errore"));return;}records=records.filter(r=>r.id!==recordId);}
+ else{const previous=records;records=records.filter(r=>r.id!==recordId);if(!saveLocal()){records=previous;setStorageStatus("Eliminazione non salvata: archivio locale non disponibile.");return;}}
+ if(editingId===recordId)editingId=null;renderOverview();renderRecords();
+}
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-tab],[data-goto]");if(t)setTab(t.dataset.tab||t.dataset.goto);
+ const edit=e.target.closest("[data-edit]");if(edit){const r=records.find(x=>x.id===edit.dataset.edit);if(r){editingId=r.id;$("#recordType").value=moduleSpec.workspaces.some(w=>w.id===r.type)?r.type:moduleSpec.workspaces[0].id;$("#recordTitle").value=r.title;$("#recordDesc").value=r.description;$("#saveRecord").textContent="Salva modifiche";$("#formMessage").textContent="Modifica bozza.";setTab("workspace");}}
+ const review=e.target.closest("[data-submit-review]");if(review)await submitForReview(review.dataset.submitReview);
+ const history=e.target.closest("[data-history]");if(history)await viewRecordHistory(history.dataset.history);
+ const del=e.target.closest("[data-delete]");if(del)await deleteRecord(del.dataset.delete);
+ if(e.target.id==="saveRecord")await saveRecord();
+ if(e.target.id==="clearForm"){$("#recordTitle").value="";$("#recordDesc").value="";editingId=null;$("#saveRecord").textContent="Crea bozza";$("#formMessage").textContent="Modulo pulito.";}
+ if(e.target.id==="exportRecords"){const blob=new Blob([JSON.stringify({module:id,records},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="cashup-"+id+"-records.json";a.click();URL.revokeObjectURL(url);}
+});
+Promise.all([fetch("/ecosystem/modules.json").then(r=>r.json()),fetch("/ecosystem/module-specifications.json").then(r=>r.json())]).then(async([catalog,specs])=>{
+ moduleSpec=(specs.modules||[]).find(x=>x.moduleId===id);const m=(catalog.modules||[]).find(x=>x.id===id);if(!m||!moduleSpec)throw Error("Modulo non trovato");
+ document.title="CASHUP · "+m.name;$("#domain").textContent=m.category;$("#name").textContent=m.name;$("#description").textContent=m.description;$("#readiness").textContent="Stato: "+m.status;$("#route").textContent=m.path;
+ $("#tabs").innerHTML='<button data-tab="overview" aria-selected="true">Panoramica</button><button data-tab="workspace" aria-selected="false">Strumenti</button><button data-tab="records" aria-selected="false">I miei elementi</button><button data-tab="settings" aria-selected="false">Gestione e qualità</button>';
+ await initializePersistence();
+ renderOverview();renderWorkspace();renderRecords();renderSettings();
+}).catch(e=>{$("#name").textContent="Workspace non disponibile";$("#description").textContent=e.message;});
+</script>  <script src="../globalization.js" defer></script>
+</body></html>

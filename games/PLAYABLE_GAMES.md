@@ -1,0 +1,34 @@
+# CASHUP GAMES — playable prototype register
+
+Status: 15 playable arcade prototypes are implemented in the feature branch. Five additional prototypes are mounted in the arcade expansion; this register does not count catalog concepts as games and does not declare prototypes production-ready.
+
+| ID | Game | Implementation | Required QA before production |
+|---|---|---|---|
+| reflex | Riflessi CASHUP | 30-second target tapping | timer boundaries, touch accuracy, duplicate start prevention, accessibility |
+| memory | Memory CASHUP | 8 symbol pairs | matching, mismatch reset, restart during pending mismatch timeout, completion exactly once |
+| math | Sfida matematica | 30-second arithmetic | reject empty/non-integer answers (including zero-result questions), negative subtraction answers, timer cleanup, restart, scoring |
+| quiz | Quiz rapido | 5 randomized questions | answer correctness, no duplicate scoring, restart |
+| words | Parole in disordine | 5 word rounds | case/space handling, round completion, empty input |
+| sequence | Sequenza logica | memory sequence rounds | timeout/restart race, digit entry, sequence length |
+| guess | Indovina il numero | 1–50, seven attempts | bounds, repeated guesses, win/loss terminal state |
+| rps | Carta, forbice, sasso | 5 rounds against random CPU | all nine outcomes, terminal state, reset |
+| tic | Tris contro CASHUP | 3x3 player vs random CPU | all win lines, draw, no double moves, restart |
+| colors | Occhio ai colori | 10 color identification rounds | correct option uniqueness, scoring, completion |
+| path-memory | Percorso lampo | repeat a growing path on a 3×3 grid | sequence playback, stale timer cancellation, wrong-cell terminal state, restart |
+| secret-word | La parola segreta | letter-by-letter word guessing | repeated letters, win/loss, keyboard accessibility, terminal state |
+| target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, terminal state |
+| higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
+| number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |
+
+## Shared behavior
+
+- Scores and best scores are local prototype data; signed-in progress is synchronized to the user's own row by games/cloud-progress.js under the existing RLS model.
+- Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
+- The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
+- The five games in the second expansion use stable IDs: path-memory, secret-word, target-sum, higher-lower, number-race.
+- The catalog remains 20,000 concepts, not 20,000 executable builds.
+- A game may be counted as launch-ready only after production UX, accessibility, localization, device testing, save/load, security review and regression QA.
+
+## Manual smoke test
+
+For each prototype: open the games page on mobile and desktop; start, complete, restart; refresh the page; verify local best/play counts; sign in and verify progress sync; sign out and verify no cross-account data; test keyboard/screen-reader labels and small screens; confirm no money/reward is awarded.

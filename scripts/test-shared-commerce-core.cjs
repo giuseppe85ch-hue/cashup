@@ -1,0 +1,25 @@
+const fs=require("node:fs"),path=require("node:path");
+const root=path.join(__dirname,"..");
+const sql=fs.readFileSync(path.join(root,"supabase/migrations/20261221020000_cashup_shared_commerce_core.sql"),"utf8");
+const pg=fs.readFileSync(path.join(root,"supabase/tests/shared_commerce_core_postgres_test.sql"),"utf8");
+const contract=JSON.parse(fs.readFileSync(path.join(root,"ecosystem/shared-commerce-contract.json"),"utf8"));
+const tables=["cashup_sellers","cashup_listings","cashup_deals","cashup_partner_funding","cashup_auctions","cashup_auction_bids"];
+for(const table of tables){
+ if(!sql.includes("create table if not exists public."+table))throw Error("Missing table "+table);
+ if(!sql.includes("alter table public."+table+" enable row level security"))throw Error("RLS not enabled: "+table);
+}
+for(const token of [
+ "owner_user_id=(select auth.uid())","verification_status='verified'","status='published' and visibility='public'",
+ "cashup_commerce_guard_listing","cashup_commerce_guard_deal","cashup_commerce_guard_auction",
+ "cashup_commerce_validate_bid","cashup_commerce_reject_bid_mutation",
+ "Cashback requires verified partner funding","Seller cannot bid on own auction",
+ "revoke all on public.cashup_sellers","grant all on public.cashup_sellers",
+ "grant select (id,display_name,country_code,business_type,verification_status,created_at)","grant select (id,auction_id,bidder_user_id,amount_minor,created_at)"
+])if(!sql.includes(token))throw Error("Missing commerce security invariant: "+token);
+if(!/grant select on public\.cashup_auction_bids to authenticated/.test(sql))throw Error("Bids must be read-only for authenticated users");
+if(!/grant all on public\.cashup_sellers,[\s\S]*?to service_role/.test(sql))throw Error("Server role grants missing");
+if(contract.status!=="shared-commerce-contract-not-live")throw Error("Do not mark commerce contract live before deployment and validation");
+if(!pg.includes("\\ir ../migrations/20261221020000_cashup_shared_commerce_core.sql"))throw Error("PostgreSQL integration test does not load migration");
+for(const token of ["Another user can read a private listing draft","Client was able to publish a listing","Unfunded cashback deal was activated","Seller cannot bid on own auction","Bid below minimum increment was accepted","Approved public listing is not visible","Authenticated role can insert partner funding"])
+ if(!pg.includes(token))throw Error("Missing PostgreSQL security test: "+token);
+console.log("CASHUP shared commerce foundation: six RLS tables, owner isolation, server-only moderation/funding/bids, immutable bid checks and non-live contract verified.");
