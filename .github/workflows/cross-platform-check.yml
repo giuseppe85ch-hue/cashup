@@ -75,6 +75,8 @@ jobs:
         run: npm run test:affiliate-operations-hub
       - name: Validate Sponsored Placement Manager local prototype
         run: npm run test:sponsored-placement-manager
+      - name: Validate Merchant Feed Optimizer local prototype
+        run: npm run test:merchant-feed-optimizer
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
