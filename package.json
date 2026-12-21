@@ -53,7 +53,8 @@
     "test:game-taxonomy-expansion": "node scripts/test-game-taxonomy-expansion.cjs",
     "test:opportunity-backlog": "node scripts/test-opportunity-backlog.cjs",
     "test:international-opportunities": "node scripts/test-international-opportunity-backlog.cjs",
-    "test:new-opportunity-wave": "node scripts/test-new-opportunity-wave.cjs"
+    "test:new-opportunity-wave": "node scripts/test-new-opportunity-wave.cjs",
+    "test:global-sector-expansion": "node scripts/test-global-sector-expansion.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
