@@ -125,6 +125,10 @@ begin
    or s.owner_user_id<>v_seller.owner_user_id)) then
   raise exception 'A cart can contain one seller and one currency per checkout';
  end if;
+ if not exists(select 1 from public.cashup_commerce_cart_items where cart_id=v_cart.id and listing_id=p_listing_id)
+    and (select count(*) from public.cashup_commerce_cart_items where cart_id=v_cart.id)>=100 then
+  raise exception 'Cart line limit reached';
+ end if;
  select coalesce(quantity,0) into v_qty from public.cashup_commerce_cart_items
  where cart_id=v_cart.id and listing_id=p_listing_id;
  v_qty:=coalesce(v_qty,0)+p_quantity;
