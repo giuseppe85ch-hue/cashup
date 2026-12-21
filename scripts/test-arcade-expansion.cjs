@@ -14,7 +14,7 @@ assert.match(extra, /event\.key==="Enter"\)\$\("word-submit"\)\.click\(\)/, "wor
 assert.ok(extra.includes(String.raw`const sequenceGuess=$("sequence-answer").value.trim();if(!/^\d+$/.test(sequenceGuess))`), "sequence game must reject empty or non-numeric submissions without consuming a round");
 assert.ok(extra.includes('$("sequence-answer").addEventListener("keydown",event=>{if(event.key==="Enter")$("sequence-submit").click();});'), "sequence game must support keyboard submission");
 assert.ok(extra.includes('if(scrambled.join("")===wa)scrambled.push(scrambled.shift())'), "word scramble must not reveal the answer in its original order");
-for (const id of ["path-memory", "secret-word", "target-sum", "higher-lower", "number-race"]) {
+for (const id of ["reflex", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race"]) {
   assert.ok(source.includes('"'+id+'"'), "missing score key: "+id);
 }
 assert.match(source, /available\.splice\(Math\.floor\(Math\.random\(\)\s*\*\s*available\.length\),\s*1\)/, "path-memory sequence must use unique cells so every shown cell can be selected once");
@@ -25,7 +25,7 @@ assert.match(source, /querySelectorAll\("button"\)\.forEach\(x=>x\.disabled=true
 assert.match(source, /function submitRace\(\)\{if\(!raceActive\)return;if\(Date\.now\(\)>=raceDeadline\)\{finishRace\(\);return;\}/, "number race must reject answers submitted after its deadline");
 assert.match(arcade, /function submitMath\(\)\{if\(!mathActive\)return;if\(Date\.now\(\)>=mathDeadline\)\{endMath\(\);return;\}/, "math challenge must reject answers submitted after its deadline");
 assert.match(arcade, /mathDeadline=Date\.now\(\)\+30000/, "math challenge must establish a 30-second deadline");
-for (const id of ["cashup-arcade-expansion", "path-grid", "hang-letters", "sum-grid", "higher-up", "higher-down", "race-question", "race-answer", "race-submit", "race-start"]) {
+for (const id of ["cashup-arcade-expansion", "reflex-grid", "reflex-status", "reflex-start", "path-grid", "hang-letters", "sum-grid", "higher-up", "higher-down", "race-question", "race-answer", "race-submit", "race-start"]) {
   assert.ok(source.includes(id), "missing UI contract: "+id);
 }
 assert.ok(page.includes('id="cashup-arcade-expansion"'), "arcade expansion is not mounted");
@@ -38,7 +38,10 @@ assert.ok(page.includes("Altri cinque giochi CASHUP"), "second expansion heading
 assert.ok(page.includes("Cinque prototipi aggiuntivi"), "second expansion description must report five games");
 assert.ok(arcade.includes("Memory CASHUP") && arcade.includes("Sfida matematica") && arcade.includes("Quiz rapido"), "the first arcade section must contain three games");
 assert.equal((extra.match(/NUOVO PROTOTIPO/g)||[]).length,6,"expected six games in the first expansion");
-assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,5,"expected five games in the second expansion");
+assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected six games in the second expansion");
+assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflexActive=false;clearInterval\(reflexTimer\)/,"reflex game must finish once and clear its timer");
+assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
+assert.match(cloud=files[paths[1]].content,/player_game_progress/,"cloud progress must write to the owner-scoped progress table");
 assert.equal(ids.length,15,"expected fifteen unique playable game IDs");
 assert.match(register, /Status: 15 playable arcade prototypes/);
 process.stdout.write("PASS: fifteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
