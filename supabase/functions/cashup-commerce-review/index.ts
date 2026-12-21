@@ -61,9 +61,11 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const table = kind === "listing" ? "cashup_listings" : kind === "deal" ? "cashup_deals" : "cashup_auctions";
+    const columns = kind === "listing" ? "id,owner_user_id,status"
+      : kind === "deal" ? "id,owner_user_id,status,cashback_basis_points"
+      : "id,owner_user_id,status,starts_at,ends_at";
     const { data: record, error: readError } = await admin.from(table)
-      .select("id,owner_user_id,status,seller_id,cashback_basis_points,starts_at,ends_at")
-      .eq("id", recordId).maybeSingle();
+      .select(columns).eq("id", recordId).maybeSingle();
     if (readError || !record) return reply(404, { error: "Commerce record not found" }, origin);
     if (record.owner_user_id === user.id) return reply(403, { error: "Self-review is not allowed" }, origin);
 
