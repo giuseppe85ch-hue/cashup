@@ -55,6 +55,8 @@ jobs:
         run: npm run test:international-opportunities
       - name: Validate 250 new ecosystem opportunities across 25 domains
         run: npm run test:new-opportunity-wave
+      - name: Validate 400 global sector opportunities across 40 domains
+        run: npm run test:global-sector-expansion
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
