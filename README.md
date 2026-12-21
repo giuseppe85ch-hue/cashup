@@ -495,3 +495,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Local-only reference register for external documents, manually verified due dates, income, expenses and cash movements; includes a planning-only founder allocation illustration using the previously stated percentages.
 - Does not calculate VAT/taxes/contributions, issue invoices/XML, submit to SDI, archive statutory documents, connect banks, send reminders or execute payments. Professional review and business/tax setup remain mandatory.
 - Added `npm run test:fiscal-admin-control-desk` and a cross-platform CI step. Branch-only until reviewed and approved.
+
+
+## Operations & Asset Control Desk (22/12/2026)
+- Added `ecosystem/operations-asset-control-desk.html`, `ecosystem/operations-asset-control-contract.json` and `docs/CASHUP-OPERATIONS-ASSET-IP-COST-CONTROL-2026-12-22.md`.
+- Local-only registries for budgets, commitments, vendors, contracts, third-party licenses, internally developed IP assets, physical/digital inventory and renewal dates; includes JSON backup/restore.
+- Explicit owner-approval gate for spending; no procurement, orders, subscriptions, payment, contract signature, external API or automatic renewal. The IP registry is an internal evidence index, not proof of legal ownership.
+- Added `npm run test:operations-asset-control-desk` and a cross-platform CI step. Branch-only pending review.
