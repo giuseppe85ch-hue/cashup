@@ -31,3 +31,10 @@ Lo sviluppo interno può procedere in lotti e con automazione riutilizzabile, ma
 
 ## 6. Stato reale iniziale
 Alla data di questo aggiornamento il repository registra circa 20.000 concept nel catalogo principale e un numero molto limitato di prototipi arcade. Non esistono prove di 20 milioni di giochi principali pronti né di 6,5 milioni di mini-giochi completi. Pagamenti, wallet monetario, premi riscattabili, numerosi moduli e build native certificate restano gate aperti. Il requisito è quindi **non raggiunto** e il lancio completo resta bloccato.
+
+
+## 7. Espansione tassonomia e copertura
+La tassonomia di progetto viene ampliata da 600 a 1.000 categorie pianificate. Le 400 nuove proposte sono registrate in `games/catalog-expansion-2026-12-21.json` (601–1000): sport specialistici, filiere agroalimentari, artigianato, casa, logistica, aviazione, scienza, professioni, lingue, musica, culture, accessibilità e nuovi formati. Le categorie sono proposte da validare: non sono giochi pronti e non aumentano i conteggi di produzione.
+
+## 8. Gate di qualità per le nuove categorie
+Ogni nuova famiglia deve indicare pubblico e rating, loop e obiettivi, modalità breve/media/lunga, accessibilità, requisiti di rete/dispositivo, contenuti e diritti, moderazione, salvataggi, sicurezza, monetizzazione conforme e test. I contenuti educativi o professionali non devono presentare simulazioni come consulenza o addestramento certificato.
