@@ -343,3 +343,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Statuses distinguish pending review, approved, rejected, reversed and manually recorded settlement. A settlement status is an administrative note only and never means a payment was executed.
 - JSON backup/restore is local, schema-versioned, size-limited and adds only new IDs. No tracking, merchant API, attribution verification, customer PII, KYC, contracts, payments or payouts.
 - Test: `npm run test:affiliate-operations-hub`.
+
+
+## CASHUP Sponsored Placement Manager
+
+- Local campaign planner for advertiser, placement, format, pricing model, budget, dates, status and mandatory sponsorship/affiliate disclosure.
+- Validates budget/spend and date ranges; tracks declared spend and remaining planned budget by currency.
+- Versioned JSON export/import adds new records only. No ad serving, tracking, targeting, billing, invoices, advertiser accounts or live campaign publication.
+- Test: `npm run test:sponsored-placement-manager`.
