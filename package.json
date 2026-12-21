@@ -74,7 +74,8 @@
     "test:sponsored-placement-manager": "node scripts/test-sponsored-placement-manager.cjs",
     "test:merchant-feed-optimizer": "node scripts/test-merchant-feed-optimizer.cjs",
     "test:publisher-revenue-dashboard": "node scripts/test-publisher-revenue-dashboard.cjs",
-    "test:partner-sales-pipeline": "node scripts/test-partner-sales-pipeline.cjs"
+    "test:partner-sales-pipeline": "node scripts/test-partner-sales-pipeline.cjs",
+    "test:creator-rights-revenue": "node scripts/test-creator-rights-revenue.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
