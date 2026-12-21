@@ -71,7 +71,7 @@ begin
  on conflict(cart_id,listing_id) do update set quantity=excluded.quantity,updated_at=now();
  select count(*) into v_count from public.cashup_commerce_cart_items where cart_id=v_cart.id;
  return jsonb_build_object('cart_id',v_cart.id,'item_count',v_count,'quantity',p_quantity,'currency',v_listing.currency);
-end $;
+end $cashup$;
 revoke all on function public.cashup_commerce_cart_add(uuid,uuid,integer) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_cart_add(uuid,uuid,integer) to service_role;
 
@@ -181,7 +181,7 @@ begin
   raise exception 'Checkout quote snapshots are immutable; only one-time consumption is allowed';
  end if;
  return new;
-end $;
+end $cashup$;
 revoke all on function public.cashup_commerce_guard_checkout_quote() from public,anon,authenticated;
 drop trigger if exists cashup_commerce_checkout_quote_immutable on public.cashup_commerce_checkout_quotes;
 create trigger cashup_commerce_checkout_quote_immutable
@@ -325,7 +325,7 @@ revoke all on function public.cashup_commerce_create_order_from_quote(uuid,uuid,
 grant execute on function public.cashup_commerce_create_order_from_quote(uuid,uuid,text) to service_role;
 
 create or replace function public.cashup_commerce_validate_return_case()
-returns trigger language plpgsql set search_path=pg_catalog,public as $
+returns trigger language plpgsql set search_path=pg_catalog,public as $cashup$
 declare v_buyer uuid; v_seller uuid; v_currency char(3); v_total bigint; v_status text;
 begin
  select o.buyer_user_id,o.seller_user_id,o.currency,o.total_minor,o.status
@@ -350,7 +350,7 @@ begin
  ) then raise exception 'Invalid return case status transition'; end if;
  new.updated_at:=now();
  return new;
-end $;
+end $cashup$;
 revoke all on function public.cashup_commerce_validate_return_case() from public,anon,authenticated;
 
 create or replace function public.cashup_commerce_request_return(
