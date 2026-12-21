@@ -252,17 +252,17 @@ begin
        + v_auction.minimum_increment_minor then
     raise exception 'Bid does not meet the minimum increment';
   end if;
-  insert into public.cashup_auction_bid_rate_limits(user_id,window_started_at,accepted_bid_count)
+  insert into public.cashup_auction_bid_rate_limits as current_limit(user_id,window_started_at,accepted_bid_count)
   values(new.bidder_user_id,now(),1)
   on conflict(user_id) do update set
     window_started_at=case
-      when public.cashup_auction_bid_rate_limits.window_started_at<=now()-interval '1 minute'
+      when current_limit.window_started_at<=now()-interval '1 minute'
         then now()
       else public.cashup_auction_bid_rate_limits.window_started_at end,
     accepted_bid_count=case
       when public.cashup_auction_bid_rate_limits.window_started_at<=now()-interval '1 minute'
         then 1
-      else public.cashup_auction_bid_rate_limits.accepted_bid_count+1 end,
+      else current_limit.accepted_bid_count+1 end,
     updated_at=now()
   returning accepted_bid_count into v_rate_count;
   if v_rate_count>10 then raise exception 'Bid rate limit exceeded'; end if;
