@@ -13,7 +13,8 @@ for(const token of [
  "cashup_commerce_guard_listing","cashup_commerce_guard_deal","cashup_commerce_guard_auction",
  "cashup_commerce_validate_bid","cashup_commerce_reject_bid_mutation",
  "Cashback requires verified partner funding","Seller cannot bid on own auction",
- "revoke all on public.cashup_sellers","grant all on public.cashup_sellers"
+ "revoke all on public.cashup_sellers","grant all on public.cashup_sellers",
+ "grant select (id,display_name,country_code,business_type,verification_status,created_at)","grant select (id,auction_id,bidder_user_id,amount_minor,created_at)"
 ])if(!sql.includes(token))throw Error("Missing commerce security invariant: "+token);
 if(!/grant select on public\.cashup_auction_bids to authenticated/.test(sql))throw Error("Bids must be read-only for authenticated users");
 if(!/grant all on public\.cashup_sellers,[\s\S]*?to service_role/.test(sql))throw Error("Server role grants missing");
