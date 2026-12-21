@@ -162,8 +162,7 @@ begin
   if new.status='published' then
     select verification_status into v_status from public.cashup_sellers
       where id=new.seller_id for update;
-    if v_status is distinct from 'verified' or new.approved_at is null
-       or (new.approved_by is null and pg_trigger_depth()=1) then
+    if v_status is distinct from 'verified' or new.approved_at is null then
       raise exception 'Listing publication requires verified seller and recorded moderation approval';
     end if;
   end if;
@@ -185,8 +184,7 @@ begin
   if new.status='active' then
     select verification_status into v_seller_status from public.cashup_sellers
       where id=new.seller_id for update;
-    if v_seller_status is distinct from 'verified' or new.approved_at is null
-       or (new.approved_by is null and pg_trigger_depth()=1) then
+    if v_seller_status is distinct from 'verified' or new.approved_at is null then
       raise exception 'Deal activation requires verified seller and recorded moderation approval';
     end if;
     if new.cashback_basis_points > 0 then
