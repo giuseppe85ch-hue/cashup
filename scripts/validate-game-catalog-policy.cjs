@@ -15,6 +15,7 @@ if (categories.size !== 100) failures.push("taxonomy must contain 100 unique cat
 if (policy.taxonomy.currentCategoryCount !== categories.size) failures.push("taxonomy category count mismatch");
 const categoryStatusCounts = catalogIndex.categories.reduce((counts, item) => { counts[item.status] = (counts[item.status] || 0) + 1; return counts; }, {});
 if (catalogIndex.categories.length !== 1000 || new Set(catalogIndex.categories.map((x) => x.category_id)).size !== 1000) failures.push("discovery index must contain 1000 unique category records");
+if (catalogIndex.target_concepts !== null || catalogIndex.targets.totalIndexedCategoryRecords !== 1000 || catalogIndex.targets.totalApprovedPlanCategories !== 600 || catalogIndex.targets.additionalProposedCategories !== 400) failures.push("catalogue concept ceiling or category target metadata is stale");
 if (categoryStatusCounts.existing_category !== 100 || categoryStatusCounts.planned_category !== 500 || categoryStatusCounts.proposed_category !== 400) failures.push("discovery category status counts must be 100 authored, 500 planned and 400 proposed");
 if (policy.taxonomy.catalogDiscovery?.indexedCategoryRecords !== 1000 || policy.taxonomy.catalogDiscovery?.approvedExpansionPlanCategories !== 600 || policy.taxonomy.catalogDiscovery?.additionalProposedCategories !== 400) failures.push("catalogue discovery taxonomy policy does not match the index");
 if (new Set(ids).size !== ids.length) failures.push("duplicate family IDs");
