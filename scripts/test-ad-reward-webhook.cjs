@@ -15,7 +15,7 @@ has(/\[timestamp, provider, providerEventId, userId, placement, String\(points\)
 has(/safeEqual\(signature, expected\)/, "provider signature must be checked before database writes");
 has(/points < 1 \|\| points > 100/, "reward points must have a strict upper and lower bound");
 has(/providerEventId[\s\S]*?\{4,180\}/, "provider event ID must be validated");
-has(/userId[\s\S]*?\{36\}/, "user ID must be validated");
+has(/!\/\^\[0-9a-f\]\{8\}-\[0-9a-f\]\{4\}-\[0-9a-f\]\{4\}-\[0-9a-f\]\{4\}-\[0-9a-f\]\{12\}\$\/i\.test\(userId\)/, "user ID must use canonical UUID structure");
 has(/status: "verified"/, "only signed provider events may be inserted as verified");
 has(/error\.code === "23505"[\s\S]*?duplicate: true/, "duplicate provider callbacks must be idempotent");
 has(/Reward verification is not configured/, "missing secrets must fail closed");
