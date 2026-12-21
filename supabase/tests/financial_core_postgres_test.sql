@@ -39,7 +39,7 @@ begin
     raise exception 'order idempotency key accepted different amount';
   exception when raise_exception then
     if sqlerrm = 'order idempotency key accepted different amount' then raise; end if;
-    if position('different order details' in sqlerrm)=0 then raise; end if;
+    if position('different order data' in sqlerrm)=0 then raise; end if;
   end;
 
   insert into public.cashup_financial_orders(owner_user_id,amount_minor,currency,idempotency_key)
