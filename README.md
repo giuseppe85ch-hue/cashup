@@ -206,3 +206,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 
 - Added [CASHUP ecosystem opportunity expansion](docs/CASHUP-ECOSYSTEM-OPPORTUNITY-EXPANSION-2026-12-21.md), a cross-vertical strategy backlog covering 114 product ideas, shared platform engines, partner-funded monetization, safety/compliance gates and current market research.
 - This is a strategy and specification document, not evidence that these services, providers, integrations or revenue streams are live.
+
+
+## Further ecosystem expansion (21 December 2026)
+
+- Added `ecosystem/opportunity-backlog-2026-12-21.json`: 200 additional opportunity ideas across 20 domains, with explicit idea-only/not-implemented status and suggested revenue model / human-approval metadata.
+- Added `scripts/test-opportunity-backlog.cjs`, `npm run test:opportunity-backlog`, and a cross-platform CI step to validate IDs, titles, category coverage and truthful readiness labels.
+- The backlog is a discovery and product-specification input, not a claim that the 200 services are implemented or commercially active. See [market signals and product opportunity expansion](docs/CASHUP-OPPORTUNITY-RESEARCH-AND-EXPANSION-2026-12-21.md).
