@@ -98,5 +98,5 @@ begin
  if exists(select 1 from public.cashup_module_records where owner_user_id='11111111-1111-4111-8111-111111111111') then
    raise exception 'Content records were not removed with account deletion';
  end if;
-end $;
+end $$;
 select 'PASS: revision capture, owner-only history, moderator RPC isolation, publication audit and account deletion cascade.' as result;
