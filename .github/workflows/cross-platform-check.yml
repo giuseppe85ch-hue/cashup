@@ -200,6 +200,12 @@ jobs:
         run: |
           createdb --host localhost --username postgres cashup_content_governance_test
           psql --host localhost --username postgres --dbname cashup_content_governance_test --set ON_ERROR_STOP=1 --file supabase/tests/content_governance_test.sql
+      - name: Verify explicit local-to-cloud content import
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_local_content_import_test
+          psql --host localhost --username postgres --dbname cashup_local_content_import_test --set ON_ERROR_STOP=1 --file supabase/tests/local_content_import_test.sql
       - name: Verify reward RPC grants and security boundaries
         env:
           PGPASSWORD: postgres
