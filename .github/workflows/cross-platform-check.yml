@@ -111,6 +111,8 @@ jobs:
         run: npm run test:commercial-controls-desk
       - name: Validate fiscal administration and cashflow control desk
         run: npm run test:fiscal-admin-control-desk
+      - name: Validate operations, vendors, IP and asset control desk
+        run: npm run test:operations-asset-control-desk
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
