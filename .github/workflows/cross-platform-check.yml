@@ -87,6 +87,8 @@ jobs:
         run: npm run test:business-operations-center
       - name: Validate Business Operations shared data contract
         run: npm run test:business-operations-contract
+      - name: Validate Business Operations cloud import security contract
+        run: npm run test:business-operations-cloud-import
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
@@ -256,6 +258,12 @@ jobs:
         run: |
           createdb --host localhost --username postgres cashup_content_governance_test
           psql --host localhost --username postgres --dbname cashup_content_governance_test --set ON_ERROR_STOP=1 --file supabase/tests/content_governance_test.sql
+      - name: Verify owner-scoped Business Operations cloud import
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_business_operations_import_test
+          psql --host localhost --username postgres --dbname cashup_business_operations_import_test --set ON_ERROR_STOP=1 --file supabase/tests/business_operations_cloud_import_test.sql
       - name: Verify explicit local-to-cloud content import
         env:
           PGPASSWORD: postgres
