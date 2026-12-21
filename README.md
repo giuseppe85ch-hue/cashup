@@ -481,3 +481,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Guida e checklist: `docs/CASHUP-MEDIA-KIT-AND-SPONSOR-PROPOSAL-2026-12-21.md`.
 - Test: `npm run test:media-kit-builder`.
 - Non è una rate card pubblica né un'offerta vincolante; nessuna metrica viene inventata o precompilata.
+
+
+## Commercial Controls Desk — amministrazione e partner
+- Aggiunti `ecosystem/commercial-controls-desk.html`, `ecosystem/commercial-controls-contract.json` e `docs/CASHUP-COMMERCIAL-ADMIN-LEGAL-PACK-2026-12-22.md`.
+- Registro locale per accordi sponsor/affiliate, commissioni, rimborsi, fondi partner e riconciliazioni; valute separate, stati distinti e backup JSON.
+- Include modelli di clausole e gate legali/fiscali/operativi. Non emette fatture, non firma, non invia email, non esegue pagamenti o rimborsi e non si collega a provider.
+- Test statico `npm run test:commercial-controls-desk` aggiunto. Tutto resta branch-only fino a revisione e approvazione.
