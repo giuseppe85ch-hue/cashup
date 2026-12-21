@@ -400,6 +400,16 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Test: `npm run test:business-operations-center`.
 
 
+## CASHUP Business Operations cloud import foundation
+
+- Extends the existing owner-scoped `cashup_module_records` workspace with the 11 commercial module keys; no duplicate record store is introduced.
+- Adds an authenticated, RLS-respecting import function for private drafts with stable local source IDs, JSON payload validation (maximum 256 KiB), idempotent retries and explicit conflict reporting. Existing records are never overwritten.
+- Reuses immutable module-record revision history for auditability. Publication, partner access, payments and automatic synchronization remain disabled.
+- Includes an isolated PostgreSQL regression for two-user isolation, repeat imports, conflict handling and revision history.
+- Migration: `supabase/migrations/20261221110000_cashup_business_operations_import.sql`.
+- Test: `npm run test:business-operations-cloud-import`.
+
+
 ## CASHUP Business Operations shared data contract
 
 - `ecosystem/business-operations-contract.json` maps the 11 commercial tools to canonical entities and stable local storage keys.
