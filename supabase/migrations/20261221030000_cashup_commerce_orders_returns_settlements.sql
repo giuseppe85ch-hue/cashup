@@ -298,9 +298,8 @@ declare v_order record; v_count integer:=0;
 begin
   if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
   for v_order in
-    select o.id,o.financial_order_id,i.listing_id,i.quantity
+    select o.id,o.financial_order_id
     from public.cashup_commerce_orders o
-    join public.cashup_commerce_order_items i on i.order_id=o.id
     where o.status='awaiting_payment' and o.reservation_released_at is null
       and (p_order_id is null or o.id=p_order_id)
       and (p_order_id is not null or o.reservation_expires_at<=now())
@@ -310,7 +309,11 @@ begin
       where id=v_order.id and reservation_released_at is null;
     update public.cashup_financial_orders set status='cancelled'
       where id=v_order.financial_order_id and status='awaiting_payment';
-    update public.cashup_listings set quantity=quantity+v_order.quantity where id=v_order.listing_id;
+    -- One order may contain many checkout lines. Restore every line but count
+    -- the reservation once, so the cancel API can reliably expect exactly 1.
+    update public.cashup_listings l set quantity=l.quantity+i.quantity
+      from public.cashup_commerce_order_items i
+      where i.order_id=v_order.id and l.id=i.listing_id;
     v_count:=v_count+1;
   end loop;
   return v_count;
