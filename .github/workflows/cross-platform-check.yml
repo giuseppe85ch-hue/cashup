@@ -59,6 +59,8 @@ jobs:
         run: npm run test:content-service
       - name: Test shared content contract and activation gates
         run: npm run test:shared-content-contract
+      - name: Test content governance and moderator authorization boundaries
+        run: npm run test:content-governance
       - name: Test cross-module archive backup and restore
         run: npm run test:content-archive
       - name: Test CASHUP Commerce and Business Desk
@@ -192,6 +194,12 @@ jobs:
         run: |
           createdb --host localhost --username postgres cashup_module_records_test
           psql --host localhost --username postgres --dbname cashup_module_records_test --set ON_ERROR_STOP=1 --file supabase/tests/unified_module_records_rls_test.sql
+      - name: Verify content version history and moderator-only publication
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_content_governance_test
+          psql --host localhost --username postgres --dbname cashup_content_governance_test --set ON_ERROR_STOP=1 --file supabase/tests/content_governance_test.sql
       - name: Verify reward RPC grants and security boundaries
         env:
           PGPASSWORD: postgres
