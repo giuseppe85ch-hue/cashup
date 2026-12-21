@@ -60,7 +60,7 @@ reset role;
 set role service_role;
 select set_config('request.jwt.claim.role','service_role',false);
 select public.cashup_moderate_module_record(
- (select id from public.cashup_module_records limit 1),'approve','Approved by isolated test','public'
+ (select id from public.cashup_module_records limit 1),'approve','Approved by isolated test','public','11111111-1111-4111-8111-111111111111'
 );
 reset role;
 
@@ -77,6 +77,12 @@ begin
  end if;
  if (select count(*) from public.cashup_module_moderation_events) <> 1 then
    raise exception 'Moderation audit event missing';
+ end if;
+ if (select moderator_user_id from public.cashup_module_moderation_events limit 1) <> '11111111-1111-4111-8111-111111111111' then
+   raise exception 'Moderator identity missing from audit event';
+ end if;
+ if (select actor_user_id from public.cashup_module_record_versions where version_no=4 limit 1) <> '11111111-1111-4111-8111-111111111111' then
+   raise exception 'Moderator identity missing from revision history';
  end if;
 end $$;
 reset role;
