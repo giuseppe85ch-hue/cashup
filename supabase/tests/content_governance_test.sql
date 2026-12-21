@@ -1,8 +1,8 @@
 -- Isolated regression tests for content revisions and moderator-only publication.
 -- Run with psql --set ON_ERROR_STOP=1 -f this_file.sql.
-do $ begin create role authenticated nologin; exception when duplicate_object then null; end $;
-do $ begin create role anon nologin; exception when duplicate_object then null; end $;
-do $ begin create role service_role nologin bypassrls; exception when duplicate_object then null; end $;
+do $role$ begin create role authenticated nologin; exception when duplicate_object then null; end $role$;
+do $role$ begin create role anon nologin; exception when duplicate_object then null; end $role$;
+do $role$ begin create role service_role nologin bypassrls; exception when duplicate_object then null; end $role$;
 create schema auth;
 create table auth.users(id uuid primary key);
 create or replace function auth.uid() returns uuid language sql stable as $$
