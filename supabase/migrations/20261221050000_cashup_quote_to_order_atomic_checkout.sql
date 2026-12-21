@@ -1,7 +1,13 @@
 -- CASHUP quote-to-order atomic conversion: multi-line, one seller/currency, stock and financial snapshot.
 alter table public.cashup_commerce_checkout_quotes
  add column if not exists tax_included_in_prices boolean not null default false,
- add column if not exists consumed_at timestamptz;
+ add column if not exists consumed_at timestamptz,
+ add column if not exists tax_rate_basis_points integer,
+ add column if not exists shipping_taxable boolean,
+ add column if not exists shipping_base_minor bigint,
+ add column if not exists shipping_per_item_minor bigint,
+ add column if not exists shipping_handling_days integer,
+ add column if not exists shipping_service_name text;
 alter table public.cashup_commerce_checkout_quotes
  drop constraint if exists cashup_commerce_checkout_quotes_total_minor_check;
 alter table public.cashup_commerce_checkout_quotes
@@ -107,10 +113,13 @@ begin
  insert into public.cashup_commerce_checkout_quotes(
   cart_id,buyer_user_id,seller_id,seller_country_code,destination_country_code,destination_region_code,
   currency,subtotal_minor,shipping_minor,tax_minor,total_minor,tax_rule_id,shipping_rate_id,item_snapshot,
-  tax_included_in_prices,expires_at
+  tax_included_in_prices,tax_rate_basis_points,shipping_taxable,shipping_base_minor,shipping_per_item_minor,
+  shipping_handling_days,shipping_service_name,expires_at
  ) values(v_cart.id,p_buyer_user_id,v_seller_id,v_seller.country_code,p_destination_country,
   upper(nullif(p_destination_region,'')),v_currency,v_subtotal::bigint,v_shipping_minor::bigint,v_tax::bigint,
-  v_total::bigint,v_tax_rule.id,v_shipping.id,v_items,v_tax_rule.price_includes_tax,now()+interval '10 minutes')
+  v_total::bigint,v_tax_rule.id,v_shipping.id,v_items,v_tax_rule.price_includes_tax,v_tax_rule.rate_basis_points,
+  v_tax_rule.shipping_taxable,v_shipping.base_minor,v_shipping.per_item_minor,v_shipping.handling_days,
+  v_shipping.service_name,now()+interval '10 minutes')
  returning id into v_quote_id;
  return jsonb_build_object('quote_id',v_quote_id,'currency',v_currency,'subtotal_minor',v_subtotal::bigint,
   'shipping_minor',v_shipping_minor::bigint,'tax_minor',v_tax::bigint,'total_minor',v_total::bigint,
@@ -159,12 +168,17 @@ begin
   and r.active and r.approved_by is not null and r.effective_from<=now()
   and (r.effective_until is null or r.effective_until>now())
   and r.seller_country_code=v_quote.seller_country_code and r.buyer_country_code=v_quote.destination_country_code
-  and r.currency=v_quote.currency and r.price_includes_tax=v_quote.tax_included_in_prices) then
+  and r.currency=v_quote.currency and r.price_includes_tax=v_quote.tax_included_in_prices
+  and r.rate_basis_points=v_quote.tax_rate_basis_points and r.shipping_taxable=v_quote.shipping_taxable
+  and (r.buyer_region_code is null or r.buyer_region_code=v_quote.destination_region_code)) then
   raise exception 'Tax configuration changed after quote';
  end if;
  if not exists(select 1 from public.cashup_commerce_shipping_rates r where r.id=v_quote.shipping_rate_id
   and r.active and r.approved_by is not null and r.seller_id=v_quote.seller_id
-  and r.destination_country_code=v_quote.destination_country_code and r.currency=v_quote.currency) then
+  and r.destination_country_code=v_quote.destination_country_code and r.currency=v_quote.currency
+  and r.base_minor=v_quote.shipping_base_minor and r.per_item_minor=v_quote.shipping_per_item_minor
+  and r.handling_days=v_quote.shipping_handling_days and r.service_name=v_quote.shipping_service_name
+  and (r.destination_region_code is null or r.destination_region_code=v_quote.destination_region_code)) then
   raise exception 'Shipping configuration changed after quote';
  end if;
  v_check_subtotal:=0;
@@ -219,6 +233,7 @@ begin
  end loop;
  update public.cashup_commerce_checkout_quotes set consumed_at=now() where id=p_quote_id and consumed_at is null;
  if not found then raise exception 'Checkout quote was consumed concurrently'; end if;
+ delete from public.cashup_commerce_cart_items where cart_id=v_cart.id;
  update public.cashup_commerce_carts set status='checked_out',updated_at=now() where id=v_cart.id;
  return jsonb_build_object('order_id',v_order_id,'status','awaiting_payment','idempotent_replay',false,
   'subtotal_minor',v_quote.subtotal_minor,'shipping_minor',v_quote.shipping_minor,
