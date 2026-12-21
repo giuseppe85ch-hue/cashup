@@ -51,6 +51,8 @@ jobs:
         run: npm run test:game-factory
       - name: Validate 200 new ecosystem opportunity ideas
         run: npm run test:opportunity-backlog
+      - name: Validate 160 international revenue opportunities
+        run: npm run test:international-opportunities
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
