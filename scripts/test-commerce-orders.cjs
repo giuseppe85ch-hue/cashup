@@ -3,6 +3,7 @@ const root=path.join(__dirname,"..");
 const sql=fs.readFileSync(path.join(root,"supabase/migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql"),"utf8");
 const fn=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-orders/index.ts"),"utf8");
 const returns=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-return-review/index.ts"),"utf8");
+const settlements=fs.readFileSync(path.join(root,"supabase/functions/cashup-seller-settlement-review/index.ts"),"utf8");
 const pg=fs.readFileSync(path.join(root,"supabase/tests/commerce_orders_returns_settlements_test.sql"),"utf8");
 for(const table of ["cashup_commerce_orders","cashup_commerce_order_items","cashup_commerce_fulfilments","cashup_commerce_fulfilment_events","cashup_commerce_return_cases","cashup_commerce_refunds","cashup_seller_settlements","cashup_seller_settlement_items"])
   if(!sql.includes("create table if not exists public."+table)||!sql.includes("alter table public."+table+" enable row level security"))
@@ -27,6 +28,10 @@ for(const control of ['auth.auth.getUser(bearer[1])','roles.includes("returns_mo
   if(!returns.includes(control)) throw Error("Missing return review/refund control: "+control);
 if(returns.includes('admin.from("cashup_commerce_refunds").insert'))
   throw Error("Refund record creation must use the atomic database RPC");
+for(const control of ['auth.auth.getUser(bearer[1])','roles.includes("finance_operator")','A seller cannot approve their own settlement','submit_review','mark_payable','money_transferred:false'])
+  if(!settlements.includes(control)) throw Error("Missing seller settlement review control: "+control);
+if(settlements.includes('action==="mark_paid"')||settlements.includes('status:"paid"'))
+  throw Error("Settlement review endpoint must not claim a payout was made");
 if(fn.includes("user_metadata")||fn.includes("STRIPE_SECRET")||fn.includes("PAYPAL_SECRET"))
   throw Error("Order endpoint must not trust editable metadata or imply a live payment provider");
 if(/do \$\$[\s\S]*?:'/.test(pg)) {
