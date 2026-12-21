@@ -51,7 +51,9 @@ The ad reward webhook is not a live advertising integration merely because its e
 - All seven tables enable RLS. Client-created records remain private drafts; seller verification, publication, offer activation, partner funding and auction opening are server-controlled.
 - Public client column grants omit owner/moderator UUIDs and private bid idempotency keys. Auction bids are accepted through the source-only `cashup-auction-bid` Edge Function and an atomic database trigger with a 10-bids-per-account-per-minute limit.
 - PostgreSQL integration test: `supabase/tests/shared_commerce_core_postgres_test.sql`; static test: `npm run test:shared-commerce-core`.
-- This migration and Edge Function are not deployed or applied to Supabase. Rate limiting, moderation operations, KYC/KYB, payments, settlement and end-to-end testing remain release gates.
+- Added source-only `cashup-commerce-review` Edge Function for role-gated listing/deal/auction review; it rejects self-review, requires a separate finance role to activate cashback deals, and relies on database triggers for final publication/funding/auction checks.
+- Added `npm run test:commerce-review-edge` to the cross-platform CI workflow.
+- This migration and both commerce Edge Functions are not deployed or applied to Supabase. Seller KYC/KYB, provider funding evidence, payments, settlement, moderator-role provisioning and authenticated end-to-end testing remain release gates.
 
 ## Release blockers
 
