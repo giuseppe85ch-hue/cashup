@@ -27,6 +27,7 @@ on conflict do nothing;
 \ir ../migrations/20261221020000_cashup_shared_commerce_core.sql
 \ir ../migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql
 \ir ../migrations/20261221040000_cashup_cart_tax_shipping_quotes.sql
+\ir ../migrations/20261221050000_cashup_quote_to_order_atomic_checkout.sql
 
 create or replace function public.cashup_test_assert_true(p_ok boolean,p_message text)
 returns void language plpgsql as $$
@@ -80,6 +81,10 @@ where id=:'listing_id';
 select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',3) as cart_add_one \gset
 select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',3) as cart_add_two \gset
 select public.cashup_test_assert_true((:'cart_add_two'::jsonb->>'quantity')::integer=3,'Repeated cart quantity set changed the requested quantity');
+insert into public.cashup_listings(seller_id,owner_user_id,title,category_id,currency,price_minor,quantity,status,visibility,approved_by,approved_at)
+values(:'seller_id','10000000-0000-4000-8000-000000000001','Order Test Product Two','home.tools','EUR',2500,10,
+ 'published','public','30000000-0000-4000-8000-000000000003',now()) returning id as listing_two_id \gset
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_two_id',2) as cart_add_three \gset
 insert into public.cashup_commerce_tax_rules(
  seller_country_code,buyer_country_code,currency,rate_basis_points,price_includes_tax,
  shipping_taxable,effective_from,legal_reference,approved_by,active
@@ -91,11 +96,25 @@ insert into public.cashup_commerce_shipping_rates(
 ) values(:'seller_id','IT','EUR','TEST','Test fixture shipping',500,100,2,
  'TEST FIXTURE ONLY - not a carrier offer','30000000-0000-4000-8000-000000000003',true);
 select public.cashup_commerce_quote_cart('20000000-0000-4000-8000-000000000002','IT',null) as quote_result \gset
-select public.cashup_test_assert_true((:'quote_result'::jsonb->>'subtotal_minor')::bigint=7500,'Cart quote subtotal is wrong');
-select public.cashup_test_assert_true((:'quote_result'::jsonb->>'shipping_minor')::bigint=800,'Cart quote shipping is wrong');
-select public.cashup_test_assert_true((:'quote_result'::jsonb->>'tax_minor')::bigint=1660,'Cart quote tax is wrong');
-select public.cashup_test_assert_true((:'quote_result'::jsonb->>'total_minor')::bigint=9960,'Cart quote total is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'subtotal_minor')::bigint=12500,'Cart quote subtotal is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'shipping_minor')::bigint=1000,'Cart quote shipping is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'tax_minor')::bigint=2700,'Cart quote tax is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'total_minor')::bigint=16200,'Cart quote total is wrong');
 select public.cashup_test_assert_true((:'quote_result'::jsonb->>'quote_only_no_order_or_payment')::boolean,'Cart quote must not create an order or payment');
+select (:'quote_result'::jsonb->>'quote_id') as quote_id \gset
+select public.cashup_commerce_create_order_from_quote('20000000-0000-4000-8000-000000000002',:'quote_id','checkout-test-key-0001') as checkout_result \gset
+select (:'checkout_result'::jsonb->>'order_id') as checkout_order_id \gset
+select public.cashup_test_assert_true((:'checkout_result'::jsonb->>'total_minor')::bigint=16200,'Converted order total is incorrect');
+select public.cashup_test_assert_true((select count(*)=2 from public.cashup_commerce_order_items where order_id=:'checkout_order_id'),'Multi-line checkout did not create two order items');
+select public.cashup_test_assert_true((select subtotal_minor=12500 and shipping_minor=1000 and tax_minor=2700 and total_minor=16200 from public.cashup_commerce_orders where id=:'checkout_order_id'),'Order tax/shipping snapshot is incorrect');
+select public.cashup_test_assert_true((select quantity=7 from public.cashup_listings where id=:'listing_id'),'Checkout did not reserve first listing stock');
+select public.cashup_test_assert_true((select quantity=8 from public.cashup_listings where id=:'listing_two_id'),'Checkout did not reserve second listing stock');
+select public.cashup_commerce_create_order_from_quote('20000000-0000-4000-8000-000000000002',:'quote_id','checkout-test-key-0001') as checkout_replay \gset
+select public.cashup_test_assert_true((:'checkout_replay'::jsonb->>'idempotent_replay')::boolean,'Checkout retry was not idempotent');
+select public.cashup_test_assert_true((select quantity=7 from public.cashup_listings where id=:'listing_id'),'Checkout retry reserved stock twice');
+select public.cashup_commerce_release_order_reservations(:'checkout_order_id');
+select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_id'),'Cancelled multi-line checkout did not restore first listing stock');
+select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_two_id'),'Cancelled multi-line checkout did not restore second listing stock');
 
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
