@@ -20,6 +20,7 @@ for (const id of ["reflex", "path-memory", "secret-word", "target-sum", "higher-
 }
 assert.match(source, /available\.splice\(Math\.floor\(Math\.random\(\)\s*\*\s*available\.length\),\s*1\)/, "path-memory sequence must use unique cells so every shown cell can be selected once");
 assert.match(source, /if\(token===pathToken\)b\.classList\.remove\("matched"\)/, "path-memory flash cleanup must not modify a newer round");
+assert.match(source, /const completedToken=token;setTimeout\(\(\)=>\{if\(completedToken===pathToken\)showPath\(\);\},500\)/, "path-memory delayed next level must be cancelled by restart or newer round");
 assert.match(source, /sumResolving=false/, "sum challenge must track the round-transition lock");
 assert.match(source, /if\(!sumActive\|\|sumResolving\|\|btn\.disabled\)return/, "sum challenge must ignore extra selections while resolving a round");
 assert.match(source, /querySelectorAll\("button"\)\.forEach\(x=>x\.disabled=true\)/, "sum challenge must disable remaining cells after two selections");
