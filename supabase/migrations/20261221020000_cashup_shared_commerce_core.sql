@@ -258,9 +258,9 @@ begin
     window_started_at=case
       when current_limit.window_started_at<=now()-interval '1 minute'
         then now()
-      else public.cashup_auction_bid_rate_limits.window_started_at end,
+      else current_limit.window_started_at end,
     accepted_bid_count=case
-      when public.cashup_auction_bid_rate_limits.window_started_at<=now()-interval '1 minute'
+      when current_limit.window_started_at<=now()-interval '1 minute'
         then 1
       else current_limit.accepted_bid_count+1 end,
     updated_at=now()
