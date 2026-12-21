@@ -23,7 +23,7 @@ async function initialize(){
  for(const m of modules){const o=document.createElement("option");o.value=m.id;o.textContent=m.name;$("#scope").append(o);}
  activeUser=session.data?.session?.user||null;
  if(activeUser){
-  const {data,error}=await supabase.from("cashup_module_records").select("id,module_key,record_type,title,description,status,updated_at").eq("owner_user_id",activeUser.id).order("updated_at",{ascending:false}).limit(1000);
+  const {data,error}=await supabase.from("cashup_module_records").select("id,module_key,source_local_id,record_type,title,description,status,updated_at").eq("owner_user_id",activeUser.id).order("updated_at",{ascending:false}).limit(1000);
   if(!error){cloudRows=(data||[]).map(r=>({...r,description:String(r.description||""),module_name:modules.find(m=>m.id===r.module_key)?.name||r.module_key,origin:"cloud"}));cloudReady=true;sourceMessage="Archivio cloud personale collegato. I risultati mostrano solo record del tuo account (massimo 1.000 record caricati).";}
   else sourceMessage="Archivio cloud non disponibile ("+String(error.code||"errore")+"). Ricerca limitata agli archivi locali di questo dispositivo.";
  }else sourceMessage="Accesso non effettuato: ricerca limitata agli archivi locali di questo dispositivo.";
