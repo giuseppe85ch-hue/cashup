@@ -92,7 +92,8 @@
     "test:fiscal-admin-control-desk": "node scripts/test-fiscal-admin-control-desk.cjs",
     "test:operations-asset-control-desk": "node scripts/test-operations-asset-control-desk.cjs",
     "test:security-continuity-desk": "node scripts/test-security-continuity-desk.cjs",
-    "test:international-compliance-readiness": "node scripts/test-international-compliance-readiness.cjs"
+    "test:international-compliance-readiness": "node scripts/test-international-compliance-readiness.cjs",
+    "test:notice-appeals-desk": "node scripts/test-notice-appeals-desk.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
