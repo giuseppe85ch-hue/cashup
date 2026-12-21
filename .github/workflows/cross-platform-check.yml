@@ -65,6 +65,8 @@ jobs:
         run: npm run test:international-ad-affiliate-expansion
       - name: Validate 500 additional global advertising and affiliate opportunities
         run: npm run test:ad-affiliate-500
+      - name: Validate 500 detailed advertising and affiliate operating opportunities
+        run: npm run test:ad-affiliate-detailed
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
