@@ -360,3 +360,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Local quality rules flag missing descriptions, optional-but-recommended identifiers/images, inconsistent stock, URLs and price relationships. These are preparation checks, not external GTIN, rights, stock or seller verification.
 - No marketplace sync, publication, scraping, tracking or external API calls.
 - Test: `npm run test:merchant-feed-optimizer`.
+
+
+## CASHUP Publisher Revenue Dashboard
+
+- Local ledger of publisher revenue declarations by publisher, source, type and month: advertising, affiliate, sponsorship, subscriptions and licensing.
+- Tracks gross, declared deductions/costs and indicative net; separate currency summaries; status distinctions for estimate, partner-reported, documented, manually reconciled and disputed.
+- Versioned JSON backup/restore with validation and duplicate-ID handling. Manual reconciliation status is not proof of cash receipt or payout.
+- No ad network, tracking, bank/payment connection, invoice issuance or automatic accounting.
+- Test: `npm run test:publisher-revenue-dashboard`.
