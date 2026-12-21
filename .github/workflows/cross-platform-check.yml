@@ -79,6 +79,8 @@ jobs:
         run: npm run test:commerce-desk
       - name: Test CASHUP Seller Desk
         run: npm run test:seller-desk
+      - name: Test CASHUP Merchant Studio
+        run: npm run test:merchant-studio
       - name: Test CASHUP Deals Desk
         run: npm run test:deals-desk
       - name: Test shared Market, Seller, Luxury, Deals and Auctions contract
