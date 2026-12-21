@@ -522,6 +522,11 @@ begin
   ) returning * into v_return;
   update public.cashup_commerce_orders set status='refund_pending' where id=v_order.id;
   update public.cashup_financial_orders set status='refund_pending' where id=v_order.financial_order_id;
+  -- Any unsettled seller batch containing this order is held until the return is resolved.
+  update public.cashup_seller_settlements s set status='held'
+  from public.cashup_seller_settlement_items i
+  where i.settlement_id=s.id and i.order_id=v_order.id
+    and s.status in ('draft','review','approved','payable');
   return jsonb_build_object('return_id',v_return.id,'status',v_return.status,'idempotent_replay',false);
 end;
 $$;
