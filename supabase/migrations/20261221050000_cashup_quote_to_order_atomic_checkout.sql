@@ -280,8 +280,8 @@ begin
  end if;
  if v_lines=0 or v_lines>100 or v_check_subtotal<>v_quote.subtotal_minor
   or v_expected_shipping<>v_quote.shipping_minor or v_expected_tax<>v_quote.tax_minor
-  or v_quote.total_minor<>v_quote.subtotal_minor+v_quote.shipping_minor+
-    case when v_quote.tax_included_in_prices then 0 else v_quote.tax_minor end then
+  or v_quote.total_minor<>(v_quote.subtotal_minor+v_quote.shipping_minor+
+    case when v_quote.tax_included_in_prices then 0 else v_quote.tax_minor end) then
   raise exception 'Checkout quote totals or lines are inconsistent';
  end if;
  v_check_total:=v_quote.total_minor;
