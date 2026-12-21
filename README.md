@@ -291,3 +291,13 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Validation command: `npm run test:frontier-expansion`, integrated into cross-platform CI.
 - These are 200 additional hypotheses, not 200 implemented products, validated market gaps or guaranteed revenue. The portfolio is informed by current research on SME AI adoption barriers, cross-border trade, circular commerce and resource resilience. Novelty and freedom to operate require separate competitor, patent and legal review.
 - No paid service, external developer, partner contract, production database, payment provider or deployment was activated.
+
+
+## International advertising and affiliate expansion — 21 December 2026
+
+- Added **300 further concepts across 30 product lines** for commerce media, affiliate infrastructure, creator commerce, local business ads, travel, food, gaming, sports, education, B2B demand, SaaS referrals, cross-border campaigns, coupons, partner-funded rewards, incrementality measurement, consent-first marketing, publishers, audio, video/CTV, out-of-home, events, automotive, home/energy, regulated financial comparisons, wellbeing services, circular commerce, AI-agent discovery, affiliate fraud prevention, localization and partner APIs.
+- Catalogue: `ecosystem/international-ad-affiliate-expansion-300-2026-12-21.json`; strategy: `docs/CASHUP-INTERNATIONAL-ADVERTISING-AFFILIATE-EXPANSION-2026-12-21.md`.
+- Validation command: `npm run test:international-ad-affiliate-expansion`, added to cross-platform CI.
+- All concepts remain hypotheses marked not implemented. No affiliate network, ad network, tracking pixel, provider, payment service, campaign budget or commercial contract was activated.
+- Required guardrails: transparent sponsored/affiliate labels, consent and purpose limitation, no personal-data sale, fraud controls, return-adjusted commission, country-by-country legal review and explicit founder approval for spend and production activation.
+- Market research references and validation gates are in the strategy document. Market-size figures do not represent CASHUP revenue forecasts.
