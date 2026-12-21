@@ -231,7 +231,7 @@ begin
  return jsonb_build_object('quote_id',v_quote_id,'currency',v_currency,'subtotal_minor',v_subtotal::bigint,
   'shipping_minor',v_shipping_minor::bigint,'tax_minor',v_tax::bigint,'total_minor',v_total::bigint,
   'tax_included_in_prices',v_tax_rule.price_includes_tax,'shipping_service',v_shipping.service_name,
-  'handling_days',v_shipping.handling_days,'expires_in_seconds',600,'quote_only_no_order_or_payment'=>true);
+  'handling_days',v_shipping.handling_days,'expires_in_seconds',600,'quote_only_no_order_or_payment',true);
 end $$;
 revoke all on function public.cashup_commerce_quote_cart(uuid,char,text) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_quote_cart(uuid,char,text) to service_role;
