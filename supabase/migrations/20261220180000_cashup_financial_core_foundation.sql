@@ -140,7 +140,354 @@ begin
     raise exception 'Server role required';
   end if;
   if p_owner_user_id is null or p_amount_minor < 0
-     or p_currency !~ '^[A-Z]{3}$'
+     or p_currency !~ '^[A-Z]{3} Corrections must use reversals.
+create or replace function public.cashup_financial_reject_mutation()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+begin
+  raise exception 'Financial ledger records are append-only; create a reversal instead';
+end;
+$$;
+revoke all on function public.cashup_financial_reject_mutation() from public, anon, authenticated;
+
+
+
+-- A payment intent must exactly match its immutable server-created order snapshot.
+create or replace function public.cashup_financial_validate_payment_intent()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+declare
+  v_owner uuid;
+  v_amount bigint;
+  v_currency char(3);
+  v_status text;
+begin
+  select o.owner_user_id, o.amount_minor, o.currency, o.status
+    into v_owner, v_amount, v_currency, v_status
+  from public.cashup_financial_orders o
+  where o.id = new.order_id
+  for update;
+  if not found or v_owner <> new.owner_user_id
+     or v_amount <> new.amount_minor or v_currency <> new.currency then
+    raise exception 'Payment intent must match its order owner, amount and currency';
+  end if;
+  if v_status not in ('draft','awaiting_payment') then
+    raise exception 'Payment intent cannot be created for an order in its current state';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.cashup_financial_validate_payment_intent() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_payment_intent_order_guard on public.cashup_financial_payment_intents;
+create trigger cashup_financial_payment_intent_order_guard
+before insert on public.cashup_financial_payment_intents
+for each row execute function public.cashup_financial_validate_payment_intent();
+
+
+-- Freeze order commercial terms once a payment intent exists and allow only explicit state transitions.
+create or replace function public.cashup_financial_guard_order_update()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+begin
+  if (new.owner_user_id, new.seller_user_id, new.amount_minor, new.currency, new.idempotency_key)
+     is distinct from
+     (old.owner_user_id, old.seller_user_id, old.amount_minor, old.currency, old.idempotency_key)
+     and exists (select 1 from public.cashup_financial_payment_intents p where p.order_id = old.id) then
+    raise exception 'Order owner, seller, amount, currency and idempotency key are immutable after payment intent creation';
+  end if;
+  if new.status <> old.status and not (
+    (old.status = 'draft' and new.status in ('awaiting_payment','cancelled')) or
+    (old.status = 'awaiting_payment' and new.status in ('paid','cancelled','refund_pending','disputed')) or
+    (old.status = 'paid' and new.status in ('fulfilment_pending','refund_pending','partially_refunded','refunded','disputed')) or
+    (old.status = 'fulfilment_pending' and new.status in ('fulfilled','refund_pending','disputed')) or
+    (old.status = 'fulfilled' and new.status in ('refund_pending','partially_refunded','refunded','disputed')) or
+    (old.status = 'refund_pending' and new.status in ('partially_refunded','refunded','disputed')) or
+    (old.status = 'partially_refunded' and new.status in ('partially_refunded','refunded','disputed')) or
+    (old.status = 'disputed' and new.status in ('refund_pending','partially_refunded','refunded'))
+  ) then
+    raise exception 'Invalid financial order status transition: % -> %', old.status, new.status;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+revoke all on function public.cashup_financial_guard_order_update() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_order_update_guard on public.cashup_financial_orders;
+create trigger cashup_financial_order_update_guard
+before update on public.cashup_financial_orders
+for each row execute function public.cashup_financial_guard_order_update();
+
+create or replace function public.cashup_financial_guard_payment_intent_update()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+begin
+  if (new.order_id, new.owner_user_id, new.provider, new.amount_minor, new.currency, new.idempotency_key)
+     is distinct from
+     (old.order_id, old.owner_user_id, old.provider, old.amount_minor, old.currency, old.idempotency_key) then
+    raise exception 'Payment intent commercial identity is immutable';
+  end if;
+  if new.status <> old.status and not (
+    (old.status = 'created' and new.status in ('requires_action','processing','failed','cancelled','expired')) or
+    (old.status = 'requires_action' and new.status in ('processing','failed','cancelled','expired')) or
+    (old.status = 'processing' and new.status in ('succeeded','failed','cancelled')) or
+    (old.status = 'succeeded' and new.status in ('partially_refunded','refunded'))
+  ) then
+    raise exception 'Invalid payment intent status transition: % -> %', old.status, new.status;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+revoke all on function public.cashup_financial_guard_payment_intent_update() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_payment_intent_update_guard on public.cashup_financial_payment_intents;
+create trigger cashup_financial_payment_intent_update_guard
+before update on public.cashup_financial_payment_intents
+for each row execute function public.cashup_financial_guard_payment_intent_update();
+
+
+-- A journal must belong to an active wallet with matching owner and currency.
+create or replace function public.cashup_financial_validate_journal_wallet()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+declare
+  v_owner uuid;
+  v_currency char(3);
+  v_status text;
+begin
+  select w.owner_user_id, w.currency, w.account_status
+    into v_owner, v_currency, v_status
+  from public.cashup_financial_wallet_accounts w
+  where w.id = new.wallet_account_id
+  for update;
+  if not found or v_owner <> new.owner_user_id or v_currency <> new.currency then
+    raise exception 'Journal owner and currency must match its wallet';
+  end if;
+  if v_status <> 'active' then
+    raise exception 'Wallet must be active before creating a journal';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.cashup_financial_validate_journal_wallet() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_journal_wallet_guard on public.cashup_financial_journals;
+create trigger cashup_financial_journal_wallet_guard
+before insert on public.cashup_financial_journals
+for each row execute function public.cashup_financial_validate_journal_wallet();
+
+create or replace function public.cashup_financial_guard_journal_update()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+begin
+  if (new.wallet_account_id, new.owner_user_id, new.currency, new.source_type, new.source_id, new.idempotency_key)
+     is distinct from
+     (old.wallet_account_id, old.owner_user_id, old.currency, old.source_type, old.source_id, old.idempotency_key) then
+    raise exception 'Journal identity is immutable';
+  end if;
+  if old.status = 'posted' then
+    raise exception 'Posted journals are immutable; create a separate reversal journal';
+  end if;
+  if old.status = 'reversed' and new.status <> old.status then
+    raise exception 'Reversed journals are terminal';
+  end if;
+  if old.status = 'pending' and new.status not in ('pending','posted') then
+    raise exception 'Invalid journal status transition';
+  end if;
+  if new.status = 'posted' and new.posted_at is null then
+    raise exception 'Posted journal requires posted_at';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.cashup_financial_guard_journal_update() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_journal_update_guard on public.cashup_financial_journals;
+create trigger cashup_financial_journal_update_guard
+before update on public.cashup_financial_journals
+for each row execute function public.cashup_financial_guard_journal_update();
+
+-- Validate a journal at the exact moment it is posted.
+create or replace function public.cashup_financial_assert_balanced_journal()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+declare
+  v_count bigint;
+  v_currency_count bigint;
+  v_debits numeric;
+  v_credits numeric;
+begin
+  if new.status <> 'posted' or old.status = 'posted' then return new; end if;
+  select count(*), count(distinct e.currency),
+         coalesce(sum(e.amount_minor) filter (where e.entry_side = 'debit'),0),
+         coalesce(sum(e.amount_minor) filter (where e.entry_side = 'credit'),0)
+    into v_count, v_currency_count, v_debits, v_credits
+  from public.cashup_financial_entries e where e.journal_id = new.id;
+  if v_count < 2 or v_currency_count <> 1 or v_debits <> v_credits then
+    raise exception 'Journal % cannot be posted: entries must balance in one currency', new.id;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.cashup_financial_assert_balanced_journal() from public, anon, authenticated;
+
+create or replace function public.cashup_financial_check_entry_owner_currency()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+declare
+  v_owner uuid;
+  v_currency char(3);
+  v_status text;
+begin
+  select j.owner_user_id, j.currency, j.status into v_owner, v_currency, v_status
+  from public.cashup_financial_journals j where j.id = new.journal_id for update;
+  if not found or v_owner <> new.owner_user_id or v_currency <> new.currency then
+    raise exception 'Ledger entry owner and currency must match its journal';
+  end if;
+  if v_status <> 'pending' then raise exception 'Entries may only be added to pending journals'; end if;
+  return new;
+end;
+$$;
+revoke all on function public.cashup_financial_check_entry_owner_currency() from public, anon, authenticated;
+
+drop trigger if exists cashup_financial_entry_owner_currency on public.cashup_financial_entries;
+create trigger cashup_financial_entry_owner_currency
+before insert on public.cashup_financial_entries
+for each row execute function public.cashup_financial_check_entry_owner_currency();
+
+drop trigger if exists cashup_financial_journal_balance_check on public.cashup_financial_journals;
+create trigger cashup_financial_journal_balance_check
+before update of status on public.cashup_financial_journals
+for each row execute function public.cashup_financial_assert_balanced_journal();
+
+drop trigger if exists cashup_financial_entries_no_update on public.cashup_financial_entries;
+create trigger cashup_financial_entries_no_update
+before update or delete on public.cashup_financial_entries
+for each row execute function public.cashup_financial_reject_mutation();
+
+drop trigger if exists cashup_financial_journals_no_delete on public.cashup_financial_journals;
+create trigger cashup_financial_journals_no_delete
+before delete on public.cashup_financial_journals
+for each row execute function public.cashup_financial_reject_mutation();
+
+alter table public.cashup_financial_orders enable row level security;
+alter table public.cashup_financial_payment_intents enable row level security;
+alter table public.cashup_financial_provider_events enable row level security;
+alter table public.cashup_financial_wallet_accounts enable row level security;
+alter table public.cashup_financial_journals enable row level security;
+alter table public.cashup_financial_entries enable row level security;
+alter table public.cashup_financial_partner_funding enable row level security;
+
+drop policy if exists "Owners read own financial orders" on public.cashup_financial_orders;
+create policy "Owners read own financial orders"
+on public.cashup_financial_orders for select to authenticated
+using ((select auth.uid()) = owner_user_id or (select auth.uid()) = seller_user_id);
+
+drop policy if exists "Owners read own payment intents" on public.cashup_financial_payment_intents;
+create policy "Owners read own payment intents"
+on public.cashup_financial_payment_intents for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+drop policy if exists "Owners read own wallet accounts" on public.cashup_financial_wallet_accounts;
+create policy "Owners read own wallet accounts"
+on public.cashup_financial_wallet_accounts for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+drop policy if exists "Owners read own journals" on public.cashup_financial_journals;
+create policy "Owners read own journals"
+on public.cashup_financial_journals for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+drop policy if exists "Owners read own entries" on public.cashup_financial_entries;
+create policy "Owners read own entries"
+on public.cashup_financial_entries for select to authenticated
+using ((select auth.uid()) = owner_user_id);
+
+revoke all on public.cashup_financial_orders from anon, authenticated;
+revoke all on public.cashup_financial_payment_intents from anon, authenticated;
+revoke all on public.cashup_financial_provider_events from anon, authenticated;
+revoke all on public.cashup_financial_wallet_accounts from anon, authenticated;
+revoke all on public.cashup_financial_journals from anon, authenticated;
+revoke all on public.cashup_financial_entries from anon, authenticated;
+revoke all on public.cashup_financial_partner_funding from anon, authenticated;
+
+grant select on public.cashup_financial_orders to authenticated;
+grant select on public.cashup_financial_payment_intents to authenticated;
+grant select on public.cashup_financial_wallet_accounts to authenticated;
+grant select on public.cashup_financial_journals to authenticated;
+grant select on public.cashup_financial_entries to authenticated;
+
+comment on table public.cashup_financial_orders is 'Schema foundation only; no live checkout or fulfilment.';
+comment on table public.cashup_financial_wallet_accounts is 'Disabled-by-default ledger accounts; not a stored-value wallet.';
+comment on table public.cashup_financial_provider_events is 'Server-only idempotent provider event inbox; no provider connected.';
+comment on table public.cashup_financial_partner_funding is 'Server-only partner funding reconciliation; no partner funds recognized until verified.';
+
+grant all on public.cashup_financial_orders, public.cashup_financial_payment_intents,
+  public.cashup_financial_provider_events, public.cashup_financial_wallet_accounts,
+  public.cashup_financial_journals, public.cashup_financial_entries,
+  public.cashup_financial_partner_funding to service_role;
+
+     or p_idempotency_key is null
+     or length(p_idempotency_key) not between 8 and 200
+     or jsonb_typeof(coalesce(p_metadata, '{}'::jsonb)) <> 'object' then
+    raise exception 'Invalid financial order input';
+  end if;
+
+  insert into public.cashup_financial_orders (
+    owner_user_id, seller_user_id, amount_minor, currency, idempotency_key, metadata
+  ) values (
+    p_owner_user_id, p_seller_user_id, p_amount_minor, p_currency,
+    p_idempotency_key, coalesce(p_metadata, '{}'::jsonb)
+  )
+  on conflict (owner_user_id, idempotency_key) do nothing;
+
+  get diagnostics v_rows = row_count;
+  v_inserted := v_rows > 0;
+  select * into v_order
+  from public.cashup_financial_orders
+  where owner_user_id = p_owner_user_id
+    and idempotency_key = p_idempotency_key
+  for update;
+
+  if not found then
+    raise exception 'Financial order could not be created';
+  end if;
+  if v_order.seller_user_id is distinct from p_seller_user_id
+     or v_order.amount_minor <> p_amount_minor
+     or v_order.currency <> p_currency
+     or v_order.metadata <> coalesce(p_metadata, '{}'::jsonb) then
+    raise exception 'Idempotency key reused with different order data';
+  end if;
+
+  return jsonb_build_object(
+    'order_id', v_order.id,
+    'status', v_order.status,
+    'idempotent_replay', not v_inserted
+  );
+end;
+$;
+revoke all on function public.cashup_financial_create_order(uuid, uuid, bigint, char, text, jsonb) from public, anon, authenticated;
+grant execute on function public.cashup_financial_create_order(uuid, uuid, bigint, char, text, jsonb) to service_role;
+
+
 -- Posted accounting records are append-only. Corrections must use reversals.
 create or replace function public.cashup_financial_reject_mutation()
 returns trigger
