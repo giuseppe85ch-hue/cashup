@@ -39,6 +39,10 @@ const index = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-index
 if (index.total_concepts !== total) {
   throw new Error("Catalog index total_concepts mismatch: expected " + total + ", found " + index.total_concepts);
 }
+if (index.target_concepts !== null || index.launch_target_complete_games !== 20000000 ||
+    index.indexed_category_records !== 1000) {
+  throw new Error("Catalog index contains obsolete targets or incorrect discovery record count");
+}
 if (!Array.isArray(index.files) || index.files.length !== files.length) {
   throw new Error("Catalog index file list mismatch: expected " + files.length + " files");
 }
