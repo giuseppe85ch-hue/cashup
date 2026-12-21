@@ -104,7 +104,8 @@ create or replace function public.cashup_moderate_module_record(
   p_record_id uuid,
   p_decision text,
   p_reason text default '',
-  p_visibility text default 'public'
+  p_visibility text default 'public',
+  p_moderator_user_id uuid default null
 ) returns jsonb
 language plpgsql
 security definer
@@ -123,6 +124,9 @@ begin
     raise exception 'Invalid moderation request';
   end if;
   if char_length(clean_reason)>1000 then raise exception 'Reason too long'; end if;
+  if p_moderator_user_id is null or not exists(select 1 from auth.users where id=p_moderator_user_id) then
+    raise exception 'Valid moderator identity required';
+  end if;
   select * into target from public.cashup_module_records
     where id=p_record_id for update;
   if not found then raise exception 'Content record not found'; end if;
@@ -145,6 +149,8 @@ begin
     next_visibility := 'private';
   end if;
 
+  -- Preserve the authenticated moderator identity in the revision trigger and audit row.
+  perform set_config('request.jwt.claim.sub',p_moderator_user_id::text,true);
   update public.cashup_module_records
     set status=next_status,visibility=next_visibility,updated_at=now()
     where id=target.id;
@@ -153,7 +159,7 @@ begin
     record_id,owner_user_id,module_key,moderator_user_id,decision,
     resulting_status,resulting_visibility,reason
   ) values (
-    target.id,target.owner_user_id,target.module_key,auth.uid(),p_decision,
+    target.id,target.owner_user_id,target.module_key,p_moderator_user_id,p_decision,
     next_status,next_visibility,clean_reason
   );
   return jsonb_build_object(
@@ -162,5 +168,5 @@ begin
   );
 end;
 $$;
-revoke all on function public.cashup_moderate_module_record(uuid,text,text,text) from public,anon,authenticated;
-grant execute on function public.cashup_moderate_module_record(uuid,text,text,text) to service_role;
+revoke all on function public.cashup_moderate_module_record(uuid,text,text,text,uuid) from public,anon,authenticated;
+grant execute on function public.cashup_moderate_module_record(uuid,text,text,text,uuid) to service_role;
