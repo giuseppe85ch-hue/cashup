@@ -107,6 +107,8 @@ jobs:
         run: npm run test:direct-sponsorship-sales-pipeline-ui
       - name: Validate evidence-gated sponsor media kit builder
         run: npm run test:media-kit-builder
+      - name: Validate commercial agreements, commissions and refunds desk
+        run: npm run test:commercial-controls-desk
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
