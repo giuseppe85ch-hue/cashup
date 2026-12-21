@@ -108,21 +108,12 @@ insert into public.cashup_commerce_refunds(
   from public.cashup_commerce_orders where id=:'order_id';
 select pg_temp.expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
 
-insert into public.cashup_seller_settlements(
- seller_id,seller_user_id,currency,period_start,period_end,gross_minor,commission_minor,processing_fee_minor
-) values(
- :'seller_id','10000000-0000-4000-8000-000000000001','EUR',current_date-7,current_date,2500,250,50
-) returning id as settlement_id \gset
-insert into public.cashup_seller_settlement_items(
- settlement_id,order_id,gross_minor,commission_minor,processing_fee_minor,currency
-) values(:'settlement_id',:'order_id',2500,250,50,'EUR');
-update public.cashup_seller_settlements set status='review' where id=:'settlement_id';
-update public.cashup_seller_settlements set status='approved',
- approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
-where id=:'settlement_id';
-update public.cashup_seller_settlements set status='payable' where id=:'settlement_id';
-update public.cashup_seller_settlements set status='paid',paid_at=now(),payout_reference='SIMULATED-ONLY'
-where id=:'settlement_id';
+select public.cashup_commerce_build_seller_settlement(
+ :'seller_id'::uuid,now()-interval '1 day',now()+interval '1 day',1000,50
+) as settlement_result \\gset
+select (:'settlement_result'::jsonb->>'settlement_id') as settlement_id \\gset
+select pg_temp.assert_true((:'settlement_result'::jsonb->>'net_minor')::bigint=2200,'Settlement RPC net calculation is incorrect');
+
 select pg_temp.assert_true((select net_minor=2200 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
 
 select public.cashup_commerce_create_order(
