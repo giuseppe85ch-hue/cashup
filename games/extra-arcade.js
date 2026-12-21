@@ -19,7 +19,7 @@
  let seq=[],sr=0,ss=0,seqToken=0;
  function nextSeq(){const token=++seqToken;seq=Array.from({length:4+Math.floor(sr/2)},()=>Math.floor(Math.random()*9)+1);$("sequence-display").textContent=seq.join("   ");$("sequence-answer").value="";$("sequence-status").textContent="Memorizza… Round "+(sr+1)+" / 5";$("sequence-answer").disabled=true;$("sequence-submit").disabled=true;setTimeout(()=>{if(token!==seqToken||sr>=5)return;$("sequence-display").textContent="Ora riscrivila";$("sequence-answer").disabled=false;$("sequence-submit").disabled=false;},1800);}
  $("sequence-start").onclick=()=>{seqToken++;sr=0;ss=0;nextSeq();};
- $("sequence-submit").onclick=()=>{if(!seq.length||sr>=5||$("sequence-answer").disabled)return;if($("sequence-answer").value.replace(/\D/g,"")===seq.join(""))ss++;sr++;if(sr===5){$("sequence-display").textContent="Partita terminata";$("sequence-status").textContent="Sequenze corrette: "+ss+" / 5";seq=[];record("sequence",ss);}else nextSeq();};
+ $("sequence-submit").onclick=()=>{if(!seq.length||sr>=5||$("sequence-answer").disabled)return;const sequenceGuess=$("sequence-answer").value.trim();if(!/^\d+$/.test(sequenceGuess)){$("sequence-status").textContent="Inserisci la sequenza prima di controllare.";return;}if(sequenceGuess===seq.join(""))ss++;sr++;if(sr===5){$("sequence-display").textContent="Partita terminata";$("sequence-status").textContent="Sequenze corrette: "+ss+" / 5";seq=[];record("sequence",ss);}else nextSeq();};
 
  let secret=0,guesses=0,guessActive=false;
  $("guess-start").onclick=()=>{secret=Math.floor(Math.random()*50)+1;guesses=0;guessActive=true;$("guess-message").textContent="Ho scelto un numero da 1 a 50";$("guess-status").textContent="Tentativi: 0 / 7";$("guess-answer").value="";};
