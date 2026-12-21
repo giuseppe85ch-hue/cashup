@@ -234,7 +234,7 @@ begin
      or p_idempotency_key is null or char_length(p_idempotency_key) not between 8 and 200 then
     raise exception 'Invalid order request';
   end if;
-  select * into v_existing from public.cashup_commerce_orders o
+  select o.* into v_existing from public.cashup_commerce_orders o
     join public.cashup_financial_orders f on f.id=o.financial_order_id
     where o.buyer_user_id=p_buyer_user_id and f.idempotency_key=p_idempotency_key
     for update of o;
@@ -319,3 +319,122 @@ comment on table public.cashup_commerce_order_items is 'Immutable product title,
 comment on table public.cashup_commerce_fulfilments is 'Seller fulfilment state; carrier and tracking are references only.';
 comment on table public.cashup_commerce_return_cases is 'Return/refund workflow records; no provider refund is issued by this schema.';
 comment on table public.cashup_seller_settlements is 'Seller settlement calculation records; payout provider and money movement are not connected.';
+
+
+-- Cross-entity consistency checks for returns, refunds and seller settlements.
+create or replace function public.cashup_commerce_validate_return_case()
+returns trigger language plpgsql set search_path=pg_catalog,public as $$
+declare v_buyer uuid; v_seller uuid; v_currency char(3); v_total bigint; v_status text;
+begin
+  select o.buyer_user_id,o.seller_user_id,o.currency,o.subtotal_minor,o.status
+    into v_buyer,v_seller,v_currency,v_total,v_status
+  from public.cashup_commerce_orders o where o.id=new.order_id for update;
+  if not found or new.buyer_user_id<>v_buyer or new.seller_user_id<>v_seller
+     or new.currency<>v_currency or new.requested_amount_minor>v_total
+     or v_status not in ('paid','fulfilment_pending','shipped','delivered','refund_pending','partially_refunded','disputed') then
+    raise exception 'Return case must match an eligible paid order and its parties';
+  end if;
+  if tg_op='UPDATE' and (new.order_id,new.buyer_user_id,new.seller_user_id,new.reason_code,new.requested_amount_minor,new.currency)
+     is distinct from (old.order_id,old.buyer_user_id,old.seller_user_id,old.reason_code,old.requested_amount_minor,old.currency) then
+    raise exception 'Return case request identity is immutable';
+  end if;
+  if tg_op='UPDATE' and new.status<>old.status and not (
+    (old.status='requested' and new.status in ('under_review','approved','rejected','disputed')) or
+    (old.status='under_review' and new.status in ('approved','rejected','disputed')) or
+    (old.status='approved' and new.status in ('item_received','refund_pending','closed','disputed')) or
+    (old.status='item_received' and new.status in ('refund_pending','closed','disputed')) or
+    (old.status='refund_pending' and new.status in ('refunded','disputed')) or
+    (old.status='disputed' and new.status in ('under_review','approved','rejected','refund_pending','closed'))
+  ) then raise exception 'Invalid return case status transition'; end if;
+  new.updated_at:=now();
+  return new;
+end;
+$$;
+revoke all on function public.cashup_commerce_validate_return_case() from public,anon,authenticated;
+create trigger cashup_commerce_return_case_guard
+before insert or update on public.cashup_commerce_return_cases
+for each row execute function public.cashup_commerce_validate_return_case();
+
+create or replace function public.cashup_commerce_validate_refund()
+returns trigger language plpgsql set search_path=pg_catalog,public as $$
+declare v_amount bigint; v_currency char(3); v_order uuid; v_financial uuid;
+begin
+  select r.requested_amount_minor,r.currency,r.order_id,o.financial_order_id
+    into v_amount,v_currency,v_order,v_financial
+  from public.cashup_commerce_return_cases r
+  join public.cashup_commerce_orders o on o.id=r.order_id
+  where r.id=new.return_case_id for update of r,o;
+  if not found or new.financial_order_id<>v_financial or new.amount_minor>v_amount or new.currency<>v_currency then
+    raise exception 'Refund must match the return case amount, currency and financial order';
+  end if;
+  if tg_op='UPDATE' and (new.return_case_id,new.financial_order_id,new.amount_minor,new.currency,new.idempotency_key)
+     is distinct from (old.return_case_id,old.financial_order_id,old.amount_minor,old.currency,old.idempotency_key) then
+    raise exception 'Refund identity is immutable';
+  end if;
+  if tg_op='UPDATE' and new.status<>old.status and not (
+    (old.status='requested' and new.status in ('approved','cancelled','failed')) or
+    (old.status='approved' and new.status in ('processing','cancelled','failed')) or
+    (old.status='processing' and new.status in ('succeeded','failed'))
+  ) then raise exception 'Invalid refund status transition'; end if;
+  new.updated_at:=now();
+  return new;
+end;
+$$;
+revoke all on function public.cashup_commerce_validate_refund() from public,anon,authenticated;
+create trigger cashup_commerce_refund_guard
+before insert or update on public.cashup_commerce_refunds
+for each row execute function public.cashup_commerce_validate_refund();
+
+create or replace function public.cashup_commerce_validate_settlement_item()
+returns trigger language plpgsql set search_path=pg_catalog,public as $$
+declare v_seller uuid; v_currency char(3); v_order_seller uuid; v_order_currency char(3); v_order_status text;
+begin
+  select s.seller_id,s.currency,o.seller_id,o.currency,o.status
+    into v_seller,v_currency,v_order_seller,v_order_currency,v_order_status
+  from public.cashup_seller_settlements s
+  join public.cashup_commerce_orders o on o.id=new.order_id
+  where s.id=new.settlement_id for update of s,o;
+  if not found or v_seller<>v_order_seller or v_currency<>new.currency or v_order_currency<>new.currency
+     or v_order_status not in ('paid','fulfilment_pending','shipped','delivered','partially_refunded') then
+    raise exception 'Settlement item must reference an eligible paid order of the same seller and currency';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.cashup_commerce_validate_settlement_item() from public,anon,authenticated;
+create trigger cashup_commerce_settlement_item_guard
+before insert on public.cashup_seller_settlement_items
+for each row execute function public.cashup_commerce_validate_settlement_item();
+
+create or replace function public.cashup_commerce_immutable_settlement_item()
+returns trigger language plpgsql set search_path=pg_catalog,public as $$
+begin raise exception 'Seller settlement items are immutable'; end;
+$$;
+revoke all on function public.cashup_commerce_immutable_settlement_item() from public,anon,authenticated;
+create trigger cashup_commerce_settlement_item_immutable
+before update or delete on public.cashup_seller_settlement_items
+for each row execute function public.cashup_commerce_immutable_settlement_item();
+
+create or replace function public.cashup_commerce_guard_settlement_update()
+returns trigger language plpgsql set search_path=pg_catalog,public as $$
+begin
+  if (new.seller_id,new.seller_user_id,new.currency,new.period_start,new.period_end,new.gross_minor,new.commission_minor,new.processing_fee_minor,new.adjustment_minor)
+     is distinct from
+     (old.seller_id,old.seller_user_id,old.currency,old.period_start,old.period_end,old.gross_minor,old.commission_minor,old.processing_fee_minor,old.adjustment_minor)
+     and old.status<>'draft' then raise exception 'Settlement values are immutable after draft'; end if;
+  if new.status<>old.status and not (
+    (old.status='draft' and new.status in ('review','held')) or
+    (old.status='review' and new.status in ('approved','held','draft')) or
+    (old.status='approved' and new.status in ('payable','held','reversed')) or
+    (old.status='payable' and new.status in ('paid','held','reversed')) or
+    (old.status='held' and new.status in ('review','reversed')) or
+    (old.status='paid' and new.status='reversed')
+  ) then raise exception 'Invalid seller settlement status transition'; end if;
+  new.updated_at:=now();
+  return new;
+end;
+$$;
+revoke all on function public.cashup_commerce_guard_settlement_update() from public,anon,authenticated;
+create trigger cashup_commerce_settlement_update_guard
+before update on public.cashup_seller_settlements
+for each row execute function public.cashup_commerce_guard_settlement_update();
