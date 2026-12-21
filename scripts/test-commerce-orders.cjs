@@ -24,7 +24,8 @@ for(const control of [
   'allowedOrigins'
 ]) if(!fn.includes(control)) throw Error("Missing commerce Edge Function control: "+control);
 if(fn.includes('"delivered"')) throw Error("Seller endpoint must not self-confirm delivery without a trusted carrier/buyer event");
-for(const control of ['auth.auth.getUser(bearer[1])','roles.includes("returns_moderator")','roles.includes("finance_operator")','cashup_commerce_request_refund','A buyer or seller cannot review their own return','provider_refund_not_sent'])
+if(!sql.includes("provider_refund_not_sent")) throw Error("Refund RPC must state that no provider refund is sent");
+for(const control of ['auth.auth.getUser(bearer[1])','roles.includes("returns_moderator")','roles.includes("finance_operator")','cashup_commerce_request_refund','A buyer or seller cannot review their own return'])
   if(!returns.includes(control)) throw Error("Missing return review/refund control: "+control);
 if(returns.includes('admin.from("cashup_commerce_refunds").insert'))
   throw Error("Refund record creation must use the atomic database RPC");
