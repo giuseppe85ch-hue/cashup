@@ -200,3 +200,9 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Rules include integer minor-unit money, per-currency journal balancing, immutable posted entries, reversal-based corrections, idempotency, signed/replay-protected provider webhooks, server-authoritative amounts and no direct client writes.
 - Added `npm run test:financial-core-contract` and a CI regression step.
 - This is a contract/specification and static regression only. No payment provider was selected or connected; no money wallet, checkout, payout or new live database schema was activated.
+
+
+## Whole-ecosystem opportunity expansion (21 December 2026)
+
+- Added [CASHUP ecosystem opportunity expansion](docs/CASHUP-ECOSYSTEM-OPPORTUNITY-EXPANSION-2026-12-21.md), a cross-vertical strategy backlog covering 114 product ideas, shared platform engines, partner-funded monetization, safety/compliance gates and current market research.
+- This is a strategy and specification document, not evidence that these services, providers, integrations or revenue streams are live.
