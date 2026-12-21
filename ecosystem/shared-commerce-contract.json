@@ -431,6 +431,24 @@
         "Explicit production approval",
         "Abuse monitoring and operational alerting"
       ]
+    },
+    "commerceReviewEndpoint": {
+      "status": "source-added-not-deployed",
+      "path": "supabase/functions/cashup-commerce-review/index.ts",
+      "authorization": "JWT verified; commerce_moderator role from app_metadata.cashup_roles; finance_operator additionally required for cashback deal activation",
+      "controls": [
+        "Self-review denied",
+        "Listing publication requires verified seller through database trigger",
+        "Cashback activation requires verified partner funding through database trigger",
+        "Auction opening requires published listing and verified seller through database trigger",
+        "Optimistic state transition by matching prior status"
+      ],
+      "remainingGates": [
+        "Provision moderator and finance roles through trusted administrative process",
+        "Seller KYC/KYB workflow and evidence verification",
+        "Partner funding reconciliation evidence",
+        "Edge Function deployment and authenticated end-to-end tests"
+      ]
     }
   }
 }
