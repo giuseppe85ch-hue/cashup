@@ -255,3 +255,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Catalogue: `ecosystem/profit-focused-global-opportunities-2026-12-21.json` plus ten data shards under `ecosystem/profit-opportunities/`; strategy: `docs/CASHUP-5000-PROFIT-FOCUSED-GLOBAL-OPPORTUNITIES-2026-12-21.md`.
 - Regression: `npm run test:profit-focused-opportunities`, integrated into cross-platform CI.
 - These are unvalidated hypotheses, not 5,000 implemented products or guaranteed income. No provider, contract, paid service, external developer, production database or deployment is activated by this backlog.
+
+
+## Commerce orders, fulfilment, returns and seller settlements (21 December 2026)
+
+- Added \`supabase/migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql\`: eight RLS-protected tables for order headers/items, fulfilment/event history, return cases/refunds and seller settlement batches/items.
+- Added server-only RPCs for idempotent order creation with atomic 15-minute stock reservation, releasing unpaid reservations, buyer return requests and seller fulfilment updates.
+- Added \`supabase/functions/cashup-commerce-orders/index.ts\` for JWT-verified create/cancel/return/fulfilment actions.
+- Added \`supabase/tests/commerce_orders_returns_settlements_test.sql\`, \`scripts/test-commerce-orders.cjs\`, \`npm run test:commerce-orders\` and a dedicated PostgreSQL CI job.
+- This is a branch-only backend foundation. Orders are single-listing/single-seller and the amount is only the item subtotal. No tax, shipping, cart, payment provider, signed payment webhook, actual refund, KYC/KYB or seller payout is active. The migration and Edge Function are not deployed; production remains unchanged.
