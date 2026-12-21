@@ -64,7 +64,7 @@ $$;
 grant execute on function public.cashup_test_expect_refund_overflow(uuid,uuid) to anon,authenticated,service_role;
 
 create or replace function public.cashup_test_expect_stale_cart_rejected(p_buyer uuid,p_quote uuid)
-returns void language plpgsql as $
+returns void language plpgsql as $$
 begin
  begin
   perform public.cashup_commerce_create_order_from_quote(p_buyer,p_quote,'stale-cart-test-key-0001');
@@ -74,7 +74,7 @@ begin
   if sqlerrm<>'Cart changed after checkout quote' then raise; end if;
  end;
 end;
-$;
+$$;
 grant execute on function public.cashup_test_expect_stale_cart_rejected(uuid,uuid) to anon,authenticated,service_role;
 
 
