@@ -1,19 +1,21 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const headers = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = new Set(["https://cashup-859.pages.dev", "http://localhost:8081", "http://localhost:19006"]);
+const corsHeaders = (origin: string | null) => ({
+  "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin) ? origin : "https://cashup-859.pages.dev",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Vary": "Origin",
   "Content-Type": "application/json",
-};
+});
 function reply(status: number, body: Record<string, unknown>) {
-  return new Response(JSON.stringify(body), { status, headers });
+  return new Response(JSON.stringify(body), { status, headers: corsHeaders(null) });
 }
 
-// This endpoint exposes pending submissions only to server-provisioned moderators.
+// This endpoint exposes pending submissions only to server-provisioned content_moderator accounts.
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req.headers.get("origin")) });
   if (req.method !== "GET") return reply(405, { error: "Method not allowed" });
   const match = (req.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return reply(401, { error: "Authentication required" });
