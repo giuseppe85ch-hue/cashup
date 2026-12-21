@@ -282,3 +282,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - CASHUP's current strategic direction is long-term ownership and operation, not sale. The founder-control and no-sale policy records approval gates for sale, transfer of control, core IP assignments or exclusive licences, equity dilution, and material asset transfers.
 - Non-exclusive licensing, distribution, affiliate arrangements and commercial partnerships may be considered only with explicit approval and written protection of CASHUP IP. The policy is a project governance instruction, not a substitute for formal company documents or legal rights.
 - See `docs/CASHUP-FOUNDER-CONTROL-AND-NO-SALE-POLICY.md`.
+
+
+## Frontier ecosystem expansion — 21 December 2026
+
+- Added **200 additional differentiated international product hypotheses across 20 integrated product lines**, including cross-border launch infrastructure, product passports, resource resilience, microbusiness operations, reusable trust evidence, circular commerce, accessibility, skills credentials, food traceability, mobility, creator rights, local experiences, supply resilience, governed data, finance operations, home lifecycle, agri-climate, learning intelligence, digital continuity and partner growth.
+- Catalogue: `ecosystem/frontier-expansion-200-2026-12-21.json`; strategy and validation plan: `docs/CASHUP-FRONTIER-EXPANSION-200-2026-12-21.md`.
+- Validation command: `npm run test:frontier-expansion`, integrated into cross-platform CI.
+- These are 200 additional hypotheses, not 200 implemented products, validated market gaps or guaranteed revenue. The portfolio is informed by current research on SME AI adoption barriers, cross-border trade, circular commerce and resource resilience. Novelty and freedom to operate require separate competitor, patent and legal review.
+- No paid service, external developer, partner contract, production database, payment provider or deployment was activated.
