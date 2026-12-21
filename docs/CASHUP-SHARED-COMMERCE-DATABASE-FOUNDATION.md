@@ -81,3 +81,20 @@ The Edge Function \`supabase/functions/cashup-commerce-cart/index.ts\` supports 
 - Shipping is a configured estimate (base + per item), not a carrier quote. Weight/dimensions, zones, remote-area surcharges, customs, live rates, labels, tracking and carrier booking are not implemented.
 - Quote expiry is ten minutes, but quote creation does not reserve inventory. Final order creation must revalidate stock, rule versions, quote expiry and totals atomically; that conversion is not implemented yet.
 - The migration is branch-only. No live tax rules, shipping rates, checkout, tax filing or carrier account is configured.
+
+
+## Atomic quote-to-order checkout
+
+The additive migration \`20261221050000_cashup_quote_to_order_atomic_checkout.sql\` adds a server-only \`cashup_commerce_create_order_from_quote\` RPC and exposes it through the authenticated \`create_order_from_quote\` action of \`cashup-commerce-cart\`.
+
+- Converts a current, buyer-owned ten-minute quote into one order with up to 100 lines from the same verified seller and currency.
+- Rechecks the seller, listing publication, title, price, currency, inventory, and the exact approved tax/shipping configuration at conversion time.
+- Locks listings in stable ID order, reserves all quantities in one database transaction, and rolls back all lines if any check fails.
+- Persisting merchandise subtotal, shipping, tax, tax-included flag and generated final total separately; financial order amount matches the final checkout total.
+- Stores immutable line-item snapshots and a 15-minute unpaid stock reservation.
+- Uses an idempotency key and consumed quote record; retry returns the original order and does not reserve stock twice.
+- Clears cart lines only after successful order creation.
+- Handles tax-inclusive prices without adding the embedded tax a second time; tax-exclusive amounts are added to the total.
+- Return requests may cover the final order total; seller settlement gross remains merchandise subtotal, excluding tax/shipping.
+
+The conversion does not start payment. Payment provider integration, signed payment confirmation, tax invoices, fiscal reporting, statutory tax complexity, carrier labels/tracking and actual payouts remain unimplemented. Existing single-listing order creation remains for compatibility; the cart checkout path is the multi-line flow.
