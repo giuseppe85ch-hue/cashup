@@ -108,6 +108,7 @@ select public.cashup_commerce_request_return(
 ) as return_result \gset
 select (:'return_result'::jsonb->>'return_id') as return_id \gset
 select pg_temp.assert_true((:'return_result'::jsonb->>'idempotent_replay')::boolean is false,'Return request should be newly created');
+select pg_temp.assert_true((select status='held' from public.cashup_seller_settlements where id=:'settlement_id'),'Open seller settlement was not held after return request');
 
 update public.cashup_commerce_return_cases set status='approved' where id=:'return_id';
 select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_result \gset
