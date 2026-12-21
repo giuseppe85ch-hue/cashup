@@ -10,7 +10,7 @@ Status: 15 playable arcade prototypes are implemented and mounted in the feature
 | quiz | Quiz rapido | 5 randomized questions | answer correctness, no duplicate scoring, restart |
 | words | Parole in disordine | 5 word rounds | case/space handling, round completion, empty input |
 | sequence | Sequenza logica | memory sequence rounds | timeout/restart race, digit entry, sequence length |
-| guess | Indovina il numero | 1–50, seven attempts | bounds, repeated guesses, win/loss terminal state |
+| guess | Indovina il numero | 1–50, seven distinct attempts | bounds, repeated guesses do not consume attempts, Enter submission, win/loss terminal state |
 | rps | Carta, forbice, sasso | 5 rounds against random CPU | all nine outcomes, terminal state, reset |
 | tic | Tris contro CASHUP | 3x3 player vs random CPU | all win lines, draw, no double moves, restart |
 | colors | Occhio ai colori | 10 color identification rounds | correct option uniqueness, scoring, completion |
