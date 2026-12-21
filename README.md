@@ -398,3 +398,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Provides currency-separated summaries for weighted commercial pipeline, sponsored budgets/spend, publisher net-revenue entries and manually recorded affiliate commissions; no cross-currency addition or FX assumptions.
 - Exports a JSON snapshot of the current local view. It does not write to source archives, synchronize browsers/devices, publish campaigns, verify attribution, execute payments or replace accounting/CRM.
 - Test: `npm run test:business-operations-center`.
+
+
+## CASHUP Business Operations shared data contract
+
+- `ecosystem/business-operations-contract.json` maps the 11 commercial tools to canonical entities and stable local storage keys.
+- Defines relationships, event types, reporting semantics, idempotency and owner-scope requirements.
+- Explicitly separates local prototype data from the future authenticated cloud workspace; defines staging, backup, RLS, isolation and explicit-approval gates.
+- No synchronization, provider, publication, payments or external access is activated by this design contract.
+- Test: `npm run test:business-operations-contract`.
