@@ -59,6 +59,7 @@ Deno.serve(async (req) => {
       p_decision: decision,
       p_reason: reason,
       p_visibility: visibility,
+      p_moderator_user_id: user.id,
     });
     if (moderationError) return reply(409, { error: "Moderation decision was not applied" }, origin);
     return reply(200, { ok: true, result: data }, origin);
