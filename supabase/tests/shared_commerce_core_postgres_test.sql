@@ -116,7 +116,7 @@ do $$ begin
     if position('minimum increment' in sqlerrm)=0 then raise; end if;
   end;
 end $$;
-do $ begin
+do $$ begin
   begin
     update public.cashup_auction_bids set amount_minor=1400
     where auction_id=current_setting('test.auction_id')::uuid;
@@ -133,8 +133,8 @@ do $ begin
     if sqlerrm='Direct bid deletion was accepted' then raise; end if;
     if position('Auction bids are immutable' in sqlerrm)=0 then raise; end if;
   end;
-end $;
-do $ declare i integer; begin
+end $$;
+do $$ declare i integer; begin
   for i in 1..9 loop
     insert into public.cashup_auction_bids(auction_id,bidder_user_id,amount_minor,idempotency_key)
     values(current_setting('test.auction_id')::uuid,'20000000-0000-4000-8000-000000000002',
@@ -148,7 +148,7 @@ do $ declare i integer; begin
     if sqlerrm='Eleventh bid in one minute was accepted' then raise; end if;
     if position('Bid rate limit exceeded' in sqlerrm)=0 then raise; end if;
   end;
-end $;
+end $$;
 
 -- Public reads expose only approved records; client roles cannot create funding or bids.
 reset role;
