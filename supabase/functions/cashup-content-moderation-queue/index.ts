@@ -13,7 +13,7 @@ function reply(status: number, body: Record<string, unknown>, origin: string | n
   return new Response(JSON.stringify(body), { status, headers: corsHeaders(origin) });
 }
 
-// This endpoint exposes pending submissions only to server-provisioned content_moderator accounts.
+// This endpoint exposes pending submissions and published records only to server-provisioned content_moderator accounts.
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
