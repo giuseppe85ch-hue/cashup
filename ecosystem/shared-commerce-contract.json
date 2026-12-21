@@ -409,6 +409,25 @@
         "No payment provider or order settlement connected",
         "No live shipping, coupon redemption, affiliate attribution or payouts"
       ]
+    },
+    "auctionBidEndpoint": {
+      "status": "source-added-not-deployed",
+      "path": "supabase/functions/cashup-auction-bid/index.ts",
+      "controls": [
+        "JWT user validation",
+        "bidder identity derived from auth user",
+        "request body size and input validation",
+        "restricted CORS origins",
+        "idempotent duplicate handling",
+        "database row lock and bid rule trigger"
+      ],
+      "remainingGates": [
+        "Rate limiting and abuse monitoring",
+        "PostgreSQL integration test pass in CI",
+        "Migration applied to a reviewed non-production environment",
+        "Edge Function deployment and authenticated end-to-end test",
+        "Explicit production approval"
+      ]
     }
   }
 }
