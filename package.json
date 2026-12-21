@@ -59,7 +59,8 @@
     "test:merchant-studio": "node scripts/test-merchant-studio.cjs",
     "test:commerce-control-center": "node scripts/test-commerce-control-center.cjs",
     "test:shared-commerce-core": "node scripts/test-shared-commerce-core.cjs",
-    "test:commerce-review-edge": "node scripts/test-commerce-review-edge.cjs"
+    "test:commerce-review-edge": "node scripts/test-commerce-review-edge.cjs",
+    "test:commerce-orders": "node scripts/test-commerce-orders.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
