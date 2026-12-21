@@ -9,6 +9,7 @@ for(const table of tables){
  if(!sql.includes("create table if not exists public."+table))throw Error("Missing table "+table);
  if(!sql.includes("alter table public."+table+" enable row level security"))throw Error("RLS not enabled: "+table);
 }
+if(!sql.includes("references public.cashup_sellers(id, owner_user_id) on delete cascade") || !sql.includes("references public.cashup_listings(id, seller_id) on delete cascade")) throw Error("Seller account deletion must cascade through owned auctions");
 for(const token of [
  "owner_user_id=(select auth.uid())","verification_status='verified'","status='published' and visibility='public'",
  "cashup_commerce_guard_listing","cashup_commerce_guard_deal","cashup_commerce_guard_auction",
