@@ -143,6 +143,15 @@ create table if not exists public.cashup_auction_bids (
 create index if not exists cashup_auction_bids_auction_order_idx
   on public.cashup_auction_bids(auction_id, amount_minor desc, created_at asc);
 
+-- Atomic per-account bid rate limiter. Only the server can read or mutate it.
+create table if not exists public.cashup_auction_bid_rate_limits (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  window_started_at timestamptz not null default now(),
+  accepted_bid_count integer not null default 0
+    check (accepted_bid_count between 0 and 1000),
+  updated_at timestamptz not null default now()
+);
+
 -- Never allow browser clients to promote sellers, publish offers/listings, or open auctions.
 create or replace function public.cashup_commerce_guard_listing()
 returns trigger language plpgsql
@@ -230,6 +239,7 @@ declare
   v_auction public.cashup_auctions%rowtype;
   v_seller_owner uuid;
   v_highest bigint;
+  v_rate_count integer;
 begin
   select * into v_auction from public.cashup_auctions where id=new.auction_id for update;
   if not found or v_auction.status<>'open' or now()<v_auction.starts_at or now()>=v_auction.ends_at then
@@ -242,6 +252,20 @@ begin
        + v_auction.minimum_increment_minor then
     raise exception 'Bid does not meet the minimum increment';
   end if;
+  insert into public.cashup_auction_bid_rate_limits(user_id,window_started_at,accepted_bid_count)
+  values(new.bidder_user_id,now(),1)
+  on conflict(user_id) do update set
+    window_started_at=case
+      when public.cashup_auction_bid_rate_limits.window_started_at<=now()-interval '1 minute'
+        then now()
+      else public.cashup_auction_bid_rate_limits.window_started_at end,
+    accepted_bid_count=case
+      when public.cashup_auction_bid_rate_limits.window_started_at<=now()-interval '1 minute'
+        then 1
+      else public.cashup_auction_bid_rate_limits.accepted_bid_count+1 end,
+    updated_at=now()
+  returning accepted_bid_count into v_rate_count;
+  if v_rate_count>10 then raise exception 'Bid rate limit exceeded'; end if;
   return new;
 end;
 $$;
@@ -274,6 +298,7 @@ alter table public.cashup_deals enable row level security;
 alter table public.cashup_partner_funding enable row level security;
 alter table public.cashup_auctions enable row level security;
 alter table public.cashup_auction_bids enable row level security;
+alter table public.cashup_auction_bid_rate_limits enable row level security;
 
 create policy "seller owner or verified public read" on public.cashup_sellers
 for select to anon, authenticated using (verification_status='verified' or owner_user_id=(select auth.uid()));
@@ -336,7 +361,8 @@ for select to authenticated using (
 );
 
 revoke all on public.cashup_sellers,public.cashup_listings,public.cashup_deals,
-  public.cashup_partner_funding,public.cashup_auctions,public.cashup_auction_bids
+  public.cashup_partner_funding,public.cashup_auctions,public.cashup_auction_bids,
+  public.cashup_auction_bid_rate_limits
   from anon,authenticated;
 -- Public clients receive only display-safe columns; owner and moderator UUIDs stay private.
 grant select (id,display_name,country_code,business_type,verification_status,created_at)
@@ -351,7 +377,8 @@ grant select,insert,update on public.cashup_sellers,public.cashup_listings,publi
 grant select (id,auction_id,amount_minor,created_at)
   on public.cashup_auction_bids to authenticated;
 grant all on public.cashup_sellers,public.cashup_listings,public.cashup_deals,
-  public.cashup_partner_funding,public.cashup_auctions,public.cashup_auction_bids to service_role;
+  public.cashup_partner_funding,public.cashup_auctions,public.cashup_auction_bids,
+  public.cashup_auction_bid_rate_limits to service_role;
 
 comment on table public.cashup_sellers is 'Seller applications only; verification status is server-controlled.';
 comment on table public.cashup_listings is 'Owner-created private drafts; publication requires server moderation and verified seller.';
@@ -359,3 +386,4 @@ comment on table public.cashup_deals is 'Offer drafts; activation and cashback r
 comment on table public.cashup_partner_funding is 'Server-only partner funding evidence; no client writes or CASHUP-funded cashback.';
 comment on table public.cashup_auctions is 'Auction drafts; activation and settlement are server-controlled.';
 comment on table public.cashup_auction_bids is 'Server-only atomic bid acceptance; bids are immutable.';
+comment on table public.cashup_auction_bid_rate_limits is 'Server-only atomic limit of 10 accepted bids per account per rolling minute.';
