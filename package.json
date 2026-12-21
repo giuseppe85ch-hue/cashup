@@ -87,7 +87,8 @@
     "test:direct-brand-sponsorship-prospects": "node scripts/test-direct-brand-sponsorship-prospects.cjs",
     "test:direct-sponsorship-sales-pipeline": "node scripts/test-direct-sponsorship-sales-pipeline.cjs",
     "test:direct-sponsorship-sales-pipeline-ui": "node scripts/test-direct-sponsorship-sales-pipeline-ui.cjs",
-    "test:media-kit-builder": "node scripts/test-media-kit-builder.cjs"
+    "test:media-kit-builder": "node scripts/test-media-kit-builder.cjs",
+    "test:commercial-controls-desk": "node scripts/test-commercial-controls-desk.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
