@@ -63,6 +63,21 @@ end;
 $$;
 grant execute on function public.cashup_test_expect_refund_overflow(uuid,uuid) to anon,authenticated,service_role;
 
+create or replace function public.cashup_test_expect_stale_cart_rejected(p_buyer uuid,p_quote uuid)
+returns void language plpgsql as $
+begin
+ begin
+  perform public.cashup_commerce_create_order_from_quote(p_buyer,p_quote,'stale-cart-test-key-0001');
+  raise exception 'Expected stale cart rejection';
+ exception when others then
+  if sqlerrm='Expected stale cart rejection' then raise; end if;
+  if sqlerrm<>'Cart changed after checkout quote' then raise; end if;
+ end;
+end;
+$;
+grant execute on function public.cashup_test_expect_stale_cart_rejected(uuid,uuid) to anon,authenticated,service_role;
+
+
 set role authenticated;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
 insert into public.cashup_sellers(owner_user_id,display_name,country_code,business_type)
@@ -102,6 +117,9 @@ select public.cashup_test_assert_true((:'quote_result'::jsonb->>'tax_minor')::bi
 select public.cashup_test_assert_true((:'quote_result'::jsonb->>'total_minor')::bigint=16200,'Cart quote total is wrong');
 select public.cashup_test_assert_true((:'quote_result'::jsonb->>'quote_only_no_order_or_payment')::boolean,'Cart quote must not create an order or payment');
 select (:'quote_result'::jsonb->>'quote_id') as quote_id \gset
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',4);
+select public.cashup_test_expect_stale_cart_rejected('20000000-0000-4000-8000-000000000002',:'quote_id'::uuid);
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',3);
 select public.cashup_commerce_create_order_from_quote('20000000-0000-4000-8000-000000000002',:'quote_id','checkout-test-key-0001') as checkout_result \gset
 select (:'checkout_result'::jsonb->>'order_id') as checkout_order_id \gset
 select public.cashup_test_assert_true((:'checkout_result'::jsonb->>'total_minor')::bigint=16200,'Converted order total is incorrect');
