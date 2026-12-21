@@ -4,6 +4,13 @@ const sql=fs.readFileSync(path.join(root,"supabase/migrations/20261221040000_cas
 const conversion=fs.readFileSync(path.join(root,"supabase/migrations/20261221050000_cashup_quote_to_order_atomic_checkout.sql"),"utf8");
 const fn=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-cart/index.ts"),"utf8");
 const pg=fs.readFileSync(path.join(root,"supabase/tests/commerce_orders_returns_settlements_test.sql"),"utf8");
+// Catch malformed PostgreSQL dollar-quote delimiters before the integration job starts.
+const dollarTokens=conversion.match(/\\$(?:[A-Za-z_][A-Za-z0-9_]*)?\\$/g)||[];
+const dollarCounts=new Map();
+for(const token of dollarTokens)dollarCounts.set(token,(dollarCounts.get(token)||0)+1);
+for(const [token,count] of dollarCounts)if(count%2!==0)throw Error("Unbalanced PostgreSQL dollar-quote delimiter: "+token);
+if(/\\bas\\s+\\$(?![A-Za-z_0-9]*\\$)/i.test(conversion)||/\\bend;\\s+\\$;/i.test(conversion))
+ throw Error("Malformed single-dollar PostgreSQL function delimiter detected");
 for(const table of ["cashup_commerce_carts","cashup_commerce_cart_items","cashup_commerce_tax_rules","cashup_commerce_shipping_rates","cashup_commerce_checkout_quotes"])
  if(!sql.includes("create table if not exists public."+table)||!sql.includes("alter table public."+table+" enable row level security"))
   throw Error("Missing cart/quote table or RLS: "+table);
