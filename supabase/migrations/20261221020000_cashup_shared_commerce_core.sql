@@ -53,8 +53,8 @@ create index if not exists cashup_listings_public_idx
 
 create table if not exists public.cashup_partner_funding (
   id uuid primary key default gen_random_uuid(),
-  deal_id uuid not null,
-  seller_id uuid not null references public.cashup_sellers(id) on delete restrict,
+  deal_id uuid,
+  seller_id uuid references public.cashup_sellers(id) on delete set null,
   partner_user_id uuid references auth.users(id) on delete set null,
   amount_minor bigint not null check (amount_minor > 0),
   currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
@@ -89,9 +89,9 @@ create table if not exists public.cashup_deals (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   foreign key (seller_id, owner_user_id)
-    references public.cashup_sellers(id, owner_user_id) on delete restrict,
+    references public.cashup_sellers(id, owner_user_id) on delete cascade,
   foreign key (listing_id, seller_id)
-    references public.cashup_listings(id, seller_id) on delete restrict,
+    references public.cashup_listings(id, seller_id) on delete cascade,
   check (ends_at is null or starts_at is null or ends_at > starts_at),
   check (cashback_basis_points=0 or offer_type='partner_cashback'),
   check ((status='active' and approved_by is not null and approved_at is not null)
@@ -104,7 +104,7 @@ create index if not exists cashup_deals_active_idx
 
 alter table public.cashup_partner_funding
   add constraint cashup_partner_funding_deal_fk
-  foreign key (deal_id) references public.cashup_deals(id) on delete restrict;
+  foreign key (deal_id) references public.cashup_deals(id) on delete set null;
 
 create table if not exists public.cashup_auctions (
   id uuid primary key default gen_random_uuid(),
@@ -133,8 +133,8 @@ create index if not exists cashup_auctions_open_idx
 
 create table if not exists public.cashup_auction_bids (
   id uuid primary key default gen_random_uuid(),
-  auction_id uuid not null references public.cashup_auctions(id) on delete restrict,
-  bidder_user_id uuid not null references auth.users(id) on delete restrict,
+  auction_id uuid not null references public.cashup_auctions(id) on delete cascade,
+  bidder_user_id uuid references auth.users(id) on delete set null,
   amount_minor bigint not null check (amount_minor > 0),
   idempotency_key text not null check (char_length(idempotency_key) between 8 and 200),
   created_at timestamptz not null default now(),
@@ -339,7 +339,7 @@ grant select (id,seller_id,listing_id,offer_type,title,description,discount_basi
 grant select (id,listing_id,seller_id,starts_at,ends_at,opening_price_minor,reserve_price_minor,minimum_increment_minor,buy_now_price_minor,currency,status,created_at,updated_at)
   on public.cashup_auctions to anon,authenticated;
 grant select,insert,update on public.cashup_sellers,public.cashup_listings,public.cashup_deals,public.cashup_auctions to authenticated;
-grant select (id,auction_id,bidder_user_id,amount_minor,created_at)
+grant select (id,auction_id,amount_minor,created_at)
   on public.cashup_auction_bids to authenticated;
 grant all on public.cashup_sellers,public.cashup_listings,public.cashup_deals,
   public.cashup_partner_funding,public.cashup_auctions,public.cashup_auction_bids to service_role;
