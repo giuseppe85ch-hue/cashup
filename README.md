@@ -502,3 +502,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Local-only registries for budgets, commitments, vendors, contracts, third-party licenses, internally developed IP assets, physical/digital inventory and renewal dates; includes JSON backup/restore.
 - Explicit owner-approval gate for spending; no procurement, orders, subscriptions, payment, contract signature, external API or automatic renewal. The IP registry is an internal evidence index, not proof of legal ownership.
 - Added `npm run test:operations-asset-control-desk` and a cross-platform CI step. Branch-only pending review.
+
+
+## Security & Continuity Desk (22/12/2026)
+- Registro locale per accessi/ruoli, incidenti, backup e prove di ripristino, decisioni e approvazioni: ecosystem/security-continuity-desk.html.
+- Contratto dati: ecosystem/security-continuity-contract.json; manuale: docs/CASHUP-SECURITY-PRIVACY-CONTINUITY-2026-12-22.md.
+- Import JSON versionato, limite 2 MiB, deduplicazione per ID e nessuna sovrascrittura dei record esistenti. Non archivia segreti e non applica permessi tecnici.
+- Test: npm run test:security-continuity-desk. Branch-only; nessun controllo IAM, backup engine, security scanner o deploy produzione è stato attivato.
