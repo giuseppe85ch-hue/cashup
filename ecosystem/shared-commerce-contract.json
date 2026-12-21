@@ -490,6 +490,40 @@
         "No seller payout provider or money movement",
         "No production migration or Edge Function deployment"
       ]
+    },
+    "returnsReviewEndpoint": {
+      "status": "source-added-not-deployed",
+      "path": "supabase/functions/cashup-commerce-return-review/index.ts",
+      "roles": {
+        "caseReview": "returns_moderator",
+        "refundRequest": "finance_operator"
+      },
+      "controls": [
+        "Buyer and seller cannot review their own return",
+        "State transitions are checked against prior status",
+        "Refund request is recorded atomically by server RPC",
+        "Idempotency key binds a refund request to one return case and amount",
+        "Total refunds cannot exceed requested return amount"
+      ],
+      "limitation": "Records a refund request only; no payment provider refund is sent."
+    },
+    "sellerSettlementReviewEndpoint": {
+      "status": "source-added-not-deployed",
+      "path": "supabase/functions/cashup-seller-settlement-review/index.ts",
+      "role": "finance_operator",
+      "actions": [
+        "submit_review",
+        "approve",
+        "mark_payable",
+        "hold",
+        "reopen"
+      ],
+      "controls": [
+        "Seller cannot approve own settlement",
+        "Settlement item totals must reconcile before review",
+        "Open returns hold unsettled seller batches"
+      ],
+      "limitation": "No mark-paid action, payout provider or money transfer; endpoint reports money_transferred=false."
     }
   }
 }
