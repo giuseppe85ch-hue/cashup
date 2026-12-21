@@ -635,6 +635,14 @@
       "description": "Employer- and merchant-funded loyalty, gift and reward campaigns with funding verification.",
       "path": "/business-rewards",
       "status": "planned"
+    },
+    {
+      "id": "security-continuity-desk",
+      "name": "CASHUP Security & Continuity Desk",
+      "category": "core",
+      "description": "Local governance register for access reviews, incidents, backup/restore evidence and human approvals; not technical enforcement.",
+      "path": "/ecosystem/security-continuity-desk.html",
+      "status": "beta"
     }
   ]
 }
