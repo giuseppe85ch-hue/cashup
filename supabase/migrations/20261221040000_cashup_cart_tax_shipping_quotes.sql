@@ -175,7 +175,7 @@ begin
  into v_matches,v_rate,v_subtotal,v_qty,v_seller_id,v_currency
  from public.cashup_commerce_cart_items ci join public.cashup_listings l on l.id=ci.listing_id
  where ci.cart_id=v_cart.id and l.status='published' and l.visibility='public' and l.quantity>=ci.quantity;
- if v_matches=0 or v_rate<>1 then raise exception 'Cart is empty or contains unavailable/mixed-currency listings'; end if;
+ if v_matches<>1 or v_rate<>1 then raise exception 'Cart must contain available items from one seller and one currency'; end if;
  if (select count(*) from public.cashup_commerce_cart_items where cart_id=v_cart.id)<>
     (select count(*) from public.cashup_commerce_cart_items ci join public.cashup_listings l on l.id=ci.listing_id
      where ci.cart_id=v_cart.id and l.status='published' and l.visibility='public' and l.quantity>=ci.quantity) then
@@ -195,6 +195,14 @@ begin
   and r.effective_from<=now() and (r.effective_until is null or r.effective_until>now())
   and (r.buyer_region_code is null or r.buyer_region_code=upper(nullif(p_destination_region,'')))
  order by (r.buyer_region_code is not null) desc,r.effective_from desc limit 1;
+ select count(*) into v_matches from public.cashup_commerce_tax_rules r
+ where r.seller_country_code=v_seller.country_code and r.buyer_country_code=p_destination_country
+  and r.currency=v_currency and r.active and r.approved_by is not null
+  and r.effective_from<=now() and (r.effective_until is null or r.effective_until>now())
+  and (r.buyer_region_code is null or r.buyer_region_code=upper(nullif(p_destination_region,'')))
+  and (r.buyer_region_code is not null)=(v_tax_rule.buyer_region_code is not null)
+  and r.effective_from=v_tax_rule.effective_from;
+ if v_matches<>1 then raise exception 'Tax rules are ambiguous for this destination'; end if;
  select count(*) into v_matches from public.cashup_commerce_shipping_rates r
  where r.seller_id=v_seller_id and r.destination_country_code=p_destination_country
   and r.currency=v_currency and r.active and r.approved_by is not null
@@ -205,6 +213,12 @@ begin
   and r.currency=v_currency and r.active and r.approved_by is not null
   and (r.destination_region_code is null or r.destination_region_code=upper(nullif(p_destination_region,'')))
  order by (r.destination_region_code is not null) desc limit 1;
+ select count(*) into v_matches from public.cashup_commerce_shipping_rates r
+ where r.seller_id=v_seller_id and r.destination_country_code=p_destination_country
+  and r.currency=v_currency and r.active and r.approved_by is not null
+  and (r.destination_region_code is null or r.destination_region_code=upper(nullif(p_destination_region,'')))
+  and (r.destination_region_code is not null)=(v_shipping.destination_region_code is not null);
+ if v_matches<>1 then raise exception 'Shipping rates are ambiguous for this destination'; end if;
  v_shipping_minor:=v_shipping.base_minor::numeric+v_shipping.per_item_minor::numeric*v_qty;
  v_tax_base:=v_subtotal+case when v_tax_rule.shipping_taxable then v_shipping_minor else 0 end;
  if v_tax_rule.price_includes_tax then
