@@ -8,7 +8,8 @@ for(const table of ["cashup_commerce_carts","cashup_commerce_cart_items","cashup
   throw Error("Missing cart/quote table or RLS: "+table);
 for(const control of ["cashup_commerce_cart_add","cashup_commerce_cart_remove","cashup_commerce_quote_cart",
  "approved_by is not null","effective_from<=now()","No approved tax rule for this destination",
- "No approved shipping rate for this destination","quote_only_no_order_or_payment",
+ "No approved shipping rate for this destination","Tax rules are ambiguous for this destination",
+ "Shipping rates are ambiguous for this destination","v_matches<>1","quote_only_no_order_or_payment",
  "interval '10 minutes'","service_role","revoke all"])
  if(!sql.includes(control))throw Error("Missing cart/quote database control: "+control);
 if(!/grant select on public\.cashup_commerce_carts[\s\S]*?to authenticated/.test(sql))
