@@ -10,16 +10,12 @@
 </main>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+import { escapeContentHtml as esc, collectLocalContent, mergeContentRecords } from "./content-service.mjs";
 const SUPABASE_URL="https://fzcricigqqpzcujrenkf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae";
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let modules=[],cloudRows=[],cloudReady=false,sourceMessage="",activeUser=null;
-function localRows(){
- const out=[];
- for(const m of modules){try{const rows=JSON.parse(localStorage.getItem("cashup_workspace_"+m.id)||"[]");if(Array.isArray(rows))for(const r of rows)out.push({id:String(r.id||""),module_key:m.id,module_name:m.name,record_type:String(r.type||""),title:String(r.title||""),description:String(r.description||""),status:String(r.status||"draft"),updated_at:r.updatedAt||r.createdAt||"",origin:"locale"});}catch{}}
- return out;
-}
+function localRows(){return collectLocalContent(localStorage,modules);}
 async function initialize(){
  const [catalog,session]=await Promise.all([fetch("/ecosystem/modules.json").then(r=>{if(!r.ok)throw Error("Catalogo non disponibile");return r.json();}),supabase.auth.getSession()]);
  modules=catalog.modules||[];
@@ -35,10 +31,9 @@ async function initialize(){
 function render(){
  const q=$("#query").value.trim().toLocaleLowerCase("it"),scope=$("#scope").value;
  if(!q){$("#results").textContent="Inserisci una parola da cercare.";$("#count").textContent="0";return;}
- const rows=[...cloudRows,...localRows()].filter(r=>(!scope||r.module_key===scope)&&((r.title+" "+r.description+" "+r.record_type+" "+r.module_name).toLocaleLowerCase("it").includes(q)));
- const unique=new Map();for(const r of rows){const k=r.module_key+":"+r.id;const prior=unique.get(k);if(!prior||r.origin==="cloud")unique.set(k,r);}
- const found=[...unique.values()].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,100);
- $("#count").textContent=found.length+(unique.size>100?" · primi 100":"");
+ const rows=mergeContentRecords(cloudRows,localRows()).filter(r=>(!scope||r.module_key===scope)&&((r.title+" "+r.description+" "+r.record_type+" "+r.module_name).toLocaleLowerCase("it").includes(q)));
+ const found=rows.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,100);
+ $("#count").textContent=found.length+(found.length>100?" · primi 100":"");
  $("#results").innerHTML=found.length?found.map(r=>'<article class="result"><div><span class="tag">'+esc(r.module_name)+'</span><span class="tag">'+esc(r.status)+'</span><span class="tag">'+(r.origin==="cloud"?"cloud":"locale")+'</span></div><h3>'+esc(r.title)+'</h3><p class="muted">'+esc(r.description.slice(0,500))+'</p><a href="/ecosystem/workspace.html?module='+encodeURIComponent(r.module_key)+'">Apri workspace →</a></article>').join(""):"Nessun risultato corrispondente.";
 }
 $("#query").addEventListener("input",render);$("#scope").addEventListener("change",render);
