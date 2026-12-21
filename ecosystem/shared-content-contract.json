@@ -1,0 +1,80 @@
+{
+  "contract_version": "1.0.0",
+  "status": "design-contract-not-live",
+  "purpose": "Shared private content records for CASHUP sector workspaces and global search.",
+  "current_backend": {
+    "provider": "supabase",
+    "table": "public.cashup_module_records",
+    "migration": "supabase/migrations/20261215060000_cashup_unified_module_records.sql",
+    "live_verified": false
+  },
+  "fields": {
+    "id": "uuid",
+    "module_key": "text referencing cashup_ecosystem_modules.module_key",
+    "owner_user_id": "uuid referencing auth.users.id",
+    "record_type": "lowercase identifier, 2-64 characters",
+    "title": "1-180 characters",
+    "description": "0-10000 characters",
+    "status": [
+      "draft",
+      "pending",
+      "published",
+      "paused",
+      "archived"
+    ],
+    "visibility": [
+      "private",
+      "unlisted",
+      "public"
+    ],
+    "payload": "JSON object",
+    "created_at": "timestamptz",
+    "updated_at": "timestamptz"
+  },
+  "current_client_behavior": {
+    "local_storage_key": "cashup_workspace_<moduleId>",
+    "local_storage_scope": "current browser/device only",
+    "local_to_cloud_auto_migration": false,
+    "cloud_query_owner_scoped": true,
+    "global_search_cloud_limit": 1000,
+    "global_search_display_limit": 100,
+    "cloud_rows_require_rls": true,
+    "public_publication_enabled": false,
+    "moderation_service_live": false,
+    "realtime_sync_live": false,
+    "attachment_storage_live": false
+  },
+  "rls_model": {
+    "owner_select": "authenticated owner only",
+    "public_select": "published public records only when module status is active; current migration policy targets authenticated role",
+    "owner_insert": "draft and private only",
+    "owner_update": "owner-controlled non-published states only",
+    "owner_delete": "draft or archived only",
+    "public_client_service_role": false
+  },
+  "lifecycle": {
+    "owner_create": [
+      "draft"
+    ],
+    "owner_update": [
+      "draft",
+      "pending",
+      "paused",
+      "archived"
+    ],
+    "publish": "reserved for a separately authorized moderation/server workflow",
+    "delete": [
+      "draft",
+      "archived"
+    ]
+  },
+  "required_activation_gates": [
+    "Apply migration only after explicit approval and backup.",
+    "Verify Data API grants and RLS in staging.",
+    "Test isolation with at least two separate user accounts.",
+    "Implement explicit local-to-cloud migration with preview, conflict handling and user consent.",
+    "Add version history and optimistic concurrency before multi-device editing.",
+    "Add moderator-only publication and audit trail before public visibility.",
+    "Run browser and Android device tests before deployment."
+  ]
+}
