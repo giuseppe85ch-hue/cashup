@@ -389,7 +389,8 @@
         "cashup_deals",
         "cashup_partner_funding",
         "cashup_auctions",
-        "cashup_auction_bids"
+        "cashup_auction_bids",
+        "cashup_auction_bid_rate_limits"
       ],
       "guarantees": [
         "RLS enabled on every exposed commerce table",
@@ -400,7 +401,8 @@
         "auction bid acceptance is server-only, row-locked and immutable",
         "partner funding and bid writes are unavailable to anon/authenticated",
         "Public and authenticated column grants exclude owner UUIDs, moderator UUIDs and private bid idempotency keys",
-        "Account deletion cascades owner-owned drafts and anonymizes bidder/partner references while retaining partner-funding evidence"
+        "Account deletion cascades owner-owned drafts and anonymizes bidder/partner references while retaining partner-funding evidence",
+        "Atomic database rate limiter caps accepted bids at 10 per account per rolling minute"
       ],
       "limitations": [
         "No production migration applied",
@@ -419,14 +421,15 @@
         "request body size and input validation",
         "restricted CORS origins",
         "idempotent duplicate handling",
-        "database row lock and bid rule trigger"
+        "database row lock and bid rule trigger",
+        "Database-enforced per-account rate limit of 10 accepted bids per rolling minute"
       ],
       "remainingGates": [
-        "Rate limiting and abuse monitoring",
         "PostgreSQL integration test pass in CI",
         "Migration applied to a reviewed non-production environment",
         "Edge Function deployment and authenticated end-to-end test",
-        "Explicit production approval"
+        "Explicit production approval",
+        "Abuse monitoring and operational alerting"
       ]
     }
   }
