@@ -1,20 +1,22 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const headers = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = new Set(["https://cashup-859.pages.dev", "http://localhost:8081", "http://localhost:19006"]);
+const corsHeaders = (origin: string | null) => ({
+  "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin) ? origin : "https://cashup-859.pages.dev",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
   "Content-Type": "application/json",
-};
+});
 function reply(status: number, body: Record<string, unknown>) {
-  return new Response(JSON.stringify(body), { status, headers });
+  return new Response(JSON.stringify(body), { status, headers: corsHeaders(null) });
 }
 
 // JWT verification remains enabled. Moderator authority is read only from
-// server-managed app_metadata; user-editable user_metadata is never trusted.
+// server-managed app_metadata.cashup_roles; user-editable user_metadata is never trusted.
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req.headers.get("origin")) });
   if (req.method !== "POST") return reply(405, { error: "Method not allowed" });
   const match = (req.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return reply(401, { error: "Authentication required" });
@@ -31,7 +33,8 @@ Deno.serve(async (req) => {
     });
     const { data: { user }, error } = await auth.auth.getUser(match[1]);
     if (error || !user) return reply(401, { error: "Invalid session" });
-    if (user.app_metadata?.cashup_role !== "moderator") {
+    const roles = user.app_metadata?.cashup_roles;
+    if (!Array.isArray(roles) || !roles.includes("content_moderator")) {
       return reply(403, { error: "Moderator role required" });
     }
 
