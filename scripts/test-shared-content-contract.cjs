@@ -15,5 +15,5 @@ for(const token of ["cashup_module_records","owner_user_id uuid not null","statu
 for(const token of ["escapeContentHtml","normalizeContentRecord","readLocalContent","writeLocalContent","collectLocalContent","mergeContentRecords","createLocalContentRecord"]) assert.ok(service.includes("export function "+token),"service missing "+token);
 assert.ok(workspace.includes("readLocalContent")&&workspace.includes("writeLocalContent"),"workspace must use shared local content service");
 assert.ok(search.includes("collectLocalContent")&&search.includes("mergeContentRecords"),"global search must use shared content service");
-assert.ok(readiness.includes("shared-content-contract.json")&&readiness.includes("backend cloud non attivato"),"readiness must disclose cloud activation state");
+assert.ok(readiness.includes("shared-content-contract.json")&&readiness.includes("backend non attivato")&&readiness.includes("import locale-cloud con anteprima predisposto"),"readiness must disclose cloud activation state and explicit import boundary");
 console.log("CASHUP shared content contract: PASS — migration alignment, private owner model, local/cloud boundaries and readiness disclosure.");
