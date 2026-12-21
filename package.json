@@ -94,7 +94,8 @@
     "test:security-continuity-desk": "node scripts/test-security-continuity-desk.cjs",
     "test:international-compliance-readiness": "node scripts/test-international-compliance-readiness.cjs",
     "test:notice-appeals-desk": "node scripts/test-notice-appeals-desk.cjs",
-    "test:anti-fraud-reward-protection": "node scripts/test-anti-fraud-reward-protection.cjs"
+    "test:anti-fraud-reward-protection": "node scripts/test-anti-fraud-reward-protection.cjs",
+    "test:product-excellence-register": "node scripts/test-product-excellence-register.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
