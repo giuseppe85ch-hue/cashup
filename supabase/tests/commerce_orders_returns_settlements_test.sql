@@ -116,6 +116,19 @@ select public.cashup_commerce_release_order_reservations(:'checkout_order_id');
 select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_id'),'Cancelled multi-line checkout did not restore first listing stock');
 select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_two_id'),'Cancelled multi-line checkout did not restore second listing stock');
 
+update public.cashup_commerce_tax_rules set price_includes_tax=true where buyer_country_code='IT' and seller_country_code='IT';
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',2) as inclusive_add_one \gset
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_two_id',1) as inclusive_add_two \gset
+select public.cashup_commerce_quote_cart('20000000-0000-4000-8000-000000000002','IT',null) as inclusive_quote \gset
+select public.cashup_test_assert_true((:'inclusive_quote'::jsonb->>'tax_included_in_prices')::boolean,'Tax-inclusive quote flag missing');
+select public.cashup_test_assert_true((:'inclusive_quote'::jsonb->>'total_minor')::bigint=8300,'Tax-inclusive tax was added twice');
+select public.cashup_test_assert_true((:'inclusive_quote'::jsonb->>'tax_minor')::bigint=1383,'Tax-inclusive tax extraction is incorrect');
+select (:'inclusive_quote'::jsonb->>'quote_id') as inclusive_quote_id \gset
+select public.cashup_commerce_create_order_from_quote('20000000-0000-4000-8000-000000000002',:'inclusive_quote_id','checkout-test-key-0002') as inclusive_checkout \gset
+select (:'inclusive_checkout'::jsonb->>'order_id') as inclusive_order_id \gset
+select public.cashup_test_assert_true((select total_minor=8300 and tax_included_in_prices from public.cashup_commerce_orders where id=:'inclusive_order_id'),'Tax-inclusive order total snapshot is incorrect');
+select public.cashup_commerce_release_order_reservations(:'inclusive_order_id');
+
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
 ) as order_result \gset
