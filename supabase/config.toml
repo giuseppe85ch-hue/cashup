@@ -1,0 +1,5 @@
+# Only the reservation scheduler disables Supabase JWT verification because it
+# authenticates with its own high-entropy secret header. All other functions retain
+# the platform default JWT verification.
+[functions.cashup-commerce-expire-reservations]
+verify_jwt = false
