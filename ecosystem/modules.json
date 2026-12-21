@@ -643,6 +643,14 @@
       "description": "Local governance register for access reviews, incidents, backup/restore evidence and human approvals; not technical enforcement.",
       "path": "/ecosystem/security-continuity-desk.html",
       "status": "beta"
+    },
+    {
+      "id": "international-compliance-readiness",
+      "name": "CASHUP International Compliance Desk",
+      "category": "core",
+      "description": "Preliminary market-by-market compliance readiness register for privacy, marketplaces, AI, advertising, payments, minors and accessibility; not legal advice.",
+      "path": "/ecosystem/international-compliance-desk.html",
+      "status": "beta"
     }
   ]
 }
