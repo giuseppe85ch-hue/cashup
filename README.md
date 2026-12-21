@@ -444,3 +444,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 
 - Calcolatore locale di ricavo pubblicitario: `ecosystem/advertising-revenue-estimator.html` (nessun dato inviato o salvato).
 - Test: `npm run test:advertising-revenue-estimator`.
+
+## Registro prioritario affiliate
+
+- 14 nuovi programmi candidati: `ecosystem/affiliate-prospect-priorities-2026-12-21.json`.
+- Analisi e fonti ufficiali: `docs/CASHUP-AFFILIATE-PROSPECT-PRIORITIES-2026-12-21.md`.
+- Registro generale aggiornato a 32 programmi candidati: `ecosystem/new-monetization-opportunities-120-2026-12-21.json`.
+- Test: `npm run test:affiliate-prospect-priorities`.
+- Nessuna candidatura inviata o tracking attivato.
