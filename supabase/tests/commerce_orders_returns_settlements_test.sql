@@ -77,9 +77,9 @@ update public.cashup_listings set status='published',visibility='public',
   approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
 where id=:'listing_id';
 
-select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',2) as cart_add_one \gset
-select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',1) as cart_add_two \gset
-select public.cashup_test_assert_true((:'cart_add_two'::jsonb->>'quantity')::integer=3,'Cart did not merge repeated listing additions');
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',3) as cart_add_one \gset
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',3) as cart_add_two \gset
+select public.cashup_test_assert_true((:'cart_add_two'::jsonb->>'quantity')::integer=3,'Repeated cart quantity set changed the requested quantity');
 insert into public.cashup_commerce_tax_rules(
  seller_country_code,buyer_country_code,currency,rate_basis_points,price_includes_tax,
  shipping_taxable,effective_from,legal_reference,approved_by,active
