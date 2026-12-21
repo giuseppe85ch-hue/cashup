@@ -42,7 +42,8 @@
     "public_publication_enabled": false,
     "moderation_service_live": false,
     "realtime_sync_live": false,
-    "attachment_storage_live": false
+    "attachment_storage_live": false,
+    "local_to_cloud_explicit_import_ui": true
   },
   "rls_model": {
     "owner_select": "authenticated owner only",
@@ -79,7 +80,9 @@
     "Apply the governance migration only after the base content table exists in staging and backup is confirmed.",
     "Assign moderator role only through a trusted server-side admin process using app_metadata; never accept self-assigned user_metadata.",
     "Deploy the moderation Edge Function only after JWT verification and moderator authorization tests pass.",
-    "Test revision capture, moderator approval/rejection/pause, and owner isolation in staging with separate accounts."
+    "Test revision capture, moderator approval/rejection/pause, and owner isolation in staging with separate accounts.",
+    "Deploy the local-import migration before enabling cloud import; the client reports unavailable schema without uploading any records.",
+    "Validate the explicit import flow with two test accounts and verify source_local_id uniqueness and RLS before production activation."
   ],
   "governance": {
     "migration": "supabase/migrations/20261221090000_cashup_content_governance.sql",
@@ -97,5 +100,18 @@
     },
     "live_verified": false,
     "moderator_claims_configured": false
+  },
+  "local_import": {
+    "migration": "supabase/migrations/20261221100000_cashup_local_content_import.sql",
+    "rpc": "public.cashup_import_local_module_record",
+    "direction": "browser local drafts to authenticated owner's private cloud drafts only",
+    "preview_required": true,
+    "explicit_user_confirmation_required": true,
+    "idempotency_key": "owner_user_id + module_key + source_local_id",
+    "conflict_policy": "existing cloud records are never overwritten; content differences are reported as conflicts and skipped",
+    "batch_limit": 500,
+    "local_records_retained": true,
+    "automatic_sync": false,
+    "live_verified": false
   }
 }
