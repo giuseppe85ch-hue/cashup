@@ -59,7 +59,11 @@ $("#cloudImport").addEventListener("click",async()=>{
  let imported=0,duplicates=0,conflicts=0,failed=0;
  const batch=cloudPlan.missing.slice(0,500);
  try{
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  if(sessionError||sessionData?.session?.user?.id!==cloudPlan.userId)throw Error("Account o sessione cambiati: ripeti l'analisi prima di importare.");
   for(let i=0;i<batch.length;i+=10){
+   const {data:currentSession,error:currentSessionError}=await supabase.auth.getSession();
+   if(currentSessionError||currentSession?.session?.user?.id!==cloudPlan.userId)throw Error("Sessione cambiata durante l'importazione. Interrompo il trasferimento.");
    const results=await Promise.all(batch.slice(i,i+10).map(async r=>{
     const {data,error}=await supabase.rpc("cashup_import_local_module_record",{p_module_key:r.module_key,p_source_local_id:r.id,p_record_type:r.type,p_title:r.title,p_description:r.description||""});
     return {data,error};
