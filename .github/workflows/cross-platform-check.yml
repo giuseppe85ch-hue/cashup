@@ -81,6 +81,8 @@ jobs:
         run: npm run test:publisher-revenue-dashboard
       - name: Validate Partner Sales Pipeline local prototype
         run: npm run test:partner-sales-pipeline
+      - name: Validate Creator Rights & Revenue Studio local prototype
+        run: npm run test:creator-rights-revenue
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
