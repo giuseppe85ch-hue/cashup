@@ -63,6 +63,8 @@ jobs:
         run: npm run test:frontier-expansion
       - name: Validate 300 international advertising and affiliate concepts
         run: npm run test:international-ad-affiliate-expansion
+      - name: Validate 500 additional global advertising and affiliate opportunities
+        run: npm run test:ad-affiliate-500
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
