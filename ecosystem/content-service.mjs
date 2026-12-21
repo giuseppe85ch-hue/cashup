@@ -101,3 +101,85 @@ export function createLocalContentRecord({ id, type, title, description, now = n
     updatedAt: now
   };
 }
+
+/** Create a portable backup of local workspace drafts. */
+export function createContentArchive(storage, modules, exportedAt = new Date().toISOString()) {
+  const safeModules = (Array.isArray(modules) ? modules : []).map(m => ({
+    id: String(m.id || ""), name: String(m.name || m.id || "")
+  })).filter(m => m.id);
+  return {
+    format: "cashup-content-archive",
+    version: 1,
+    exportedAt,
+    scope: "browser-local-workspaces",
+    modules: safeModules.map(module => ({
+      ...module,
+      records: readLocalContent(storage, module.id).map(record => ({
+        ...record, module_key: module.id, origin: "locale"
+      }))
+    }))
+  };
+}
+
+/** Validate imported JSON strictly against the current module catalogue. */
+export function validateContentArchive(input, modules) {
+  const allowed = new Map((Array.isArray(modules) ? modules : []).map(m => [String(m.id), String(m.name || m.id)]));
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Archivio non valido.");
+  if (input.format !== "cashup-content-archive" || input.version !== 1) throw new Error("Formato o versione archivio non supportati.");
+  if (!Array.isArray(input.modules) || input.modules.length > 200) throw new Error("Elenco moduli non valido.");
+  const seenModules = new Set(), normalized = [];
+  let total = 0;
+  for (const item of input.modules) {
+    const key = String(item?.id || "");
+    if (!allowed.has(key)) throw new Error("Archivio contiene un settore sconosciuto: " + key);
+    if (seenModules.has(key)) throw new Error("Settore duplicato nell'archivio: " + key);
+    seenModules.add(key);
+    if (!Array.isArray(item.records) || item.records.length > 10000) throw new Error("Numero di elementi non valido per " + key + ".");
+    const records = [];
+    for (const raw of item.records) {
+      const record = normalizeContentRecord(raw, key);
+      if (!record || !record.id || record.title.length > 180 || record.description.length > 5000) throw new Error("Elemento non valido nel settore " + key + ".");
+      if (record.status !== "draft" && record.status !== "pending" && record.status !== "published" && record.status !== "paused" && record.status !== "archived") throw new Error("Stato elemento non valido.");
+      record.module_key = key;
+      record.origin = "locale";
+      records.push(record);
+      total++;
+      if (total > 20000) throw new Error("Archivio troppo grande: massimo 20.000 elementi.");
+    }
+    normalized.push({ id: key, name: allowed.get(key), records });
+  }
+  return { format: input.format, version: 1, modules: normalized, totalRecords: total };
+}
+
+/** Preview a non-destructive merge: existing IDs always win. */
+export function planContentArchiveRestore(storage, archive) {
+  return archive.modules.map(module => {
+    const current = readLocalContent(storage, module.id);
+    const ids = new Set(current.map(r => r.id));
+    const additions = module.records.filter(r => !ids.has(r.id));
+    return { id: module.id, name: module.name, currentCount: current.length, incomingCount: module.records.length, additions, duplicateCount: module.records.length - additions.length };
+  });
+}
+
+/** Apply merge; on write failure, attempt to restore every previous key. */
+export function applyContentArchiveRestore(storage, plan) {
+  if (!storage || !Array.isArray(plan)) return { ok: false, error: "Archivio locale non disponibile." };
+  const snapshots = new Map();
+  try {
+    for (const item of plan) {
+      const key = "cashup_workspace_" + item.id;
+      snapshots.set(key, storage.getItem(key));
+    }
+    for (const item of plan) {
+      const current = readLocalContent(storage, item.id);
+      const merged = [...current, ...item.additions];
+      if (!writeLocalContent(storage, item.id, merged)) throw new Error("Spazio locale insufficiente nel settore " + item.id + ".");
+    }
+    return { ok: true, added: plan.reduce((n, item) => n + item.additions.length, 0), duplicates: plan.reduce((n, item) => n + item.duplicateCount, 0) };
+  } catch (error) {
+    for (const [key, value] of snapshots) {
+      try { if (value === null) storage.removeItem(key); else storage.setItem(key, value); } catch {}
+    }
+    return { ok: false, error: error.message || "Ripristino non riuscito." };
+  }
+}
