@@ -24,6 +24,9 @@ for (const id of ["cashup-arcade-expansion", "path-grid", "hang-letters", "sum-g
   assert.ok(source.includes(id), "missing UI contract: "+id);
 }
 assert.ok(page.includes('id="cashup-arcade-expansion"'), "arcade expansion is not mounted");
+assert.ok(page.includes("fetch('/games/catalog-index.json')"), "arcade browser must use the authoritative category index");
+assert.ok(page.includes("status===\'proposed_category\'"), "proposed categories must remain distinct from authored categories");
+assert.ok(page.includes("1.000</b><span>record categoria indicizzati</span>"), "category counter must describe indexed records, not approved categories");
 assert.ok(page.includes('src="/games/arcade-expansion.js"'), "arcade expansion script is not loaded");
 assert.ok(page.includes("Questi tre prototipi sono giocabili subito."), "first arcade section count must match arcade.js");
 assert.ok(page.includes("Altri cinque giochi CASHUP"), "second expansion heading must report five games");
