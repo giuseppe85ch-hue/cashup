@@ -113,6 +113,8 @@ jobs:
         run: npm run test:fiscal-admin-control-desk
       - name: Validate operations, vendors, IP and asset control desk
         run: npm run test:operations-asset-control-desk
+      - name: Validate security and continuity governance desk
+        run: npm run test:security-continuity-desk
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
