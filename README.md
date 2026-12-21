@@ -452,3 +452,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Registro generale aggiornato a 32 programmi candidati: `ecosystem/new-monetization-opportunities-120-2026-12-21.json`.
 - Test: `npm run test:affiliate-prospect-priorities`.
 - Nessuna candidatura inviata o tracking attivato.
+
+## Prospect sponsor diretti
+
+- 12 brand con canali pubblici di candidatura: `ecosystem/direct-brand-sponsorship-prospects-2026-12-21.json`.
+- Analisi, proposte e requisiti: `docs/CASHUP-DIRECT-BRAND-SPONSORSHIP-PROSPECTS-2026-12-21.md`.
+- Test: `npm run test:direct-brand-sponsorship-prospects`.
+- Sono prospect non contattati; nessuna proposta o campagna inviata.
