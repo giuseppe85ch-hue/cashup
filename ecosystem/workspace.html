@@ -20,7 +20,7 @@ const SUPABASE_URL="https://fzcricigqqpzcujrenkf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae";
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=s=>document.querySelector(s), id=new URLSearchParams(location.search).get("module");
-let moduleSpec,records=[],active="overview",editingId=null,ownerId=null,persistence="local";
+let moduleSpec,records=[],active="overview",editingId=null,ownerId=null,persistence="local",governanceReady=false;
 function storeKey(){return "cashup_workspace_"+id;}
 function getLocalStorage(){try{return window.localStorage;}catch{return null;}}
 function setStorageStatus(message){const el=$("#storageStatus");if(el)el.textContent=message;}
@@ -28,16 +28,18 @@ function loadLocalRecords(){records=readLocalContent(getLocalStorage(),id);}
 function toLocal(row){return {id:row.id,type:row.record_type,title:row.title,description:row.description||"",status:row.status,createdAt:row.created_at,updatedAt:row.updated_at};}
 async function initializePersistence(){
   const {data,error}=await supabase.auth.getSession();
-  if(error||!data?.session?.user){loadLocalRecords();setStorageStatus("Salvataggio locale: accedi a CASHUP per usare la sincronizzazione cloud.");return;}
+  if(error||!data?.session?.user){governanceReady=false;loadLocalRecords();setStorageStatus("Salvataggio locale: accedi a CASHUP per usare la sincronizzazione cloud.");return;}
   ownerId=data.session.user.id;
   const {data:rows,error:queryError}=await supabase.from("cashup_module_records").select("id,module_key,record_type,title,description,status,created_at,updated_at").eq("owner_user_id",ownerId).eq("module_key",id).order("updated_at",{ascending:false}).limit(200);
   if(queryError){
     loadLocalRecords();
-    persistence="local";
+    persistence="local";governanceReady=false;
     setStorageStatus("Salvataggio locale: archivio cloud non ancora disponibile ("+(queryError.code||"errore")+"). I dati restano su questo dispositivo.");
     return;
   }
   persistence="cloud";
+  const {error:governanceError}=await supabase.from("cashup_module_record_versions").select("id").eq("owner_user_id",ownerId).limit(1);
+  governanceReady=!governanceError;
   records=(rows||[]).map(toLocal);
   setStorageStatus("Sincronizzazione cloud attiva · account CASHUP collegato · massimo 200 elementi mostrati.");
 }
@@ -47,17 +49,18 @@ function renderOverview(){const s=moduleSpec;const brainLink=s.moduleId==="brain
 function renderWorkspace(){const s=moduleSpec;const titles=s.workspaces.map(x=>x.name);$("#workspace").innerHTML='<h2>Strumenti del modulo</h2><p class="muted">Crea e gestisci bozze private. La sincronizzazione cloud è disponibile soltanto con sessione autenticata e tabella backend attiva.</p><div class="field"><label for="recordType">Area</label><select id="recordType">'+titles.map((x,i)=>'<option value="'+esc(s.workspaces[i].id)+'">'+esc(x)+'</option>').join("")+'</select></div><div class="field"><label for="recordTitle">Titolo</label><input id="recordTitle" maxlength="180" placeholder="Inserisci un titolo"></div><div class="field"><label for="recordDesc">Descrizione e dettagli</label><textarea id="recordDesc" maxlength="5000" placeholder="Aggiungi informazioni, note o contenuti…"></textarea></div><div class="row"><button class="primary" id="saveRecord">Crea bozza</button><button id="clearForm">Svuota</button></div><div id="formMessage" class="muted" aria-live="polite"></div><h3>Azioni previste per il settore</h3><div class="tiles">'+s.integrationSlots.map(x=>'<div class="tile"><b>'+esc(x.replaceAll("-"," "))+'</b><p class="muted">Punto di collegamento predisposto; nessun servizio esterno è attivo.</p></div>').join("")+'</div>';}
 function renderRecords(){
  if(!$("#records"))return;
- $("#records").innerHTML='<div class="row" style="justify-content:space-between"><h2>I miei elementi</h2><span class="tag">'+records.length+(persistence==="cloud"?" cloud":" locali")+'</span></div><p class="muted">'+(persistence==="cloud"?"Bozze private sincronizzate con il tuo account.":"Record conservati soltanto in questo browser.")+'</p>'+(records.length?records.slice().reverse().map(r=>'<article class="record"><div class="row" style="justify-content:space-between"><b>'+esc(r.title)+'</b><span class="row"><button data-edit="'+esc(r.id)+'">Modifica</button><button data-delete="'+esc(r.id)+'">Elimina</button>'+(persistence==="cloud"?'<button data-history="'+esc(r.id)+'">Cronologia</button>':'')+(persistence==="cloud"&&r.status==="draft"?'<button data-submit-review="'+esc(r.id)+'">Invia a revisione</button>':'')+'</span></div><div class="muted">'+esc(r.type)+' · '+new Date(r.createdAt).toLocaleString()+'</div><p>'+esc(r.description)+'</p><span class="tag">'+esc(r.status)+'</span></article>').join(""):'<p class="muted">Non hai ancora creato elementi in questo workspace.</p>')+'<div id="recordHistory" class="notice hidden" aria-live="polite"></div>';
+ $("#records").innerHTML='<div class="row" style="justify-content:space-between"><h2>I miei elementi</h2><span class="tag">'+records.length+(persistence==="cloud"?" cloud":" locali")+'</span></div><p class="muted">'+(persistence==="cloud"?"Bozze private sincronizzate con il tuo account.":"Record conservati soltanto in questo browser.")+'</p>'+(records.length?records.slice().reverse().map(r=>'<article class="record"><div class="row" style="justify-content:space-between"><b>'+esc(r.title)+'</b><span class="row"><button data-edit="'+esc(r.id)+'">Modifica</button><button data-delete="'+esc(r.id)+'">Elimina</button>'+(persistence==="cloud"&&governanceReady?'<button data-history="'+esc(r.id)+'">Cronologia</button>':'')+(persistence==="cloud"&&governanceReady&&r.status==="draft"?'<button data-submit-review="'+esc(r.id)+'">Invia a revisione</button>':'')+'</span></div><div class="muted">'+esc(r.type)+' · '+new Date(r.createdAt).toLocaleString()+'</div><p>'+esc(r.description)+'</p><span class="tag">'+esc(r.status)+'</span></article>').join(""):'<p class="muted">Non hai ancora creato elementi in questo workspace.</p>')+'<div id="recordHistory" class="notice hidden" aria-live="polite"></div>';
 }
 async function submitForReview(recordId){
  const record=records.find(r=>r.id===recordId);
- if(persistence!=="cloud"||!ownerId||!record||record.status!=="draft")return;
+ if(persistence!=="cloud"||!governanceReady||!ownerId||!record||record.status!=="draft")return;
  if(!confirm("Inviare questa bozza privata alla revisione? Non sarà pubblicata automaticamente."))return;
  const {data,error}=await supabase.from("cashup_module_records").update({status:"pending",visibility:"private",updated_at:new Date().toISOString()}).eq("id",recordId).eq("owner_user_id",ownerId).eq("status","draft").select("id,status").single();
  if(error){setStorageStatus("Invio in revisione non riuscito: "+(error.message||"errore"));return;}
  record.status=data.status;renderRecords();setStorageStatus("Bozza inviata alla revisione. Resta privata finché un moderatore non decide.");
 }
 async function viewRecordHistory(recordId){
+ if(!governanceReady)return;
  const panel=$("#recordHistory");if(!panel)return;
  panel.classList.remove("hidden");panel.textContent="Caricamento cronologia…";
  const {data,error}=await supabase.from("cashup_module_record_versions").select("version_no,operation,snapshot,created_at").eq("record_id",recordId).eq("owner_user_id",ownerId).order("version_no",{ascending:false}).limit(20);
