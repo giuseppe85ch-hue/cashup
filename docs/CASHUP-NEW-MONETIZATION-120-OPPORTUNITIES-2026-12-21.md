@@ -75,3 +75,16 @@ Tutte le 120 idee sono backlog non implementato. I 10 programmi elencati sono ca
 | Fiverr | 25% del primo ordine e 10% sugli ordini successivi per 12 mesi nel piano marketplace | servizi digitali, design e creator economy |
 
 Fonti ufficiali: [Pipedrive](https://www.pipedrive.com/en/affiliate-partnership), [HubSpot](https://www.hubspot.com/partners/affiliates), [Semrush](https://www.semrush.com/lp/affiliate-program/), [Shopify Italia](https://www.shopify.com/it/affiliati), [Fiverr](https://www.fiverr.com/partnerships/affiliates). Le condizioni dipendono da approvazione, paese, prodotto e termini vigenti.
+
+
+## Altri prospect: monetizzazione publisher e SaaS ricorrente
+
+- [AgencyAnalytics](https://agencyanalytics.com/company/affiliateprogram): 15–25% recurring per i primi 12 mesi secondo la pagina ufficiale; programma per audience marketing/agenzie.
+- [RevContent](https://www.revcontent.com/publishers): monetizzazione native/web/email/app; nessun minimo traffico dichiarato ma ogni dominio è sottoposto a review; payout internazionali con soglie dichiarate.
+- [Affinity](https://www.affinity.com/publishers): prospect strategico per yield, affiliate automation e commerce/rewards; condizioni da negoziare, non è un programma a commissione pubblica fissa.
+
+Google distingue [AdSense, AdMob e Ad Manager](https://support.google.com/admob/answer/9234653?hl=en): web ad network, monetizzazione app/mediation, e gestione di inventario multicanale e vendite dirette rispettivamente. Google segnala che Ad Manager è più adatto a publisher con vendite dirette significative. Queste opzioni richiedono approvazione e non sono collegate a CASHUP.
+
+## Stato dei prospect aggiunti
+
+I candidati sono 18 in totale nel registro JSON. Nessuna domanda è stata inviata, nessun account è stato aperto e nessun SDK o tag pubblicitario è installato.
