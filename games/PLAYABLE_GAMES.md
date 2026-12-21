@@ -1,10 +1,10 @@
 # CASHUP GAMES — playable prototype register
 
-Status: 15 playable arcade prototypes are implemented in the feature branch. Five additional prototypes are mounted in the arcade expansion; this register does not count catalog concepts as games and does not declare prototypes production-ready.
+Status: 15 playable arcade prototypes are implemented and mounted in the feature branch (3 + 6 + 6). This register does not count catalog concepts as games and does not declare prototypes production-ready.
 
 | ID | Game | Implementation | Required QA before production |
 |---|---|---|---|
-| reflex | Riflessi CASHUP | 30-second target tapping | timer boundaries, touch accuracy, duplicate start prevention, accessibility |
+| reflex | Riflessi CASHUP | 30-second target tapping on a 3×3 grid | deadline enforcement, restart cleanup, single-target selection, touch accuracy, accessibility |
 | memory | Memory CASHUP | 8 symbol pairs | matching, mismatch reset, restart during pending mismatch timeout, completion exactly once |
 | math | Sfida matematica | 30-second arithmetic | reject empty/non-integer answers (including zero-result questions), negative subtraction answers, timer cleanup, restart, scoring |
 | quiz | Quiz rapido | 5 randomized questions | answer correctness, no duplicate scoring, restart |
@@ -25,7 +25,7 @@ Status: 15 playable arcade prototypes are implemented in the feature branch. Fiv
 - Scores and best scores are local prototype data; signed-in progress is synchronized to the user's own row by games/cloud-progress.js under the existing RLS model.
 - Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
 - The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
-- The five games in the second expansion use stable IDs: path-memory, secret-word, target-sum, higher-lower, number-race.
+- The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.
 - The catalog remains 20,000 concepts, not 20,000 executable builds.
 - A game may be counted as launch-ready only after production UX, accessibility, localization, device testing, save/load, security review and regression QA.
 
