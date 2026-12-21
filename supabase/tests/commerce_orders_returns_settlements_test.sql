@@ -26,6 +26,7 @@ on conflict do nothing;
 \ir ../migrations/20261220180000_cashup_financial_core_foundation.sql
 \ir ../migrations/20261221020000_cashup_shared_commerce_core.sql
 \ir ../migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql
+\ir ../migrations/20261221040000_cashup_cart_tax_shipping_quotes.sql
 
 create or replace function public.cashup_test_assert_true(p_ok boolean,p_message text)
 returns void language plpgsql as $$
@@ -75,6 +76,26 @@ update public.cashup_sellers set verification_status='verified' where id=:'selle
 update public.cashup_listings set status='published',visibility='public',
   approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
 where id=:'listing_id';
+
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',2) as cart_add_one \gset
+select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',1) as cart_add_two \gset
+select public.cashup_test_assert_true((:'cart_add_two'::jsonb->>'quantity')::integer=3,'Cart did not merge repeated listing additions');
+insert into public.cashup_commerce_tax_rules(
+ seller_country_code,buyer_country_code,currency,rate_basis_points,price_includes_tax,
+ shipping_taxable,effective_from,legal_reference,approved_by,active
+) values('IT','IT','EUR',2000,false,true,now()-interval '1 day','TEST FIXTURE ONLY - not a real tax rate',
+ '30000000-0000-4000-8000-000000000003',true);
+insert into public.cashup_commerce_shipping_rates(
+ seller_id,destination_country_code,currency,service_code,service_name,
+ base_minor,per_item_minor,handling_days,legal_reference,approved_by,active
+) values(:'seller_id','IT','EUR','TEST','Test fixture shipping',500,100,2,
+ 'TEST FIXTURE ONLY - not a carrier offer','30000000-0000-4000-8000-000000000003',true);
+select public.cashup_commerce_quote_cart('20000000-0000-4000-8000-000000000002','IT',null) as quote_result \gset
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'subtotal_minor')::bigint=7500,'Cart quote subtotal is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'shipping_minor')::bigint=800,'Cart quote shipping is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'tax_minor')::bigint=1660,'Cart quote tax is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'total_minor')::bigint=9960,'Cart quote total is wrong');
+select public.cashup_test_assert_true((:'quote_result'::jsonb->>'quote_only_no_order_or_payment')::boolean,'Cart quote must not create an order or payment');
 
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
