@@ -389,3 +389,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Versioned JSON backup/restore and duplicate-ID handling. Ownership, license and approval fields are operator declarations, not legal verification or proof of rights.
 - No contracts, copyright registration, signature, publication, payments or third-party rights transfers; legal review required before commercial use.
 - Test: `npm run test:creator-rights-revenue`.
+
+
+## CASHUP Business Operations Center
+
+- Central, read-only view over 11 existing local-first tools: Merchant, Seller, Deals, Commerce, Affiliate Operations, Sponsored Placements, Publisher Revenue, Merchant Feed, Campaign Measurement, Partner Sales Pipeline and Creator Rights.
+- Detects missing or malformed local archives, reports per-tool record counts and highlights verification gaps.
+- Provides currency-separated summaries for weighted commercial pipeline, sponsored budgets/spend, publisher net-revenue entries and manually recorded affiliate commissions; no cross-currency addition or FX assumptions.
+- Exports a JSON snapshot of the current local view. It does not write to source archives, synchronize browsers/devices, publish campaigns, verify attribution, execute payments or replace accounting/CRM.
+- Test: `npm run test:business-operations-center`.
