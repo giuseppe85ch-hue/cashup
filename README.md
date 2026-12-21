@@ -275,3 +275,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Added `supabase/functions/_shared/payment-provider.ts`, a provider-neutral interface for hosted checkout, signed webhooks, status reconciliation, refunds and seller payouts. No default provider, SDK or credentials are included.
 - Added `scripts/test-payment-provider-contract.cjs` and `npm run test:payment-provider-contract` to CI. This validates the adapter contract only; actual provider integration still requires a provider choice, sandbox credentials and end-to-end tests.
 - No payment provider, scheduler, secrets, database migration or money movement was activated by this work.
+
+
+## Founder control and long-term ownership
+
+- CASHUP's current strategic direction is long-term ownership and operation, not sale. The founder-control and no-sale policy records approval gates for sale, transfer of control, core IP assignments or exclusive licences, equity dilution, and material asset transfers.
+- Non-exclusive licensing, distribution, affiliate arrangements and commercial partnerships may be considered only with explicit approval and written protection of CASHUP IP. The policy is a project governance instruction, not a substitute for formal company documents or legal rights.
+- See `docs/CASHUP-FOUNDER-CONTROL-AND-NO-SALE-POLICY.md`.
