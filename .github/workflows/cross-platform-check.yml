@@ -73,6 +73,8 @@ jobs:
         run: npm run test:campaign-measurement-studio
       - name: Validate Affiliate Operations Hub local prototype
         run: npm run test:affiliate-operations-hub
+      - name: Validate Sponsored Placement Manager local prototype
+        run: npm run test:sponsored-placement-manager
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
