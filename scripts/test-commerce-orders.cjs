@@ -8,10 +8,10 @@ for(const table of ["cashup_commerce_orders","cashup_commerce_order_items","cash
     throw Error("Missing commerce table or RLS: "+table);
 for(const control of [
   "cashup_commerce_create_order","cashup_commerce_release_order_reservations",
-  "cashup_commerce_request_return","cashup_commerce_update_fulfilment",
+  "cashup_commerce_request_return","cashup_commerce_update_fulfilment","cashup_commerce_build_seller_settlement","paid_at",
   "cashup_financial_create_order","for update","skip locked",
   "Order item snapshots are immutable","Fulfilment history is append-only",
-  "Return case must match an eligible paid order","Refund must match the return case amount",
+  "Return case must match an eligible paid order","Total refunds cannot exceed the requested return amount",
   "Settlement item must reference an eligible paid order","Invalid commerce order state transition"
 ]) if(!sql.includes(control)) throw Error("Missing commerce database control: "+control);
 for(const control of [
