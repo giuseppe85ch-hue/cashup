@@ -231,6 +231,34 @@ jobs:
           createdb --host localhost --username postgres cashup_reward_rpc_test
           psql --host localhost --username postgres --dbname cashup_reward_rpc_test --set ON_ERROR_STOP=1 --file supabase/tests/reward_rpc_security_test.sql
 
+  shared-commerce-postgres-test:
+    name: PostgreSQL shared commerce security tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply shared commerce migration and verify RLS, funding and auctions
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_shared_commerce_test
+          psql --host localhost --username postgres --dbname cashup_shared_commerce_test --set ON_ERROR_STOP=1 --file supabase/tests/shared_commerce_core_postgres_test.sql
+
   financial-core-postgres-test:
     name: PostgreSQL financial ledger integration tests
     runs-on: ubuntu-latest
