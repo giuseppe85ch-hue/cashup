@@ -129,9 +129,7 @@ begin
     and (select count(*) from public.cashup_commerce_cart_items where cart_id=v_cart.id)>=100 then
   raise exception 'Cart line limit reached';
  end if;
- select coalesce(quantity,0) into v_qty from public.cashup_commerce_cart_items
- where cart_id=v_cart.id and listing_id=p_listing_id;
- v_qty:=coalesce(v_qty,0)+p_quantity;
+ v_qty:=p_quantity;
  if v_qty>100 or v_qty>v_listing.quantity then raise exception 'Requested quantity exceeds available stock'; end if;
  insert into public.cashup_commerce_cart_items(cart_id,listing_id,quantity)
  values(v_cart.id,p_listing_id,v_qty)
