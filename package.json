@@ -62,7 +62,8 @@
     "test:commerce-review-edge": "node scripts/test-commerce-review-edge.cjs",
     "test:commerce-orders": "node scripts/test-commerce-orders.cjs",
     "test:commerce-cart-quotes": "node scripts/test-commerce-cart-quotes.cjs",
-    "test:commerce-reservation-expiry": "node scripts/test-commerce-reservation-expiry.cjs"
+    "test:commerce-reservation-expiry": "node scripts/test-commerce-reservation-expiry.cjs",
+    "test:payment-provider-contract": "node scripts/test-payment-provider-contract.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
