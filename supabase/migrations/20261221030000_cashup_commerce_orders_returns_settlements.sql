@@ -80,6 +80,8 @@ create table if not exists public.cashup_commerce_return_cases (
   currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
   status text not null default 'requested'
     check (status in ('requested','under_review','approved','rejected','item_received','refund_pending','refunded','closed','disputed')),
+  reviewed_by uuid references auth.users(id) on delete set null,
+  reviewed_at timestamptz,
   resolution_note text not null default '' check (char_length(resolution_note)<=2000),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -96,6 +98,7 @@ create table if not exists public.cashup_commerce_refunds (
   currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
   provider text,
   provider_refund_id text,
+  requested_by uuid references auth.users(id) on delete set null,
   status text not null default 'requested'
     check (status in ('requested','approved','processing','succeeded','failed','cancelled')),
   idempotency_key text not null unique check (char_length(idempotency_key) between 8 and 200),
@@ -688,7 +691,7 @@ grant execute on function public.cashup_commerce_build_seller_settlement(uuid,ti
 
 -- Atomic finance-authorized refund request record; does not contact a payment provider.
 create or replace function public.cashup_commerce_request_refund(
-  p_return_case_id uuid,p_amount_minor bigint,p_idempotency_key text
+  p_return_case_id uuid,p_amount_minor bigint,p_idempotency_key text,p_requested_by uuid
 ) returns jsonb
 language plpgsql security definer
 set search_path=pg_catalog,public,auth,pg_temp
@@ -700,13 +703,16 @@ declare
   v_refund public.cashup_commerce_refunds%rowtype;
 begin
   if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
-  if p_return_case_id is null or p_amount_minor is null or p_amount_minor<=0
+  if p_return_case_id is null or p_amount_minor is null or p_amount_minor<=0 or p_requested_by is null
      or p_idempotency_key is null or char_length(p_idempotency_key) not between 8 and 200 then
     raise exception 'Invalid refund request';
   end if;
   select * into v_return from public.cashup_commerce_return_cases
     where id=p_return_case_id for update;
   if not found then raise exception 'Return case not found'; end if;
+  if p_requested_by in (v_return.buyer_user_id,v_return.seller_user_id) then
+    raise exception 'Buyer or seller cannot request their own refund';
+  end if;
   select * into v_existing from public.cashup_commerce_refunds
     where idempotency_key=p_idempotency_key for update;
   if found then
@@ -727,9 +733,9 @@ begin
   if not found then raise exception 'Financial order not found'; end if;
 
   insert into public.cashup_commerce_refunds(
-    return_case_id,financial_order_id,amount_minor,currency,idempotency_key,status
+    return_case_id,financial_order_id,amount_minor,currency,idempotency_key,requested_by,status
   ) values(
-    p_return_case_id,v_financial_order_id,p_amount_minor,v_return.currency,p_idempotency_key,'requested'
+    p_return_case_id,v_financial_order_id,p_amount_minor,v_return.currency,p_idempotency_key,p_requested_by,'requested'
   ) returning * into v_refund;
   update public.cashup_commerce_return_cases set status='refund_pending'
     where id=p_return_case_id and status=v_return.status;
@@ -737,5 +743,5 @@ begin
     'provider_refund_not_sent',true);
 end;
 $$;
-revoke all on function public.cashup_commerce_request_refund(uuid,bigint,text) from public,anon,authenticated;
-grant execute on function public.cashup_commerce_request_refund(uuid,bigint,text) to service_role;
+revoke all on function public.cashup_commerce_request_refund(uuid,bigint,text,uuid) from public,anon,authenticated;
+grant execute on function public.cashup_commerce_request_refund(uuid,bigint,text,uuid) to service_role;
