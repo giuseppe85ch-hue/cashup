@@ -449,6 +449,47 @@
         "Partner funding reconciliation evidence",
         "Edge Function deployment and authenticated end-to-end tests"
       ]
+    },
+    "commerceOrdersFoundation": {
+      "status": "source-added-not-deployed",
+      "migration": "supabase/migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql",
+      "integrationTest": "supabase/tests/commerce_orders_returns_settlements_test.sql",
+      "edgeFunction": "supabase/functions/cashup-commerce-orders/index.ts",
+      "tables": [
+        "cashup_commerce_orders",
+        "cashup_commerce_order_items",
+        "cashup_commerce_fulfilments",
+        "cashup_commerce_fulfilment_events",
+        "cashup_commerce_return_cases",
+        "cashup_commerce_refunds",
+        "cashup_seller_settlements",
+        "cashup_seller_settlement_items"
+      ],
+      "serverOperations": [
+        "Idempotent single-listing order creation",
+        "Atomic 15-minute stock reservation",
+        "Buyer cancellation of unpaid reservation",
+        "Return request validation against buyer, order, currency and amount",
+        "Seller fulfilment state updates with append-only event history",
+        "Seller settlement records and immutable order allocations"
+      ],
+      "safeguards": [
+        "RLS on every new table",
+        "No client write grants",
+        "Server-derived buyer and seller identity",
+        "Immutable order item snapshots",
+        "Expired stock reservations released once",
+        "Refund cannot exceed return request amount",
+        "Settlement order allocation must match seller and currency"
+      ],
+      "limitations": [
+        "Single seller and single listing per order; no cart checkout",
+        "No tax, shipping, customs, FX or discount calculation",
+        "No scheduled reservation expiry job",
+        "No payment provider, signed webhook, chargeback or actual refund",
+        "No seller payout provider or money movement",
+        "No production migration or Edge Function deployment"
+      ]
     }
   }
 }
