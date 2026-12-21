@@ -14,7 +14,7 @@ Status: 15 playable arcade prototypes are implemented and mounted in the feature
 | rps | Carta, forbice, sasso | 5 rounds against random CPU | all nine outcomes, terminal state, reset |
 | tic | Tris contro CASHUP | 3x3 player vs random CPU | all win lines, draw, no double moves, restart |
 | colors | Occhio ai colori | 10 color identification rounds | correct option uniqueness, scoring, completion |
-| path-memory | Percorso lampo | repeat a growing path on a 3×3 grid | sequence playback, stale timer cancellation, wrong-cell terminal state, restart |
+| path-memory | Percorso lampo | repeat a growing path on a 3×3 grid | sequence playback, stale flash and delayed-transition cancellation on restart, wrong-cell terminal state, restart |
 | secret-word | La parola segreta | letter-by-letter word guessing | repeated letters, win/loss, keyboard accessibility, terminal state |
 | target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, terminal state |
 | higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
