@@ -373,7 +373,7 @@ grant select (id,seller_id,listing_id,offer_type,title,description,discount_basi
   on public.cashup_deals to anon,authenticated;
 grant select (id,listing_id,seller_id,starts_at,ends_at,opening_price_minor,reserve_price_minor,minimum_increment_minor,buy_now_price_minor,currency,status,created_at,updated_at)
   on public.cashup_auctions to anon,authenticated;
-grant select,insert,update on public.cashup_sellers,public.cashup_listings,public.cashup_deals,public.cashup_auctions to authenticated;
+grant insert,update on public.cashup_sellers,public.cashup_listings,public.cashup_deals,public.cashup_auctions to authenticated;
 grant select (id,auction_id,amount_minor,created_at)
   on public.cashup_auction_bids to authenticated;
 grant all on public.cashup_sellers,public.cashup_listings,public.cashup_deals,
