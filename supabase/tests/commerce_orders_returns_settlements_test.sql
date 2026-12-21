@@ -27,7 +27,37 @@ on conflict do nothing;
 \ir ../migrations/20261221020000_cashup_shared_commerce_core.sql
 \ir ../migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql
 
--- Create seller and listing through the ordinary authenticated owner context.
+create or replace function pg_temp.assert_true(p_ok boolean,p_message text)
+returns void language plpgsql as $$
+begin if not coalesce(p_ok,false) then raise exception '%',p_message; end if; end;
+$$;
+create or replace function pg_temp.expect_idempotency_mismatch(p_listing uuid)
+returns void language plpgsql as $$
+begin
+  begin
+    perform public.cashup_commerce_create_order(
+      '20000000-0000-4000-8000-000000000002',p_listing,3,'order-test-key-0001'
+    );
+    raise exception 'Expected idempotency mismatch rejection';
+  exception when others then
+    if sqlerrm='Expected idempotency mismatch rejection' then raise; end if;
+  end;
+end;
+$$;
+create or replace function pg_temp.expect_refund_overflow(p_return uuid,p_financial uuid)
+returns void language plpgsql as $$
+begin
+  begin
+    insert into public.cashup_commerce_refunds(
+      return_case_id,financial_order_id,amount_minor,currency,idempotency_key
+    ) values(p_return,p_financial,2600,'EUR','refund-test-key-0002');
+    raise exception 'Expected refund amount rejection';
+  exception when others then
+    if sqlerrm='Expected refund amount rejection' then raise; end if;
+  end;
+end;
+$$;
+
 set role authenticated;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
 insert into public.cashup_sellers(owner_user_id,display_name,country_code,business_type)
@@ -36,7 +66,6 @@ insert into public.cashup_listings(seller_id,owner_user_id,title,category_id,cur
 values(:'seller_id',auth.uid(),'Order Test Product','home.tools','EUR',2500,10) returning id as listing_id \gset
 reset role;
 
--- The server verifies the seller and publishes the test listing.
 set role service_role;
 select set_config('request.jwt.claim.role','service_role',false);
 update public.cashup_sellers set verification_status='verified' where id=:'seller_id';
@@ -44,41 +73,19 @@ update public.cashup_listings set status='published',visibility='public',
   approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
 where id=:'listing_id';
 
--- Create an order and reserve stock atomically.
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
 ) as order_result \gset
 select (:'order_result'::jsonb->>'order_id') as order_id \gset
-do $$ begin
-  if (select quantity from public.cashup_listings where id=:'listing_id')<>8 then
-    raise exception 'Order creation did not reserve inventory';
-  end if;
-end $$;
--- Idempotent replay returns the same order and does not reserve stock twice.
+select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Order creation did not reserve inventory');
+
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
 ) as replay_result \gset
-do $$ begin
-  if (:'replay_result'::jsonb->>'idempotent_replay')::boolean is not true then
-    raise exception 'Idempotent replay was not identified';
-  end if;
-  if (select quantity from public.cashup_listings where id=:'listing_id')<>8 then
-    raise exception 'Idempotent replay changed stock';
-  end if;
-end $$;
--- Same key with different content must fail.
-do $$ begin
-  begin
-    perform public.cashup_commerce_create_order(
-      '20000000-0000-4000-8000-000000000002',:'listing_id',3,'order-test-key-0001'
-    );
-    raise exception 'Expected idempotency mismatch rejection';
-  exception when others then
-    if sqlerrm='Expected idempotency mismatch rejection' then raise; end if;
-  end;
-end $$;
+select pg_temp.assert_true((:'replay_result'::jsonb->>'idempotent_replay')::boolean,'Idempotent replay was not identified');
+select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Idempotent replay changed stock');
+select pg_temp.expect_idempotency_mismatch(:'listing_id'::uuid);
 
--- Confirm payment state in the isolated database to test downstream fulfilment/refund records.
 update public.cashup_financial_orders f set status='paid'
 from public.cashup_commerce_orders o where o.financial_order_id=f.id and o.id=:'order_id';
 update public.cashup_commerce_orders set status='paid' where id=:'order_id';
@@ -99,18 +106,7 @@ insert into public.cashup_commerce_refunds(
  return_case_id,financial_order_id,amount_minor,currency,idempotency_key
 ) select :'return_id',financial_order_id,2000,'EUR','refund-test-key-0001'
   from public.cashup_commerce_orders where id=:'order_id';
--- Refund amount greater than the approved return request must fail.
-do $$ begin
-  begin
-    insert into public.cashup_commerce_refunds(
-      return_case_id,financial_order_id,amount_minor,currency,idempotency_key
-    ) select :'return_id',financial_order_id,2600,'EUR','refund-test-key-0002'
-      from public.cashup_commerce_orders where id=:'order_id';
-    raise exception 'Expected refund amount rejection';
-  exception when others then
-    if sqlerrm='Expected refund amount rejection' then raise; end if;
-  end;
-end $$;
+select pg_temp.expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
 
 insert into public.cashup_seller_settlements(
  seller_id,seller_user_id,currency,period_start,period_end,gross_minor,commission_minor,processing_fee_minor
@@ -127,13 +123,8 @@ where id=:'settlement_id';
 update public.cashup_seller_settlements set status='payable' where id=:'settlement_id';
 update public.cashup_seller_settlements set status='paid',paid_at=now(),payout_reference='SIMULATED-ONLY'
 where id=:'settlement_id';
-do $$ begin
-  if (select net_minor from public.cashup_seller_settlements where id=:'settlement_id')<>2200 then
-    raise exception 'Seller net settlement calculation is incorrect';
-  end if;
-end $$;
+select pg_temp.assert_true((select net_minor=2200 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
 
--- A second unpaid order expires and releases its stock exactly once.
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',1,'order-test-key-0002'
 ) as expiring_result \gset
@@ -142,25 +133,11 @@ update public.cashup_commerce_orders set reservation_expires_at=now()-interval '
 where id=:'expiring_order_id';
 select public.cashup_commerce_release_order_reservations(null);
 select public.cashup_commerce_release_order_reservations(null);
-do $$ begin
-  if (select status from public.cashup_commerce_orders where id=:'expiring_order_id')<>'cancelled' then
-    raise exception 'Expired order was not cancelled';
-  end if;
-  if (select quantity from public.cashup_listings where id=:'listing_id')<>8 then
-    raise exception 'Expired order stock was not restored exactly once';
-  end if;
-end $$;
+select pg_temp.assert_true((select status='cancelled' from public.cashup_commerce_orders where id=:'expiring_order_id'),'Expired order was not cancelled');
+select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Expired order stock was not restored exactly once');
 
--- Authenticated users can read only their own order rows and cannot mutate commerce/settlement state.
 reset role;
 set role authenticated;
 select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
-do $$ begin
-  if not has_table_privilege(current_user,'public.cashup_commerce_orders','INSERT') then
-    -- The expected result is false; this branch is a test failure only if the privilege exists.
-    null;
-  else
-    raise exception 'Authenticated buyer unexpectedly has order INSERT privilege';
-  end if;
-end $$;
+select pg_temp.assert_true(not has_table_privilege(current_user,'public.cashup_commerce_orders','INSERT'),'Authenticated buyer unexpectedly has order INSERT privilege');
 reset role;
