@@ -425,3 +425,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Explicitly separates local prototype data from the future authenticated cloud workspace; defines staging, backup, RLS, isolation and explicit-approval gates.
 - No synchronization, provider, publication, payments or external access is activated by this design contract.
 - Test: `npm run test:business-operations-contract`.
+
+
+## Nuove opportunità globali di monetizzazione
+
+- Catalogo: `ecosystem/new-monetization-opportunities-120-2026-12-21.json` — 120 idee in 12 verticali.
+- Analisi e fonti: `docs/CASHUP-NEW-MONETIZATION-120-OPPORTUNITIES-2026-12-21.md`.
+- Test: `npm run test:new-monetization-opportunities`.
+- Tutte le idee sono backlog; i programmi affiliate sono candidati non richiesti e nessuna integrazione o campagna è attiva.
