@@ -128,7 +128,4 @@ select pg_temp.assert_true((select status='cancelled' from public.cashup_commerc
 select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Expired order stock was not restored exactly once');
 
 reset role;
-set role authenticated;
-select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
-select pg_temp.assert_true(not has_table_privilege(current_user,'public.cashup_commerce_orders','INSERT'),'Authenticated buyer unexpectedly has order INSERT privilege');
-reset role;
+select pg_temp.assert_true(not has_table_privilege('authenticated','public.cashup_commerce_orders','INSERT'),'Authenticated buyer unexpectedly has order INSERT privilege');
