@@ -30,6 +30,7 @@ for (const id of ["cashup-arcade-expansion", "reflex-grid", "reflex-status", "re
   assert.ok(source.includes(id), "missing UI contract: "+id);
 }
 assert.ok(page.includes('id="cashup-arcade-expansion"'), "arcade expansion is not mounted");
+assert.ok(!page.includes('id="target"') && !page.includes('id="start"'), "standalone duplicate Reflex game must not be mounted; Reflex exists in the six-game expansion only");
 assert.ok(page.includes("fetch('/games/catalog-index.json')"), "arcade browser must use the authoritative category index");
 assert.ok(page.includes("status===\'proposed_category\'"), "proposed categories must remain distinct from authored categories");
 assert.ok(page.includes("1.000</b><span>record categoria indicizzati</span>"), "category counter must describe indexed records, not approved categories");
