@@ -144,6 +144,18 @@ do $$ begin
   if has_column_privilege('anon','public.cashup_auctions','owner_user_id','SELECT') then
     raise exception 'Anonymous users can read auction owner UUIDs';
   end if;
+  if has_column_privilege('authenticated','public.cashup_sellers','owner_user_id','SELECT') then
+    raise exception 'Authenticated users can read seller owner UUIDs';
+  end if;
+  if has_column_privilege('authenticated','public.cashup_listings','owner_user_id','SELECT') then
+    raise exception 'Authenticated users can read listing owner UUIDs';
+  end if;
+  if has_column_privilege('authenticated','public.cashup_deals','owner_user_id','SELECT') then
+    raise exception 'Authenticated users can read deal owner UUIDs';
+  end if;
+  if has_column_privilege('authenticated','public.cashup_auctions','owner_user_id','SELECT') then
+    raise exception 'Authenticated users can read auction owner UUIDs';
+  end if;
   if has_column_privilege('authenticated','public.cashup_auction_bids','idempotency_key','SELECT') then
     raise exception 'Authenticated users can read private bid idempotency keys';
   end if;
