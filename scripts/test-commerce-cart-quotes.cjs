@@ -15,7 +15,7 @@ for(const control of ["cashup_commerce_cart_add","cashup_commerce_cart_remove","
 if(!/grant select on public\.cashup_commerce_carts[\s\S]*?to authenticated/.test(sql))
  throw Error("Authenticated users must have read-only access to their own carts");
 for(const control of ['auth.auth.getUser(bearer[1])','cashup_commerce_cart_add','cashup_commerce_cart_remove',
- 'cashup_commerce_quote_cart','destination_country','new TextEncoder().encode(raw).byteLength>4096','allowedOrigins'])
+ 'cashup_commerce_quote_cart','destination_country','new TextEncoder().encode(raw).byteLength>4096','const origins'])
  if(!fn.includes(control))throw Error("Missing cart Edge Function control: "+control);
 if(fn.includes("user_metadata")||fn.includes("STRIPE_SECRET")||fn.includes("PAYPAL_SECRET"))
  throw Error("Cart endpoint must not trust editable metadata or imply live payment provider");
