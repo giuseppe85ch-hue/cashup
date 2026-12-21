@@ -27,6 +27,13 @@ const merged=mergeContentRecords(
 );
 assert.equal(merged.length,2);
 assert.equal(merged.find(x=>x.id==="same").title,"Cloud");
+const importedMerge=mergeContentRecords(
+ [{id:"cloud-uuid",source_local_id:"local-1",module_key:"market",title:"Cloud imported",updated_at:"2026-12-22"}],
+ collectLocalContent(storage,modules)
+);
+assert.equal(importedMerge.length,1,"imported cloud draft should replace local duplicate in global search");
+assert.equal(importedMerge[0].id,"cloud-uuid");
+assert.equal(importedMerge[0].origin,"cloud");
 assert.throws(()=>createLocalContentRecord({title:""}),/Titolo obbligatorio/);
 assert.throws(()=>createLocalContentRecord({title:"ok",description:"x".repeat(5001)}),/Descrizione troppo lunga/);
 const brokenStorage={getItem(){throw Error("blocked")},setItem(){throw Error("quota")}};
