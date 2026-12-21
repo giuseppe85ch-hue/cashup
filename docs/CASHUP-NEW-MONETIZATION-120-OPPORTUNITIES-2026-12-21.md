@@ -88,3 +88,8 @@ Google distingue [AdSense, AdMob e Ad Manager](https://support.google.com/admob/
 ## Stato dei prospect aggiunti
 
 I candidati sono 18 in totale nel registro JSON. Nessuna domanda è stata inviata, nessun account è stato aperto e nessun SDK o tag pubblicitario è installato.
+
+
+## Nuova ondata: 14 programmi affiliate aggiuntivi
+
+Il registro generale JSON contiene ora 32 candidati. I 14 aggiunti sono Usercentrics, Osano, ManageEngine, EcoFlow Europe, Teachable, Didomi, Bitdefender, Zendure, Growatt, ScottishPower, Edureka, Kaspersky, Concord e Cytrio. I termini pubblici, il fit per CASHUP e le fonti ufficiali sono raccolti in `docs/CASHUP-AFFILIATE-PROSPECT-PRIORITIES-2026-12-21.md`. Stato di tutti: candidate-not-applied; nessuna domanda o integrazione è stata attivata.
