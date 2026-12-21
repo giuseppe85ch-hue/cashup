@@ -3,6 +3,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const families = JSON.parse(fs.readFileSync(path.join(root, "games/families.json"), "utf8"));
 const policy = JSON.parse(fs.readFileSync(path.join(root, "games/catalog-policy.json"), "utf8"));
+const catalogIndex = JSON.parse(fs.readFileSync(path.join(root, "games/catalog-index.json"), "utf8"));
 const ids = families.families.map((x) => x.id);
 const required = ["board-games","cards","dice-games","bocce","hunting","animal-training","arcade-cabinet"];
 const categories = new Set(families.families.map((x) => x.category));
@@ -12,6 +13,10 @@ if (families.count !== families.families.length) failures.push("family count mis
 if (families.count !== 345) failures.push("taxonomy must contain 345 game families");
 if (categories.size !== 100) failures.push("taxonomy must contain 100 unique categories");
 if (policy.taxonomy.currentCategoryCount !== categories.size) failures.push("taxonomy category count mismatch");
+const categoryStatusCounts = catalogIndex.categories.reduce((counts, item) => { counts[item.status] = (counts[item.status] || 0) + 1; return counts; }, {});
+if (catalogIndex.categories.length !== 1000 || new Set(catalogIndex.categories.map((x) => x.category_id)).size !== 1000) failures.push("discovery index must contain 1000 unique category records");
+if (categoryStatusCounts.existing_category !== 100 || categoryStatusCounts.planned_category !== 500 || categoryStatusCounts.proposed_category !== 400) failures.push("discovery category status counts must be 100 authored, 500 planned and 400 proposed");
+if (policy.taxonomy.catalogDiscovery?.indexedCategoryRecords !== 1000 || policy.taxonomy.catalogDiscovery?.approvedExpansionPlanCategories !== 600 || policy.taxonomy.catalogDiscovery?.additionalProposedCategories !== 400) failures.push("catalogue discovery taxonomy policy does not match the index");
 if (new Set(ids).size !== ids.length) failures.push("duplicate family IDs");
 for (const category of required) if (!categories.has(category)) failures.push("missing category: " + category);
 for (const id of ["chess-variants","international-checkers","backgammon-suite","go-strategy","shogi-arena","xiangqi-palace","briscola-italiana","scopa-italiana","tressette-table","dice-yacht","bocce-volo","petanque-world","hunting-waterfowl","hunting-upland-birds","hunting-big-game","hunting-small-game","hunting-wild-boar","hunting-dog-pointers","hunting-dog-retrievers","search-rescue-dogs","horse-training-academy","falconry-and-raptors","water-polo-arena","open-water-swimming","sea-swimming-crossings","ocean-kayak-racing","canoe-sprint","canoe-slalom","rowing-regatta","dragon-boat-racing","surfing-world-tour","powerboat-circuit","jet-ski-racing","wakeboard-park","underwater-hockey","lifesaving-sport","equestrian-palio-siena","horse-racing-gallop","horse-racing-trot","horse-racing-sulky","equestrian-polo","equestrian-show-jumping","equestrian-dressage","equestrian-eventing","equestrian-carriage-driving","target-sport-clay-pigeon","target-sport-sporting-clays","archery-olympic-target","archery-field-course","archery-3d-course"]) {
@@ -38,4 +43,4 @@ if (failures.length) {
   console.error(failures.join("\\n"));
   process.exit(1);
 }
-console.log(JSON.stringify({families: families.count, categories: categories.size, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainLaunchReadyGames: policy.mainCatalog.launchReadyGames, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameLaunchReadyTarget: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGames: policy.miniGames.currentPlayableCount, miniGamesSeparate: true, result: "PASS"}, null, 2));
+console.log(JSON.stringify({families: families.count, familyTaxonomyCategories: categories.size, discoveryCategoryRecords: catalogIndex.categories.length, discoveryCategoryStatusCounts: categoryStatusCounts, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainLaunchReadyGames: policy.mainCatalog.launchReadyGames, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameLaunchReadyTarget: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGames: policy.miniGames.currentPlayableCount, miniGamesSeparate: true, result: "PASS"}, null, 2));
