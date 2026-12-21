@@ -31,7 +31,7 @@ async function initialize(){
    if(!publicError){const ownIds=new Set(cloudRows.map(r=>r.id));cloudRows.push(...(publicData||[]).filter(r=>!ownIds.has(r.id)).map(r=>({...r,description:String(r.description||""),module_name:modules.find(m=>m.id===r.module_key)?.name||r.module_key,origin:"public"})));publicReady=true;}
   }
   if(publicReady)sourceMessage+=" Contenuti pubblici approvati visibili (massimo 500), se la governance è attiva.";
- }else sourceMessage="Accesso non effettuato: ricerca limitata agli archivi locali di questo dispositivo.";
+ }else sourceMessage="Accedi per cercare anche i contenuti pubblici approvati; per ora puoi consultare gli archivi locali di questo dispositivo.";
  $("#status").textContent=sourceMessage;render();
 }
 function render(){
