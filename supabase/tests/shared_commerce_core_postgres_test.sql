@@ -132,6 +132,18 @@ do $$ begin
   if not has_table_privilege('service_role','public.cashup_partner_funding','INSERT') then
     raise exception 'Service role cannot insert partner funding';
   end if;
+  delete from auth.users where id='20000000-0000-4000-8000-000000000002';
+  if exists(select 1 from public.cashup_auction_bids where bidder_user_id='20000000-0000-4000-8000-000000000002') then
+    raise exception 'Deleted bidder UUID was not anonymized';
+  end if;
+  if exists(select 1 from public.cashup_partner_funding where partner_user_id='20000000-0000-4000-8000-000000000002') then
+    raise exception 'Deleted partner UUID was not anonymized';
+  end if;
+  delete from auth.users where id='10000000-0000-4000-8000-000000000001';
+  if not exists(select 1 from public.cashup_partner_funding
+    where seller_id is null and deal_id is null and partner_user_id is null and funding_status='funded') then
+    raise exception 'Partner funding evidence was not preserved after account deletion';
+  end if;
   if has_column_privilege('anon','public.cashup_sellers','owner_user_id','SELECT') then
     raise exception 'Anonymous users can read seller owner UUIDs';
   end if;
@@ -156,7 +168,13 @@ do $$ begin
   if has_column_privilege('authenticated','public.cashup_auctions','owner_user_id','SELECT') then
     raise exception 'Authenticated users can read auction owner UUIDs';
   end if;
+  if has_column_privilege('authenticated','public.cashup_auction_bids','bidder_user_id','SELECT') then
+    raise exception 'Authenticated users can read bidder account UUIDs';
+  end if;
   if has_column_privilege('authenticated','public.cashup_auction_bids','idempotency_key','SELECT') then
     raise exception 'Authenticated users can read private bid idempotency keys';
+  end if;
+  if not has_column_privilege('authenticated','public.cashup_auction_bids','amount_minor','SELECT') then
+    raise exception 'Authenticated users cannot read visible bid amounts';
   end if;
 end $$;
