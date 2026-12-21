@@ -14,7 +14,7 @@ import { escapeContentHtml as esc, collectLocalContent, mergeContentRecords } fr
 const SUPABASE_URL="https://fzcricigqqpzcujrenkf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae";
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let modules=[],cloudRows=[],cloudReady=false,sourceMessage="",activeUser=null;
+let modules=[],cloudRows=[],cloudReady=false,sourceMessage="",activeUser=null,publicReady=false;
 function getLocalStorage(){try{return window.localStorage;}catch{return null;}}
 function localRows(){return collectLocalContent(getLocalStorage(),modules);}
 async function initialize(){
@@ -24,8 +24,13 @@ async function initialize(){
  activeUser=session.data?.session?.user||null;
  if(activeUser){
   const {data,error}=await supabase.from("cashup_module_records").select("id,module_key,source_local_id,record_type,title,description,status,updated_at").eq("owner_user_id",activeUser.id).order("updated_at",{ascending:false}).limit(1000);
-  if(!error){cloudRows=(data||[]).map(r=>({...r,description:String(r.description||""),module_name:modules.find(m=>m.id===r.module_key)?.name||r.module_key,origin:"cloud"}));cloudReady=true;sourceMessage="Archivio cloud personale collegato. I risultati mostrano solo record del tuo account (massimo 1.000 record caricati).";}
+  if(!error){cloudRows=(data||[]).map(r=>({...r,description:String(r.description||""),module_name:modules.find(m=>m.id===r.module_key)?.name||r.module_key,origin:"cloud"}));cloudReady=true;sourceMessage="Archivio personale collegato (massimo 1.000 record).";}
   else sourceMessage="Archivio cloud non disponibile ("+String(error.code||"errore")+"). Ricerca limitata agli archivi locali di questo dispositivo.";
+  if(!error){
+   const {data:publicData,error:publicError}=await supabase.from("cashup_module_records").select("id,module_key,source_local_id,record_type,title,description,status,updated_at").eq("status","published").eq("visibility","public").order("updated_at",{ascending:false}).limit(500);
+   if(!publicError){const ownIds=new Set(cloudRows.map(r=>r.id));cloudRows.push(...(publicData||[]).filter(r=>!ownIds.has(r.id)).map(r=>({...r,description:String(r.description||""),module_name:modules.find(m=>m.id===r.module_key)?.name||r.module_key,origin:"public"})));publicReady=true;}
+  }
+  if(publicReady)sourceMessage+=" Contenuti pubblici approvati visibili (massimo 500), se la governance è attiva.";
  }else sourceMessage="Accesso non effettuato: ricerca limitata agli archivi locali di questo dispositivo.";
  $("#status").textContent=sourceMessage;render();
 }
@@ -36,7 +41,7 @@ function render(){
  const matching=rows.sort((a,b)=>String(b.updated_at||b.updatedAt||"").localeCompare(String(a.updated_at||a.updatedAt||"")));
  const found=matching.slice(0,100);
  $("#count").textContent=found.length+(matching.length>100?" · primi 100":"");
- $("#results").innerHTML=found.length?found.map(r=>'<article class="result"><div><span class="tag">'+esc(r.module_name)+'</span><span class="tag">'+esc(r.status)+'</span><span class="tag">'+(r.origin==="cloud"?"cloud":"locale")+'</span></div><h3>'+esc(r.title)+'</h3><p class="muted">'+esc(r.description.slice(0,500))+'</p><a href="/ecosystem/workspace.html?module='+encodeURIComponent(r.module_key)+'">Apri workspace →</a></article>').join(""):"Nessun risultato corrispondente.";
+ $("#results").innerHTML=found.length?found.map(r=>'<article class="result"><div><span class="tag">'+esc(r.module_name)+'</span><span class="tag">'+esc(r.status)+'</span><span class="tag">'+(r.origin==="public"?"pubblico":r.origin==="cloud"?"cloud":"locale")+'</span></div><h3>'+esc(r.title)+'</h3><p class="muted">'+esc(r.description.slice(0,500))+'</p><a href="/ecosystem/workspace.html?module='+encodeURIComponent(r.module_key)+'">Apri workspace →</a></article>').join(""):"Nessun risultato corrispondente.";
 }
 $("#query").addEventListener("input",render);$("#scope").addEventListener("change",render);
 initialize().catch(e=>{$("#status").textContent="Ricerca non inizializzata: "+e.message;});
