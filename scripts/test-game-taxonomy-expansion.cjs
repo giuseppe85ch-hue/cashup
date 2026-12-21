@@ -12,6 +12,8 @@ assert.equal(historicalPlan.target_concepts, null, "historical 2M target must no
 assert.equal(historicalPlan.launch_target_complete_games, null, "historical 1,000-game launch target must not remain active");
 assert.equal(historicalPlan.categories.length, 600, "historical plan must retain its 600 records");
 assert.equal(index.target_concepts, null, "obsolete fixed 2M concept target must be retired");
+assert.equal(index.launch_target_complete_games, 20000000);
+assert.equal(index.indexed_category_records, 1000);
 assert.equal(index.targets.totalIndexedCategoryRecords, 1000);
 assert.equal(index.targets.totalApprovedPlanCategories, 600);
 assert.equal(index.targets.additionalProposedCategories, 400);
