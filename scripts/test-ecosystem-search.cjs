@@ -8,7 +8,7 @@ const end=page.indexOf("</script>",start);
 assert.ok(start>=0&&end>start,"global search module script must exist");
 const moduleSource=page.slice(start+'<script type="module">'.length,end).split("\n").slice(3).join("\n");
 new Function(moduleSource);
-for(const token of ['collectLocalContent(getLocalStorage(),modules)','mergeContentRecords(cloudRows,localRows())','cashup_module_records','eq("owner_user_id",activeUser.id)','limit(1000)','origin:"cloud"'])assert.ok(page.includes(token),"missing search behavior: "+token);
+for(const token of ['collectLocalContent(getLocalStorage(),modules)','mergeContentRecords(cloudRows,localRows())','cashup_module_records','eq("owner_user_id",activeUser.id)','eq("status","published")','eq("visibility","public")','origin:"public"','limit(1000)','origin:"cloud"'])assert.ok(page.includes(token),"missing search behavior: "+token);
 assert.ok(page.includes("initialize().catch"),"search initialization errors must be shown");
 assert.ok(page.includes("function getLocalStorage(){try{return window.localStorage;}catch{return null;}}"),"search must tolerate blocked localStorage access");
 assert.ok(page.includes("encodeURIComponent(r.module_key)"),"workspace destination must be encoded");
