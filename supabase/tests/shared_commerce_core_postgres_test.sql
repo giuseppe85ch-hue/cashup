@@ -106,7 +106,7 @@ do $$ begin
     if position('Seller cannot bid on own auction' in sqlerrm)=0 then raise; end if;
   end;
 end $$;
-do $ begin
+do $$ begin
   begin
     insert into public.cashup_auction_bids(auction_id,bidder_user_id,amount_minor,idempotency_key)
     values(current_setting('test.auction_id')::uuid,'20000000-0000-4000-8000-000000000002',1050,'test-bid-key-0003');
@@ -115,8 +115,8 @@ do $ begin
     if sqlerrm='Bid below minimum increment was accepted' then raise; end if;
     if position('minimum increment' in sqlerrm)=0 then raise; end if;
   end;
-end $;
-do $ begin
+end $$;
+do $$ begin
   begin
     update public.cashup_auction_bids set amount_minor=1400
     where auction_id=current_setting('test.auction_id')::uuid;
@@ -133,7 +133,7 @@ do $ begin
     if sqlerrm='Direct bid deletion was accepted' then raise; end if;
     if position('Auction bids are immutable' in sqlerrm)=0 then raise; end if;
   end;
-end $;
+end $$;
 
 -- Public reads expose only approved records; client roles cannot create funding or bids.
 reset role;
