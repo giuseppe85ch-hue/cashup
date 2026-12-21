@@ -6116,7 +6116,9 @@
   "currently_playable_prototypes": 15,
   "category_target_distribution": "Category IDs 001–200: 3,334 concepts each; category IDs 201–600: 3,333 concepts each; total exactly 2,000,000.",
   "targets": {
-    "mainCatalogTotalCompleteGames": 25000000,
+    "mainCatalogMinimumCompleteGames": 25000001,
+    "mainCatalogTotalCompleteGames": null,
+    "mainCatalogHasUpperLimit": false,
     "mainCatalogLaunchReadyGames": 20000000,
     "miniGamesLaunchReady": 6500000,
     "miniGamesExcludedFromMainTarget": true,
