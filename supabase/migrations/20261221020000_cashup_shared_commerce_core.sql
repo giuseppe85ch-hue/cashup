@@ -329,9 +329,22 @@ for select to authenticated using (
 revoke all on public.cashup_sellers,public.cashup_listings,public.cashup_deals,
   public.cashup_partner_funding,public.cashup_auctions,public.cashup_auction_bids
   from anon,authenticated;
-grant select on public.cashup_sellers,public.cashup_listings,public.cashup_deals,public.cashup_auctions to anon,authenticated;
+-- Public clients receive only display-safe columns; owner and moderator UUIDs stay private.
+grant select (id,display_name,country_code,business_type,verification_status,created_at)
+  on public.cashup_sellers to anon;
+grant select on public.cashup_sellers to authenticated;
+grant select (id,seller_id,title,description,category_id,item_condition,currency,price_minor,quantity,status,visibility,approved_at,created_at,updated_at)
+  on public.cashup_listings to anon;
+grant select on public.cashup_listings to authenticated;
+grant select (id,seller_id,listing_id,offer_type,title,description,discount_basis_points,cashback_basis_points,coupon_reference,currency,starts_at,ends_at,usage_limit,status,approved_at,created_at,updated_at)
+  on public.cashup_deals to anon;
+grant select on public.cashup_deals to authenticated;
+grant select (id,listing_id,seller_id,starts_at,ends_at,opening_price_minor,reserve_price_minor,minimum_increment_minor,buy_now_price_minor,currency,status,created_at,updated_at)
+  on public.cashup_auctions to anon;
+grant select on public.cashup_auctions to authenticated;
 grant select,insert,update on public.cashup_sellers,public.cashup_listings,public.cashup_deals,public.cashup_auctions to authenticated;
-grant select on public.cashup_auction_bids to authenticated;
+grant select (id,auction_id,bidder_user_id,amount_minor,created_at)
+  on public.cashup_auction_bids to authenticated;
 grant all on public.cashup_sellers,public.cashup_listings,public.cashup_deals,
   public.cashup_partner_funding,public.cashup_auctions,public.cashup_auction_bids to service_role;
 
