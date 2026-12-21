@@ -59,6 +59,8 @@ jobs:
         run: npm run test:global-sector-expansion
       - name: Validate 5,000 profit-focused global opportunities across 100 sectors
         run: npm run test:profit-focused-opportunities
+      - name: Validate 200 frontier ecosystem opportunities
+        run: npm run test:frontier-expansion
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
