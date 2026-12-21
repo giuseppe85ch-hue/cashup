@@ -540,7 +540,7 @@ declare v_order public.cashup_commerce_orders%rowtype; v_fulfilment public.cashu
 begin
   if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
   if p_seller_user_id is null or p_order_id is null or p_status not in
-    ('preparing','ready_for_pickup','shipped','delivered','failed','returned')
+    ('preparing','ready_for_pickup','shipped','failed','returned')
     or char_length(coalesce(p_carrier_name,''))>120
     or char_length(coalesce(p_tracking_reference,''))>200
     or char_length(coalesce(p_event_note,''))>2000 then
@@ -559,11 +559,6 @@ begin
   end if;
   if p_status='shipped' then
     update public.cashup_commerce_orders set status='shipped' where id=v_order.id and status='fulfilment_pending';
-  elsif p_status='delivered' then
-    if v_order.status not in ('shipped','delivered') then raise exception 'Order must be shipped before delivery'; end if;
-    update public.cashup_financial_orders set status='fulfilled'
-      where id=v_order.financial_order_id and status='fulfilment_pending';
-    update public.cashup_commerce_orders set status='delivered' where id=v_order.id and status in ('shipped','delivered');
   end if;
   insert into public.cashup_commerce_fulfilments(order_id,seller_user_id,status,carrier_name,tracking_reference,shipped_at,delivered_at)
   values(v_order.id,p_seller_user_id,p_status,nullif(p_carrier_name,''),nullif(p_tracking_reference,''),
@@ -576,8 +571,7 @@ begin
     updated_at=now()
   returning * into v_fulfilment;
   v_event:=case p_status when 'preparing' then 'created' when 'ready_for_pickup' then 'ready'
-    when 'shipped' then 'shipped' when 'delivered' then 'delivered'
-    when 'failed' then 'failed' else 'returned' end;
+    when 'shipped' then 'shipped' when 'failed' then 'failed' else 'returned' end;
   insert into public.cashup_commerce_fulfilment_events(fulfilment_id,actor_user_id,event_type,event_note)
   values(v_fulfilment.id,p_seller_user_id,v_event,coalesce(p_event_note,''));
   return jsonb_build_object('fulfilment_id',v_fulfilment.id,'status',v_fulfilment.status);
