@@ -77,7 +77,8 @@
     "test:partner-sales-pipeline": "node scripts/test-partner-sales-pipeline.cjs",
     "test:creator-rights-revenue": "node scripts/test-creator-rights-revenue.cjs",
     "test:business-operations-center": "node scripts/test-business-operations-center.cjs",
-    "test:business-operations-contract": "node scripts/test-business-operations-contract.cjs"
+    "test:business-operations-contract": "node scripts/test-business-operations-contract.cjs",
+    "test:business-operations-cloud-import": "node scripts/test-business-operations-cloud-import.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
