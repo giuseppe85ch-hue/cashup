@@ -198,6 +198,40 @@
     "Run provider sandbox end-to-end, then controlled production canary with limits and monitoring.",
     "Founder explicitly approves provider, terms, fees and recurring costs before activation."
   ],
+  "providerAdapterContract": {
+    "status": "interface-only-no-provider-registered",
+    "source": "supabase/functions/_shared/payment-provider.ts",
+    "capabilities": [
+      "provider-hosted-checkout",
+      "signed-raw-body-webhook-verification",
+      "provider-status-reconciliation",
+      "idempotent-refunds",
+      "seller-payouts"
+    ],
+    "selection": "explicit-provider-id-required-no-default",
+    "security": [
+      "provider secrets remain server-side",
+      "redirects and client callbacks are not settlement proof",
+      "only verified provider events can settle orders",
+      "provider events must be replay-protected and idempotently persisted"
+    ],
+    "limitations": [
+      "no concrete provider adapter implemented",
+      "no sandbox credentials configured",
+      "no checkout session can be created",
+      "no refund or payout can be executed"
+    ]
+  },
+  "reservationExpiryAutomation": {
+    "status": "branch-endpoint-not-deployed-no-scheduler",
+    "endpoint": "supabase/functions/cashup-commerce-expire-reservations/index.ts",
+    "secret": "CASHUP_RESERVATION_CRON_SECRET",
+    "minimumSecretLength": 32,
+    "method": "POST",
+    "authorizationHeader": "x-cashup-cron-secret",
+    "rpc": "cashup_commerce_release_order_reservations",
+    "behavior": "row-locked release of expired unpaid reservations and stock restoration"
+  },
   "providerPolicy": {
     "status": "not-selected-not-connected",
     "requirements": [
