@@ -133,9 +133,13 @@ select public.cashup_test_assert_true((select quantity=8 from public.cashup_list
 select public.cashup_commerce_create_order_from_quote('20000000-0000-4000-8000-000000000002',:'quote_id','checkout-test-key-0001') as checkout_replay \gset
 select public.cashup_test_assert_true((:'checkout_replay'::jsonb->>'idempotent_replay')::boolean,'Checkout retry was not idempotent');
 select public.cashup_test_assert_true((select quantity=7 from public.cashup_listings where id=:'listing_id'),'Checkout retry reserved stock twice');
-select public.cashup_commerce_release_order_reservations(:'checkout_order_id');
+select public.cashup_commerce_release_order_reservations(:'checkout_order_id') as cancelled_order_count \gset
+select public.cashup_test_assert_true(:'cancelled_order_count'::integer=1,'Cancelling a multi-line order must report exactly one released reservation');
 select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_id'),'Cancelled multi-line checkout did not restore first listing stock');
 select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_two_id'),'Cancelled multi-line checkout did not restore second listing stock');
+select public.cashup_test_assert_true(public.cashup_commerce_release_order_reservations(:'checkout_order_id')=0,'A cancelled multi-line reservation was released twice');
+select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_id'),'Repeated cancellation changed first listing stock');
+select public.cashup_test_assert_true((select quantity=10 from public.cashup_listings where id=:'listing_two_id'),'Repeated cancellation changed second listing stock');
 
 update public.cashup_commerce_tax_rules set price_includes_tax=true where buyer_country_code='IT' and seller_country_code='IT';
 select public.cashup_commerce_cart_add('20000000-0000-4000-8000-000000000002',:'listing_id',2) as inclusive_add_one \gset
