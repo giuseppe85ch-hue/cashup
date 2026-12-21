@@ -473,3 +473,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Registro dati: `ecosystem/direct-sponsorship-sales-pipeline-2026-12-21.json`.
 - Test UI: `npm run test:direct-sponsorship-sales-pipeline-ui`.
 - Modifiche salvate solo nel browser, con backup JSON; nessun contatto automatico o tracking.
+
+## Media kit e proposte sponsor
+
+- Modello dati con campi audience vuoti finché non esistono prove: `ecosystem/media-kit-evidence-template-2026-12-21.json`.
+- Builder locale per anteprima, stampa/PDF e backup JSON: `ecosystem/media-kit-builder.html`.
+- Guida e checklist: `docs/CASHUP-MEDIA-KIT-AND-SPONSOR-PROPOSAL-2026-12-21.md`.
+- Test: `npm run test:media-kit-builder`.
+- Non è una rate card pubblica né un'offerta vincolante; nessuna metrica viene inventata o precompilata.
