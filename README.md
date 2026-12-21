@@ -217,6 +217,14 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - This is a strategy and specification document, not evidence that these services, providers, integrations or revenue streams are live.
 
 
+## International vertical opportunity atlas (21 December 2026)
+
+- Added `ecosystem/international-vertical-opportunity-atlas-2026-12-21.json`: **200 new, specific opportunity hypotheses across 25 verticals**, with target regions, CASHUP revenue model, commercial logic and validation gates.
+- Added `docs/CASHUP-INTERNATIONAL-VERTICAL-OPPORTUNITY-ATLAS-2026-12-21.md`: regional strategy, primary-source affiliate program examples, network shortlist, ad-market evidence and partner validation rules.
+- Added `scripts/test-international-vertical-opportunity-atlas.cjs`, `npm run test:international-vertical-atlas`, and cross-platform CI validation; linked the atlas from the ecosystem hub.
+- The 200 ideas are research backlog only—not active products, signed affiliates, guaranteed earnings or paid campaigns. Existing eSIM and earlier global opportunity catalogues remain separate; this wave focuses on additional vertical niches.
+
+
 ## Further ecosystem expansion (21 December 2026)
 
 - Added `ecosystem/opportunity-backlog-2026-12-21.json`: 200 additional opportunity ideas across 20 domains, with explicit idea-only/not-implemented status and suggested revenue model / human-approval metadata.
