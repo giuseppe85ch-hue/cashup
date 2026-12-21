@@ -68,47 +68,48 @@ for (const entry of index.files) {
 if (indexedPaths.size !== expectedPaths.size) throw new Error("Catalog index is missing one or more source files");
 if (indexedTotal !== total) throw new Error("Catalog index file counts sum to " + indexedTotal + ", expected " + total);
 const plan = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-350-categories-plan.json"), "utf8"));
-if (plan.currently_authored_concepts !== total) {
-  throw new Error("Category plan concept count mismatch: expected " + total + ", found " + plan.currently_authored_concepts);
+const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-policy.json"), "utf8"));
+if (plan.status !== "historical_superseded_600_category_plan_snapshot") {
+  throw new Error("Legacy 600-category plan must remain explicitly historical");
 }
-if (plan.categories?.length !== 600) throw new Error("Expected 600 planned categories");
-const existing = plan.categories.filter((item) => item.status === "existing_category").length;
-const planned = plan.categories.filter((item) => item.status === "planned_category").length;
-if (existing !== 100 || planned !== 500) {
-  throw new Error("Unexpected category status counts: " + existing + " existing, " + planned + " planned");
+if (plan.target_concepts !== null || plan.launch_target_complete_games !== null) {
+  throw new Error("Retired 2M concept and 1,000 launch-game targets must not be active");
 }
-if (plan.target_concepts !== 2000000) {
-  throw new Error("Expected strategic target of 2,000,000 concepts");
+if (plan.categories?.length !== 600) throw new Error("Historical snapshot must preserve its 600 category records");
+if (policy.taxonomy?.currentCategoryCount !== 100 || policy.taxonomy?.categoryTarget !== 100) {
+  throw new Error("Broad family taxonomy must remain at 100 categories");
 }
-if (plan.launch_target_complete_games !== 1000) {
-  throw new Error("Expected launch target of 1,000 complete games");
+if (policy.taxonomy?.catalogDiscovery?.indexedCategoryRecords !== 1000) {
+  throw new Error("Discovery taxonomy must declare 1,000 indexed records");
 }
-if (plan.currently_playable_prototypes !== 10 || plan.currently_complete_games !== 0) {
-  throw new Error("Prototype and production-ready game counts must remain separate and explicit");
+if (policy.taxonomy.catalogDiscovery.approvedExpansionPlanCategories !== 600 ||
+    policy.taxonomy.catalogDiscovery.additionalProposedCategories !== 400) {
+  throw new Error("Discovery taxonomy must distinguish 600 plan records from 400 proposals");
 }
-if (index.target_concepts !== plan.target_concepts || index.target_categories !== 600) {
-  throw new Error("Catalog index strategic target does not match the category plan");
+const categoryStatusCounts = index.categories.reduce((counts, item) => {
+  counts[item.status] = (counts[item.status] || 0) + 1;
+  return counts;
+}, {});
+if (index.categories.length !== 1000 ||
+    categoryStatusCounts.existing_category !== 100 ||
+    categoryStatusCounts.planned_category !== 500 ||
+    categoryStatusCounts.proposed_category !== 400) {
+  throw new Error("Discovery index must contain 100 authored, 500 planned and 400 proposed records");
 }
-const categoryIds = new Set();
-let categoryTargetTotal = 0;
-for (const category of plan.categories) {
-  if (!/^\d{3}$/.test(String(category.category_id)) || categoryIds.has(String(category.category_id))) {
-    throw new Error("Missing or duplicate category ID: " + category.category_id);
+const discoveryIds = new Set();
+const discoveryNames = new Set();
+for (const category of index.categories) {
+  if (!/^\\d{3,4}$/.test(String(category.category_id)) ||
+      discoveryIds.has(String(category.category_id)) ||
+      discoveryNames.has(String(category.name).trim().toLocaleLowerCase("it"))) {
+    throw new Error("Missing or duplicate discovery category ID/name: " + category.category_id);
   }
-  categoryIds.add(String(category.category_id));
-  if (!Number.isInteger(category.target_concepts) || category.target_concepts < 1) {
-    throw new Error("Invalid concept target for category " + category.category_id);
-  }
-  categoryTargetTotal += category.target_concepts;
+  discoveryIds.add(String(category.category_id));
+  discoveryNames.add(String(category.name).trim().toLocaleLowerCase("it"));
 }
-for (let id = 1; id <= 600; id++) {
-  if (!categoryIds.has(String(id).padStart(3, "0"))) {
-    throw new Error("Missing category ID: " + String(id).padStart(3, "0"));
-  }
+if (index.targets?.totalIndexedCategoryRecords !== 1000 ||
+    index.targets?.totalApprovedPlanCategories !== 600 ||
+    index.targets?.additionalProposedCategories !== 400) {
+  throw new Error("Discovery index summary does not match category records");
 }
-const target3334 = plan.categories.filter((item) => item.target_concepts === 3334).length;
-const target3333 = plan.categories.filter((item) => item.target_concepts === 3333).length;
-if (categoryTargetTotal !== 2000000 || target3334 !== 200 || target3333 !== 400) {
-  throw new Error("Category targets must sum to 2,000,000 (200 x 3,334 and 400 x 3,333); found " + categoryTargetTotal);
-}
-console.log("CASHUP GAMES catalog OK:", total, "unique concepts;", existing, "categories populated;", planned, "planned;", categoryTargetTotal, "concept target across 600 categories.");
+console.log("CASHUP GAMES catalog OK:", total, "unique concepts; 100 family categories; 1,000 discovery records (100 authored, 500 planned, 400 proposed); historical 600-category plan excluded from current targets.");
