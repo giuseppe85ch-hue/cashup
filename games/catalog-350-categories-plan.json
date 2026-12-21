@@ -1,11 +1,11 @@
 {
   "project": "CASHUP",
   "catalog_version": 8,
-  "status": "historical_600_category_plan_snapshot",
+  "status": "historical_superseded_600_category_plan_snapshot",
   "generated_on": "2026-11-19",
   "category_count": 600,
-  "target_concepts": 2000000,
-  "target_per_category": 3333,
+  "target_concepts": null,
+  "target_per_category": null,
   "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
   "additional_categories_planned": 500,
@@ -4956,23 +4956,24 @@
       "localization review"
     ]
   },
-  "note": "Historical planning snapshot for the approved 600-category discovery target. Current category status and the additional 400 proposals are tracked in games/catalog-index.json (catalog version 10); the broad 100-category family taxonomy is tracked in games/catalog-policy.json. This file is retained for planning history and is not the authoritative live category inventory.",
-  "launch_target_titles": 20000,
+  "note": "Snapshot storico conservato per tracciabilità; non è la fonte autorevole dell'inventario corrente.",
+  "launch_target_titles": null,
   "notes": [
-    "Status clarification (2026-12-22): this file is a historical 600-category planning snapshot. The authoritative detailed index is games/catalog-index.json: 100 authored + 500 planned = 600 approved-plan categories, plus 400 proposed records (not approved). The separate broad family taxonomy has 100 categories.",
-    "Obiettivo catalogo aggiornato: 20.000 concept in 600 categorie; obiettivo progressivo di catalogo fino a 60.000 concept.",
-    "I 20.000 titoli catalogati sono concept: non equivalgono a giochi già sviluppati, giocabili o testati.",
-    "Obiettivo separato al lancio: almeno 1.000 giochi completi, giocabili e collaudati; non dichiararli pronti finché non superano QA.",
-    "Le categorie 1–100 hanno concept già catalogati; le categorie 101–600 sono pianificate e saranno popolate, localizzate e validate progressivamente.",
-    "Il prodotto è predisposto per la localizzazione internazionale; le traduzioni devono essere completate e verificate lingua per lingua.",
-    "Valute e formati locali devono usare codici ISO 4217 e formattazione locale; i cambi richiedono una fonte aggiornata.",
-    "Contenuti editoriali e multimediali richiedono diritti e licenze verificati."
+    "ARCHIVIO STORICO: questo file conserva il piano originario di 600 categorie di scoperta (100 presenti + 500 pianificate) e non definisce gli obiettivi attuali di giochi completi o mini-giochi.",
+    "Inventario dettagliato corrente: games/catalog-index.json (1.000 record: 100 authored_category, 500 planned_category, 400 proposed_category). Le 400 proposte non sono approvate né attive.",
+    "Tassonomia ampia corrente: games/catalog-policy.json (100 categorie di famiglia e 345 famiglie di gioco). Le categorie di famiglia e quelle di scoperta sono livelli distinti.",
+    "I vecchi obiettivi numerici di 2.000.000 concept e 1.000 giochi completi al lancio sono ritirati e non devono essere riutilizzati come requisiti attuali.",
+    "Il conteggio dei concept non equivale a giochi implementati, giocabili, testati o pronti al rilascio."
   ],
-  "launch_target_playable_games": 1000,
+  "launch_target_playable_games": null,
   "target_per_category_max": 3334,
   "target_per_category_average": 3333.3333333333335,
   "target_distribution": "Category IDs 001–200: 3,334 concepts each; category IDs 201–600: 3,333 concepts each; total exactly 2,000,000.",
-  "launch_target_complete_games": 1000,
-  "currently_complete_games": 0,
-  "currently_playable_prototypes": 10
+  "launch_target_complete_games": null,
+  "currently_complete_games": null,
+  "currently_playable_prototypes": null,
+  "superseded_by": [
+    "games/catalog-index.json",
+    "games/catalog-policy.json"
+  ]
 }
