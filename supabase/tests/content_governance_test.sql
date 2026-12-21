@@ -83,7 +83,7 @@ reset role;
 -- Account deletion must cascade through records and history without the version trigger
 -- attempting to reinsert snapshots for a user being deleted.
 delete from auth.users where id='11111111-1111-4111-8111-111111111111';
-do $
+do $$
 begin
  if exists(select 1 from public.cashup_module_record_versions where owner_user_id='11111111-1111-4111-8111-111111111111') then
    raise exception 'Content history was not removed with account deletion';
