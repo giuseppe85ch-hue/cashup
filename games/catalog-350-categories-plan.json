@@ -1,6 +1,6 @@
 {
   "project": "CASHUP",
-  "catalog_version": 8,
+  "catalog_version": 9,
   "status": "historical_superseded_600_category_plan_snapshot",
   "generated_on": "2026-11-19",
   "category_count": 600,
@@ -4963,7 +4963,9 @@
     "Inventario dettagliato corrente: games/catalog-index.json (1.000 record: 100 authored_category, 500 planned_category, 400 proposed_category). Le 400 proposte non sono approvate né attive.",
     "Tassonomia ampia corrente: games/catalog-policy.json (100 categorie di famiglia e 345 famiglie di gioco). Le categorie di famiglia e quelle di scoperta sono livelli distinti.",
     "I vecchi obiettivi numerici di 2.000.000 concept e 1.000 giochi completi al lancio sono ritirati e non devono essere riutilizzati come requisiti attuali.",
-    "Il conteggio dei concept non equivale a giochi implementati, giocabili, testati o pronti al rilascio."
+    "Il conteggio dei concept non equivale a giochi implementati, giocabili, testati o pronti al rilascio.",
+    "Historical snapshot only: its former 2,000,000 concept allocation and 1,000 launch-game target are retired. Do not use this file to calculate current game production or launch counts.",
+    "Current detailed discovery plan: 600 approved-plan categories total (100 authored + 500 planned), plus 400 additional proposals in games/catalog-index.json. The 100 broad family-taxonomy categories are a separate classification layer."
   ],
   "launch_target_playable_games": null,
   "target_per_category_max": 3334,
@@ -4975,5 +4977,6 @@
   "superseded_by": [
     "games/catalog-index.json",
     "games/catalog-policy.json"
-  ]
+  ],
+  "category_target_distribution": "Retired historical allocation: no fixed concept count per category. This snapshot preserves 600 category records only; current catalogue targets and launch gates are defined by games/catalog-index.json and games/catalog-policy.json."
 }
