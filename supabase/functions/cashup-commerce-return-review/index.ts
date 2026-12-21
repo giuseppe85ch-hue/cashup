@@ -54,25 +54,11 @@ Deno.serve(async(req)=>{
    const amount=Number(body?.amount_minor),key=String(body?.idempotency_key||"");
    if(!Number.isSafeInteger(amount)||amount<=0||amount>Number(record.requested_amount_minor)||key.length<8||key.length>200)
     return reply(400,{error:"Invalid refund amount or idempotency key"},origin);
-   const {data:order,error:orderError}=await admin.from("cashup_commerce_orders")
-    .select("financial_order_id").eq("id",record.order_id).maybeSingle();
-   if(orderError||!order)return reply(404,{error:"Financial order not found"},origin);
-   const {data:existing,error:existingError}=await admin.from("cashup_commerce_refunds")
-    .select("id,amount_minor,status").eq("idempotency_key",key).maybeSingle();
-   if(existingError)return reply(409,{error:"Refund idempotency check failed"},origin);
-   if(existing){
-    if(existing.amount_minor!==amount)return reply(409,{error:"Refund key reused with a different amount"},origin);
-    return reply(200,{ok:true,refund_id:existing.id,status:existing.status,idempotent_replay:true},origin);
-   }
-   const {data:refund,error:refundError}=await admin.from("cashup_commerce_refunds").insert({
-    return_case_id:returnId,financial_order_id:order.financial_order_id,amount_minor:amount,
-    currency:record.currency,idempotency_key:key,status:"requested"
-   }).select("id,status").single();
-   if(refundError||!refund)return reply(409,{error:"Refund request could not be recorded"},origin);
-   const {error:updateError}=await admin.from("cashup_commerce_return_cases")
-    .update({status:"refund_pending"}).eq("id",returnId).eq("status",record.status);
-   if(updateError)return reply(409,{error:"Refund recorded but return state requires reconciliation"},origin);
-   return reply(200,{ok:true,refund_id:refund.id,status:refund.status,idempotent_replay:false,provider_refund_not_sent:true},origin);
+   const {data,error}=await admin.rpc("cashup_commerce_request_refund",{
+    p_return_case_id:returnId,p_amount_minor:amount,p_idempotency_key:key
+   });
+   if(error)return reply(409,{error:"Refund request could not be recorded"},origin);
+   return reply(200,{ok:true,...data},origin);
   }
   return reply(400,{error:"Unsupported return action"},origin);
  }catch{return reply(400,{error:"Invalid returns request"},origin);}
