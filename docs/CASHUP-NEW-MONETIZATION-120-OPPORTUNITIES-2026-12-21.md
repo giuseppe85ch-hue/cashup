@@ -63,3 +63,15 @@ Le percentuali sono quelle esposte nelle pagine pubbliche consultate e non garan
 
 ## Stato operativo
 Tutte le 120 idee sono backlog non implementato. I 10 programmi elencati sono candidati di ricerca, non partnership approvate. Nessun account è stato aperto, nessuna richiesta inviata, nessun SDK/API/postback collegato, nessun pixel installato, nessuna campagna pubblicata e nessun pagamento attivato.
+
+## Altri cinque programmi affiliate verificati su pagine ufficiali
+
+| Programma | Condizioni pubblicizzate | Applicazione CASHUP |
+|---|---|---|
+| Pipedrive | 20% per 12 mesi; 30% al livello successivo; cookie 90 giorni | CRM e strumenti merchant B2B |
+| HubSpot | 30% ricorrente fino a 1 anno al livello Starter | CRM e marketing automation per PMI |
+| Semrush | $100–$300 per vendita e $10 per trial nella pagina programma; cookie 120 giorni | SEO, AI visibility e strumenti creator/merchant |
+| Shopify | fino a $150 per referral qualificato; importo variabile per paese | Seller onboarding e commercio online |
+| Fiverr | 25% del primo ordine e 10% sugli ordini successivi per 12 mesi nel piano marketplace | servizi digitali, design e creator economy |
+
+Fonti ufficiali: [Pipedrive](https://www.pipedrive.com/en/affiliate-partnership), [HubSpot](https://www.hubspot.com/partners/affiliates), [Semrush](https://www.semrush.com/lp/affiliate-program/), [Shopify Italia](https://www.shopify.com/it/affiliati), [Fiverr](https://www.fiverr.com/partnerships/affiliates). Le condizioni dipendono da approvazione, paese, prodotto e termini vigenti.
