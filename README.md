@@ -441,3 +441,6 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Modello listino e otto prodotti pubblicitari: `ecosystem/direct-advertising-ratecard-2026-12-21.json`.
 - Test: `npm run test:direct-advertising-ratecard`.
 - È un modello interno: non è un listino pubblicato, non attiva campagne e non garantisce inventario o audience.
+
+- Calcolatore locale di ricavo pubblicitario: `ecosystem/advertising-revenue-estimator.html` (nessun dato inviato o salvato).
+- Test: `npm run test:advertising-revenue-estimator`.
