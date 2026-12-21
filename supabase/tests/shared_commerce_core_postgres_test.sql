@@ -31,21 +31,33 @@ values(:'listing_id',:'seller_id',auth.uid(),now()-interval '1 minute',now()+int
 returning id as auction_id \gset
 
 -- A second account cannot read another seller's private draft or promote it.
+select set_config('test.seller_id', :'seller_id', false);
+select set_config('test.listing_id', :'listing_id', false);
+select set_config('test.deal_id', :'deal_id', false);
+select set_config('test.auction_id', :'auction_id', false);
 select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
 do $$ begin
-  if exists(select 1 from public.cashup_listings where id=:'listing_id') then
+  if exists(select 1 from public.cashup_listings where id=current_setting('test.listing_id')::uuid) then
     raise exception 'Another user can read a private listing draft';
   end if;
 end $$;
-do $$ begin
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
+do $ declare v_rows integer; begin
+  begin
+    update public.cashup_sellers set verification_status='verified'
+    where id=current_setting('test.seller_id')::uuid;
+    get diagnostics v_rows = row_count;
+    if v_rows<>0 then raise exception 'Client was able to self-verify seller'; end if;
+  exception when insufficient_privilege then null;
+  end;
   begin
     update public.cashup_listings set status='published',visibility='public',
       approved_by='10000000-0000-4000-8000-000000000001',approved_at=now()
-    where id=:'listing_id';
+    where id=current_setting('test.listing_id')::uuid;
     raise exception 'Client was able to publish a listing';
   exception when insufficient_privilege then null;
   end;
-end $$;
+end $;
 
 -- The server may verify the seller and publish a listing after moderation.
 reset role;
@@ -81,7 +93,7 @@ values(:'auction_id','20000000-0000-4000-8000-000000000002',1000,'test-bid-key-0
 do $$ begin
   begin
     insert into public.cashup_auction_bids(auction_id,bidder_user_id,amount_minor,idempotency_key)
-    values(:'auction_id','20000000-0000-4000-8000-000000000001',1100,'test-bid-key-0002');
+    values(:'auction_id','10000000-0000-4000-8000-000000000001',1200,'test-bid-key-0002');
     raise exception 'Seller was able to bid on own auction';
   exception when raise_exception then
     if sqlerrm='Seller was able to bid on own auction' then raise; end if;
@@ -103,7 +115,7 @@ end $$;
 reset role;
 set role anon;
 do $$ begin
-  if (select count(*) from public.cashup_listings where id=:'listing_id')<>1 then
+  if (select count(*) from public.cashup_listings where id=current_setting('test.listing_id')::uuid)<>1 then
     raise exception 'Approved public listing is not visible';
   end if;
 end $$;
