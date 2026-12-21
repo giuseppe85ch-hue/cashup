@@ -1,0 +1,14 @@
+const fs=require("node:fs"),path=require("node:path");
+const root=path.join(__dirname,"..");
+const fn=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-expire-reservations/index.ts"),"utf8");
+const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql"),"utf8");
+const checkout=fs.readFileSync(path.join(root,"supabase/migrations/20261221050000_cashup_quote_to_order_atomic_checkout.sql"),"utf8");
+for(const token of ['req.method!=="POST"','CASHUP_RESERVATION_CRON_SECRET','secret.length<32','x-cashup-cron-secret','constantTimeEqual','SUPABASE_SERVICE_ROLE_KEY','cashup_commerce_release_order_reservations','p_order_id:null','Cache-Control'])
+ if(!fn.includes(token))throw Error("Missing reservation expiry endpoint control: "+token);
+if(fn.includes("Authorization")||fn.includes("Access-Control-Allow-Origin"))
+ throw Error("Scheduler endpoint must not expose browser CORS or accept user JWT as scheduler authorization");
+for(const token of ["reservation_expires_at<=now()","for update of o skip locked","reservation_released_at=now()","quantity=quantity+v_order.quantity"])
+ if(!migration.includes(token))throw Error("Missing atomic reservation release rule: "+token);
+for(const token of ["reservation_expires_at","interval '15 minutes'","cashup_commerce_create_order_from_quote"])
+ if(!checkout.includes(token))throw Error("Missing checkout reservation snapshot: "+token);
+console.log("CASHUP reservation expiry checks verified: POST-only secret-gated scheduler, service-role RPC, row-locked release and stock restoration.");
