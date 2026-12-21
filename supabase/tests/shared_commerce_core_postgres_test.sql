@@ -116,7 +116,7 @@ do $$ begin
     if position('minimum increment' in sqlerrm)=0 then raise; end if;
   end;
 end $$;
-do $$ begin
+do $ begin
   begin
     update public.cashup_auction_bids set amount_minor=1400
     where auction_id=current_setting('test.auction_id')::uuid;
@@ -133,7 +133,22 @@ do $$ begin
     if sqlerrm='Direct bid deletion was accepted' then raise; end if;
     if position('Auction bids are immutable' in sqlerrm)=0 then raise; end if;
   end;
-end $$;
+end $;
+do $ declare i integer; begin
+  for i in 1..9 loop
+    insert into public.cashup_auction_bids(auction_id,bidder_user_id,amount_minor,idempotency_key)
+    values(current_setting('test.auction_id')::uuid,'20000000-0000-4000-8000-000000000002',
+      1000+(i*100),'rate-limit-key-'||lpad(i::text,4,'0'));
+  end loop;
+  begin
+    insert into public.cashup_auction_bids(auction_id,bidder_user_id,amount_minor,idempotency_key)
+    values(current_setting('test.auction_id')::uuid,'20000000-0000-4000-8000-000000000002',2000,'rate-limit-key-0010');
+    raise exception 'Eleventh bid in one minute was accepted';
+  exception when raise_exception then
+    if sqlerrm='Eleventh bid in one minute was accepted' then raise; end if;
+    if position('Bid rate limit exceeded' in sqlerrm)=0 then raise; end if;
+  end;
+end $;
 
 -- Public reads expose only approved records; client roles cannot create funding or bids.
 reset role;
@@ -151,12 +166,19 @@ do $$ begin
   if has_table_privilege('authenticated','public.cashup_auction_bids','INSERT') then
     raise exception 'Authenticated role can insert bids directly';
   end if;
+  if has_table_privilege('authenticated','public.cashup_auction_bid_rate_limits','SELECT') or
+     has_table_privilege('authenticated','public.cashup_auction_bid_rate_limits','INSERT') then
+    raise exception 'Authenticated role can access private bid rate limits';
+  end if;
   if not has_table_privilege('service_role','public.cashup_partner_funding','INSERT') then
     raise exception 'Service role cannot insert partner funding';
   end if;
   delete from auth.users where id='20000000-0000-4000-8000-000000000002';
   if exists(select 1 from public.cashup_auction_bids where bidder_user_id='20000000-0000-4000-8000-000000000002') then
     raise exception 'Deleted bidder UUID was not anonymized';
+  end if;
+  if exists(select 1 from public.cashup_auction_bid_rate_limits where user_id='20000000-0000-4000-8000-000000000002') then
+    raise exception 'Deleted bidder rate-limit row was not removed';
   end if;
   if exists(select 1 from public.cashup_partner_funding where partner_user_id='20000000-0000-4000-8000-000000000002') then
     raise exception 'Deleted partner UUID was not anonymized';
