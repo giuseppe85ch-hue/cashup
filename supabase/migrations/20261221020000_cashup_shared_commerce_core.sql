@@ -122,8 +122,8 @@ create table if not exists public.cashup_auctions (
     check (status in ('draft','review','scheduled','open','ended','awaiting_payment','settled','cancelled','disputed')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  foreign key (seller_id, owner_user_id) references public.cashup_sellers(id, owner_user_id) on delete restrict,
-  foreign key (listing_id, seller_id) references public.cashup_listings(id, seller_id) on delete restrict,
+  foreign key (seller_id, owner_user_id) references public.cashup_sellers(id, owner_user_id) on delete cascade,
+  foreign key (listing_id, seller_id) references public.cashup_listings(id, seller_id) on delete cascade,
   check (ends_at > starts_at)
 );
 create index if not exists cashup_auctions_owner_idx
