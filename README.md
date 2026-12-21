@@ -20,8 +20,8 @@ CASHUP is an international-first app and web platform in active development. The
 
 ### CASHUP GAMES
 - The validator checks 20,000 distinct catalogue concepts across 19 JSON files. These are planning concepts, not finished games and not the separate mini-game section.
-- Approved product targets: **2,000,000 complete, original main-catalogue games** and **20,000 mini-games in a separate section**, not counted in the main catalogue. These are production targets, not current achievements.
-- The approved taxonomy target is 100 categories. The 345 game families are a separate classification layer and are not 345 finished games.
+- Latest approved product targets: **25,000,000 complete, original main-catalogue games in total**, with at least **20,000,000 complete, playable and QA-passed main games required at launch**, plus **6,500,000 complete mini-games required at launch** in a separate section, excluded from the main count. These are targets, not current achievements.
+- The latest taxonomy target is **1,000 categories**. Category counts and game-family classifications are not finished games.
 - Fifteen playable arcade prototypes are currently implemented: Reflex, Memory, Math Challenge, Quick Quiz, Word Scramble, Sequence Logic, Number Guess, Rock-Paper-Scissors, Tic-Tac-Toe, Color Match, Path Memory, Secret Word, Target Sum and Higher or Lower. They are prototypes, not complete commercial games.
 - An internal game-package factory is available through `npm run game:scaffold -- --family <family-id> --id <game-id> --title "Game title"`; it creates a design scaffold with explicit release gates and never counts a scaffold as a completed game. See [games/FACTORY.md](games/FACTORY.md).
 - Local best scores/play counts can be synchronized to the signed-in user's Supabase progress under RLS. They are not cash rewards and are not anti-cheat verified.
@@ -221,3 +221,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Added `scripts/test-international-opportunity-backlog.cjs`, `npm run test:international-opportunities`, and a CI validation step.
 - Added `docs/CASHUP-INTERNATIONAL-REVENUE-STRATEGY-2026-12-21.md`: market research, country clusters, localization architecture, revenue priorities, guardrails and a validation plan.
 - Ideas and strategy are not live products, signed partnerships or active revenue. Market launch requires local legal, tax, privacy, payment and operational validation.
+
+
+## International ecosystem expansion and opportunity backlogs (21 December 2026)
+
+- Added a further **250 opportunity hypotheses across 25 new domains**, including energy, property operations, construction, food supply, pet services, repair/reuse, care coordination, accessibility, creator rights, logistics, hospitality, sport facilities, marine economy, agriculture, fleet mobility, local commerce, SME intelligence, cyber resilience and document workflows.
+- Added `ecosystem/new-opportunity-wave-2026-12-21.json`, `docs/CASHUP-NEW-OPPORTUNITY-WAVE-2026-12-21.md` and `npm run test:new-opportunity-wave` to validate IDs, titles, categories and the explicit non-implemented status.
+- The wider recent opportunity waves also include 200 general ecosystem ideas and 160 international revenue ideas. Every entry remains a hypothesis until buyer demand, competition, unit economics, licensing, privacy and country compliance are validated.
+- These are not 250 functioning products or guaranteed income. No payment provider, partner contract, advertising campaign, purchase, subscription or production deployment is activated by these catalogues.
