@@ -101,6 +101,7 @@ select public.cashup_commerce_build_seller_settlement(
 select (:'settlement_result'::jsonb->>'settlement_id') as settlement_id \gset
 select pg_temp.assert_true((:'settlement_result'::jsonb->>'net_minor')::bigint=4450,'Settlement RPC net calculation is incorrect');
 select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
+update public.cashup_seller_settlements set status='review' where id=:'settlement_id';
 
 select public.cashup_commerce_request_return(
  '20000000-0000-4000-8000-000000000002',:'order_id','damaged','Test return',2500
