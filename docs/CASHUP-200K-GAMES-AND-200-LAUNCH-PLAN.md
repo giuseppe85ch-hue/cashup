@@ -1,20 +1,25 @@
-# CASHUP — Piano catalogo 2.000.000 e 1.000 giochi completi al lancio
+# CASHUP — Piano catalogo 25 milioni e lancio completo
 
-## Obiettivi approvati
-- Catalogo-obiettivo: **2.000.000 schede/progetti di gioco distinti** nell'ecosistema, raggiunti progressivamente con contenuti curati e verificabili.
-- Lancio: **1.000 giochi completi, giocabili e collaudati**; non contare idee, schede, cloni o prototipi come giochi pronti.
-- Pubblico: bambini, ragazzi, giovani adulti, adulti, persone anziane e persone con disabilità. Nessun gruppo deve essere trattato come un pubblico di serie B.
+## Obiettivi approvati — requisiti aggiornati 21 dicembre 2026
+- Catalogo principale: **25.000.000 giochi completi** come obiettivo complessivo.
+- Requisito inderogabile di lancio: **20.000.000 giochi già pronti, completi, funzionanti e collaudati** prima della pubblicazione.
+- Sezione mini-giochi separata: **6.500.000 mini-giochi già pronti, completi, funzionanti e collaudati** prima della pubblicazione; non si sommano al catalogo principale.
+- Nessuna funzione, gioco, settore o componente essenziale del perimetro di lancio può essere rinviata a un aggiornamento successivo.
+- Pubblico: bambini, ragazzi, giovani adulti, adulti, persone anziane e persone con disabilità, con protezioni e accessibilità adeguate.
 - Offerta bilanciata: giochi rapidi, esperienze di lunga durata, gestionali/simulatori, avventure e multiplayer/cooperativi.
 - Conservare tutte le categorie e idee già definite nel progetto, incluse aste e nuove sezioni dell'ecosistema.
-- Ogni voce deve avere ID stabile, titolo, categoria/sottocategoria, descrizione, piattaforme, lingue, fascia d'età, modello di controllo, opzioni di accessibilità, stato di sviluppo, dipendenze/licenze, stato QA e responsabile.
-- Stati ammessi: idea, concept_validato, prototipo, sviluppo, qa, pronto, pubblicato, sospeso. Solo "pronto" e "pubblicato" contano nel traguardo dei giochi completi.
+- Ogni gioco deve avere ID stabile, titolo, categoria/sottocategoria, descrizione, piattaforme, lingue, fascia d'età, controlli, accessibilità, stato sviluppo, licenze, QA e responsabile.
+- Stati ammessi: idea, concept_validato, prototipo, sviluppo, qa, pronto, pubblicato. Solo "pronto" e "pubblicato" con evidenza di QA contano nei target di lancio.
 
-## Cosa significa il traguardo di 2.000.000
-- 2.000.000 è un obiettivo di ampiezza del catalogo, non una dichiarazione che esistano già due milioni di giochi realizzati.
+
+## Cosa significa il traguardo di 25.000.000 e il gate di lancio
+- 25.000.000 è l'obiettivo del catalogo principale; 20.000.000 devono essere già completi e pronti al lancio. La sezione mini-giochi ha un conteggio separato di 6.500.000 pronti al lancio.
+- Questi numeri sono requisiti futuri, non risultati già raggiunti: il registro attuale non contiene milioni di build eseguibili né prove QA corrispondenti.
+- Nessun concept, scheda, clone, reskin o prototipo può essere conteggiato come gioco completo.
 - Le schede devono rappresentare esperienze realmente distinguibili: meccaniche, obiettivi, contenuti, modalità o progetti con valore autonomo.
 - Non gonfiare il numero con semplici cambi di colore, nome, personaggio o parametri minimi.
 - Tenere contatori separati e pubblicamente comprensibili: idee, concept validati, prototipi, giochi in sviluppo, giochi QA, giochi pronti e giochi pubblicati.
-- Crescita per fasi: prima tassonomia e qualità dati, poi generazione assistita e revisione, deduplicazione automatica e controlli editoriali; nessuna pubblicazione automatica senza verifica.
+- La preparazione interna può avvenire per lotti, ma il lancio pubblico resta bloccato finché tutti i requisiti quantitativi e qualitativi dichiarati per il lancio non sono raggiunti. Nessuna funzione essenziale viene rinviata a dopo il lancio.
 - Il catalogo è basato prioritariamente su giochi originali ideati, progettati, sviluppati e mantenuti internamente da CASHUP. Non è previsto pagare studi, sviluppatori o creator esterni per produrre i giochi.
 
 ## Pubblico e fasce d'età
@@ -202,3 +207,13 @@
 
 ## Stato
 Questo documento definisce obiettivi e criteri. Non dichiara che 800.000 giochi siano già catalogati né che 600 giochi siano già pronti o pubblicati. Il numero di schede catalogate e il numero di giochi completi devono essere sempre comunicati separatamente.
+
+
+## Gate globale: nessun rinvio dopo il lancio
+- Il lancio è autorizzato solo quando tutti i settori dell'ecosistema previsti, i flussi core, i controlli privacy/sicurezza, i pagamenti/ricavi autorizzati, i client multipiattaforma e le esperienze dichiarate disponibili sono implementati e collaudati.
+- Giochi principali: minimo 20.000.000 build complete e indipendenti, con test funzionali, regressione, accessibilità, localizzazione, performance, sicurezza, licenze e compatibilità dichiarata.
+- Catalogo principale complessivo: 25.000.000 giochi completi; eventuali ulteriori 5.000.000 oltre la soglia pronta al lancio devono comunque rispettare lo stato completo previsto dal catalogo, non essere presentati come giocabili se sono soltanto concept.
+- Mini-giochi: 6.500.000 build complete, sezione e contatore separati, QA equivalente e nessun doppio conteggio con i giochi principali.
+- Le soglie sono verificabili tramite manifest di build, hash, versioni, test automatici e report QA; un semplice record JSON non costituisce prova.
+- Se la soglia non è raggiunta, il lancio non viene dichiarato completo. Non si abbassa il requisito e non si sposta il lavoro a dopo.
+- Il requisito non autorizza spese, assunzioni, contratti, licenze o servizi a pagamento: ogni impegno economico resta subordinato ad approvazione esplicita.
