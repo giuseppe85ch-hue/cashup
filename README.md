@@ -369,3 +369,13 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Versioned JSON backup/restore with validation and duplicate-ID handling. Manual reconciliation status is not proof of cash receipt or payout.
 - No ad network, tracking, bank/payment connection, invoice issuance or automatic accounting.
 - Test: `npm run test:publisher-revenue-dashboard`.
+
+
+## CASHUP Partner & Sales Pipeline
+
+- Local B2B company directory for merchants, advertisers, affiliate networks, publishers, creators, sponsors, distributors and suppliers.
+- Opportunity pipeline with commercial line, stage, declared potential value, currency, estimated probability, weighted value and next action/date.
+- Dashboard of open opportunities and follow-ups, search and filters; currency values are not combined across currencies.
+- Versioned JSON backup/restore with validation and duplicate handling. Partner active status is an internal label, not external verification.
+- No email sending, contract signing, invoicing, payment, KYC or external CRM integration; use only legitimate business contact data.
+- Test: `npm run test:partner-sales-pipeline`.
