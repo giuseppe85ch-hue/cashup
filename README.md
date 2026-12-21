@@ -334,3 +334,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - `ecosystem/campaign-measurement-studio.html`: imports campaign CSV exports, calculates CTR/CPC/CPA/ROAS/CVR, stores data locally and exports JSON.
 - No ad-account connections, attribution verification, tracking pixels, payment processing or personal-data uploads. Demo figures are explicitly fictitious.
 - Test: `npm run test:campaign-measurement-studio`.
+
+
+## CASHUP Affiliate Operations Hub
+
+- Local-first registry for partners, affiliate programs, manually declared conversions and indicative commissions.
+- Commission models: percentage of declared conversion value or fixed amount; currency must match program; duplicate conversion reference per program is rejected.
+- Statuses distinguish pending review, approved, rejected, reversed and manually recorded settlement. A settlement status is an administrative note only and never means a payment was executed.
+- JSON backup/restore is local, schema-versioned, size-limited and adds only new IDs. No tracking, merchant API, attribution verification, customer PII, KYC, contracts, payments or payouts.
+- Test: `npm run test:affiliate-operations-hub`.
