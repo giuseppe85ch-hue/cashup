@@ -72,14 +72,14 @@ set role service_role;
 update public.cashup_sellers set verification_status='verified'
 where id=:'seller_id';
 update public.cashup_listings set status='published',visibility='public',
-  approved_by='10000000-0000-4000-8000-000000000001',approved_at=now()
+  approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
 where id=:'listing_id';
 
 -- Cashback cannot activate without verified partner funding.
 do $$ begin
   begin
     update public.cashup_deals set status='active',
-      approved_by='10000000-0000-4000-8000-000000000001',approved_at=now()
+      approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
     where id=current_setting('test.deal_id')::uuid;
     raise exception 'Unfunded cashback deal was activated';
   exception when raise_exception then
@@ -90,7 +90,7 @@ end $$;
 insert into public.cashup_partner_funding(deal_id,seller_id,partner_user_id,amount_minor,currency,contract_reference,funding_status,verified_at)
 values(:'deal_id',:'seller_id','20000000-0000-4000-8000-000000000002',50000,'EUR','TEST-CONTRACT-001','funded',now());
 update public.cashup_deals set status='active',
-  approved_by='10000000-0000-4000-8000-000000000001',approved_at=now()
+  approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
 where id=:'deal_id';
 
 -- The server opens an auction; bids are serialized and immutable.
