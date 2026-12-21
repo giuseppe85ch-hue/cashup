@@ -55,7 +55,8 @@
     "test:international-opportunities": "node scripts/test-international-opportunity-backlog.cjs",
     "test:new-opportunity-wave": "node scripts/test-new-opportunity-wave.cjs",
     "test:global-sector-expansion": "node scripts/test-global-sector-expansion.cjs",
-    "test:profit-focused-opportunities": "node scripts/test-profit-focused-global-opportunities.cjs"
+    "test:profit-focused-opportunities": "node scripts/test-profit-focused-global-opportunities.cjs",
+    "test:merchant-studio": "node scripts/test-merchant-studio.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
