@@ -283,8 +283,7 @@ for select to anon, authenticated using (
 );
 create policy "seller creates private listing draft" on public.cashup_listings
 for insert to authenticated with check (
-  owner_user_id=(select auth.uid()) and status='draft' and visibility='private' and
-  exists(select 1 from public.cashup_sellers s where s.id=cashup_listings.seller_id and s.owner_user_id=(select auth.uid()))
+  owner_user_id=(select auth.uid()) and status='draft' and visibility='private'
 );
 create policy "seller edits own listing draft" on public.cashup_listings
 for update to authenticated using (owner_user_id=(select auth.uid()) and status in ('draft','review'))
@@ -298,8 +297,7 @@ for select to anon, authenticated using (
 );
 create policy "seller creates deal draft" on public.cashup_deals
 for insert to authenticated with check (
-  owner_user_id=(select auth.uid()) and status='draft' and
-  exists(select 1 from public.cashup_sellers s where s.id=cashup_deals.seller_id and s.owner_user_id=(select auth.uid()))
+  owner_user_id=(select auth.uid()) and status='draft'
 );
 create policy "seller edits own deal draft" on public.cashup_deals
 for update to authenticated using (owner_user_id=(select auth.uid()) and status in ('draft','review'))
@@ -315,8 +313,7 @@ for select to anon, authenticated using (
 );
 create policy "seller creates auction draft" on public.cashup_auctions
 for insert to authenticated with check (
-  owner_user_id=(select auth.uid()) and status='draft' and
-  exists(select 1 from public.cashup_sellers s where s.id=cashup_auctions.seller_id and s.owner_user_id=(select auth.uid()))
+  owner_user_id=(select auth.uid()) and status='draft'
 );
 create policy "seller edits own auction draft" on public.cashup_auctions
 for update to authenticated using (owner_user_id=(select auth.uid()) and status='draft')
