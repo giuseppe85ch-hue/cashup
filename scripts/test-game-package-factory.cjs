@@ -12,12 +12,12 @@ try {
   ], { cwd: root, encoding: "utf8" });
   const result = JSON.parse(output);
   assert.equal(result.status, "design");
-  assert.equal(result.countsTowardTwoMillion, false);
+  assert.equal(result.countsTowardMainCatalog, false);
   const pkg = JSON.parse(fs.readFileSync(path.join(target, "game.json"), "utf8"));
   assert.equal(pkg.familyId, "logic-grid");
   assert.equal(pkg.playable, false);
   assert.equal(pkg.productionReady, false);
-  assert.equal(pkg.counting.countsTowardTwoMillion, false);
+  assert.equal(pkg.counting.countsTowardMainCatalog, false);
   assert.equal(pkg.qualityGates.releaseApproval, false);
   assert.ok(fs.existsSync(path.join(target, "src", "index.js")));
   process.stdout.write("PASS: game package factory creates a family-linked, uncounted scaffold with explicit release gates.\n");
