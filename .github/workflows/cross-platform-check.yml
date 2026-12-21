@@ -105,6 +105,8 @@ jobs:
         run: npm run test:direct-sponsorship-sales-pipeline
       - name: Validate interactive local sponsorship pipeline
         run: npm run test:direct-sponsorship-sales-pipeline-ui
+      - name: Validate evidence-gated sponsor media kit builder
+        run: npm run test:media-kit-builder
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
