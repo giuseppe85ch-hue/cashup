@@ -8,8 +8,9 @@ const end=page.indexOf("</script>",start);
 assert.ok(start>=0&&end>start,"global search module script must exist");
 const moduleSource=page.slice(start+'<script type="module">'.length,end).split("\n").slice(3).join("\n");
 new Function(moduleSource);
-for(const token of ['collectLocalContent(localStorage,modules)','mergeContentRecords(cloudRows,localRows())','cashup_module_records','eq("owner_user_id",activeUser.id)','limit(1000)','origin:"cloud"'])assert.ok(page.includes(token),"missing search behavior: "+token);
+for(const token of ['collectLocalContent(getLocalStorage(),modules)','mergeContentRecords(cloudRows,localRows())','cashup_module_records','eq("owner_user_id",activeUser.id)','limit(1000)','origin:"cloud"'])assert.ok(page.includes(token),"missing search behavior: "+token);
 assert.ok(page.includes("initialize().catch"),"search initialization errors must be shown");
+assert.ok(page.includes("function getLocalStorage(){try{return window.localStorage;}catch{return null;}}"),"search must tolerate blocked localStorage access");
 assert.ok(page.includes("encodeURIComponent(r.module_key)"),"workspace destination must be encoded");
 assert.ok(page.includes("esc(r.title)")&&page.includes("esc(r.description.slice(0,500))"),"record content must be escaped before rendering");
 assert.ok(page.includes("mergeContentRecords(cloudRows,localRows())"),"shared service must deduplicate cloud/local records");
@@ -18,4 +19,5 @@ assert.ok(fs.readFileSync("ecosystem/content-service.mjs","utf8").includes('orig
 assert.ok(hub.includes('href="/ecosystem/search.html"'),"ecosystem hub must link to global search");
 assert.ok(workspace.includes('href="/ecosystem/search.html"'),"every workspace must link to global search");
 assert.ok(workspace.includes("readLocalContent")&&workspace.includes("writeLocalContent"),"workspaces must use shared local content primitives");
+assert.ok(workspace.includes("function getLocalStorage(){try{return window.localStorage;}catch{return null;}}"),"workspaces must tolerate blocked localStorage access");
 console.log("CASHUP global search: PASS — script syntax, owner-scoped cloud query, local fallback, safe rendering, deduplication and hub navigation.");
