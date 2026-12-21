@@ -44,6 +44,18 @@ Deno.serve(async (req) => {
       return respond(200,{ok:true,...data},origin);
     }
 
+    if(action==="create_from_quote") {
+      const quoteId=String(body?.quote_id||"");
+      const key=String(body?.idempotency_key||"");
+      if(!uuid.test(quoteId)||key.length<8||key.length>200)
+        return respond(400,{error:"Invalid checkout quote input"},origin);
+      const {data,error}=await admin.rpc("cashup_commerce_create_order_from_quote",{
+        p_buyer_user_id:user.id,p_quote_id:quoteId,p_idempotency_key:key
+      });
+      if(error) return respond(409,{error:"Checkout quote is expired, already consumed, changed or no longer eligible"},origin);
+      return respond(200,{ok:true,...data},origin);
+    }
+
     if(action==="cancel") {
       const orderId=String(body?.order_id||"");
       if(!uuid.test(orderId)) return respond(400,{error:"Invalid order id"},origin);
