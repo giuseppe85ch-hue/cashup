@@ -55,6 +55,8 @@ jobs:
         run: npm run test:ecosystem-hub
       - name: Test private cross-module ecosystem search
         run: npm run test:ecosystem-search
+      - name: Test shared cross-module content service
+        run: npm run test:content-service
       - name: Test CASHUP Commerce and Business Desk
         run: npm run test:commerce-desk
       - name: Test CASHUP Seller Desk
