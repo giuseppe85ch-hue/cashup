@@ -47,7 +47,7 @@ assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflex
 assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
 assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\)\$/,"cloud progress must allow all fifteen playable game IDs");
 assert.match(cloud,/supabase\.auth\.onAuthStateChange\(\(event, session\)/,"cloud progress must react to auth sessions");
-assert.match(cloud,/if\(pendingEvents\.length\) void flushPending\(currentUserId\)/,"queued pre-session game events must flush after sign-in");
+assert.match(cloud,/if\s*\(pendingEvents\.length\) void flushPending\(currentUserId\)/,"queued pre-session game events must flush after sign-in");
 assert.match(cloud,/pendingEvents\.length = 0/,"queued events must be cleared on sign-out to prevent cross-account writes");
 assert.match(cloud,/\.select\("progress, score"\)/,"cloud progress must read existing values before merging");
 assert.match(cloud,/Math\.max\(plays, Math\.floor\(Number\(oldProgress\.total_plays\)/,"cloud progress must not lower the previously observed play count");
