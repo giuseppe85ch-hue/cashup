@@ -237,3 +237,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Catalogue: `ecosystem/global-sector-expansion-2026-12-21.json`; strategy: `docs/CASHUP-GLOBAL-SECTOR-EXPANSION-2026-12-21.md`.
 - Validation command: `npm run test:global-sector-expansion`. Every entry is explicitly marked as an unimplemented idea requiring human approval and country/sector validation.
 - The four preceding opportunity waves plus this one total **1,124 catalogued hypotheses** (114 + 200 + 160 + 250 + 400); this is not a count of working products or revenue streams.
+
+
+## Profit-focused global ecosystem expansion — 21 December 2026
+
+- Added **5,000 further opportunity hypotheses across 100 sectors** (50 per sector), prioritising recurring B2B SaaS, licensing, marketplace commissions, qualified leads, sponsored visibility and premium analytics.
+- Every record includes a buyer segment, proposed product, monetization model, qualitative priority, target market cluster and validation method.
+- Catalogue: `ecosystem/profit-focused-global-opportunities-2026-12-21.json` plus ten data shards under `ecosystem/profit-opportunities/`; strategy: `docs/CASHUP-5000-PROFIT-FOCUSED-GLOBAL-OPPORTUNITIES-2026-12-21.md`.
+- Regression: `npm run test:profit-focused-opportunities`, integrated into cross-platform CI.
+- These are unvalidated hypotheses, not 5,000 implemented products or guaranteed income. No provider, contract, paid service, external developer, production database or deployment is activated by this backlog.
