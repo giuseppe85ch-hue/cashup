@@ -47,7 +47,8 @@
     "test:ecosystem-search": "node scripts/test-ecosystem-search.cjs",
     "test:trust-reports": "node scripts/test-trust-reports.cjs",
     "test:content-service": "node scripts/test-content-service.mjs",
-    "test:shared-content-contract": "node scripts/test-shared-content-contract.cjs"
+    "test:shared-content-contract": "node scripts/test-shared-content-contract.cjs",
+    "test:content-archive": "node scripts/test-content-archive.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
