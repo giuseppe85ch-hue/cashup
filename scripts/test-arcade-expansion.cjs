@@ -46,6 +46,12 @@ assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected
 assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflexActive=false;clearInterval\(reflexTimer\)/,"reflex game must finish once and clear its timer");
 assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
 assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\)\$/,"cloud progress must allow all fifteen playable game IDs");
+assert.match(cloud,/supabase\.auth\.onAuthStateChange\(\(event, session\)/,"cloud progress must react to auth sessions");
+assert.match(cloud,/if\(pendingEvents\.length\) void flushPending\(currentUserId\)/,"queued pre-session game events must flush after sign-in");
+assert.match(cloud,/pendingEvents\.length = 0/,"queued events must be cleared on sign-out to prevent cross-account writes");
+assert.match(cloud,/\.select\("progress, score"\)/,"cloud progress must read existing values before merging");
+assert.match(cloud,/Math\.max\(plays, Math\.floor\(Number\(oldProgress\.total_plays\)/,"cloud progress must not lower the previously observed play count");
+
 assert.equal(ids.length,15,"expected fifteen unique playable game IDs");
 assert.match(register, /Status: 15 playable arcade prototypes/);
 process.stdout.write("PASS: fifteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
