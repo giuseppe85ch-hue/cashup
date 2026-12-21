@@ -95,6 +95,8 @@ jobs:
         run: npm run test:new-monetization-opportunities
       - name: Validate direct advertising sales playbook and ratecard
         run: npm run test:direct-advertising-ratecard
+      - name: Validate local advertising revenue estimator
+        run: npm run test:advertising-revenue-estimator
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
