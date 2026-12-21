@@ -19,6 +19,7 @@ The additive migration `supabase/migrations/20261221020000_cashup_shared_commerc
 - Seller, listing, deal and auction drafts are scoped to the authenticated owner.
 - Public reads are limited to verified sellers and approved/published listings, active offers or open auctions.
 - Browser users cannot self-verify sellers, publish listings, activate offers, open auctions, write partner funding or insert bids.
+- Public and authenticated client column grants omit seller/listing/deal/auction owner UUIDs, moderator UUIDs and bid idempotency keys; clients receive only display-safe fields.
 - Cashback campaigns cannot activate without verified partner funding in the same currency.
 - Bid insertion locks the auction row, checks the active time window, rejects seller self-bidding and enforces the minimum increment.
 - Bid records cannot be updated or deleted.
