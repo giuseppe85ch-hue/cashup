@@ -1,7 +1,7 @@
 {
   "project": "CASHUP",
   "catalog_version": 8,
-  "status": "600_categories_20000_catalog_concepts",
+  "status": "historical_600_category_plan_snapshot",
   "generated_on": "2026-11-19",
   "category_count": 600,
   "target_concepts": 2000000,
@@ -4956,9 +4956,10 @@
       "localization review"
     ]
   },
-  "note": "Le prime 100 categorie hanno concept già catalogati. Le categorie 101–600 sono pianificate e saranno popolate, localizzate e validate progressivamente.",
+  "note": "Historical planning snapshot for the approved 600-category discovery target. Current category status and the additional 400 proposals are tracked in games/catalog-index.json (catalog version 10); the broad 100-category family taxonomy is tracked in games/catalog-policy.json. This file is retained for planning history and is not the authoritative live category inventory.",
   "launch_target_titles": 20000,
   "notes": [
+    "Status clarification (2026-12-22): this file is a historical 600-category planning snapshot. The authoritative detailed index is games/catalog-index.json: 100 authored + 500 planned = 600 approved-plan categories, plus 400 proposed records (not approved). The separate broad family taxonomy has 100 categories.",
     "Obiettivo catalogo aggiornato: 20.000 concept in 600 categorie; obiettivo progressivo di catalogo fino a 60.000 concept.",
     "I 20.000 titoli catalogati sono concept: non equivalgono a giochi già sviluppati, giocabili o testati.",
     "Obiettivo separato al lancio: almeno 1.000 giochi completi, giocabili e collaudati; non dichiararli pronti finché non superano QA.",
