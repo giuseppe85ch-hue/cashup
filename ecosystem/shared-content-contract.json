@@ -75,6 +75,27 @@
     "Implement explicit local-to-cloud migration with preview, conflict handling and user consent.",
     "Add version history and optimistic concurrency before multi-device editing.",
     "Add moderator-only publication and audit trail before public visibility.",
-    "Run browser and Android device tests before deployment."
-  ]
+    "Run browser and Android device tests before deployment.",
+    "Apply the governance migration only after the base content table exists in staging and backup is confirmed.",
+    "Assign moderator role only through a trusted server-side admin process using app_metadata; never accept self-assigned user_metadata.",
+    "Deploy the moderation Edge Function only after JWT verification and moderator authorization tests pass.",
+    "Test revision capture, moderator approval/rejection/pause, and owner isolation in staging with separate accounts."
+  ],
+  "governance": {
+    "migration": "supabase/migrations/20261221090000_cashup_content_governance.sql",
+    "version_table": "public.cashup_module_record_versions",
+    "moderation_audit_table": "public.cashup_module_moderation_events",
+    "version_capture": "database trigger records insert/update/delete snapshots with monotonic per-record version numbers",
+    "history_access": "owner-only select; clients cannot insert/update/delete history",
+    "moderation_rpc": "public.cashup_moderate_module_record",
+    "moderation_rpc_access": "service_role only",
+    "moderator_authorization": "Edge Function validates server-managed user.app_metadata.cashup_role=moderator; user_metadata is not trusted",
+    "decisions": {
+      "approve": "pending to published; only if sector module is active; public or unlisted visibility",
+      "reject": "pending/paused to archived private",
+      "pause": "published to paused private"
+    },
+    "live_verified": false,
+    "moderator_claims_configured": false
+  }
 }
