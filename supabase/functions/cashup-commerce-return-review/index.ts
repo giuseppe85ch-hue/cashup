@@ -49,8 +49,7 @@ Deno.serve(async(req)=>{
 
   if(action==="request_refund"){
    if(!roles.includes("finance_operator"))return reply(403,{error:"Finance operator role required"},origin);
-   if(record.status!=="approved"&&record.status!=="item_received")
-    return reply(409,{error:"Return must be approved and, where required, received before refund request"},origin);
+   // The database RPC handles eligibility and idempotent replay atomically.
    const amount=Number(body?.amount_minor),key=String(body?.idempotency_key||"");
    if(!Number.isSafeInteger(amount)||amount<=0||amount>Number(record.requested_amount_minor)||key.length<8||key.length>200)
     return reply(400,{error:"Invalid refund amount or idempotency key"},origin);
