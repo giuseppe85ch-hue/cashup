@@ -109,6 +109,8 @@ jobs:
         run: npm run test:media-kit-builder
       - name: Validate commercial agreements, commissions and refunds desk
         run: npm run test:commercial-controls-desk
+      - name: Validate fiscal administration and cashflow control desk
+        run: npm run test:fiscal-admin-control-desk
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
