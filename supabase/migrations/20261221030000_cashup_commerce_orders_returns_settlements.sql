@@ -677,3 +677,59 @@ end;
 $$;
 revoke all on function public.cashup_commerce_build_seller_settlement(uuid,timestamptz,timestamptz,integer,bigint) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_build_seller_settlement(uuid,timestamptz,timestamptz,integer,bigint) to service_role;
+
+
+-- Atomic finance-authorized refund request record; does not contact a payment provider.
+create or replace function public.cashup_commerce_request_refund(
+  p_return_case_id uuid,p_amount_minor bigint,p_idempotency_key text
+) returns jsonb
+language plpgsql security definer
+set search_path=pg_catalog,public,auth,pg_temp
+as $$
+declare
+  v_return public.cashup_commerce_return_cases%rowtype;
+  v_financial_order_id uuid;
+  v_existing public.cashup_commerce_refunds%rowtype;
+  v_refund public.cashup_commerce_refunds%rowtype;
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
+  if p_return_case_id is null or p_amount_minor is null or p_amount_minor<=0
+     or p_idempotency_key is null or char_length(p_idempotency_key) not between 8 and 200 then
+    raise exception 'Invalid refund request';
+  end if;
+  select * into v_return from public.cashup_commerce_return_cases
+    where id=p_return_case_id for update;
+  if not found or v_return.status not in ('approved','item_received')
+     or p_amount_minor>v_return.requested_amount_minor then
+    raise exception 'Return is not eligible for this refund amount';
+  end if;
+  select financial_order_id into v_financial_order_id
+    from public.cashup_commerce_orders where id=v_return.order_id;
+  if not found then raise exception 'Financial order not found'; end if;
+
+  select * into v_existing from public.cashup_commerce_refunds
+    where idempotency_key=p_idempotency_key for update;
+  if found then
+    if v_existing.return_case_id<>p_return_case_id
+       or v_existing.financial_order_id<>v_financial_order_id
+       or v_existing.amount_minor<>p_amount_minor
+       or v_existing.currency<>v_return.currency then
+      raise exception 'Refund idempotency key reused with different request data';
+    end if;
+    return jsonb_build_object('refund_id',v_existing.id,'status',v_existing.status,'idempotent_replay',true,
+      'provider_refund_not_sent',true);
+  end if;
+
+  insert into public.cashup_commerce_refunds(
+    return_case_id,financial_order_id,amount_minor,currency,idempotency_key,status
+  ) values(
+    p_return_case_id,v_financial_order_id,p_amount_minor,v_return.currency,p_idempotency_key,'requested'
+  ) returning * into v_refund;
+  update public.cashup_commerce_return_cases set status='refund_pending'
+    where id=p_return_case_id and status=v_return.status;
+  return jsonb_build_object('refund_id',v_refund.id,'status',v_refund.status,'idempotent_replay',false,
+    'provider_refund_not_sent',true);
+end;
+$$;
+revoke all on function public.cashup_commerce_request_refund(uuid,bigint,text) from public,anon,authenticated;
+grant execute on function public.cashup_commerce_request_refund(uuid,bigint,text) to service_role;
