@@ -56,11 +56,12 @@ begin
  end;
 end $$;
 reset role;
+select id as test_record_id from public.cashup_module_records limit 1 \gset
 
 set role service_role;
 select set_config('request.jwt.claim.role','service_role',false);
 select public.cashup_moderate_module_record(
- (select id from public.cashup_module_records limit 1),'approve','Approved by isolated test','public','11111111-1111-4111-8111-111111111111'
+ :'test_record_id'::uuid,'approve','Approved by isolated test','public','11111111-1111-4111-8111-111111111111'
 );
 reset role;
 
