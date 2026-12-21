@@ -169,7 +169,7 @@ begin
   'shipping_minor',v_shipping_minor::bigint,'tax_minor',v_tax::bigint,'total_minor',v_total::bigint,
   'tax_included_in_prices',v_tax_rule.price_includes_tax,'shipping_service',v_shipping.service_name,
   'handling_days',v_shipping.handling_days,'expires_in_seconds',600,'quote_only_no_order_or_payment',true);
-end; $;
+end; $$;
 revoke all on function public.cashup_commerce_quote_cart(uuid,char,text) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_quote_cart(uuid,char,text) to service_role;
 
@@ -320,7 +320,7 @@ begin
   'tax_minor',v_quote.tax_minor,'tax_included_in_prices',v_quote.tax_included_in_prices,
   'total_minor',v_quote.total_minor,'currency',v_quote.currency,'line_count',v_lines,
   'reservation_expires_at',now()+interval '15 minutes','payment_not_started',true);
-end; $;
+end; $$;
 revoke all on function public.cashup_commerce_create_order_from_quote(uuid,uuid,text) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_create_order_from_quote(uuid,uuid,text) to service_role;
 
@@ -386,7 +386,7 @@ begin
  from public.cashup_seller_settlement_items i where i.settlement_id=s.id and i.order_id=v_order.id
   and s.status in ('draft','review','approved','payable');
  return jsonb_build_object('return_id',v_return.id,'status',v_return.status,'idempotent_replay',false);
-end; $;
+end; $$;
 revoke all on function public.cashup_commerce_request_return(uuid,uuid,text,text,bigint) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_request_return(uuid,uuid,text,text,bigint) to service_role;
 
@@ -414,7 +414,7 @@ begin
   v_count:=v_count+1;
  end loop;
  return v_count;
-end; $;
+end; $$;
 revoke all on function public.cashup_commerce_release_order_reservations(uuid) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_release_order_reservations(uuid) to service_role;
 
