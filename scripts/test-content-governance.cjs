@@ -9,8 +9,8 @@ const contract=JSON.parse(fs.readFileSync("ecosystem/shared-content-contract.jso
 const importMigration=fs.readFileSync("supabase/migrations/20261221100000_cashup_local_content_import.sql","utf8");
 const archive=fs.readFileSync("ecosystem/archive.html","utf8");
 for(const token of ["cashup_module_record_versions","cashup_module_moderation_events","enable row level security","owner_user_id=auth.uid()","cashup_module_record_capture_version","cashup_moderate_module_record","auth.role()","service_role","pg_advisory_xact_lock","unique(record_id,version_no)"])assert.ok(migration.includes(token),"migration missing "+token);
-assert.ok(migration.includes("revoke all on function public.cashup_moderate_module_record(uuid,text,text,text) from public,anon,authenticated"));
-assert.ok(migration.includes("grant execute on function public.cashup_moderate_module_record(uuid,text,text,text) to service_role"));
+assert.ok(migration.includes("revoke all on function public.cashup_moderate_module_record(uuid,text,text,text,uuid) from public,anon,authenticated"));
+assert.ok(migration.includes("grant execute on function public.cashup_moderate_module_record(uuid,text,text,text,uuid) to service_role"));
 assert.ok(fn.includes('roles.includes("content_moderator")'));
 assert.ok(queue.includes('roles.includes("content_moderator")'));
 assert.ok(fn.includes("allowedOrigins")&&queue.includes("allowedOrigins"),"moderation endpoints must use restricted CORS origins");
@@ -22,6 +22,8 @@ assert.ok(workspace.includes("cashup_module_record_versions")&&workspace.include
 assert.ok(workspace.includes('eq("updated_at",previous.updatedAt)'),"workspace edits must use optimistic concurrency");
 assert.ok(!fn.includes("user.user_metadata"));
 assert.ok(fn.includes('admin.rpc("cashup_moderate_module_record"'));
+assert.ok(fn.includes("p_moderator_user_id: user.id"));
+assert.ok(migration.includes("p_moderator_user_id uuid")&&migration.includes("moderator_user_id,p_decision"));
 assert.ok(fn.includes("SUPABASE_SERVICE_ROLE_KEY"));
 assert.equal(contract.current_backend.live_verified,false);
 assert.ok(contract.required_activation_gates.some(x=>x.toLowerCase().includes("moderator")));
