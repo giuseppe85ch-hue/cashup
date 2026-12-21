@@ -73,7 +73,7 @@ do $$ begin
   begin
     update public.cashup_deals set status='active',
       approved_by='10000000-0000-4000-8000-000000000001',approved_at=now()
-    where id=:'deal_id';
+    where id=current_setting('test.deal_id')::uuid;
     raise exception 'Unfunded cashback deal was activated';
   exception when raise_exception then
     if sqlerrm='Unfunded cashback deal was activated' then raise; end if;
@@ -93,7 +93,7 @@ values(:'auction_id','20000000-0000-4000-8000-000000000002',1000,'test-bid-key-0
 do $$ begin
   begin
     insert into public.cashup_auction_bids(auction_id,bidder_user_id,amount_minor,idempotency_key)
-    values(:'auction_id','10000000-0000-4000-8000-000000000001',1200,'test-bid-key-0002');
+    values(current_setting('test.auction_id')::uuid,'10000000-0000-4000-8000-000000000001',1200,'test-bid-key-0002');
     raise exception 'Seller was able to bid on own auction';
   exception when raise_exception then
     if sqlerrm='Seller was able to bid on own auction' then raise; end if;
@@ -103,7 +103,7 @@ end $$;
 do $$ begin
   begin
     insert into public.cashup_auction_bids(auction_id,bidder_user_id,amount_minor,idempotency_key)
-    values(:'auction_id','20000000-0000-4000-8000-000000000002',1050,'test-bid-key-0003');
+    values(current_setting('test.auction_id')::uuid,'20000000-0000-4000-8000-000000000002',1050,'test-bid-key-0003');
     raise exception 'Bid below minimum increment was accepted';
   exception when raise_exception then
     if sqlerrm='Bid below minimum increment was accepted' then raise; end if;
