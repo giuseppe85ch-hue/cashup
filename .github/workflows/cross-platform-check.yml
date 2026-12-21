@@ -99,6 +99,8 @@ jobs:
         run: npm run test:advertising-revenue-estimator
       - name: Validate ranked affiliate prospect register
         run: npm run test:affiliate-prospect-priorities
+      - name: Validate direct brand sponsorship prospect register
+        run: npm run test:direct-brand-sponsorship-prospects
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
