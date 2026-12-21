@@ -18,8 +18,9 @@
 - Account deletion cascades remove content versions. The trigger explicitly skips snapshots for a user already being deleted.
 
 ### Moderation
-- cashup-content-moderate Edge Function checks a valid JWT and the server-managed app_metadata.cashup_role=moderator claim. User-editable user_metadata is not trusted.
+- cashup-content-moderate Edge Function checks a valid JWT and the server-managed app_metadata.cashup_roles includes content_moderator claim. User-editable user_metadata is not trusted.
 - The database RPC is callable only by service_role.
+- The staff console is ecosystem/content-moderation.html; the moderator-only queue endpoint lists pending and published records, while the decision endpoint applies approval, rejection or pause.
 - Approval is allowed only for pending content in an active sector module, and publishes as public or unlisted.
 - Rejection archives the private record; pause changes a published record to private paused.
 - Every decision is written to cashup_module_moderation_events; the content version trigger also captures the resulting record change.
