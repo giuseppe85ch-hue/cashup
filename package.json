@@ -70,7 +70,8 @@
     "test:ad-affiliate-detailed": "node scripts/test-ad-affiliate-detailed.cjs",
     "test:ad-affiliate-portfolio": "node scripts/test-ad-affiliate-portfolio.cjs",
     "test:campaign-measurement-studio": "node scripts/test-campaign-measurement-studio.cjs",
-    "test:affiliate-operations-hub": "node scripts/test-affiliate-operations-hub.cjs"
+    "test:affiliate-operations-hub": "node scripts/test-affiliate-operations-hub.cjs",
+    "test:sponsored-placement-manager": "node scripts/test-sponsored-placement-manager.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
