@@ -1,6 +1,6 @@
 {
   "project": "CASHUP",
-  "catalog_version": 10,
+  "catalog_version": 11,
   "total_concepts": 20000,
   "files": [
     {
@@ -6105,17 +6105,18 @@
     "Il catalogo contiene concept, non giochi completi o giocabili.",
     "Conteggiare come pronti al lancio soltanto giochi con build funzionante, test e QA superati.",
     "games/catalog-1000.json è un archivio legacy e non fa parte del conteggio ufficiale.",
-    "The former fixed 2,000,000 concept target is retired. The main catalogue has no fixed upper limit; the current evidence remains 20,000 authored concepts, while complete-game launch and quality gates are defined in targets and games/catalog-policy.json."
+    "The former fixed 2,000,000 concept target is retired. The main catalogue has no fixed upper limit; the current evidence remains 20,000 authored concepts, while complete-game launch and quality gates are defined in targets and games/catalog-policy.json.",
+    "Taxonomy hierarchy: 100 broad family-classification categories; 600 total detailed discovery-plan categories (100 authored + 500 planned); 400 additional indexed proposals, not approved. The 1,000 indexed records are not 1,000 active categories."
   ],
   "target_concepts": null,
   "target_categories": 600,
   "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
   "planned_categories": 500,
-  "launch_target_complete_games": 1000,
+  "launch_target_complete_games": 20000000,
   "currently_complete_games": 0,
   "currently_playable_prototypes": 15,
-  "category_target_distribution": "Category IDs 001–200: 3,334 concepts each; category IDs 201–600: 3,333 concepts each; total exactly 2,000,000.",
+  "category_target_distribution": "No fixed concept allocation by category. The approved discovery plan covers 600 total categories (100 authored + 500 planned); 400 further records are proposals only. Game completion targets are governed by games/catalog-policy.json.",
   "targets": {
     "mainCatalogMinimumCompleteGames": 25000001,
     "mainCatalogTotalCompleteGames": null,
@@ -6126,6 +6127,7 @@
     "categoryExpansionPath": "games/catalog-expansion-2026-12-21.json",
     "totalIndexedCategoryRecords": 1000,
     "totalApprovedPlanCategories": 600,
-    "additionalProposedCategories": 400
+    "additionalProposedCategories": 400,
+    "plannedAdditionalCategories": 500
   }
 }
