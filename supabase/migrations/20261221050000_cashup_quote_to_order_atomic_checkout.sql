@@ -31,6 +31,50 @@ alter table public.cashup_commerce_return_cases
  add constraint cashup_commerce_return_cases_requested_amount_minor_check
  check(requested_amount_minor>0);
 
+create or replace function public.cashup_commerce_cart_add(
+ p_buyer_user_id uuid,p_listing_id uuid,p_quantity integer
+) returns jsonb language plpgsql security definer
+set search_path=pg_catalog,public,auth,pg_temp as $
+declare v_listing public.cashup_listings%rowtype; v_seller public.cashup_sellers%rowtype;
+ v_cart public.cashup_commerce_carts%rowtype; v_count integer;
+begin
+ if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
+ if p_buyer_user_id is null or p_listing_id is null or p_quantity is null or p_quantity not between 1 and 100 then
+  raise exception 'Invalid cart item';
+ end if;
+ insert into public.cashup_commerce_carts(buyer_user_id) values(p_buyer_user_id)
+ on conflict(buyer_user_id) do update set status='open',updated_at=now()
+ returning * into v_cart;
+ select * into v_cart from public.cashup_commerce_carts where id=v_cart.id for update;
+ select * into v_listing from public.cashup_listings where id=p_listing_id for update;
+ if not found or v_listing.status<>'published' or v_listing.visibility<>'public' or v_listing.price_minor<=0 then
+  raise exception 'Listing is unavailable';
+ end if;
+ select * into v_seller from public.cashup_sellers where id=v_listing.seller_id;
+ if not found or v_seller.verification_status<>'verified' or v_seller.owner_user_id=p_buyer_user_id then
+  raise exception 'Seller is not eligible';
+ end if;
+ if exists(select 1 from public.cashup_commerce_cart_items ci
+  join public.cashup_listings l on l.id=ci.listing_id
+  join public.cashup_sellers s on s.id=l.seller_id
+  where ci.cart_id=v_cart.id and (l.seller_id<>v_listing.seller_id or l.currency<>v_listing.currency
+   or s.owner_user_id<>v_seller.owner_user_id)) then
+  raise exception 'A cart can contain one seller and one currency per checkout';
+ end if;
+ if not exists(select 1 from public.cashup_commerce_cart_items where cart_id=v_cart.id and listing_id=p_listing_id)
+  and (select count(*) from public.cashup_commerce_cart_items where cart_id=v_cart.id)>=100 then
+  raise exception 'Cart line limit reached';
+ end if;
+ if p_quantity>v_listing.quantity then raise exception 'Requested quantity exceeds available stock'; end if;
+ insert into public.cashup_commerce_cart_items(cart_id,listing_id,quantity)
+ values(v_cart.id,p_listing_id,p_quantity)
+ on conflict(cart_id,listing_id) do update set quantity=excluded.quantity,updated_at=now();
+ select count(*) into v_count from public.cashup_commerce_cart_items where cart_id=v_cart.id;
+ return jsonb_build_object('cart_id',v_cart.id,'item_count',v_count,'quantity',p_quantity,'currency',v_listing.currency);
+end $;
+revoke all on function public.cashup_commerce_cart_add(uuid,uuid,integer) from public,anon,authenticated;
+grant execute on function public.cashup_commerce_cart_add(uuid,uuid,integer) to service_role;
+
 create or replace function public.cashup_commerce_quote_cart(
  p_buyer_user_id uuid,p_destination_country char(2),p_destination_region text default null
 ) returns jsonb language plpgsql security definer
@@ -199,6 +243,15 @@ begin
   v_check_subtotal:=v_check_subtotal+v_item.line_total_minor;
   v_lines:=v_lines+1;
  end loop;
+ if exists(
+  with current_lines as (
+   select listing_id,quantity from public.cashup_commerce_cart_items where cart_id=v_cart.id
+  ), quoted_lines as (
+   select x.listing_id,x.quantity from jsonb_to_recordset(v_quote.item_snapshot) as x(listing_id uuid,quantity integer)
+  )
+  select 1 from current_lines c full outer join quoted_lines q using(listing_id)
+  where c.listing_id is null or q.listing_id is null or c.quantity<>q.quantity
+ ) then raise exception 'Cart changed after checkout quote'; end if;
  if v_lines=0 or v_lines>100 or v_check_subtotal<>v_quote.subtotal_minor
   or v_quote.total_minor<>v_quote.subtotal_minor+v_quote.shipping_minor+
     case when v_quote.tax_included_in_prices then 0 else v_quote.tax_minor end then
