@@ -1,6 +1,7 @@
 const fs=require("node:fs"),path=require("node:path");
 const root=path.join(__dirname,"..");
 const sql=fs.readFileSync(path.join(root,"supabase/migrations/20261221040000_cashup_cart_tax_shipping_quotes.sql"),"utf8");
+const conversion=fs.readFileSync(path.join(root,"supabase/migrations/20261221050000_cashup_quote_to_order_atomic_checkout.sql"),"utf8");
 const fn=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-cart/index.ts"),"utf8");
 const pg=fs.readFileSync(path.join(root,"supabase/tests/commerce_orders_returns_settlements_test.sql"),"utf8");
 for(const table of ["cashup_commerce_carts","cashup_commerce_cart_items","cashup_commerce_tax_rules","cashup_commerce_shipping_rates","cashup_commerce_checkout_quotes"])
@@ -15,11 +16,12 @@ for(const control of ["cashup_commerce_cart_add","cashup_commerce_cart_remove","
 if(!/grant select on public\.cashup_commerce_carts[\s\S]*?to authenticated/.test(sql))
  throw Error("Authenticated users must have read-only access to their own carts");
 for(const control of ['auth.auth.getUser(bearer[1])','cashup_commerce_cart_add','cashup_commerce_cart_remove',
- 'cashup_commerce_quote_cart','destination_country','new TextEncoder().encode(raw).byteLength>4096','const origins'])
+ 'cashup_commerce_quote_cart','cashup_commerce_create_order_from_quote','create_order_from_quote','destination_country','new TextEncoder().encode(raw).byteLength>4096','const origins'])
  if(!fn.includes(control))throw Error("Missing cart Edge Function control: "+control);
 if(fn.includes("user_metadata")||fn.includes("STRIPE_SECRET")||fn.includes("PAYPAL_SECRET"))
  throw Error("Cart endpoint must not trust editable metadata or imply live payment provider");
-for(const control of ["20261221040000_cashup_cart_tax_shipping_quotes.sql","cashup_commerce_cart_add",
- "cashup_commerce_quote_cart","quote_only_no_order_or_payment","TEST FIXTURE ONLY"])
+for(const control of ["20261221040000_cashup_cart_tax_shipping_quotes.sql","20261221050000_cashup_quote_to_order_atomic_checkout.sql","cashup_commerce_cart_add",
+ "cashup_commerce_quote_cart","cashup_commerce_create_order_from_quote","quote_only_no_order_or_payment","checkout-test-key-0001","Multi-line checkout did not create two order items","TEST FIXTURE ONLY"])
  if(!pg.includes(control))throw Error("Missing cart/quote PostgreSQL integration test: "+control);
-console.log("CASHUP cart and checkout quote checks verified: owner-scoped cart, same-seller/currency constraint, approved tax/shipping configuration, expiring quote snapshot, no order/payment side effects.");
+for(const control of ["tax_included_in_prices","cashup_commerce_create_order_from_quote","for update","idempotent_replay","reservation_expires_at","delete from public.cashup_commerce_cart_items","tax_rate_basis_points","shipping_per_item_minor","payment_not_started"]) if(!conversion.includes(control)) throw Error("Missing atomic quote-to-order control: "+control);
+console.log("CASHUP cart and checkout quote checks verified: owner-scoped cart, approved tax/shipping snapshots, inclusive/exclusive tax handling, atomic multi-line stock reservation, idempotent order conversion and no payment side effects.");
