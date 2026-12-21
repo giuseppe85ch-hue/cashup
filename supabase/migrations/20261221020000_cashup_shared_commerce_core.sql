@@ -119,7 +119,7 @@ create table if not exists public.cashup_auctions (
   buy_now_price_minor bigint check (buy_now_price_minor is null or buy_now_price_minor >= opening_price_minor),
   currency char(3) not null check (currency ~ '^[A-Z]{3}$'),
   status text not null default 'draft'
-    check (status in ('draft','scheduled','open','ended','awaiting_payment','settled','cancelled','disputed')),
+    check (status in ('draft','review','scheduled','open','ended','awaiting_payment','settled','cancelled','disputed')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   foreign key (seller_id, owner_user_id) references public.cashup_sellers(id, owner_user_id) on delete restrict,
@@ -295,7 +295,7 @@ for insert to authenticated with check (
   owner_user_id=(select auth.uid()) and status='draft' and visibility='private'
 );
 create policy "seller edits own listing draft" on public.cashup_listings
-for update to authenticated using (owner_user_id=(select auth.uid()) and status in ('draft','review'))
+for update to authenticated using (owner_user_id=(select auth.uid()) and status='draft')
 with check (owner_user_id=(select auth.uid()) and status in ('draft','review') and visibility='private');
 
 create policy "deal owner or active public read" on public.cashup_deals
@@ -309,7 +309,7 @@ for insert to authenticated with check (
   owner_user_id=(select auth.uid()) and status='draft'
 );
 create policy "seller edits own deal draft" on public.cashup_deals
-for update to authenticated using (owner_user_id=(select auth.uid()) and status in ('draft','review'))
+for update to authenticated using (owner_user_id=(select auth.uid()) and status='draft')
 with check (owner_user_id=(select auth.uid()) and status in ('draft','review'));
 
 create policy "auction owner or open public read" on public.cashup_auctions
@@ -326,7 +326,7 @@ for insert to authenticated with check (
 );
 create policy "seller edits own auction draft" on public.cashup_auctions
 for update to authenticated using (owner_user_id=(select auth.uid()) and status='draft')
-with check (owner_user_id=(select auth.uid()) and status='draft');
+with check (owner_user_id=(select auth.uid()) and status in ('draft','review'));
 
 create policy "bidder or seller reads bids" on public.cashup_auction_bids
 for select to authenticated using (
