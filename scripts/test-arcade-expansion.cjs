@@ -11,7 +11,7 @@ for (const id of ids) {
 }
 assert.match(extra, /if\(!guess\)\{\$\("word-status"\)\.textContent="Scrivi una parola prima di controllare\."/ , "word game must reject empty submissions without consuming a round");
 assert.match(extra, /event\.key==="Enter"\)\$\("word-submit"\)\.click\(\)/, "word game must support keyboard submission");
-assert.ok(extra.includes('const sequenceGuess=$("sequence-answer").value.trim();if(!/^\\d+$/.test(sequenceGuess))'), "sequence game must reject empty or non-numeric submissions without consuming a round");
+assert.ok(extra.includes(String.raw`const sequenceGuess=$("sequence-answer").value.trim();if(!/^\d+$/.test(sequenceGuess))`), "sequence game must reject empty or non-numeric submissions without consuming a round");
 assert.ok(extra.includes('if(scrambled.join("")===wa)scrambled.push(scrambled.shift())'), "word scramble must not reveal the answer in its original order");
 for (const id of ["path-memory", "secret-word", "target-sum", "higher-lower", "number-race"]) {
   assert.ok(source.includes('"'+id+'"'), "missing score key: "+id);
