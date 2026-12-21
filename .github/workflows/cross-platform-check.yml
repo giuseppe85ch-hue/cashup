@@ -45,6 +45,8 @@ jobs:
         run: npm run test:arcade-expansion
       - name: Validate expanded full-game taxonomy and separate mini-game cap
         run: node scripts/validate-game-catalog-policy.cjs
+      - name: Validate 1,000-category expansion and 25M/6.5M launch targets
+        run: npm run test:game-taxonomy-expansion
       - name: Test internal game package factory
         run: npm run test:game-factory
       - name: Validate complete ecosystem module registry
