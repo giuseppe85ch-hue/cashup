@@ -1,7 +1,7 @@
-import fs from "node:fs";
-import assert from "node:assert/strict";
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
 
-const file = new URL("../ecosystem/opportunity-backlog-2026-12-21.json", import.meta.url);
+const file = require("node:path").join(__dirname, "../ecosystem/opportunity-backlog-2026-12-21.json");
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
 assert.equal(data.product, "CASHUP");
 assert.equal(data.status, "opportunity-backlog-not-implemented");
