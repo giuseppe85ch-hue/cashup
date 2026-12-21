@@ -59,6 +59,8 @@ jobs:
         run: npm run test:content-service
       - name: Test shared content contract and activation gates
         run: npm run test:shared-content-contract
+      - name: Test cross-module archive backup and restore
+        run: npm run test:content-archive
       - name: Test CASHUP Commerce and Business Desk
         run: npm run test:commerce-desk
       - name: Test CASHUP Seller Desk
