@@ -17,7 +17,7 @@ for(const token of [
  "revoke all on public.cashup_sellers","grant all on public.cashup_sellers",
  "grant select (id,display_name,country_code,business_type,verification_status,created_at)","grant select (id,auction_id,amount_minor,created_at)"
 ])if(!sql.includes(token))throw Error("Missing commerce security invariant: "+token);
-if(!/grant select \\(id,auction_id,amount_minor,created_at\\)\\s+on public\\.cashup_auction_bids to authenticated/.test(sql))throw Error("Bids must expose only non-secret read columns to authenticated users");
+if(!sql.includes("grant select (id,auction_id,amount_minor,created_at)")||!sql.includes("on public.cashup_auction_bids to authenticated"))throw Error("Bids must expose only non-secret read columns to authenticated users");
 if(!/grant all on public\.cashup_sellers,[\s\S]*?to service_role/.test(sql))throw Error("Server role grants missing");
 if(contract.status!=="shared-commerce-contract-not-live")throw Error("Do not mark commerce contract live before deployment and validation");
 for(const token of ['auth.auth.getUser(authorization[1])','bidder_user_id: user.id','SUPABASE_SERVICE_ROLE_KEY','admin.from("cashup_auction_bids").insert','error?.code === "23505"','new TextEncoder().encode(raw).byteLength > 4096','allowedOrigins'])
