@@ -173,6 +173,8 @@ jobs:
         run: npm run test:support-trust
       - name: Test authenticated trust report intake
         run: npm run test:trust-reports
+      - name: Test DSA notice and appeals workflow desk
+        run: npm run test:notice-appeals-desk
       - name: Test CASHUP Travel and Local Desk
         run: npm run test:travel-local
       - name: Test CASHUP Motor and Mobility Desk
