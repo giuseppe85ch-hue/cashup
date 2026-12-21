@@ -22,7 +22,7 @@ for(const control of ["cashup_commerce_cart_add","cashup_commerce_cart_remove","
  if(!sql.includes(control))throw Error("Missing cart/quote database control: "+control);
 if(!/grant select on public\.cashup_commerce_carts[\s\S]*?to authenticated/.test(sql))
  throw Error("Authenticated users must have read-only access to their own carts");
-for(const control of ['auth.auth.getUser(bearer[1])','cashup_commerce_cart_add','cashup_commerce_cart_remove',
+for(const control of ['auth.auth.getUser(bearer[1])','action==="get_cart"','cashup_commerce_carts','cashup_commerce_cart_items','cashup_listings','eq("buyer_user_id",user.id)','total_quantity','available_quantity','cashup_commerce_cart_add','cashup_commerce_cart_remove',
  'cashup_commerce_quote_cart','cashup_commerce_create_order_from_quote','create_order_from_quote','destination_country','new TextEncoder().encode(raw).byteLength>4096','const origins'])
  if(!fn.includes(control))throw Error("Missing cart Edge Function control: "+control);
 if(fn.includes("user_metadata")||fn.includes("STRIPE_SECRET")||fn.includes("PAYPAL_SECRET"))
