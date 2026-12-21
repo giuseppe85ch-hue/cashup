@@ -1,0 +1,15 @@
+const fs=require("node:fs");
+const assert=require("node:assert/strict");
+const migration=fs.readFileSync("supabase/migrations/20261221090000_cashup_content_governance.sql","utf8");
+const fn=fs.readFileSync("supabase/functions/cashup-content-moderate/index.ts","utf8");
+const contract=JSON.parse(fs.readFileSync("ecosystem/shared-content-contract.json","utf8"));
+for(const token of ["cashup_module_record_versions","cashup_module_moderation_events","enable row level security","owner_user_id=auth.uid()","cashup_module_record_capture_version","cashup_moderate_module_record","auth.role()","service_role","pg_advisory_xact_lock","unique(record_id,version_no)"])assert.ok(migration.includes(token),"migration missing "+token);
+assert.ok(migration.includes("revoke all on function public.cashup_moderate_module_record(uuid,text,text,text) from public,anon,authenticated"));
+assert.ok(migration.includes("grant execute on function public.cashup_moderate_module_record(uuid,text,text,text) to service_role"));
+assert.ok(fn.includes('user.app_metadata?.cashup_role !== "moderator"'));
+assert.ok(!fn.includes("user.user_metadata"));
+assert.ok(fn.includes('admin.rpc("cashup_moderate_module_record"'));
+assert.ok(fn.includes("SUPABASE_SERVICE_ROLE_KEY"));
+assert.equal(contract.current_backend.live_verified,false);
+assert.ok(contract.required_activation_gates.some(x=>x.toLowerCase().includes("moderator")));
+console.log("CASHUP content governance: PASS — immutable versioning, owner-only history, server-only moderation RPC and app_metadata moderator gate.");
