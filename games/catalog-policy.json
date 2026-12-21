@@ -210,7 +210,23 @@
       "medical-science-and-health-education"
     ],
     "currentCategoryCount": 100,
-    "categoryTarget": 100
+    "categoryTarget": 100,
+    "catalogDiscovery": {
+      "indexedCategoryRecords": 1000,
+      "currentlyAuthoredCategories": 100,
+      "approvedExpansionPlanCategories": 600,
+      "additionalProposedCategories": 400,
+      "statusMeaning": {
+        "existing_category": "100 categories currently represented in the authored catalogue",
+        "planned_category": "500 additional categories in the approved 600-category expansion plan",
+        "proposed_category": "400 further discovery categories; proposals only, not approved or authored"
+      },
+      "relationshipToFamilyTaxonomy": "The 100 family-taxonomy categories are the broad classification layer. The 600-category discovery plan is a more detailed catalogue-navigation layer. The 1,000 indexed records include 400 proposals and must not be reported as 1,000 approved or active categories.",
+      "authoritativeSources": [
+        "games/catalog-index.json",
+        "games/catalog-350-categories-plan.json"
+      ]
+    }
   },
   "huntingAndAnimalWelfare": {
     "approach": "Authentic simulation, fieldcraft, species identification, habitat knowledge, safety, legal season awareness and responsible animal handling.",
