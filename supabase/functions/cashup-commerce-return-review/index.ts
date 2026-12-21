@@ -41,7 +41,7 @@ Deno.serve(async(req)=>{
    const transition=transitions[action];
    if(!transition.from.includes(record.status))return reply(409,{error:"Return case is not in a reviewable state"},origin);
    const {data,error}=await admin.from("cashup_commerce_return_cases")
-    .update({status:transition.to,resolution_note:String(body?.resolution_note||"").slice(0,2000)})
+    .update({status:transition.to,resolution_note:String(body?.resolution_note||"").slice(0,2000),reviewed_by:user.id,reviewed_at:new Date().toISOString()})
     .eq("id",returnId).eq("status",record.status).select("id,status").maybeSingle();
    if(error||!data)return reply(409,{error:"Return review action was rejected"},origin);
    return reply(200,{ok:true,return_id:data.id,status:data.status},origin);
@@ -54,7 +54,7 @@ Deno.serve(async(req)=>{
    if(!Number.isSafeInteger(amount)||amount<=0||amount>Number(record.requested_amount_minor)||key.length<8||key.length>200)
     return reply(400,{error:"Invalid refund amount or idempotency key"},origin);
    const {data,error}=await admin.rpc("cashup_commerce_request_refund",{
-    p_return_case_id:returnId,p_amount_minor:amount,p_idempotency_key:key
+    p_return_case_id:returnId,p_amount_minor:amount,p_idempotency_key:key,p_requested_by:user.id
    });
    if(error)return reply(409,{error:"Refund request could not be recorded"},origin);
    return reply(200,{ok:true,...data},origin);
