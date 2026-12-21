@@ -524,6 +524,38 @@
         "Open returns hold unsettled seller batches"
       ],
       "limitation": "No mark-paid action, payout provider or money transfer; endpoint reports money_transferred=false."
+    },
+    "cartAndCheckoutQuote": {
+      "status": "branch-migration-and-edge-function-not-deployed",
+      "migration": "supabase/migrations/20261221040000_cashup_cart_tax_shipping_quotes.sql",
+      "edgeFunction": "supabase/functions/cashup-commerce-cart/index.ts",
+      "tables": [
+        "cashup_commerce_carts",
+        "cashup_commerce_cart_items",
+        "cashup_commerce_tax_rules",
+        "cashup_commerce_shipping_rates",
+        "cashup_commerce_checkout_quotes"
+      ],
+      "actions": [
+        "add_item",
+        "remove_item",
+        "quote"
+      ],
+      "controls": [
+        "Cart ownership is derived from verified JWT",
+        "One seller and one currency per checkout",
+        "Tax and shipping configuration is empty by default and server-only",
+        "Missing or ambiguous jurisdiction rules fail closed",
+        "Quote snapshots expire after ten minutes",
+        "Quote does not reserve inventory, create an order or process payment"
+      ],
+      "limitations": [
+        "No multi-seller cart",
+        "One configured tax rate per cart only; no statutory VAT/sales-tax rules engine",
+        "Shipping is base plus per-item estimate, not a carrier rate",
+        "No duties, customs, invoice, carrier booking, label or tracking integration",
+        "Quote-to-order atomic conversion not implemented"
+      ]
     }
   }
 }
