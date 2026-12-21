@@ -89,6 +89,8 @@ jobs:
         run: npm run test:business-operations-contract
       - name: Validate Business Operations cloud import security contract
         run: npm run test:business-operations-cloud-import
+      - name: Validate international vertical opportunity atlas
+        run: npm run test:international-vertical-atlas
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
