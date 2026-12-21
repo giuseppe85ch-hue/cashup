@@ -3875,6 +3875,146 @@
       "fit": "Potential future scale partner for cashback/rewards, commerce and app surfaces",
       "status": "candidate-not-applied",
       "source": "https://www.affinity.com/publishers"
+    },
+    {
+      "name": "Usercentrics Affiliate Program",
+      "type": "privacy/CMP SaaS affiliate",
+      "publicTerms": "30% commission on new customers for their first year; 90-day last-click referral window.",
+      "fit": "Merchant/Seller tools, privacy education, SME marketing",
+      "status": "candidate-not-applied",
+      "source": "https://usercentrics.com/affiliates/",
+      "priority": "high",
+      "markets": "International; confirm publisher country eligibility."
+    },
+    {
+      "name": "Osano Affiliate Program",
+      "type": "privacy/compliance SaaS referral",
+      "publicTerms": "USD 300 per qualified sales opportunity plus USD 100 per paying customer; confirm exact qualification and payment terms.",
+      "fit": "SME privacy, website compliance, creator and merchant education",
+      "status": "candidate-not-applied",
+      "source": "https://www.osano.com/company/affiliate-program",
+      "priority": "high",
+      "markets": "International; confirm country and lead qualification."
+    },
+    {
+      "name": "ManageEngine Affiliate Program",
+      "type": "IT management B2B affiliate",
+      "publicTerms": "USD 100 or 15% of sale, whichever is higher; 180-day cookie; payout 90 days after vendor receives customer payment.",
+      "fit": "AI/Jobs/SME operations and IT management content",
+      "status": "candidate-not-applied",
+      "source": "https://www.manageengine.com/affiliate/",
+      "priority": "high",
+      "markets": "Global audience; confirm programme country terms."
+    },
+    {
+      "name": "EcoFlow Europe Affiliate",
+      "type": "home energy/portable power commerce affiliate",
+      "publicTerms": "Up to 5%; official page cites average order value above EUR 1,000; CJ listing states 5%, 7-day cookie, eligible countries DE/FR/ES/IT/EU.",
+      "fit": "Home, Motor, Travel, outdoor and energy verticals",
+      "status": "candidate-not-applied",
+      "source": "https://eu.ecoflow.com/pages/affiliate-program",
+      "priority": "high",
+      "markets": "Europe; validate country feed and exact tracking window."
+    },
+    {
+      "name": "Teachable Affiliate Program",
+      "type": "creator education SaaS affiliate",
+      "publicTerms": "30% recurring commission for 12 months per referred sale; 30-day cookie.",
+      "fit": "Creator, Media, Jobs, education and digital business",
+      "status": "candidate-not-applied",
+      "source": "https://www.teachable.com/partners",
+      "priority": "high",
+      "markets": "International; verify supported publisher and customer countries."
+    },
+    {
+      "name": "Didomi Partner Program",
+      "type": "privacy/data SaaS referral or reseller",
+      "publicTerms": "20% recurring commission over 3 years; referral/reseller tracks and certification path.",
+      "fit": "Merchant/Seller B2B and privacy-by-design services",
+      "status": "candidate-not-applied",
+      "source": "https://www.didomi.io/partner-program",
+      "priority": "high",
+      "markets": "International/Europe focus; partner discussion and possible certification."
+    },
+    {
+      "name": "Bitdefender Affiliate Program",
+      "type": "cybersecurity affiliate",
+      "publicTerms": "Italian page states base 20% revenue share for new customers and 50% commission on Business products; custom agreements possible.",
+      "fit": "AI, Jobs, Seller and SME cybersecurity guides",
+      "status": "candidate-not-applied",
+      "source": "https://www.bitdefender.com/it-it/partners/affiliate-partners/",
+      "priority": "high",
+      "markets": "International traffic accepted on global programme; check local policy."
+    },
+    {
+      "name": "Zendure EU Affiliate",
+      "type": "home energy storage affiliate",
+      "publicTerms": "Awin listing states 5% commission and 30-day cookie.",
+      "fit": "Home, energy, sustainability and smart-building verticals",
+      "status": "candidate-not-applied",
+      "source": "https://ui.awin.com/merchant-profile/68786",
+      "priority": "medium",
+      "markets": "Europe; Awin publisher account and advertiser approval required."
+    },
+    {
+      "name": "Growatt Affiliate Program",
+      "type": "solar and energy storage commerce affiliate",
+      "publicTerms": "Official page advertises 15–20% commission on qualifying sales; exact products, geography and conditions must be confirmed.",
+      "fit": "Home, energy, sustainability and agritech",
+      "status": "candidate-not-applied",
+      "source": "https://growattportable.com/pages/become-an-influencer",
+      "priority": "medium",
+      "markets": "Check separate country stores and eligible traffic."
+    },
+    {
+      "name": "ScottishPower Partner Program",
+      "type": "energy switching/EV/heat-pump referral",
+      "publicTerms": "Competitive commissions for qualified referrals; exact rates are not publicly specified; partner vetting applies.",
+      "fit": "Home, EV, energy comparison and UK expansion",
+      "status": "candidate-not-applied",
+      "source": "https://www.scottishpower.co.uk/energy-affiliate-program",
+      "priority": "medium",
+      "markets": "UK-specific; not suitable for Italian traffic unless a UK audience is built."
+    },
+    {
+      "name": "Edureka Affiliate Program",
+      "type": "professional learning affiliate",
+      "publicTerms": "Up to 15% eligible course purchases; 30-day attribution window; free to join.",
+      "fit": "Jobs, Creator, AI and professional learning",
+      "status": "candidate-not-applied",
+      "source": "https://www.edureka.co/affiliate-program",
+      "priority": "medium",
+      "markets": "International; check course availability, language and payment conditions."
+    },
+    {
+      "name": "Kaspersky Affiliate Program",
+      "type": "cybersecurity affiliate",
+      "publicTerms": "Starts at 20%, may rise to 50%+; 30-day cookie in most cases; monthly payments.",
+      "fit": "AI, Jobs, Seller and digital safety content",
+      "status": "candidate-not-applied",
+      "source": "https://www.kaspersky.com/partners/affiliate",
+      "priority": "medium",
+      "markets": "Territorial restrictions and sanctions/compliance checks are essential."
+    },
+    {
+      "name": "Concord Affiliate Program",
+      "type": "privacy/compliance SaaS affiliate",
+      "publicTerms": "20% commission for 18 months per referred customer.",
+      "fit": "Seller, Merchant, B2B trust and privacy tools",
+      "status": "candidate-not-applied",
+      "source": "https://www.concord.tech/affiliates",
+      "priority": "medium",
+      "markets": "International; verify publisher and payment eligibility."
+    },
+    {
+      "name": "Cytrio Affiliate Program",
+      "type": "privacy SaaS affiliate",
+      "publicTerms": "Official page advertises 30% commission; duration, attribution and payout must be confirmed.",
+      "fit": "Seller/Merchant privacy and compliance guides",
+      "status": "candidate-not-applied",
+      "source": "https://cytrio.com/partners/affiliate/",
+      "priority": "medium",
+      "markets": "Confirm countries and commercial agreement."
     }
   ],
   "monetizationPrinciples": [
