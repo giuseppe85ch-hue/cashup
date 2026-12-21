@@ -87,6 +87,8 @@ jobs:
         run: npm run test:deals-desk
       - name: Test shared Market, Seller, Luxury, Deals and Auctions contract
         run: npm run test:shared-commerce-contract
+      - name: Test shared commerce database foundation and security
+        run: npm run test:shared-commerce-core
       - name: Test CASHUP globalization and currency display
         run: npm run test:globalization
       - name: Test account notification preference sync
