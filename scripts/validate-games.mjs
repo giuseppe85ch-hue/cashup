@@ -103,7 +103,7 @@ if (index.categories.length !== 1000 ||
 const discoveryIds = new Set();
 const discoveryNames = new Set();
 for (const category of index.categories) {
-  if (!/^\\d{3,4}$/.test(String(category.category_id)) ||
+  if (!/^\d{3,4}$/.test(String(category.category_id)) ||
       discoveryIds.has(String(category.category_id)) ||
       discoveryNames.has(String(category.name).trim().toLocaleLowerCase("it"))) {
     throw new Error("Missing or duplicate discovery category ID/name: " + category.category_id);
