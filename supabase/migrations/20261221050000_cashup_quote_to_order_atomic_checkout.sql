@@ -176,7 +176,6 @@ grant execute on function public.cashup_commerce_quote_cart(uuid,char,text) to s
 create or replace function public.cashup_commerce_guard_checkout_quote()
 returns trigger language plpgsql set search_path=pg_catalog,public as $
 begin
- if tg_op='DELETE' then raise exception 'Checkout quote snapshots cannot be deleted'; end if;
  if (to_jsonb(new)-'consumed_at') is distinct from (to_jsonb(old)-'consumed_at')
   or old.consumed_at is not null or new.consumed_at is null then
   raise exception 'Checkout quote snapshots are immutable; only one-time consumption is allowed';
@@ -186,7 +185,7 @@ end $;
 revoke all on function public.cashup_commerce_guard_checkout_quote() from public,anon,authenticated;
 drop trigger if exists cashup_commerce_checkout_quote_immutable on public.cashup_commerce_checkout_quotes;
 create trigger cashup_commerce_checkout_quote_immutable
-before update or delete on public.cashup_commerce_checkout_quotes
+before update on public.cashup_commerce_checkout_quotes
 for each row execute function public.cashup_commerce_guard_checkout_quote();
 
 create or replace function public.cashup_commerce_create_order_from_quote(
