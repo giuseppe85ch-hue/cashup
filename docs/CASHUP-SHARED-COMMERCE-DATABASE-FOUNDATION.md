@@ -92,8 +92,8 @@ The additive migration \`20261221050000_cashup_quote_to_order_atomic_checkout.sq
 - Locks listings in stable ID order, reserves all quantities in one database transaction, and rolls back all lines if any check fails.
 - Persisting merchandise subtotal, shipping, tax, tax-included flag and generated final total separately; financial order amount matches the final checkout total.
 - Stores immutable line-item snapshots and a 15-minute unpaid stock reservation.
-- Uses an idempotency key and consumed quote record; retry returns the original order and does not reserve stock twice.
-- Clears cart lines only after successful order creation.
+- Uses an idempotency key and immutable consumed-quote record; retry returns the original order and does not reserve stock twice. Any cart edit after quoting invalidates conversion until a fresh quote is generated.
+- Clears cart lines only after successful order creation. Cart mutation and checkout use a consistent lock order to reduce deadlock risk.
 - Handles tax-inclusive prices without adding the embedded tax a second time; tax-exclusive amounts are added to the total.
 - Return requests may cover the final order total; seller settlement gross remains merchandise subtotal, excluding tax/shipping.
 
