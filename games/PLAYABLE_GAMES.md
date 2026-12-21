@@ -22,7 +22,7 @@ Status: 15 playable arcade prototypes are implemented and mounted in the feature
 
 ## Shared behavior
 
-- Scores and best scores are local prototype data; signed-in progress is synchronized to the user's own row by games/cloud-progress.js under the existing RLS model.
+- Scores and best scores are stored locally; signed-in progress is merged with the user's existing row by games/cloud-progress.js under the existing RLS model. Cross-device best-score/play-count merging is best-effort (read/merge/upsert), not atomic under simultaneous writes.
 - Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
 - The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
 - The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.
