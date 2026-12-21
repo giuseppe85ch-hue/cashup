@@ -67,7 +67,7 @@ The PostgreSQL integration test is \`supabase/tests/commerce_orders_returns_sett
 
 The additive migration \`supabase/migrations/20261221040000_cashup_cart_tax_shipping_quotes.sql\` adds:
 
-- Buyer-owned persistent carts and cart lines, with server-side checks that all items belong to one verified seller and one currency for each checkout.
+- Buyer-owned persistent carts and cart lines, with server-side checks that all items belong to one verified seller and one currency for each checkout. Quantity updates set the requested absolute quantity, so retried requests do not increment twice.
 - Empty-by-default tax rule configuration, scoped by seller country, buyer country, optional region and currency. Rules require an approval identity, legal reference and effective dates. Missing or ambiguous rules fail closed.
 - Empty-by-default seller shipping rates, scoped by destination country/region and currency. Rates support a fixed base plus per-item amount and handling-day estimate; missing or ambiguous rates fail closed.
 - Ten-minute checkout quote snapshots with line-item price snapshots, subtotal, shipping, tax and total.
