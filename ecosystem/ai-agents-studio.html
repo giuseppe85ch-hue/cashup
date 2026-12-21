@@ -9,4 +9,5 @@ $("#clear").addEventListener("click",clear);$("#search").addEventListener("input
 $("#export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({product:"CASHUP AI & Agents Studio",exportedAt:new Date().toISOString(),records:rows},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="cashup_ai_agents_studio_v1.json";a.click();URL.revokeObjectURL(url)});
 $("#list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=rows.find(r=>r.id===b.dataset.edit||r.id===b.dataset.del);if(!x)return;if(b.dataset.del){if(confirm("Eliminare la scheda?")){rows=rows.filter(r=>r.id!==x.id);persist()}}else{editing=x.id;$("#title").value=x.title;$("#kind").value=x.kind;fieldIds.forEach(k=>$("#"+k).value=x[k]||"");$("#save").textContent="Aggiorna";window.scrollTo(0,0)}});
 try{const d=JSON.parse(localStorage.getItem(KEY)||"[]");rows=Array.isArray(d)?d.filter(x=>x&&typeof x==="object"):[]}catch{rows=[]}render();
-</script></body></html>
+</script>  <script src="../globalization.js" defer></script>
+</body></html>
