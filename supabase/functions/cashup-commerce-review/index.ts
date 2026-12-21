@@ -101,9 +101,10 @@ Deno.serve(async (req) => {
         if (!Number.isFinite(starts.getTime()) || !Number.isFinite(ends.getTime()) || ends <= now) {
           return reply(409, { error: "Auction time window has expired or is invalid" }, origin);
         }
-        nextStatus = starts > now ? "scheduled" : "open";
+        if (starts > now) return reply(409, { error: "Auction opening automation is not active; retry when the start time is reached" }, origin);
+        nextStatus = "open";
       } else {
-        if (!["draft", "review", "scheduled", "open"].includes(record.status)) {
+        if (!["draft", "review", "scheduled"].includes(record.status)) {
           return reply(409, { error: "Auction cannot be cancelled from its current state" }, origin);
         }
         nextStatus = "cancelled";
