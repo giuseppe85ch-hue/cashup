@@ -119,7 +119,7 @@ begin
     raise exception 'posted journal identity was mutable';
   exception when raise_exception then
     if sqlerrm = 'posted journal identity was mutable' then raise; end if;
-    if position('Posted journals are immutable' in sqlerrm)=0 then raise; end if;
+    if position('Journal identity is immutable' in sqlerrm)=0 then raise; end if;
   end;
 
   begin
