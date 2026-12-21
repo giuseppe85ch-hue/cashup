@@ -21,6 +21,7 @@ for(const control of [
   'cashup_commerce_update_fulfilment','new TextEncoder().encode(raw).byteLength>4096',
   'allowedOrigins'
 ]) if(!fn.includes(control)) throw Error("Missing commerce Edge Function control: "+control);
+if(fn.includes('"delivered"')) throw Error("Seller endpoint must not self-confirm delivery without a trusted carrier/buyer event");
 if(fn.includes("user_metadata")||fn.includes("STRIPE_SECRET")||fn.includes("PAYPAL_SECRET"))
   throw Error("Order endpoint must not trust editable metadata or imply a live payment provider");
 if(/do \$\$[\s\S]*?:'/.test(pg)) {
