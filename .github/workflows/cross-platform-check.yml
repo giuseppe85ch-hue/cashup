@@ -93,6 +93,8 @@ jobs:
         run: npm run test:international-vertical-atlas
       - name: Validate 120 new global monetization opportunities
         run: npm run test:new-monetization-opportunities
+      - name: Validate direct advertising sales playbook and ratecard
+        run: npm run test:direct-advertising-ratecard
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
