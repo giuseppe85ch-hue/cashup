@@ -113,7 +113,9 @@ create table if not exists public.cashup_seller_settlements (
   period_end date not null,
   gross_minor bigint not null default 0 check (gross_minor>=0),
   commission_minor bigint not null default 0 check (commission_minor>=0),
+  commission_basis_points integer not null default 0 check (commission_basis_points between 0 and 10000),
   processing_fee_minor bigint not null default 0 check (processing_fee_minor>=0),
+  processing_fee_minor_per_order bigint not null default 0 check (processing_fee_minor_per_order>=0),
   adjustment_minor bigint not null default 0,
   net_minor bigint generated always as (gross_minor-commission_minor-processing_fee_minor+adjustment_minor) stored,
   status text not null default 'draft'
@@ -426,9 +428,9 @@ create or replace function public.cashup_commerce_guard_settlement_update()
 returns trigger language plpgsql set search_path=pg_catalog,public as $$
 declare v_items_gross bigint; v_items_commission bigint; v_items_fees bigint;
 begin
-  if (new.seller_id,new.seller_user_id,new.currency,new.period_start,new.period_end,new.gross_minor,new.commission_minor,new.processing_fee_minor,new.adjustment_minor)
+  if (new.seller_id,new.seller_user_id,new.currency,new.period_start,new.period_end,new.gross_minor,new.commission_minor,new.commission_basis_points,new.processing_fee_minor,new.processing_fee_minor_per_order,new.adjustment_minor)
      is distinct from
-     (old.seller_id,old.seller_user_id,old.currency,old.period_start,old.period_end,old.gross_minor,old.commission_minor,old.processing_fee_minor,old.adjustment_minor)
+     (old.seller_id,old.seller_user_id,old.currency,old.period_start,old.period_end,old.gross_minor,old.commission_minor,old.commission_basis_points,old.processing_fee_minor,old.processing_fee_minor_per_order,old.adjustment_minor)
      and old.status<>'draft' then raise exception 'Settlement values are immutable after draft'; end if;
   if new.status='review' and old.status='draft' then
     select coalesce(sum(i.gross_minor),0),coalesce(sum(i.commission_minor),0),coalesce(sum(i.processing_fee_minor),0)
@@ -661,10 +663,10 @@ begin
 
   insert into public.cashup_seller_settlements(
     seller_id,seller_user_id,currency,period_start,period_end,
-    gross_minor,commission_minor,processing_fee_minor,status
+    gross_minor,commission_minor,commission_basis_points,processing_fee_minor,processing_fee_minor_per_order,status
   ) values(
     p_seller_id,v_seller.owner_user_id,v_currency,p_period_start::date,p_period_end::date,
-    v_gross,v_commission,v_fees,'draft'
+    v_gross,v_commission,p_commission_basis_points,v_fees,p_processing_fee_minor_per_order,'draft'
   ) returning id into v_settlement_id;
 
   insert into public.cashup_seller_settlement_items(
