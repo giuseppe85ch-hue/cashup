@@ -699,19 +699,11 @@ begin
   end if;
   select * into v_return from public.cashup_commerce_return_cases
     where id=p_return_case_id for update;
-  if not found or v_return.status not in ('approved','item_received')
-     or p_amount_minor>v_return.requested_amount_minor then
-    raise exception 'Return is not eligible for this refund amount';
-  end if;
-  select financial_order_id into v_financial_order_id
-    from public.cashup_commerce_orders where id=v_return.order_id;
-  if not found then raise exception 'Financial order not found'; end if;
-
+  if not found then raise exception 'Return case not found'; end if;
   select * into v_existing from public.cashup_commerce_refunds
     where idempotency_key=p_idempotency_key for update;
   if found then
     if v_existing.return_case_id<>p_return_case_id
-       or v_existing.financial_order_id<>v_financial_order_id
        or v_existing.amount_minor<>p_amount_minor
        or v_existing.currency<>v_return.currency then
       raise exception 'Refund idempotency key reused with different request data';
@@ -719,6 +711,13 @@ begin
     return jsonb_build_object('refund_id',v_existing.id,'status',v_existing.status,'idempotent_replay',true,
       'provider_refund_not_sent',true);
   end if;
+  if v_return.status not in ('approved','item_received')
+     or p_amount_minor>v_return.requested_amount_minor then
+    raise exception 'Return is not eligible for this refund amount';
+  end if;
+  select financial_order_id into v_financial_order_id
+    from public.cashup_commerce_orders where id=v_return.order_id;
+  if not found then raise exception 'Financial order not found'; end if;
 
   insert into public.cashup_commerce_refunds(
     return_case_id,financial_order_id,amount_minor,currency,idempotency_key,status
