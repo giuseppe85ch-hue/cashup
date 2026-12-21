@@ -1,7 +1,7 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const html=fs.readFileSync(path.join(__dirname,"..","ecosystem","seller-desk.html"),"utf8");
-const required=["CASHUP · Seller Desk",'id="sellerName"','id="sellerKind"','id="country"','id="email"','id="website"','id="checklist"','id="saveChecks"','id="docRefs"','localStorage','cashup-seller-desk.json','Verifica non attiva','non vengono inviate né pubblicate','Elimina dati locali'];
+const required=["CASHUP · Seller Desk",'id="sellerName"','id="sellerKind"','id="country"','id="email"','id="website"','id="checklist"','id="saveChecks"','id="docRefs"','localStorage','cashup-seller-desk.json','schemaVersion:1','id="import"','id="importFile"','Ripristina backup JSON','parsed?.product!=="CASHUP Seller Desk"','allowed.includes(x)','state=previous','Spazio locale insufficiente','Verifica non attiva','non vengono inviate né pubblicate','Elimina dati locali'];
 for(const token of required)if(!html.includes(token))throw new Error("Seller Desk missing: "+token);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
 if(scripts.length!==1)throw new Error("Expected one inline script");
