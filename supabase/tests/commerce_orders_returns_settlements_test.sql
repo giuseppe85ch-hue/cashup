@@ -90,29 +90,29 @@ update public.cashup_financial_orders f set status='paid'
 from public.cashup_commerce_orders o where o.financial_order_id=f.id and o.id=:'order_id';
 update public.cashup_commerce_orders set status='paid' where id=:'order_id';
 
-insert into public.cashup_commerce_fulfilments(order_id,seller_user_id,status)
-values(:'order_id','10000000-0000-4000-8000-000000000001','preparing')
-returning id as fulfilment_id \gset
-insert into public.cashup_commerce_fulfilment_events(fulfilment_id,event_type,event_note)
-values(:'fulfilment_id','created','Test fulfilment created');
-
-insert into public.cashup_commerce_return_cases(
- order_id,buyer_user_id,seller_user_id,reason_code,description,requested_amount_minor,currency
-) values(
- :'order_id','20000000-0000-4000-8000-000000000002',
- '10000000-0000-4000-8000-000000000001','damaged','Test return',2500,'EUR'
-) returning id as return_id \gset
-insert into public.cashup_commerce_refunds(
- return_case_id,financial_order_id,amount_minor,currency,idempotency_key
-) select :'return_id',financial_order_id,2000,'EUR','refund-test-key-0001'
-  from public.cashup_commerce_orders where id=:'order_id';
-select pg_temp.expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
+select public.cashup_commerce_update_fulfilment(
+ '10000000-0000-4000-8000-000000000001',:'order_id','shipped','DHL','TRACK-TEST-1','Test shipment'
+) as fulfilment_result \gset
+select pg_temp.assert_true((:'fulfilment_result'::jsonb->>'status')='shipped','Seller fulfilment RPC did not ship the order');
 
 select public.cashup_commerce_build_seller_settlement(
  :'seller_id'::uuid,now()-interval '1 day',now()+interval '1 day',1000,50
 ) as settlement_result \gset
 select (:'settlement_result'::jsonb->>'settlement_id') as settlement_id \gset
 select pg_temp.assert_true((:'settlement_result'::jsonb->>'net_minor')::bigint=4450,'Settlement RPC net calculation is incorrect');
+select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
+
+select public.cashup_commerce_request_return(
+ '20000000-0000-4000-8000-000000000002',:'order_id','damaged','Test return',2500
+) as return_result \gset
+select (:'return_result'::jsonb->>'return_id') as return_id \gset
+select pg_temp.assert_true((:'return_result'::jsonb->>'idempotent_replay')::boolean is false,'Return request should be newly created');
+
+insert into public.cashup_commerce_refunds(
+ return_case_id,financial_order_id,amount_minor,currency,idempotency_key
+) select :'return_id',financial_order_id,2000,'EUR','refund-test-key-0001'
+  from public.cashup_commerce_orders where id=:'order_id';
+select pg_temp.expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
 
 select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
 
