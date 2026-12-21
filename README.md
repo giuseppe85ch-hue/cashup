@@ -488,3 +488,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Registro locale per accordi sponsor/affiliate, commissioni, rimborsi, fondi partner e riconciliazioni; valute separate, stati distinti e backup JSON.
 - Include modelli di clausole e gate legali/fiscali/operativi. Non emette fatture, non firma, non invia email, non esegue pagamenti o rimborsi e non si collega a provider.
 - Test statico `npm run test:commercial-controls-desk` aggiunto. Tutto resta branch-only fino a revisione e approvazione.
+
+
+## Fiscal & Admin Control Desk (22/12/2026)
+- Added `ecosystem/fiscal-admin-control-desk.html`, `ecosystem/fiscal-admin-control-contract.json` and `docs/CASHUP-FISCAL-ADMINISTRATION-AND-CASHFLOW-CONTROL-2026-12-22.md`.
+- Local-only reference register for external documents, manually verified due dates, income, expenses and cash movements; includes a planning-only founder allocation illustration using the previously stated percentages.
+- Does not calculate VAT/taxes/contributions, issue invoices/XML, submit to SDI, archive statutory documents, connect banks, send reminders or execute payments. Professional review and business/tax setup remain mandatory.
+- Added `npm run test:fiscal-admin-control-desk` and a cross-platform CI step. Branch-only until reviewed and approved.
