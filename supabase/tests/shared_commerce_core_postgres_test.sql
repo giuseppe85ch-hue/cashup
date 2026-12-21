@@ -44,7 +44,7 @@ do $$ begin
   end if;
 end $$;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
-do $ declare v_rows integer; begin
+do $$ declare v_rows integer; begin
   begin
     update public.cashup_sellers set verification_status='verified'
     where id=current_setting('test.seller_id')::uuid;
@@ -63,7 +63,7 @@ do $ declare v_rows integer; begin
       if sqlerrm='Client was able to publish a listing' then raise; end if;
       if position('Listing publication requires verified seller' in sqlerrm)=0 then raise; end if;
   end;
-end $;
+end $$;
 
 -- The server may verify the seller and publish a listing after moderation.
 reset role;
