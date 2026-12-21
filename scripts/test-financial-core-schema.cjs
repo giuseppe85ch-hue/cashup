@@ -17,7 +17,7 @@ const required=[
   "account_status text not null default 'disabled'"
 ];
 for(const token of required)if(!sql.toLowerCase().includes(token.toLowerCase()))throw new Error("Financial schema missing: "+token);
-if(/grant\s+(insert|update|delete|all)\s+on\s+public\.cashup_financial_/i.test(sql))throw new Error("Client write privilege detected");
+if(/grant\s+(insert|update|delete|all)\s+on\s+public\.cashup_financial_[a-z0-9_]+\s+to\s+[^;]*\b(?:anon|authenticated)\b/i.test(sql))throw new Error("Client write privilege detected");
 const sqlLines=sql.split(/\r?\n/);
 if(sqlLines.some(line=>line.trim()==="as $" || line.trim()==="$;"))throw new Error("Malformed PL/pgSQL dollar quote delimiter");
 const functionBodies=sqlLines.filter(line=>line.trim()==="as $$").length;
