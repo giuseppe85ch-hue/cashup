@@ -27,11 +27,12 @@ on conflict do nothing;
 \ir ../migrations/20261221020000_cashup_shared_commerce_core.sql
 \ir ../migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql
 
-create or replace function pg_temp.assert_true(p_ok boolean,p_message text)
+create or replace function public.cashup_test_assert_true(p_ok boolean,p_message text)
 returns void language plpgsql as $$
 begin if not coalesce(p_ok,false) then raise exception '%',p_message; end if; end;
-$$;
-create or replace function pg_temp.expect_idempotency_mismatch(p_listing uuid)
+$;
+grant execute on function public.cashup_test_assert_true(boolean,text) to anon,authenticated,service_role;
+create or replace function public.cashup_test_expect_idempotency_mismatch(p_listing uuid)
 returns void language plpgsql as $$
 begin
   begin
@@ -43,8 +44,9 @@ begin
     if sqlerrm='Expected idempotency mismatch rejection' then raise; end if;
   end;
 end;
-$$;
-create or replace function pg_temp.expect_refund_overflow(p_return uuid,p_financial uuid)
+$;
+grant execute on function public.cashup_test_expect_idempotency_mismatch(uuid) to anon,authenticated,service_role;
+create or replace function public.cashup_test_expect_refund_overflow(p_return uuid,p_financial uuid)
 returns void language plpgsql as $$
 begin
   begin
@@ -56,7 +58,8 @@ begin
     if sqlerrm='Expected refund amount rejection' then raise; end if;
   end;
 end;
-$$;
+$;
+grant execute on function public.cashup_test_expect_refund_overflow(uuid,uuid) to anon,authenticated,service_role;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
@@ -77,14 +80,14 @@ select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
 ) as order_result \gset
 select (:'order_result'::jsonb->>'order_id') as order_id \gset
-select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Order creation did not reserve inventory');
+select public.cashup_test_assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Order creation did not reserve inventory');
 
 select public.cashup_commerce_create_order(
  '20000000-0000-4000-8000-000000000002',:'listing_id',2,'order-test-key-0001'
 ) as replay_result \gset
 select pg_temp.assert_true((:'replay_result'::jsonb->>'idempotent_replay')::boolean,'Idempotent replay was not identified');
 select pg_temp.assert_true((select quantity=8 from public.cashup_listings where id=:'listing_id'),'Idempotent replay changed stock');
-select pg_temp.expect_idempotency_mismatch(:'listing_id'::uuid);
+select public.cashup_test_expect_idempotency_mismatch(:'listing_id'::uuid);
 
 update public.cashup_financial_orders f set status='paid'
 from public.cashup_commerce_orders o where o.financial_order_id=f.id and o.id=:'order_id';
@@ -115,7 +118,7 @@ select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-tes
 select pg_temp.assert_true((:'refund_result'::jsonb->>'provider_refund_not_sent')::boolean,'Refund RPC must not claim to contact a payment provider');
 select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_replay \gset
 select pg_temp.assert_true((:'refund_replay'::jsonb->>'idempotent_replay')::boolean,'Refund RPC replay was not idempotent');
-select pg_temp.expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
+select public.cashup_test_expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
 
 select pg_temp.assert_true((select net_minor=4450 from public.cashup_seller_settlements where id=:'settlement_id'),'Seller net settlement calculation is incorrect');
 
