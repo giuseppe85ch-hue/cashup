@@ -268,7 +268,7 @@ create policy "seller owner creates draft" on public.cashup_sellers
 for insert to authenticated with check (owner_user_id=(select auth.uid()) and verification_status='draft');
 create policy "seller owner edits unverified draft" on public.cashup_sellers
 for update to authenticated using (owner_user_id=(select auth.uid()) and verification_status in ('draft','rejected'))
-with check (owner_user_id=(select auth.uid()) and verification_status in ('draft','rejected'));
+with check (owner_user_id=(select auth.uid()) and verification_status in ('draft','submitted','rejected'));
 
 create policy "listing owner or approved public read" on public.cashup_listings
 for select to anon, authenticated using (
@@ -283,8 +283,8 @@ for insert to authenticated with check (
   exists(select 1 from public.cashup_sellers s where s.id=cashup_listings.seller_id and s.owner_user_id=(select auth.uid()))
 );
 create policy "seller edits own listing draft" on public.cashup_listings
-for update to authenticated using (owner_user_id=(select auth.uid()) and status='draft')
-with check (owner_user_id=(select auth.uid()) and status='draft' and visibility='private');
+for update to authenticated using (owner_user_id=(select auth.uid()) and status in ('draft','review'))
+with check (owner_user_id=(select auth.uid()) and status in ('draft','review') and visibility='private');
 
 create policy "deal owner or active public read" on public.cashup_deals
 for select to anon, authenticated using (
@@ -298,8 +298,8 @@ for insert to authenticated with check (
   exists(select 1 from public.cashup_sellers s where s.id=cashup_deals.seller_id and s.owner_user_id=(select auth.uid()))
 );
 create policy "seller edits own deal draft" on public.cashup_deals
-for update to authenticated using (owner_user_id=(select auth.uid()) and status='draft')
-with check (owner_user_id=(select auth.uid()) and status='draft');
+for update to authenticated using (owner_user_id=(select auth.uid()) and status in ('draft','review'))
+with check (owner_user_id=(select auth.uid()) and status in ('draft','review'));
 
 create policy "auction owner or open public read" on public.cashup_auctions
 for select to anon, authenticated using (
