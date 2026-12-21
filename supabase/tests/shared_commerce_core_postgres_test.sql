@@ -16,7 +16,8 @@ grant usage on schema auth to anon,authenticated,service_role;
 grant execute on function auth.uid() to anon,authenticated,service_role;
 insert into auth.users(id) values
  ('10000000-0000-4000-8000-000000000001'),
- ('20000000-0000-4000-8000-000000000002')
+ ('20000000-0000-4000-8000-000000000002'),
+ ('30000000-0000-4000-8000-000000000003')
 on conflict do nothing;
 \ir ../migrations/20261221020000_cashup_shared_commerce_core.sql
 
@@ -54,7 +55,7 @@ do $$ declare v_rows integer; begin
   end;
   begin
     update public.cashup_listings set status='published',visibility='public',
-      approved_by='10000000-0000-4000-8000-000000000001',approved_at=now()
+      approved_by='30000000-0000-4000-8000-000000000003',approved_at=now()
     where id=current_setting('test.listing_id')::uuid;
     raise exception 'Client was able to publish a listing';
   exception
@@ -172,6 +173,17 @@ do $$ begin
   end if;
   if not has_table_privilege('service_role','public.cashup_partner_funding','INSERT') then
     raise exception 'Service role cannot insert partner funding';
+  end if;
+  delete from auth.users where id='30000000-0000-4000-8000-000000000003';
+  if not exists(select 1 from public.cashup_listings
+    where id=current_setting('test.listing_id')::uuid and status='published'
+      and approved_by is null and approved_at is not null) then
+    raise exception 'Published listing was not preserved when moderator identity was anonymized';
+  end if;
+  if not exists(select 1 from public.cashup_deals
+    where id=current_setting('test.deal_id')::uuid and status='active'
+      and approved_by is null and approved_at is not null) then
+    raise exception 'Active deal was not preserved when moderator identity was anonymized';
   end if;
   delete from auth.users where id='20000000-0000-4000-8000-000000000002';
   if exists(select 1 from public.cashup_auction_bids where bidder_user_id='20000000-0000-4000-8000-000000000002') then
