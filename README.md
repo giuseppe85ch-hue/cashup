@@ -319,3 +319,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Catalogue: `ecosystem/ad-affiliate-detailed-ops-500-2026-12-21.json` and ten shards under `ecosystem/ad-affiliate-detailed-ops/`; strategy: `docs/CASHUP-500-AD-AFFILIATE-DETAILED-OPERATIONS-2026-12-21.md`.
 - Regression: `npm run test:ad-affiliate-detailed`, integrated in cross-platform CI.
 - All entries remain unimplemented hypotheses; no provider, network, campaign, contract, budget or paid integration was activated.
+
+
+## Prioritized advertising and affiliate commercial portfolio — 21 December 2026
+
+- Added a 30-product prioritization hypothesis, ranking B2B software, campaign measurement, affiliate operations, sponsored placement management, merchant feeds, publisher tools, local lead generation, B2B RFQ and later network automation.
+- Portfolio: `ecosystem/ad-affiliate-priority-portfolio-2026-12-21.json`; strategy: `docs/CASHUP-AD-AFFILIATE-PRIORITY-PORTFOLIO-2026-12-21.md`.
+- Test: `npm run test:ad-affiliate-portfolio`, added to cross-platform CI.
+- Ranking is qualitative and unvalidated; no revenue forecast, customer, pricing, contract or launch commitment is implied. Every item requires buyer interviews, non-binding interest, unit economics and legal/privacy review.
