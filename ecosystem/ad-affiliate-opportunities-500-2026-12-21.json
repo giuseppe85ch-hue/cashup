@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-21",
+  "title": "CASHUP 500 additional global advertising and affiliate opportunities",
+  "status": "idea-backlog-not-implemented",
+  "totalIdeas": 510,
+  "categoryCount": 51,
+  "ideasPerCategory": 10,
+  "shards": [
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-01.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-02.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-03.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-04.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-05.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-06.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-07.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-08.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-09.json",
+    "ecosystem/ad-affiliate-opportunities/sector-opportunities-10.json"
+  ],
+  "guardrails": [
+    "No personal-data sale",
+    "Clear sponsored and affiliate disclosures",
+    "Consent and purpose limitation",
+    "No commission until validated eligible event and return/refund window",
+    "No self-attribution or duplicate commission",
+    "Fraud and brand-safety controls",
+    "Country-specific legal and tax review",
+    "Human approval before spend, contract, provider or production activation",
+    "No guaranteed revenue"
+  ]
+}
