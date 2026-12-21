@@ -10,4 +10,5 @@ $("#export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({
 $("#list").addEventListener("change",e=>{const s=e.target.closest("select[data-status]");if(s){const x=rows.find(r=>r.id===s.dataset.status);if(x){x.status=s.value;x.updated=new Date().toISOString();persist()}}});
 $("#list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=rows.find(r=>r.id===b.dataset.edit||r.id===b.dataset.del);if(!x)return;if(b.dataset.del){if(confirm("Eliminare questa scheda?")){rows=rows.filter(r=>r.id!==x.id);persist()}}else{editing=x.id;$("#title").value=x.title;$("#kind").value=x.kind;$("#status").value=x.status;$("#date").value=x.date||"";$("#notes").value=x.notes||"";$("#save").textContent="Aggiorna scheda";window.scrollTo(0,0)}});
 try{const saved=JSON.parse(localStorage.getItem(KEY)||"[]");rows=Array.isArray(saved)?saved.filter(x=>x&&typeof x==="object"):[]}catch{rows=[]}render();
-</script></body></html>
+</script>  <script src="../globalization.js" defer></script>
+</body></html>
