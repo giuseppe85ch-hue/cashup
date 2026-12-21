@@ -357,15 +357,21 @@ for each row execute function public.cashup_commerce_validate_return_case();
 
 create or replace function public.cashup_commerce_validate_refund()
 returns trigger language plpgsql set search_path=pg_catalog,public as $$
-declare v_amount bigint; v_currency char(3); v_order uuid; v_financial uuid;
+declare v_amount bigint; v_currency char(3); v_order uuid; v_financial uuid; v_prior_refunds bigint;
 begin
   select r.requested_amount_minor,r.currency,r.order_id,o.financial_order_id
     into v_amount,v_currency,v_order,v_financial
   from public.cashup_commerce_return_cases r
   join public.cashup_commerce_orders o on o.id=r.order_id
   where r.id=new.return_case_id for update of r,o;
-  if not found or new.financial_order_id<>v_financial or new.amount_minor>v_amount or new.currency<>v_currency then
-    raise exception 'Refund must match the return case amount, currency and financial order';
+  if not found or new.financial_order_id<>v_financial or new.currency<>v_currency then
+    raise exception 'Refund must match the return case currency and financial order';
+  end if;
+  select coalesce(sum(r.amount_minor),0) into v_prior_refunds
+    from public.cashup_commerce_refunds r
+    where r.return_case_id=new.return_case_id and r.id is distinct from new.id;
+  if new.amount_minor<=0 or v_prior_refunds+new.amount_minor>v_amount then
+    raise exception 'Total refunds cannot exceed the requested return amount';
   end if;
   if tg_op='UPDATE' and (new.return_case_id,new.financial_order_id,new.amount_minor,new.currency,new.idempotency_key)
      is distinct from (old.return_case_id,old.financial_order_id,old.amount_minor,old.currency,old.idempotency_key) then
@@ -387,14 +393,15 @@ for each row execute function public.cashup_commerce_validate_refund();
 
 create or replace function public.cashup_commerce_validate_settlement_item()
 returns trigger language plpgsql set search_path=pg_catalog,public as $$
-declare v_seller uuid; v_currency char(3); v_order_seller uuid; v_order_currency char(3); v_order_status text;
+declare v_seller uuid; v_seller_user uuid; v_currency char(3); v_order_seller uuid; v_order_seller_user uuid; v_order_currency char(3); v_order_status text; v_order_total bigint;
 begin
-  select s.seller_id,s.currency,o.seller_id,o.currency,o.status
-    into v_seller,v_currency,v_order_seller,v_order_currency,v_order_status
+  select s.seller_id,s.seller_user_id,s.currency,o.seller_id,o.seller_user_id,o.currency,o.status,o.subtotal_minor
+    into v_seller,v_seller_user,v_currency,v_order_seller,v_order_seller_user,v_order_currency,v_order_status,v_order_total
   from public.cashup_seller_settlements s
   join public.cashup_commerce_orders o on o.id=new.order_id
   where s.id=new.settlement_id for update of s,o;
-  if not found or v_seller<>v_order_seller or v_currency<>new.currency or v_order_currency<>new.currency
+  if not found or v_seller<>v_order_seller or v_seller_user<>v_order_seller_user
+     or v_currency<>new.currency or v_order_currency<>new.currency or new.gross_minor<>v_order_total
      or v_order_status not in ('paid','fulfilment_pending','shipped','delivered','partially_refunded') then
     raise exception 'Settlement item must reference an eligible paid order of the same seller and currency';
   end if;
@@ -417,11 +424,21 @@ for each row execute function public.cashup_commerce_immutable_settlement_item()
 
 create or replace function public.cashup_commerce_guard_settlement_update()
 returns trigger language plpgsql set search_path=pg_catalog,public as $$
+declare v_items_gross bigint; v_items_commission bigint; v_items_fees bigint;
 begin
   if (new.seller_id,new.seller_user_id,new.currency,new.period_start,new.period_end,new.gross_minor,new.commission_minor,new.processing_fee_minor,new.adjustment_minor)
      is distinct from
      (old.seller_id,old.seller_user_id,old.currency,old.period_start,old.period_end,old.gross_minor,old.commission_minor,old.processing_fee_minor,old.adjustment_minor)
      and old.status<>'draft' then raise exception 'Settlement values are immutable after draft'; end if;
+  if new.status='review' and old.status='draft' then
+    select coalesce(sum(i.gross_minor),0),coalesce(sum(i.commission_minor),0),coalesce(sum(i.processing_fee_minor),0)
+      into v_items_gross,v_items_commission,v_items_fees
+    from public.cashup_seller_settlement_items i where i.settlement_id=new.id;
+    if v_items_gross<>new.gross_minor or v_items_commission<>new.commission_minor
+       or v_items_fees<>new.processing_fee_minor then
+      raise exception 'Settlement totals must reconcile exactly to immutable order allocations';
+    end if;
+  end if;
   if new.status<>old.status and not (
     (old.status='draft' and new.status in ('review','held')) or
     (old.status='review' and new.status in ('approved','held','draft')) or
@@ -519,8 +536,7 @@ create or replace function public.cashup_commerce_update_fulfilment(
 language plpgsql security definer
 set search_path=pg_catalog,public,auth,pg_temp
 as $$
-declare v_order public.cashup_commerce_orders%rowtype; v_fulfilment public.cashup_commerce_fulfilments%rowtype;
-declare v_event text;
+declare v_order public.cashup_commerce_orders%rowtype; v_fulfilment public.cashup_commerce_fulfilments%rowtype; v_event text;
 begin
   if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
   if p_seller_user_id is null or p_order_id is null or p_status not in
