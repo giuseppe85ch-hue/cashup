@@ -379,3 +379,13 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Versioned JSON backup/restore with validation and duplicate handling. Partner active status is an internal label, not external verification.
 - No email sending, contract signing, invoicing, payment, KYC or external CRM integration; use only legitimate business contact data.
 - Test: `npm run test:partner-sales-pipeline`.
+
+
+## CASHUP Creator Rights & Revenue Studio
+
+- Local IP inventory for software, games, brands, graphics, audio/video, text, data models and product designs; declared creator, owner, rights basis and evidence reference.
+- License register with licensee, license type, territory, usage channels, term, fee, royalty rate, currency and status; expiry reminders.
+- Manual royalty/revenue reporting linked to licenses, with currency matching and statuses for estimate, partner-reported, documented, manually reconciled or disputed.
+- Versioned JSON backup/restore and duplicate-ID handling. Ownership, license and approval fields are operator declarations, not legal verification or proof of rights.
+- No contracts, copyright registration, signature, publication, payments or third-party rights transfers; legal review required before commercial use.
+- Test: `npm run test:creator-rights-revenue`.
