@@ -23,7 +23,7 @@
 - The staff console is ecosystem/content-moderation.html; the moderator-only queue endpoint lists pending and published records, while the decision endpoint applies approval, rejection or pause.
 - Approval is allowed only for pending content in an active sector module, and publishes as public or unlisted.
 - Rejection archives the private record; pause changes a published record to private paused.
-- Every decision is written to cashup_module_moderation_events; the content version trigger also captures the resulting record change.
+- Every decision is written to cashup_module_moderation_events with the verified moderator user ID; the content version trigger also records that actor on the resulting revision.
 - Moderator claims are not configured by this change. No user is automatically granted moderator authority.
 
 ## Activation boundaries
