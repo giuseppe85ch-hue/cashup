@@ -4,12 +4,13 @@ This factory supports CASHUP-owned game development. It does not purchase third-
 
 ## Approved catalogue targets
 
-- Main catalogue: 2,000,000 distinct complete games.
-- Launch objective: 1,000 individually completed and tested games.
-- Mini-games: a separate section capped at 20,000; never included in the main-game count.
+- Main catalogue: an open-ended ambition exceeding 25,000,000 individually distinct complete games; no fixed upper limit.
+- Launch gate: at least 20,000,000 individually completed, playable, tested and quality-approved main games.
+- Mini-games: a separate section with a 20,000-item catalogue target; never included in the main-game count.
 - Current family taxonomy: 345 game families across 100 categories.
-- Current main catalogue: 20,000 design concepts.
-- Current playable register: 14 arcade prototypes. They are not certified production releases.
+- Current main catalogue: 20,000 design concepts, not completed games.
+- Current playable register: 15 arcade prototypes, not certified production releases.
+- Current mini-game catalogue: 20,000 concepts; current playable count is 0.
 
 ## Create an internal game package
 
