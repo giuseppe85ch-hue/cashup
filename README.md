@@ -516,3 +516,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Dataset: ecosystem/international-compliance-readiness.json; vista locale: ecosystem/international-compliance-desk.html; manuale: docs/CASHUP-INTERNATIONAL-COMPLIANCE-READINESS-2026-12-22.md.
 - Tutti i gate iniziano come not-assessed. Non è consulenza legale, certificazione o implementazione tecnica; serve verifica professionale per mercato e funzione.
 - Test: npm run test:international-compliance-readiness. Branch-only.
+
+
+## Notice & Appeals Desk (22/12/2026)
+- Prototipo locale per segnalazioni di contenuti/beni/servizi potenzialmente illegali, motivazioni di moderazione, reclami e riesame umano.
+- UI: ecosystem/notice-appeals-desk.html; contratto: ecosystem/notice-appeals-contract.json; playbook: docs/CASHUP-NOTICE-ACTION-APPEALS-WORKFLOW-2026-12-22.md.
+- Import/export JSON versionato, limite 2 MiB, deduplicazione per ID e nessuna sovrascrittura dei record esistenti. Non raccogliere prove sensibili o dati personali nel prototipo.
+- Test: npm run test:notice-appeals-desk. Non è un canale pubblico DSA, non invia notifiche e non esegue moderazione. Applicabilità e obblighi da verificare professionalmente per servizio e ruolo.
