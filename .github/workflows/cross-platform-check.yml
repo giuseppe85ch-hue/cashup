@@ -115,6 +115,8 @@ jobs:
         run: npm run test:operations-asset-control-desk
       - name: Validate security and continuity governance desk
         run: npm run test:security-continuity-desk
+      - name: Validate international compliance readiness register
+        run: npm run test:international-compliance-readiness
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
