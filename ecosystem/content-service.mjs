@@ -78,7 +78,10 @@ export function mergeContentRecords(cloudRows, localRows) {
     if (key !== ":") merged.set(key, row);
   }
   for (const row of Array.isArray(cloudRows) ? cloudRows : []) {
-    const key = String(row.module_key || "") + ":" + String(row.id || "");
+    // Imported local drafts retain their source ID, so cloud copies replace
+    // their local counterpart in global search instead of appearing twice.
+    const sourceId = row.source_local_id || row.id;
+    const key = String(row.module_key || "") + ":" + String(sourceId || "");
     if (key !== ":") merged.set(key, { ...row, origin: "cloud" });
   }
   return [...merged.values()].sort((a, b) =>
