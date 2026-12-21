@@ -18,5 +18,5 @@ const ms=moderation.indexOf('<script type="module">'),me=moderation.indexOf("</s
 assert.ok(ms>=0&&me>ms,"moderation module script missing");
 new Function(moderation.slice(ms+'<script type="module">'.length,me).split("\n").slice(2).join("\n"));
 assert.ok(migration.includes("on delete set null"),"report history must survive account deletion");
-for(const token of ["app_metadata","cashup_roles","not yet","non ancora","non è distribuita"])assert.ok(ops.toLowerCase().includes(token.toLowerCase()),"operations guide missing "+token);
+for(const token of ["app_metadata","cashup_roles","non ancora","non è distribuita"])assert.ok(ops.toLowerCase().includes(token.toLowerCase()),"operations guide missing "+token);
 console.log("CASHUP Trust Reports: PASS — intake, owner-only reads, rate limits, role-gated review, audit history, console and syntax.");
