@@ -73,7 +73,7 @@ async function saveRecord(){
   if(persistence==="cloud"&&ownerId){
    const payload={module_key:id,owner_user_id:ownerId,record_type:type,title,description,status:"draft",visibility:"private",payload:{}};
    let result;
-   if(editingId){result=await supabase.from("cashup_module_records").update({record_type:type,title,description,updated_at:new Date().toISOString()}).eq("id",editingId).eq("owner_user_id",ownerId).select("id").single();}
+   if(editingId){const previous=records.find(r=>r.id===editingId);if(!previous)throw Error("Bozza non trovata: ricarica il workspace.");result=await supabase.from("cashup_module_records").update({record_type:type,title,description,updated_at:new Date().toISOString()}).eq("id",editingId).eq("owner_user_id",ownerId).eq("updated_at",previous.updatedAt).select("id").single();if(result.error?.code==="PGRST116")throw Error("Questa bozza è stata modificata da un altro dispositivo. Ricarica prima di riprovare.");}
    else{result=await supabase.from("cashup_module_records").insert(payload).select("id").single();}
    if(result.error)throw result.error;
    const {data:rows,error}=await supabase.from("cashup_module_records").select("id,module_key,record_type,title,description,status,created_at,updated_at").eq("owner_user_id",ownerId).eq("module_key",id).order("updated_at",{ascending:false}).limit(200);
