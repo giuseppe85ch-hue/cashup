@@ -399,7 +399,8 @@
         "cashback deal activation requires verified partner funding in the same currency",
         "auction bid acceptance is server-only, row-locked and immutable",
         "partner funding and bid writes are unavailable to anon/authenticated",
-        "Public and authenticated column grants exclude owner UUIDs, moderator UUIDs and private bid idempotency keys"
+        "Public and authenticated column grants exclude owner UUIDs, moderator UUIDs and private bid idempotency keys",
+        "Account deletion cascades owner-owned drafts and anonymizes bidder/partner references while retaining partner-funding evidence"
       ],
       "limitations": [
         "No production migration applied",
