@@ -114,9 +114,9 @@ select public.cashup_test_assert_true((:'return_result'::jsonb->>'idempotent_rep
 select public.cashup_test_assert_true((select status='held' from public.cashup_seller_settlements where id=:'settlement_id'),'Open seller settlement was not held after return request');
 
 update public.cashup_commerce_return_cases set status='approved' where id=:'return_id';
-select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_result \gset
+select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001','30000000-0000-4000-8000-000000000003') as refund_result \gset
 select public.cashup_test_assert_true((:'refund_result'::jsonb->>'provider_refund_not_sent')::boolean,'Refund RPC must not claim to contact a payment provider');
-select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001') as refund_replay \gset
+select public.cashup_commerce_request_refund(:'return_id'::uuid,2000,'refund-test-key-0001','30000000-0000-4000-8000-000000000003') as refund_replay \gset
 select public.cashup_test_assert_true((:'refund_replay'::jsonb->>'idempotent_replay')::boolean,'Refund RPC replay was not idempotent');
 select public.cashup_test_expect_refund_overflow(:'return_id'::uuid,(select financial_order_id from public.cashup_commerce_orders where id=:'order_id'));
 
