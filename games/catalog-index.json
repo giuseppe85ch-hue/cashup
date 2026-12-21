@@ -6104,9 +6104,10 @@
   "notes": [
     "Il catalogo contiene concept, non giochi completi o giocabili.",
     "Conteggiare come pronti al lancio soltanto giochi con build funzionante, test e QA superati.",
-    "games/catalog-1000.json è un archivio legacy e non fa parte del conteggio ufficiale."
+    "games/catalog-1000.json è un archivio legacy e non fa parte del conteggio ufficiale.",
+    "The former fixed 2,000,000 concept target is retired. The main catalogue has no fixed upper limit; the current evidence remains 20,000 authored concepts, while complete-game launch and quality gates are defined in targets and games/catalog-policy.json."
   ],
-  "target_concepts": 2000000,
+  "target_concepts": null,
   "target_categories": 600,
   "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
@@ -6122,7 +6123,9 @@
     "mainCatalogLaunchReadyGames": 20000000,
     "miniGamesLaunchReady": 6500000,
     "miniGamesExcludedFromMainTarget": true,
-    "totalPlannedCategories": 1000,
-    "categoryExpansionPath": "games/catalog-expansion-2026-12-21.json"
+    "categoryExpansionPath": "games/catalog-expansion-2026-12-21.json",
+    "totalIndexedCategoryRecords": 1000,
+    "totalApprovedPlanCategories": 600,
+    "additionalProposedCategories": 400
   }
 }
