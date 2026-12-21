@@ -327,3 +327,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Portfolio: `ecosystem/ad-affiliate-priority-portfolio-2026-12-21.json`; strategy: `docs/CASHUP-AD-AFFILIATE-PRIORITY-PORTFOLIO-2026-12-21.md`.
 - Test: `npm run test:ad-affiliate-portfolio`, added to cross-platform CI.
 - Ranking is qualitative and unvalidated; no revenue forecast, customer, pricing, contract or launch commitment is implied. Every item requires buyer interviews, non-binding interest, unit economics and legal/privacy review.
+
+
+## Campaign Measurement Studio — local prototype
+
+- `ecosystem/campaign-measurement-studio.html`: imports campaign CSV exports, calculates CTR/CPC/CPA/ROAS/CVR, stores data locally and exports JSON.
+- No ad-account connections, attribution verification, tracking pixels, payment processing or personal-data uploads. Demo figures are explicitly fictitious.
+- Test: `npm run test:campaign-measurement-studio`.
