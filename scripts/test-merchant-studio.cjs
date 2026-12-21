@@ -1,6 +1,6 @@
 const fs=require("node:fs"),path=require("node:path");
 const html=fs.readFileSync(path.join(__dirname,"..","ecosystem","merchant-studio.html"),"utf8");
-const required=["CASHUP · Merchant Studio",'id="productForm"','id="leadForm"','id="quoteForm"','id="campaignForm"','id="productList"','id="leadList"','id="quoteList"','id="campaignList"','cashup_merchant_studio_v1','cashup-merchant-studio.json','id="import"','id="importFile"','Ripristina backup JSON','file.size>2*1024*1024','I dati esistenti non saranno sovrascritti','Nessun record esistente è stato sovrascritto','data-edit=','data-delete=','function persist()','function render()','Nessuna verifica venditore','invio di email'];
+const required=["CASHUP · Merchant Studio",'id="productForm"','id="leadForm"','id="quoteForm"','id="campaignForm"','id="productList"','id="leadList"','id="quoteList"','id="campaignList"','cashup_merchant_studio_v1','cashup-merchant-studio.json','id="import"','id="importFile"','Ripristina backup JSON','file.size>2*1024*1024','I dati esistenti non saranno sovrascritti','Nessun record esistente è stato sovrascritto','data-edit=','data-delete=','function persist()','return true','return false','if(!persist())return','function render()','Nessuna verifica venditore','invio di email'];
 for(const token of required)if(!html.includes(token))throw new Error("Merchant Studio missing: "+token);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
 if(scripts.length!==1)throw new Error("Expected one inline script");new Function(scripts[0][1]);
