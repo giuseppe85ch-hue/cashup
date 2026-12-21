@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
       const carrier=String(body?.carrier_name||"");
       const tracking=String(body?.tracking_reference||"");
       const note=String(body?.event_note||"");
-      if(!uuid.test(orderId)||!["preparing","ready_for_pickup","shipped","delivered","failed","returned"].includes(status)
+      if(!uuid.test(orderId)||!["preparing","ready_for_pickup","shipped","failed","returned"].includes(status)
         ||carrier.length>120||tracking.length>200||note.length>2000)
         return respond(400,{error:"Invalid fulfilment update"},origin);
       const {data,error}=await admin.rpc("cashup_commerce_update_fulfilment",{
