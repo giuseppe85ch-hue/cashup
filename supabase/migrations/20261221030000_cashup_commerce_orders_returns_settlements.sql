@@ -620,6 +620,7 @@ declare
   v_commission bigint;
   v_fees bigint;
   v_count integer;
+  v_currency_count integer;
   v_settlement_id uuid;
   v_currency char(3);
 begin
@@ -635,8 +636,8 @@ begin
   end if;
   select array_agg(q.id),coalesce(sum(q.subtotal_minor),0),
     coalesce(sum(floor(q.subtotal_minor::numeric*p_commission_basis_points/10000)::bigint),0),
-    count(*)::integer,min(q.currency)
-  into v_order_ids,v_gross,v_commission,v_count,v_currency
+    count(*)::integer,count(distinct q.currency)::integer,min(q.currency)
+  into v_order_ids,v_gross,v_commission,v_count,v_currency_count,v_currency
   from (
     select o.id,o.subtotal_minor,o.currency
     from public.cashup_commerce_orders o
@@ -647,6 +648,7 @@ begin
     for update skip locked
   ) q;
   if v_count=0 or v_order_ids is null then raise exception 'No unsettled paid orders in this period'; end if;
+  if v_currency_count<>1 then raise exception 'Seller settlement batches must contain exactly one currency'; end if;
   if (v_count::numeric*p_processing_fee_minor_per_order)>9223372036854775807 then
     raise exception 'Settlement fee total exceeds supported range';
   end if;
