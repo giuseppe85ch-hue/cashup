@@ -97,6 +97,8 @@ jobs:
         run: npm run test:commerce-cart-quotes
       - name: Test secure automatic expiry of unpaid stock reservations
         run: npm run test:commerce-reservation-expiry
+      - name: Test provider-neutral payment adapter and release gates
+        run: npm run test:payment-provider-contract
       - name: Test CASHUP globalization and currency display
         run: npm run test:globalization
       - name: Test account notification preference sync
