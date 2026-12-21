@@ -69,6 +69,8 @@ jobs:
         run: npm run test:ad-affiliate-detailed
       - name: Validate prioritized advertising and affiliate commercial portfolio
         run: npm run test:ad-affiliate-portfolio
+      - name: Validate Campaign Measurement Studio local prototype
+        run: npm run test:campaign-measurement-studio
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
