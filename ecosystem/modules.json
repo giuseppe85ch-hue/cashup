@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "CASHUP",
   "stage": "ecosystem-scaffold",
-  "moduleCount": 76,
+  "moduleCount": 80,
   "categories": [
     "ai",
     "business",
@@ -658,6 +658,14 @@
       "category": "core",
       "description": "Local prototype for illegal-content notices, reasoned moderation decisions and human-reviewed complaints; not a live DSA mechanism.",
       "path": "/ecosystem/notice-appeals-desk.html",
+      "status": "beta"
+    },
+    {
+      "id": "anti-fraud-reward-protection",
+      "name": "CASHUP Anti-Fraud & Reward Protection",
+      "category": "rewards",
+      "description": "Local risk-scoring prototype, reward release gates and human-review controls; no live account enforcement or payouts.",
+      "path": "/ecosystem/anti-fraud-reward-protection-desk.html",
       "status": "beta"
     }
   ]
