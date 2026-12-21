@@ -22,7 +22,7 @@ assert.equal(new Set(index.categories.map(x => x.name)).size, 1000, "category na
 assert.deepEqual(statusCounts, { existing_category: 100, planned_category: 500, proposed_category: 400 });
 assert.equal(policy.taxonomy.currentCategoryCount, 100, "broad family taxonomy remains 100 categories");
 assert.equal(policy.taxonomy.catalogDiscovery.indexedCategoryRecords, 1000);
-assert.equal(policy.taxonomy.catalogDiscovery.approvedExpansionPlanCategories, 600);
+assert.equal(policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories, 600);
 assert.equal(policy.taxonomy.catalogDiscovery.additionalProposedCategories, 400);
 assert.equal(expansion.categories.length, 400, "expansion must add 400 categories");
 assert.deepEqual(expansion.categories.map(x => x.category_id), Array.from({length:400},(_,i)=>String(601+i).padStart(3,"0")));
