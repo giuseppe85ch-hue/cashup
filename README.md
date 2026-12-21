@@ -301,3 +301,13 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - All concepts remain hypotheses marked not implemented. No affiliate network, ad network, tracking pixel, provider, payment service, campaign budget or commercial contract was activated.
 - Required guardrails: transparent sponsored/affiliate labels, consent and purpose limitation, no personal-data sale, fraud controls, return-adjusted commission, country-by-country legal review and explicit founder approval for spend and production activation.
 - Market research references and validation gates are in the strategy document. Market-size figures do not represent CASHUP revenue forecasts.
+
+
+## Nuova espansione globale advertising e affiliate — 21 dicembre 2026
+
+- Aggiunte **500 ipotesi in 50 linee di prodotto**, 10 per linea, su AI answer sponsorship, agent-ready feeds, zero-click attribution, creator licensing/storefront, live shopping, retail media, local intent, travel/food/mobility, gaming/sport, education, B2B/SaaS, energia/casa, automotive, beauty, publisher/audio/CTV/newsletter, coupon/loyalty, antifrode e misurazione.
+- Catalogo: `ecosystem/ad-affiliate-opportunities-500-2026-12-21.json` e dieci shard in `ecosystem/ad-affiliate-opportunities/`; strategia: `docs/CASHUP-500-AD-AFFILIATE-EXPANSION-2026-12-21.md`.
+- Validazione: `npm run test:ad-affiliate-500`, integrata nel workflow cross-platform CI.
+- Tutte le 500 voci sono ipotesi non implementate. Nessun network, partner, contratto, API a pagamento, budget, tracking pixel o campagna è stato attivato.
+- Guardrail: disclosure, consenso, minimizzazione dati, attribuzione deduplicata, storno per resi, antifrode, compliance per paese e approvazione esplicita prima di ogni attivazione.
+- Ricerca: McKinsey 2026 su agentic advertising, IAB Europe 2026 su commerce media, APMA 2027 affiliate trends e dentsu 2027 forecasts. Le tendenze non costituiscono previsioni di ricavo CASHUP.
