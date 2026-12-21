@@ -351,3 +351,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Validates budget/spend and date ranges; tracks declared spend and remaining planned budget by currency.
 - Versioned JSON export/import adds new records only. No ad serving, tracking, targeting, billing, invoices, advertiser accounts or live campaign publication.
 - Test: `npm run test:sponsored-placement-manager`.
+
+
+## CASHUP Merchant Feed Optimizer
+
+- Local catalog for physical products, services and digital licences, with SKU, title, brand, category, price/currency, comparison price, internal cost, stock, availability, condition, optional GTIN and product/image URLs.
+- CSV import (2 MB / 5,000 rows) and CSV feed export; JSON versioned backup/restore; duplicate SKU prevention; search, filters and price/stock sorting.
+- Local quality rules flag missing descriptions, optional-but-recommended identifiers/images, inconsistent stock, URLs and price relationships. These are preparation checks, not external GTIN, rights, stock or seller verification.
+- No marketplace sync, publication, scraping, tracking or external API calls.
+- Test: `npm run test:merchant-feed-optimizer`.
