@@ -3,10 +3,15 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "content-type, x-cashup-signature",
+  "Access-Control-Allow-Headers": "content-type, x-cashup-signature, x-cashup-timestamp",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json",
+  "Cache-Control": "no-store",
 };
+
+function json(body: Record<string, unknown>, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: cors });
+}
 
 function hex(bytes: ArrayBuffer) {
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -30,48 +35,60 @@ async function sign(secret: string, message: string) {
   return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)));
 }
 
-// This webhook intentionally uses provider HMAC authentication instead of user JWTs.
-// Keep verify_jwt=false only while the signature secret and replay protection are configured.
+// Provider callbacks authenticate with HMAC rather than end-user JWTs.
+// Keep verify_jwt=false only with a configured secret and the timestamp replay gate below.
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers: cors });
-  }
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   const secret = Deno.env.get("CASHUP_AD_PROVIDER_SECRET");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!secret || !supabaseUrl || !serviceKey) {
-    return new Response(JSON.stringify({ error: "Reward verification is not configured" }), { status: 503, headers: cors });
+    return json({ error: "Reward verification is not configured" }, 503);
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    const raw = await req.text();
+    if (new TextEncoder().encode(raw).byteLength > 16_384) {
+      return json({ error: "Reward event payload is too large" }, 413);
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return json({ error: "Invalid reward event" }, 400);
+    }
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return json({ error: "Invalid JSON payload" }, 400);
+  }
+
+  const provider = String(body.provider ?? "");
+  const providerEventId = String(body.provider_event_id ?? "");
+  const userId = String(body.user_id ?? "");
+  const placement = String(body.placement ?? "");
+  const points = Number(body.reward_points);
+  const signature = String(req.headers.get("x-cashup-signature") ?? "").toLowerCase();
+  const timestamp = String(req.headers.get("x-cashup-timestamp") ?? "");
+
+  if (
+    !/^[a-zA-Z0-9._-]{2,60}$/.test(provider) ||
+    !/^[a-zA-Z0-9._:-]{4,180}$/.test(providerEventId) ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId) ||
+    !/^[a-zA-Z0-9._-]{2,80}$/.test(placement) ||
+    !Number.isInteger(points) || points < 1 || points > 100 ||
+    !/^\d{10}$/.test(timestamp) ||
+    Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300 ||
+    !/^[0-9a-f]{64}$/.test(signature)
+  ) {
+    return json({ error: "Invalid reward event" }, 400);
   }
 
   try {
-    const body = await req.json();
-    const provider = String(body.provider || "").slice(0, 60);
-    const providerEventId = String(body.provider_event_id || "").slice(0, 180);
-    const userId = String(body.user_id || "");
-    const placement = String(body.placement || "").slice(0, 80);
-    const points = Number(body.reward_points);
-    const signature = String(req.headers.get("x-cashup-signature") || "").toLowerCase();
-    const timestamp = String(req.headers.get("x-cashup-timestamp") || "");
-
-    if (
-      !/^[a-zA-Z0-9._-]{2,60}$/.test(provider) ||
-      !/^[a-zA-Z0-9._:-]{4,180}$/.test(providerEventId) ||
-      !/^[0-9a-f-]{36}$/i.test(userId) ||
-      !/^[a-zA-Z0-9._-]{2,80}$/.test(placement) ||
-      !Number.isInteger(points) || points < 1 || points > 100 ||
-      !/^\d{10}$/.test(timestamp) ||
-      Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300 ||
-      !/^[0-9a-f]{64}$/.test(signature)
-    ) {
-      return new Response(JSON.stringify({ error: "Invalid reward event" }), { status: 400, headers: cors });
-    }
-
     const canonical = [timestamp, provider, providerEventId, userId, placement, String(points)].join("|");
     const expected = await sign(secret, canonical);
     if (!safeEqual(signature, expected)) {
-      return new Response(JSON.stringify({ error: "Invalid provider signature" }), { status: 401, headers: cors });
+      return json({ error: "Invalid provider signature" }, 401);
     }
 
     const supabase = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
@@ -86,13 +103,12 @@ Deno.serve(async (req) => {
     }).select("id").single();
 
     if (error) {
-      if (error.code === "23505") {
-        return new Response(JSON.stringify({ ok: true, duplicate: true }), { status: 200, headers: cors });
-      }
-      throw error;
+      if (error.code === "23505") return json({ ok: true, duplicate: true });
+      // Keep database/provider failures distinct from malformed client payloads.
+      return json({ error: "Could not persist reward event" }, 500);
     }
-    return new Response(JSON.stringify({ ok: true, verified: true, event_id: data.id }), { status: 200, headers: cors });
-  } catch (_error) {
-    return new Response(JSON.stringify({ error: "Could not verify reward event" }), { status: 400, headers: cors });
+    return json({ ok: true, verified: true, event_id: data.id });
+  } catch {
+    return json({ error: "Reward verification failed" }, 500);
   }
 });
