@@ -5,6 +5,11 @@ const fn=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-orde
 const returns=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-return-review/index.ts"),"utf8");
 const settlements=fs.readFileSync(path.join(root,"supabase/functions/cashup-seller-settlement-review/index.ts"),"utf8");
 const pg=fs.readFileSync(path.join(root,"supabase/tests/commerce_orders_returns_settlements_test.sql"),"utf8");
+const dollarTokens=pg.match(/\$(?:[A-Za-z_][A-Za-z0-9_]*)?\$/g)||[];
+const dollarCounts=new Map();
+for(const token of dollarTokens)dollarCounts.set(token,(dollarCounts.get(token)||0)+1);
+for(const [token,count] of dollarCounts)if(count%2!==0)throw Error("Unbalanced PostgreSQL test dollar-quote delimiter: "+token);
+if(/\bas\s+\$(?![A-Za-z_0-9]*\$)/i.test(pg)||/\bend;\s+\$;/i.test(pg))throw Error("Malformed single-dollar PostgreSQL test function delimiter detected");
 for(const table of ["cashup_commerce_orders","cashup_commerce_order_items","cashup_commerce_fulfilments","cashup_commerce_fulfilment_events","cashup_commerce_return_cases","cashup_commerce_refunds","cashup_seller_settlements","cashup_seller_settlement_items"])
   if(!sql.includes("create table if not exists public."+table)||!sql.includes("alter table public."+table+" enable row level security"))
     throw Error("Missing commerce table or RLS: "+table);
