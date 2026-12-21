@@ -217,3 +217,9 @@ Questo documento definisce obiettivi e criteri. Non dichiara che 800.000 giochi 
 - Le soglie sono verificabili tramite manifest di build, hash, versioni, test automatici e report QA; un semplice record JSON non costituisce prova.
 - Se la soglia non è raggiunta, il lancio non viene dichiarato completo. Non si abbassa il requisito e non si sposta il lavoro a dopo.
 - Il requisito non autorizza spese, assunzioni, contratti, licenze o servizi a pagamento: ogni impegno economico resta subordinato ad approvazione esplicita.
+
+
+## Espansione aggiornata categorie 601–1000
+La tassonomia viene portata a 1.000 categorie pianificate. Il registro `games/catalog-expansion-2026-12-21.json` aggiunge 400 categorie in 20 aree: sport motoristici, sport di squadra e individuali, atletica, sport acquatici e invernali, equitazione, animali/fauna, agricoltura, cucina, artigianato, casa, trasporti, aviazione, scienza, business, educazione, musica, viaggi/culture e accessibilità.
+
+Le liste sono una tassonomia ampliata e un backlog di idee, non un catalogo di giochi sviluppati. La produzione resta soggetta a unicità reale, sviluppo interno, verifica diritti, accessibilità, sicurezza e QA individuale. Restano vincolanti i 25 milioni di giochi completi (almeno 20 milioni pronti al lancio) e i 6,5 milioni di mini-giochi pronti al lancio in sezione separata.
