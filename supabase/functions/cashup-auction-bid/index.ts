@@ -28,10 +28,9 @@ Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: headers(origin) });
   if (req.method !== "POST") return reply(405, { error: "Method not allowed" }, origin);
-  const authorization = (req.headers.get("Authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const authorization = (req.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!authorization) return reply(401, { error: "Authentication required" }, origin);
-  const length = Number(req.headers.get("content-length") || "0");
-  if (length > 4096) return reply(413, { error: "Request too large" }, origin);
+
 
   const url = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
@@ -46,7 +45,9 @@ Deno.serve(async (req) => {
     const { data: { user }, error: authError } = await auth.auth.getUser(authorization[1]);
     if (authError || !user) return reply(401, { error: "Invalid session" }, origin);
 
-    const body = await req.json().catch(() => null);
+    const raw = await req.text();
+    if (new TextEncoder().encode(raw).byteLength > 4096) return reply(413, { error: "Request too large" }, origin);
+    const body = JSON.parse(raw);
     const auctionId = String(body?.auction_id || "");
     const amountMinor = body?.amount_minor;
     const idempotencyKey = String(body?.idempotency_key || "");
