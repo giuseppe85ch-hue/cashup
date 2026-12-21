@@ -311,3 +311,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Tutte le 500 voci sono ipotesi non implementate. Nessun network, partner, contratto, API a pagamento, budget, tracking pixel o campagna è stato attivato.
 - Guardrail: disclosure, consenso, minimizzazione dati, attribuzione deduplicata, storno per resi, antifrode, compliance per paese e approvazione esplicita prima di ogni attivazione.
 - Ricerca: McKinsey 2026 su agentic advertising, IAB Europe 2026 su commerce media, APMA 2027 affiliate trends e dentsu 2027 forecasts. Le tendenze non costituiscono previsioni di ricavo CASHUP.
+
+
+## Detailed advertising and affiliate operations — 21 December 2026
+
+- Added **500 detailed operating opportunities across 50 verticals**, with buyer, product definition, monetization, sales channel, buyer pain, KPI, no-spend pilot design, unit economics checklist, geography and validation gate.
+- Catalogue: `ecosystem/ad-affiliate-detailed-ops-500-2026-12-21.json` and ten shards under `ecosystem/ad-affiliate-detailed-ops/`; strategy: `docs/CASHUP-500-AD-AFFILIATE-DETAILED-OPERATIONS-2026-12-21.md`.
+- Regression: `npm run test:ad-affiliate-detailed`, integrated in cross-platform CI.
+- All entries remain unimplemented hypotheses; no provider, network, campaign, contract, budget or paid integration was activated.
