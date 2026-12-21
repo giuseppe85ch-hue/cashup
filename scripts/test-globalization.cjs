@@ -18,4 +18,19 @@ for(const token of ['cashup-text-size','cashup-contrast','cashup-motion','cashup
 
 assert.ok(source.includes('["ar","he","fa","ur"]'),"RTL languages must be handled");
 for(const code of ["EUR","USD","GBP","AED","SAR","JPY","CNY","SGD"])assert.doesNotThrow(()=>new Intl.NumberFormat("en",{style:"currency",currency:code}).format(12.34),code+" must format");
+
+const ecosystemPages = [
+  "ai-agents-studio.html","archive.html","commerce-desk.html","content-moderation.html",
+  "creator-office-studio.html","deals-desk.html","everyday-studio.html","fishing-outdoor-desk.html",
+  "index.html","jobs-opportunities-desk.html","kids-family-desk.html","live-events-desk.html",
+  "luxury-desk.html","motor-mobility-desk.html","operations-control-center.html",
+  "partner-revenue-desk.html","readiness.html","search.html","seller-desk.html",
+  "social-community-desk.html","sports-performance-desk.html","support-trust-desk.html",
+  "travel-local-desk.html","workspace.html"
+];
+for (const page of ecosystemPages) {
+  const html = fs.readFileSync("ecosystem/" + page, "utf8");
+  assert.ok(html.includes('src="../globalization.js"'), page + " must load shared accessibility and locale preferences");
+}
+
 console.log("CASHUP globalization: PASS — "+languages.length+" language choices, locale normalization, RTL, storage safety, finite amount checks and display-only currency verified.");
