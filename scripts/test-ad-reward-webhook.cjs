@@ -8,14 +8,20 @@ has(/CASHUP_AD_PROVIDER_SECRET/, "provider HMAC secret must be required");
 has(/SUPABASE_SERVICE_ROLE_KEY/, "server-side service role key must be required");
 has(/crypto\.subtle\.importKey[\s\S]*?HMAC[\s\S]*?SHA-256/, "signature must use HMAC-SHA256");
 has(/x-cashup-signature/, "signature must arrive in the dedicated header");
-has(/x-cashup-timestamp/, "signed provider timestamp must arrive in a dedicated header");\nhas(/content-length|byteLength > 16_384/, "webhook payload size must be bounded");\nhas(/Could not persist reward event/, "database failures must not be misreported as malformed requests");\nhas(/Cache-Control.*no-store/, "webhook responses must not be cached");
+has(/x-cashup-timestamp/, "signed provider timestamp must arrive in a dedicated header");
+has(/byteLength > 16_384/, "webhook payload size must be bounded");
+has(/Could not persist reward event/, "database failures must not be misreported as malformed requests");
+has(/Cache-Control.*no-store/, "webhook responses must not be cached");
 assert.ok(source.includes("!/^\\d{10}$/.test(timestamp)"), "timestamp must be exactly ten decimal digits");
 has(/Math\.abs\(Math\.floor\(Date\.now\(\) \/ 1000\) - Number\(timestamp\)\) > 300/, "provider callbacks outside the five-minute replay window must be rejected");
-has(/\[timestamp, provider, providerEventId, userId, placement, String\(points\)\]\.join\("\\|"\)/, "timestamp must be included in the HMAC canonical message");
+has(/\[timestamp, provider, providerEventId, userId, placement, String\(points\)\]\.join\("\\|"/, "timestamp must be included in the HMAC canonical message");
 has(/safeEqual\(signature, expected\)/, "provider signature must be checked before database writes");
 has(/points < 1 \|\| points > 100/, "reward points must have a strict upper and lower bound");
 has(/providerEventId[\s\S]*?\{4,180\}/, "provider event ID must be validated");
-has(/!\/\^\[0-9a-f\]\{8\}-\[0-9a-f\]\{4\}-\[0-9a-f\]\{4\}-\[0-9a-f\]\{4\}-\[0-9a-f\]\{12\}\$\/i\.test\(userId\)/, "user ID must use canonical UUID structure");
+assert.ok(
+  source.includes("!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)"),
+  "user ID must use canonical UUID structure",
+);
 has(/status: "verified"/, "only signed provider events may be inserted as verified");
 has(/error\.code === "23505"[\s\S]*?duplicate: true/, "duplicate provider callbacks must be idempotent");
 has(/Reward verification is not configured/, "missing secrets must fail closed");
