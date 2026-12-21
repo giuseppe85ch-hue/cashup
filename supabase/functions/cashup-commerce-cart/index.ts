@@ -21,6 +21,31 @@ Deno.serve(async(req)=>{
   if(authError||!user)return reply(401,{error:"Invalid session"},origin);
   const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
   const action=String(body?.action||"");
+  if(action==="get_cart"){
+   const {data:cart,error:cartError}=await admin.from("cashup_commerce_carts")
+    .select("id,status,created_at,updated_at").eq("buyer_user_id",user.id).eq("status","open").maybeSingle();
+   if(cartError)return reply(409,{error:"Cart could not be loaded"},origin);
+   if(!cart)return reply(200,{ok:true,cart:null,item_count:0,total_quantity:0,items:[]},origin);
+   const {data:items,error:itemError}=await admin.from("cashup_commerce_cart_items")
+    .select("id,listing_id,quantity,created_at").eq("cart_id",cart.id).order("created_at",{ascending:true});
+   if(itemError)return reply(409,{error:"Cart items could not be loaded"},origin);
+   const listingIds=(items||[]).map(item=>item.listing_id);
+   const {data:listings,error:listingError}=listingIds.length
+    ?await admin.from("cashup_listings").select("id,title,price_minor,currency,quantity,status,visibility,seller_id").in("id",listingIds)
+    :{data:[],error:null};
+   if(listingError)return reply(409,{error:"Cart listing details could not be loaded"},origin);
+   const byId=new Map((listings||[]).map(listing=>[listing.id,listing]));
+   const result=(items||[]).map(item=>{
+    const listing=byId.get(item.listing_id)||null;
+    return {id:item.id,listing_id:item.listing_id,quantity:item.quantity,
+     listing:listing?{id:listing.id,title:listing.title,unit_price_minor:listing.price_minor,
+      currency:listing.currency,available_quantity:listing.quantity,
+      available:listing.status==="published"&&listing.visibility==="public"&&listing.quantity>=item.quantity,
+      seller_id:listing.seller_id}:null};
+   });
+   return reply(200,{ok:true,cart,item_count:result.length,
+    total_quantity:result.reduce((sum,item)=>sum+item.quantity,0),items:result},origin);
+  }
   if(action==="add_item"){
    const listingId=String(body?.listing_id||""),quantity=Number(body?.quantity);
    if(!uuid.test(listingId)||!Number.isInteger(quantity)||quantity<1||quantity>100)
