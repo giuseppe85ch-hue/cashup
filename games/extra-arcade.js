@@ -12,9 +12,9 @@
  ].join("");
 
  const words=["pianeta","foresta","viaggio","scuola","diamante","arcobaleno","energia","computer"];let wa="",wr=0,ws=0;
- function nextWord(){wa=words[Math.floor(Math.random()*words.length)];$("word-scramble").textContent=wa.split("").sort(()=>Math.random()-.5).join(" · ");$("word-answer").value="";$("word-status").textContent="Round "+(wr+1)+" / 5 · Punteggio: "+ws;}
+ function nextWord(){wa=words[Math.floor(Math.random()*words.length)];let scrambled=wa.split("");for(let i=scrambled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[scrambled[i],scrambled[j]]=[scrambled[j],scrambled[i]];}if(scrambled.join("")===wa)scrambled.push(scrambled.shift());$("word-scramble").textContent=scrambled.join(" · ");$("word-answer").value="";$("word-status").textContent="Round "+(wr+1)+" / 5 · Punteggio: "+ws;}
  $("word-start").onclick=()=>{wr=0;ws=0;nextWord();};
- $("word-submit").onclick=()=>{if(!wa||wr>=5)return;if($("word-answer").value.trim().toLowerCase()===wa)ws++;wr++;if(wr===5){$("word-scramble").textContent="Partita terminata";$("word-status").textContent="Risposte corrette: "+ws+" / 5";wa="";record("words",ws);}else nextWord();};
+ $("word-submit").onclick=()=>{if(!wa||wr>=5)return;const guess=$("word-answer").value.trim().toLocaleLowerCase("it");if(!guess){$("word-status").textContent="Scrivi una parola prima di controllare.";return;}if(guess===wa)ws++;wr++;if(wr===5){$("word-scramble").textContent="Partita terminata";$("word-status").textContent="Risposte corrette: "+ws+" / 5";wa="";record("words",ws);}else nextWord();};$("word-answer").addEventListener("keydown",event=>{if(event.key==="Enter")$("word-submit").click();});
 
  let seq=[],sr=0,ss=0,seqToken=0;
  function nextSeq(){const token=++seqToken;seq=Array.from({length:4+Math.floor(sr/2)},()=>Math.floor(Math.random()*9)+1);$("sequence-display").textContent=seq.join("   ");$("sequence-answer").value="";$("sequence-status").textContent="Memorizza… Round "+(sr+1)+" / 5";$("sequence-answer").disabled=true;$("sequence-submit").disabled=true;setTimeout(()=>{if(token!==seqToken||sr>=5)return;$("sequence-display").textContent="Ora riscrivila";$("sequence-answer").disabled=false;$("sequence-submit").disabled=false;},1800);}
