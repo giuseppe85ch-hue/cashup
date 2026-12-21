@@ -57,7 +57,11 @@ do $ declare v_rows integer; begin
       approved_by='10000000-0000-4000-8000-000000000001',approved_at=now()
     where id=current_setting('test.listing_id')::uuid;
     raise exception 'Client was able to publish a listing';
-  exception when insufficient_privilege then null;
+  exception
+    when insufficient_privilege then null;
+    when raise_exception then
+      if sqlerrm='Client was able to publish a listing' then raise; end if;
+      if position('Listing publication requires verified seller' in sqlerrm)=0 then raise; end if;
   end;
 end $;
 
