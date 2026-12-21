@@ -67,7 +67,8 @@
     "test:frontier-expansion": "node scripts/test-frontier-expansion.cjs",
     "test:international-ad-affiliate-expansion": "node scripts/test-international-ad-affiliate-expansion.cjs",
     "test:ad-affiliate-500": "node scripts/test-ad-affiliate-500.cjs",
-    "test:ad-affiliate-detailed": "node scripts/test-ad-affiliate-detailed.cjs"
+    "test:ad-affiliate-detailed": "node scripts/test-ad-affiliate-detailed.cjs",
+    "test:ad-affiliate-portfolio": "node scripts/test-ad-affiliate-portfolio.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
