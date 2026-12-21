@@ -6,9 +6,8 @@
 
 Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Operativo**. La presenza di codice non equivale a una funzione collaudata o pronta per gli utenti.
 
-> **Nota di aggiornamento — 20 dicembre 2026 (prevale sulle righe storiche più sotto).** Questo registro contiene sezioni storiche non ancora riscritte; per evitare di usare numeri superati, lo stato corrente è: 20.000 concept del catalogo principale; obiettivo 2.000.000; 20.000 concept mini-giochi separati; 600 categorie previste, 100 popolate e 500 pianificate; 15 prototipi arcade giocabili registrati, non production-ready; obiettivo 1.000 giochi completi al lancio, non raggiunto. Il sito/PWA pubblico è disponibile, ma il branch di lavoro non è integrato nella distribuzione. L'Expo WebView shell e il plugin contapassi Android esistono, ma Android e iOS non sono release verificate su dispositivi fisici; il contapassi non è dichiarato affidabile finché non passano i test reali. Wallet, premi in denaro, riscatti, pagamenti, referral payout e reti pubblicitarie non sono operativi. Nessun partner è ancora attivato. La PR #28 è aperta, in bozza e non unita. La CI cross-platform più recente ha fallito per la creazione duplicata del ruolo PostgreSQL globale; il test è stato corretto con creazione idempotente dei ruoli e la nuova esecuzione è in corso, quindi non va ancora marcata come superata.
->
-> Fonte di verità tecnica e audit dettagliato: [CASHUP-IMPLEMENTATION-AND-ECOSYSTEM-AUDIT-2026-12-20.md](CASHUP-IMPLEMENTATION-AND-ECOSYSTEM-AUDIT-2026-12-20.md). Le righe più sotto che riportano 10.000 concept, quattro giochi o build Android già verificate si riferiscono a stati precedenti e non descrivono l'attuale release candidate.
+> **Requisiti di lancio aggiornati — 21 dicembre 2026 (prevalgono sui target storici):** catalogo principale con obiettivo di 25.000.000 giochi completi; almeno 20.000.000 devono essere già completi, funzionanti e collaudati al lancio. Sezione mini-giochi separata: 6.500.000 mini-giochi completi e collaudati al lancio. L'intero ecosistema previsto deve essere pronto prima del lancio, senza rinviare funzionalità essenziali a dopo. Questi sono requisiti, non risultati: il catalogo attuale contiene soltanto 20.000 concept e un numero limitato di prototipi, non milioni di giochi completi. Il lancio resta bloccato finché non esistono build verificabili e report QA per ogni elemento conteggiato.
+
 
 ## 1. Piattaforma web e account
 
@@ -34,6 +33,9 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 
 ## 3. Giochi e cataloghi
 
+**Nuovi target inderogabili al lancio (21 dicembre 2026):** 25.000.000 giochi completi nel catalogo principale; almeno 20.000.000 già pronti, funzionanti e collaudati al lancio; 6.500.000 mini-giochi completi e collaudati in una sezione separata. Nessun concept o prototipo può essere contato come completo. Questi target non sono ancora raggiunti.
+
+
 | Area | Stato | Evidenza / lavoro residuo |
 |---|---|---|
 | Catalogo concettuale giochi | Verificato | L'indice corrente registra 20.000 concept in 19 file JSON |
@@ -43,7 +45,7 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 | Sincronizzazione cloud progressi | In sviluppo | Modulo Supabase presente; test end-to-end, RLS e integrità da completare |
 | Anticheat e premi monetari nei giochi | Pianificato | Non attribuire premi in denaro a punteggi non verificati |
 | Factory interna per nuovi giochi | In sviluppo | Generatore di pacchetti per 345 famiglie, con schede di design e gate obbligatori; non crea giochi finiti automaticamente |
-| Catalogo di 2.000.000 giochi completi | Pianificato | 20.000 concept attuali; il conteggio cresce solo dopo implementazione, contenuti, accessibilità, sicurezza, QA dispositivo e approvazione individuale |
+| Catalogo principale: 25.000.000 giochi completi; 20.000.000 pronti al lancio | Pianificato | Requisito aggiornato 21/12/2026; 20.000 concept esistenti, nessuna evidenza di milioni di build complete; lancio bloccato fino a QA verificata |
 
 ## 4. Backend, sicurezza e monetizzazione
 
@@ -311,3 +313,15 @@ Verifica live del progetto Supabase CASHUP:
 - Il workflow cross-platform ora esegue anche `npm run test:ecosystem` e `npm run test:ad-webhook`, oltre ai controlli già presenti.
 - Commit workflow: `4cd72f6376f04cbfa0dcf9f2a97a1f441469bc9f`.
 - I nuovi test sono in attesa di una run CI riferita a questo commit; non vengono dichiarati superati finché il run non termina con esito positivo.
+
+
+## 12. Gate mini-giochi e completezza globale — 21 dicembre 2026
+
+| Area | Stato | Evidenza / lavoro residuo |
+|---|---|---|
+| 25 milioni di giochi completi catalogo principale | Pianificato | Nuovo obiettivo; non realizzato |
+| 20 milioni di giochi principali pronti al lancio | Pianificato | Requisito obbligatorio; richiede build indipendenti, test e report QA |
+| 6,5 milioni di mini-giochi pronti al lancio | Pianificato | Sezione e conteggio separati; non realizzato |
+| Ecosistema completo senza rinvii post-lancio | Pianificato | Tutti i moduli e flussi inclusi nel perimetro devono superare test e gate prima della pubblicazione |
+| Prove di completezza | Pianificato | Manifest build, hash, versioni, licenze, test automatici, QA manuale, accessibilità, sicurezza e compatibilità per ogni titolo |
+
