@@ -223,9 +223,10 @@ create or replace function public.cashup_commerce_validate_bid()
 returns trigger language plpgsql
 set search_path = pg_catalog, public
 as $$
-declare v_auction public.cashup_auctions%rowtype;
-declare v_seller_owner uuid;
-declare v_highest bigint;
+declare
+  v_auction public.cashup_auctions%rowtype;
+  v_seller_owner uuid;
+  v_highest bigint;
 begin
   select * into v_auction from public.cashup_auctions where id=new.auction_id for update;
   if not found or v_auction.status<>'open' or now()<v_auction.starts_at or now()>=v_auction.ends_at then
