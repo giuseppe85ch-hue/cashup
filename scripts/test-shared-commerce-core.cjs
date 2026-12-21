@@ -16,7 +16,7 @@ for(const token of [
  "revoke all on public.cashup_sellers","grant all on public.cashup_sellers",
  "grant select (id,display_name,country_code,business_type,verification_status,created_at)","grant select (id,auction_id,bidder_user_id,amount_minor,created_at)"
 ])if(!sql.includes(token))throw Error("Missing commerce security invariant: "+token);
-if(!/grant select on public\.cashup_auction_bids to authenticated/.test(sql))throw Error("Bids must be read-only for authenticated users");
+if(!/grant select \\(id,auction_id,bidder_user_id,amount_minor,created_at\\)\\s+on public\\.cashup_auction_bids to authenticated/.test(sql))throw Error("Bids must expose only non-secret read columns to authenticated users");
 if(!/grant all on public\.cashup_sellers,[\s\S]*?to service_role/.test(sql))throw Error("Server role grants missing");
 if(contract.status!=="shared-commerce-contract-not-live")throw Error("Do not mark commerce contract live before deployment and validation");
 if(!pg.includes("\\ir ../migrations/20261221020000_cashup_shared_commerce_core.sql"))throw Error("PostgreSQL integration test does not load migration");
