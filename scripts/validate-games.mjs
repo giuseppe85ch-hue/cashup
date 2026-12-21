@@ -39,8 +39,9 @@ const index = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-index
 if (index.total_concepts !== total) {
   throw new Error("Catalog index total_concepts mismatch: expected " + total + ", found " + index.total_concepts);
 }
-if (index.target_concepts !== null || index.launch_target_complete_games !== 20000000 ||
-    index.indexed_category_records !== 1000) {
+if (index.target_concepts !== null || index.target_categories !== 600 ||
+    index.planned_categories !== 500 || index.launch_target_complete_games !== 20000000 ||
+    index.targets?.totalIndexedCategoryRecords !== 1000) {
   throw new Error("Catalog index contains obsolete targets or incorrect discovery record count");
 }
 if (!Array.isArray(index.files) || index.files.length !== files.length) {
@@ -86,7 +87,8 @@ if (policy.taxonomy?.currentCategoryCount !== 100 || policy.taxonomy?.categoryTa
 if (policy.taxonomy?.catalogDiscovery?.indexedCategoryRecords !== 1000) {
   throw new Error("Discovery taxonomy must declare 1,000 indexed records");
 }
-if (policy.taxonomy.catalogDiscovery.approvedExpansionPlanCategories !== 600 ||
+if (policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories !== 600 ||
+    policy.taxonomy.catalogDiscovery.plannedAdditionalCategories !== 500 ||
     policy.taxonomy.catalogDiscovery.additionalProposedCategories !== 400) {
   throw new Error("Discovery taxonomy must distinguish 600 plan records from 400 proposals");
 }
@@ -113,6 +115,7 @@ for (const category of index.categories) {
 }
 if (index.targets?.totalIndexedCategoryRecords !== 1000 ||
     index.targets?.totalApprovedPlanCategories !== 600 ||
+    index.targets?.plannedAdditionalCategories !== 500 ||
     index.targets?.additionalProposedCategories !== 400) {
   throw new Error("Discovery index summary does not match category records");
 }
