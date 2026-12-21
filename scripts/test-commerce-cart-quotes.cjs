@@ -9,7 +9,7 @@ const dollarTokens=conversion.match(/\$(?:[A-Za-z_][A-Za-z0-9_]*)?\$/g)||[];
 const dollarCounts=new Map();
 for(const token of dollarTokens)dollarCounts.set(token,(dollarCounts.get(token)||0)+1);
 for(const [token,count] of dollarCounts)if(count%2!==0)throw Error("Unbalanced PostgreSQL dollar-quote delimiter: "+token);
-if(/\bas\\s+\$(?![A-Za-z_0-9]*\$)/i.test(conversion)||/\bend;\\s+\$;/i.test(conversion))
+if(/\bas\s+\$(?![A-Za-z_0-9]*\$)/i.test(conversion)||/\bend;\s+\$;/i.test(conversion))
  throw Error("Malformed single-dollar PostgreSQL function delimiter detected");
 for(const table of ["cashup_commerce_carts","cashup_commerce_cart_items","cashup_commerce_tax_rules","cashup_commerce_shipping_rates","cashup_commerce_checkout_quotes"])
  if(!sql.includes("create table if not exists public."+table)||!sql.includes("alter table public."+table+" enable row level security"))
