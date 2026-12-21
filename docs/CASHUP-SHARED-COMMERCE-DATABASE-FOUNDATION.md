@@ -22,7 +22,8 @@ The additive migration `supabase/migrations/20261221020000_cashup_shared_commerc
 - Public and authenticated client column grants omit seller/listing/deal/auction owner UUIDs, moderator UUIDs and bid idempotency keys; clients receive only display-safe fields.
 - Cashback campaigns cannot activate without verified partner funding in the same currency.
 - Bid insertion locks the auction row, checks the active time window, rejects seller self-bidding and enforces the minimum increment.
-- Bid records cannot be updated or deleted.
+- Bid records cannot be directly updated or deleted; foreign-key account-deletion actions anonymize bidder references while retaining partner-funding evidence.
+- Account deletion cascades owner-owned drafts and auctions, anonymizes bidder/partner references, and preserves partner-funding evidence without retaining the deleted account UUID.
 - `service_role` is the only role granted server-side write access to moderation, funding and bid state.
 
 ## Verification
