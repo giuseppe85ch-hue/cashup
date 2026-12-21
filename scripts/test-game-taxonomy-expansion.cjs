@@ -9,7 +9,9 @@ assert.equal(new Set(index.categories.map(x => x.name)).size, 1000, "category na
 assert.equal(expansion.categories.length, 400, "expansion must add 400 categories");
 assert.deepEqual(expansion.categories.map(x => x.category_id), Array.from({length:400},(_,i)=>String(601+i).padStart(3,"0")));
 assert.equal(expansion.totalPlannedCategoryCount, 1000);
-assert.equal(index.targets.mainCatalogTotalCompleteGames, 25000000);
+assert.equal(index.targets.mainCatalogTotalCompleteGames, null);
+assert.equal(index.targets.mainCatalogMinimumCompleteGames, 25000001);
+assert.equal(index.targets.mainCatalogHasUpperLimit, false);
 assert.equal(index.targets.mainCatalogLaunchReadyGames, 20000000);
 assert.equal(index.targets.miniGamesLaunchReady, 6500000);
 assert.equal(mini.targetCount, 6500000);
@@ -18,4 +20,4 @@ assert.equal(mini.currentIndexedConceptCount, 20000);
 assert.equal(mini.currentPlayableCount, 0);
 assert.equal(mini.count, 20000, "current concept count must not be inflated to target");
 assert.equal(mini.excludedFromMainGamesTarget, true);
-console.log("PASS: 1,000-category taxonomy, 25M main target, 20M launch gate and separate 6.5M mini-game target; current playable count remains evidence-based.");
+console.log("PASS: 1,000-category taxonomy, open-ended main target above 25M, 20M launch gate and separate 6.5M mini-game target; current playable count remains evidence-based.");
