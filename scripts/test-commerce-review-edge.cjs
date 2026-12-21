@@ -7,6 +7,8 @@ for(const token of [
   'user.app_metadata?.cashup_roles',
   'roles.includes("commerce_moderator")',
   'roles.includes("finance_operator")',
+  'Auction opening automation is not active',
+  '!["draft", "review", "scheduled"].includes(record.status)',
   'record.owner_user_id === user.id',
   'admin.from(table)',
   '.eq("status", record.status)',
