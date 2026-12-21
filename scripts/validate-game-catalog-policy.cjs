@@ -17,8 +17,8 @@ for (const category of required) if (!categories.has(category)) failures.push("m
 for (const id of ["chess-variants","international-checkers","backgammon-suite","go-strategy","shogi-arena","xiangqi-palace","briscola-italiana","scopa-italiana","tressette-table","dice-yacht","bocce-volo","petanque-world","hunting-waterfowl","hunting-upland-birds","hunting-big-game","hunting-small-game","hunting-wild-boar","hunting-dog-pointers","hunting-dog-retrievers","search-rescue-dogs","horse-training-academy","falconry-and-raptors","water-polo-arena","open-water-swimming","sea-swimming-crossings","ocean-kayak-racing","canoe-sprint","canoe-slalom","rowing-regatta","dragon-boat-racing","surfing-world-tour","powerboat-circuit","jet-ski-racing","wakeboard-park","underwater-hockey","lifesaving-sport","equestrian-palio-siena","horse-racing-gallop","horse-racing-trot","horse-racing-sulky","equestrian-polo","equestrian-show-jumping","equestrian-dressage","equestrian-eventing","equestrian-carriage-driving","target-sport-clay-pigeon","target-sport-sporting-clays","archery-olympic-target","archery-field-course","archery-3d-course"]) {
   if (!ids.includes(id)) failures.push("missing family: " + id);
 }
-if (policy.mainCatalog.targetFullGames !== 2000000) failures.push("main catalog target must be 2 million");
-if (policy.miniGames.maximum !== 20000 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game separation/cap must be 20000");
+if (policy.mainCatalog.targetFullGames !== null || policy.mainCatalog.minimumCompleteGames !== 25000001 || policy.mainCatalog.hasUpperLimit !== false || policy.mainCatalog.launchReadyGames !== 20000000) failures.push("main catalog must be open-ended above 25 million with a 20 million launch gate");
+if (policy.miniGames.maximum !== null || policy.miniGames.targetCount !== 6500000 || policy.miniGames.requiredLaunchReadyCount !== 6500000 || policy.miniGames.currentIndexedConceptCount !== 20000 || policy.miniGames.currentPlayableCount !== 0 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game target/current evidence/separation mismatch");
 if (!policy.aquaticAndMarineSports.disciplines.includes("water-polo")) failures.push("water polo missing");
 if (!policy.aquaticAndMarineSports.disciplines.includes("offshore-sailing")) failures.push("offshore sea sports missing");
 if (policy.taxonomy.currentFamilyCount !== families.count) failures.push("taxonomy family count mismatch");
@@ -38,4 +38,4 @@ if (failures.length) {
   console.error(failures.join("\\n"));
   process.exit(1);
 }
-console.log(JSON.stringify({families: families.count, categories: categories.size, huntingAndAnimalTrainingFamilies: hunting.length, mainFullGameTarget: policy.mainCatalog.targetFullGames, miniGameMaximum: policy.miniGames.maximum, miniGamesSeparate: true, result: "PASS"}, null, 2));
+console.log(JSON.stringify({families: families.count, categories: categories.size, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainLaunchReadyGames: policy.mainCatalog.launchReadyGames, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameLaunchReadyTarget: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGames: policy.miniGames.currentPlayableCount, miniGamesSeparate: true, result: "PASS"}, null, 2));
