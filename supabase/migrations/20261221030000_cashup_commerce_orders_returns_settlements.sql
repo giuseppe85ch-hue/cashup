@@ -585,3 +585,99 @@ end;
 $$;
 revoke all on function public.cashup_commerce_update_fulfilment(uuid,uuid,text,text,text,text) from public,anon,authenticated;
 grant execute on function public.cashup_commerce_update_fulfilment(uuid,uuid,text,text,text,text) to service_role;
+
+
+-- Capture the authoritative paid timestamp for period-based seller settlement.
+alter table public.cashup_commerce_orders
+  add column if not exists paid_at timestamptz;
+create or replace function public.cashup_commerce_stamp_paid_at()
+returns trigger language plpgsql set search_path=pg_catalog,public as $$
+begin
+  if new.status='paid' and old.status<>'paid' then
+    new.paid_at:=coalesce(new.paid_at,now());
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.cashup_commerce_stamp_paid_at() from public,anon,authenticated;
+create trigger cashup_commerce_order_paid_at
+before update of status on public.cashup_commerce_orders
+for each row execute function public.cashup_commerce_stamp_paid_at();
+
+-- Build a seller settlement from locked, paid orders that have not been allocated before.
+-- Commission and per-order processing fee are explicit trusted inputs; no default business rate is assumed.
+create or replace function public.cashup_commerce_build_seller_settlement(
+  p_seller_id uuid,p_period_start timestamptz,p_period_end timestamptz,
+  p_commission_basis_points integer,p_processing_fee_minor_per_order bigint default 0
+) returns jsonb
+language plpgsql security definer
+set search_path=pg_catalog,public,auth,pg_temp
+as $$
+declare
+  v_seller public.cashup_sellers%rowtype;
+  v_order_ids uuid[];
+  v_gross bigint;
+  v_commission bigint;
+  v_fees bigint;
+  v_count integer;
+  v_settlement_id uuid;
+  v_currency char(3);
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
+  if p_seller_id is null or p_period_start is null or p_period_end is null
+     or p_period_end<=p_period_start or p_commission_basis_points not between 0 and 10000
+     or p_processing_fee_minor_per_order<0 then
+    raise exception 'Invalid seller settlement parameters';
+  end if;
+  select * into v_seller from public.cashup_sellers where id=p_seller_id for update;
+  if not found or v_seller.verification_status<>'verified' then
+    raise exception 'Only verified sellers can be settled';
+  end if;
+  select array_agg(q.id),coalesce(sum(q.subtotal_minor),0),
+    coalesce(sum(floor(q.subtotal_minor::numeric*p_commission_basis_points/10000)::bigint),0),
+    count(*)::integer,min(q.currency)
+  into v_order_ids,v_gross,v_commission,v_count,v_currency
+  from (
+    select o.id,o.subtotal_minor,o.currency
+    from public.cashup_commerce_orders o
+    where o.seller_id=p_seller_id and o.status in ('paid','fulfilment_pending','shipped','delivered')
+      and o.paid_at>=p_period_start and o.paid_at<p_period_end
+      and not exists(select 1 from public.cashup_seller_settlement_items i where i.order_id=o.id)
+    order by o.paid_at,o.id
+    for update skip locked
+  ) q;
+  if v_count=0 or v_order_ids is null then raise exception 'No unsettled paid orders in this period'; end if;
+  if (v_count::numeric*p_processing_fee_minor_per_order)>9223372036854775807 then
+    raise exception 'Settlement fee total exceeds supported range';
+  end if;
+  v_fees:=(v_count::bigint*p_processing_fee_minor_per_order);
+  if exists(
+    select 1 from public.cashup_commerce_orders o
+    where o.id=any(v_order_ids)
+      and floor(o.subtotal_minor::numeric*p_commission_basis_points/10000)::bigint
+          +p_processing_fee_minor_per_order>o.subtotal_minor
+  ) then raise exception 'Commission and processing fee exceed an order gross amount'; end if;
+
+  insert into public.cashup_seller_settlements(
+    seller_id,seller_user_id,currency,period_start,period_end,
+    gross_minor,commission_minor,processing_fee_minor,status
+  ) values(
+    p_seller_id,v_seller.owner_user_id,v_currency,p_period_start::date,p_period_end::date,
+    v_gross,v_commission,v_fees,'draft'
+  ) returning id into v_settlement_id;
+
+  insert into public.cashup_seller_settlement_items(
+    settlement_id,order_id,gross_minor,commission_minor,processing_fee_minor,currency
+  )
+  select v_settlement_id,o.id,o.subtotal_minor,
+    floor(o.subtotal_minor::numeric*p_commission_basis_points/10000)::bigint,
+    p_processing_fee_minor_per_order,o.currency
+  from public.cashup_commerce_orders o where o.id=any(v_order_ids);
+
+  return jsonb_build_object('settlement_id',v_settlement_id,'orders_count',v_count,
+    'gross_minor',v_gross,'commission_minor',v_commission,'processing_fee_minor',v_fees,
+    'net_minor',v_gross-v_commission-v_fees,'currency',v_currency,'status','draft');
+end;
+$$;
+revoke all on function public.cashup_commerce_build_seller_settlement(uuid,timestamptz,timestamptz,integer,bigint) from public,anon,authenticated;
+grant execute on function public.cashup_commerce_build_seller_settlement(uuid,timestamptz,timestamptz,integer,bigint) to service_role;
