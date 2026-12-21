@@ -135,10 +135,15 @@ export function validateContentArchive(input, modules) {
     if (seenModules.has(key)) throw new Error("Settore duplicato nell'archivio: " + key);
     seenModules.add(key);
     if (!Array.isArray(item.records) || item.records.length > 10000) throw new Error("Numero di elementi non valido per " + key + ".");
-    const records = [];
+    const records = [], seenIds = new Set();
     for (const raw of item.records) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Elemento non valido nel settore " + key + ".");
+      const rawId = String(raw.id ?? ""), rawTitle = String(raw.title ?? "").trim(), rawDescription = String(raw.description ?? "");
+      if (!rawId || rawId.length > 128 || !rawTitle || rawTitle.length > 180 || rawDescription.length > 5000) throw new Error("Elemento non valido nel settore " + key + ".");
+      if (seenIds.has(rawId)) throw new Error("ID elemento duplicato nel settore " + key + ".");
+      seenIds.add(rawId);
       const record = normalizeContentRecord(raw, key);
-      if (!record || !record.id || record.title.length > 180 || record.description.length > 5000) throw new Error("Elemento non valido nel settore " + key + ".");
+      if (!record) throw new Error("Elemento non valido nel settore " + key + ".");
       if (record.status !== "draft" && record.status !== "pending" && record.status !== "published" && record.status !== "paused" && record.status !== "archived") throw new Error("Stato elemento non valido.");
       record.module_key = key;
       record.origin = "locale";
