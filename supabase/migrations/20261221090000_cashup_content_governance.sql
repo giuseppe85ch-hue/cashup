@@ -114,7 +114,7 @@ begin
   if coalesce(auth.role(),'') <> 'service_role' then
     raise exception 'Service role required';
   end if;
-  if p_record_id is null or p_decision not in ('approve','reject','pause') then
+  if p_record_id is null or p_decision is null or p_decision not in ('approve','reject','pause') then
     raise exception 'Invalid moderation request';
   end if;
   if char_length(clean_reason)>1000 then raise exception 'Reason too long'; end if;
