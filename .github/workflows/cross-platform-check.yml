@@ -79,6 +79,8 @@ jobs:
         run: npm run test:merchant-feed-optimizer
       - name: Validate Publisher Revenue Dashboard local prototype
         run: npm run test:publisher-revenue-dashboard
+      - name: Validate Partner Sales Pipeline local prototype
+        run: npm run test:partner-sales-pipeline
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
