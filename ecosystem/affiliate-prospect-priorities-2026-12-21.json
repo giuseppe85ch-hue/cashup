@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "status": "prospect-research-not-applied",
+  "title": "CASHUP Affiliate Prospect Priority Register",
+  "selectionCriteria": [
+    "fit con sezioni già previste nell'ecosistema",
+    "commissione e ricorrenza pubblicate",
+    "copertura geografica utile",
+    "possibilità di promozione editoriale/educativa",
+    "basso costo fisso iniziale"
+  ],
+  "scoringNote": "Priorità qualitativa preliminare, non previsione di ricavi né valutazione di approvazione.",
+  "prospects": [],
+  "operationalRules": [
+    "Non inviare candidature automaticamente.",
+    "Non dichiarare CASHUP come società registrata se non lo è.",
+    "Non accettare programmi con costi iniziali o minimi garantiti senza approvazione.",
+    "Verificare eventuali limitazioni geografiche, sanzioni e restrizioni di prodotto.",
+    "Registrare la commissione netta dopo rimborsi, chargeback, payout fees e tasse.",
+    "Non usare link di tracking prima dell'accettazione del programma.",
+    "Per lead B2B raccogliere solo dati necessari e mostrare informativa e consenso applicabili."
+  ],
+  "statusDefinitions": {
+    "candidate": "programma pubblico individuato; non ancora richiesto",
+    "applied": "candidatura inviata e in attesa",
+    "approved": "approvazione scritta ricevuta",
+    "active": "link/tracking testati e campagna effettivamente pubblicata",
+    "paused": "temporaneamente sospeso",
+    "rejected": "candidatura respinta"
+  }
+}
