@@ -140,7 +140,50 @@ begin
     raise exception 'Server role required';
   end if;
   if p_owner_user_id is null or p_amount_minor < 0
-     or p_currency !~ '^[A-Z]{3} Corrections must use reversals.
+     or p_currency !~ '^[A-Z]{3}$'
+     or p_idempotency_key is null
+     or length(p_idempotency_key) not between 8 and 200
+     or jsonb_typeof(coalesce(p_metadata, '{}'::jsonb)) <> 'object' then
+    raise exception 'Invalid financial order input';
+  end if;
+
+  insert into public.cashup_financial_orders (
+    owner_user_id, seller_user_id, amount_minor, currency, idempotency_key, metadata
+  ) values (
+    p_owner_user_id, p_seller_user_id, p_amount_minor, p_currency,
+    p_idempotency_key, coalesce(p_metadata, '{}'::jsonb)
+  )
+  on conflict (owner_user_id, idempotency_key) do nothing;
+
+  get diagnostics v_rows = row_count;
+  v_inserted := v_rows > 0;
+  select * into v_order
+  from public.cashup_financial_orders
+  where owner_user_id = p_owner_user_id
+    and idempotency_key = p_idempotency_key
+  for update;
+
+  if not found then
+    raise exception 'Financial order could not be created';
+  end if;
+  if v_order.seller_user_id is distinct from p_seller_user_id
+     or v_order.amount_minor <> p_amount_minor
+     or v_order.currency <> p_currency
+     or v_order.metadata <> coalesce(p_metadata, '{}'::jsonb) then
+    raise exception 'Idempotency key reused with different order data';
+  end if;
+
+  return jsonb_build_object(
+    'order_id', v_order.id,
+    'status', v_order.status,
+    'idempotent_replay', not v_inserted
+  );
+end;
+$$;
+revoke all on function public.cashup_financial_create_order(uuid, uuid, bigint, char, text, jsonb) from public, anon, authenticated;
+grant execute on function public.cashup_financial_create_order(uuid, uuid, bigint, char, text, jsonb) to service_role;
+
+
 create or replace function public.cashup_financial_reject_mutation()
 returns trigger
 language plpgsql
@@ -439,53 +482,6 @@ comment on table public.cashup_financial_orders is 'Schema foundation only; no l
 comment on table public.cashup_financial_wallet_accounts is 'Disabled-by-default ledger accounts; not a stored-value wallet.';
 comment on table public.cashup_financial_provider_events is 'Server-only idempotent provider event inbox; no provider connected.';
 comment on table public.cashup_financial_partner_funding is 'Server-only partner funding reconciliation; no partner funds recognized until verified.';
-
-grant all on public.cashup_financial_orders, public.cashup_financial_payment_intents,
-  public.cashup_financial_provider_events, public.cashup_financial_wallet_accounts,
-  public.cashup_financial_journals, public.cashup_financial_entries,
-  public.cashup_financial_partner_funding to service_role;
-
-     or p_idempotency_key is null
-     or length(p_idempotency_key) not between 8 and 200
-     or jsonb_typeof(coalesce(p_metadata, '{}'::jsonb)) <> 'object' then
-    raise exception 'Invalid financial order input';
-  end if;
-
-  insert into public.cashup_financial_orders (
-    owner_user_id, seller_user_id, amount_minor, currency, idempotency_key, metadata
-  ) values (
-    p_owner_user_id, p_seller_user_id, p_amount_minor, p_currency,
-    p_idempotency_key, coalesce(p_metadata, '{}'::jsonb)
-  )
-  on conflict (owner_user_id, idempotency_key) do nothing;
-
-  get diagnostics v_rows = row_count;
-  v_inserted := v_rows > 0;
-  select * into v_order
-  from public.cashup_financial_orders
-  where owner_user_id = p_owner_user_id
-    and idempotency_key = p_idempotency_key
-  for update;
-
-  if not found then
-    raise exception 'Financial order could not be created';
-  end if;
-  if v_order.seller_user_id is distinct from p_seller_user_id
-     or v_order.amount_minor <> p_amount_minor
-     or v_order.currency <> p_currency
-     or v_order.metadata <> coalesce(p_metadata, '{}'::jsonb) then
-    raise exception 'Idempotency key reused with different order data';
-  end if;
-
-  return jsonb_build_object(
-    'order_id', v_order.id,
-    'status', v_order.status,
-    'idempotent_replay', not v_inserted
-  );
-end;
-$;
-revoke all on function public.cashup_financial_create_order(uuid, uuid, bigint, char, text, jsonb) from public, anon, authenticated;
-grant execute on function public.cashup_financial_create_order(uuid, uuid, bigint, char, text, jsonb) to service_role;
 
 
 -- Posted accounting records are append-only. Corrections must use reversals.
