@@ -36,6 +36,16 @@ Deno.serve(async(req)=>{
    if(error)return reply(409,{error:"Cart item could not be removed"},origin);
    return reply(200,{ok:true,...data},origin);
   }
+  if(action==="create_order_from_quote"){
+   const quoteId=String(body?.quote_id||""),key=String(body?.idempotency_key||"");
+   if(!uuid.test(quoteId)||key.length<8||key.length>200)
+    return reply(400,{error:"Invalid checkout confirmation"},origin);
+   const {data,error}=await admin.rpc("cashup_commerce_create_order_from_quote",{
+    p_buyer_user_id:user.id,p_quote_id:quoteId,p_idempotency_key:key
+   });
+   if(error)return reply(409,{error:"Checkout could not be completed; quote, stock or configuration may have changed"},origin);
+   return reply(200,{ok:true,...data},origin);
+  }
   if(action==="quote"){
    const country=String(body?.destination_country||"").toUpperCase();
    const region=String(body?.destination_region||"").trim().toUpperCase();
