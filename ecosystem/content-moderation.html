@@ -38,6 +38,7 @@ $("#queue").addEventListener("click",async event=>{
   const {data,error}=await supabase.functions.invoke("cashup-content-moderate",{body:{record_id:card.dataset.id,decision,reason,visibility}});
   if(error||!data?.ok)throw Error(error?.message||"Decisione non confermata.");
   $("#status").textContent="Decisione registrata. Aggiornamento coda…";
+  busy=false;
   await loadQueue();
  }catch(error){$("#status").textContent=error.message||"Decisione non applicata.";}
  finally{busy=false;button.disabled=false;}
