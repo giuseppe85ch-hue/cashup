@@ -5,7 +5,11 @@ const expansion = JSON.parse(fs.readFileSync("games/catalog-expansion-2026-12-21
 const mini = JSON.parse(fs.readFileSync("games/mini-games/catalog.json", "utf8"));
 const policy = JSON.parse(fs.readFileSync("games/catalog-policy.json", "utf8"));
 const statusCounts = index.categories.reduce((counts, item) => { counts[item.status] = (counts[item.status] || 0) + 1; return counts; }, {});
-assert.equal(index.categories.length, 1000, "catalog index must list 1,000 categories");
+assert.equal(index.categories.length, 1000, "catalog index must list 1,000 category records");
+assert.equal(index.target_concepts, null, "obsolete fixed 2M concept target must be retired");
+assert.equal(index.targets.totalIndexedCategoryRecords, 1000);
+assert.equal(index.targets.totalApprovedPlanCategories, 600);
+assert.equal(index.targets.additionalProposedCategories, 400);
 assert.equal(new Set(index.categories.map(x => x.category_id)).size, 1000, "category IDs must be unique");
 assert.equal(new Set(index.categories.map(x => x.name)).size, 1000, "category names must be unique");
 assert.deepEqual(statusCounts, { existing_category: 100, planned_category: 500, proposed_category: 400 });
