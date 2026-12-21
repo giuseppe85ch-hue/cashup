@@ -377,5 +377,36 @@
     "Partner contracts and funding reconciliation proven",
     "Security, privacy, accessibility and load tests passed",
     "Explicit founder approval before production activation"
-  ]
+  ],
+  "implementation": {
+    "databaseFoundation": {
+      "status": "branch-migration-not-applied",
+      "migration": "supabase/migrations/20261221020000_cashup_shared_commerce_core.sql",
+      "integrationTest": "supabase/tests/shared_commerce_core_postgres_test.sql",
+      "tables": [
+        "cashup_sellers",
+        "cashup_listings",
+        "cashup_deals",
+        "cashup_partner_funding",
+        "cashup_auctions",
+        "cashup_auction_bids"
+      ],
+      "guarantees": [
+        "RLS enabled on every exposed commerce table",
+        "seller identity and listing ownership derived from authenticated account",
+        "client-created records remain private drafts",
+        "seller verification and publication are server-controlled",
+        "cashback deal activation requires verified partner funding in the same currency",
+        "auction bid acceptance is server-only, row-locked and immutable",
+        "partner funding and bid writes are unavailable to anon/authenticated"
+      ],
+      "limitations": [
+        "No production migration applied",
+        "No seller KYC/KYB provider connected",
+        "No moderation operator provisioned",
+        "No payment provider or order settlement connected",
+        "No live shipping, coupon redemption, affiliate attribution or payouts"
+      ]
+    }
+  }
 }
