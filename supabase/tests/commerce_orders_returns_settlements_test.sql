@@ -30,7 +30,7 @@ on conflict do nothing;
 create or replace function public.cashup_test_assert_true(p_ok boolean,p_message text)
 returns void language plpgsql as $$
 begin if not coalesce(p_ok,false) then raise exception '%',p_message; end if; end;
-$;
+$$;
 grant execute on function public.cashup_test_assert_true(boolean,text) to anon,authenticated,service_role;
 create or replace function public.cashup_test_expect_idempotency_mismatch(p_listing uuid)
 returns void language plpgsql as $$
@@ -44,7 +44,7 @@ begin
     if sqlerrm='Expected idempotency mismatch rejection' then raise; end if;
   end;
 end;
-$;
+$$;
 grant execute on function public.cashup_test_expect_idempotency_mismatch(uuid) to anon,authenticated,service_role;
 create or replace function public.cashup_test_expect_refund_overflow(p_return uuid,p_financial uuid)
 returns void language plpgsql as $$
@@ -58,7 +58,7 @@ begin
     if sqlerrm='Expected refund amount rejection' then raise; end if;
   end;
 end;
-$;
+$$;
 grant execute on function public.cashup_test_expect_refund_overflow(uuid,uuid) to anon,authenticated,service_role;
 
 set role authenticated;
