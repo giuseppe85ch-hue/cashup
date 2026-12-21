@@ -438,3 +438,134 @@ revoke all on function public.cashup_commerce_guard_settlement_update() from pub
 create trigger cashup_commerce_settlement_update_guard
 before update on public.cashup_seller_settlements
 for each row execute function public.cashup_commerce_guard_settlement_update();
+
+
+-- Keep commerce order state transitions aligned with the financial order ledger.
+create or replace function public.cashup_commerce_guard_order_update()
+returns trigger language plpgsql set search_path=pg_catalog,public as $$
+begin
+  if (new.financial_order_id,new.buyer_user_id,new.seller_id,new.seller_user_id,new.currency,new.subtotal_minor)
+     is distinct from
+     (old.financial_order_id,old.buyer_user_id,old.seller_id,old.seller_user_id,old.currency,old.subtotal_minor) then
+    raise exception 'Commerce order identity and price snapshot are immutable';
+  end if;
+  if new.status<>old.status and not (
+    (old.status='awaiting_payment' and new.status in ('paid','cancelled','refund_pending','disputed')) or
+    (old.status='paid' and new.status in ('fulfilment_pending','shipped','delivered','refund_pending','disputed')) or
+    (old.status='fulfilment_pending' and new.status in ('shipped','delivered','refund_pending','disputed')) or
+    (old.status='shipped' and new.status in ('delivered','refund_pending','disputed')) or
+    (old.status='delivered' and new.status in ('refund_pending','partially_refunded','refunded','disputed')) or
+    (old.status='refund_pending' and new.status in ('partially_refunded','refunded','disputed')) or
+    (old.status='partially_refunded' and new.status in ('partially_refunded','refunded','disputed')) or
+    (old.status='disputed' and new.status in ('refund_pending','partially_refunded','refunded'))
+  ) then raise exception 'Invalid commerce order state transition: % -> %',old.status,new.status; end if;
+  new.updated_at:=now();
+  return new;
+end;
+$$;
+revoke all on function public.cashup_commerce_guard_order_update() from public,anon,authenticated;
+create trigger cashup_commerce_order_update_guard
+before update on public.cashup_commerce_orders
+for each row execute function public.cashup_commerce_guard_order_update();
+
+-- Buyer return request: authenticated identity is supplied only by the verified Edge Function.
+create or replace function public.cashup_commerce_request_return(
+  p_buyer_user_id uuid,p_order_id uuid,p_reason_code text,p_description text,p_amount_minor bigint
+) returns jsonb
+language plpgsql security definer
+set search_path=pg_catalog,public,auth,pg_temp
+as $$
+declare v_order public.cashup_commerce_orders%rowtype; v_return public.cashup_commerce_return_cases%rowtype;
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
+  if p_buyer_user_id is null or p_order_id is null or p_reason_code not in
+    ('not_received','damaged','not_as_described','wrong_item','changed_mind','other')
+    or char_length(coalesce(p_description,''))>5000 or p_amount_minor is null or p_amount_minor<=0 then
+    raise exception 'Invalid return request';
+  end if;
+  select * into v_order from public.cashup_commerce_orders where id=p_order_id for update;
+  if not found or v_order.buyer_user_id<>p_buyer_user_id
+     or v_order.status not in ('paid','fulfilment_pending','shipped','delivered','disputed')
+     or p_amount_minor>v_order.subtotal_minor then
+    raise exception 'Order is not eligible for this return request';
+  end if;
+  select * into v_return from public.cashup_commerce_return_cases
+    where order_id=p_order_id and buyer_user_id=p_buyer_user_id;
+  if found then
+    if v_return.reason_code<>p_reason_code or v_return.requested_amount_minor<>p_amount_minor then
+      raise exception 'A return already exists with different request details';
+    end if;
+    return jsonb_build_object('return_id',v_return.id,'status',v_return.status,'idempotent_replay',true);
+  end if;
+  insert into public.cashup_commerce_return_cases(
+    order_id,buyer_user_id,seller_user_id,reason_code,description,requested_amount_minor,currency
+  ) values (
+    v_order.id,v_order.buyer_user_id,v_order.seller_user_id,p_reason_code,coalesce(p_description,''),
+    p_amount_minor,v_order.currency
+  ) returning * into v_return;
+  update public.cashup_commerce_orders set status='refund_pending' where id=v_order.id;
+  update public.cashup_financial_orders set status='refund_pending' where id=v_order.financial_order_id;
+  return jsonb_build_object('return_id',v_return.id,'status',v_return.status,'idempotent_replay',false);
+end;
+$$;
+revoke all on function public.cashup_commerce_request_return(uuid,uuid,text,text,bigint) from public,anon,authenticated;
+grant execute on function public.cashup_commerce_request_return(uuid,uuid,text,text,bigint) to service_role;
+
+-- Seller fulfilment changes are server-mediated, recorded as an append-only event trail.
+create or replace function public.cashup_commerce_update_fulfilment(
+  p_seller_user_id uuid,p_order_id uuid,p_status text,p_carrier_name text default null,
+  p_tracking_reference text default null,p_event_note text default ''
+) returns jsonb
+language plpgsql security definer
+set search_path=pg_catalog,public,auth,pg_temp
+as $$
+declare v_order public.cashup_commerce_orders%rowtype; v_fulfilment public.cashup_commerce_fulfilments%rowtype;
+declare v_event text;
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
+  if p_seller_user_id is null or p_order_id is null or p_status not in
+    ('preparing','ready_for_pickup','shipped','delivered','failed','returned')
+    or char_length(coalesce(p_carrier_name,''))>120
+    or char_length(coalesce(p_tracking_reference,''))>200
+    or char_length(coalesce(p_event_note,''))>2000 then
+    raise exception 'Invalid fulfilment update';
+  end if;
+  select * into v_order from public.cashup_commerce_orders where id=p_order_id for update;
+  if not found or v_order.seller_user_id<>p_seller_user_id
+     or v_order.status not in ('paid','fulfilment_pending','shipped','delivered') then
+    raise exception 'Seller cannot update this order fulfilment';
+  end if;
+  if p_status in ('preparing','ready_for_pickup','shipped') and v_order.status in ('paid','fulfilment_pending') then
+    update public.cashup_financial_orders set status='fulfilment_pending'
+      where id=v_order.financial_order_id and status='paid';
+    update public.cashup_commerce_orders set status='fulfilment_pending'
+      where id=v_order.id and status='paid';
+  end if;
+  if p_status='shipped' then
+    update public.cashup_commerce_orders set status='shipped' where id=v_order.id and status='fulfilment_pending';
+  elsif p_status='delivered' then
+    if v_order.status not in ('shipped','delivered') then raise exception 'Order must be shipped before delivery'; end if;
+    update public.cashup_financial_orders set status='fulfilled'
+      where id=v_order.financial_order_id and status='fulfilment_pending';
+    update public.cashup_commerce_orders set status='delivered' where id=v_order.id and status in ('shipped','delivered');
+  end if;
+  insert into public.cashup_commerce_fulfilments(order_id,seller_user_id,status,carrier_name,tracking_reference,shipped_at,delivered_at)
+  values(v_order.id,p_seller_user_id,p_status,nullif(p_carrier_name,''),nullif(p_tracking_reference,''),
+    case when p_status='shipped' then now() end,case when p_status='delivered' then now() end)
+  on conflict(order_id) do update set status=excluded.status,
+    carrier_name=coalesce(excluded.carrier_name,public.cashup_commerce_fulfilments.carrier_name),
+    tracking_reference=coalesce(excluded.tracking_reference,public.cashup_commerce_fulfilments.tracking_reference),
+    shipped_at=coalesce(public.cashup_commerce_fulfilments.shipped_at,excluded.shipped_at),
+    delivered_at=coalesce(excluded.delivered_at,public.cashup_commerce_fulfilments.delivered_at),
+    updated_at=now()
+  returning * into v_fulfilment;
+  v_event:=case p_status when 'preparing' then 'created' when 'ready_for_pickup' then 'ready'
+    when 'shipped' then 'shipped' when 'delivered' then 'delivered'
+    when 'failed' then 'failed' else 'returned' end;
+  insert into public.cashup_commerce_fulfilment_events(fulfilment_id,actor_user_id,event_type,event_note)
+  values(v_fulfilment.id,p_seller_user_id,v_event,coalesce(p_event_note,''));
+  return jsonb_build_object('fulfilment_id',v_fulfilment.id,'status',v_fulfilment.status);
+end;
+$$;
+revoke all on function public.cashup_commerce_update_fulfilment(uuid,uuid,text,text,text,text) from public,anon,authenticated;
+grant execute on function public.cashup_commerce_update_fulfilment(uuid,uuid,text,text,text,text) to service_role;
