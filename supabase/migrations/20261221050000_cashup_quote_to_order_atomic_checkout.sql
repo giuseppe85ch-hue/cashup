@@ -183,7 +183,8 @@ declare
  v_seller public.cashup_sellers%rowtype;
  v_existing public.cashup_commerce_orders%rowtype;
  v_item record; v_financial jsonb; v_financial_id uuid; v_order_id uuid;
- v_check_total numeric; v_check_subtotal numeric; v_lines integer:=0;
+ v_check_total numeric; v_check_subtotal numeric; v_lines integer:=0; v_total_qty integer:=0;
+ v_expected_tax numeric; v_expected_shipping numeric; v_tax_base numeric;
 begin
  if coalesce(auth.role(),'')<>'service_role' then raise exception 'Server role required'; end if;
  if p_buyer_user_id is null or p_quote_id is null or p_idempotency_key is null
@@ -241,6 +242,7 @@ begin
   if v_item.quantity<1 or v_item.quantity>100 or v_item.line_total_minor<>v_item.unit_price_minor::numeric*v_item.quantity
    or v_item.currency<>v_quote.currency then raise exception 'Invalid quoted item snapshot'; end if;
   v_check_subtotal:=v_check_subtotal+v_item.line_total_minor;
+  v_total_qty:=v_total_qty+v_item.quantity;
   v_lines:=v_lines+1;
  end loop;
  if exists(
@@ -252,7 +254,17 @@ begin
   select 1 from current_lines c full outer join quoted_lines q using(listing_id)
   where c.listing_id is null or q.listing_id is null or c.quantity<>q.quantity
  ) then raise exception 'Cart changed after checkout quote'; end if;
+ v_expected_shipping:=v_quote.shipping_base_minor::numeric+
+  v_quote.shipping_per_item_minor::numeric*v_total_qty;
+ v_tax_base:=v_quote.subtotal_minor::numeric+
+  case when v_quote.shipping_taxable then v_expected_shipping else 0 end;
+ if v_quote.tax_included_in_prices then
+  v_expected_tax:=round(v_tax_base*v_quote.tax_rate_basis_points/(10000+v_quote.tax_rate_basis_points));
+ else
+  v_expected_tax:=round(v_tax_base*v_quote.tax_rate_basis_points/10000);
+ end if;
  if v_lines=0 or v_lines>100 or v_check_subtotal<>v_quote.subtotal_minor
+  or v_expected_shipping<>v_quote.shipping_minor or v_expected_tax<>v_quote.tax_minor
   or v_quote.total_minor<>v_quote.subtotal_minor+v_quote.shipping_minor+
     case when v_quote.tax_included_in_prices then 0 else v_quote.tax_minor end then
   raise exception 'Checkout quote totals or lines are inconsistent';
