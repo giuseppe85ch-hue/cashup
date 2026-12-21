@@ -24,6 +24,7 @@ assert.match(source, /sumResolving=false/, "sum challenge must track the round-t
 assert.match(source, /if\(!sumActive\|\|sumResolving\|\|btn\.disabled\)return/, "sum challenge must ignore extra selections while resolving a round");
 assert.match(source, /querySelectorAll\("button"\)\.forEach\(x=>x\.disabled=true\)/, "sum challenge must disable remaining cells after two selections");
 assert.match(source, /function submitRace\(\)\{if\(!raceActive\)return;if\(Date\.now\(\)>=raceDeadline\)\{finishRace\(\);return;\}/, "number race must reject answers submitted after its deadline");
+assert.match(arcade, /for\(let i=deck\.length-1;i>0;i--\)/, "memory deck must use unbiased Fisher-Yates shuffle");
 assert.match(arcade, /function submitMath\(\)\{if\(!mathActive\)return;if\(Date\.now\(\)>=mathDeadline\)\{endMath\(\);return;\}/, "math challenge must reject answers submitted after its deadline");
 assert.match(arcade, /mathDeadline=Date\.now\(\)\+30000/, "math challenge must establish a 30-second deadline");
 for (const id of ["cashup-arcade-expansion", "reflex-grid", "reflex-status", "reflex-start", "path-grid", "hang-letters", "sum-grid", "higher-up", "higher-down", "race-question", "race-answer", "race-submit", "race-start"]) {
