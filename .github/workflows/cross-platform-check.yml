@@ -117,6 +117,8 @@ jobs:
         run: npm run test:security-continuity-desk
       - name: Validate international compliance readiness register
         run: npm run test:international-compliance-readiness
+      - name: Validate anti-fraud and reward protection controls
+        run: npm run test:anti-fraud-reward-protection
       - name: Validate complete ecosystem module registry
         run: node scripts/validate-ecosystem-registry.mjs
       - name: Test ecosystem catalog consistency
