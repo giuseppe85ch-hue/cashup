@@ -61,3 +61,23 @@ The PostgreSQL integration test is \`supabase/tests/commerce_orders_returns_sett
 - Seller settlement review does not create a payout or bank transfer; its API explicitly returns `money_transferred:false`. A payout reference in tests is explicitly simulated. Sellers cannot mark an order delivered through the current endpoint; delivery confirmation must come from a trusted carrier or buyer-confirmation workflow, which is not yet implemented.
 - KYC/KYB, product compliance, shipping label purchase, delivery tracking integrations and operational dispute handling remain release gates.
 - Do not use this schema for live transactions until migrations, RLS tests, authenticated end-to-end tests, legal review and explicit production approval are complete.
+
+
+## Persistent cart and checkout quote foundation
+
+The additive migration \`supabase/migrations/20261221040000_cashup_cart_tax_shipping_quotes.sql\` adds:
+
+- Buyer-owned persistent carts and cart lines, with server-side checks that all items belong to one verified seller and one currency for each checkout.
+- Empty-by-default tax rule configuration, scoped by seller country, buyer country, optional region and currency. Rules require an approval identity, legal reference and effective dates. Missing or ambiguous rules fail closed.
+- Empty-by-default seller shipping rates, scoped by destination country/region and currency. Rates support a fixed base plus per-item amount and handling-day estimate; missing or ambiguous rates fail closed.
+- Ten-minute checkout quote snapshots with line-item price snapshots, subtotal, shipping, tax and total.
+
+The Edge Function \`supabase/functions/cashup-commerce-cart/index.ts\` supports authenticated add/remove item and quote actions. The quote is not an order, does not reserve stock, does not guarantee inventory and does not charge a payment method.
+
+### Limits and compliance gates
+
+- The current cart permits one seller and one currency per checkout. A cross-seller marketplace cart and split settlements are not implemented.
+- Tax rules use one configured rate for the whole cart; reduced rates, exemptions, reverse charge, VAT OSS/IOSS, sales-tax nexus, duties, invoicing and country-specific fiscal documents are not implemented. Configuration must be approved by qualified tax/legal operators for each jurisdiction; the sample CI fixture is explicitly fictional and is not a real tax rate.
+- Shipping is a configured estimate (base + per item), not a carrier quote. Weight/dimensions, zones, remote-area surcharges, customs, live rates, labels, tracking and carrier booking are not implemented.
+- Quote expiry is ten minutes, but quote creation does not reserve inventory. Final order creation must revalidate stock, rule versions, quote expiry and totals atomically; that conversion is not implemented yet.
+- The migration is branch-only. No live tax rules, shipping rates, checkout, tax filing or carrier account is configured.
