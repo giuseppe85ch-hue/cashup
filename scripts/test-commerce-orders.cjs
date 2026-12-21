@@ -12,6 +12,9 @@ for(const control of [
   "cashup_commerce_create_order","cashup_commerce_release_order_reservations",
   "cashup_commerce_request_return","cashup_commerce_request_refund","requested_by","reviewed_by","cashup_commerce_update_fulfilment","cashup_commerce_build_seller_settlement","paid_at",
   "cashup_financial_create_order","for update","skip locked",
+  "One order may contain many checkout lines",
+  "update public.cashup_listings l set quantity=l.quantity+i.quantity",
+  "where i.order_id=v_order.id and l.id=i.listing_id",
   "Order item snapshots are immutable","Fulfilment history is append-only",
   "Return case must match an eligible paid order","Total refunds cannot exceed the requested return amount",
   "Settlement item must reference an eligible paid order","Invalid commerce order state transition"
@@ -39,6 +42,6 @@ if(/do \$\$[\s\S]*?:'/.test(pg)) {
   const blocks=[...pg.matchAll(/do \$\$([\s\S]*?)\$\$;/g)].map(x=>x[1]);
   if(blocks.some(x=>x.includes(":'"))) throw Error("Do not place psql variables inside dollar-quoted blocks");
 }
-for(const token of ["public.cashup_test_assert_true","public.cashup_test_expect_idempotency_mismatch","public.cashup_test_expect_refund_overflow","cashup_commerce_release_order_reservations","cashup_commerce_request_refund"])
+for(const token of ["public.cashup_test_assert_true","public.cashup_test_expect_idempotency_mismatch","public.cashup_test_expect_refund_overflow","cashup_commerce_release_order_reservations","cashup_commerce_request_refund","Cancelling a multi-line order must report exactly one released reservation","A cancelled multi-line reservation was released twice","Repeated cancellation changed first listing stock","Repeated cancellation changed second listing stock"])
   if(!pg.includes(token)) throw Error("Missing PostgreSQL integration assertion: "+token);
 console.log("CASHUP commerce orders: schema, RLS, stock reservation, idempotency, returns/refunds, fulfilment, settlement and Edge Function checks verified.");
