@@ -28,7 +28,7 @@ The additive migration `supabase/migrations/20261221020000_cashup_shared_commerc
 
 ## Verification
 
-The PostgreSQL integration test is `supabase/tests/shared_commerce_core_postgres_test.sql`. It covers owner isolation, publication restrictions, verified seller gating, partner-funded cashback, auction bid validation and client privilege boundaries. The static contract test is `scripts/test-shared-commerce-core.cjs`, invoked by `npm run test:shared-commerce-core` and the cross-platform workflow.
+The PostgreSQL integration test is `supabase/tests/shared_commerce_core_postgres_test.sql`. It covers owner isolation, publication restrictions, verified seller gating, partner-funded cashback, auction bid validation, account-deletion anonymization and client privilege boundaries. The source-only Edge Function `supabase/functions/cashup-auction-bid/index.ts` verifies the user JWT, derives the bidder ID from the authenticated user, validates the request and applies idempotency before writing through the service role. It is not deployed; production rate limiting and live-provider controls remain required before activation. The static contract test is `scripts/test-shared-commerce-core.cjs`, invoked by `npm run test:shared-commerce-core` and the cross-platform workflow.
 
 ## Explicitly not live
 
