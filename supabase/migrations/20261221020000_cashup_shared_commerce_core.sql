@@ -68,7 +68,7 @@ create table if not exists public.cashup_partner_funding (
 
 create table if not exists public.cashup_deals (
   id uuid primary key default gen_random_uuid(),
-  seller_id uuid not null references public.cashup_sellers(id) on delete restrict,
+  seller_id uuid not null,
   owner_user_id uuid not null references auth.users(id) on delete cascade,
   listing_id uuid,
   offer_type text not null
@@ -88,6 +88,8 @@ create table if not exists public.cashup_deals (
   approved_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  foreign key (seller_id, owner_user_id)
+    references public.cashup_sellers(id, owner_user_id) on delete restrict,
   foreign key (listing_id, seller_id)
     references public.cashup_listings(id, seller_id) on delete restrict,
   check (ends_at is null or starts_at is null or ends_at > starts_at),
@@ -108,7 +110,7 @@ create table if not exists public.cashup_auctions (
   id uuid primary key default gen_random_uuid(),
   listing_id uuid not null,
   seller_id uuid not null,
-  owner_user_id uuid not null references auth.users(id) on delete cascade,
+  owner_user_id uuid not null,
   starts_at timestamptz not null,
   ends_at timestamptz not null,
   opening_price_minor bigint not null check (opening_price_minor > 0),
@@ -120,6 +122,7 @@ create table if not exists public.cashup_auctions (
     check (status in ('draft','scheduled','open','ended','awaiting_payment','settled','cancelled','disputed')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  foreign key (seller_id, owner_user_id) references public.cashup_sellers(id, owner_user_id) on delete restrict,
   foreign key (listing_id, seller_id) references public.cashup_listings(id, seller_id) on delete restrict,
   check (ends_at > starts_at)
 );
@@ -331,17 +334,13 @@ revoke all on public.cashup_sellers,public.cashup_listings,public.cashup_deals,
   from anon,authenticated;
 -- Public clients receive only display-safe columns; owner and moderator UUIDs stay private.
 grant select (id,display_name,country_code,business_type,verification_status,created_at)
-  on public.cashup_sellers to anon;
-grant select on public.cashup_sellers to authenticated;
+  on public.cashup_sellers to anon,authenticated;
 grant select (id,seller_id,title,description,category_id,item_condition,currency,price_minor,quantity,status,visibility,approved_at,created_at,updated_at)
-  on public.cashup_listings to anon;
-grant select on public.cashup_listings to authenticated;
+  on public.cashup_listings to anon,authenticated;
 grant select (id,seller_id,listing_id,offer_type,title,description,discount_basis_points,cashback_basis_points,coupon_reference,currency,starts_at,ends_at,usage_limit,status,approved_at,created_at,updated_at)
-  on public.cashup_deals to anon;
-grant select on public.cashup_deals to authenticated;
+  on public.cashup_deals to anon,authenticated;
 grant select (id,listing_id,seller_id,starts_at,ends_at,opening_price_minor,reserve_price_minor,minimum_increment_minor,buy_now_price_minor,currency,status,created_at,updated_at)
-  on public.cashup_auctions to anon;
-grant select on public.cashup_auctions to authenticated;
+  on public.cashup_auctions to anon,authenticated;
 grant select,insert,update on public.cashup_sellers,public.cashup_listings,public.cashup_deals,public.cashup_auctions to authenticated;
 grant select (id,auction_id,bidder_user_id,amount_minor,created_at)
   on public.cashup_auction_bids to authenticated;
