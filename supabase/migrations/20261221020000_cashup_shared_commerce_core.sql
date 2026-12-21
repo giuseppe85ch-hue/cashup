@@ -42,7 +42,7 @@ create table if not exists public.cashup_listings (
   foreign key (seller_id, owner_user_id)
     references public.cashup_sellers(id, owner_user_id) on delete cascade,
   unique (id, seller_id),
-  check ((status='published' and visibility='public' and approved_by is not null and approved_at is not null)
+  check ((status='published' and visibility='public' and approved_at is not null)
       or (status<>'published' and visibility='private'))
 );
 create index if not exists cashup_listings_owner_idx
@@ -94,7 +94,7 @@ create table if not exists public.cashup_deals (
     references public.cashup_listings(id, seller_id) on delete cascade,
   check (ends_at is null or starts_at is null or ends_at > starts_at),
   check (cashback_basis_points=0 or offer_type='partner_cashback'),
-  check ((status='active' and approved_by is not null and approved_at is not null)
+  check ((status='active' and approved_at is not null)
       or status<>'active')
 );
 create index if not exists cashup_deals_owner_idx
@@ -162,7 +162,8 @@ begin
   if new.status='published' then
     select verification_status into v_status from public.cashup_sellers
       where id=new.seller_id for update;
-    if v_status is distinct from 'verified' or new.approved_by is null or new.approved_at is null then
+    if v_status is distinct from 'verified' or new.approved_at is null
+       or (new.approved_by is null and pg_trigger_depth()=1) then
       raise exception 'Listing publication requires verified seller and recorded moderation approval';
     end if;
   end if;
@@ -184,7 +185,8 @@ begin
   if new.status='active' then
     select verification_status into v_seller_status from public.cashup_sellers
       where id=new.seller_id for update;
-    if v_seller_status is distinct from 'verified' or new.approved_by is null or new.approved_at is null then
+    if v_seller_status is distinct from 'verified' or new.approved_at is null
+       or (new.approved_by is null and pg_trigger_depth()=1) then
       raise exception 'Deal activation requires verified seller and recorded moderation approval';
     end if;
     if new.cashback_basis_points > 0 then
