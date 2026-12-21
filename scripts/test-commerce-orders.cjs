@@ -38,6 +38,6 @@ if(/do \$\$[\s\S]*?:'/.test(pg)) {
   const blocks=[...pg.matchAll(/do \$\$([\s\S]*?)\$\$;/g)].map(x=>x[1]);
   if(blocks.some(x=>x.includes(":'"))) throw Error("Do not place psql variables inside dollar-quoted blocks");
 }
-for(const token of ["pg_temp.assert_true","pg_temp.expect_idempotency_mismatch","pg_temp.expect_refund_overflow","cashup_commerce_release_order_reservations","cashup_commerce_request_refund"])
+for(const token of ["public.cashup_test_assert_true","public.cashup_test_expect_idempotency_mismatch","public.cashup_test_expect_refund_overflow","cashup_commerce_release_order_reservations","cashup_commerce_request_refund"])
   if(!pg.includes(token)) throw Error("Missing PostgreSQL integration assertion: "+token);
 console.log("CASHUP commerce orders: schema, RLS, stock reservation, idempotency, returns/refunds, fulfilment, settlement and Edge Function checks verified.");
