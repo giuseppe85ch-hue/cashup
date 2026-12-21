@@ -91,6 +91,8 @@ jobs:
         run: npm run test:shared-commerce-core
       - name: Test role-gated commerce review Edge Function
         run: npm run test:commerce-review-edge
+      - name: Test commerce orders, returns, fulfilment and settlements
+        run: npm run test:commerce-orders
       - name: Test CASHUP globalization and currency display
         run: npm run test:globalization
       - name: Test account notification preference sync
