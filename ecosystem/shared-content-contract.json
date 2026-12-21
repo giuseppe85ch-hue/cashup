@@ -100,7 +100,9 @@
     },
     "live_verified": false,
     "moderator_claims_configured": false,
-    "staff_console": "ecosystem/content-moderation.html; moderator-only queue and approval/rejection/pause actions"
+    "staff_console": "ecosystem/content-moderation.html; moderator-only queue and approval/rejection/pause actions",
+    "audit_identity": "verified moderator user ID is passed by the moderator-only Edge Function into the service-only RPC and recorded in moderation events and version snapshots",
+    "version_history_ui": "workspace owner can inspect the latest 20 revisions; optimistic updated_at check prevents stale edits"
   },
   "local_import": {
     "migration": "supabase/migrations/20261221100000_cashup_local_content_import.sql",
