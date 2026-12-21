@@ -1,0 +1,32 @@
+const fs=require("node:fs"),path=require("node:path");
+const root=path.join(__dirname,"..");
+const sql=fs.readFileSync(path.join(root,"supabase/migrations/20261221030000_cashup_commerce_orders_returns_settlements.sql"),"utf8");
+const fn=fs.readFileSync(path.join(root,"supabase/functions/cashup-commerce-orders/index.ts"),"utf8");
+const pg=fs.readFileSync(path.join(root,"supabase/tests/commerce_orders_returns_settlements_test.sql"),"utf8");
+for(const table of ["cashup_commerce_orders","cashup_commerce_order_items","cashup_commerce_fulfilments","cashup_commerce_fulfilment_events","cashup_commerce_return_cases","cashup_commerce_refunds","cashup_seller_settlements","cashup_seller_settlement_items"])
+  if(!sql.includes("create table if not exists public."+table)||!sql.includes("alter table public."+table+" enable row level security"))
+    throw Error("Missing commerce table or RLS: "+table);
+for(const control of [
+  "cashup_commerce_create_order","cashup_commerce_release_order_reservations",
+  "cashup_commerce_request_return","cashup_commerce_update_fulfilment",
+  "cashup_financial_create_order","for update","skip locked",
+  "Order item snapshots are immutable","Fulfilment history is append-only",
+  "Return case must match an eligible paid order","Refund must match the return case amount",
+  "Settlement item must reference an eligible paid order","Invalid commerce order state transition"
+]) if(!sql.includes(control)) throw Error("Missing commerce database control: "+control);
+for(const control of [
+  'auth.auth.getUser(bearer[1])','p_buyer_user_id:user.id',
+  'p_seller_user_id:user.id','cashup_commerce_create_order',
+  'cashup_commerce_release_order_reservations','cashup_commerce_request_return',
+  'cashup_commerce_update_fulfilment','new TextEncoder().encode(raw).byteLength>4096',
+  'allowedOrigins'
+]) if(!fn.includes(control)) throw Error("Missing commerce Edge Function control: "+control);
+if(fn.includes("user_metadata")||fn.includes("STRIPE_SECRET")||fn.includes("PAYPAL_SECRET"))
+  throw Error("Order endpoint must not trust editable metadata or imply a live payment provider");
+if(/do \$\$[\s\S]*?:'/.test(pg)) {
+  const blocks=[...pg.matchAll(/do \$\$([\s\S]*?)\$\$;/g)].map(x=>x[1]);
+  if(blocks.some(x=>x.includes(":'"))) throw Error("Do not place psql variables inside dollar-quoted blocks");
+}
+for(const token of ["pg_temp.assert_true","pg_temp.expect_idempotency_mismatch","pg_temp.expect_refund_overflow","cashup_commerce_release_order_reservations"])
+  if(!pg.includes(token)) throw Error("Missing PostgreSQL integration assertion: "+token);
+console.log("CASHUP commerce orders: schema, RLS, stock reservation, idempotency, returns/refunds, fulfilment, settlement and Edge Function checks verified.");
