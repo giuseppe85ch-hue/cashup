@@ -34,4 +34,5 @@ $("#clear").addEventListener("click",clear);$("#export").addEventListener("click
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["create","archive","overview"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==b.dataset.tab));if(b.dataset.tab==="archive")renderList()}));
 document.addEventListener("click",e=>{const t=e.target.closest("[data-toggle]"),ed=e.target.closest("[data-edit]"),d=e.target.closest("[data-del]");if(t){data=data.map(x=>x.id===t.dataset.toggle?{...x,done:!x.done,updated:new Date().toISOString()}:x);saveStore()}if(ed){const x=data.find(v=>v.id===ed.dataset.edit);if(!x)return;editing=x.id;$("#kind").value=x.kind;$("#title").value=x.title;$("#date").value=x.date;$("#amount").value=x.amount;$("#details").value=x.details;$("#priority").value=x.priority;$("#save").textContent="Aggiorna";document.querySelector('[data-tab="create"]').click();window.scrollTo(0,0)}if(d&&confirm("Eliminare questo elemento?")){data=data.filter(x=>x.id!==d.dataset.del);saveStore()}});
 load();
-</script></body></html>
+</script>  <script src="../globalization.js" defer></script>
+</body></html>
