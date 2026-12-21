@@ -55,8 +55,8 @@ The PostgreSQL integration test is \`supabase/tests/commerce_orders_returns_sett
 
 - Orders remain single-seller per checkout. Multi-line checkout for up to 100 listings from that seller is implemented in the later quote-to-order migration; cross-seller cart checkout and split settlement are not implemented.
 - The original order foundation stores merchandise subtotal; the later quote-to-order migration adds separate shipping and tax snapshots and computes the final amount. Customs, discounts, multi-currency conversion, full jurisdictional tax logic and marketplace fee calculation remain unimplemented.
-- Stock reservations expire after 15 minutes, but automated scheduling of the expiry RPC is not configured yet.
-- Payment provider selection, sandbox checkout, signed payment webhooks, chargebacks and actual refunds are not implemented.
+- Stock reservations expire after 15 minutes. A secret-gated `cashup-commerce-expire-reservations` Edge Function now invokes the row-locked expiry RPC and restores reserved inventory. It is branch-only: deploy it, set `CASHUP_RESERVATION_CRON_SECRET` (minimum 32 characters), and configure a trusted scheduler before automatic expiry is operational.
+- A provider-neutral TypeScript adapter contract now defines hosted checkout, signed webhook verification, status reconciliation, refunds and seller payouts. No concrete provider adapter is selected or implemented; sandbox checkout, signed payment webhook processing, chargebacks and actual refunds remain unimplemented.
 - Return cases and refund records do not issue refunds.
 - Seller settlement review does not create a payout or bank transfer; its API explicitly returns `money_transferred:false`. A payout reference in tests is explicitly simulated. Sellers cannot mark an order delivered through the current endpoint; delivery confirmation must come from a trusted carrier or buyer-confirmation workflow, which is not yet implemented.
 - KYC/KYB, product compliance, shipping label purchase, delivery tracking integrations and operational dispute handling remain release gates.
@@ -98,3 +98,11 @@ The additive migration \`20261221050000_cashup_quote_to_order_atomic_checkout.sq
 - Return requests may cover the final order total; seller settlement gross remains merchandise subtotal, excluding tax/shipping.
 
 The conversion does not start payment. Payment provider integration, signed payment confirmation, tax invoices, fiscal reporting, statutory tax complexity, carrier labels/tracking and actual payouts remain unimplemented. Existing single-listing order creation remains for compatibility; the cart checkout path is the multi-line flow.
+
+
+## Reservation expiry automation and payment adapter boundary
+
+- `supabase/functions/cashup-commerce-expire-reservations/index.ts` exposes a POST-only scheduler endpoint. It requires the private `x-cashup-cron-secret` header and a server-side `CASHUP_RESERVATION_CRON_SECRET` of at least 32 characters; it uses the Supabase service role only after the secret check and calls the existing row-locked reservation release RPC.
+- `scripts/test-commerce-reservation-expiry.cjs` checks the endpoint's secret gate, method restriction and stock-restoration RPC contract. The endpoint is not deployed and no scheduler is configured. Do not expose the cron secret in the client or repository.
+- `supabase/functions/_shared/payment-provider.ts` defines the provider-neutral contract for hosted checkout, signed raw-body webhook verification, status reconciliation, refunds and seller payouts. Provider selection is explicit; there is no silent default adapter and no provider SDK or credential in the repository.
+- `npm run test:payment-provider-contract` checks the provider contract and its security/release requirements. This is an interface contract, not an operational payment integration. Concrete provider adapters, sandbox credentials, webhook processing, refund execution and payout execution remain pending provider selection and approval.
