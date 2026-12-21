@@ -5,6 +5,7 @@ const page = fs.readFileSync("games/index.html", "utf8");
 const arcade = fs.readFileSync("games/arcade.js", "utf8");
 const extra = fs.readFileSync("games/extra-arcade.js", "utf8");
 const register = fs.readFileSync("games/PLAYABLE_GAMES.md", "utf8");
+const cloud = fs.readFileSync("games/cloud-progress.js", "utf8");
 const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race"];
 for (const id of ids) {
   assert.ok(register.includes("| "+id+" |"), "missing playable register entry: "+id);
@@ -34,14 +35,14 @@ assert.ok(page.includes("status===\'proposed_category\'"), "proposed categories 
 assert.ok(page.includes("1.000</b><span>record categoria indicizzati</span>"), "category counter must describe indexed records, not approved categories");
 assert.ok(page.includes('src="/games/arcade-expansion.js"'), "arcade expansion script is not loaded");
 assert.ok(page.includes("Questi tre prototipi sono giocabili subito."), "first arcade section count must match arcade.js");
-assert.ok(page.includes("Altri cinque giochi CASHUP"), "second expansion heading must report five games");
-assert.ok(page.includes("Cinque prototipi aggiuntivi"), "second expansion description must report five games");
+assert.ok(page.includes("Altri sei giochi CASHUP"), "second expansion heading must report six games");
+assert.ok(page.includes("Sei prototipi aggiuntivi"), "second expansion description must report six games");
 assert.ok(arcade.includes("Memory CASHUP") && arcade.includes("Sfida matematica") && arcade.includes("Quiz rapido"), "the first arcade section must contain three games");
 assert.equal((extra.match(/NUOVO PROTOTIPO/g)||[]).length,6,"expected six games in the first expansion");
 assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected six games in the second expansion");
 assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflexActive=false;clearInterval\(reflexTimer\)/,"reflex game must finish once and clear its timer");
 assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
-assert.match(cloud=files[paths[1]].content,/player_game_progress/,"cloud progress must write to the owner-scoped progress table");
+assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\)\$/,"cloud progress must allow all fifteen playable game IDs");
 assert.equal(ids.length,15,"expected fifteen unique playable game IDs");
 assert.match(register, /Status: 15 playable arcade prototypes/);
 process.stdout.write("PASS: fifteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
