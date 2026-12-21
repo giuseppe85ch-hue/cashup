@@ -134,6 +134,7 @@ as $$
 declare
   v_order public.cashup_financial_orders%rowtype;
   v_inserted boolean := false;
+  v_rows bigint;
 begin
   if coalesce(auth.role(),'') <> 'service_role' then
     raise exception 'Server role required';
@@ -142,7 +143,6 @@ begin
      or p_currency !~ '^[A-Z]{3}$'
      or p_idempotency_key is null
      or length(p_idempotency_key) not between 8 and 200
-     or coalesce(p_metadata, '{}'::jsonb) <> coalesce(p_metadata, '{}'::jsonb)
      or jsonb_typeof(coalesce(p_metadata, '{}'::jsonb)) <> 'object' then
     raise exception 'Invalid financial order input';
   end if;
@@ -155,7 +155,8 @@ begin
   )
   on conflict (owner_user_id, idempotency_key) do nothing;
 
-  get diagnostics v_inserted = row_count;
+  get diagnostics v_rows = row_count;
+  v_inserted := v_rows > 0;
   select * into v_order
   from public.cashup_financial_orders
   where owner_user_id = p_owner_user_id
