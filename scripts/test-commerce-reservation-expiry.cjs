@@ -8,7 +8,8 @@ for(const token of ['req.method!=="POST"','CASHUP_RESERVATION_CRON_SECRET','secr
  if(!fn.includes(token))throw Error("Missing reservation expiry endpoint control: "+token);
 if(fn.includes("Authorization")||fn.includes("Access-Control-Allow-Origin"))
  throw Error("Scheduler endpoint must not expose browser CORS or accept user JWT as scheduler authorization");
-if(!/\[functions\.cashup-commerce-expire-reservations\][\s\S]*?verify_jwt\s*=\s*false/.test(config)||/^verify_jwt\s*=\s*false/m.test(config))
+const configLines=config.split(/\r?\n/), section=configLines.indexOf("[functions.cashup-commerce-expire-reservations]");
+if(section<0||configLines[section+1]?.trim()!=="verify_jwt = false"||configLines.filter(line=>line.trim()==="verify_jwt = false").length!==1)
  throw Error("Only the secret-protected reservation scheduler may disable platform JWT verification");
 for(const token of ["reservation_expires_at<=now()","for update of o skip locked","reservation_released_at=now()","quantity=quantity+v_order.quantity"])
  if(!migration.includes(token))throw Error("Missing atomic reservation release rule: "+token);
