@@ -466,3 +466,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Modello interno di proposta: `docs/CASHUP-SPONSOR-PROPOSAL-TEMPLATE-2026-12-21.md`.
 - Test: `npm run test:direct-sponsorship-sales-pipeline`.
 - Stato: scouting; nessun contatto, proposta o accordo inviato.
+
+## Pipeline operativo sponsor diretti
+
+- Interfaccia locale: `ecosystem/direct-sponsorship-sales-pipeline.html`.
+- Registro dati: `ecosystem/direct-sponsorship-sales-pipeline-2026-12-21.json`.
+- Test UI: `npm run test:direct-sponsorship-sales-pipeline-ui`.
+- Modifiche salvate solo nel browser, con backup JSON; nessun contatto automatico o tracking.
