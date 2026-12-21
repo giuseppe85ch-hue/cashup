@@ -125,6 +125,9 @@ select (:'checkout_result'::jsonb->>'order_id') as checkout_order_id \gset
 select public.cashup_test_assert_true((:'checkout_result'::jsonb->>'total_minor')::bigint=16200,'Converted order total is incorrect');
 select public.cashup_test_assert_true((select count(*)=2 from public.cashup_commerce_order_items where order_id=:'checkout_order_id'),'Multi-line checkout did not create two order items');
 select public.cashup_test_assert_true((select subtotal_minor=12500 and shipping_minor=1000 and tax_minor=2700 and total_minor=16200 from public.cashup_commerce_orders where id=:'checkout_order_id'),'Order tax/shipping snapshot is incorrect');
+select public.cashup_test_assert_true((select f.amount_minor=16200 from public.cashup_financial_orders f join public.cashup_commerce_orders o on o.financial_order_id=f.id where o.id=:'checkout_order_id'),'Financial order amount does not match final checkout total');
+select public.cashup_test_assert_true((select consumed_at is not null from public.cashup_commerce_checkout_quotes where id=:'quote_id'),'Checkout quote was not marked consumed');
+select public.cashup_test_assert_true((select count(*)=0 from public.cashup_commerce_cart_items where cart_id=(select cart_id from public.cashup_commerce_checkout_quotes where id=:'quote_id')),'Checked-out cart lines were not cleared');
 select public.cashup_test_assert_true((select quantity=7 from public.cashup_listings where id=:'listing_id'),'Checkout did not reserve first listing stock');
 select public.cashup_test_assert_true((select quantity=8 from public.cashup_listings where id=:'listing_two_id'),'Checkout did not reserve second listing stock');
 select public.cashup_commerce_create_order_from_quote('20000000-0000-4000-8000-000000000002',:'quote_id','checkout-test-key-0001') as checkout_replay \gset
