@@ -14,6 +14,8 @@ assert.ok(page.includes("function getLocalStorage(){try{return window.localStora
 assert.ok(page.includes("encodeURIComponent(r.module_key)"),"workspace destination must be encoded");
 assert.ok(page.includes("esc(r.title)")&&page.includes("esc(r.description.slice(0,500))"),"record content must be escaped before rendering");
 assert.ok(page.includes("mergeContentRecords(cloudRows,localRows())"),"shared service must deduplicate cloud/local records");
+assert.ok(page.includes("source_local_id"),"cloud search must map imported local IDs to their cloud copies");
+assert.ok(fs.readFileSync("ecosystem/content-service.mjs","utf8").includes("row.source_local_id || row.id"),"shared merge must deduplicate imported local copies");
 assert.ok(fs.readFileSync("ecosystem/content-service.mjs","utf8").includes("setItem"),"shared service must own safe local storage writes");
 assert.ok(fs.readFileSync("ecosystem/content-service.mjs","utf8").includes('origin: "locale"'),"local records must be marked with their origin");
 assert.ok(hub.includes('href="/ecosystem/search.html"'),"ecosystem hub must link to global search");
