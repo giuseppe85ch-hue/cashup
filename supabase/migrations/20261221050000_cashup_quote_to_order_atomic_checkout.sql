@@ -34,7 +34,7 @@ alter table public.cashup_commerce_return_cases
 create or replace function public.cashup_commerce_cart_add(
  p_buyer_user_id uuid,p_listing_id uuid,p_quantity integer
 ) returns jsonb language plpgsql security definer
-set search_path=pg_catalog,public,auth,pg_temp as $
+set search_path=pg_catalog,public,auth,pg_temp as $cashup$
 declare v_listing public.cashup_listings%rowtype; v_seller public.cashup_sellers%rowtype;
  v_cart public.cashup_commerce_carts%rowtype; v_count integer;
 begin
@@ -174,7 +174,7 @@ revoke all on function public.cashup_commerce_quote_cart(uuid,char,text) from pu
 grant execute on function public.cashup_commerce_quote_cart(uuid,char,text) to service_role;
 
 create or replace function public.cashup_commerce_guard_checkout_quote()
-returns trigger language plpgsql set search_path=pg_catalog,public as $
+returns trigger language plpgsql set search_path=pg_catalog,public as $cashup$
 begin
  if (to_jsonb(new)-'consumed_at') is distinct from (to_jsonb(old)-'consumed_at')
   or old.consumed_at is not null or new.consumed_at is null then
