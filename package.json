@@ -64,7 +64,8 @@
     "test:commerce-cart-quotes": "node scripts/test-commerce-cart-quotes.cjs",
     "test:commerce-reservation-expiry": "node scripts/test-commerce-reservation-expiry.cjs",
     "test:payment-provider-contract": "node scripts/test-payment-provider-contract.cjs",
-    "test:frontier-expansion": "node scripts/test-frontier-expansion.cjs"
+    "test:frontier-expansion": "node scripts/test-frontier-expansion.cjs",
+    "test:international-ad-affiliate-expansion": "node scripts/test-international-ad-affiliate-expansion.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
