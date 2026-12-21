@@ -1,0 +1,16 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync(path.join(__dirname, '../ecosystem/commercial-controls-desk.html'), 'utf8');
+const contract = JSON.parse(fs.readFileSync(path.join(__dirname, '../ecosystem/commercial-controls-contract.json'), 'utf8'));
+const doc = fs.readFileSync(path.join(__dirname, '../docs/CASHUP-COMMERCIAL-ADMIN-LEGAL-PACK-2026-12-22.md'), 'utf8');
+assert.equal(contract.schema_version, 1);
+assert.equal(contract.status, 'design-contract-not-live');
+assert.ok(contract.entities.agreement && contract.entities.commission && contract.entities.refund && contract.entities.partner_funding);
+assert.ok(contract.invariants.some(x => x.includes('different currencies')));
+assert.ok(contract.invariants.some(x => x.includes('partner-funded reward')));
+assert.ok(contract.activation_gates.includes('founder_go_live_approval'));
+for (const token of ['localStorage','cashup.commercial-controls.v1','application/json','partner-funded','review_required','reconciliation']) assert.ok(html.includes(token), 'missing UI capability: '+token);
+for (const forbidden of ['fetch(','XMLHttpRequest','sendBeacon','supabase.from(','stripe.']) assert.ok(!html.includes(forbidden), 'unexpected network/provider integration: '+forbidden);
+for (const heading of ['Modello di accordo sponsor','Modello di accordo affiliate','Riconciliazione mensile','Fatture, note di credito','Gate di attivazione']) assert.ok(doc.includes(heading), 'missing documentation section: '+heading);
+console.log('CASHUP commercial controls desk: static regression checks passed.');
