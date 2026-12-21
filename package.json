@@ -81,7 +81,8 @@
     "test:business-operations-cloud-import": "node scripts/test-business-operations-cloud-import.cjs",
     "test:international-vertical-atlas": "node scripts/test-international-vertical-opportunity-atlas.cjs",
     "test:new-monetization-opportunities": "node scripts/test-new-monetization-opportunities.cjs",
-    "test:direct-advertising-ratecard": "node scripts/test-direct-advertising-ratecard.cjs"
+    "test:direct-advertising-ratecard": "node scripts/test-direct-advertising-ratecard.cjs",
+    "test:advertising-revenue-estimator": "node scripts/test-advertising-revenue-estimator.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
