@@ -253,7 +253,16 @@ for each row execute function public.cashup_commerce_validate_bid();
 create or replace function public.cashup_commerce_reject_bid_mutation()
 returns trigger language plpgsql
 set search_path = pg_catalog, public
-as $$ begin raise exception 'Auction bids are immutable'; end; $$;
+as $
+begin
+  -- Permit FK-driven anonymization/cascade during account deletion, but reject direct client mutations.
+  if pg_trigger_depth()>1 then
+    if tg_op='DELETE' then return old; end if;
+    return new;
+  end if;
+  raise exception 'Auction bids are immutable';
+end;
+$;
 revoke all on function public.cashup_commerce_reject_bid_mutation() from public, anon, authenticated;
 drop trigger if exists cashup_commerce_bid_immutable on public.cashup_auction_bids;
 create trigger cashup_commerce_bid_immutable before update or delete on public.cashup_auction_bids
