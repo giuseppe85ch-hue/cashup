@@ -260,14 +260,14 @@ begin
   v_total_qty:=v_total_qty+v_item.quantity;
   v_lines:=v_lines+1;
  end loop;
+ if (select count(*) from public.cashup_commerce_cart_items where cart_id=v_cart.id)
+   <>jsonb_array_length(v_quote.item_snapshot) then
+  raise exception 'Cart changed after checkout quote';
+ end if;
  if exists(
-  with current_lines as (
-   select listing_id,quantity from public.cashup_commerce_cart_items where cart_id=v_cart.id
-  ), quoted_lines as (
-   select x.listing_id,x.quantity from jsonb_to_recordset(v_quote.item_snapshot) as x(listing_id uuid,quantity integer)
-  )
-  select 1 from current_lines c full outer join quoted_lines q using(listing_id)
-  where c.listing_id is null or q.listing_id is null or c.quantity<>q.quantity
+  select 1 from jsonb_to_recordset(v_quote.item_snapshot) as x(listing_id uuid,quantity integer)
+  where not exists(select 1 from public.cashup_commerce_cart_items ci
+   where ci.cart_id=v_cart.id and ci.listing_id=x.listing_id and ci.quantity=x.quantity)
  ) then raise exception 'Cart changed after checkout quote'; end if;
  v_expected_shipping:=v_quote.shipping_base_minor::numeric+
   v_quote.shipping_per_item_minor::numeric*v_total_qty;
