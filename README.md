@@ -213,3 +213,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Added `ecosystem/opportunity-backlog-2026-12-21.json`: 200 additional opportunity ideas across 20 domains, with explicit idea-only/not-implemented status and suggested revenue model / human-approval metadata.
 - Added `scripts/test-opportunity-backlog.cjs`, `npm run test:opportunity-backlog`, and a cross-platform CI step to validate IDs, titles, category coverage and truthful readiness labels.
 - The backlog is a discovery and product-specification input, not a claim that the 200 services are implemented or commercially active. See [market signals and product opportunity expansion](docs/CASHUP-OPPORTUNITY-RESEARCH-AND-EXPANSION-2026-12-21.md).
+
+
+## International revenue expansion (21 December 2026)
+
+- Added `ecosystem/international-opportunity-backlog-2026-12-21.json`: 160 additional ideas across 16 international revenue domains, with monetization and human-approval metadata.
+- Added `scripts/test-international-opportunity-backlog.cjs`, `npm run test:international-opportunities`, and a CI validation step.
+- Added `docs/CASHUP-INTERNATIONAL-REVENUE-STRATEGY-2026-12-21.md`: market research, country clusters, localization architecture, revenue priorities, guardrails and a validation plan.
+- Ideas and strategy are not live products, signed partnerships or active revenue. Market launch requires local legal, tax, privacy, payment and operational validation.
