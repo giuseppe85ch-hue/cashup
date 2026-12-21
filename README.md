@@ -459,3 +459,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Analisi, proposte e requisiti: `docs/CASHUP-DIRECT-BRAND-SPONSORSHIP-PROSPECTS-2026-12-21.md`.
 - Test: `npm run test:direct-brand-sponsorship-prospects`.
 - Sono prospect non contattati; nessuna proposta o campagna inviata.
+
+## Operatività commerciale sponsor
+
+- Pipeline dei 12 prospect non contattati: `ecosystem/direct-sponsorship-sales-pipeline-2026-12-21.json`.
+- Modello interno di proposta: `docs/CASHUP-SPONSOR-PROPOSAL-TEMPLATE-2026-12-21.md`.
+- Test: `npm run test:direct-sponsorship-sales-pipeline`.
+- Stato: scouting; nessun contatto, proposta o accordo inviato.
