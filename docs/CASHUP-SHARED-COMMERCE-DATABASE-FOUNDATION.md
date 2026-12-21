@@ -53,8 +53,8 @@ The PostgreSQL integration test is \`supabase/tests/commerce_orders_returns_sett
 
 ### Important operational limits
 
-- Orders are single-seller and single-listing per request at this stage; multi-item cart checkout is not implemented.
-- The order amount currently represents the listing subtotal only. Tax, shipping, customs, discounts, multi-currency conversion and marketplace fees are not calculated by checkout.
+- Orders remain single-seller per checkout. Multi-line checkout for up to 100 listings from that seller is implemented in the later quote-to-order migration; cross-seller cart checkout and split settlement are not implemented.
+- The original order foundation stores merchandise subtotal; the later quote-to-order migration adds separate shipping and tax snapshots and computes the final amount. Customs, discounts, multi-currency conversion, full jurisdictional tax logic and marketplace fee calculation remain unimplemented.
 - Stock reservations expire after 15 minutes, but automated scheduling of the expiry RPC is not configured yet.
 - Payment provider selection, sandbox checkout, signed payment webhooks, chargebacks and actual refunds are not implemented.
 - Return cases and refund records do not issue refunds.
@@ -79,7 +79,7 @@ The Edge Function \`supabase/functions/cashup-commerce-cart/index.ts\` supports 
 - The current cart permits one seller and one currency per checkout. A cross-seller marketplace cart and split settlements are not implemented.
 - Tax rules use one configured rate for the whole cart; reduced rates, exemptions, reverse charge, VAT OSS/IOSS, sales-tax nexus, duties, invoicing and country-specific fiscal documents are not implemented. Configuration must be approved by qualified tax/legal operators for each jurisdiction; the sample CI fixture is explicitly fictional and is not a real tax rate.
 - Shipping is a configured estimate (base + per item), not a carrier quote. Weight/dimensions, zones, remote-area surcharges, customs, live rates, labels, tracking and carrier booking are not implemented.
-- Quote expiry is ten minutes, but quote creation does not reserve inventory. Final order creation must revalidate stock, rule versions, quote expiry and totals atomically; that conversion is not implemented yet.
+- Quote expiry is ten minutes and quote creation does not reserve inventory. The later atomic conversion revalidates stock, seller/listing state, approved tax/shipping rule snapshots, quote expiry and totals, then reserves inventory for 15 minutes. The migration and Edge Function remain branch-only and are not deployed to production.
 - The migration is branch-only. No live tax rules, shipping rates, checkout, tax filing or carrier account is configured.
 
 
