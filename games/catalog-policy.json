@@ -214,7 +214,6 @@
     "catalogDiscovery": {
       "indexedCategoryRecords": 1000,
       "currentlyAuthoredCategories": 100,
-      "approvedExpansionPlanCategories": 600,
       "additionalProposedCategories": 400,
       "statusMeaning": {
         "existing_category": "100 categories currently represented in the authored catalogue",
