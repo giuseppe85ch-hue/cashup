@@ -523,3 +523,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - UI: ecosystem/notice-appeals-desk.html; contratto: ecosystem/notice-appeals-contract.json; playbook: docs/CASHUP-NOTICE-ACTION-APPEALS-WORKFLOW-2026-12-22.md.
 - Import/export JSON versionato, limite 2 MiB, deduplicazione per ID e nessuna sovrascrittura dei record esistenti. Non raccogliere prove sensibili o dati personali nel prototipo.
 - Test: npm run test:notice-appeals-desk. Non è un canale pubblico DSA, non invia notifiche e non esegue moderazione. Applicabilità e obblighi da verificare professionalmente per servizio e ruolo.
+
+
+## Anti-Frode & Reward Protection (22/12/2026)
+- Policy versionata: `security/reward-risk-policy.json`; motore dimostrativo deterministico: `security/reward-risk-engine.js`.
+- Desk locale per simulazione segnali, registrazione casi e checklist dei gate di rilascio: `ecosystem/anti-fraud-reward-protection-desk.html`.
+- Playbook tecnico: `docs/CASHUP-ANTI-FRAUD-REWARD-PROTECTION-2026-12-22.md`.
+- Test: `npm run test:anti-fraud-reward-protection`.
+- Non collegato a backend, sensori, Play Integrity, wallet o pagamenti. Nessun blocco account o payout automatico; premi sospesi finché non passano test fisici, verifiche server-side e funding/ledger gate.
