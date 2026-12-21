@@ -13,11 +13,13 @@ assert.ok(migration.includes("revoke all on function public.cashup_moderate_modu
 assert.ok(migration.includes("grant execute on function public.cashup_moderate_module_record(uuid,text,text,text) to service_role"));
 assert.ok(fn.includes('roles.includes("content_moderator")'));
 assert.ok(queue.includes('roles.includes("content_moderator")'));
+assert.ok(fn.includes("allowedOrigins")&&queue.includes("allowedOrigins"),"moderation endpoints must use restricted CORS origins");
 assert.ok(queue.includes('admin.from("cashup_module_records")'));
 assert.ok(moderationPage.includes("cashup-content-moderation-queue")&&moderationPage.includes("cashup-content-moderate"));
 assert.ok(moderationPage.includes('roles.includes("content_moderator")'));
 assert.ok(workspace.includes("data-submit-review")&&workspace.includes('status:"pending"'));
 assert.ok(workspace.includes("cashup_module_record_versions")&&workspace.includes("data-history"));
+assert.ok(workspace.includes('eq("updated_at",previous.updatedAt)'),"workspace edits must use optimistic concurrency");
 assert.ok(!fn.includes("user.user_metadata"));
 assert.ok(fn.includes('admin.rpc("cashup_moderate_module_record"'));
 assert.ok(fn.includes("SUPABASE_SERVICE_ROLE_KEY"));
