@@ -3811,6 +3811,46 @@
       "fit": "premium content and editorial tools",
       "status": "candidate-not-applied",
       "source": "https://blog.google/products/ads-commerce/offerwall-gives-publishers-more-options-audiences-more-control/"
+    },
+    {
+      "name": "Pipedrive Affiliate Partnership",
+      "type": "B2B CRM affiliate",
+      "publicTerms": "20% revenue share for first 12 months at entry tier, 30% at growth tier; 90-day cookie; application required.",
+      "fit": "CASHUP Seller, Merchant, Partner Sales Pipeline and SME education",
+      "status": "candidate-not-applied",
+      "source": "https://www.pipedrive.com/en/affiliate-partnership"
+    },
+    {
+      "name": "HubSpot Affiliate Program",
+      "type": "B2B CRM and marketing SaaS affiliate",
+      "publicTerms": "30% recurring commission for up to one year at Starter tier; higher tiers subject to performance and approval.",
+      "fit": "SME CRM, marketing automation and business education",
+      "status": "candidate-not-applied",
+      "source": "https://www.hubspot.com/partners/affiliates"
+    },
+    {
+      "name": "Semrush Affiliate Program",
+      "type": "SEO and AI visibility affiliate",
+      "publicTerms": "Official page advertises $100–$300 per sale plus $10 per trial; 120-day cookie; exact offer depends on product and tier.",
+      "fit": "Creator Studio, merchant marketing, SEO and AI visibility content",
+      "status": "candidate-not-applied",
+      "source": "https://www.semrush.com/lp/affiliate-program/"
+    },
+    {
+      "name": "Shopify Affiliate Program",
+      "type": "commerce platform affiliate",
+      "publicTerms": "Up to USD 150 per qualified referral; commission varies by referral location and requires publisher approval.",
+      "fit": "Market, Seller, merchant onboarding and entrepreneurship content",
+      "status": "candidate-not-applied",
+      "source": "https://www.shopify.com/it/affiliati"
+    },
+    {
+      "name": "Fiverr Affiliates",
+      "type": "freelance services affiliate",
+      "publicTerms": "Marketplace plan: 25% of first order plus 10% revenue share on other orders for 12 months; payment threshold and eligibility apply.",
+      "fit": "Creator, business services, design and digital production",
+      "status": "candidate-not-applied",
+      "source": "https://www.fiverr.com/partnerships/affiliates"
     }
   ],
   "monetizationPrinciples": [
