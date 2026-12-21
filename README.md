@@ -433,3 +433,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Analisi e fonti: `docs/CASHUP-NEW-MONETIZATION-120-OPPORTUNITIES-2026-12-21.md`.
 - Test: `npm run test:new-monetization-opportunities`.
 - Tutte le idee sono backlog; i programmi affiliate sono candidati non richiesti e nessuna integrazione o campagna è attiva.
+
+
+## Vendita diretta pubblicitaria e partner
+
+- Playbook commerciale: `docs/CASHUP-DIRECT-ADVERTISING-PARTNER-SALES-PLAYBOOK-2026-12-21.md`.
+- Modello listino e otto prodotti pubblicitari: `ecosystem/direct-advertising-ratecard-2026-12-21.json`.
+- Test: `npm run test:direct-advertising-ratecard`.
+- È un modello interno: non è un listino pubblicato, non attiva campagne e non garantisce inventario o audience.
