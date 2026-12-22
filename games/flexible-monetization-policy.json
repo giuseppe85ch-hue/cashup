@@ -127,5 +127,32 @@
     "Accessibility and localization",
     "Explicit founder approval before activation"
   ],
-  "monetizationNotActivated": "This policy does not activate payment processing, subscriptions, advertising networks, affiliate tracking, campaigns, partner contracts, cashback, paid entries or any expenditure."
+  "monetizationNotActivated": "This policy does not activate payment processing, subscriptions, advertising networks, affiliate tracking, campaigns, partner contracts, cashback, paid entries or any expenditure.",
+  "divisionMonetizationMapRef": "ecosystem/division-monetization-map.json",
+  "divisionClassificationRequirement": "Every CASHUP division and every user-facing feature must be assigned one or more explicit access models (free, paid, advertising-supported, affiliate, partner-funded) before release. See the division-level map; do not infer a single model for an entire division.",
+  "pricingPrinciples": [
+    "Keep a useful free baseline for discovery, practice and ordinary participation wherever practical.",
+    "Price optional premium value according to verified user value and actual variable costs; do not invent prices before unit-economics review.",
+    "Offer transparent one-time and recurring terms, with cancellation and refund paths.",
+    "Keep essential safety, privacy, accessibility, account security and appeal functions available without payment.",
+    "Never sell ranked performance advantages or paid access to hidden competitive power."
+  ],
+  "advertisingPrinciples": [
+    "Ads must be clearly labelled and separated from editorial or organic ranking.",
+    "Rewarded ads are voluntary and disclose the exact reward before viewing.",
+    "Apply consent, age, frequency, placement and country restrictions.",
+    "Do not interrupt critical gameplay or ranked competition."
+  ],
+  "affiliatePrinciples": [
+    "Disclose commercial relationships close to the recommendation.",
+    "Verify programme terms, geography, product availability, price, returns and attribution before publication.",
+    "Do not fabricate ratings, savings, stock, commissions or endorsements.",
+    "Use data minimization and lawful consent for attribution."
+  ],
+  "partnerPrinciples": [
+    "Require written scope, budget, deliverables, funding source, settlement, cancellation and dispute terms.",
+    "Partner-funded rewards must be funded before they are promised.",
+    "Sponsors cannot buy hidden ranking, score or competitive advantages.",
+    "No partner access to user data without a lawful basis, clear purpose and approved controls."
+  ]
 }
