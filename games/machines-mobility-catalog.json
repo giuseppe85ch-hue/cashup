@@ -9523,12 +9523,15 @@
   ],
   "racingExpansion": {
     "version": 1,
-    "addedConcepts": 49,
+    "addedConcepts": 73,
     "focus": [
       "rally",
       "american-motorsport",
       "drag-racing-multi-distance",
-      "cross-division-competition"
+      "cross-division-competition",
+      "NASCAR",
+      "CASHUP-ELECTRIC",
+      "CASHUP-DAKAR"
     ],
     "status": "concept-backlog-only"
   },
