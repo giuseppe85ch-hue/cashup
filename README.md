@@ -27,6 +27,11 @@ CASHUP is an international-first app and web platform in active development. The
 - Local best scores/play counts can be synchronized to the signed-in user's Supabase progress under RLS. They are not cash rewards and are not anti-cheat verified.
 - Every count must distinguish concept, mini-game, prototype, complete game, QA-passed game and published game; only QA-passed and published games count as finished.
 
+### CASHUP Machines & Mobility World
+- Added an approved permanent concept division spanning 16 families and 253 initial concepts: automotive/motorsport, aircraft, helicopters, marine/powerboats, motorcycles, tractors/agriculture, snow/ice machines, trucks, railways, construction/industry, karting/micromobility, off-road/special vehicles, emergency/rescue fleets, robotics/autonomous machines, space vehicles and alternative flight/ballooning.
+- The complete index is `games/machines-mobility-catalog.json`; production rules and IP safeguards are in [docs/CASHUP-MACHINES-MOBILITY-WORLD.md](docs/CASHUP-MACHINES-MOBILITY-WORLD.md). All records are concept backlog only and explicitly not implemented; none count as playable or complete games.
+- Validate with `npm run test:machines-mobility`. No third-party game production, provider, paid service, sponsorship, contract or licensing spend is activated by this catalogue.
+
 ### Wallet, rewards and monetization
 - The displayed balance and step points are demonstrative. Cash wallet, redemptions, payouts and referral payments are not live.
 - No cash gift, CASHUP-funded cashback, or guaranteed user earnings are promised. Any future reward must be funded by a verified partner and backed by anti-fraud, ledger and redemption controls.
