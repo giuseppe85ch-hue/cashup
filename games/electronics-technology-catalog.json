@@ -132,7 +132,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "consumer-electronics-02-build-and-upgrade-workshop",
@@ -160,7 +163,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "consumer-electronics-03-repair-rescue-challenge",
@@ -188,7 +194,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "consumer-electronics-04-refurbish-and-resale-tycoon",
@@ -216,7 +225,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "computers-workstations-01-custom-pc-builder-career",
@@ -244,7 +256,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "computers-workstations-02-workstation-benchmark-arena",
@@ -272,7 +287,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "computers-workstations-03-laptop-restoration-garage",
@@ -300,7 +318,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "computers-workstations-04-cooling-and-power-tuning-lab",
@@ -328,7 +349,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smartphones-tablets-01-smartphone-repair-academy",
@@ -356,7 +380,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smartphones-tablets-02-tablet-design-and-assembly-studio",
@@ -384,7 +411,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smartphones-tablets-03-mobile-camera-challenge",
@@ -412,7 +442,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smartphones-tablets-04-foldable-device-engineering",
@@ -440,7 +473,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "components-semiconductors-01-circuit-designer-studio",
@@ -468,7 +504,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "components-semiconductors-02-microchip-factory-manager",
@@ -496,7 +535,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "components-semiconductors-03-soldering-precision-trials",
@@ -524,7 +566,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "components-semiconductors-04-component-identification-league",
@@ -552,7 +597,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "audio-music-gear-01-headphone-and-speaker-designer",
@@ -580,7 +628,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "audio-music-gear-02-studio-mixing-console-simulator",
@@ -608,7 +659,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "audio-music-gear-03-live-sound-engineer-challenge",
@@ -636,7 +690,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "audio-music-gear-04-home-cinema-calibration-cup",
@@ -664,7 +721,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "video-display-imaging-01-display-technology-evolution-lab",
@@ -692,7 +752,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "video-display-imaging-02-camera-sensor-and-lens-workshop",
@@ -720,7 +783,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "video-display-imaging-03-video-production-hardware-studio",
@@ -748,7 +814,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "video-display-imaging-04-projection-and-screen-setup-trials",
@@ -776,7 +845,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "creative-media-and-digital",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "gaming-hardware-01-console-hardware-evolution-museum",
@@ -804,7 +876,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "gaming-hardware-02-controller-design-and-modding-lab",
@@ -832,7 +907,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "gaming-hardware-03-gaming-keyboard-and-mouse-arena",
@@ -860,7 +938,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "gaming-hardware-04-custom-arcade-cabinet-builder",
@@ -888,7 +969,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smart-home-iot-01-smart-home-systems-architect",
@@ -916,7 +1000,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "homes-spaces-and-products",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smart-home-iot-02-connected-home-troubleshooting",
@@ -944,7 +1031,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "homes-spaces-and-products",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smart-home-iot-03-iot-sensor-network-builder",
@@ -972,7 +1062,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "homes-spaces-and-products",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "smart-home-iot-04-home-automation-reliability-trials",
@@ -1000,7 +1093,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "homes-spaces-and-products",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "wearables-health-tech-01-wearable-device-designer",
@@ -1028,7 +1124,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "wearables-health-tech-02-fitness-tracker-repair-lab",
@@ -1056,7 +1155,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "wearables-health-tech-03-battery-life-optimization-challenge",
@@ -1084,7 +1186,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "wearables-health-tech-04-personal-device-customization-studio",
@@ -1112,7 +1217,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "repair-refurbishment-01-electronics-repair-shop-tycoon",
@@ -1140,7 +1248,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "repair-refurbishment-02-circular-tech-refurbishment-network",
@@ -1168,7 +1279,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "repair-refurbishment-03-vintage-electronics-restoration",
@@ -1196,7 +1310,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "repair-refurbishment-04-e-waste-sorting-and-recovery-simulator",
@@ -1224,7 +1341,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "electronics-engineering-01-digital-logic-puzzle-championships",
@@ -1252,7 +1372,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "electronics-engineering-02-pcb-layout-and-routing-studio",
@@ -1280,7 +1403,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "electronics-engineering-03-embedded-firmware-debugging-quest",
@@ -1308,7 +1434,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "electronics-engineering-04-open-hardware-prototype-lab",
@@ -1336,7 +1465,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-embedded-systems-01-robot-controller-tuning-arena",
@@ -1364,7 +1496,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-embedded-systems-02-microcontroller-mission-builder",
@@ -1392,7 +1527,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-embedded-systems-03-autonomous-sensor-calibration-trials",
@@ -1420,7 +1558,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-embedded-systems-04-robotics-integration-factory",
@@ -1448,7 +1589,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "networking-connectivity-01-network-architect-simulator",
@@ -1476,7 +1620,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "networking-connectivity-02-wireless-coverage-optimization",
@@ -1504,7 +1651,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "networking-connectivity-03-cyber-physical-systems-defense-lab",
@@ -1532,7 +1682,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "networking-connectivity-04-data-center-operations-manager",
@@ -1560,7 +1713,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electronics-and-computing",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "power-energy-electronics-01-battery-pack-design-and-safety-lab",
@@ -1588,7 +1744,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electric-powertrain-and-energy",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "power-energy-electronics-02-solar-inverter-and-power-conversion-studio",
@@ -1616,7 +1775,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electric-powertrain-and-energy",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "power-energy-electronics-03-ev-charging-electronics-network",
@@ -1644,7 +1806,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electric-powertrain-and-energy",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "power-energy-electronics-04-energy-storage-dispatch-challenge",
@@ -1672,7 +1837,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "electric-powertrain-and-energy",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "drones-sensors-01-drone-electronics-assembly-lab",
@@ -1700,7 +1868,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "drones-sensors-02-sensor-fusion-and-calibration-cup",
@@ -1728,7 +1899,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "drones-sensors-03-precision-measurement-workshop",
@@ -1756,7 +1930,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "drones-sensors-04-remote-instrumentation-missions",
@@ -1784,7 +1961,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "digital-manufacturing-01-3d-printer-electronics-and-motion-tuning",
@@ -1812,7 +1992,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "digital-manufacturing-02-cnc-controller-setup-challenge",
@@ -1840,7 +2023,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "digital-manufacturing-03-rapid-prototyping-factory",
@@ -1868,7 +2054,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "digital-manufacturing-04-electronics-product-launch-tycoon",
@@ -1896,7 +2085,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     }
   ],
   "productFamilies": [
@@ -1943,5 +2135,9 @@
     "safety": "Simulated electronics activities only in games. Real-world educational instructions involving mains voltage, batteries, lasers, RF transmission or hazardous components require qualified safety review and must not encourage unsafe handling.",
     "monetization": "Revenue concepts are hypotheses only; no provider, advertising, affiliate, sponsor, sales channel, hardware inventory or contract is activated.",
     "counting": "Concepts and simulations are not shipped games or physical products; each title requires independent implementation and QA."
+  },
+  "universalCustomization": {
+    "policyRef": "games/universal-customization-calibration-policy.json",
+    "principle": "Every concept supports user-directed customization, calibration, preview and relevant testing within compatibility, safety and fair-play constraints."
   }
 }
