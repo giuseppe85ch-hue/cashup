@@ -11,7 +11,7 @@ if(fn.includes("Authorization")||fn.includes("Access-Control-Allow-Origin"))
 const configLines=config.split(/\r?\n/), section=configLines.indexOf("[functions.cashup-commerce-expire-reservations]");
 if(section<0||configLines[section+1]?.trim()!=="verify_jwt = false"||configLines.filter(line=>line.trim()==="verify_jwt = false").length!==1)
  throw Error("Only the secret-protected reservation scheduler may disable platform JWT verification");
-for(const token of ["reservation_expires_at<=now()","for update of o skip locked","reservation_released_at=now()","quantity=quantity+v_order.quantity"])
+for(const token of ["reservation_expires_at<=now()","for update of o skip locked","reservation_released_at=now()","l.quantity=l.quantity+i.quantity"])
  if(!migration.includes(token))throw Error("Missing atomic reservation release rule: "+token);
 for(const token of ["reservation_expires_at","interval '15 minutes'","cashup_commerce_create_order_from_quote"])
  if(!checkout.includes(token))throw Error("Missing checkout reservation snapshot: "+token);
