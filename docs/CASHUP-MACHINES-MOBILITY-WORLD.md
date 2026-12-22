@@ -112,3 +112,14 @@ Run:
 ```bash
 npm run test:machines-mobility
 ```
+
+
+## Expanded rally, American motorsport and multi-distance racing
+
+The racing portfolio is expanded across all 16 divisions. Automotive formats include international and regional rally on tarmac, gravel, snow and ice; rally raid and desert/long-distance stages; rallycross; historic rally; hillclimb; time attack; circuit and endurance; oval/stock-car racing; short-track; dirt-track sprint cars, midgets and modifieds; stadium and figure-eight formats; fictional arena demolition events; trophy trucks, rock crawling, mud bog and tractor-pull formats. Drag racing is a first-class discipline with eighth-mile, quarter-mile, half-mile, one-mile and multi-distance championships, plus tuning, qualifying, brackets, heads-up, index and team formats.
+
+American competition traditions are represented as broad sporting disciplines, not licensed replicas: oval and stock-car styles, short tracks, dirt ovals, sprint cars, modifieds, flat track, supercross, monster trucks, truck pulls, offshore powerboats, hydroplanes and other relevant forms. The wider cross-division programme also covers karting, motorcycles, trucks, boats, aircraft, tractors, snowmobiles, UTVs, drones, robotics, rail and precision-operator trials.
+
+Rally gameplay can include driver/co-driver roles, pace notes, service parks, tyre and setup strategy, weather/surface changes, stage damage, repairs, navigation, team management, multi-stage tours, endurance and championship ladders. Competition distances, scoring, safety rules and vehicle classes are discipline-specific; fictional venues and original vehicle identities are the default. Real event names, logos, protected liveries, tracks, vehicle designs and likenesses require rights clearance.
+
+These are approved product directions and indexed concepts only. They are not represented as implemented or playable games. No live tournament, paid entry, cash prize, sponsor, provider, or external spend is activated. Each title still requires an original design package, internal development, testing, accessibility, anti-cheat and release approval.
