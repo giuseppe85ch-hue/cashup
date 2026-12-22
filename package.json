@@ -96,7 +96,8 @@
     "test:notice-appeals-desk": "node scripts/test-notice-appeals-desk.cjs",
     "test:anti-fraud-reward-protection": "node scripts/test-anti-fraud-reward-protection.cjs",
     "test:product-excellence-register": "node scripts/test-product-excellence-register.cjs",
-    "test:machines-mobility": "node scripts/test-machines-mobility-catalog.cjs"
+    "test:machines-mobility": "node scripts/test-machines-mobility-catalog.cjs",
+    "test:competition-network": "node scripts/test-competition-network-policy.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
