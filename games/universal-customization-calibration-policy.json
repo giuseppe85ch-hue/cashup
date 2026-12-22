@@ -347,7 +347,20 @@
     "Automated regression and real-device QA",
     "Explicit release approval"
   ],
-  "monetization": "Optional cosmetic themes, creator marketplaces, licensed content and premium design tools may be evaluated later. No marketplace, fee, payment, provider, partner, contract or paid integration is activated by this specification.",
+  "monetization": {
+    "principle": "Universal customization should use the most suitable access model: core options can remain free; advanced tools, premium assets and creator services may be paid; selected free experiences may be ad-supported; and optional third-party parts/products may generate disclosed affiliate or partner revenue.",
+    "freeAccess": "Keep useful baseline customization, save/restore and fair competition access available without payment wherever sustainable.",
+    "paidOptions": [
+      "advanced creator tools",
+      "premium cosmetic themes and original asset packs",
+      "additional design templates and non-competitive content",
+      "professional and business tools"
+    ],
+    "advertising": "Optional ad-supported access and voluntary rewarded ads may support free experiences; ads cannot create ranked performance advantages.",
+    "affiliate": "Disclosed referrals may connect users to third-party parts, equipment, products or services; merchant fulfilment remains with the merchant unless separately contracted.",
+    "noPayToWin": true,
+    "activation": "All billing, ad serving, affiliate tracking and partner integrations remain inactive until legal, privacy, technical and commercial release gates pass and the founder explicitly approves."
+  },
   "competitionUsePolicy": {
     "principle": "User-created and user-modified builds are intended to be usable across the CASHUP competition network, not trapped in the game or workshop where they were created.",
     "universalEntry": "A player may register any saved build for any competition. If the event supports an unrestricted/open-custom class, the original build can compete without being forced into a standard configuration.",
@@ -382,5 +395,6 @@
     ],
     "fairness": "No pay-to-win. Open classes disclose all performance-affecting modifications; classed events compare like with like using published rules. Event rules may classify a build but must not erase the user's creation or block it from the whole competition network.",
     "safety": "Unrestricted means freedom inside the simulation and within applicable law, not exemption from real-world safety, licensing or event regulations."
-  }
+  },
+  "monetizationPolicyRef": "games/flexible-monetization-policy.json"
 }
