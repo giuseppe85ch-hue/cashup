@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "CASHUP",
   "stage": "ecosystem-scaffold",
-  "moduleCount": 82,
+  "moduleCount": 83,
   "categories": [
     "ai",
     "business",
@@ -682,6 +682,14 @@
       "category": "business",
       "description": "Read-only consolidation of local publisher, affiliate and sponsored-campaign records with per-currency separation; no payment or bank verification.",
       "path": "/ecosystem/revenue-settlement-reconciliation.html",
+      "status": "beta"
+    },
+    {
+      "id": "pricing-unit-economics",
+      "name": "CASHUP Pricing & Unit Economics",
+      "category": "business",
+      "description": "Local scenario simulator for target pricing, unit contribution, break-even, variable costs and founder profit-allocation planning; no price publication or payments.",
+      "path": "/ecosystem/pricing-unit-economics.html",
       "status": "beta"
     }
   ]
