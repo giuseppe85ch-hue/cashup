@@ -260,5 +260,46 @@
     "power-electronics",
     "drone-sensors",
     "digital-manufacturing"
-  ]
+  ],
+  "electricPowertrainCoverage": [
+    "passenger-EV-and-performance-cars",
+    "commercial-vans-buses-and-fleets",
+    "electric-motorsport-and-endurance",
+    "electric-motorcycles-and-motocross",
+    "e-bikes-scooters-and-cargo-micromobility",
+    "electric-UTV-and-offroad",
+    "electric-boats-ferries-and-hydrofoils",
+    "rail-traction-metro-tram-and-locomotive",
+    "electric-training-and-commuter-aircraft",
+    "eVTOL-and-electric-rotorcraft",
+    "electric-drone-and-cargo-UAV",
+    "electric-tractors-and-farm-machinery",
+    "electric-excavators-loaders-and-cranes",
+    "battery-electric-mining-equipment",
+    "industrial-motors-inverters-and-servo-drives",
+    "robotic-actuators-and-cobots",
+    "electric-forklifts-AGV-and-AMR",
+    "appliance-motors-and-cleaning-systems",
+    "HVAC-lifts-pumps-and-building-services",
+    "electric-tools-and-outdoor-equipment",
+    "underwater-ROV-AUV-and-thrusters",
+    "spacecraft-electric-propulsion-and-rover-drives",
+    "charging-battery-swapping-and-microgrids",
+    "motor-manufacturing-repair-and-recycling"
+  ],
+  "electricCompetitionFormats": [
+    "EV-circuit-racing",
+    "electric-rally-and-rallycross",
+    "electric-hillclimb-and-time-attack",
+    "electric-motorcycle-road-and-offroad",
+    "electric-kart-and-micromobility",
+    "electric-powerboat-and-hydrofoil",
+    "electric-drone-endurance-and-precision",
+    "robotics-and-autonomous-machine-trials",
+    "energy-efficiency-and-range-challenges",
+    "battery-and-thermal-management-engineering",
+    "fleet-reliability-and-uptime-leagues",
+    "cross-sector-electric-engineering-grand-prix"
+  ],
+  "electricSystemsFairness": "Compare only equivalent vehicle, motor, battery, power and software classes; publish energy, range, charging, thermal, reliability and performance rules. Avoid real-world hazardous build instructions; use safe simulation."
 }
