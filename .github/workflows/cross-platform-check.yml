@@ -215,6 +215,8 @@ jobs:
         run: npm run test:division-monetization-map
       - name: Test local CASHUP monetization control center
         run: npm run test:monetization-control-center
+      - name: Test consolidated revenue and settlement reconciliation
+        run: npm run test:revenue-reconciliation
       - name: Test central CASHUP ecosystem readiness dashboard
         run: npm run test:ecosystem-readiness
       - name: Test CASHUP financial core contract
