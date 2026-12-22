@@ -670,3 +670,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Scorecard da 100 punti, hard-stop, stati pipeline, approvazioni del fondatore e limiti di spesa: `ecosystem/partner-acquisition-execution-controls-2026-12-22.json`.
 - Include modelli di primo contatto in italiano e inglese e domande di negoziazione; sono bozze interne, non inviate.
 - Nessun contatto, candidatura, proposta, contratto, campagna o pagamento è stato avviato; spesa nuova e ricorrente autorizzata: 0 EUR.
+
+
+## Nuova espansione partner: pagamenti, AI cloud, energia/EV e distribuzione giochi (22/12/2026)
+- Dossier operativo: `docs/CASHUP-BANKING-AI-ENERGY-GAME-DISTRIBUTION-PARTNER-EXPANSION-2026-12-22.md`.
+- Registro JSON di 11 nuovi candidati: `ecosystem/banking-ai-cloud-ev-energy-game-distribution-partner-expansion-2026-12-22.json`.
+- Include Wallester, Payoneer, Xe, UQPay, Nebius, ChargePoint, ABB E-mobility, Unified Energy Group, Epic Games Store, QooApp e Plug Me In; separa referral, revenue share, distribuzione e canali EV con requisiti geografici/tecnici.
+- I termini pubblici non sono minimi garantiti né ricavi CASHUP. Nessun contatto, candidatura, proposta, contratto, integrazione, spesa o incasso avviato; spesa autorizzata: 0 EUR.
