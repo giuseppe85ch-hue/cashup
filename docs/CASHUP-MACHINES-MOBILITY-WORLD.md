@@ -147,3 +147,8 @@ The dedicated index is `games/electric-motors-mobility-catalog.json`. It connect
 All 120 entries are backlog concepts marked `idea-backlog` / `not-implemented`; they are not completed games, physical products or active services. CASHUP retains internal development and original IP requirements. Real-world manufacturer marks, vehicle/product designs, licensed competitions and protected technical material require rights clearance. No external development spend, licence, provider, sponsor, inventory or contract is authorized by this catalogue.
 
 Validation: `npm run test:electric-motors`.
+
+
+## Universal customization, calibration and testing
+
+All Machines & Mobility concepts inherit the CASHUP Universal Customization, Calibration & Test System in `games/universal-customization-calibration-policy.json`. Players should be able to personalize appearance, compatible parts, mechanical/electronic setup, handling, powertrain, energy, controls and accessories; save multiple builds; preview, simulate and test them; compare results; and restore previous versions. Vehicle and machine classes use discipline-specific compatibility, safety and competition rules. Creative sandboxes allow experimentation; ranked events validate allowed setups to protect fairness.
