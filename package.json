@@ -105,7 +105,8 @@
     "test:division-monetization-map": "node scripts/test-division-monetization-map.cjs",
     "test:monetization-control-center": "node scripts/test-monetization-control-center.cjs",
     "test:revenue-reconciliation": "node scripts/test-revenue-settlement-reconciliation.cjs",
-    "test:pricing-unit-economics": "node scripts/test-pricing-unit-economics.cjs"
+    "test:pricing-unit-economics": "node scripts/test-pricing-unit-economics.cjs",
+    "test:financial-commerce-reconciliation": "node scripts/test-financial-commerce-reconciliation.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
