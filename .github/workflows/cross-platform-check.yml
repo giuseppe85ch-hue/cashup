@@ -39,6 +39,8 @@ jobs:
           node-version: 22
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
+      - name: Validate approved Machines & Mobility divisions and concept catalogue
+        run: npm run test:machines-mobility
       - name: Test ten-million game variant catalogue (not full-game count)
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
