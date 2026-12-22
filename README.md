@@ -28,7 +28,7 @@ CASHUP is an international-first app and web platform in active development. The
 - Every count must distinguish concept, mini-game, prototype, complete game, QA-passed game and published game; only QA-passed and published games count as finished.
 
 ### CASHUP Machines & Mobility World
-- Added an approved permanent concept division spanning 16 families and 253 initial concepts: automotive/motorsport, aircraft, helicopters, marine/powerboats, motorcycles, tractors/agriculture, snow/ice machines, trucks, railways, construction/industry, karting/micromobility, off-road/special vehicles, emergency/rescue fleets, robotics/autonomous machines, space vehicles and alternative flight/ballooning.
+- Added an approved permanent concept division spanning 16 families and an expanding indexed concept catalogue: automotive/motorsport, aircraft, helicopters, marine/powerboats, motorcycles, tractors/agriculture, snow/ice machines, trucks, railways, construction/industry, karting/micromobility, off-road/special vehicles, emergency/rescue fleets, robotics/autonomous machines, space vehicles and alternative flight/ballooning.
 - The complete index is `games/machines-mobility-catalog.json`; production rules and IP safeguards are in [docs/CASHUP-MACHINES-MOBILITY-WORLD.md](docs/CASHUP-MACHINES-MOBILITY-WORLD.md). All records are concept backlog only and explicitly not implemented; none count as playable or complete games.
 - Validate with `npm run test:machines-mobility`. No third-party game production, provider, paid service, sponsorship, contract or licensing spend is activated by this catalogue.
 
@@ -547,3 +547,8 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - The Machines & Mobility catalogue now includes 49 additional original racing concepts across the divisions, including rally on multiple surfaces, rally raid, rallycross, hillclimb, historic rally, American oval/stock-car, short-track, dirt-track, sprint-car, flat-track, supercross, monster-truck, tractor-pull, offshore, hydroplane, air racing, drone racing and other cross-sector trials.
 - Drag racing explicitly covers 1/8 mile, 1/4 mile, 1/2 mile, 1 mile and multi-distance championships.
 - All additions are concept backlog only (`not-implemented`), not playable titles. Internal CASHUP IP, rights clearance, safety/fairness and release gates remain mandatory.
+
+### NASCAR, Electric Mobility, Dakar and Electronics & Technology
+- Historical approved motorsport roadmap preserved: CASHUP MOTOR, MOTOR CLASSIC, RALLY, 4X4, ELECTRIC, DAKAR and NASCAR. Current catalogue adds 24 motorsport concepts, including NASCAR-style stock-car ovals, superspeedways, short tracks, road courses, truck/development-style series, qualifying, pit crews and team ownership; CASHUP ELECTRIC EV racing/engineering; and CASHUP DAKAR rally-raid concepts for cars, bikes, quads, trucks and UTVs.
+- Dedicated electronics and technology concept index: `games/electronics-technology-catalog.json`, 16 areas and 64 concepts covering consumer devices, computers, smartphones, components, audio/video, gaming hardware, smart home/IoT, wearables, repair/refurbishment, circuits, robotics, networking, power electronics, drones/sensors and digital manufacturing.
+- These are approved product directions and concept backlogs, not finished games or hardware. Official NASCAR branding/assets require rights clearance; no external development spend or licensing has been authorized.
