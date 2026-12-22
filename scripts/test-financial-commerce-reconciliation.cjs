@@ -14,10 +14,11 @@ const workflow = read('.github/workflows/cross-platform-check.yml');
 const modules = JSON.parse(read('ecosystem/modules.json'));
 const readme = read('README.md');
 const docs = read('docs/CASHUP-FINANCIAL-COMMERCE-RECONCILIATION.md');
+const page = read('ecosystem/financial-commerce-reconciliation.html');
 const assert = (ok,msg) => { if(!ok) throw new Error(msg); };
 const ids = contract.sourceOfTruth.map(x=>x.id);
 assert(contract.status==='branch-only-integration-contract-not-live','contract must remain branch-only');
-assert(new Set(ids).size===ids.length && ids.length===9,'source IDs must be unique and complete');
+assert(new Set(ids).size===ids.length && ids.length===10,'source IDs must be unique and complete');
 for(const t of ['cashup_financial_orders','cashup_financial_payment_intents','cashup_financial_provider_events','cashup_financial_journals','cashup_financial_entries','cashup_financial_partner_funding']) assert(core.includes(t),'missing financial table '+t);
 for(const t of ['cashup_commerce_orders','cashup_commerce_refunds','cashup_seller_settlements','cashup_seller_settlement_items']) assert(commerce.includes(t),'missing commerce table '+t);
 assert(checkout.includes("'payment_not_started',true"),'checkout must remain unpaid at order creation');
@@ -37,4 +38,5 @@ assert(workflow.includes('npm run test:financial-commerce-reconciliation'),'CI s
 assert(modules.modules.some(x=>x.id==='financial-commerce-reconciliation'),'module registry entry missing');
 assert(readme.includes('Financial & Commerce Reconciliation'),'README entry missing');
 assert(docs.includes('Provider-event linkage')&&docs.includes('Nessuna attivazione live'),'documentation gaps missing');
+assert(page.includes('/ecosystem/financial-commerce-reconciliation-contract.json')&&page.includes('non interroga Supabase'),'read-only page boundary missing');
 console.log('PASS: financial/commerce reconciliation contract, source mappings, unpaid-order boundary, refund/settlement guards, explicit linkage gaps, currency isolation and release gates');
