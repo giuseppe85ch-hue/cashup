@@ -685,3 +685,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Include programmi B2B/fintech (Raisin Italia, wamo, Narvi, Genome, Qonto, Finom, MONEI), SaaS/cloud (BusinessinCloud, Propuls, UpCloud) e distribuzione giochi web (Poki, CrazyGames, Spielcade).
 - Evidenziati i vincoli di promozione finanziaria, soglie/attribuzione, esclusiva web Poki, SDK CrazyGames e due diligence rafforzata per Spielcade.
 - Ricerca soltanto: 0 contatti, 0 candidature, 0 proposte, 0 contratti, 0 incassi e 0 EUR di spesa autorizzata. Nessuna integrazione o distribuzione è attiva.
+
+
+## Distribuzione Android tramite store OEM (22/12/2026)
+- Dossier: `docs/CASHUP-ANDROID-OEM-STORE-DISTRIBUTION-EXPANSION-2026-12-22.md`.
+- Registro: `ecosystem/android-oem-store-distribution-partner-expansion-2026-12-22.json`.
+- Aggiunti Samsung Galaxy Store (80% net sales e 85% subscription, secondo condizioni pubblicate), Huawei AppGallery (commissioni per categoria e condizioni territoriali) e Xiaomi GetApps (accordo pubblicato 70% transazioni generali / 80% subscription, da riconfermare per regione).
+- Sono canali di distribuzione e monetizzazione, non sponsor né anticipi. Nessun account, invio, SDK, pubblicazione o spesa attivati.
