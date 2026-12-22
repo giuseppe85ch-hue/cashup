@@ -307,6 +307,12 @@
     "practiceAndSandbox": "Allow creative experimentation within each simulation.",
     "ranked": "Validate permitted configurations, class balance, version and declared parameters before ranked results count.",
     "noPayToWin": true,
-    "sharedBuilds": "Players may share or remix builds only with creator permissions and rights checks."
-  }
+    "sharedBuilds": "Players may share or remix builds only with creator permissions and rights checks.",
+    "universalBuildEntry": "Every saved player build can be submitted to any competition in the CASHUP Competition Network. The event then offers an open-custom class, a compatible performance class, or a separately saved compliant derivative where required.",
+    "openCustomClass": "Provide an Open Custom / Unrestricted class in every competition where the simulation format can support it, preserving broad user modifications with transparent declarations and anti-cheat checks.",
+    "classedEvents": "Published technical classes may group builds by comparable performance or require a spec/homologated configuration. Players retain the original and may create a compliant copy; no forced overwrite.",
+    "crossGameGarage": "A shared user garage/workshop makes builds portable across compatible titles and divisions; where direct portability is impossible, provide a conversion/derivative workflow rather than silently discarding changes.",
+    "transparentRules": "Publish class, compatibility, safety and scoring rules before registration; disclose performance-affecting parts and parameters."
+  },
+  "competitionCustomizationPromise": "User customization is intended to travel with the player across the entire competition network. Any saved build can be entered into any competition; open-custom formats preserve the full build, while regulated formats use transparent classes or non-destructive compliant variants."
 }
