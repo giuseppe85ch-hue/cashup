@@ -64,6 +64,39 @@ CASHUP may learn from broad genres, real-world disciplines and publicly observab
 
 Advertising, sponsorships, affiliate offers, optional cosmetics, expansions and B2B partnerships are hypotheses only. This catalogue does not activate providers, tracking, paid services, campaigns, contracts, budgets, payments or cash prizes. Partner-funded rewards, if ever introduced, require partner funding, legal review, anti-fraud and explicit operational approval. No pay-to-win advantages in skill-based competitions.
 
+## Universal competition system
+
+All eligible titles can connect to the shared **CASHUP Competition Network** specification in `games/competition-network-policy.json`. The intent is that players can participate in many event types and social configurations across the Machines & Mobility divisions, not be confined to one discipline or one mode.
+
+### Ways to participate
+
+Solo, duo, squad, full team, club/guild, open community, regional/national representation, cooperative crew, relay, asynchronous challenge, live synchronous match, creator-hosted event and spectator/supporter roles. One player profile should carry a shared participation history while keeping skill ratings separate by game, discipline, format and team.
+
+Players may enroll in multiple events. They can participate in concurrent live events only where schedules, capacity and fair-play rules allow; a player cannot occupy conflicting live sessions or use multiple accounts to multiply entries.
+
+### Competition formats
+
+Quick challenges; daily, weekly, monthly and seasonal events; time trials; score attacks; head-to-head; knockout brackets; round robins; league tables; grand prix; endurance; relays; team-v-team; cooperative objectives; club-v-club; regional/national events; multi-stage tours; playoffs and finals; community festivals; creator cups; sponsor cups; cross-discipline combined events; record attempts and judged skill trials.
+
+### Shared competition layers
+
+1. Events inside an individual game.
+2. Ranked ladders for a specific game.
+3. Cross-game club and community events.
+4. Championships within a vehicle/machine division.
+5. Cross-division festivals and combined events.
+6. Global seasonal finals.
+
+### Fairness, inclusion and trust
+
+Use discipline-specific ratings, skill/experience matchmaking, equipment or vehicle classes, party size, region/latency and fair platform/input pools. Cross-platform competition is a goal only where performance and input fairness can be maintained. Support accessible controls and suitable alternative event formats. Publish rules, scoring, tie-breakers, schedules and eligibility before registration. Validate ranked results server-side where possible, maintain appeals and audit trails, and keep practice/unverified results out of ranked standings. No pay-to-win advantages.
+
+Cash prizes, redeemable rewards, paid entry, sponsors, providers, matchmaking and live event operations are not activated by this specification. Any prize or paid competition requires separate legal, funding, age/region, tax, anti-fraud, payout and operational approval.
+
+### Current implementation truth
+
+This is a product/architecture specification, not a live tournament service. Event registration, matchmaking, clubs, live brackets, result validation, spectator services and cross-game rankings still require implementation, security review, load tests and release approval.
+
 ## Current implementation truth
 
 - 16 divisions and 253 concepts are indexed in `games/machines-mobility-catalog.json`.
