@@ -211,6 +211,8 @@ jobs:
         run: npm run test:luxury
       - name: Test CASHUP AI and Agents Studio
         run: npm run test:ai-agents
+      - name: Test division-level free paid advertising affiliate and partner mapping
+        run: npm run test:division-monetization-map
       - name: Test central CASHUP ecosystem readiness dashboard
         run: npm run test:ecosystem-readiness
       - name: Test CASHUP financial core contract
