@@ -597,3 +597,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Registered in `ecosystem/modules.json` and linked from the ecosystem hub.
 - Documentation: `docs/CASHUP-MONETIZATION-CONTROL-CENTER.md`; validation: `npm run test:monetization-control-center`, added to cross-platform CI.
 - Local prototype only: no cloud sync, billing, ad serving, affiliate tracking, partner API, payment, contract, spend or production deployment.
+
+
+## CASHUP Revenue & Settlement Reconciliation
+- Added `ecosystem/revenue-settlement-reconciliation.html`, a read-only consolidated view of affiliate, publisher and sponsored-campaign local registers.
+- Separates declared publisher amounts, affiliate commission statuses, and campaign budgets/spend; currencies are never combined.
+- Reads existing same-origin localStorage records without changing them; supports a JSON snapshot export.
+- Registered in `ecosystem/modules.json`, linked from the ecosystem hub and checked by `npm run test:revenue-reconciliation` in cross-platform CI.
+- Not bank/accounting reconciliation: no proof of receipt, payout, ad delivery, invoicing, tax or FX. No provider, payment, campaign or tracking integration is active.
