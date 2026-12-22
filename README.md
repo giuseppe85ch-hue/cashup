@@ -692,3 +692,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Registro: `ecosystem/android-oem-store-distribution-partner-expansion-2026-12-22.json`.
 - Aggiunti Samsung Galaxy Store (80% net sales e 85% subscription, secondo condizioni pubblicate), Huawei AppGallery (commissioni per categoria e condizioni territoriali) e Xiaomi GetApps (accordo pubblicato 70% transazioni generali / 80% subscription, da riconfermare per regione).
 - Sono canali di distribuzione e monetizzazione, non sponsor né anticipi. Nessun account, invio, SDK, pubblicazione o spesa attivati.
+
+
+## Nuova espansione partner gaming, pagamenti e commerce (22/12/2026)
+- Dossier: `docs/CASHUP-GAMING-PAYMENTS-COMMERCE-PARTNER-EXPANSION-2026-12-22.md`.
+- Registro JSON: `ecosystem/gaming-payments-commerce-partner-expansion-2026-12-22.json`.
+- Dieci prospect distinti: GameDistribution/Azerion, xMoney, Razer, Next Level Racing, GPBox, Whop Partners, PayDo, Verifo, Swapin e Unigox.
+- Separati distribuzione giochi HTML5, affiliate hardware gaming/motorsport e referral merchant/pagamenti; incluse condizioni pubbliche, requisiti, rischi e priorità.
+- Ricerca soltanto: 0 contatti, 0 candidature, 0 proposte, 0 contratti, 0 incassi e €0 di nuova spesa autorizzata. Nessun SDK o servizio è stato integrato.
