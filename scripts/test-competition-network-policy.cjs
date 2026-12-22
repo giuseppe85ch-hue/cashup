@@ -1,0 +1,22 @@
+const fs=require("node:fs");
+const path=require("node:path");
+const spec=JSON.parse(fs.readFileSync(path.join(__dirname,"../games/competition-network-policy.json"),"utf8"));
+const fail=[];
+const requiredModes=["solo","duo","squad","team","club-or-guild","open-community","cooperative-crew","asynchronous-challenge","live-synchronous-match","spectator-and-supporter"];
+for(const x of requiredModes)if(!spec.participationModes.includes(x))fail.push("missing participation mode: "+x);
+if(spec.schemaVersion!==1)fail.push("schema version");
+if(spec.systemId!=="cashup-competition-network")fail.push("system id");
+if(spec.status!=="approved-product-specification")fail.push("approval status");
+if(spec.implementationStatus!=="specification-only-no-live-tournaments-or-matchmaking-activated")fail.push("must not claim live implementation");
+if(!spec.membershipAndParticipation.multiEventEnrollment)fail.push("multi-event enrollment");
+if(!spec.membershipAndParticipation.crossPlatform)fail.push("cross-platform design");
+if(!spec.rankingModel.noPayToWin)fail.push("no pay-to-win");
+if(!spec.rankingModel.separateRatings.includes("per-discipline"))fail.push("separate discipline ratings");
+if(!spec.fairnessAndTrust.some(x=>x.includes("Server-authoritative")))fail.push("server validation");
+if(!spec.fairnessAndTrust.some(x=>x.includes("appeals")))fail.push("appeals");
+if(!spec.commercialGuardrails.activation.includes("does not activate"))fail.push("activation guard");
+if(spec.eventFormats.length<20)fail.push("event format coverage");
+if(spec.competitionLayers.length<5)fail.push("competition layers");
+if(spec.releaseGates.length<8)fail.push("release gates");
+if(fail.length){console.error(fail.join("\n"));process.exit(1);}
+console.log(JSON.stringify({participationModes:spec.participationModes.length,eventFormats:spec.eventFormats.length,competitionLayers:spec.competitionLayers.length,multiEventEnrollment:true,crossPlatformDesign:true,noPayToWin:true,liveFeaturesNotActivated:true,result:"PASS"},null,2));
