@@ -663,3 +663,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Obiettivo: negoziare sponsorship prepagate, minimi garantiti contrattuali, commissioni validate, revenue share ricorrenti e accordi ibridi di alto valore; nessun ricavo è garantito senza contratto e incasso.
 - Integra i registri esistenti di 12 prospect sponsor, 14 programmi affiliate e gli strumenti commerciali già presenti; non duplica i desk esistenti.
 - Nessun contatto, candidatura, proposta, contratto, spesa, tracking, campagna o pagamento è stato attivato. Nuova spesa autorizzata: 0 EUR.
+
+
+## Partner Acquisition Execution Pack (22/12/2026)
+- Procedura per qualificare prospect, negoziare fee anticipate/minimi garantiti/commissioni ricorrenti e controllare i rischi: `docs/CASHUP-PARTNER-ACQUISITION-EXECUTION-PACK-2026-12-22.md`.
+- Scorecard da 100 punti, hard-stop, stati pipeline, approvazioni del fondatore e limiti di spesa: `ecosystem/partner-acquisition-execution-controls-2026-12-22.json`.
+- Include modelli di primo contatto in italiano e inglese e domande di negoziazione; sono bozze interne, non inviate.
+- Nessun contatto, candidatura, proposta, contratto, campagna o pagamento è stato avviato; spesa nuova e ricorrente autorizzata: 0 EUR.
