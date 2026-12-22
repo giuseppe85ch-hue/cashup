@@ -49,6 +49,8 @@ jobs:
         run: npm run test:electric-motors
       - name: Validate universal customization, calibration and test policy
         run: npm run test:universal-customization
+      - name: Validate flexible free, paid, advertising and affiliate monetization policy
+        run: npm run test:flexible-monetization
       - name: Test ten-million game variant catalogue (not full-game count)
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
