@@ -1907,7 +1907,10 @@
     "CASHUP SMART HOME",
     "CASHUP GAMING GEAR",
     "CASHUP REPAIR LAB",
-    "CASHUP ROBOTICS"
+    "CASHUP ROBOTICS",
+    "CASHUP ELECTRIC DRIVES",
+    "CASHUP POWERTRAIN",
+    "CASHUP BATTERY & CHARGING"
   ],
   "competitionNetwork": {
     "participation": "Connect eligible titles to the shared CASHUP Competition Network: solo, pairs, teams, clubs, asynchronous/live events and cross-discipline events.",
@@ -1923,9 +1926,15 @@
       "component identification tournaments",
       "refurbishment and circular-economy challenges",
       "team engineering projects",
-      "global seasonal finals"
+      "global seasonal finals",
+      "electric-motor-control tuning leagues",
+      "inverter and power-electronics design challenges",
+      "battery thermal-management simulation cups",
+      "EV charging-network reliability tournaments",
+      "industrial-drive efficiency competitions",
+      "cross-sector electric propulsion engineering finals"
     ],
-    "fairness": "Use identical or class-balanced virtual equipment, reproducible test workloads, transparent scoring, anti-cheat and accessibility rules."
+    "fairness": "Use identical or class-balanced virtual equipment, reproducible test workloads, transparent scoring, anti-cheat and accessibility rules. Electric drive events use class-balanced virtual motors, voltage/power bands, battery capacity, inverter and control constraints; real-world hazardous procedures are excluded pending qualified safety review."
   },
   "policy": {
     "development": "Internal CASHUP development and original intellectual property; no external game studios or paid development contracts.",
