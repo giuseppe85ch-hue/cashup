@@ -552,3 +552,9 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Historical approved motorsport roadmap preserved: CASHUP MOTOR, MOTOR CLASSIC, RALLY, 4X4, ELECTRIC, DAKAR and NASCAR. Current catalogue adds 24 motorsport concepts, including NASCAR-style stock-car ovals, superspeedways, short tracks, road courses, truck/development-style series, qualifying, pit crews and team ownership; CASHUP ELECTRIC EV racing/engineering; and CASHUP DAKAR rally-raid concepts for cars, bikes, quads, trucks and UTVs.
 - Dedicated electronics and technology concept index: `games/electronics-technology-catalog.json`, 16 areas and 64 concepts covering consumer devices, computers, smartphones, components, audio/video, gaming hardware, smart home/IoT, wearables, repair/refurbishment, circuits, robotics, networking, power electronics, drones/sensors and digital manufacturing.
 - These are approved product directions and concept backlogs, not finished games or hardware. Official NASCAR branding/assets require rights clearance; no external development spend or licensing has been authorized.
+
+
+### CASHUP Electric Motors & Powertrain World
+- Added a permanent cross-sector index of **24 application domains and 120 original concept directions**: passenger/commercial EVs, electric motorsport, motorcycles, micromobility, off-road, marine, rail, aviation, rotorcraft, drones, agriculture, construction, mining, industrial drives, robotics, warehousing, appliances, building systems, tools, underwater, space, charging/batteries and motor circularity.
+- Catalogue: `games/electric-motors-mobility-catalog.json`; validation: `npm run test:electric-motors`. Integrated coverage in the universal Competition Network and Machines & Mobility documentation.
+- All entries remain unimplemented concept backlog, not playable games or physical products. No provider, external developer, paid licence, sponsor, inventory or contract has been activated.
