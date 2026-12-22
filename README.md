@@ -700,3 +700,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Dieci prospect distinti: GameDistribution/Azerion, xMoney, Razer, Next Level Racing, GPBox, Whop Partners, PayDo, Verifo, Swapin e Unigox.
 - Separati distribuzione giochi HTML5, affiliate hardware gaming/motorsport e referral merchant/pagamenti; incluse condizioni pubbliche, requisiti, rischi e priorità.
 - Ricerca soltanto: 0 contatti, 0 candidature, 0 proposte, 0 contratti, 0 incassi e €0 di nuova spesa autorizzata. Nessun SDK o servizio è stato integrato.
+
+
+## Nuova espansione partner giochi, AI SaaS e cybersecurity (22/12/2026)
+- Dossier: `docs/CASHUP-GAME-AI-CYBERSECURITY-PARTNER-EXPANSION-2026-12-22.md`.
+- Registro: `ecosystem/game-ai-cybersecurity-partner-expansion-2026-12-22.json`.
+- 13 prospect nuovi: Tencent WeGame, Entity Games, CyberHoot, Serviceform, Check Point, Pro CISO, Fonio, Wiply, HoloLogix AI, Spiky, The Security Company, UESE e DSecured.
+- Separati canali di distribuzione giochi, referral/reseller AI SaaS e cybersecurity; annotati requisiti, commissioni pubbliche, limiti e priorità. Duplicati già presenti (Nebius, Fortra, UpCloud, Epic Games Store) esclusi.
+- Ricerca soltanto: 0 contatti, 0 candidature, 0 proposte, 0 contratti, 0 incassi e €0 di nuova spesa autorizzata. Nessun account o SDK attivato.
