@@ -19,38 +19,21 @@ async function saveProgress(detail, userId) {
   const gameId = String(detail.key || "");
   if (!/^(reflex|memory|math|quiz|words|sequence|guess|rps|tic|colors|path-memory|secret-word|target-sum|higher-lower|number-race)$/.test(gameId) || !userId) return;
 
-  const best = Math.max(0, Math.floor(Number(detail.best ?? detail.score) || 0));
-  const score = Math.max(0, Math.floor(Number(detail.score) || 0));
-  const plays = Math.max(1, Math.floor(Number(detail.plays) || 1));
+  const boundedInteger = (value, maximum) => Math.min(maximum, Math.max(0, Math.floor(Number(value) || 0)));
+  const score = boundedInteger(detail.score, 1000000000000);
+  const best = Math.max(score, boundedInteger(detail.best, 1000000000000));
+  const plays = Math.max(1, boundedInteger(detail.plays, 1000000000));
   const gameKey = "cashup-" + gameId;
 
-  // Read/merge/upsert preserves observed values but is not atomic across devices.
-  const { data: existing, error: readError } = await supabase
-    .from("player_game_progress")
-    .select("progress, score")
-    .eq("user_id", userId)
-    .eq("game_id", gameKey)
-    .eq("save_slot", 1)
-    .maybeSingle();
-
-  if (readError) throw readError;
-
-  const oldProgress = existing?.progress && typeof existing.progress === "object"
-    ? existing.progress
-    : {};
-  const mergedBest = Math.max(best, Math.floor(Number(oldProgress.best_score) || 0), Math.floor(Number(existing?.score) || 0));
-  const mergedPlays = Math.max(plays, Math.floor(Number(oldProgress.total_plays) || 0));
-
-  const { error } = await supabase.from("player_game_progress").upsert({
-    user_id: userId,
-    game_id: gameKey,
-    save_slot: 1,
-    progress: { ...oldProgress, best_score: mergedBest, total_plays: mergedPlays, last_score: score },
-    level: 1,
-    score: mergedBest,
-    play_time_seconds: 0,
-    updated_at: new Date().toISOString()
-  }, { onConflict: "user_id,game_id,save_slot" });
+  // PostgreSQL merges values atomically and derives ownership from auth.uid().
+  // The expected owner is only a session guard; the database verifies it.
+  const { error } = await supabase.rpc("cashup_save_game_progress", {
+    p_expected_user_id: userId,
+    p_game_id: gameKey,
+    p_best_score: best,
+    p_score: score,
+    p_total_plays: plays
+  });
 
   if (error) throw error;
 }
