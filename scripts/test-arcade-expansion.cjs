@@ -22,6 +22,7 @@ assert.match(source, /available\.splice\(Math\.floor\(Math\.random\(\)\s*\*\s*av
 assert.match(source, /if\(token===pathToken\)b\.classList\.remove\("matched"\)/, "path-memory flash cleanup must not modify a newer round");
 assert.match(source, /const completedToken=token;setTimeout\(\(\)=>\{if\(completedToken===pathToken\)showPath\(\);\},500\)/, "path-memory delayed next level must be cancelled by restart or newer round");
 assert.match(source, /sumResolving=false/, "sum challenge must track the round-transition lock");
+assert.match(source, /const completedToken=sumToken;setTimeout\(\(\)=>\{if\(sumActive&&completedToken===sumToken\)nextSum\(\);\},350\)/, "sum challenge must cancel stale round transitions after restart");
 assert.match(source, /if\(!sumActive\|\|sumResolving\|\|btn\.disabled\)return/, "sum challenge must ignore extra selections while resolving a round");
 assert.match(source, /querySelectorAll\("button"\)\.forEach\(x=>x\.disabled=true\)/, "sum challenge must disable remaining cells after two selections");
 assert.match(source, /function submitRace\(\)\{if\(!raceActive\)return;if\(Date\.now\(\)>=raceDeadline\)\{finishRace\(\);return;\}/, "number race must reject answers submitted after its deadline");
