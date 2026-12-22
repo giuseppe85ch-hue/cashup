@@ -45,6 +45,8 @@ jobs:
         run: npm run test:competition-network
       - name: Validate CASHUP Electronics & Technology concept catalogue
         run: npm run test:electronics-technology
+      - name: Validate cross-sector electric motors and powertrain catalogue
+        run: npm run test:electric-motors
       - name: Test ten-million game variant catalogue (not full-game count)
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
