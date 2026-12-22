@@ -101,7 +101,8 @@
     "test:electronics-technology": "node scripts/test-electronics-technology-catalog.cjs",
     "test:electric-motors": "node scripts/test-electric-motors-mobility-catalog.cjs",
     "test:universal-customization": "node scripts/test-universal-customization-policy.cjs",
-    "test:flexible-monetization": "node scripts/test-flexible-monetization-policy.cjs"
+    "test:flexible-monetization": "node scripts/test-flexible-monetization-policy.cjs",
+    "test:division-monetization-map": "node scripts/test-division-monetization-map.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
