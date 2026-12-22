@@ -107,7 +107,8 @@
     "test:revenue-reconciliation": "node scripts/test-revenue-settlement-reconciliation.cjs",
     "test:pricing-unit-economics": "node scripts/test-pricing-unit-economics.cjs",
     "test:financial-commerce-reconciliation": "node scripts/test-financial-commerce-reconciliation.cjs",
-    "test:capital-protection-policy": "node scripts/test-capital-protection-policy.cjs"
+    "test:capital-protection-policy": "node scripts/test-capital-protection-policy.cjs",
+    "test:cost-funding-matrix": "node scripts/test-cost-funding-matrix.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
