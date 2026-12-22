@@ -347,5 +347,40 @@
     "Automated regression and real-device QA",
     "Explicit release approval"
   ],
-  "monetization": "Optional cosmetic themes, creator marketplaces, licensed content and premium design tools may be evaluated later. No marketplace, fee, payment, provider, partner, contract or paid integration is activated by this specification."
+  "monetization": "Optional cosmetic themes, creator marketplaces, licensed content and premium design tools may be evaluated later. No marketplace, fee, payment, provider, partner, contract or paid integration is activated by this specification.",
+  "competitionUsePolicy": {
+    "principle": "User-created and user-modified builds are intended to be usable across the CASHUP competition network, not trapped in the game or workshop where they were created.",
+    "universalEntry": "A player may register any saved build for any competition. If the event supports an unrestricted/open-custom class, the original build can compete without being forced into a standard configuration.",
+    "eventClassOptions": [
+      {
+        "id": "open-custom-unrestricted",
+        "name": "Open Custom / Unrestricted",
+        "rule": "Broadest permitted creative freedom; all declared modifications and parameters are visible, with safety, simulation integrity, anti-cheat and rights checks."
+      },
+      {
+        "id": "custom-performance-classes",
+        "name": "Custom Performance Classes",
+        "rule": "User modifications remain enabled; entrants are grouped by published performance, power, weight, energy, capability or equivalent class limits."
+      },
+      {
+        "id": "homologated-or-spec",
+        "name": "Homologated / Spec Classes",
+        "rule": "The user may submit any build, but the event applies its published technical rules. The player can create a separate compliant variant without losing or overwriting the original."
+      },
+      {
+        "id": "cross-discipline-adapted",
+        "name": "Cross-Discipline Adapted Classes",
+        "rule": "Compatible builds may be adapted for another game, vehicle family or discipline using a saved derivative; original build and full change history remain intact."
+      }
+    ],
+    "buildPortability": [
+      "One user-owned garage/workshop library across compatible CASHUP games and divisions.",
+      "Export/import and cross-title use where component schemas and simulation models are compatible.",
+      "Automatic compatibility report and suggested conversion for different vehicle or device families.",
+      "Never silently overwrite, strip or reset user changes; create a derived copy when an event needs a compliant setup.",
+      "Allow entry into all events; where the exact build cannot meet a class, offer an open class or a clearly explained conversion path."
+    ],
+    "fairness": "No pay-to-win. Open classes disclose all performance-affecting modifications; classed events compare like with like using published rules. Event rules may classify a build but must not erase the user's creation or block it from the whole competition network.",
+    "safety": "Unrestricted means freedom inside the simulation and within applicable law, not exemption from real-world safety, licensing or event regulations."
+  }
 }
