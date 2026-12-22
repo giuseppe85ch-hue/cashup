@@ -63,7 +63,7 @@ async function flushPending(userId) {
       const detail = pendingEvents[0];
       try {
         await saveProgress(detail, userId);
-        pendingEvents.shift();
+        if (pendingEvents[0] === detail) pendingEvents.shift();
         if (currentUserId === userId) setStatus("Progressi sincronizzati con il tuo account CASHUP.");
       } catch {
         // Keep the failed event queued; a later game event or auth refresh retries it.
