@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "systemId": "cashup-competition-network",
+  "title": "CASHUP Competition Network",
+  "status": "approved-product-specification",
+  "implementationStatus": "specification-only-no-live-tournaments-or-matchmaking-activated",
+  "principle": "Players can join many kinds of competitions, individually or together, across supported games and disciplines, with participation modes appropriate to each event.",
+  "participationModes": [
+    "solo",
+    "duo",
+    "squad",
+    "team",
+    "club-or-guild",
+    "open-community",
+    "national-or-regional-representative",
+    "cross-discipline-multisport",
+    "cooperative-crew",
+    "asynchronous-challenge",
+    "live-synchronous-match",
+    "relay",
+    "creator-hosted-event",
+    "spectator-and-supporter"
+  ],
+  "eventFormats": [
+    "quick-challenge",
+    "daily-weekly-monthly-seasonal",
+    "time-trial",
+    "score-attack",
+    "head-to-head",
+    "bracket-elimination",
+    "round-robin",
+    "league-table",
+    "grand-prix-series",
+    "endurance",
+    "relay",
+    "team-versus-team",
+    "cooperative-objective",
+    "club-versus-club",
+    "nation-versus-nation",
+    "multi-stage-tour",
+    "championship-finals",
+    "qualification-and-playoffs",
+    "community-festival",
+    "creator-cup",
+    "manufacturer-or-sponsor-cup",
+    "cross-discipline-combined-event",
+    "record-attempt",
+    "judged-skill-trial",
+    "special-event"
+  ],
+  "competitionLayers": [
+    "in-game-events",
+    "game-specific-ranked-ladders",
+    "cross-game-club-events",
+    "division-championships",
+    "cross-division-festivals",
+    "global-season-finals"
+  ],
+  "membershipAndParticipation": {
+    "multiEventEnrollment": true,
+    "concurrentParticipation": "A player may register for multiple events; simultaneous live sessions are subject to schedule conflicts, event capacity and fair-play rules.",
+    "teamAndSolo": "Solo and team participation may coexist when an event's rules permit; team rosters and results are snapshotted at the event's defined lock time.",
+    "crossGameIdentity": "One CASHUP profile and player identity across eligible games, with separate discipline ratings and a shared participation history.",
+    "crossPlatform": "Cross-platform play is a design goal where input, performance, anti-cheat and competitive fairness can be maintained; otherwise use fair platform/input pools.",
+    "accessibility": "Alternative controls, adjustable interfaces, assistive settings and non-time-critical event formats where appropriate; accommodations must not create unfair hidden advantages.",
+    "spectators": "Spectator, replay, team support and community-host roles where supported."
+  },
+  "rankingModel": {
+    "separateRatings": [
+      "per-game",
+      "per-discipline",
+      "per-event-format",
+      "team",
+      "club"
+    ],
+    "globalProfile": "A unified profile summarizes participation and achievements without collapsing unlike disciplines into one skill score.",
+    "matchmaking": "Prefer skill, experience, vehicle/equipment class, platform/input fairness, region/latency and party size.",
+    "noPayToWin": true,
+    "ratingIntegrity": "Only validated results enter ranked standings; practice, sandbox and unverified sessions remain separate."
+  },
+  "fairnessAndTrust": [
+    "Published rules, eligibility, scoring, tie-breakers, schedule, region and prize terms before enrollment.",
+    "Server-authoritative validation for ranked results wherever technically possible.",
+    "Replay, telemetry or evidence review proportionate to the event and privacy requirements.",
+    "Anti-cheat, collusion, account-sharing, smurfing and exploit controls with human appeals.",
+    "No paid performance advantages in skill-based competitions.",
+    "No cash prizes or redeemable rewards until funding, legal review, age/region eligibility, tax handling, anti-fraud and payout operations are approved.",
+    "Clear cancellation, disconnection, latency, pause, substitution and dispute rules."
+  ],
+  "lifecycle": [
+    "draft",
+    "published",
+    "registration-open",
+    "roster-lock",
+    "check-in",
+    "live-or-challenge-window",
+    "results-pending-validation",
+    "finalized",
+    "appeal-window",
+    "archived"
+  ],
+  "releaseGates": [
+    "Competition service API and event state machine",
+    "Identity, consent, age and regional eligibility",
+    "Reliable result ingestion and idempotency",
+    "Anti-cheat and moderation workflows",
+    "Schedule, time-zone and notification handling",
+    "Team, club and invitation permissions",
+    "Accessibility and localization",
+    "Load, abuse, privacy and security tests",
+    "Operations dashboard, appeals and audit trail",
+    "Explicit launch approval"
+  ],
+  "commercialGuardrails": {
+    "monetization": "Optional cosmetics, ads outside active competitive play, and sponsor-funded events may be considered after user-protection and commercial review.",
+    "prohibited": "No pay-to-win, paid entry or cash-prize operation without separate legal, financial, anti-fraud and operational approval.",
+    "activation": "This specification does not activate matchmaking, live events, prize pools, payment flows, sponsors, providers or tracking."
+  }
+}
