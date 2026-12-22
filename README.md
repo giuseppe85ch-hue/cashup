@@ -536,3 +536,9 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Playbook tecnico: `docs/CASHUP-ANTI-FRAUD-REWARD-PROTECTION-2026-12-22.md`.
 - Test: `npm run test:anti-fraud-reward-protection`.
 - Non collegato a backend, sensori, Play Integrity, wallet o pagamenti. Nessun blocco account o payout automatico; premi sospesi finché non passano test fisici, verifiche server-side e funding/ledger gate.
+
+### CASHUP Competition Network
+- Shared cross-game competition specification: `games/competition-network-policy.json`.
+- Supports solo, duo, squads, teams, clubs, open communities, cooperative crews, relays, asynchronous challenges, live matches, creator events and spectators; players may enroll in multiple events subject to schedule and fairness rules.
+- Defines event formats, competition layers, separate skill ratings, cross-platform fairness conditions, accessibility, anti-cheat, appeals and no-pay-to-win safeguards.
+- This is a specification only: live matchmaking, tournament operations, prizes, sponsors and payments are not activated. Validate with `npm run test:competition-network`.
