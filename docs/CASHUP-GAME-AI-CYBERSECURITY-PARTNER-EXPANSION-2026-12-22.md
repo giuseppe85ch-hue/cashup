@@ -37,7 +37,7 @@ Fonti: https://cyberhoot.com/solutions/for-partners/ ; https://www.checkpoint.co
 - Distribuzione giochi: nessuna cessione IP, esclusiva ampia o accesso ai dati utenti senza consenso e contratto specifico.
 
 ## Stato
-- 12 prospect nuovi documentati.
+- 13 prospect nuovi documentati.
 - Contatti 0; candidature 0; proposte 0; contratti 0; incassi €0; spesa autorizzata €0.
 - Ricerca e documentazione soltanto. Nessun servizio, SDK, account o integrazione è stato attivato.
 - Lo scope dell'ecosistema CASHUP resta invariato.
