@@ -103,7 +103,8 @@
     "test:universal-customization": "node scripts/test-universal-customization-policy.cjs",
     "test:flexible-monetization": "node scripts/test-flexible-monetization-policy.cjs",
     "test:division-monetization-map": "node scripts/test-division-monetization-map.cjs",
-    "test:monetization-control-center": "node scripts/test-monetization-control-center.cjs"
+    "test:monetization-control-center": "node scripts/test-monetization-control-center.cjs",
+    "test:revenue-reconciliation": "node scripts/test-revenue-settlement-reconciliation.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
