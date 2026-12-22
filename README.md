@@ -630,3 +630,13 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - The local affiliate, publisher and sponsored-campaign registers remain declarations, not proof of receipt or delivery. Currency totals remain separate.
 - Validate the contract with `npm run test:financial-commerce-reconciliation`. This is a repository/static contract test, not a PostgreSQL integration test.
 - No production migration, provider, credentials, payments, refunds, payouts, bank connection, merge or deployment was activated.
+
+
+## CASHUP Capital Protection & Self-Funding
+- Added `governance/capital-protection-policy.json` and `docs/CASHUP-CAPITAL-PROTECTION-SELF-FUNDING-PLAN.md`.
+- Default authorization ceiling for new and recurring project spend is €0 until a specific expense and limit are explicitly approved; this does not imply existing services are free.
+- No project debt, personal guarantees, unapproved recurring commitments, paid acquisition before measured unit economics, or cash rewards without verified funding.
+- Every product must pass cost, buyer-demand, contribution-margin, security/compliance and founder-release gates before production.
+- Tracks €100, €500, €1,000, €2,500 and €5,000 cumulative verified-cash milestones; these are not forecasts or guarantees.
+- Regression check: `npm run test:capital-protection-policy`, added to cross-platform CI.
+- Policy/test/docs are branch-only. No production, billing, provider, payment, contract, spend or deployment changes were made.
