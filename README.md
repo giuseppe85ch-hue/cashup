@@ -565,3 +565,9 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Users can personalize vehicles, machines, electronics, homes/spaces, products, avatars, media, workflows and creations; save and share builds under their own permissions.
 - Policy and sector profiles: `games/universal-customization-calibration-policy.json`. Integrated by reference into Machines & Mobility, Electronics & Technology, Electric Motors & Powertrain and Competition Network.
 - Creative sandbox freedom is separated from ranked fairness; no pay-to-win. Real-world hazardous changes require qualified professionals, safety review and local compliance. Specification only; no universal live configurator has been launched.
+
+
+### User builds in every competition
+- Any saved user configuration can be submitted to any CASHUP competition. Every compatible format should offer an Open Custom / Unrestricted class; performance or regulated classes use transparent published rules.
+- If a class requires a compliant setup, CASHUP creates a separate derived version and preserves the original build and history. Cross-game portability uses compatibility checks and conversion rather than silently deleting modifications.
+- This preserves broad creative freedom while keeping fair classes, anti-cheat, simulation safety and real-world legal/event regulations intact.
