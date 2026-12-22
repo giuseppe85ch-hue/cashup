@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "policyId": "cashup-flexible-free-paid-advertising-affiliate-monetization",
+  "title": "CASHUP Flexible Access & Monetization Policy",
+  "status": "founder-approved-product-specification",
+  "approvedByFounder": true,
+  "implementationStatus": "cross-ecosystem-commercial-policy-specification-not-a-live-billing-or-advertising-system",
+  "principle": "CASHUP combines free access, optional paid products and services, advertising-supported access, affiliate commerce and partner-funded commercial services. Each feature receives the model that best fits its value, audience, costs, trust and applicable law.",
+  "accessModels": [
+    {
+      "id": "free",
+      "name": "Free",
+      "purpose": "Core access and useful baseline experiences that let users join, participate and discover the ecosystem without payment.",
+      "rules": [
+        "Clearly state what is included.",
+        "Do not make payment a condition for basic account access or ordinary community participation.",
+        "Protect a meaningful free experience."
+      ]
+    },
+    {
+      "id": "paid",
+      "name": "Paid",
+      "purpose": "Optional premium features, products, content, services or convenience with clear additional value.",
+      "formats": [
+        "one-time purchase",
+        "subscription",
+        "membership tier",
+        "premium content or game pack",
+        "creator tools and advanced customization",
+        "business tools, listings and professional services"
+      ],
+      "rules": [
+        "Show price, currency, renewal, duration, cancellation and refund terms before purchase.",
+        "No hidden recurring charges.",
+        "No pay-to-win advantages in ranked competition.",
+        "Localize price and tax presentation as required."
+      ]
+    },
+    {
+      "id": "advertising-supported",
+      "name": "Advertising-supported",
+      "purpose": "Users can access selected free experiences supported by advertising.",
+      "formats": [
+        "standard display/native placements",
+        "video advertising",
+        "rewarded advertising",
+        "sponsored missions and events",
+        "clearly labelled featured placements"
+      ],
+      "rules": [
+        "Label ads and sponsored content clearly.",
+        "Rewarded ads are voluntary and disclose the exact reward before viewing.",
+        "Do not make deceptive clicks or forced engagement.",
+        "Apply consent, privacy, age and regional ad restrictions.",
+        "Do not use sensitive profiling or expose children's data for ad targeting."
+      ]
+    },
+    {
+      "id": "affiliate",
+      "name": "Affiliate and referral commerce",
+      "purpose": "Earn commission when users voluntarily discover or buy third-party goods or services through disclosed partner links.",
+      "formats": [
+        "product and service referrals",
+        "travel, food, home, electronics and mobility referrals",
+        "software and digital service referrals",
+        "comparison and curated deal pages"
+      ],
+      "rules": [
+        "Disclose affiliate relationships near the recommendation or link.",
+        "Never fabricate discounts, stock, ratings or commissions.",
+        "Merchant remains responsible for sale, fulfilment, shipping, returns and customer service unless a separate approved arrangement says otherwise.",
+        "Track only with lawful consent and data minimization."
+      ]
+    },
+    {
+      "id": "partner-funded",
+      "name": "Partner-funded and B2B",
+      "purpose": "Businesses fund offers, cashback, campaigns, placements, lead generation and sponsored experiences.",
+      "formats": [
+        "partner-funded cashback and rewards",
+        "sponsored missions and challenges",
+        "business listings and premium visibility",
+        "campaigns and promotional events",
+        "merchant and creator services",
+        "licensing and commercial partnerships"
+      ],
+      "rules": [
+        "Cashback/rewards must be funded by the partner or a specifically approved source, never silently by CASHUP.",
+        "Written terms, attribution rules, budgets, settlement and dispute handling required.",
+        "No campaign, sponsor or partner is active until approved and contracted."
+      ]
+    }
+  ],
+  "hybridRules": [
+    "A product may combine free core access with optional premium upgrades and advertising, where the user can understand the choice.",
+    "Some sections may be free, some paid, some ad-supported and some affiliate-supported; do not force one monetization model across the entire ecosystem.",
+    "Users must see which features are free, paid, ad-supported or commercial/affiliate before they act.",
+    "Paid options should provide genuine extra value, not remove essential safety, privacy, accessibility or fair-play protections.",
+    "No user is promised cash, cashback or redeemable rewards unless funding, legal eligibility, fraud controls and payment operations are verified."
+  ],
+  "competitionRules": {
+    "freeParticipation": "Provide free competition opportunities and free practice wherever the event format permits.",
+    "paidCompetition": "Optional paid entry or premium event access may be considered only after jurisdiction-specific legal review, age controls, transparent terms, fair refunds, fraud controls and explicit operational approval. No gambling or unlawful prize model.",
+    "noPayToWin": true,
+    "paidCosmetics": "Cosmetics, personalization themes and non-competitive creator features may be sold without improving ranked performance.",
+    "sponsoredEvents": "Sponsors may fund events and prizes under disclosed rules; sponsor participation does not buy hidden competitive advantage.",
+    "advertising": "Ads must not interrupt critical gameplay, distort scoring or create unfair competitive advantages. Rewarded ads remain voluntary."
+  },
+  "commercialControls": {
+    "ownerApprovalRequired": true,
+    "noUnapprovedSpendOrCommitments": true,
+    "noAutomaticActivationOfProviders": true,
+    "noCashbackAtCashupExpense": true,
+    "noExternalGameDevelopmentSpendWithoutExplicitApproval": true,
+    "noLiveBillingAdAffiliateOrTrackingUntilReviewed": true
+  },
+  "releaseGates": [
+    "Feature-by-feature free/paid/ad/affiliate/partner classification",
+    "Unit economics, cost and margin review",
+    "Consumer price, renewal, cancellation and refund disclosures",
+    "Privacy, consent, cookie and advertising compliance by jurisdiction",
+    "Age-appropriate design and restrictions for children",
+    "Affiliate and sponsorship disclosure",
+    "Partner funding and settlement verification",
+    "Payment security, tax, accounting and dispute operations",
+    "Anti-fraud and abuse controls",
+    "Accessibility and localization",
+    "Explicit founder approval before activation"
+  ],
+  "monetizationNotActivated": "This policy does not activate payment processing, subscriptions, advertising networks, affiliate tracking, campaigns, partner contracts, cashback, paid entries or any expenditure."
+}
