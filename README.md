@@ -623,6 +623,7 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 
 
 ### Financial & Commerce Reconciliation
+- Read-only workspace: `/ecosystem/financial-commerce-reconciliation.html`; it visualizes the contract and its blocking gaps without querying Supabase.
 - Added a branch-only reconciliation contract across financial orders, payment intents, provider events, internal journals, partner funding, marketplace refunds and seller settlements.
 - It explicitly distinguishes order creation, payment success, posted ledger entries, partner funds received, refunds completed, seller settlement calculations and independently evidenced bank/provider payouts.
 - It records blocking data-linkage gaps: provider events are not yet deterministically linked to payment intents/orders, journals use generic source identifiers, refund provider events are not linked, and no verified bank-statement/payout evidence register exists.
