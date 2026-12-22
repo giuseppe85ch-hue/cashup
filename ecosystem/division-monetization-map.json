@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "policyId": "cashup-division-level-monetization-map",
+  "title": "CASHUP Division-Level Free, Paid, Advertising, Affiliate and Partner Map",
+  "status": "founder-approved-commercial-design",
+  "implementationStatus": "commercial-classification-specification-only-no-live-billing-ad-serving-affiliate-tracking-or-partner-campaigns",
+  "policyRef": "games/flexible-monetization-policy.json",
+  "principles": [
+    "Classify each feature separately; a division may combine several models.",
+    "Keep a useful free core and free discovery or practice wherever practical.",
+    "Charge only for clear additional value, not for safety, privacy, accessibility or fair-play protections.",
+    "Advertising must be labelled, age-appropriate, consent-aware and absent from critical competitive moments.",
+    "Affiliate recommendations must be relevant, disclosed and based on verified offers; merchants handle fulfilment unless separately contracted.",
+    "Partner-funded rewards must be fully funded and contractually defined before they are promised.",
+    "No pay-to-win, hidden renewals, invented audience metrics or guaranteed income.",
+    "No provider, tracking, paid service, contract, campaign or expenditure activates without explicit approval."
+  ],
+  "accessModelDefinitions": {
+    "free": "Core participation, basic discovery, practice, essential account and safety functions.",
+    "paid": "Optional premium features, products, packs, subscriptions, professional tools or convenience.",
+    "advertising": "Clearly labelled display/video/sponsored content; rewarded formats voluntary.",
+    "affiliate": "Disclosed commission-bearing third-party product/service referrals.",
+    "partner": "B2B listings, sponsored campaigns, lead generation, licensing or partner-funded benefits."
+  },
+  "divisions": [
+    {
+      "id": "market",
+      "name": "Market",
+      "free": [
+        "browse public catalogue",
+        "basic search"
+      ],
+      "paid": [
+        "premium seller tools",
+        "advanced analytics"
+      ],
+      "advertising": [
+        "labelled sponsored listings"
+      ],
+      "affiliate": [
+        "product referrals and comparison"
+      ],
+      "partner": [
+        "merchant subscriptions and campaign placements"
+      ],
+      "guardrails": [
+        "seller identity and listing quality checks",
+        "no fake reviews or rankings"
+      ]
+    },
+    {
+      "id": "luxury",
+      "name": "Luxury",
+      "free": [
+        "editorial discovery",
+        "basic brand and product information"
+      ],
+      "paid": [
+        "premium concierge-style digital tools",
+        "exclusive editorial collections"
+      ],
+      "advertising": [
+        "clearly labelled premium brand campaigns"
+      ],
+      "affiliate": [
+        "verified luxury product referrals"
+      ],
+      "partner": [
+        "brand showcases and approved lead programmes"
+      ],
+      "guardrails": [
+        "authenticity and provenance claims require evidence",
+        "no counterfeit goods"
+      ]
+    },
+    {
+      "id": "live",
+      "name": "Live & Events",
+      "free": [
+        "public event discovery",
+        "community participation where available"
+      ],
+      "paid": [
+        "optional creator tickets or premium digital access where lawful"
+      ],
+      "advertising": [
+        "event sponsorship and labelled placements"
+      ],
+      "affiliate": [
+        "ticketing, travel and equipment referrals"
+      ],
+      "partner": [
+        "event production and sponsor packages"
+      ],
+      "guardrails": [
+        "clear cancellation/refund terms",
+        "no paid influence over competition outcomes"
+      ]
+    },
+    {
+      "id": "deals",
+      "name": "Deals & Coupons",
+      "free": [
+        "deal discovery",
+        "basic coupon access"
+      ],
+      "paid": [
+        "optional deal-management tools for businesses"
+      ],
+      "advertising": [
+        "sponsored deal placements"
+      ],
+      "affiliate": [
+        "tracked disclosed merchant referrals"
+      ],
+      "partner": [
+        "merchant-funded discounts and rewards"
+      ],
+      "guardrails": [
+        "verify expiry, stock, price and exclusions",
+        "no fabricated savings"
+      ]
+    },
+    {
+      "id": "seller",
+      "name": "Seller",
+      "free": [
+        "basic seller profile and limited listing tools"
+      ],
+      "paid": [
+        "pro seller workspace",
+        "bulk tools and advanced reporting"
+      ],
+      "advertising": [
+        "promoted listings with clear labels"
+      ],
+      "affiliate": [
+        "optional supplier referrals"
+      ],
+      "partner": [
+        "merchant services and sponsored campaigns"
+      ],
+      "guardrails": [
+        "seller remains responsible for product, fulfilment and legal obligations unless contract says otherwise"
+      ]
+    },
+    {
+      "id": "arcade-games",
+      "name": "Arcade & Games",
+      "free": [
+        "core games and practice",
+        "free events"
+      ],
+      "paid": [
+        "optional game packs, cosmetics and creator tools"
+      ],
+      "advertising": [
+        "non-intrusive ads outside critical play",
+        "voluntary rewarded ads"
+      ],
+      "affiliate": [
+        "disclosed gaming gear/software offers"
+      ],
+      "partner": [
+        "sponsored events and brand challenges"
+      ],
+      "guardrails": [
+        "no pay-to-win",
+        "no ads that distort score, timing or match fairness"
+      ]
+    },
+    {
+      "id": "motor",
+      "name": "Motor & Mobility",
+      "free": [
+        "basic play, practice and community"
+      ],
+      "paid": [
+        "cosmetics, advanced garage tools and optional game packs"
+      ],
+      "advertising": [
+        "labelled automotive campaigns outside ranked sessions"
+      ],
+      "affiliate": [
+        "parts, accessories, training and service referrals"
+      ],
+      "partner": [
+        "manufacturer showcases and sponsored championships"
+      ],
+      "guardrails": [
+        "licensed real-world marks/assets only with rights",
+        "simulation modifications clearly separated from real-world advice"
+      ]
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing & Outdoor",
+      "free": [
+        "basic guides, community and practice experiences"
+      ],
+      "paid": [
+        "advanced planning tools and optional content packs"
+      ],
+      "advertising": [
+        "labelled outdoor equipment campaigns"
+      ],
+      "affiliate": [
+        "rods, reels, tackle, clothing and travel referrals"
+      ],
+      "partner": [
+        "tourism, venues and equipment sponsorship"
+      ],
+      "guardrails": [
+        "local rules, seasons and protected species information must be verified"
+      ]
+    },
+    {
+      "id": "kids",
+      "name": "Kids & Family",
+      "free": [
+        "age-appropriate core experiences",
+        "parental safety controls"
+      ],
+      "paid": [
+        "parent-approved optional family content with clear pricing"
+      ],
+      "advertising": [
+        "disabled or tightly restricted according to age, law and platform rules"
+      ],
+      "affiliate": [
+        "no behavioural affiliate targeting; parent-facing referrals only where lawful"
+      ],
+      "partner": [
+        "carefully reviewed educational and family partnerships"
+      ],
+      "guardrails": [
+        "no manipulative monetization",
+        "no profiling or targeted ads to children",
+        "parental consent and age design"
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "Sports & Performance",
+      "free": [
+        "basic tracking, practice and community challenges"
+      ],
+      "paid": [
+        "advanced analytics, coaching tools and optional content"
+      ],
+      "advertising": [
+        "labelled sports sponsorship outside active performance contexts"
+      ],
+      "affiliate": [
+        "equipment, apparel and training referrals"
+      ],
+      "partner": [
+        "clubs, venues and sponsor-funded events"
+      ],
+      "guardrails": [
+        "no medical claims without evidence",
+        "no paid performance advantage in ranked competition"
+      ]
+    },
+    {
+      "id": "sim",
+      "name": "Simulation",
+      "free": [
+        "basic simulation and practice"
+      ],
+      "paid": [
+        "advanced scenarios, creator packs and professional-grade tools"
+      ],
+      "advertising": [
+        "contextual labelled placements outside simulation-critical moments"
+      ],
+      "affiliate": [
+        "hardware, peripherals, software and training referrals"
+      ],
+      "partner": [
+        "industry simulation showcases and licensing"
+      ],
+      "guardrails": [
+        "clearly label fictional simulation versus real-world operation"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social & Community",
+      "free": [
+        "profiles, basic messaging/community participation subject to safety"
+      ],
+      "paid": [
+        "optional profile cosmetics and community administration tools"
+      ],
+      "advertising": [
+        "labelled contextual placements with privacy controls"
+      ],
+      "affiliate": [
+        "opt-in creator/community recommendations"
+      ],
+      "partner": [
+        "community sponsorship with disclosure"
+      ],
+      "guardrails": [
+        "no selling personal data",
+        "moderation and user safety remain free essential protections"
+      ]
+    },
+    {
+      "id": "creator",
+      "name": "Creator",
+      "free": [
+        "basic creation and publishing tools within fair limits"
+      ],
+      "paid": [
+        "advanced editing, storage tiers and professional tools"
+      ],
+      "advertising": [
+        "creator revenue share only after transparent terms"
+      ],
+      "affiliate": [
+        "creator storefronts and disclosed referrals"
+      ],
+      "partner": [
+        "brand collaborations and licensing"
+      ],
+      "guardrails": [
+        "creator rights, content moderation and payout transparency"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "free": [
+        "free editorial and user content tiers"
+      ],
+      "paid": [
+        "subscriptions, premium collections and downloads where rights allow"
+      ],
+      "advertising": [
+        "clearly labelled display, audio and video ads"
+      ],
+      "affiliate": [
+        "disclosed relevant product/service referrals"
+      ],
+      "partner": [
+        "publisher licensing, syndication and sponsorship"
+      ],
+      "guardrails": [
+        "copyright clearance",
+        "editorial independence and ad labelling"
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel & Local",
+      "free": [
+        "destination discovery and basic planning"
+      ],
+      "paid": [
+        "premium itinerary and business tools"
+      ],
+      "advertising": [
+        "labelled hotel, destination and local placements"
+      ],
+      "affiliate": [
+        "booking, transport, activities and eSIM referrals"
+      ],
+      "partner": [
+        "tourism boards, venues and local business campaigns"
+      ],
+      "guardrails": [
+        "accurate availability and total pricing",
+        "partner booking terms and cancellations disclosed"
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "free": [
+        "discovery, recipes and basic local search"
+      ],
+      "paid": [
+        "optional meal planning and professional merchant tools"
+      ],
+      "advertising": [
+        "labelled restaurant and food brand placements"
+      ],
+      "affiliate": [
+        "kitchen equipment and eligible delivery/service referrals"
+      ],
+      "partner": [
+        "restaurant promotions and sponsored menus"
+      ],
+      "guardrails": [
+        "allergens and dietary information require careful verification",
+        "sponsored placement cannot masquerade as organic ranking"
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "free": [
+        "basic ideas, guides and planning"
+      ],
+      "paid": [
+        "advanced design, project and professional tools"
+      ],
+      "advertising": [
+        "labelled home improvement campaigns"
+      ],
+      "affiliate": [
+        "furniture, appliances, tools and energy service referrals"
+      ],
+      "partner": [
+        "installers, retailers and home service lead programmes"
+      ],
+      "guardrails": [
+        "safety-critical work requires qualified professionals",
+        "quotes and availability must be verified"
+      ]
+    },
+    {
+      "id": "auto",
+      "name": "Auto Services & Ownership",
+      "free": [
+        "basic vehicle information and community"
+      ],
+      "paid": [
+        "premium ownership, fleet and maintenance tools"
+      ],
+      "advertising": [
+        "labelled dealer and service placements"
+      ],
+      "affiliate": [
+        "parts, accessories, insurance/finance comparison referrals subject to regulation"
+      ],
+      "partner": [
+        "dealers, garages, fleets and service leads"
+      ],
+      "guardrails": [
+        "regulated financial/insurance referrals require compliance review",
+        "no unsupported safety claims"
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "Jobs & Opportunities",
+      "free": [
+        "job discovery and basic applications"
+      ],
+      "paid": [
+        "optional employer recruitment tools and candidate workflow tools"
+      ],
+      "advertising": [
+        "labelled employer placements"
+      ],
+      "affiliate": [
+        "training and certification referrals"
+      ],
+      "partner": [
+        "employer subscriptions and verified recruitment campaigns"
+      ],
+      "guardrails": [
+        "no charging jobseekers for access to essential applications where prohibited",
+        "anti-discrimination and privacy review"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI, Brain, Labs & Agents",
+      "free": [
+        "basic AI tools with transparent usage limits"
+      ],
+      "paid": [
+        "higher usage, specialist tools and business automation"
+      ],
+      "advertising": [
+        "only clearly separated, labelled sponsorship; never disguised as model output"
+      ],
+      "affiliate": [
+        "disclosed software and workflow referrals"
+      ],
+      "partner": [
+        "enterprise tools, API and licensing agreements"
+      ],
+      "guardrails": [
+        "privacy, security, AI transparency and human approval for consequential actions"
+      ]
+    },
+    {
+      "id": "machines-mobility",
+      "name": "Machines & Mobility World",
+      "free": [
+        "basic simulation, learning and community"
+      ],
+      "paid": [
+        "advanced workshop tools, scenarios and cosmetic packs"
+      ],
+      "advertising": [
+        "labelled industry campaigns outside ranked play"
+      ],
+      "affiliate": [
+        "equipment, components, training and service referrals"
+      ],
+      "partner": [
+        "industrial sponsorship, licensing and B2B simulation"
+      ],
+      "guardrails": [
+        "hazardous real-world procedures are not monetized as casual how-to",
+        "IP and safety clearance"
+      ]
+    },
+    {
+      "id": "electronics-technology",
+      "name": "Electronics & Technology",
+      "free": [
+        "basic learning, diagnostics simulations and community"
+      ],
+      "paid": [
+        "advanced virtual labs, design tools and professional workspaces"
+      ],
+      "advertising": [
+        "labelled technology placements"
+      ],
+      "affiliate": [
+        "devices, components, software and tools"
+      ],
+      "partner": [
+        "vendor showcases, training and enterprise licensing"
+      ],
+      "guardrails": [
+        "safety review for electrical work and batteries",
+        "no counterfeit or unsafe product promotion"
+      ]
+    },
+    {
+      "id": "electric-mobility",
+      "name": "Electric Motors & Powertrain",
+      "free": [
+        "basic simulation and education"
+      ],
+      "paid": [
+        "advanced engineering simulations and professional tools"
+      ],
+      "advertising": [
+        "labelled EV and energy campaigns"
+      ],
+      "affiliate": [
+        "charging, components, tools and training referrals"
+      ],
+      "partner": [
+        "manufacturers, fleet operators and energy programmes"
+      ],
+      "guardrails": [
+        "no unsafe battery or high-voltage instructions",
+        "energy claims and compatibility must be substantiated"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education & Learning",
+      "free": [
+        "foundational learning and practice"
+      ],
+      "paid": [
+        "advanced courses, certificates where valid and instructor tools"
+      ],
+      "advertising": [
+        "restricted, age-appropriate labelled sponsorship"
+      ],
+      "affiliate": [
+        "books, software and course referrals"
+      ],
+      "partner": [
+        "schools, training providers and employer programmes"
+      ],
+      "guardrails": [
+        "credentials must not be misrepresented",
+        "children receive heightened protections"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance & Comparisons",
+      "free": [
+        "basic education and transparent comparisons"
+      ],
+      "paid": [
+        "professional analytics and business tools"
+      ],
+      "advertising": [
+        "restricted and clearly labelled financial promotions"
+      ],
+      "affiliate": [
+        "regulated product referrals only after authorization and disclosure checks"
+      ],
+      "partner": [
+        "compliant lead generation and B2B data services"
+      ],
+      "guardrails": [
+        "regulated activity review",
+        "no personalized financial advice or misleading returns claims"
+      ]
+    },
+    {
+      "id": "community-services",
+      "name": "Community & Everyday Services",
+      "free": [
+        "basic discovery and participation"
+      ],
+      "paid": [
+        "optional convenience and professional services"
+      ],
+      "advertising": [
+        "local labelled placements"
+      ],
+      "affiliate": [
+        "verified service referrals"
+      ],
+      "partner": [
+        "local business listings, lead generation and service campaigns"
+      ],
+      "guardrails": [
+        "provider verification, transparent fees and complaint routes"
+      ]
+    }
+  ],
+  "globalExclusions": [
+    "Do not sell or gate essential safety, privacy, account security, accessibility or appeal protections.",
+    "Do not sell competitive power, hidden scoring advantages or exclusive ranked performance.",
+    "Do not target children with behavioural ads or manipulative purchases.",
+    "Do not promise cashback or cash rewards without verified funding, eligibility and payout operations.",
+    "Do not activate live payments, ads, affiliate tracking, partner campaigns or paid services before legal, technical, privacy, tax and owner-approval gates pass."
+  ],
+  "launchSequence": [
+    "Classify every feature and screen using the division map.",
+    "Calculate unit economics and variable infrastructure/content/support costs before setting prices.",
+    "Keep a useful free baseline and identify optional premium value.",
+    "Add ad placements only after consent, age, frequency and placement controls.",
+    "Add affiliate offers only after merchant terms, attribution, returns and disclosures are verified.",
+    "Add B2B/partner offers only after signed terms, funding, settlement and dispute processes.",
+    "Run sandbox tests, accessibility checks, localization and country-specific compliance review.",
+    "Obtain explicit founder approval before any live activation."
+  ],
+  "explicitNonActivation": "This mapping is a product and commercial design. It does not activate billing, subscriptions, ad networks, affiliate tracking, campaigns, providers, partner contracts, cashback, paid competitions or spending."
+}
