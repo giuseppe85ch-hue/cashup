@@ -52,6 +52,12 @@ assert.match(cloud,/if\s*\(pendingEvents\.length\) void flushPending\(currentUse
 assert.match(cloud,/pendingEvents\.length = 0/,"queued events must be cleared on sign-out to prevent cross-account writes");
 assert.match(cloud,/\.select\("progress, score"\)/,"cloud progress must read existing values before merging");
 assert.match(cloud,/Math\.max\(plays, Math\.floor\(Number\(oldProgress\.total_plays\)/,"cloud progress must not lower the previously observed play count");
+assert.match(cloud,/const detail = pendingEvents\[0\]/,"cloud sync must retain the queued event until its save succeeds");
+assert.match(cloud,/pendingEvents\.shift\(\)/,"cloud sync must dequeue only after a successful save");
+assert.match(cloud,/synchronization online non riuscita\. Riproverò\./,"failed cloud writes must be retained for retry");
+assert.match(cloud,/while \(pendingEvents\.length && currentUserId === userId\)/,"cloud sync must stop when the authenticated account changes");
+assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUserId\)/,"queued events must resume under the new session after an old flush exits");
+
 
 assert.equal(ids.length,15,"expected fifteen unique playable game IDs");
 assert.match(register, /Status: 15 playable arcade prototypes/);
