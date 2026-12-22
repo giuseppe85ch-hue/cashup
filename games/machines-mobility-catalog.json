@@ -14,12 +14,12 @@
     "counting": "A concept, scaffold, procedural variation, reskin, map rotation or difficulty preset is not a playable or complete game."
   },
   "divisionCount": 16,
-  "conceptCount": 302,
+  "conceptCount": 326,
   "divisions": [
     {
       "id": "automotive-motorsport",
       "name": "Automotive & Motorsport",
-      "conceptCount": 86,
+      "conceptCount": 110,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
@@ -8871,6 +8871,654 @@
       ],
       "originalIpRequired": true,
       "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-087-cashup-nascar-stock-car-world-career",
+      "title": "CASHUP NASCAR: Stock Car World Career",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-088-nascar-style-cup-stock-car-championship",
+      "title": "NASCAR-Style Cup Stock Car Championship",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-089-nascar-style-xfinity-development-series",
+      "title": "NASCAR-Style Xfinity Development Series",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-090-nascar-style-truck-racing-series",
+      "title": "NASCAR-Style Truck Racing Series",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-091-nascar-short-track-and-regional-tour",
+      "title": "NASCAR Short Track and Regional Tour",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-092-nascar-superspeedway-drafting-masters",
+      "title": "NASCAR Superspeedway Drafting Masters",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-093-nascar-road-course-challenge",
+      "title": "NASCAR Road Course Challenge",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-094-nascar-dirt-track-exhibition-series",
+      "title": "NASCAR Dirt Track Exhibition Series",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-095-stock-car-qualifying-and-pole-position",
+      "title": "Stock Car Qualifying and Pole Position",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-096-stock-car-pit-crew-strategy-simulator",
+      "title": "Stock Car Pit Crew Strategy Simulator",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-097-stock-car-team-owner-and-race-operations",
+      "title": "Stock Car Team Owner and Race Operations",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-098-stock-car-multi-race-season-manager",
+      "title": "Stock Car Multi-Race Season Manager",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-099-stock-car-legends-historic-era-career",
+      "title": "Stock Car Legends: Historic Era Career",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-100-cashup-electric-ev-racing-world",
+      "title": "CASHUP ELECTRIC: EV Racing World",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-101-electric-performance-garage-and-battery-engineering",
+      "title": "Electric Performance Garage and Battery Engineering",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-102-electric-formula-and-prototype-endurance",
+      "title": "Electric Formula and Prototype Endurance",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-103-ev-hillclimb-and-time-attack-league",
+      "title": "EV Hillclimb and Time Attack League",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-104-electric-rally-and-rallycross-championship",
+      "title": "Electric Rally and Rallycross Championship",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-105-ev-conversion-restoration-and-tuning-lab",
+      "title": "EV Conversion, Restoration and Tuning Lab",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-106-cashup-dakar-cross-country-rally-raid",
+      "title": "CASHUP DAKAR: Cross-Country Rally Raid",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-107-dakar-style-navigation-and-marathon-rally",
+      "title": "Dakar-Style Navigation and Marathon Rally",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-108-desert-bivouac-service-crew-and-logistics",
+      "title": "Desert Bivouac, Service Crew and Logistics",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-109-rally-raid-motorbike-and-quad-expedition",
+      "title": "Rally Raid Motorbike and Quad Expedition",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-110-rally-raid-truck-and-utv-challenge",
+      "title": "Rally Raid Truck and UTV Challenge",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "career",
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
     }
   ],
   "racingExpansion": {
@@ -8883,5 +9531,20 @@
       "cross-division-competition"
     ],
     "status": "concept-backlog-only"
+  },
+  "namedProgrammes": {
+    "CASHUP NASCAR": {
+      "scope": "Stock-car oval, superspeedway, short-track, road-course, truck and development-series game family.",
+      "status": "concept-backlog-only",
+      "officialBranding": "Official NASCAR name, series names, logos, teams, drivers, cars, liveries and tracks require formal rights clearance; otherwise use fictional equivalents."
+    },
+    "CASHUP ELECTRIC": {
+      "scope": "Electric vehicles, motors, batteries, charging networks, EV racing, conversion, restoration, engineering and fleet management.",
+      "status": "concept-backlog-only"
+    },
+    "CASHUP DAKAR": {
+      "scope": "Cross-country rally raid for cars, bikes, quads, trucks and UTVs; navigation, bivouacs, endurance, service teams and logistics.",
+      "status": "concept-backlog-only"
+    }
   }
 }
