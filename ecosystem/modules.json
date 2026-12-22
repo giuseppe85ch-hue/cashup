@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "CASHUP",
   "stage": "ecosystem-scaffold",
-  "moduleCount": 83,
+  "moduleCount": 84,
   "categories": [
     "ai",
     "business",
@@ -690,6 +690,14 @@
       "category": "business",
       "description": "Local scenario simulator for target pricing, unit contribution, break-even, variable costs and founder profit-allocation planning; no price publication or payments.",
       "path": "/ecosystem/pricing-unit-economics.html",
+      "status": "beta"
+    },
+    {
+      "id": "financial-commerce-reconciliation",
+      "name": "CASHUP Financial & Commerce Reconciliation",
+      "category": "business",
+      "description": "Contratto di riconciliazione per ordini, pagamenti, rimborsi, ledger, funding partner e liquidazioni; evidenzia i collegamenti provider/bancari mancanti, senza transazioni live.",
+      "path": "/ecosystem/financial-commerce-reconciliation-contract.json",
       "status": "beta"
     }
   ]
