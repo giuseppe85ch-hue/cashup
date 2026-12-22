@@ -19,6 +19,10 @@ if(spec.eventFormats.length<20)fail.push("event format coverage");
 for(const distance of ["eighth-mile","quarter-mile","half-mile","one-mile"])if(!spec.dragRacingDistances?.includes(distance))fail.push("missing drag distance: "+distance);
 for(const discipline of ["rally-tarmac","rally-gravel","rally-snow-and-ice","rally-raid-desert","oval-stock-car","dirt-track-sprint-car","offshore-powerboat","drone-racing"])if(!spec.racingDisciplineCoverage?.includes(discipline))fail.push("missing racing discipline: "+discipline);
 if(!spec.americanMotorsportCoverage?.includes("oval-stock-car"))fail.push("American motorsport coverage");
+if(!spec.nascarCoverage?.includes("superspeedway"))fail.push("NASCAR superspeedway coverage");
+if(!spec.electricMobilityCoverage?.includes("EV-racing"))fail.push("electric racing coverage");
+if(!spec.dakarCoverage?.includes("bivouac"))fail.push("Dakar bivouac coverage");
+if(!spec.electronicsTechnologyCoverage?.includes("PC-build-and-optimization"))fail.push("electronics competition coverage");
 if(spec.competitionLayers.length<5)fail.push("competition layers");
 if(spec.releaseGates.length<8)fail.push("release gates");
 if(fail.length){console.error(fail.join("\n"));process.exit(1);}
