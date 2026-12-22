@@ -99,7 +99,8 @@
     "test:machines-mobility": "node scripts/test-machines-mobility-catalog.cjs",
     "test:competition-network": "node scripts/test-competition-network-policy.cjs",
     "test:electronics-technology": "node scripts/test-electronics-technology-catalog.cjs",
-    "test:electric-motors": "node scripts/test-electric-motors-mobility-catalog.cjs"
+    "test:electric-motors": "node scripts/test-electric-motors-mobility-catalog.cjs",
+    "test:universal-customization": "node scripts/test-universal-customization-policy.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
