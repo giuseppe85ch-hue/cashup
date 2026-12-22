@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "CASHUP",
   "stage": "ecosystem-scaffold",
-  "moduleCount": 80,
+  "moduleCount": 81,
   "categories": [
     "ai",
     "business",
@@ -666,6 +666,14 @@
       "category": "rewards",
       "description": "Local risk-scoring prototype, reward release gates and human-review controls; no live account enforcement or payouts.",
       "path": "/ecosystem/anti-fraud-reward-protection-desk.html",
+      "status": "beta"
+    },
+    {
+      "id": "monetization-control-center",
+      "name": "CASHUP Monetization Control Center",
+      "category": "business",
+      "description": "Local feature-level planning for free, premium, advertising, affiliate and partner monetization; no live billing or ad activation.",
+      "path": "/ecosystem/monetization-control-center.html",
       "status": "beta"
     }
   ]
