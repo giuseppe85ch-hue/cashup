@@ -24,8 +24,7 @@ async function saveProgress(detail, userId) {
   const plays = Math.max(1, Math.floor(Number(detail.plays) || 1));
   const gameKey = "cashup-" + gameId;
 
-  // Preserve the best known values when a player uses more than one device.
-  // This read/merge is best-effort; exact concurrent aggregation needs a DB RPC.
+  // Read/merge/upsert preserves observed values but is not atomic across devices.
   const { data: existing, error: readError } = await supabase
     .from("player_game_progress")
     .select("progress, score")
@@ -60,17 +59,25 @@ async function flushPending(userId) {
   if (flushing || !userId) return;
   flushing = true;
   try {
-    while (pendingEvents.length) {
-      const detail = pendingEvents.shift();
+    while (pendingEvents.length && currentUserId === userId) {
+      const detail = pendingEvents[0];
       try {
         await saveProgress(detail, userId);
+        pendingEvents.shift();
         if (currentUserId === userId) setStatus("Progressi sincronizzati con il tuo account CASHUP.");
       } catch {
-        setStatus("Partita salvata sul dispositivo; sincronizzazione online non riuscita.");
+        // Keep the failed event queued; a later game event or auth refresh retries it.
+        setStatus("Partita salvata sul dispositivo; sincronizzazione online non riuscita. Riproverò.");
+        break;
       }
     }
   } finally {
     flushing = false;
+    // If the account changed while a request was in flight, hand the remaining
+    // queue to the newly authenticated account only after the old flush ends.
+    if (pendingEvents.length && currentUserId && currentUserId !== userId) {
+      void flushPending(currentUserId);
+    }
   }
 }
 
@@ -81,10 +88,8 @@ window.addEventListener("cashup:game-played", (event) => {
     return;
   }
   if (currentUserId) {
-    void saveProgress(detail, currentUserId).then(
-      () => { if (currentUserId) setStatus("Progressi sincronizzati con il tuo account CASHUP."); },
-      () => setStatus("Partita salvata sul dispositivo; sincronizzazione online non riuscita.")
-    );
+    pendingEvents.push(detail);
+    void flushPending(currentUserId);
   }
 });
 
