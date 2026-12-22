@@ -301,5 +301,12 @@
     "fleet-reliability-and-uptime-leagues",
     "cross-sector-electric-engineering-grand-prix"
   ],
-  "electricSystemsFairness": "Compare only equivalent vehicle, motor, battery, power and software classes; publish energy, range, charging, thermal, reliability and performance rules. Avoid real-world hazardous build instructions; use safe simulation."
+  "electricSystemsFairness": "Compare only equivalent vehicle, motor, battery, power and software classes; publish energy, range, charging, thermal, reliability and performance rules. Avoid real-world hazardous build instructions; use safe simulation.",
+  "customizationAndCalibrationPolicy": "games/universal-customization-calibration-policy.json",
+  "customizationRules": {
+    "practiceAndSandbox": "Allow creative experimentation within each simulation.",
+    "ranked": "Validate permitted configurations, class balance, version and declared parameters before ranked results count.",
+    "noPayToWin": true,
+    "sharedBuilds": "Players may share or remix builds only with creator permissions and rights checks."
+  }
 }
