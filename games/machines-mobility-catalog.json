@@ -9531,7 +9531,12 @@
       "cross-division-competition",
       "NASCAR",
       "CASHUP-ELECTRIC",
-      "CASHUP-DAKAR"
+      "CASHUP-DAKAR",
+      "cross-sector-electric-motors",
+      "electric-rail-and-marine",
+      "electric-aviation-and-drones",
+      "industrial-electric-drives",
+      "electric-agriculture-and-construction"
     ],
     "status": "concept-backlog-only"
   },
@@ -9542,8 +9547,9 @@
       "officialBranding": "Official NASCAR name, series names, logos, teams, drivers, cars, liveries and tracks require formal rights clearance; otherwise use fictional equivalents."
     },
     "CASHUP ELECTRIC": {
-      "scope": "Electric vehicles, motors, batteries, charging networks, EV racing, conversion, restoration, engineering and fleet management.",
-      "status": "concept-backlog-only"
+      "scope": "A permanent cross-sector electric propulsion and motor-systems family: passenger/commercial EVs, racing, motorcycles, micromobility, off-road, marine, rail traction, aircraft, rotorcraft, drones, agricultural/construction/mining machines, emergency fleets, industrial drives, robotics, warehousing, building systems, underwater and space vehicles; includes batteries, inverters, controls, charging, conversion, restoration, fleet operations and circularity.",
+      "status": "concept-backlog-only",
+      "crossSectorCatalogue": "games/electric-motors-mobility-catalog.json"
     },
     "CASHUP DAKAR": {
       "scope": "Cross-country rally raid for cars, bikes, quads, trucks and UTVs; navigation, bivouacs, endurance, service teams and logistics.",
