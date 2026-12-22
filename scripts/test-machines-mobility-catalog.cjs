@@ -11,9 +11,12 @@ if (catalog.catalogId !== "cashup-machines-mobility-world") failures.push("catal
 if (catalog.status !== "approved-product-direction-and-concept-backlog") failures.push("approval status missing");
 if (catalog.implementationStatus !== "catalogue-concepts-only-no-games-in-this-file-are-implemented") failures.push("implementation status must remain explicit");
 if (catalog.divisionCount !== 16 || catalog.divisions.length !== 16) failures.push("expected 16 divisions");
-if (catalog.conceptCount !== catalog.concepts.length || catalog.concepts.length !== 253) failures.push("concept count mismatch");
+if (catalog.conceptCount !== catalog.concepts.length || catalog.concepts.length < 253) failures.push("concept count mismatch");
 if (new Set(divisionIds).size !== divisionIds.length) failures.push("duplicate division IDs");
 if (new Set(ids).size !== ids.length) failures.push("duplicate concept IDs");
+if (!catalog.racingExpansion || catalog.racingExpansion.addedConcepts < 1) failures.push("racing expansion metadata missing");
+if (!catalog.concepts.some((item) => item.title.includes("Quarter-Mile"))) failures.push("quarter-mile drag racing concept missing");
+if (!catalog.concepts.some((item) => item.title.includes("Rally"))) failures.push("rally concept missing");
 for (const division of catalog.divisions) {
   const count = catalog.concepts.filter((item) => item.domainId === division.id).length;
   if (count !== division.conceptCount) failures.push("division count mismatch: " + division.id);
