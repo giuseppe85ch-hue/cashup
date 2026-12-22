@@ -24,7 +24,7 @@ begin
       using errcode = '42501';
   end if;
 
-  if p_game_id not in (
+  if p_game_id is null or p_game_id not in (
     'cashup-reflex', 'cashup-memory', 'cashup-math', 'cashup-quiz',
     'cashup-words', 'cashup-sequence', 'cashup-guess', 'cashup-rps',
     'cashup-tic', 'cashup-colors', 'cashup-path-memory',
