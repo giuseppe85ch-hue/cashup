@@ -1,0 +1,1938 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "cashup-electronics-technology-world",
+  "title": "CASHUP Electronics & Technology World",
+  "status": "approved-sector-expansion-and-concept-backlog",
+  "implementationStatus": "catalogue-concepts-only-no-games-or-hardware-products-in-this-file-are-implemented",
+  "openEnded": true,
+  "areaCount": 16,
+  "conceptCount": 64,
+  "areas": [
+    {
+      "id": "consumer-electronics",
+      "name": "Consumer Electronics",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "computers-workstations",
+      "name": "Computers and Workstations",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "smartphones-tablets",
+      "name": "Smartphones and Tablets",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "components-semiconductors",
+      "name": "Components and Semiconductors",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "audio-music-gear",
+      "name": "Audio and Music Equipment",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "video-display-imaging",
+      "name": "Video, Displays and Imaging",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "gaming-hardware",
+      "name": "Gaming Hardware and Peripherals",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "smart-home-iot",
+      "name": "Smart Home and IoT",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "wearables-health-tech",
+      "name": "Wearables and Personal Devices",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "repair-refurbishment",
+      "name": "Repair, Refurbishment and Reuse",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "electronics-engineering",
+      "name": "Electronics Engineering and Circuits",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "robotics-embedded-systems",
+      "name": "Robotics and Embedded Systems",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "networking-connectivity",
+      "name": "Networking and Connectivity",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "power-energy-electronics",
+      "name": "Power and Energy Electronics",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "drones-sensors",
+      "name": "Drones, Sensors and Measurement",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    },
+    {
+      "id": "digital-manufacturing",
+      "name": "Digital Manufacturing and Prototyping",
+      "conceptCount": 4,
+      "scope": "Design, build, diagnose, repair, restore, program, operate, compete, manage and recycle where appropriate."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "consumer-electronics-01-device-detective-lab",
+      "title": "Device Detective Lab",
+      "domainId": "consumer-electronics",
+      "domainName": "Consumer Electronics",
+      "productType": "diagnostics",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "consumer-electronics-02-build-and-upgrade-workshop",
+      "title": "Build and Upgrade Workshop",
+      "domainId": "consumer-electronics",
+      "domainName": "Consumer Electronics",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "consumer-electronics-03-repair-rescue-challenge",
+      "title": "Repair Rescue Challenge",
+      "domainId": "consumer-electronics",
+      "domainName": "Consumer Electronics",
+      "productType": "repair",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "consumer-electronics-04-refurbish-and-resale-tycoon",
+      "title": "Refurbish and Resale Tycoon",
+      "domainId": "consumer-electronics",
+      "domainName": "Consumer Electronics",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "computers-workstations-01-custom-pc-builder-career",
+      "title": "Custom PC Builder Career",
+      "domainId": "computers-workstations",
+      "domainName": "Computers and Workstations",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "computers-workstations-02-workstation-benchmark-arena",
+      "title": "Workstation Benchmark Arena",
+      "domainId": "computers-workstations",
+      "domainName": "Computers and Workstations",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "computers-workstations-03-laptop-restoration-garage",
+      "title": "Laptop Restoration Garage",
+      "domainId": "computers-workstations",
+      "domainName": "Computers and Workstations",
+      "productType": "repair",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "computers-workstations-04-cooling-and-power-tuning-lab",
+      "title": "Cooling and Power Tuning Lab",
+      "domainId": "computers-workstations",
+      "domainName": "Computers and Workstations",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smartphones-tablets-01-smartphone-repair-academy",
+      "title": "Smartphone Repair Academy",
+      "domainId": "smartphones-tablets",
+      "domainName": "Smartphones and Tablets",
+      "productType": "repair",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smartphones-tablets-02-tablet-design-and-assembly-studio",
+      "title": "Tablet Design and Assembly Studio",
+      "domainId": "smartphones-tablets",
+      "domainName": "Smartphones and Tablets",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smartphones-tablets-03-mobile-camera-challenge",
+      "title": "Mobile Camera Challenge",
+      "domainId": "smartphones-tablets",
+      "domainName": "Smartphones and Tablets",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smartphones-tablets-04-foldable-device-engineering",
+      "title": "Foldable Device Engineering",
+      "domainId": "smartphones-tablets",
+      "domainName": "Smartphones and Tablets",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "components-semiconductors-01-circuit-designer-studio",
+      "title": "Circuit Designer Studio",
+      "domainId": "components-semiconductors",
+      "domainName": "Components and Semiconductors",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "components-semiconductors-02-microchip-factory-manager",
+      "title": "Microchip Factory Manager",
+      "domainId": "components-semiconductors",
+      "domainName": "Components and Semiconductors",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "components-semiconductors-03-soldering-precision-trials",
+      "title": "Soldering Precision Trials",
+      "domainId": "components-semiconductors",
+      "domainName": "Components and Semiconductors",
+      "productType": "skill",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "components-semiconductors-04-component-identification-league",
+      "title": "Component Identification League",
+      "domainId": "components-semiconductors",
+      "domainName": "Components and Semiconductors",
+      "productType": "quiz",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "audio-music-gear-01-headphone-and-speaker-designer",
+      "title": "Headphone and Speaker Designer",
+      "domainId": "audio-music-gear",
+      "domainName": "Audio and Music Equipment",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "audio-music-gear-02-studio-mixing-console-simulator",
+      "title": "Studio Mixing Console Simulator",
+      "domainId": "audio-music-gear",
+      "domainName": "Audio and Music Equipment",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "audio-music-gear-03-live-sound-engineer-challenge",
+      "title": "Live Sound Engineer Challenge",
+      "domainId": "audio-music-gear",
+      "domainName": "Audio and Music Equipment",
+      "productType": "skill",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "audio-music-gear-04-home-cinema-calibration-cup",
+      "title": "Home Cinema Calibration Cup",
+      "domainId": "audio-music-gear",
+      "domainName": "Audio and Music Equipment",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "video-display-imaging-01-display-technology-evolution-lab",
+      "title": "Display Technology Evolution Lab",
+      "domainId": "video-display-imaging",
+      "domainName": "Video, Displays and Imaging",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "video-display-imaging-02-camera-sensor-and-lens-workshop",
+      "title": "Camera Sensor and Lens Workshop",
+      "domainId": "video-display-imaging",
+      "domainName": "Video, Displays and Imaging",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "video-display-imaging-03-video-production-hardware-studio",
+      "title": "Video Production Hardware Studio",
+      "domainId": "video-display-imaging",
+      "domainName": "Video, Displays and Imaging",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "video-display-imaging-04-projection-and-screen-setup-trials",
+      "title": "Projection and Screen Setup Trials",
+      "domainId": "video-display-imaging",
+      "domainName": "Video, Displays and Imaging",
+      "productType": "skill",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "gaming-hardware-01-console-hardware-evolution-museum",
+      "title": "Console Hardware Evolution Museum",
+      "domainId": "gaming-hardware",
+      "domainName": "Gaming Hardware and Peripherals",
+      "productType": "collection",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "gaming-hardware-02-controller-design-and-modding-lab",
+      "title": "Controller Design and Modding Lab",
+      "domainId": "gaming-hardware",
+      "domainName": "Gaming Hardware and Peripherals",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "gaming-hardware-03-gaming-keyboard-and-mouse-arena",
+      "title": "Gaming Keyboard and Mouse Arena",
+      "domainId": "gaming-hardware",
+      "domainName": "Gaming Hardware and Peripherals",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "gaming-hardware-04-custom-arcade-cabinet-builder",
+      "title": "Custom Arcade Cabinet Builder",
+      "domainId": "gaming-hardware",
+      "domainName": "Gaming Hardware and Peripherals",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smart-home-iot-01-smart-home-systems-architect",
+      "title": "Smart Home Systems Architect",
+      "domainId": "smart-home-iot",
+      "domainName": "Smart Home and IoT",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smart-home-iot-02-connected-home-troubleshooting",
+      "title": "Connected Home Troubleshooting",
+      "domainId": "smart-home-iot",
+      "domainName": "Smart Home and IoT",
+      "productType": "repair",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smart-home-iot-03-iot-sensor-network-builder",
+      "title": "IoT Sensor Network Builder",
+      "domainId": "smart-home-iot",
+      "domainName": "Smart Home and IoT",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "smart-home-iot-04-home-automation-reliability-trials",
+      "title": "Home Automation Reliability Trials",
+      "domainId": "smart-home-iot",
+      "domainName": "Smart Home and IoT",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "wearables-health-tech-01-wearable-device-designer",
+      "title": "Wearable Device Designer",
+      "domainId": "wearables-health-tech",
+      "domainName": "Wearables and Personal Devices",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "wearables-health-tech-02-fitness-tracker-repair-lab",
+      "title": "Fitness Tracker Repair Lab",
+      "domainId": "wearables-health-tech",
+      "domainName": "Wearables and Personal Devices",
+      "productType": "repair",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "wearables-health-tech-03-battery-life-optimization-challenge",
+      "title": "Battery Life Optimization Challenge",
+      "domainId": "wearables-health-tech",
+      "domainName": "Wearables and Personal Devices",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "wearables-health-tech-04-personal-device-customization-studio",
+      "title": "Personal Device Customization Studio",
+      "domainId": "wearables-health-tech",
+      "domainName": "Wearables and Personal Devices",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "repair-refurbishment-01-electronics-repair-shop-tycoon",
+      "title": "Electronics Repair Shop Tycoon",
+      "domainId": "repair-refurbishment",
+      "domainName": "Repair, Refurbishment and Reuse",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "repair-refurbishment-02-circular-tech-refurbishment-network",
+      "title": "Circular Tech Refurbishment Network",
+      "domainId": "repair-refurbishment",
+      "domainName": "Repair, Refurbishment and Reuse",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "repair-refurbishment-03-vintage-electronics-restoration",
+      "title": "Vintage Electronics Restoration",
+      "domainId": "repair-refurbishment",
+      "domainName": "Repair, Refurbishment and Reuse",
+      "productType": "restoration",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "repair-refurbishment-04-e-waste-sorting-and-recovery-simulator",
+      "title": "E-Waste Sorting and Recovery Simulator",
+      "domainId": "repair-refurbishment",
+      "domainName": "Repair, Refurbishment and Reuse",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electronics-engineering-01-digital-logic-puzzle-championships",
+      "title": "Digital Logic Puzzle Championships",
+      "domainId": "electronics-engineering",
+      "domainName": "Electronics Engineering and Circuits",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electronics-engineering-02-pcb-layout-and-routing-studio",
+      "title": "PCB Layout and Routing Studio",
+      "domainId": "electronics-engineering",
+      "domainName": "Electronics Engineering and Circuits",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electronics-engineering-03-embedded-firmware-debugging-quest",
+      "title": "Embedded Firmware Debugging Quest",
+      "domainId": "electronics-engineering",
+      "domainName": "Electronics Engineering and Circuits",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electronics-engineering-04-open-hardware-prototype-lab",
+      "title": "Open Hardware Prototype Lab",
+      "domainId": "electronics-engineering",
+      "domainName": "Electronics Engineering and Circuits",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-embedded-systems-01-robot-controller-tuning-arena",
+      "title": "Robot Controller Tuning Arena",
+      "domainId": "robotics-embedded-systems",
+      "domainName": "Robotics and Embedded Systems",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-embedded-systems-02-microcontroller-mission-builder",
+      "title": "Microcontroller Mission Builder",
+      "domainId": "robotics-embedded-systems",
+      "domainName": "Robotics and Embedded Systems",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-embedded-systems-03-autonomous-sensor-calibration-trials",
+      "title": "Autonomous Sensor Calibration Trials",
+      "domainId": "robotics-embedded-systems",
+      "domainName": "Robotics and Embedded Systems",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-embedded-systems-04-robotics-integration-factory",
+      "title": "Robotics Integration Factory",
+      "domainId": "robotics-embedded-systems",
+      "domainName": "Robotics and Embedded Systems",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "networking-connectivity-01-network-architect-simulator",
+      "title": "Network Architect Simulator",
+      "domainId": "networking-connectivity",
+      "domainName": "Networking and Connectivity",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "networking-connectivity-02-wireless-coverage-optimization",
+      "title": "Wireless Coverage Optimization",
+      "domainId": "networking-connectivity",
+      "domainName": "Networking and Connectivity",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "networking-connectivity-03-cyber-physical-systems-defense-lab",
+      "title": "Cyber-Physical Systems Defense Lab",
+      "domainId": "networking-connectivity",
+      "domainName": "Networking and Connectivity",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "networking-connectivity-04-data-center-operations-manager",
+      "title": "Data Center Operations Manager",
+      "domainId": "networking-connectivity",
+      "domainName": "Networking and Connectivity",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-energy-electronics-01-battery-pack-design-and-safety-lab",
+      "title": "Battery Pack Design and Safety Lab",
+      "domainId": "power-energy-electronics",
+      "domainName": "Power and Energy Electronics",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-energy-electronics-02-solar-inverter-and-power-conversion-studio",
+      "title": "Solar Inverter and Power Conversion Studio",
+      "domainId": "power-energy-electronics",
+      "domainName": "Power and Energy Electronics",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-energy-electronics-03-ev-charging-electronics-network",
+      "title": "EV Charging Electronics Network",
+      "domainId": "power-energy-electronics",
+      "domainName": "Power and Energy Electronics",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-energy-electronics-04-energy-storage-dispatch-challenge",
+      "title": "Energy Storage Dispatch Challenge",
+      "domainId": "power-energy-electronics",
+      "domainName": "Power and Energy Electronics",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-sensors-01-drone-electronics-assembly-lab",
+      "title": "Drone Electronics Assembly Lab",
+      "domainId": "drones-sensors",
+      "domainName": "Drones, Sensors and Measurement",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-sensors-02-sensor-fusion-and-calibration-cup",
+      "title": "Sensor Fusion and Calibration Cup",
+      "domainId": "drones-sensors",
+      "domainName": "Drones, Sensors and Measurement",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-sensors-03-precision-measurement-workshop",
+      "title": "Precision Measurement Workshop",
+      "domainId": "drones-sensors",
+      "domainName": "Drones, Sensors and Measurement",
+      "productType": "skill",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-sensors-04-remote-instrumentation-missions",
+      "title": "Remote Instrumentation Missions",
+      "domainId": "drones-sensors",
+      "domainName": "Drones, Sensors and Measurement",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "digital-manufacturing-01-3d-printer-electronics-and-motion-tuning",
+      "title": "3D Printer Electronics and Motion Tuning",
+      "domainId": "digital-manufacturing",
+      "domainName": "Digital Manufacturing and Prototyping",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "digital-manufacturing-02-cnc-controller-setup-challenge",
+      "title": "CNC Controller Setup Challenge",
+      "domainId": "digital-manufacturing",
+      "domainName": "Digital Manufacturing and Prototyping",
+      "productType": "skill",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "digital-manufacturing-03-rapid-prototyping-factory",
+      "title": "Rapid Prototyping Factory",
+      "domainId": "digital-manufacturing",
+      "domainName": "Digital Manufacturing and Prototyping",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "digital-manufacturing-04-electronics-product-launch-tycoon",
+      "title": "Electronics Product Launch Tycoon",
+      "domainId": "digital-manufacturing",
+      "domainName": "Digital Manufacturing and Prototyping",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "career",
+        "sandbox-or-workshop",
+        "missions-and-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "family-accessible",
+        "teen-and-adult"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-challenges",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    }
+  ],
+  "productFamilies": [
+    "CASHUP ELECTRONICS",
+    "CASHUP COMPUTING",
+    "CASHUP MOBILE",
+    "CASHUP AUDIO",
+    "CASHUP SMART HOME",
+    "CASHUP GAMING GEAR",
+    "CASHUP REPAIR LAB",
+    "CASHUP ROBOTICS"
+  ],
+  "competitionNetwork": {
+    "participation": "Connect eligible titles to the shared CASHUP Competition Network: solo, pairs, teams, clubs, asynchronous/live events and cross-discipline events.",
+    "formats": [
+      "repair-speed trials",
+      "diagnostic accuracy cups",
+      "PC build and optimization leagues",
+      "circuit design challenges",
+      "robotics competitions",
+      "robotics races",
+      "audio engineering judged events",
+      "smart-home reliability challenges",
+      "component identification tournaments",
+      "refurbishment and circular-economy challenges",
+      "team engineering projects",
+      "global seasonal finals"
+    ],
+    "fairness": "Use identical or class-balanced virtual equipment, reproducible test workloads, transparent scoring, anti-cheat and accessibility rules."
+  },
+  "policy": {
+    "development": "Internal CASHUP development and original intellectual property; no external game studios or paid development contracts.",
+    "inspiration": "Study public product categories and broad technology practices; do not copy proprietary designs, firmware, software, benchmarks, trade secrets, trademarks or protected assets.",
+    "realProducts": "Real manufacturer marks, product designs, specifications, firmware and brand-specific repair content require rights clearance or lawful independent sourcing.",
+    "safety": "Simulated electronics activities only in games. Real-world educational instructions involving mains voltage, batteries, lasers, RF transmission or hazardous components require qualified safety review and must not encourage unsafe handling.",
+    "monetization": "Revenue concepts are hypotheses only; no provider, advertising, affiliate, sponsor, sales channel, hardware inventory or contract is activated.",
+    "counting": "Concepts and simulations are not shipped games or physical products; each title requires independent implementation and QA."
+  }
+}
