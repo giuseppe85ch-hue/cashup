@@ -648,3 +648,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Nuove spese e spese ricorrenti restano non autorizzate (massimale €0) fino a un'approvazione specifica; nessun debito, garanzia personale o sviluppo giochi esternalizzato a pagamento.
 - Test: `npm run test:cost-funding-matrix`, aggiunto al workflow cross-platform CI.
 - Aggiornamento branch-only: nessun merge, deploy, cambio Supabase, provider, campagna, contratto o pagamento.
+
+## Registro servizi e audit costi ricorrenti (22/12/2026)
+- Registro: `governance/service-cost-register.json`; procedura: `docs/CASHUP-SERVICE-COST-AND-BILLING-AUDIT-2026-12-22.md`.
+- Raccoglie riferimenti pubblici ufficiali per Cloudflare, Supabase, GitHub, Expo/EAS, Google Play Console e Apple Developer, oltre a dominio/email e API esterne.
+- Distingue tariffe pubbliche e stato reale dell'account: nessuna fattura o sottoscrizione viene dedotta dai prezzi pubblici. I piani e i consumi effettivi richiedono verifica nelle dashboard del titolare.
+- Nessuna iscrizione, upgrade, cancellazione, pagamento o cambio billing è stato effettuato. Nuove spese e rinnovi non autorizzati restano a 0 EUR.
+- Test: `npm run test:service-cost-register`, aggiunto al workflow CI.
