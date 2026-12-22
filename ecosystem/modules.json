@@ -696,8 +696,8 @@
       "id": "financial-commerce-reconciliation",
       "name": "CASHUP Financial & Commerce Reconciliation",
       "category": "business",
-      "description": "Contratto di riconciliazione per ordini, pagamenti, rimborsi, ledger, funding partner e liquidazioni; evidenzia i collegamenti provider/bancari mancanti, senza transazioni live.",
-      "path": "/ecosystem/financial-commerce-reconciliation-contract.json",
+      "description": "Workspace read-only per la mappa ordini, pagamenti, rimborsi, ledger, funding partner e liquidazioni; evidenzia i collegamenti provider/bancari mancanti, senza transazioni live.",
+      "path": "/ecosystem/financial-commerce-reconciliation.html",
       "status": "beta"
     }
   ]
