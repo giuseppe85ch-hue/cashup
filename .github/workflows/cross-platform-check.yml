@@ -217,6 +217,8 @@ jobs:
         run: npm run test:monetization-control-center
       - name: Test consolidated revenue and settlement reconciliation
         run: npm run test:revenue-reconciliation
+      - name: Test pricing and unit economics calculations
+        run: npm run test:pricing-unit-economics
       - name: Test central CASHUP ecosystem readiness dashboard
         run: npm run test:ecosystem-readiness
       - name: Test CASHUP financial core contract
