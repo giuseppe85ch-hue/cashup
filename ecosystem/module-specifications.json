@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFor": "CASHUP",
-  "moduleCount": 76,
+  "moduleCount": 84,
   "notice": "This is a complete domain specification scaffold, not evidence that every workflow or external integration is implemented.",
   "modules": [
     {
@@ -5170,6 +5170,566 @@
         "accessibility",
         "localization",
         "automated-tests"
+      ]
+    },
+    {
+      "moduleId": "security-continuity-desk",
+      "displayName": "CASHUP Security & Continuity Desk",
+      "domain": "business",
+      "route": "/security",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "security-continuity-desk-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "security-continuity-desk-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "security-continuity-desk-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "security-continuity-desk-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "security-continuity-desk-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
+      ]
+    },
+    {
+      "moduleId": "international-compliance-readiness",
+      "displayName": "CASHUP International Compliance Desk",
+      "domain": "business",
+      "route": "/compliance",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "international-compliance-readiness-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "international-compliance-readiness-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "international-compliance-readiness-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "international-compliance-readiness-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "international-compliance-readiness-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
+      ]
+    },
+    {
+      "moduleId": "notice-appeals-desk",
+      "displayName": "CASHUP Notice & Appeals Desk",
+      "domain": "business",
+      "route": "/appeals",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "notice-appeals-desk-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "notice-appeals-desk-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "notice-appeals-desk-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "notice-appeals-desk-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "notice-appeals-desk-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
+      ]
+    },
+    {
+      "moduleId": "anti-fraud-reward-protection",
+      "displayName": "CASHUP Anti-Fraud & Reward Protection",
+      "domain": "rewards",
+      "route": "/anti-fraud",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "anti-fraud-reward-protection-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "anti-fraud-reward-protection-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "anti-fraud-reward-protection-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "anti-fraud-reward-protection-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "anti-fraud-reward-protection-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
+      ]
+    },
+    {
+      "moduleId": "monetization-control-center",
+      "displayName": "CASHUP Monetization Control Center",
+      "domain": "finance",
+      "route": "/monetization",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "monetization-control-center-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "monetization-control-center-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "monetization-control-center-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "monetization-control-center-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "monetization-control-center-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
+      ]
+    },
+    {
+      "moduleId": "revenue-settlement-reconciliation",
+      "displayName": "CASHUP Revenue & Settlement Reconciliation",
+      "domain": "finance",
+      "route": "/reconciliation",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "revenue-settlement-reconciliation-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "revenue-settlement-reconciliation-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "revenue-settlement-reconciliation-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "revenue-settlement-reconciliation-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "revenue-settlement-reconciliation-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
+      ]
+    },
+    {
+      "moduleId": "pricing-unit-economics",
+      "displayName": "CASHUP Pricing & Unit Economics",
+      "domain": "finance",
+      "route": "/unit-economics",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "pricing-unit-economics-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "pricing-unit-economics-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "pricing-unit-economics-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "pricing-unit-economics-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "pricing-unit-economics-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
+      ]
+    },
+    {
+      "moduleId": "financial-commerce-reconciliation",
+      "displayName": "CASHUP Financial & Commerce Reconciliation",
+      "domain": "finance",
+      "route": "/financial-reconciliation",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "financial-commerce-reconciliation-1",
+          "name": "configuration and overview",
+          "order": 1
+        },
+        {
+          "id": "financial-commerce-reconciliation-2",
+          "name": "records and operational workflows",
+          "order": 2
+        },
+        {
+          "id": "financial-commerce-reconciliation-3",
+          "name": "permissions and approval controls",
+          "order": 3
+        },
+        {
+          "id": "financial-commerce-reconciliation-4",
+          "name": "monitoring, reporting and audit",
+          "order": 4
+        },
+        {
+          "id": "financial-commerce-reconciliation-5",
+          "name": "testing, continuity and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "provider-adapter",
+        "payment-adapter",
+        "analytics-adapter",
+        "notification-adapter"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval"
       ]
     }
   ]
