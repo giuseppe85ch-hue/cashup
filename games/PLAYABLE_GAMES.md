@@ -16,7 +16,7 @@ Status: 15 playable arcade prototypes are implemented and mounted in the feature
 | colors | Occhio ai colori | 10 color identification rounds | correct option uniqueness, scoring, completion |
 | path-memory | Percorso lampo | repeat a growing path on a 3×3 grid | sequence playback, stale flash and delayed-transition cancellation on restart, wrong-cell terminal state, restart |
 | secret-word | La parola segreta | letter-by-letter word guessing | repeated letters, win/loss, keyboard accessibility, terminal state |
-| target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, terminal state |
+| target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, delayed-transition cancellation on restart, terminal state |
 | higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
 | number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |
 
