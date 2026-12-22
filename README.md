@@ -542,3 +542,8 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Supports solo, duo, squads, teams, clubs, open communities, cooperative crews, relays, asynchronous challenges, live matches, creator events and spectators; players may enroll in multiple events subject to schedule and fairness rules.
 - Defines event formats, competition layers, separate skill ratings, cross-platform fairness conditions, accessibility, anti-cheat, appeals and no-pay-to-win safeguards.
 - This is a specification only: live matchmaking, tournament operations, prizes, sponsors and payments are not activated. Validate with `npm run test:competition-network`.
+
+### Expanded racing disciplines (22 December 2026)
+- The Machines & Mobility catalogue now includes 49 additional original racing concepts across the divisions, including rally on multiple surfaces, rally raid, rallycross, hillclimb, historic rally, American oval/stock-car, short-track, dirt-track, sprint-car, flat-track, supercross, monster-truck, tractor-pull, offshore, hydroplane, air racing, drone racing and other cross-sector trials.
+- Drag racing explicitly covers 1/8 mile, 1/4 mile, 1/2 mile, 1 mile and multi-distance championships.
+- All additions are concept backlog only (`not-implemented`), not playable titles. Internal CASHUP IP, rights clearance, safety/fairness and release gates remain mandatory.
