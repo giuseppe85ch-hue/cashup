@@ -580,3 +580,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Ads and sponsored content are labelled; rewarded ads are voluntary. Affiliate links are disclosed and merchants handle fulfilment unless a separate approved agreement says otherwise. Cashback/rewards must be partner-funded or otherwise explicitly funded and approved.
 - Paid competition access is only a possible future option after jurisdiction-specific legal review, transparent terms/refunds, age controls and anti-fraud gates.
 - Specification only: no payment processor, subscription, ad network, affiliate tracking, campaign, partner contract, cashback or paid entry is activated. No spend or commitment is authorized.
+
+
+## CASHUP Division-Level Monetization Map
+- Complete division-by-division commercial classification: `ecosystem/division-monetization-map.json`.
+- Covers 26 divisions with explicit free, paid, advertising, affiliate and partner-funded opportunities, plus sector-specific guardrails.
+- The map is linked from `games/flexible-monetization-policy.json`; every feature must receive a feature-level access classification before release.
+- Validation: `npm run test:division-monetization-map`, included in the cross-platform workflow.
+- Design only: no billing, ad serving, affiliate tracking, partner campaign, cashback or paid service is activated. All commercial launches remain subject to compliance, unit economics and explicit founder approval.
