@@ -11,6 +11,8 @@ alter table public.cashup_commerce_checkout_quotes
 alter table public.cashup_commerce_checkout_quotes
  drop constraint if exists cashup_commerce_checkout_quotes_total_minor_check;
 alter table public.cashup_commerce_checkout_quotes
+ drop constraint if exists cashup_commerce_checkout_quotes_check;
+alter table public.cashup_commerce_checkout_quotes
  add constraint cashup_commerce_checkout_quotes_total_minor_check
  check(total_minor=subtotal_minor+shipping_minor+
    case when tax_included_in_prices then 0 else tax_minor end);
