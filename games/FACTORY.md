@@ -55,3 +55,7 @@ node scripts/validate-game-catalog-policy.cjs
 ```
 
 The checks validate factory behavior and catalogue integrity. They do not certify every game as production-ready.
+
+## Machines & Mobility production line
+
+The approved CASHUP Machines & Mobility World is indexed in `games/machines-mobility-catalog.json` and documented in `docs/CASHUP-MACHINES-MOBILITY-WORLD.md`. It currently contains 16 divisions and 253 distinct concepts across automotive, aviation, helicopters, marine craft, motorcycles, agriculture, snow/ice, heavy transport, railways, industrial/construction machines, karting/micromobility, off-road vehicles, emergency fleets, robotics, space exploration and alternative flight. All entries remain `idea-backlog` / `not-implemented`; none count as playable games. Run `npm run test:machines-mobility` to validate IDs, division counts, original-IP safeguards and implementation-state accuracy.
