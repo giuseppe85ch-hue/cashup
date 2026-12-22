@@ -588,3 +588,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - The map is linked from `games/flexible-monetization-policy.json`; every feature must receive a feature-level access classification before release.
 - Validation: `npm run test:division-monetization-map`, included in the cross-platform workflow.
 - Design only: no billing, ad serving, affiliate tracking, partner campaign, cashback or paid service is activated. All commercial launches remain subject to compliance, unit economics and explicit founder approval.
+
+
+## CASHUP Monetization Control Center
+- Added a local owner-facing workspace at `ecosystem/monetization-control-center.html` for feature-level classification across the 26 divisions.
+- Records free, paid, advertising, affiliate and partner/B2B models, user value, cost assumptions, KPIs, currency metadata and release gates.
+- Includes local search/filter, planning states, JSON backup/restore (2 MiB limit, append-only duplicate-safe import) and CSV export.
+- Registered in `ecosystem/modules.json` and linked from the ecosystem hub.
+- Documentation: `docs/CASHUP-MONETIZATION-CONTROL-CENTER.md`; validation: `npm run test:monetization-control-center`, added to cross-platform CI.
+- Local prototype only: no cloud sync, billing, ad serving, affiliate tracking, partner API, payment, contract, spend or production deployment.
