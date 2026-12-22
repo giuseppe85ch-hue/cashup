@@ -633,7 +633,8 @@
     "Do not target children with behavioural ads or manipulative purchases.",
     "Do not promise cashback or cash rewards without verified funding, eligibility and payout operations.",
     "Do not activate live payments, ads, affiliate tracking, partner campaigns or paid services before legal, technical, privacy, tax and owner-approval gates pass.",
-    "No activation, spending or commercial commitment without explicit owner approval."
+    "No activation, spending or commercial commitment without explicit owner approval.",
+    "No pay-to-win monetization or paid competitive advantage."
   ],
   "launchSequence": [
     "Classify every feature and screen using the division map.",
