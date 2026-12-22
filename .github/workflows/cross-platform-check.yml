@@ -41,6 +41,8 @@ jobs:
         run: node scripts/validate-games.mjs
       - name: Validate approved Machines & Mobility divisions and concept catalogue
         run: npm run test:machines-mobility
+      - name: Validate universal cross-game competition modes and fairness policy
+        run: npm run test:competition-network
       - name: Test ten-million game variant catalogue (not full-game count)
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
