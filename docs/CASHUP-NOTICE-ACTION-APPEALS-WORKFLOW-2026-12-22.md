@@ -29,7 +29,7 @@ Fonti ufficiali:
 - Dove richiesto, il sistema deve essere gratuito, facilmente accessibile, elettronico e user-friendly.
 - Le decisioni impugnabili includono, tra l'altro, rimozione/restrizione contenuti, sospensione servizio/account e limitazione monetizzazione per ragioni di illegalità o incompatibilità con i termini.
 - La finestra minima di accesso al sistema interno di reclamo prevista dall'art. 20 è di sei mesi dalla comunicazione della decisione pertinente. Allineare il periodo con minimizzazione, basi giuridiche e retention privacy.
-- Gestire i reclami tempestivamente, senza discriminazioni o arbitrarietà; decisioni sotto supervisione di personale qualificato e non esclusivamente automatizzate.
+- Gestire i reclami tempestivamente, senza discriminazioni o arbitrarietà; decisioni sottoposte a revisione umana, sotto supervisione di personale qualificato e non esclusivamente automatizzate.
 - Comunicare una decisione motivata e le possibilità di risoluzione extragiudiziale pertinenti.
 
 ## Flusso D — Revisione e qualità
