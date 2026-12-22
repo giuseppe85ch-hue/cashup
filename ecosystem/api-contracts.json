@@ -11271,6 +11271,590 @@
       ],
       "authorization": "owner-scoped; public reads only when visibility=public and status=active",
       "audit": true
+    },
+    {
+      "moduleId": "security-continuity-desk",
+      "entityName": "SecurityContinuityDesk",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
+    },
+    {
+      "moduleId": "international-compliance-readiness",
+      "entityName": "InternationalComplianceReadiness",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
+    },
+    {
+      "moduleId": "notice-appeals-desk",
+      "entityName": "NoticeAppealsDesk",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
+    },
+    {
+      "moduleId": "anti-fraud-reward-protection",
+      "entityName": "AntiFraudRewardProtection",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
+    },
+    {
+      "moduleId": "monetization-control-center",
+      "entityName": "MonetizationControlCenter",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
+    },
+    {
+      "moduleId": "revenue-settlement-reconciliation",
+      "entityName": "RevenueSettlementReconciliation",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
+    },
+    {
+      "moduleId": "pricing-unit-economics",
+      "entityName": "PricingUnitEconomics",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
+    },
+    {
+      "moduleId": "financial-commerce-reconciliation",
+      "entityName": "FinancialCommerceReconciliation",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "maxLength": 5000
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paused",
+            "archived"
+          ],
+          "required": true
+        },
+        {
+          "name": "visibility",
+          "type": "enum",
+          "values": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "operations": [
+        "create",
+        "read-own",
+        "update-own",
+        "archive-own",
+        "search-public"
+      ],
+      "authorization": "owner-scoped; public reads only when visibility=public and status=active; privileged operations require explicit role authorization",
+      "audit": true
     }
   ],
   "financialCoreContract": "financial-core-contract.json"
