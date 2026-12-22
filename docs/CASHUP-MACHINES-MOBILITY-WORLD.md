@@ -23,7 +23,7 @@ The division covers 16 families:
 15. Space & Exploration Vehicles
 16. Alternative Flight & Ballooning
 
-The approved concept catalogue contains 253 distinct initial concepts. It is an open backlog, not a fixed ceiling. Further disciplines, vehicle types, occupations, historical periods, technologies and game formats may be added after discovery and deduplication.
+The approved concept catalogue contains an expanding indexed set of original concepts. It is an open backlog, not a fixed ceiling. Further disciplines, vehicle types, occupations, historical periods, technologies and game formats may be added after discovery and deduplication.
 
 ## Reusable game-design lenses
 
@@ -123,3 +123,16 @@ American competition traditions are represented as broad sporting disciplines, n
 Rally gameplay can include driver/co-driver roles, pace notes, service parks, tyre and setup strategy, weather/surface changes, stage damage, repairs, navigation, team management, multi-stage tours, endurance and championship ladders. Competition distances, scoring, safety rules and vehicle classes are discipline-specific; fictional venues and original vehicle identities are the default. Real event names, logos, protected liveries, tracks, vehicle designs and likenesses require rights clearance.
 
 These are approved product directions and indexed concepts only. They are not represented as implemented or playable games. No live tournament, paid entry, cash prize, sponsor, provider, or external spend is activated. Each title still requires an original design package, internal development, testing, accessibility, anti-cheat and release approval.
+
+
+## NASCAR, CASHUP ELECTRIC and CASHUP DAKAR
+
+The historical approved roadmap includes dedicated CASHUP MOTOR, MOTOR CLASSIC, RALLY, 4X4, ELECTRIC, DAKAR and NASCAR game families. The catalogue now includes original concept entries for NASCAR-style stock-car competition (ovals, superspeedways, short tracks, road courses, truck/development-style series, qualifying, pit crews, team management and multi-race seasons), electric vehicle racing and engineering, and cross-country rally raid for cars, motorcycles, quads, trucks and UTVs with navigation, bivouacs, service crews and endurance.
+
+The NASCAR name, official series names, logos, teams, drivers, vehicle likenesses, liveries and real tracks are protected/licensable elements. Public branded release under that name or use of official assets requires a formal rights agreement. Without that agreement, shipped games use original fictional stock-car branding, teams, tracks and series.
+
+## CASHUP Electronics & Technology World
+
+A separate technology catalogue is maintained at `games/electronics-technology-catalog.json`, kept separate from mobility. It spans 16 areas: consumer electronics; computers/workstations; smartphones/tablets; components/semiconductors; audio; video/displays/imaging; gaming hardware; smart home/IoT; wearables; repair/refurbishment; electronics engineering/circuits; robotics/embedded systems; networking; power/energy electronics; drones/sensors; and digital manufacturing. It includes 64 original concept directions for design, assembly, diagnosis, repair, restoration, programming, optimization, management, competitions and recycling. The backlog is open-ended.
+
+The electronics sector connects to CASHUP Competition Network for fair, class-balanced engineering, repair, diagnostics, PC building, audio, robotics and reliability events. These are concept directions only, not implemented games or products.
