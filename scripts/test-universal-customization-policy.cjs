@@ -12,6 +12,7 @@ if(!p.competitionUsePolicy?.universalEntry?.includes("any competition"))fail.pus
 if(!p.competitionUsePolicy.eventClassOptions.some(x=>x.id==="open-custom-unrestricted"))fail.push("open custom class");
 if(!p.competitionUsePolicy.buildPortability.some(x=>x.includes("Never silently overwrite")))fail.push("non-destructive build portability");
 if(!p.safetyAndRights.realWorld||!p.safetyAndRights.intellectualProperty)fail.push("safety/IP guardrails");
+if(p.monetizationPolicyRef!=="games/flexible-monetization-policy.json"||!p.monetization?.noPayToWin)fail.push("flexible monetization link/fairness");
 for(const file of files){const c=JSON.parse(fs.readFileSync(path.join(root,file),"utf8"));if(c.universalCustomization?.policyRef!=="games/universal-customization-calibration-policy.json")fail.push("missing policy link "+file);for(const item of c.concepts){if(item.supportsUserCustomization!==true)fail.push("customization missing "+file+":"+item.id);if(!p.profiles.some(x=>x.id===item.customizationProfileId))fail.push("unknown profile "+file+":"+item.id);if(item.requiresPreviewAndTestBeforeApply!==true)fail.push("preview/test gate missing "+file+":"+item.id);}}
 const competition=JSON.parse(fs.readFileSync(path.join(root,"games/competition-network-policy.json"),"utf8"));
 if(competition.customizationAndCalibrationPolicy!=="games/universal-customization-calibration-policy.json"||competition.customizationRules?.noPayToWin!==true)fail.push("competition integration");
