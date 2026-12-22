@@ -8,12 +8,12 @@ const gamePolicy=JSON.parse(fs.readFileSync("games/catalog-policy.json","utf8"))
 const workspace=fs.readFileSync("ecosystem/workspace.html","utf8");
 const index=fs.readFileSync("ecosystem/index.html","utf8");
 const recordsMigration=fs.readFileSync("supabase/migrations/20261215060000_cashup_unified_module_records.sql","utf8");
-assert.equal(modules.modules.length,76,"expected all registered ecosystem modules");
-assert.equal(specs.modules.length,76,"every module must have a workflow specification");
-assert.equal(api.domainModels.length,76,"every module must have an API data contract");
-assert.equal(specs.modules.reduce((n,m)=>n+m.workspaces.length,0),380,"five workspaces per module");
-assert.equal(new Set(modules.modules.map(m=>m.id)).size,76,"module IDs must be unique");
-assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,76,"domain model IDs must be unique");
+assert.equal(modules.modules.length,84,"expected all registered ecosystem modules");
+assert.equal(specs.modules.length,84,"every module must have a workflow specification");
+assert.equal(api.domainModels.length,84,"every module must have an API data contract");
+assert.equal(specs.modules.reduce((n,m)=>n+m.workspaces.length,0),420,"five workspaces per module");
+assert.equal(new Set(modules.modules.map(m=>m.id)).size,84,"module IDs must be unique");
+assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,84,"domain model IDs must be unique");
 assert.match(game,/10_000_000/,"separate procedural variant index must expose ten million variants");
 assert.equal(gamePolicy.mainCatalog.targetFullGames,2_000_000,"approved main catalogue target must be two million complete games");
 assert.equal(gamePolicy.mainCatalog.countIncludesMiniGames,false,"mini-games must remain excluded from the main catalogue target");
@@ -29,4 +29,4 @@ assert.match(recordsMigration,/enable row level security/i,"module records must 
 assert.match(recordsMigration,/owner_user_id=auth\.uid\(\)/,"module record policies must enforce owner identity");
 assert.match(workspace,/exportRecords/,"workspace must support data export");
 assert.match(index,/workspace\.html\?module=/,"module directory must link to the interactive workspace");
-console.log("PASS: 76 modules, 380 workspaces, 76 domain contracts, owner-scoped workspace, RLS migration, 2M complete-game target and separate 10M procedural variant index.");
+console.log("PASS: 84 modules, 420 workspaces, 84 domain contracts, owner-scoped workspace, RLS migration, 2M complete-game target and separate 10M procedural variant index.");
