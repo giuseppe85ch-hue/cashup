@@ -613,3 +613,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Includes local scenario save/import/export (JSON/CSV) and applies the founder's 30/25/20/15/10 allocation only to a separately entered distributable-profit amount.
 - Linked from the ecosystem hub and Monetization Control Center; registered in `ecosystem/modules.json`.
 - Regression checks: `npm run test:pricing-unit-economics`. This remains a simulator: no published prices, invoices, tax computation, payment or provider integrations.
+
+
+## CASHUP Financial Operations Readiness
+- Documented the existing financial ledger foundation, checkout/returns/seller-settlement SQL workflows, current non-production status and the 12 gates required before real-money activation.
+- Clarifies that an unpaid order, payment intent, approved commission, calculated seller settlement or refund request is not proof of received or paid funds.
+- No provider, production credentials, payout account, production migration or deployment is activated by this work.
+- See `docs/CASHUP-FINANCIAL-OPERATIONS-READINESS.md` and the disposable PostgreSQL tests referenced there.
