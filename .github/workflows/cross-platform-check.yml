@@ -223,6 +223,8 @@ jobs:
         run: npm run test:financial-commerce-reconciliation
       - name: Validate founder-approved capital protection and self-funding policy
         run: npm run test:capital-protection-policy
+      - name: Validate full ecosystem cost and funding matrix without reducing scope
+        run: npm run test:cost-funding-matrix
       - name: Test central CASHUP ecosystem readiness dashboard
         run: npm run test:ecosystem-readiness
       - name: Test CASHUP financial core contract
