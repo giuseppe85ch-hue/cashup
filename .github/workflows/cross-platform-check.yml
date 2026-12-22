@@ -219,6 +219,8 @@ jobs:
         run: npm run test:revenue-reconciliation
       - name: Test pricing and unit economics calculations
         run: npm run test:pricing-unit-economics
+      - name: Validate financial and commerce reconciliation contract and release gates
+        run: npm run test:financial-commerce-reconciliation
       - name: Test central CASHUP ecosystem readiness dashboard
         run: npm run test:ecosystem-readiness
       - name: Test CASHUP financial core contract
