@@ -605,3 +605,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Reads existing same-origin localStorage records without changing them; supports a JSON snapshot export.
 - Registered in `ecosystem/modules.json`, linked from the ecosystem hub and checked by `npm run test:revenue-reconciliation` in cross-platform CI.
 - Not bank/accounting reconciliation: no proof of receipt, payout, ad delivery, invoicing, tax or FX. No provider, payment, campaign or tracking integration is active.
+
+
+## CASHUP Pricing & Unit Economics
+- Added `ecosystem/pricing-unit-economics.html` for local pricing scenarios, contribution margin, target-margin price, break-even units, volume sensitivity and profit-allocation planning.
+- Includes manually entered variable costs, fixed costs, payment and affiliate fees, expected reversals and an illustrative VAT-inclusive price treatment.
+- Includes local scenario save/import/export (JSON/CSV) and applies the founder's 30/25/20/15/10 allocation only to a separately entered distributable-profit amount.
+- Linked from the ecosystem hub and Monetization Control Center; registered in `ecosystem/modules.json`.
+- Regression checks: `npm run test:pricing-unit-economics`. This remains a simulator: no published prices, invoices, tax computation, payment or provider integrations.
