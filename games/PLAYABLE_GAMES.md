@@ -22,7 +22,7 @@ Status: 15 playable arcade prototypes are implemented and mounted in the feature
 
 ## Shared behavior
 
-- Scores and best scores are stored locally; signed-in progress is merged with the user's existing row by games/cloud-progress.js under the existing RLS model. Cross-device best-score/play-count merging is best-effort (read/merge/upsert), not atomic under simultaneous writes. Failed online writes remain queued for retry on a later game event or auth refresh.
+- Scores and best scores are stored locally; signed-in progress is merged with the user's existing row by games/cloud-progress.js under the existing RLS model. Cross-device best-score merging is atomic through the cashup_save_game_progress database RPC. The play-count field retains the greatest client-reported cumulative count; it is not an authoritative cross-device sum. The RPC checks auth.uid(), validates the game allowlist and numeric bounds, runs as SECURITY INVOKER, and preserves the existing RLS rules. Failed online writes remain queued for retry on a later game event or auth refresh.
 - Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
 - The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
 - The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.
