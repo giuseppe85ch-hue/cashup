@@ -571,3 +571,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Any saved user configuration can be submitted to any CASHUP competition. Every compatible format should offer an Open Custom / Unrestricted class; performance or regulated classes use transparent published rules.
 - If a class requires a compliant setup, CASHUP creates a separate derived version and preserves the original build and history. Cross-game portability uses compatibility checks and conversion rather than silently deleting modifications.
 - This preserves broad creative freedom while keeping fair classes, anti-cheat, simulation safety and real-world legal/event regulations intact.
+
+
+### CASHUP Flexible Free, Paid, Advertising & Affiliate Model
+- Policy: `games/flexible-monetization-policy.json`.
+- CASHUP intentionally combines free core access, optional paid products/services, ad-supported experiences, disclosed affiliate commerce and partner-funded B2B offers. The model is selected feature by feature rather than forcing one model on the whole ecosystem.
+- Free participation and practice remain available wherever practical; premium upgrades must add clear value. No pay-to-win, hidden charges or deceptive advertising.
+- Ads and sponsored content are labelled; rewarded ads are voluntary. Affiliate links are disclosed and merchants handle fulfilment unless a separate approved agreement says otherwise. Cashback/rewards must be partner-funded or otherwise explicitly funded and approved.
+- Paid competition access is only a possible future option after jurisdiction-specific legal review, transparent terms/refunds, age controls and anti-fraud gates.
+- Specification only: no payment processor, subscription, ad network, affiliate tracking, campaign, partner contract, cashback or paid entry is activated. No spend or commitment is authorized.
