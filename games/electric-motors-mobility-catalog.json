@@ -1,0 +1,3654 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "cashup-electric-motors-and-powertrain-world",
+  "title": "CASHUP Electric Motors & Powertrain World",
+  "status": "approved-product-direction-and-concept-backlog",
+  "approvedByFounder": true,
+  "implementationStatus": "catalogue-concepts-only-no-games-hardware-or-industrial-systems-implemented",
+  "openEnded": true,
+  "domainCount": 24,
+  "conceptCount": 120,
+  "scope": "A permanent cross-sector catalogue for electric motors, traction systems, actuators, power electronics, batteries, charging, control, maintenance, manufacturing, competition and circularity. Covers road, track, sea, air, rail, agriculture, construction, industry, buildings, homes, robotics, logistics, underwater and space applications.",
+  "domains": [
+    {
+      "id": "passenger-ev",
+      "name": "Passenger Electric Vehicles",
+      "scope": "cars, crossovers, vans and performance EVs",
+      "conceptCount": 5
+    },
+    {
+      "id": "commercial-electric-fleets",
+      "name": "Commercial Electric Fleets",
+      "scope": "delivery vans, buses, coaches, taxis and fleet depots",
+      "conceptCount": 5
+    },
+    {
+      "id": "electric-motorsport",
+      "name": "Electric Motorsport",
+      "scope": "single-seaters, touring cars, endurance, rally and hillclimb",
+      "conceptCount": 5
+    },
+    {
+      "id": "electric-motorcycles",
+      "name": "Electric Motorcycles",
+      "scope": "road, trail, motocross, enduro and trials motorcycles",
+      "conceptCount": 5
+    },
+    {
+      "id": "micromobility",
+      "name": "Electric Micromobility",
+      "scope": "scooters, bicycles, cargo bikes and accessible mobility",
+      "conceptCount": 5
+    },
+    {
+      "id": "offroad-utility",
+      "name": "Electric Off-road and Utility Vehicles",
+      "scope": "UTVs, work vehicles, rescue and expedition platforms",
+      "conceptCount": 5
+    },
+    {
+      "id": "marine-electric",
+      "name": "Electric Marine Systems",
+      "scope": "boats, ferries, yachts, hydrofoils and port craft",
+      "conceptCount": 5
+    },
+    {
+      "id": "rail-traction",
+      "name": "Rail Traction and Transit",
+      "scope": "locomotives, metros, trams, regional and high-speed trains",
+      "conceptCount": 5
+    },
+    {
+      "id": "aviation-electric",
+      "name": "Electric Aviation",
+      "scope": "training aircraft, commuter aircraft and hybrid-electric demonstrators",
+      "conceptCount": 5
+    },
+    {
+      "id": "electric-helicopters",
+      "name": "Electric Rotorcraft",
+      "scope": "eVTOL, electric helicopters and rescue rotorcraft concepts",
+      "conceptCount": 5
+    },
+    {
+      "id": "drones-uav",
+      "name": "Electric Drones and UAVs",
+      "scope": "multirotors, fixed-wing drones, cargo and inspection UAVs",
+      "conceptCount": 5
+    },
+    {
+      "id": "agricultural-electric",
+      "name": "Electric Agriculture",
+      "scope": "tractors, harvesters, irrigation, orchard and autonomous farm machines",
+      "conceptCount": 5
+    },
+    {
+      "id": "construction-electric",
+      "name": "Electric Construction Equipment",
+      "scope": "excavators, loaders, cranes, lifts and compact machinery",
+      "conceptCount": 5
+    },
+    {
+      "id": "mining-electric",
+      "name": "Electric Mining and Quarry Equipment",
+      "scope": "haul trucks, loaders, drilling and underground fleets",
+      "conceptCount": 5
+    },
+    {
+      "id": "industrial-drives",
+      "name": "Industrial Electric Drives",
+      "scope": "motors, inverters, servo systems, pumps, fans and compressors",
+      "conceptCount": 5
+    },
+    {
+      "id": "robotics-actuators",
+      "name": "Robotics and Electric Actuation",
+      "scope": "robot arms, mobile robots, cobots and precision actuators",
+      "conceptCount": 5
+    },
+    {
+      "id": "warehousing-electric",
+      "name": "Electric Logistics and Warehousing",
+      "scope": "forklifts, pallet movers, AGVs, AMRs and automated storage",
+      "conceptCount": 5
+    },
+    {
+      "id": "home-appliances",
+      "name": "Home and Commercial Appliances",
+      "scope": "washers, dryers, refrigeration, kitchen and cleaning motors",
+      "conceptCount": 5
+    },
+    {
+      "id": "building-systems",
+      "name": "Building and Infrastructure Systems",
+      "scope": "HVAC, lifts, escalators, pumps, ventilation and water systems",
+      "conceptCount": 5
+    },
+    {
+      "id": "power-tools",
+      "name": "Electric Tools and Outdoor Equipment",
+      "scope": "tools, lawn equipment, chainsaws and professional machinery",
+      "conceptCount": 5
+    },
+    {
+      "id": "marine-underwater",
+      "name": "Underwater Electric Propulsion",
+      "scope": "ROVs, AUVs, thrusters, submarines and underwater research systems",
+      "conceptCount": 5
+    },
+    {
+      "id": "space-electric",
+      "name": "Spacecraft Electric Propulsion",
+      "scope": "satellite reaction wheels, electric propulsion and rover drives",
+      "conceptCount": 5
+    },
+    {
+      "id": "charging-energy",
+      "name": "Charging, Batteries and Energy Systems",
+      "scope": "charging networks, battery packs, swapping, storage and microgrids",
+      "conceptCount": 5
+    },
+    {
+      "id": "motor-recycling",
+      "name": "Motor Manufacturing and Circularity",
+      "scope": "motor design, materials, production, diagnostics, repair and recycling",
+      "conceptCount": 5
+    }
+  ],
+  "concepts": [
+    {
+      "id": "passenger-ev-01",
+      "title": "Passenger Electric Vehicles: Rescue, Restore and Rebuild",
+      "domainId": "passenger-ev",
+      "domainName": "Passenger Electric Vehicles",
+      "scope": "cars, crossovers, vans and performance EVs",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "passenger-ev-02",
+      "title": "Passenger Electric Vehicles: Motor Design and Engineering Lab",
+      "domainId": "passenger-ev",
+      "domainName": "Passenger Electric Vehicles",
+      "scope": "cars, crossovers, vans and performance EVs",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "passenger-ev-03",
+      "title": "Passenger Electric Vehicles: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "passenger-ev",
+      "domainName": "Passenger Electric Vehicles",
+      "scope": "cars, crossovers, vans and performance EVs",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "passenger-ev-04",
+      "title": "Passenger Electric Vehicles: Career, Fleet and Operations Manager",
+      "domainId": "passenger-ev",
+      "domainName": "Passenger Electric Vehicles",
+      "scope": "cars, crossovers, vans and performance EVs",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "passenger-ev-05",
+      "title": "Passenger Electric Vehicles: World Championship and Team Challenge",
+      "domainId": "passenger-ev",
+      "domainName": "Passenger Electric Vehicles",
+      "scope": "cars, crossovers, vans and performance EVs",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "commercial-electric-fleets-01",
+      "title": "Commercial Electric Fleets: Rescue, Restore and Rebuild",
+      "domainId": "commercial-electric-fleets",
+      "domainName": "Commercial Electric Fleets",
+      "scope": "delivery vans, buses, coaches, taxis and fleet depots",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "commercial-electric-fleets-02",
+      "title": "Commercial Electric Fleets: Motor Design and Engineering Lab",
+      "domainId": "commercial-electric-fleets",
+      "domainName": "Commercial Electric Fleets",
+      "scope": "delivery vans, buses, coaches, taxis and fleet depots",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "commercial-electric-fleets-03",
+      "title": "Commercial Electric Fleets: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "commercial-electric-fleets",
+      "domainName": "Commercial Electric Fleets",
+      "scope": "delivery vans, buses, coaches, taxis and fleet depots",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "commercial-electric-fleets-04",
+      "title": "Commercial Electric Fleets: Career, Fleet and Operations Manager",
+      "domainId": "commercial-electric-fleets",
+      "domainName": "Commercial Electric Fleets",
+      "scope": "delivery vans, buses, coaches, taxis and fleet depots",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "commercial-electric-fleets-05",
+      "title": "Commercial Electric Fleets: World Championship and Team Challenge",
+      "domainId": "commercial-electric-fleets",
+      "domainName": "Commercial Electric Fleets",
+      "scope": "delivery vans, buses, coaches, taxis and fleet depots",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorsport-01",
+      "title": "Electric Motorsport: Rescue, Restore and Rebuild",
+      "domainId": "electric-motorsport",
+      "domainName": "Electric Motorsport",
+      "scope": "single-seaters, touring cars, endurance, rally and hillclimb",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorsport-02",
+      "title": "Electric Motorsport: Motor Design and Engineering Lab",
+      "domainId": "electric-motorsport",
+      "domainName": "Electric Motorsport",
+      "scope": "single-seaters, touring cars, endurance, rally and hillclimb",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorsport-03",
+      "title": "Electric Motorsport: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "electric-motorsport",
+      "domainName": "Electric Motorsport",
+      "scope": "single-seaters, touring cars, endurance, rally and hillclimb",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorsport-04",
+      "title": "Electric Motorsport: Career, Fleet and Operations Manager",
+      "domainId": "electric-motorsport",
+      "domainName": "Electric Motorsport",
+      "scope": "single-seaters, touring cars, endurance, rally and hillclimb",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorsport-05",
+      "title": "Electric Motorsport: World Championship and Team Challenge",
+      "domainId": "electric-motorsport",
+      "domainName": "Electric Motorsport",
+      "scope": "single-seaters, touring cars, endurance, rally and hillclimb",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorcycles-01",
+      "title": "Electric Motorcycles: Rescue, Restore and Rebuild",
+      "domainId": "electric-motorcycles",
+      "domainName": "Electric Motorcycles",
+      "scope": "road, trail, motocross, enduro and trials motorcycles",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorcycles-02",
+      "title": "Electric Motorcycles: Motor Design and Engineering Lab",
+      "domainId": "electric-motorcycles",
+      "domainName": "Electric Motorcycles",
+      "scope": "road, trail, motocross, enduro and trials motorcycles",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorcycles-03",
+      "title": "Electric Motorcycles: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "electric-motorcycles",
+      "domainName": "Electric Motorcycles",
+      "scope": "road, trail, motocross, enduro and trials motorcycles",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorcycles-04",
+      "title": "Electric Motorcycles: Career, Fleet and Operations Manager",
+      "domainId": "electric-motorcycles",
+      "domainName": "Electric Motorcycles",
+      "scope": "road, trail, motocross, enduro and trials motorcycles",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-motorcycles-05",
+      "title": "Electric Motorcycles: World Championship and Team Challenge",
+      "domainId": "electric-motorcycles",
+      "domainName": "Electric Motorcycles",
+      "scope": "road, trail, motocross, enduro and trials motorcycles",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "micromobility-01",
+      "title": "Electric Micromobility: Rescue, Restore and Rebuild",
+      "domainId": "micromobility",
+      "domainName": "Electric Micromobility",
+      "scope": "scooters, bicycles, cargo bikes and accessible mobility",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "micromobility-02",
+      "title": "Electric Micromobility: Motor Design and Engineering Lab",
+      "domainId": "micromobility",
+      "domainName": "Electric Micromobility",
+      "scope": "scooters, bicycles, cargo bikes and accessible mobility",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "micromobility-03",
+      "title": "Electric Micromobility: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "micromobility",
+      "domainName": "Electric Micromobility",
+      "scope": "scooters, bicycles, cargo bikes and accessible mobility",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "micromobility-04",
+      "title": "Electric Micromobility: Career, Fleet and Operations Manager",
+      "domainId": "micromobility",
+      "domainName": "Electric Micromobility",
+      "scope": "scooters, bicycles, cargo bikes and accessible mobility",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "micromobility-05",
+      "title": "Electric Micromobility: World Championship and Team Challenge",
+      "domainId": "micromobility",
+      "domainName": "Electric Micromobility",
+      "scope": "scooters, bicycles, cargo bikes and accessible mobility",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "offroad-utility-01",
+      "title": "Electric Off-road and Utility Vehicles: Rescue, Restore and Rebuild",
+      "domainId": "offroad-utility",
+      "domainName": "Electric Off-road and Utility Vehicles",
+      "scope": "UTVs, work vehicles, rescue and expedition platforms",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "offroad-utility-02",
+      "title": "Electric Off-road and Utility Vehicles: Motor Design and Engineering Lab",
+      "domainId": "offroad-utility",
+      "domainName": "Electric Off-road and Utility Vehicles",
+      "scope": "UTVs, work vehicles, rescue and expedition platforms",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "offroad-utility-03",
+      "title": "Electric Off-road and Utility Vehicles: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "offroad-utility",
+      "domainName": "Electric Off-road and Utility Vehicles",
+      "scope": "UTVs, work vehicles, rescue and expedition platforms",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "offroad-utility-04",
+      "title": "Electric Off-road and Utility Vehicles: Career, Fleet and Operations Manager",
+      "domainId": "offroad-utility",
+      "domainName": "Electric Off-road and Utility Vehicles",
+      "scope": "UTVs, work vehicles, rescue and expedition platforms",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "offroad-utility-05",
+      "title": "Electric Off-road and Utility Vehicles: World Championship and Team Challenge",
+      "domainId": "offroad-utility",
+      "domainName": "Electric Off-road and Utility Vehicles",
+      "scope": "UTVs, work vehicles, rescue and expedition platforms",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-electric-01",
+      "title": "Electric Marine Systems: Rescue, Restore and Rebuild",
+      "domainId": "marine-electric",
+      "domainName": "Electric Marine Systems",
+      "scope": "boats, ferries, yachts, hydrofoils and port craft",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-electric-02",
+      "title": "Electric Marine Systems: Motor Design and Engineering Lab",
+      "domainId": "marine-electric",
+      "domainName": "Electric Marine Systems",
+      "scope": "boats, ferries, yachts, hydrofoils and port craft",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-electric-03",
+      "title": "Electric Marine Systems: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "marine-electric",
+      "domainName": "Electric Marine Systems",
+      "scope": "boats, ferries, yachts, hydrofoils and port craft",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-electric-04",
+      "title": "Electric Marine Systems: Career, Fleet and Operations Manager",
+      "domainId": "marine-electric",
+      "domainName": "Electric Marine Systems",
+      "scope": "boats, ferries, yachts, hydrofoils and port craft",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-electric-05",
+      "title": "Electric Marine Systems: World Championship and Team Challenge",
+      "domainId": "marine-electric",
+      "domainName": "Electric Marine Systems",
+      "scope": "boats, ferries, yachts, hydrofoils and port craft",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "rail-traction-01",
+      "title": "Rail Traction and Transit: Rescue, Restore and Rebuild",
+      "domainId": "rail-traction",
+      "domainName": "Rail Traction and Transit",
+      "scope": "locomotives, metros, trams, regional and high-speed trains",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "rail-traction-02",
+      "title": "Rail Traction and Transit: Motor Design and Engineering Lab",
+      "domainId": "rail-traction",
+      "domainName": "Rail Traction and Transit",
+      "scope": "locomotives, metros, trams, regional and high-speed trains",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "rail-traction-03",
+      "title": "Rail Traction and Transit: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "rail-traction",
+      "domainName": "Rail Traction and Transit",
+      "scope": "locomotives, metros, trams, regional and high-speed trains",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "rail-traction-04",
+      "title": "Rail Traction and Transit: Career, Fleet and Operations Manager",
+      "domainId": "rail-traction",
+      "domainName": "Rail Traction and Transit",
+      "scope": "locomotives, metros, trams, regional and high-speed trains",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "rail-traction-05",
+      "title": "Rail Traction and Transit: World Championship and Team Challenge",
+      "domainId": "rail-traction",
+      "domainName": "Rail Traction and Transit",
+      "scope": "locomotives, metros, trams, regional and high-speed trains",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "aviation-electric-01",
+      "title": "Electric Aviation: Rescue, Restore and Rebuild",
+      "domainId": "aviation-electric",
+      "domainName": "Electric Aviation",
+      "scope": "training aircraft, commuter aircraft and hybrid-electric demonstrators",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "aviation-electric-02",
+      "title": "Electric Aviation: Motor Design and Engineering Lab",
+      "domainId": "aviation-electric",
+      "domainName": "Electric Aviation",
+      "scope": "training aircraft, commuter aircraft and hybrid-electric demonstrators",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "aviation-electric-03",
+      "title": "Electric Aviation: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "aviation-electric",
+      "domainName": "Electric Aviation",
+      "scope": "training aircraft, commuter aircraft and hybrid-electric demonstrators",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "aviation-electric-04",
+      "title": "Electric Aviation: Career, Fleet and Operations Manager",
+      "domainId": "aviation-electric",
+      "domainName": "Electric Aviation",
+      "scope": "training aircraft, commuter aircraft and hybrid-electric demonstrators",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "aviation-electric-05",
+      "title": "Electric Aviation: World Championship and Team Challenge",
+      "domainId": "aviation-electric",
+      "domainName": "Electric Aviation",
+      "scope": "training aircraft, commuter aircraft and hybrid-electric demonstrators",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-helicopters-01",
+      "title": "Electric Rotorcraft: Rescue, Restore and Rebuild",
+      "domainId": "electric-helicopters",
+      "domainName": "Electric Rotorcraft",
+      "scope": "eVTOL, electric helicopters and rescue rotorcraft concepts",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-helicopters-02",
+      "title": "Electric Rotorcraft: Motor Design and Engineering Lab",
+      "domainId": "electric-helicopters",
+      "domainName": "Electric Rotorcraft",
+      "scope": "eVTOL, electric helicopters and rescue rotorcraft concepts",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-helicopters-03",
+      "title": "Electric Rotorcraft: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "electric-helicopters",
+      "domainName": "Electric Rotorcraft",
+      "scope": "eVTOL, electric helicopters and rescue rotorcraft concepts",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-helicopters-04",
+      "title": "Electric Rotorcraft: Career, Fleet and Operations Manager",
+      "domainId": "electric-helicopters",
+      "domainName": "Electric Rotorcraft",
+      "scope": "eVTOL, electric helicopters and rescue rotorcraft concepts",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "electric-helicopters-05",
+      "title": "Electric Rotorcraft: World Championship and Team Challenge",
+      "domainId": "electric-helicopters",
+      "domainName": "Electric Rotorcraft",
+      "scope": "eVTOL, electric helicopters and rescue rotorcraft concepts",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-uav-01",
+      "title": "Electric Drones and UAVs: Rescue, Restore and Rebuild",
+      "domainId": "drones-uav",
+      "domainName": "Electric Drones and UAVs",
+      "scope": "multirotors, fixed-wing drones, cargo and inspection UAVs",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-uav-02",
+      "title": "Electric Drones and UAVs: Motor Design and Engineering Lab",
+      "domainId": "drones-uav",
+      "domainName": "Electric Drones and UAVs",
+      "scope": "multirotors, fixed-wing drones, cargo and inspection UAVs",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-uav-03",
+      "title": "Electric Drones and UAVs: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "drones-uav",
+      "domainName": "Electric Drones and UAVs",
+      "scope": "multirotors, fixed-wing drones, cargo and inspection UAVs",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-uav-04",
+      "title": "Electric Drones and UAVs: Career, Fleet and Operations Manager",
+      "domainId": "drones-uav",
+      "domainName": "Electric Drones and UAVs",
+      "scope": "multirotors, fixed-wing drones, cargo and inspection UAVs",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "drones-uav-05",
+      "title": "Electric Drones and UAVs: World Championship and Team Challenge",
+      "domainId": "drones-uav",
+      "domainName": "Electric Drones and UAVs",
+      "scope": "multirotors, fixed-wing drones, cargo and inspection UAVs",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "agricultural-electric-01",
+      "title": "Electric Agriculture: Rescue, Restore and Rebuild",
+      "domainId": "agricultural-electric",
+      "domainName": "Electric Agriculture",
+      "scope": "tractors, harvesters, irrigation, orchard and autonomous farm machines",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "agricultural-electric-02",
+      "title": "Electric Agriculture: Motor Design and Engineering Lab",
+      "domainId": "agricultural-electric",
+      "domainName": "Electric Agriculture",
+      "scope": "tractors, harvesters, irrigation, orchard and autonomous farm machines",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "agricultural-electric-03",
+      "title": "Electric Agriculture: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "agricultural-electric",
+      "domainName": "Electric Agriculture",
+      "scope": "tractors, harvesters, irrigation, orchard and autonomous farm machines",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "agricultural-electric-04",
+      "title": "Electric Agriculture: Career, Fleet and Operations Manager",
+      "domainId": "agricultural-electric",
+      "domainName": "Electric Agriculture",
+      "scope": "tractors, harvesters, irrigation, orchard and autonomous farm machines",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "agricultural-electric-05",
+      "title": "Electric Agriculture: World Championship and Team Challenge",
+      "domainId": "agricultural-electric",
+      "domainName": "Electric Agriculture",
+      "scope": "tractors, harvesters, irrigation, orchard and autonomous farm machines",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "construction-electric-01",
+      "title": "Electric Construction Equipment: Rescue, Restore and Rebuild",
+      "domainId": "construction-electric",
+      "domainName": "Electric Construction Equipment",
+      "scope": "excavators, loaders, cranes, lifts and compact machinery",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "construction-electric-02",
+      "title": "Electric Construction Equipment: Motor Design and Engineering Lab",
+      "domainId": "construction-electric",
+      "domainName": "Electric Construction Equipment",
+      "scope": "excavators, loaders, cranes, lifts and compact machinery",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "construction-electric-03",
+      "title": "Electric Construction Equipment: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "construction-electric",
+      "domainName": "Electric Construction Equipment",
+      "scope": "excavators, loaders, cranes, lifts and compact machinery",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "construction-electric-04",
+      "title": "Electric Construction Equipment: Career, Fleet and Operations Manager",
+      "domainId": "construction-electric",
+      "domainName": "Electric Construction Equipment",
+      "scope": "excavators, loaders, cranes, lifts and compact machinery",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "construction-electric-05",
+      "title": "Electric Construction Equipment: World Championship and Team Challenge",
+      "domainId": "construction-electric",
+      "domainName": "Electric Construction Equipment",
+      "scope": "excavators, loaders, cranes, lifts and compact machinery",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "mining-electric-01",
+      "title": "Electric Mining and Quarry Equipment: Rescue, Restore and Rebuild",
+      "domainId": "mining-electric",
+      "domainName": "Electric Mining and Quarry Equipment",
+      "scope": "haul trucks, loaders, drilling and underground fleets",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "mining-electric-02",
+      "title": "Electric Mining and Quarry Equipment: Motor Design and Engineering Lab",
+      "domainId": "mining-electric",
+      "domainName": "Electric Mining and Quarry Equipment",
+      "scope": "haul trucks, loaders, drilling and underground fleets",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "mining-electric-03",
+      "title": "Electric Mining and Quarry Equipment: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "mining-electric",
+      "domainName": "Electric Mining and Quarry Equipment",
+      "scope": "haul trucks, loaders, drilling and underground fleets",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "mining-electric-04",
+      "title": "Electric Mining and Quarry Equipment: Career, Fleet and Operations Manager",
+      "domainId": "mining-electric",
+      "domainName": "Electric Mining and Quarry Equipment",
+      "scope": "haul trucks, loaders, drilling and underground fleets",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "mining-electric-05",
+      "title": "Electric Mining and Quarry Equipment: World Championship and Team Challenge",
+      "domainId": "mining-electric",
+      "domainName": "Electric Mining and Quarry Equipment",
+      "scope": "haul trucks, loaders, drilling and underground fleets",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "industrial-drives-01",
+      "title": "Industrial Electric Drives: Rescue, Restore and Rebuild",
+      "domainId": "industrial-drives",
+      "domainName": "Industrial Electric Drives",
+      "scope": "motors, inverters, servo systems, pumps, fans and compressors",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "industrial-drives-02",
+      "title": "Industrial Electric Drives: Motor Design and Engineering Lab",
+      "domainId": "industrial-drives",
+      "domainName": "Industrial Electric Drives",
+      "scope": "motors, inverters, servo systems, pumps, fans and compressors",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "industrial-drives-03",
+      "title": "Industrial Electric Drives: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "industrial-drives",
+      "domainName": "Industrial Electric Drives",
+      "scope": "motors, inverters, servo systems, pumps, fans and compressors",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "industrial-drives-04",
+      "title": "Industrial Electric Drives: Career, Fleet and Operations Manager",
+      "domainId": "industrial-drives",
+      "domainName": "Industrial Electric Drives",
+      "scope": "motors, inverters, servo systems, pumps, fans and compressors",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "industrial-drives-05",
+      "title": "Industrial Electric Drives: World Championship and Team Challenge",
+      "domainId": "industrial-drives",
+      "domainName": "Industrial Electric Drives",
+      "scope": "motors, inverters, servo systems, pumps, fans and compressors",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-actuators-01",
+      "title": "Robotics and Electric Actuation: Rescue, Restore and Rebuild",
+      "domainId": "robotics-actuators",
+      "domainName": "Robotics and Electric Actuation",
+      "scope": "robot arms, mobile robots, cobots and precision actuators",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-actuators-02",
+      "title": "Robotics and Electric Actuation: Motor Design and Engineering Lab",
+      "domainId": "robotics-actuators",
+      "domainName": "Robotics and Electric Actuation",
+      "scope": "robot arms, mobile robots, cobots and precision actuators",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-actuators-03",
+      "title": "Robotics and Electric Actuation: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "robotics-actuators",
+      "domainName": "Robotics and Electric Actuation",
+      "scope": "robot arms, mobile robots, cobots and precision actuators",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-actuators-04",
+      "title": "Robotics and Electric Actuation: Career, Fleet and Operations Manager",
+      "domainId": "robotics-actuators",
+      "domainName": "Robotics and Electric Actuation",
+      "scope": "robot arms, mobile robots, cobots and precision actuators",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-actuators-05",
+      "title": "Robotics and Electric Actuation: World Championship and Team Challenge",
+      "domainId": "robotics-actuators",
+      "domainName": "Robotics and Electric Actuation",
+      "scope": "robot arms, mobile robots, cobots and precision actuators",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "warehousing-electric-01",
+      "title": "Electric Logistics and Warehousing: Rescue, Restore and Rebuild",
+      "domainId": "warehousing-electric",
+      "domainName": "Electric Logistics and Warehousing",
+      "scope": "forklifts, pallet movers, AGVs, AMRs and automated storage",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "warehousing-electric-02",
+      "title": "Electric Logistics and Warehousing: Motor Design and Engineering Lab",
+      "domainId": "warehousing-electric",
+      "domainName": "Electric Logistics and Warehousing",
+      "scope": "forklifts, pallet movers, AGVs, AMRs and automated storage",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "warehousing-electric-03",
+      "title": "Electric Logistics and Warehousing: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "warehousing-electric",
+      "domainName": "Electric Logistics and Warehousing",
+      "scope": "forklifts, pallet movers, AGVs, AMRs and automated storage",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "warehousing-electric-04",
+      "title": "Electric Logistics and Warehousing: Career, Fleet and Operations Manager",
+      "domainId": "warehousing-electric",
+      "domainName": "Electric Logistics and Warehousing",
+      "scope": "forklifts, pallet movers, AGVs, AMRs and automated storage",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "warehousing-electric-05",
+      "title": "Electric Logistics and Warehousing: World Championship and Team Challenge",
+      "domainId": "warehousing-electric",
+      "domainName": "Electric Logistics and Warehousing",
+      "scope": "forklifts, pallet movers, AGVs, AMRs and automated storage",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "home-appliances-01",
+      "title": "Home and Commercial Appliances: Rescue, Restore and Rebuild",
+      "domainId": "home-appliances",
+      "domainName": "Home and Commercial Appliances",
+      "scope": "washers, dryers, refrigeration, kitchen and cleaning motors",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "home-appliances-02",
+      "title": "Home and Commercial Appliances: Motor Design and Engineering Lab",
+      "domainId": "home-appliances",
+      "domainName": "Home and Commercial Appliances",
+      "scope": "washers, dryers, refrigeration, kitchen and cleaning motors",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "home-appliances-03",
+      "title": "Home and Commercial Appliances: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "home-appliances",
+      "domainName": "Home and Commercial Appliances",
+      "scope": "washers, dryers, refrigeration, kitchen and cleaning motors",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "home-appliances-04",
+      "title": "Home and Commercial Appliances: Career, Fleet and Operations Manager",
+      "domainId": "home-appliances",
+      "domainName": "Home and Commercial Appliances",
+      "scope": "washers, dryers, refrigeration, kitchen and cleaning motors",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "home-appliances-05",
+      "title": "Home and Commercial Appliances: World Championship and Team Challenge",
+      "domainId": "home-appliances",
+      "domainName": "Home and Commercial Appliances",
+      "scope": "washers, dryers, refrigeration, kitchen and cleaning motors",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "building-systems-01",
+      "title": "Building and Infrastructure Systems: Rescue, Restore and Rebuild",
+      "domainId": "building-systems",
+      "domainName": "Building and Infrastructure Systems",
+      "scope": "HVAC, lifts, escalators, pumps, ventilation and water systems",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "building-systems-02",
+      "title": "Building and Infrastructure Systems: Motor Design and Engineering Lab",
+      "domainId": "building-systems",
+      "domainName": "Building and Infrastructure Systems",
+      "scope": "HVAC, lifts, escalators, pumps, ventilation and water systems",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "building-systems-03",
+      "title": "Building and Infrastructure Systems: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "building-systems",
+      "domainName": "Building and Infrastructure Systems",
+      "scope": "HVAC, lifts, escalators, pumps, ventilation and water systems",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "building-systems-04",
+      "title": "Building and Infrastructure Systems: Career, Fleet and Operations Manager",
+      "domainId": "building-systems",
+      "domainName": "Building and Infrastructure Systems",
+      "scope": "HVAC, lifts, escalators, pumps, ventilation and water systems",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "building-systems-05",
+      "title": "Building and Infrastructure Systems: World Championship and Team Challenge",
+      "domainId": "building-systems",
+      "domainName": "Building and Infrastructure Systems",
+      "scope": "HVAC, lifts, escalators, pumps, ventilation and water systems",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-tools-01",
+      "title": "Electric Tools and Outdoor Equipment: Rescue, Restore and Rebuild",
+      "domainId": "power-tools",
+      "domainName": "Electric Tools and Outdoor Equipment",
+      "scope": "tools, lawn equipment, chainsaws and professional machinery",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-tools-02",
+      "title": "Electric Tools and Outdoor Equipment: Motor Design and Engineering Lab",
+      "domainId": "power-tools",
+      "domainName": "Electric Tools and Outdoor Equipment",
+      "scope": "tools, lawn equipment, chainsaws and professional machinery",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-tools-03",
+      "title": "Electric Tools and Outdoor Equipment: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "power-tools",
+      "domainName": "Electric Tools and Outdoor Equipment",
+      "scope": "tools, lawn equipment, chainsaws and professional machinery",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-tools-04",
+      "title": "Electric Tools and Outdoor Equipment: Career, Fleet and Operations Manager",
+      "domainId": "power-tools",
+      "domainName": "Electric Tools and Outdoor Equipment",
+      "scope": "tools, lawn equipment, chainsaws and professional machinery",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "power-tools-05",
+      "title": "Electric Tools and Outdoor Equipment: World Championship and Team Challenge",
+      "domainId": "power-tools",
+      "domainName": "Electric Tools and Outdoor Equipment",
+      "scope": "tools, lawn equipment, chainsaws and professional machinery",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-underwater-01",
+      "title": "Underwater Electric Propulsion: Rescue, Restore and Rebuild",
+      "domainId": "marine-underwater",
+      "domainName": "Underwater Electric Propulsion",
+      "scope": "ROVs, AUVs, thrusters, submarines and underwater research systems",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-underwater-02",
+      "title": "Underwater Electric Propulsion: Motor Design and Engineering Lab",
+      "domainId": "marine-underwater",
+      "domainName": "Underwater Electric Propulsion",
+      "scope": "ROVs, AUVs, thrusters, submarines and underwater research systems",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-underwater-03",
+      "title": "Underwater Electric Propulsion: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "marine-underwater",
+      "domainName": "Underwater Electric Propulsion",
+      "scope": "ROVs, AUVs, thrusters, submarines and underwater research systems",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-underwater-04",
+      "title": "Underwater Electric Propulsion: Career, Fleet and Operations Manager",
+      "domainId": "marine-underwater",
+      "domainName": "Underwater Electric Propulsion",
+      "scope": "ROVs, AUVs, thrusters, submarines and underwater research systems",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-underwater-05",
+      "title": "Underwater Electric Propulsion: World Championship and Team Challenge",
+      "domainId": "marine-underwater",
+      "domainName": "Underwater Electric Propulsion",
+      "scope": "ROVs, AUVs, thrusters, submarines and underwater research systems",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "space-electric-01",
+      "title": "Spacecraft Electric Propulsion: Rescue, Restore and Rebuild",
+      "domainId": "space-electric",
+      "domainName": "Spacecraft Electric Propulsion",
+      "scope": "satellite reaction wheels, electric propulsion and rover drives",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "space-electric-02",
+      "title": "Spacecraft Electric Propulsion: Motor Design and Engineering Lab",
+      "domainId": "space-electric",
+      "domainName": "Spacecraft Electric Propulsion",
+      "scope": "satellite reaction wheels, electric propulsion and rover drives",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "space-electric-03",
+      "title": "Spacecraft Electric Propulsion: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "space-electric",
+      "domainName": "Spacecraft Electric Propulsion",
+      "scope": "satellite reaction wheels, electric propulsion and rover drives",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "space-electric-04",
+      "title": "Spacecraft Electric Propulsion: Career, Fleet and Operations Manager",
+      "domainId": "space-electric",
+      "domainName": "Spacecraft Electric Propulsion",
+      "scope": "satellite reaction wheels, electric propulsion and rover drives",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "space-electric-05",
+      "title": "Spacecraft Electric Propulsion: World Championship and Team Challenge",
+      "domainId": "space-electric",
+      "domainName": "Spacecraft Electric Propulsion",
+      "scope": "satellite reaction wheels, electric propulsion and rover drives",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "charging-energy-01",
+      "title": "Charging, Batteries and Energy Systems: Rescue, Restore and Rebuild",
+      "domainId": "charging-energy",
+      "domainName": "Charging, Batteries and Energy Systems",
+      "scope": "charging networks, battery packs, swapping, storage and microgrids",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "charging-energy-02",
+      "title": "Charging, Batteries and Energy Systems: Motor Design and Engineering Lab",
+      "domainId": "charging-energy",
+      "domainName": "Charging, Batteries and Energy Systems",
+      "scope": "charging networks, battery packs, swapping, storage and microgrids",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "charging-energy-03",
+      "title": "Charging, Batteries and Energy Systems: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "charging-energy",
+      "domainName": "Charging, Batteries and Energy Systems",
+      "scope": "charging networks, battery packs, swapping, storage and microgrids",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "charging-energy-04",
+      "title": "Charging, Batteries and Energy Systems: Career, Fleet and Operations Manager",
+      "domainId": "charging-energy",
+      "domainName": "Charging, Batteries and Energy Systems",
+      "scope": "charging networks, battery packs, swapping, storage and microgrids",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "charging-energy-05",
+      "title": "Charging, Batteries and Energy Systems: World Championship and Team Challenge",
+      "domainId": "charging-energy",
+      "domainName": "Charging, Batteries and Energy Systems",
+      "scope": "charging networks, battery packs, swapping, storage and microgrids",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motor-recycling-01",
+      "title": "Motor Manufacturing and Circularity: Rescue, Restore and Rebuild",
+      "domainId": "motor-recycling",
+      "domainName": "Motor Manufacturing and Circularity",
+      "scope": "motor design, materials, production, diagnostics, repair and recycling",
+      "productType": "simulation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "salvage-and-restoration",
+        "engineering-sandbox",
+        "diagnostic-missions",
+        "career-progression"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motor-recycling-02",
+      "title": "Motor Manufacturing and Circularity: Motor Design and Engineering Lab",
+      "domainId": "motor-recycling",
+      "domainName": "Motor Manufacturing and Circularity",
+      "scope": "motor design, materials, production, diagnostics, repair and recycling",
+      "productType": "engineering",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "design-workshop",
+        "component-assembly",
+        "simulation-challenges",
+        "engineering-league"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motor-recycling-03",
+      "title": "Motor Manufacturing and Circularity: Powertrain Tuning and Efficiency Challenge",
+      "domainId": "motor-recycling",
+      "domainName": "Motor Manufacturing and Circularity",
+      "scope": "motor design, materials, production, diagnostics, repair and recycling",
+      "productType": "optimization",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "setup-and-optimization",
+        "time-trial",
+        "technical-challenges",
+        "ranked-championship"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motor-recycling-04",
+      "title": "Motor Manufacturing and Circularity: Career, Fleet and Operations Manager",
+      "domainId": "motor-recycling",
+      "domainName": "Motor Manufacturing and Circularity",
+      "scope": "motor design, materials, production, diagnostics, repair and recycling",
+      "productType": "management",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "fleet-management",
+        "route-planning",
+        "service-and-maintenance",
+        "cooperative-operations"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motor-recycling-05",
+      "title": "Motor Manufacturing and Circularity: World Championship and Team Challenge",
+      "domainId": "motor-recycling",
+      "domainName": "Motor Manufacturing and Circularity",
+      "scope": "motor design, materials, production, diagnostics, repair and recycling",
+      "productType": "competition",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "modes": [
+        "qualifying",
+        "championship",
+        "team-management",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    }
+  ],
+  "crossLinks": {
+    "machinesMobilityCatalog": "games/machines-mobility-catalog.json",
+    "electronicsTechnologyCatalog": "games/electronics-technology-catalog.json",
+    "competitionNetworkPolicy": "games/competition-network-policy.json",
+    "integratedRule": "Electric powertrain and motor-system concepts may belong to more than one division; shared technology is indexed once here and referenced by its application domain elsewhere."
+  },
+  "policy": {
+    "development": "Internal CASHUP development and original intellectual property; no external game studios or paid development contracts.",
+    "inspiration": "Use broad engineering and industry concepts; do not copy proprietary motor designs, firmware, control software, CAD, benchmarks, trade secrets, trademarks or protected assets.",
+    "realWorldRights": "Manufacturer names, logos, exact vehicle/product designs, technical documents and licensed competitions require rights clearance or lawful independent sourcing.",
+    "safety": "Games use simulations. Real-world high-voltage, battery, charging, rotating machinery, lifting, aircraft, marine and industrial instructions require qualified safety review and must not encourage unsafe handling.",
+    "monetization": "Revenue concepts are hypotheses only; no provider, sponsor, affiliate, inventory, paid service, contract or campaign is activated.",
+    "counting": "A concept, configuration, vehicle variant, motor size, map or procedural variation is not a complete playable game. Every title needs a distinct gameplay loop and independent QA."
+  }
+}
