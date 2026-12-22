@@ -655,3 +655,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Distingue tariffe pubbliche e stato reale dell'account: nessuna fattura o sottoscrizione viene dedotta dai prezzi pubblici. I piani e i consumi effettivi richiedono verifica nelle dashboard del titolare.
 - Nessuna iscrizione, upgrade, cancellazione, pagamento o cambio billing è stato effettuato. Nuove spese e rinnovi non autorizzati restano a 0 EUR.
 - Test: `npm run test:service-cost-register`, aggiunto al workflow CI.
+
+
+## High-Value Partnership Acquisition (22/12/2026)
+- Piano di acquisizione per accordi diretti e marketplace internazionali: `docs/CASHUP-HIGH-VALUE-PARTNERSHIP-ACQUISITION-PLAN-2026-12-22.md`.
+- Registro strutturato di impact.com, Awin e CJ, modelli di compenso, scenari aritmetici non previsionali, gate e regole di sicurezza: `ecosystem/high-value-partner-acquisition-register-2026-12-22.json`.
+- Obiettivo: negoziare sponsorship prepagate, minimi garantiti contrattuali, commissioni validate, revenue share ricorrenti e accordi ibridi di alto valore; nessun ricavo è garantito senza contratto e incasso.
+- Integra i registri esistenti di 12 prospect sponsor, 14 programmi affiliate e gli strumenti commerciali già presenti; non duplica i desk esistenti.
+- Nessun contatto, candidatura, proposta, contratto, spesa, tracking, campagna o pagamento è stato attivato. Nuova spesa autorizzata: 0 EUR.
