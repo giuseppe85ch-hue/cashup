@@ -7,7 +7,7 @@ assert.equal(m.project, 'CASHUP');
 assert.equal(m.global_controls.new_spend_authorized_eur, 0);
 assert.equal(m.global_controls.recurring_spend_authorized_eur, 0);
 assert.equal(m.global_controls.scope_reduction, 'prohibited-by-this-matrix');
-assert.equal(m.divisions.length, 32, 'Expected all 32 ecosystem divisions');
+assert.equal(m.divisions.length, 33, 'Expected all 33 ecosystem divisions');
 const ids = new Set();
 for (const d of m.divisions) {
   assert.ok(d.id && !ids.has(d.id), 'Division IDs must be unique'); ids.add(d.id);
