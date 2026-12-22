@@ -50,8 +50,11 @@ assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\
 assert.match(cloud,/supabase\.auth\.onAuthStateChange\(\(event, session\)/,"cloud progress must react to auth sessions");
 assert.match(cloud,/if\s*\(pendingEvents\.length\) void flushPending\(currentUserId\)/,"queued pre-session game events must flush after sign-in");
 assert.match(cloud,/pendingEvents\.length = 0/,"queued events must be cleared on sign-out to prevent cross-account writes");
-assert.match(cloud,/\.select\("progress, score"\)/,"cloud progress must read existing values before merging");
-assert.match(cloud,/Math\.max\(plays, Math\.floor\(Number\(oldProgress\.total_plays\)/,"cloud progress must not lower the previously observed play count");
+assert.match(cloud,/supabase\.rpc\("cashup_save_game_progress"/,"game progress must use the atomic database RPC");
+assert.match(cloud,/p_expected_user_id: userId/,"game progress RPC must bind writes to the expected authenticated session");
+assert.doesNotMatch(cloud,/\.from\("player_game_progress"\)/,"client must not perform non-atomic direct progress upserts");
+
+
 assert.match(cloud,/const detail = pendingEvents\[0\]/,"cloud sync must retain the queued event until its save succeeds");
 assert.match(cloud,/pendingEvents\.shift\(\)/,"cloud sync must dequeue only after a successful save");
 assert.match(cloud,/if\s*\(pendingEvents\[0\] === detail\) pendingEvents\.shift\(\)/,"an old account flush must not dequeue a new account event after sign-out/sign-in");
