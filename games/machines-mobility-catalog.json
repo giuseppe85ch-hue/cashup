@@ -14,18 +14,18 @@
     "counting": "A concept, scaffold, procedural variation, reskin, map rotation or difficulty preset is not a playable or complete game."
   },
   "divisionCount": 16,
-  "conceptCount": 253,
+  "conceptCount": 302,
   "divisions": [
     {
       "id": "automotive-motorsport",
       "name": "Automotive & Motorsport",
-      "conceptCount": 59,
+      "conceptCount": 86,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "aviation-aircraft",
       "name": "Aircraft & Aviation",
-      "conceptCount": 20,
+      "conceptCount": 22,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
@@ -37,79 +37,79 @@
     {
       "id": "marine-powerboat",
       "name": "Marine & Powerboat",
-      "conceptCount": 20,
+      "conceptCount": 23,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "motorcycles-two-wheels",
       "name": "Motorcycles & Two Wheels",
-      "conceptCount": 20,
+      "conceptCount": 24,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "agriculture-tractors",
       "name": "Agriculture & Tractors",
-      "conceptCount": 15,
+      "conceptCount": 16,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "snow-ice-machines",
       "name": "Snow & Ice Machines",
-      "conceptCount": 15,
+      "conceptCount": 16,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "trucks-heavy-transport",
       "name": "Trucks & Heavy Transport",
-      "conceptCount": 12,
+      "conceptCount": 15,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "railways-locomotives",
       "name": "Railways & Locomotives",
-      "conceptCount": 10,
+      "conceptCount": 11,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "construction-industrial",
       "name": "Construction & Industrial Machines",
-      "conceptCount": 12,
+      "conceptCount": 13,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "karting-micromobility",
       "name": "Karting & Micromobility",
-      "conceptCount": 10,
+      "conceptCount": 11,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "offroad-special-vehicles",
       "name": "Offroad & Special Vehicles",
-      "conceptCount": 10,
+      "conceptCount": 11,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "emergency-rescue",
       "name": "Emergency & Rescue Vehicles",
-      "conceptCount": 10,
+      "conceptCount": 11,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "robotics-autonomous",
       "name": "Robotics & Autonomous Machines",
-      "conceptCount": 10,
+      "conceptCount": 11,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "space-exploration",
       "name": "Space & Exploration Vehicles",
-      "conceptCount": 10,
+      "conceptCount": 11,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     },
     {
       "id": "alternative-flight",
       "name": "Alternative Flight & Ballooning",
-      "conceptCount": 10,
+      "conceptCount": 11,
       "scope": "Recovery, restoration, design, engineering, operation, exploration, management and/or competition, as appropriate to the discipline."
     }
   ],
@@ -7450,6 +7450,1438 @@
       ],
       "originalIpRequired": true,
       "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-060-rally-alpine-tarmac-championship",
+      "title": "Rally: Alpine Tarmac Championship",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-061-rally-gravel-stages-world-tour",
+      "title": "Rally: Gravel Stages World Tour",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-062-rally-snow-and-ice-masters",
+      "title": "Rally: Snow and Ice Masters",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-063-rally-raid-desert-endurance-expedition",
+      "title": "Rally Raid: Desert Endurance Expedition",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-064-rally-raid-cross-continent-marathon",
+      "title": "Rally Raid: Cross-Continent Marathon",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-065-rallycross-mixed-surface-arena",
+      "title": "Rallycross: Mixed-Surface Arena",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-066-hillclimb-mountain-pass-legends",
+      "title": "Hillclimb: Mountain Pass Legends",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-067-historic-rally-revival",
+      "title": "Historic Rally Revival",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-068-rally-co-driver-and-pace-note-academy",
+      "title": "Rally Co-Driver and Pace-Note Academy",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-069-rally-team-principal-and-service-park",
+      "title": "Rally Team Principal and Service Park",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-070-drag-racing-eighth-mile-showdown",
+      "title": "Drag Racing: Eighth-Mile Showdown",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-071-drag-racing-quarter-mile-championship",
+      "title": "Drag Racing: Quarter-Mile Championship",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-072-drag-racing-half-mile-velocity-trials",
+      "title": "Drag Racing: Half-Mile Velocity Trials",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-073-drag-racing-one-mile-supersprint",
+      "title": "Drag Racing: One-Mile Supersprint",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-074-drag-racing-multi-distance-grand-slam",
+      "title": "Drag Racing: Multi-Distance Grand Slam",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-075-american-stock-car-oval-series",
+      "title": "American Stock Car Oval Series",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-076-short-track-saturday-night",
+      "title": "Short Track Saturday Night",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-077-dirt-track-sprint-car-world",
+      "title": "Dirt Track Sprint Car World",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-078-midget-and-modified-dirt-nationals",
+      "title": "Midget and Modified Dirt Nationals",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-079-american-road-course-endurance",
+      "title": "American Road Course Endurance",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-080-time-attack-and-track-day-league",
+      "title": "Time Attack and Track Day League",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-081-figure-eight-and-stadium-racing",
+      "title": "Figure-Eight and Stadium Racing",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-082-demolition-derby-fictional-arena-league",
+      "title": "Demolition Derby: Fictional Arena League",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-083-ice-oval-and-snowcross-racing",
+      "title": "Ice Oval and Snowcross Racing",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-084-desert-trophy-truck-challenge",
+      "title": "Desert Trophy Truck Challenge",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-085-rock-crawling-and-technical-4x4-trials",
+      "title": "Rock Crawling and Technical 4x4 Trials",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "automotive-motorsport-086-mud-bog-and-tractor-pull-arena",
+      "title": "Mud Bog and Tractor Pull Arena",
+      "domainId": "automotive-motorsport",
+      "domainName": "Automotive & Motorsport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motorcycles-two-wheels-021-american-flat-track-championship",
+      "title": "American Flat Track Championship",
+      "domainId": "motorcycles-two-wheels",
+      "domainName": "Motorcycles & Two Wheels",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motorcycles-two-wheels-022-supercross-stadium-tour",
+      "title": "Supercross Stadium Tour",
+      "domainId": "motorcycles-two-wheels",
+      "domainName": "Motorcycles & Two Wheels",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motorcycles-two-wheels-023-enduro-and-hard-enduro-expedition",
+      "title": "Enduro and Hard Enduro Expedition",
+      "domainId": "motorcycles-two-wheels",
+      "domainName": "Motorcycles & Two Wheels",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "motorcycles-two-wheels-024-hillclimb-motorcycle-masters",
+      "title": "Hillclimb Motorcycle Masters",
+      "domainId": "motorcycles-two-wheels",
+      "domainName": "Motorcycles & Two Wheels",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "trucks-heavy-transport-013-monster-truck-freestyle-and-racing-league",
+      "title": "Monster Truck Freestyle and Racing League",
+      "domainId": "trucks-heavy-transport",
+      "domainName": "Trucks & Heavy Transport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "trucks-heavy-transport-014-big-rig-truck-pull-championship",
+      "title": "Big Rig Truck Pull Championship",
+      "domainId": "trucks-heavy-transport",
+      "domainName": "Trucks & Heavy Transport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "trucks-heavy-transport-015-truck-circuit-and-endurance-cup",
+      "title": "Truck Circuit and Endurance Cup",
+      "domainId": "trucks-heavy-transport",
+      "domainName": "Trucks & Heavy Transport",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-powerboat-021-offshore-powerboat-endurance-world",
+      "title": "Offshore Powerboat Endurance World",
+      "domainId": "marine-powerboat",
+      "domainName": "Marine & Powerboat",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-powerboat-022-hydroplane-and-unlimited-boat-racing",
+      "title": "Hydroplane and Unlimited Boat Racing",
+      "domainId": "marine-powerboat",
+      "domainName": "Marine & Powerboat",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "marine-powerboat-023-sailing-regatta-and-ocean-passage-cup",
+      "title": "Sailing Regatta and Ocean Passage Cup",
+      "domainId": "marine-powerboat",
+      "domainName": "Marine & Powerboat",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "aviation-aircraft-021-air-race-and-precision-navigation-series",
+      "title": "Air Race and Precision Navigation Series",
+      "domainId": "aviation-aircraft",
+      "domainName": "Aircraft & Aviation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "aviation-aircraft-022-glider-cross-country-and-precision-trials",
+      "title": "Glider Cross-Country and Precision Trials",
+      "domainId": "aviation-aircraft",
+      "domainName": "Aircraft & Aviation",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "agriculture-tractors-016-tractor-pull-and-agricultural-trials",
+      "title": "Tractor Pull and Agricultural Trials",
+      "domainId": "agriculture-tractors",
+      "domainName": "Agriculture & Tractors",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "snow-ice-machines-016-snowmobile-cross-country-and-oval-series",
+      "title": "Snowmobile Cross-Country and Oval Series",
+      "domainId": "snow-ice-machines",
+      "domainName": "Snow & Ice Machines",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "karting-micromobility-011-kart-sprint-endurance-and-relay-cup",
+      "title": "Kart Sprint, Endurance and Relay Cup",
+      "domainId": "karting-micromobility",
+      "domainName": "Karting & Micromobility",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "offroad-special-vehicles-011-utv-and-side-by-side-desert-rally",
+      "title": "UTV and Side-by-Side Desert Rally",
+      "domainId": "offroad-special-vehicles",
+      "domainName": "Offroad & Special Vehicles",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "construction-industrial-013-heavy-equipment-precision-operator-trials",
+      "title": "Heavy Equipment Precision Operator Trials",
+      "domainId": "construction-industrial",
+      "domainName": "Construction & Industrial Machines",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "railways-locomotives-011-rail-heritage-timekeeping-and-precision-challenge",
+      "title": "Rail Heritage Timekeeping and Precision Challenge",
+      "domainId": "railways-locomotives",
+      "domainName": "Railways & Locomotives",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "robotics-autonomous-011-autonomous-robotics-racing-grand-prix",
+      "title": "Autonomous Robotics Racing Grand Prix",
+      "domainId": "robotics-autonomous",
+      "domainName": "Robotics & Autonomous Machines",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "space-exploration-011-planetary-rover-endurance-and-navigation-trials",
+      "title": "Planetary Rover Endurance and Navigation Trials",
+      "domainId": "space-exploration",
+      "domainName": "Space & Exploration Vehicles",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "alternative-flight-011-drone-racing-and-precision-flight-league",
+      "title": "Drone Racing and Precision Flight League",
+      "domainId": "alternative-flight",
+      "domainName": "Alternative Flight & Ballooning",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+    },
+    {
+      "id": "emergency-rescue-011-rescue-fleet-teamwork-and-timed-response-trials",
+      "title": "Rescue Fleet Teamwork and Timed Response Trials",
+      "domainId": "emergency-rescue",
+      "domainName": "Emergency & Rescue Vehicles",
+      "status": "idea-backlog",
+      "implementationStatus": "not-implemented",
+      "productType": "competition",
+      "modes": [
+        "single-player-career",
+        "time-trial",
+        "championship",
+        "scenario-challenges",
+        "optional-multiplayer"
+      ],
+      "audience": [
+        "general",
+        "teen-and-adult",
+        "family-accessible"
+      ],
+      "monetizationHypotheses": [
+        "optional-cosmetics",
+        "sponsored-events",
+        "optional-expansions",
+        "advertising-where-appropriate"
+      ],
+      "originalIpRequired": true,
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
     }
-  ]
+  ],
+  "racingExpansion": {
+    "version": 1,
+    "addedConcepts": 49,
+    "focus": [
+      "rally",
+      "american-motorsport",
+      "drag-racing-multi-distance",
+      "cross-division-competition"
+    ],
+    "status": "concept-backlog-only"
+  }
 }
