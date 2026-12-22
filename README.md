@@ -620,3 +620,12 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Clarifies that an unpaid order, payment intent, approved commission, calculated seller settlement or refund request is not proof of received or paid funds.
 - No provider, production credentials, payout account, production migration or deployment is activated by this work.
 - See `docs/CASHUP-FINANCIAL-OPERATIONS-READINESS.md` and the disposable PostgreSQL tests referenced there.
+
+
+### Financial & Commerce Reconciliation
+- Added a branch-only reconciliation contract across financial orders, payment intents, provider events, internal journals, partner funding, marketplace refunds and seller settlements.
+- It explicitly distinguishes order creation, payment success, posted ledger entries, partner funds received, refunds completed, seller settlement calculations and independently evidenced bank/provider payouts.
+- It records blocking data-linkage gaps: provider events are not yet deterministically linked to payment intents/orders, journals use generic source identifiers, refund provider events are not linked, and no verified bank-statement/payout evidence register exists.
+- The local affiliate, publisher and sponsored-campaign registers remain declarations, not proof of receipt or delivery. Currency totals remain separate.
+- Validate the contract with `npm run test:financial-commerce-reconciliation`. This is a repository/static contract test, not a PostgreSQL integration test.
+- No production migration, provider, credentials, payments, refunds, payouts, bank connection, merge or deployment was activated.
