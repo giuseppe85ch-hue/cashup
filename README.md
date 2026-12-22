@@ -640,3 +640,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Tracks €100, €500, €1,000, €2,500 and €5,000 cumulative verified-cash milestones; these are not forecasts or guarantees.
 - Regression check: `npm run test:capital-protection-policy`, added to cross-platform CI.
 - Policy/test/docs are branch-only. No production, billing, provider, payment, contract, spend or deployment changes were made.
+
+## Matrice completa costi, ricavi e finanziamento (22/12/2026)
+- Registro strutturato di 32 divisioni: `ecosystem/cost-funding-matrix.json`; documento operativo: `docs/CASHUP-COST-FUNDING-MATRIX-2026-12-22.md`.
+- La matrice preserva integralmente lo scope approvato. Separa costi una tantum, ricorrenti, variabili, professionali e tempo interno; distingue stato tecnico attuale, costi non quotati, ricavi ipotetici e percorsi di autofinanziamento.
+- I costi dei servizi esistenti non sono dichiarati gratuiti: vanno verificati tramite account e fatture. Non vengono inventati preventivi o ricavi.
+- Nuove spese e spese ricorrenti restano non autorizzate (massimale €0) fino a un'approvazione specifica; nessun debito, garanzia personale o sviluppo giochi esternalizzato a pagamento.
+- Test: `npm run test:cost-funding-matrix`, aggiunto al workflow cross-platform CI.
+- Aggiornamento branch-only: nessun merge, deploy, cambio Supabase, provider, campagna, contratto o pagamento.
