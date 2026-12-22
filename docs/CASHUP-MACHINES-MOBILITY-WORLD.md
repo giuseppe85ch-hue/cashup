@@ -99,7 +99,7 @@ This is a product/architecture specification, not a live tournament service. Eve
 
 ## Current implementation truth
 
-- 16 divisions and 253 concepts are indexed in `games/machines-mobility-catalog.json`.
+- 16 divisions and 326 concepts are indexed in `games/machines-mobility-catalog.json`.
 - Every record is marked `idea-backlog` / `not-implemented`.
 - No game in this catalogue is represented as playable, production-ready, licensed or launched.
 - The existing 15 arcade prototypes remain a separate set and are not automotive or machine simulators.
@@ -136,3 +136,14 @@ The NASCAR name, official series names, logos, teams, drivers, vehicle likenesse
 A separate technology catalogue is maintained at `games/electronics-technology-catalog.json`, kept separate from mobility. It spans 16 areas: consumer electronics; computers/workstations; smartphones/tablets; components/semiconductors; audio; video/displays/imaging; gaming hardware; smart home/IoT; wearables; repair/refurbishment; electronics engineering/circuits; robotics/embedded systems; networking; power/energy electronics; drones/sensors; and digital manufacturing. It includes 64 original concept directions for design, assembly, diagnosis, repair, restoration, programming, optimization, management, competitions and recycling. The backlog is open-ended.
 
 The electronics sector connects to CASHUP Competition Network for fair, class-balanced engineering, repair, diagnostics, PC building, audio, robotics and reliability events. These are concept directions only, not implemented games or products.
+
+
+## CASHUP Electric Motors & Powertrain World
+
+A permanent cross-sector programme now indexes electric motor and powertrain applications across 24 domains and 120 original concept directions. It is not limited to passenger EVs: it includes commercial fleets, electric motorsport, motorcycles, micromobility, off-road vehicles, marine craft, rail traction, aviation, rotorcraft, drones, agriculture, construction, mining, industrial drives, robotics, warehousing, appliances, building systems, power tools, underwater vehicles, space systems, charging and batteries, and motor manufacturing/repair/recycling.
+
+The dedicated index is `games/electric-motors-mobility-catalog.json`. It connects to Machines & Mobility, Electronics & Technology and the universal Competition Network. The same electric motor technology may support multiple application families, but duplicate concept records do not count as separate games. Competition classes must publish comparable motor, battery, power, software and vehicle rules. Real-world high-voltage, battery, rotating machinery, aircraft, marine and industrial instructions require qualified safety review; game experiences remain simulations unless separately approved.
+
+All 120 entries are backlog concepts marked `idea-backlog` / `not-implemented`; they are not completed games, physical products or active services. CASHUP retains internal development and original IP requirements. Real-world manufacturer marks, vehicle/product designs, licensed competitions and protected technical material require rights clearance. No external development spend, licence, provider, sponsor, inventory or contract is authorized by this catalogue.
+
+Validation: `npm run test:electric-motors`.
