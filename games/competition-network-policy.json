@@ -314,5 +314,14 @@
     "crossGameGarage": "A shared user garage/workshop makes builds portable across compatible titles and divisions; where direct portability is impossible, provide a conversion/derivative workflow rather than silently discarding changes.",
     "transparentRules": "Publish class, compatibility, safety and scoring rules before registration; disclose performance-affecting parts and parameters."
   },
-  "competitionCustomizationPromise": "User customization is intended to travel with the player across the entire competition network. Any saved build can be entered into any competition; open-custom formats preserve the full build, while regulated formats use transparent classes or non-destructive compliant variants."
+  "competitionCustomizationPromise": "User customization is intended to travel with the player across the entire competition network. Any saved build can be entered into any competition; open-custom formats preserve the full build, while regulated formats use transparent classes or non-destructive compliant variants.",
+  "monetizationPolicyRef": "games/flexible-monetization-policy.json",
+  "competitionMonetization": {
+    "freeParticipation": "Free practice and free competition opportunities should exist wherever the event format permits.",
+    "paidAccess": "Optional paid access may be considered only after legal review, transparent pricing/refunds, age controls, fraud controls and explicit approval.",
+    "advertising": "Clearly labelled advertising and voluntary rewarded ads may support free experiences but cannot distort gameplay, scoring or competitive fairness.",
+    "affiliateAndSponsors": "Disclosed affiliate offers and partner-funded sponsored events may be offered separately from competitive scoring; sponsor money cannot buy hidden performance advantage.",
+    "noPayToWin": true,
+    "livePaymentsOrCampaignsActivated": false
+  }
 }
