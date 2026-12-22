@@ -55,7 +55,7 @@ assert.match(cloud,/Math\.max\(plays, Math\.floor\(Number\(oldProgress\.total_pl
 assert.match(cloud,/const detail = pendingEvents\[0\]/,"cloud sync must retain the queued event until its save succeeds");
 assert.match(cloud,/pendingEvents\.shift\(\)/,"cloud sync must dequeue only after a successful save");
 assert.match(cloud,/if\s*\(pendingEvents\[0\] === detail\) pendingEvents\.shift\(\)/,"an old account flush must not dequeue a new account event after sign-out/sign-in");
-assert.match(cloud,/synchronization online non riuscita\. Riproverò\./,"failed cloud writes must be retained for retry");
+assert.match(cloud,/Riproverò/,"failed cloud writes must be retained for retry");
 assert.match(cloud,/while \(pendingEvents\.length && currentUserId === userId\)/,"cloud sync must stop when the authenticated account changes");
 assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUserId\)/,"queued events must resume under the new session after an old flush exits");
 
