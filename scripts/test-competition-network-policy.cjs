@@ -24,6 +24,9 @@ if(!spec.electricMobilityCoverage?.includes("EV-racing"))fail.push("electric rac
 if(!spec.dakarCoverage?.includes("bivouac"))fail.push("Dakar bivouac coverage");
 if(!spec.electronicsTechnologyCoverage?.includes("PC-build-and-optimization"))fail.push("electronics competition coverage");
 if(spec.competitionLayers.length<5)fail.push("competition layers");
+if(!spec.competitionCustomizationPromise?.includes("any competition"))fail.push("universal customization entry promise");
+if(!spec.customizationRules?.openCustomClass)fail.push("open custom class");
+if(!spec.customizationRules?.crossGameGarage)fail.push("cross-game garage portability");
 if(spec.releaseGates.length<8)fail.push("release gates");
 if(fail.length){console.error(fail.join("\n"));process.exit(1);}
 console.log(JSON.stringify({participationModes:spec.participationModes.length,eventFormats:spec.eventFormats.length,competitionLayers:spec.competitionLayers.length,multiEventEnrollment:true,crossPlatformDesign:true,noPayToWin:true,liveFeaturesNotActivated:true,result:"PASS"},null,2));
