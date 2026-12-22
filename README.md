@@ -677,3 +677,11 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Registro JSON di 11 nuovi candidati: `ecosystem/banking-ai-cloud-ev-energy-game-distribution-partner-expansion-2026-12-22.json`.
 - Include Wallester, Payoneer, Xe, UQPay, Nebius, ChargePoint, ABB E-mobility, Unified Energy Group, Epic Games Store, QooApp e Plug Me In; separa referral, revenue share, distribuzione e canali EV con requisiti geografici/tecnici.
 - I termini pubblici non sono minimi garantiti né ricavi CASHUP. Nessun contatto, candidatura, proposta, contratto, integrazione, spesa o incasso avviato; spesa autorizzata: 0 EUR.
+
+
+## Nuova espansione partner Italia/UE: fintech, SaaS e distribuzione web games (22/12/2026)
+- Dossier: `docs/CASHUP-ITALY-EU-FINTECH-SAAS-WEB-GAME-PARTNER-EXPANSION-2026-12-22.md`.
+- Registro JSON con 13 candidati: `ecosystem/italy-eu-fintech-saas-web-game-partner-expansion-2026-12-22.json`.
+- Include programmi B2B/fintech (Raisin Italia, wamo, Narvi, Genome, Qonto, Finom, MONEI), SaaS/cloud (BusinessinCloud, Propuls, UpCloud) e distribuzione giochi web (Poki, CrazyGames, Spielcade).
+- Evidenziati i vincoli di promozione finanziaria, soglie/attribuzione, esclusiva web Poki, SDK CrazyGames e due diligence rafforzata per Spielcade.
+- Ricerca soltanto: 0 contatti, 0 candidature, 0 proposte, 0 contratti, 0 incassi e 0 EUR di spesa autorizzata. Nessuna integrazione o distribuzione è attiva.
