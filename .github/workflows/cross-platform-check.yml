@@ -225,6 +225,8 @@ jobs:
         run: npm run test:capital-protection-policy
       - name: Validate full ecosystem cost and funding matrix without reducing scope
         run: npm run test:cost-funding-matrix
+      - name: Validate current services and public billing reference register
+        run: npm run test:service-cost-register
       - name: Test central CASHUP ecosystem readiness dashboard
         run: npm run test:ecosystem-readiness
       - name: Test CASHUP financial core contract
