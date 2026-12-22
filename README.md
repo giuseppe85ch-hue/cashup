@@ -558,3 +558,10 @@ Open `ecosystem/readiness.html` for a central view of all 76 registered modules,
 - Added a permanent cross-sector index of **24 application domains and 120 original concept directions**: passenger/commercial EVs, electric motorsport, motorcycles, micromobility, off-road, marine, rail, aviation, rotorcraft, drones, agriculture, construction, mining, industrial drives, robotics, warehousing, appliances, building systems, tools, underwater, space, charging/batteries and motor circularity.
 - Catalogue: `games/electric-motors-mobility-catalog.json`; validation: `npm run test:electric-motors`. Integrated coverage in the universal Competition Network and Machines & Mobility documentation.
 - All entries remain unimplemented concept backlog, not playable games or physical products. No provider, external developer, paid licence, sponsor, inventory or contract has been activated.
+
+
+### CASHUP Universal Customization, Calibration & Test System
+- Founder-approved cross-ecosystem rule: every suitable product, game and sector gets meaningful customization, calibration/tuning, diagnostics, preview, simulation/testing, comparison, version history and rollback.
+- Users can personalize vehicles, machines, electronics, homes/spaces, products, avatars, media, workflows and creations; save and share builds under their own permissions.
+- Policy and sector profiles: `games/universal-customization-calibration-policy.json`. Integrated by reference into Machines & Mobility, Electronics & Technology, Electric Motors & Powertrain and Competition Network.
+- Creative sandbox freedom is separated from ranked fairness; no pay-to-win. Real-world hazardous changes require qualified professionals, safety review and local compliance. Specification only; no universal live configurator has been launched.
