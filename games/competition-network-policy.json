@@ -196,7 +196,69 @@
     "offshore-powerboat",
     "hydroplane",
     "figure-eight",
-    "stadium-racing"
+    "stadium-racing",
+    "nascar-style-stock-car",
+    "superspeedway",
+    "short-track-stock-car",
+    "road-course-stock-car",
+    "truck-racing",
+    "dirt-late-model-style",
+    "mud-racing",
+    "snowmobile-racing",
+    "air-racing"
   ],
-  "scopeRule": "Competition disciplines span all 16 Machines & Mobility divisions; formats are templates for original CASHUP games and events, not licensed copies."
+  "scopeRule": "Competition disciplines span all 16 Machines & Mobility divisions; formats are templates for original CASHUP games and events, not licensed copies.",
+  "nascarCoverage": [
+    "stock-car-oval",
+    "superspeedway",
+    "short-track",
+    "road-course",
+    "truck-series-style",
+    "development-series-style",
+    "qualifying-and-pole",
+    "pit-stop-and-pit-crew",
+    "drafting-and-pack-racing",
+    "multi-race-season",
+    "team-owner-management",
+    "historic-stock-car-era"
+  ],
+  "electricMobilityCoverage": [
+    "EV-racing",
+    "electric-rally",
+    "electric-rallycross",
+    "EV-hillclimb",
+    "battery-engineering",
+    "charging-network-management",
+    "EV-conversion-and-restoration",
+    "electric-endurance"
+  ],
+  "dakarCoverage": [
+    "cross-country-rally-raid",
+    "cars",
+    "motorcycles",
+    "quads",
+    "trucks",
+    "UTV",
+    "navigation",
+    "bivouac",
+    "service-crew",
+    "marathon-endurance"
+  ],
+  "electronicsTechnologyCoverage": [
+    "PC-build-and-optimization",
+    "electronics-repair",
+    "diagnostics",
+    "circuit-design",
+    "semiconductor-factory-simulation",
+    "robotics-competition",
+    "audio-engineering",
+    "smart-home-reliability",
+    "component-identification",
+    "refurbishment-and-circular-economy",
+    "embedded-systems",
+    "networking",
+    "power-electronics",
+    "drone-sensors",
+    "digital-manufacturing"
+  ]
 }
