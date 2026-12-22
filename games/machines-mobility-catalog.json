@@ -141,7 +141,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-002-garage-dei-miracoli",
@@ -170,7 +173,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-003-motore-leggendario",
@@ -199,7 +205,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-004-telaio-da-campione",
@@ -228,7 +237,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-005-trapianto-di-cavalli",
@@ -257,7 +269,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-006-officina-sotto-pressione",
@@ -286,7 +301,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-007-city-car-evolution",
@@ -315,7 +333,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-008-sleeper-legends",
@@ -344,7 +365,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-009-street-to-track",
@@ -373,7 +397,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-010-turbo-factory",
@@ -402,7 +429,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-011-classic-tuning-masters",
@@ -431,7 +461,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-012-supercar-evolution",
@@ -460,7 +493,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-013-rally-replica-garage",
@@ -489,7 +525,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-014-lightweight-challenge",
@@ -518,7 +557,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-015-electric-performance-lab",
@@ -547,7 +589,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-016-hillclimb-legends",
@@ -576,7 +621,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-017-montagna-italiana",
@@ -605,7 +653,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-018-historic-hillclimb",
@@ -634,7 +685,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-019-prototype-mountain",
@@ -663,7 +717,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-020-formula-in-salita",
@@ -692,7 +749,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-021-gt-world-rivals",
@@ -721,7 +781,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-022-touring-car-masters",
@@ -750,7 +813,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-023-endurance-empire",
@@ -779,7 +845,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-024-prototype-challenge",
@@ -808,7 +877,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-025-formula-career",
@@ -837,7 +909,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-026-track-day-unlimited",
@@ -866,7 +941,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-027-one-make-championship",
@@ -895,7 +973,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-028-pit-stop-strategy",
@@ -924,7 +1005,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-029-circuit-architect",
@@ -953,7 +1037,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-030-rally-legends-garage",
@@ -982,7 +1069,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-031-gravel-masters",
@@ -1011,7 +1101,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-032-snow-rally",
@@ -1040,7 +1133,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-033-rallycross-arena",
@@ -1069,7 +1165,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-034-desert-raid",
@@ -1098,7 +1197,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-035-mud-warriors",
@@ -1127,7 +1229,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-036-co-driver-academy",
@@ -1156,7 +1261,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-037-historic-rally-tour",
@@ -1185,7 +1293,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-038-drift-kings-cashup",
@@ -1214,7 +1325,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-039-tandem-drift-league",
@@ -1243,7 +1357,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-040-gymkhana-masters",
@@ -1272,7 +1389,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-041-slalom-racing",
@@ -1301,7 +1421,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-042-parking-challenge",
@@ -1330,7 +1453,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-043-precision-driver",
@@ -1359,7 +1485,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-044-build-your-supercar",
@@ -1388,7 +1517,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-045-prototype-designer",
@@ -1417,7 +1549,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-046-race-team-manager",
@@ -1446,7 +1581,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-047-motorsport-tycoon",
@@ -1475,7 +1613,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-048-racing-auction-house",
@@ -1504,7 +1645,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-049-car-collection-empire",
@@ -1533,7 +1677,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-050-engine-engineer",
@@ -1562,7 +1709,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-051-aerodynamics-lab",
@@ -1591,7 +1741,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-052-the-forgotten-barn",
@@ -1620,7 +1773,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-053-one-car-ten-races",
@@ -1649,7 +1805,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-054-budget-vs-supercar",
@@ -1678,7 +1837,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-055-the-impossible-build",
@@ -1707,7 +1869,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-056-the-last-garage",
@@ -1736,7 +1901,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-057-legends-reborn",
@@ -1765,7 +1933,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-058-global-garage-exchange",
@@ -1794,7 +1965,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-059-cashup-world-motorsport",
@@ -1823,7 +1997,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-001-aircraft-resurrection",
@@ -1852,7 +2029,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-002-hangar-legends",
@@ -1881,7 +2061,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-003-vintage-flyers",
@@ -1910,7 +2093,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-004-air-racing-championship",
@@ -1939,7 +2125,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-005-sky-acrobatics",
@@ -1968,7 +2157,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-006-airshow-empire",
@@ -1997,7 +2189,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-007-aircraft-engineer",
@@ -2026,7 +2221,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-008-flight-test-academy",
@@ -2055,7 +2253,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-009-cargo-airlines",
@@ -2084,7 +2285,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-010-bush-pilot-adventures",
@@ -2113,7 +2317,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-011-mountain-air-rescue",
@@ -2142,7 +2349,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-012-seaplane-challenge",
@@ -2171,7 +2381,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-013-glider-masters",
@@ -2200,7 +2413,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-014-jet-factory",
@@ -2229,7 +2445,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-015-airport-tycoon",
@@ -2258,7 +2477,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-016-air-fleet-manager",
@@ -2287,7 +2509,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-017-aviation-museum",
@@ -2316,7 +2541,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-018-crosswind-challenge",
@@ -2345,7 +2573,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-019-sky-rally",
@@ -2374,7 +2605,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-020-the-last-hangar",
@@ -2403,7 +2637,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-001-helicopter-legends",
@@ -2432,7 +2669,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-002-rescue-pilot",
@@ -2461,7 +2701,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-003-mountain-helicopter",
@@ -2490,7 +2733,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-004-fire-helicopter-team",
@@ -2519,7 +2765,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-005-offshore-helicopter",
@@ -2548,7 +2797,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-006-helicopter-construction",
@@ -2577,7 +2829,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-007-rotor-racing",
@@ -2606,7 +2861,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-008-rescue-fleet-manager",
@@ -2635,7 +2893,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-009-search-and-rescue-world",
@@ -2664,7 +2925,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "helicopter-rescue-010-vintage-rotor",
@@ -2693,7 +2957,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-001-powerboat-racing",
@@ -2722,7 +2989,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-002-offshore-legends",
@@ -2751,7 +3021,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-003-hydroplane-masters",
@@ -2780,7 +3053,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-004-classic-boat-resurrection",
@@ -2809,7 +3085,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-005-wooden-boat-workshop",
@@ -2838,7 +3117,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-006-yacht-designer",
@@ -2867,7 +3149,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-007-sailing-championship",
@@ -2896,7 +3181,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-008-ocean-explorer",
@@ -2925,7 +3213,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-009-shipyard-empire",
@@ -2954,7 +3245,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-010-cargo-ship-manager",
@@ -2983,7 +3277,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-011-port-tycoon",
@@ -3012,7 +3309,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-012-ferry-empire",
@@ -3041,7 +3341,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-013-fishing-fleet",
@@ -3070,7 +3373,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-014-deep-sea-challenge",
@@ -3099,7 +3405,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-015-jet-ski-world",
@@ -3128,7 +3437,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-016-watercraft-tuning",
@@ -3157,7 +3469,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-017-submarine-explorer",
@@ -3186,7 +3501,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-018-ocean-rescue",
@@ -3215,7 +3533,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-019-sailboat-restoration",
@@ -3244,7 +3565,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-020-global-maritime-empire",
@@ -3273,7 +3597,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-001-motorcycle-resurrection",
@@ -3302,7 +3629,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-002-moto-career",
@@ -3331,7 +3661,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-003-superbike-legends",
@@ -3360,7 +3693,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-004-motocross-world",
@@ -3389,7 +3725,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-005-enduro-masters",
@@ -3418,7 +3757,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-006-trial-challenge",
@@ -3447,7 +3789,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-007-speedway-legends",
@@ -3476,7 +3821,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-008-drag-bike-racing",
@@ -3505,7 +3853,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-009-hillclimb-moto",
@@ -3534,7 +3885,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-010-cafe-racer-garage",
@@ -3563,7 +3917,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-011-custom-bike-empire",
@@ -3592,7 +3949,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-012-adventure-motorcycle",
@@ -3621,7 +3981,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-013-electric-moto-lab",
@@ -3650,7 +4013,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-014-scooter-evolution",
@@ -3679,7 +4045,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-015-motorcycle-mechanic",
@@ -3708,7 +4077,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-016-vintage-motorcycle-museum",
@@ -3737,7 +4109,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-017-sidecar-racing",
@@ -3766,7 +4141,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-018-quad-racing",
@@ -3795,7 +4173,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-019-supermoto-challenge",
@@ -3824,7 +4205,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-020-two-wheels-world",
@@ -3853,7 +4237,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-001-tractor-resurrection",
@@ -3882,7 +4269,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-002-tractor-legends",
@@ -3911,7 +4301,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-003-tractor-pulling-championship",
@@ -3940,7 +4333,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-004-farm-machine-garage",
@@ -3969,7 +4365,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-005-harvest-masters",
@@ -3998,7 +4397,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-006-combine-harvester-simulator",
@@ -4027,7 +4429,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-007-vintage-farm-empire",
@@ -4056,7 +4461,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-008-modern-farm-engineering",
@@ -4085,7 +4493,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-009-tractor-custom-garage",
@@ -4114,7 +4525,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-010-agricultural-transport",
@@ -4143,7 +4557,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-011-forestry-machines",
@@ -4172,7 +4589,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-012-farm-fleet-manager",
@@ -4201,7 +4621,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-013-agricultural-innovation-lab",
@@ -4230,7 +4653,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-014-mud-tractor-challenge",
@@ -4259,7 +4685,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-015-world-farming-tycoon",
@@ -4288,7 +4717,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-001-snowmobile-racing",
@@ -4317,7 +4749,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-002-snowmobile-resurrection",
@@ -4346,7 +4781,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-003-ice-rally-legends",
@@ -4375,7 +4813,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-004-ice-speedway",
@@ -4404,7 +4845,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-005-snowcat-simulator",
@@ -4433,7 +4877,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-006-ski-resort-empire",
@@ -4462,7 +4909,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-007-snow-grooming-masters",
@@ -4491,7 +4941,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-008-bobsleigh-engineering",
@@ -4520,7 +4973,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-009-skeleton-challenge",
@@ -4549,7 +5005,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-010-alpine-racing-manager",
@@ -4578,7 +5037,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-011-snow-rescue",
@@ -4607,7 +5069,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-012-ice-boat-racing",
@@ -4636,7 +5101,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-013-winter-truck-challenge",
@@ -4665,7 +5133,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-014-frozen-mountain-explorer",
@@ -4694,7 +5165,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-015-winter-machines-world",
@@ -4723,7 +5197,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-001-truck-resurrection",
@@ -4752,7 +5229,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-002-truck-racing-championship",
@@ -4781,7 +5261,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-003-heavy-haul-masters",
@@ -4810,7 +5293,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-004-monster-truck-arena",
@@ -4839,7 +5325,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-005-bus-restoration",
@@ -4868,7 +5357,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-006-coach-empire",
@@ -4897,7 +5389,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-007-logistics-world",
@@ -4926,7 +5421,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-008-road-train-simulator",
@@ -4955,7 +5453,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-009-offroad-truck-challenge",
@@ -4984,7 +5485,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-010-electric-truck-lab",
@@ -5013,7 +5517,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-011-fire-truck-heroes",
@@ -5042,7 +5549,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-012-rescue-vehicle-garage",
@@ -5071,7 +5581,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-001-steam-locomotive-resurrection",
@@ -5100,7 +5613,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-002-railway-empire-builder",
@@ -5129,7 +5645,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-003-train-driver-legends",
@@ -5158,7 +5677,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-004-high-speed-challenge",
@@ -5187,7 +5709,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-005-freight-train-manager",
@@ -5216,7 +5741,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-006-railway-workshop",
@@ -5245,7 +5773,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-007-vintage-rail-museum",
@@ -5274,7 +5805,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-008-railway-engineering",
@@ -5303,7 +5837,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-009-mountain-railway",
@@ -5332,7 +5869,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-010-metro-city-manager",
@@ -5361,7 +5901,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-001-excavator-masters",
@@ -5390,7 +5933,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-002-bulldozer-challenge",
@@ -5419,7 +5965,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-003-crane-operator",
@@ -5448,7 +5997,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-004-mining-empire",
@@ -5477,7 +6029,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-005-giant-machines",
@@ -5506,7 +6061,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-006-construction-fleet",
@@ -5535,7 +6093,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-007-demolition-masters",
@@ -5564,7 +6125,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-008-road-builder",
@@ -5593,7 +6157,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-009-bridge-engineering",
@@ -5622,7 +6189,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-010-industrial-restoration",
@@ -5651,7 +6221,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-011-factory-machine-designer",
@@ -5680,7 +6253,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-012-heavy-equipment-auction",
@@ -5709,7 +6285,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-001-go-kart-legends",
@@ -5738,7 +6317,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-002-mini-moto-circuit",
@@ -5767,7 +6349,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-003-pocket-bike-challenge",
@@ -5796,7 +6381,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-004-bmx-freestyle",
@@ -5825,7 +6413,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-005-mountain-bike-world",
@@ -5854,7 +6445,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-006-downhill-masters",
@@ -5883,7 +6477,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-007-cross-country-cycling",
@@ -5912,7 +6509,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-008-e-bike-engineering",
@@ -5941,7 +6541,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-009-scooter-sport-lab",
@@ -5970,7 +6573,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-010-urban-mobility-manager",
@@ -5999,7 +6605,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-001-buggy-racing-world",
@@ -6028,7 +6637,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-002-utv-challenge",
@@ -6057,7 +6669,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-003-rock-crawling-masters",
@@ -6086,7 +6701,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-004-dune-buggy-expedition",
@@ -6115,7 +6733,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-005-amphibious-machines",
@@ -6144,7 +6765,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-006-expedition-vehicle-garage",
@@ -6173,7 +6797,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-007-overland-world",
@@ -6202,7 +6829,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-008-extreme-vehicle-challenge",
@@ -6231,7 +6861,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-009-historic-utility-vehicles",
@@ -6260,7 +6893,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-010-special-vehicle-designer",
@@ -6289,7 +6925,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-001-rescue-fleet-tycoon",
@@ -6318,7 +6957,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-002-fire-engine-legends",
@@ -6347,7 +6989,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-003-ambulance-garage",
@@ -6376,7 +7021,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-004-airport-ground-crew",
@@ -6405,7 +7053,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-005-mountain-rescue-machines",
@@ -6434,7 +7085,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-006-coastguard-fleet",
@@ -6463,7 +7117,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-007-disaster-response-logistics",
@@ -6492,7 +7149,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-008-emergency-vehicle-restoration",
@@ -6521,7 +7181,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-009-urban-fire-response",
@@ -6550,7 +7213,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-010-rescue-operations-manager",
@@ -6579,7 +7245,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-001-drone-racing-world",
@@ -6608,7 +7277,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-002-robot-arena-engineering",
@@ -6637,7 +7309,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-003-autonomous-mobility-lab",
@@ -6666,7 +7341,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-004-robot-farm",
@@ -6695,7 +7373,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-005-industrial-robot-designer",
@@ -6724,7 +7405,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-006-rescue-drone-mission",
@@ -6753,7 +7437,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-007-warehouse-automation-tycoon",
@@ -6782,7 +7469,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-008-underwater-robotics-lab",
@@ -6811,7 +7501,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-009-roborally-constructors",
@@ -6840,7 +7533,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-010-future-mobility-challenge",
@@ -6869,7 +7565,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-001-lunar-rover-garage",
@@ -6898,7 +7597,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-002-mars-expedition-fleet",
@@ -6927,7 +7629,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-003-spacecraft-hangar",
@@ -6956,7 +7661,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-004-planetary-rover-challenge",
@@ -6985,7 +7693,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-005-orbital-cargo-manager",
@@ -7014,7 +7725,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-006-space-station-engineer",
@@ -7043,7 +7757,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-007-asteroid-survey-mission",
@@ -7072,7 +7789,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-008-interplanetary-transport-tycoon",
@@ -7101,7 +7821,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-009-deep-space-explorer",
@@ -7130,7 +7853,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-010-machines-of-the-future",
@@ -7159,7 +7885,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-001-balloon-festival-tycoon",
@@ -7188,7 +7917,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-002-airship-legends",
@@ -7217,7 +7949,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-003-dirigible-restoration",
@@ -7246,7 +7981,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-004-paraglider-challenge",
@@ -7275,7 +8013,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-005-hang-glider-world",
@@ -7304,7 +8045,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-006-aerostat-engineering",
@@ -7333,7 +8077,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-007-precision-balloon-rally",
@@ -7362,7 +8109,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-008-vintage-airship-museum",
@@ -7391,7 +8141,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-009-sky-expedition-manager",
@@ -7420,7 +8173,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-010-experimental-flight-lab",
@@ -7449,7 +8205,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-060-rally-alpine-tarmac-championship",
@@ -7478,7 +8237,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-061-rally-gravel-stages-world-tour",
@@ -7507,7 +8269,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-062-rally-snow-and-ice-masters",
@@ -7536,7 +8301,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-063-rally-raid-desert-endurance-expedition",
@@ -7565,7 +8333,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-064-rally-raid-cross-continent-marathon",
@@ -7594,7 +8365,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-065-rallycross-mixed-surface-arena",
@@ -7623,7 +8397,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-066-hillclimb-mountain-pass-legends",
@@ -7652,7 +8429,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-067-historic-rally-revival",
@@ -7681,7 +8461,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-068-rally-co-driver-and-pace-note-academy",
@@ -7710,7 +8493,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-069-rally-team-principal-and-service-park",
@@ -7739,7 +8525,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-070-drag-racing-eighth-mile-showdown",
@@ -7768,7 +8557,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-071-drag-racing-quarter-mile-championship",
@@ -7797,7 +8589,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-072-drag-racing-half-mile-velocity-trials",
@@ -7826,7 +8621,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-073-drag-racing-one-mile-supersprint",
@@ -7855,7 +8653,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-074-drag-racing-multi-distance-grand-slam",
@@ -7884,7 +8685,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-075-american-stock-car-oval-series",
@@ -7913,7 +8717,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-076-short-track-saturday-night",
@@ -7942,7 +8749,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-077-dirt-track-sprint-car-world",
@@ -7971,7 +8781,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-078-midget-and-modified-dirt-nationals",
@@ -8000,7 +8813,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-079-american-road-course-endurance",
@@ -8029,7 +8845,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-080-time-attack-and-track-day-league",
@@ -8058,7 +8877,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-081-figure-eight-and-stadium-racing",
@@ -8087,7 +8909,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-082-demolition-derby-fictional-arena-league",
@@ -8116,7 +8941,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-083-ice-oval-and-snowcross-racing",
@@ -8145,7 +8973,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-084-desert-trophy-truck-challenge",
@@ -8174,7 +9005,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-085-rock-crawling-and-technical-4x4-trials",
@@ -8203,7 +9037,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-086-mud-bog-and-tractor-pull-arena",
@@ -8232,7 +9069,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-021-american-flat-track-championship",
@@ -8261,7 +9101,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-022-supercross-stadium-tour",
@@ -8290,7 +9133,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-023-enduro-and-hard-enduro-expedition",
@@ -8319,7 +9165,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "motorcycles-two-wheels-024-hillclimb-motorcycle-masters",
@@ -8348,7 +9197,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-013-monster-truck-freestyle-and-racing-league",
@@ -8377,7 +9229,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-014-big-rig-truck-pull-championship",
@@ -8406,7 +9261,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "trucks-heavy-transport-015-truck-circuit-and-endurance-cup",
@@ -8435,7 +9293,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-021-offshore-powerboat-endurance-world",
@@ -8464,7 +9325,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-022-hydroplane-and-unlimited-boat-racing",
@@ -8493,7 +9357,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "marine-powerboat-023-sailing-regatta-and-ocean-passage-cup",
@@ -8522,7 +9389,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-021-air-race-and-precision-navigation-series",
@@ -8551,7 +9421,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "aviation-aircraft-022-glider-cross-country-and-precision-trials",
@@ -8580,7 +9453,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "agriculture-tractors-016-tractor-pull-and-agricultural-trials",
@@ -8609,7 +9485,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "snow-ice-machines-016-snowmobile-cross-country-and-oval-series",
@@ -8638,7 +9517,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "karting-micromobility-011-kart-sprint-endurance-and-relay-cup",
@@ -8667,7 +9549,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "offroad-special-vehicles-011-utv-and-side-by-side-desert-rally",
@@ -8696,7 +9581,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "construction-industrial-013-heavy-equipment-precision-operator-trials",
@@ -8725,7 +9613,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "railways-locomotives-011-rail-heritage-timekeeping-and-precision-challenge",
@@ -8754,7 +9645,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "robotics-autonomous-011-autonomous-robotics-racing-grand-prix",
@@ -8783,7 +9677,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "industrial-and-heavy-machines",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "space-exploration-011-planetary-rover-endurance-and-navigation-trials",
@@ -8812,7 +9709,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "alternative-flight-011-drone-racing-and-precision-flight-league",
@@ -8841,7 +9741,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "emergency-rescue-011-rescue-fleet-teamwork-and-timed-response-trials",
@@ -8870,7 +9773,10 @@
         "advertising-where-appropriate"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-087-cashup-nascar-stock-car-world-career",
@@ -8897,7 +9803,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-088-nascar-style-cup-stock-car-championship",
@@ -8924,7 +9833,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-089-nascar-style-xfinity-development-series",
@@ -8951,7 +9863,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-090-nascar-style-truck-racing-series",
@@ -8978,7 +9893,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-091-nascar-short-track-and-regional-tour",
@@ -9005,7 +9923,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-092-nascar-superspeedway-drafting-masters",
@@ -9032,7 +9953,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-093-nascar-road-course-challenge",
@@ -9059,7 +9983,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-094-nascar-dirt-track-exhibition-series",
@@ -9086,7 +10013,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-095-stock-car-qualifying-and-pole-position",
@@ -9113,7 +10043,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-096-stock-car-pit-crew-strategy-simulator",
@@ -9140,7 +10073,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-097-stock-car-team-owner-and-race-operations",
@@ -9167,7 +10103,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-098-stock-car-multi-race-season-manager",
@@ -9194,7 +10133,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-099-stock-car-legends-historic-era-career",
@@ -9221,7 +10163,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-100-cashup-electric-ev-racing-world",
@@ -9248,7 +10193,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-101-electric-performance-garage-and-battery-engineering",
@@ -9275,7 +10223,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-102-electric-formula-and-prototype-endurance",
@@ -9302,7 +10253,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-103-ev-hillclimb-and-time-attack-league",
@@ -9329,7 +10283,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-104-electric-rally-and-rallycross-championship",
@@ -9356,7 +10313,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-105-ev-conversion-restoration-and-tuning-lab",
@@ -9383,7 +10343,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-106-cashup-dakar-cross-country-rally-raid",
@@ -9410,7 +10373,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-107-dakar-style-navigation-and-marathon-rally",
@@ -9437,7 +10403,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-108-desert-bivouac-service-crew-and-logistics",
@@ -9464,7 +10433,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-109-rally-raid-motorbike-and-quad-expedition",
@@ -9491,7 +10463,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     },
     {
       "id": "automotive-motorsport-110-rally-raid-truck-and-utv-challenge",
@@ -9518,7 +10493,10 @@
         "optional-expansions"
       ],
       "originalIpRequired": true,
-      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true
+      "thirdPartyLicensesRequiredOnlyIfUsingRealBrandsOrProtectedAssets": true,
+      "customizationProfileId": "vehicles-and-mobility",
+      "supportsUserCustomization": true,
+      "requiresPreviewAndTestBeforeApply": true
     }
   ],
   "racingExpansion": {
@@ -9555,5 +10533,9 @@
       "scope": "Cross-country rally raid for cars, bikes, quads, trucks and UTVs; navigation, bivouacs, endurance, service teams and logistics.",
       "status": "concept-backlog-only"
     }
+  },
+  "universalCustomization": {
+    "policyRef": "games/universal-customization-calibration-policy.json",
+    "principle": "Every concept supports user-directed customization, calibration, preview and relevant testing within compatibility, safety and fair-play constraints."
   }
 }
