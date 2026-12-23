@@ -29,7 +29,7 @@ begin
     'cashup-words', 'cashup-sequence', 'cashup-guess', 'cashup-rps',
     'cashup-tic', 'cashup-colors', 'cashup-path-memory',
     'cashup-secret-word', 'cashup-target-sum', 'cashup-higher-lower',
-    'cashup-number-race'
+    'cashup-number-race', 'cashup-merge-2048'
   ) then
     raise exception 'Unsupported CASHUP game identifier'
       using errcode = '22023';
