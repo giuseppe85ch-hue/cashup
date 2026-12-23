@@ -35,3 +35,22 @@ assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
 assert.match(service, /if \(delta <= maximumPlausibleDelta\) todayTotal \+= delta/);
 assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
 console.log("Native step-counter sensor diagnostics and non-double-counting checks passed.");
+
+const app = fs.readFileSync("App.js", "utf8");
+const page = fs.readFileSync("index.html", "utf8");
+for (const token of [
+  'diagnostics: {',
+  'trackingActive:',
+  'detectorEventsToday:',
+  'accelerometerSamplesToday:',
+  'lastRawCounterDelta:',
+  'lastCounterIntervalSeconds:',
+  'maxLinearAcceleration:'
+]) assert.ok(app.includes(token), `Missing diagnostics bridge field: ${token}`);
+for (const token of [
+  'Diagnostica sensori Android',
+  'Eventi step detector oggi:',
+  'Campioni accelerometro oggi:',
+  'Ultimo delta contatore:',
+  'Massima accelerazione lineare osservata:'
+]) assert.ok(page.includes(token), `Missing diagnostics UI field: ${token}`);
