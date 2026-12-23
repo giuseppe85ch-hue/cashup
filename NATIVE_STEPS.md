@@ -86,3 +86,11 @@ Questi sono target interni di QA, non risultati già ottenuti:
 - Audit dipendenze: **SUCCESS**.
 - Validazione iOS: ancora in esecuzione durante la verifica; generazione progetto nativo in corso. Validazione Android: workflow in stato pending e job non ancora disponibili.
 - Questi risultati CI non sostituiscono la build/installazione e i test fisici sul Poco M7 4G. Il problema misurato di sovracontaggio (+90% nel campione da 20 passi) resta aperto; nessun premio viene abilitato.
+
+
+## Aggiornamento verifiche — 24/12/2026
+- Il registro dei giochi è stato aggiornato a **16 prototipi arcade giocabili**, includendo *Fondi le tessere*. Il conteggio resta distinto dai giochi completi e certificati.
+- Sul commit `2eb2682b3e7eb47457b46f7ae29fc12aa4d4bda6`, il workflow cross-platform ha completato con successo tutte le suite: Web/PWA 112/112, le cinque suite PostgreSQL e la generazione del progetto nativo iOS con bundle JavaScript.
+- Il workflow Android nativo sul commit più recente è ancora in coda; una precedente esecuzione è rimasta bloccata. È stato isolato il gruppo di concorrenza per ogni run e si è predisposta la matrice APK a partire dalle modifiche native/giochi, così da ottenere artefatti distinti per arm64-v8a, armeabi-v7a e x86_64.
+- Nessun APK del commit più recente è ancora verificato o installato sul Poco M7 4G. Il test fisico del contapassi resta aperto: il campione precedente di 20 passi reali ha prodotto 38 conteggi; non si applicano correzioni arbitrarie.
+- Nessun merge, deploy di produzione, migration live, pagamento, firma iOS o spesa eseguiti.
