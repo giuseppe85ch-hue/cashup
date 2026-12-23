@@ -44,7 +44,10 @@ const HEALTH_BRIDGE = `
     },
     getTodayStepSources: function () {
       return this.request("CASHUP_GET_STEP_SOURCES").then(function (result) {
-        return Array.isArray(result.sources) ? result.sources : [];
+        return {
+          sources: Array.isArray(result.sources) ? result.sources : [],
+          diagnostics: result.diagnostics && typeof result.diagnostics === "object" ? result.diagnostics : null
+        };
       });
     },
     stopTracking: function () {
@@ -275,6 +278,16 @@ export default function App() {
             samples: 0,
             steps
           }],
+          diagnostics: {
+            trackingActive: Boolean(result?.trackingActive),
+            stepDetectorAvailable: Boolean(result?.stepDetectorAvailable),
+            accelerometerAvailable: Boolean(result?.accelerometerAvailable),
+            detectorEventsToday: Number(result?.detectorEventsToday) || 0,
+            accelerometerSamplesToday: Number(result?.accelerometerSamplesToday) || 0,
+            lastRawCounterDelta: Number(result?.lastRawCounterDelta) || 0,
+            lastCounterIntervalSeconds: Number(result?.lastCounterIntervalSeconds) || 0,
+            maxLinearAcceleration: Number(result?.maxLinearAcceleration) || 0
+          },
           sampleCount: 0
         });
         return;
