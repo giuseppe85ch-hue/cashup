@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08110c"><title>CASHUP · Financial & Commerce Reconciliation</title>
+<style>
+:root{color-scheme:dark;--bg:#08110c;--panel:#101d16;--line:#294234;--text:#edf7ef;--muted:#a9bcae;--accent:#56d39a;--warn:#f0c46b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px 16px 56px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0}h2{font-size:21px;margin:26px 0 12px}.muted{color:var(--muted)}.tag{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:12px}.panel,.notice,.source,.gap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.notice{border-color:#80612b;color:#f5ddb0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.source h3,.gap h3{margin:0 0 6px;font-size:16px}.source p,.gap p{margin:5px 0}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--muted);font-size:12px}.blocking{color:#ffd58b;border-color:#80612b}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.actions a{color:var(--accent);border:1px solid var(--line);padding:9px 12px;border-radius:10px;text-decoration:none}.step{padding:10px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}footer{margin-top:32px;color:var(--muted);font-size:13px}
+</style></head><body><main>
+<div class="tag">FINANCE OPERATIONS · SPECIFICATION ONLY</div><h1>Financial & Commerce Reconciliation</h1>
+<p class="muted">Mappa unica per ordini, pagamenti, rimborsi, ledger, fondi partner e liquidazioni. Questa pagina legge soltanto il contratto statico del repository: non interroga Supabase e non esegue transazioni.</p>
+<div class="notice"><b>Stato: non live.</b> Ordine creato ≠ pagamento riuscito. Pagamento riuscito ≠ incasso bancario. Liquidazione calcolata ≠ payout verificato. Nessun saldo o ricavo viene dedotto senza evidenza indipendente.</div>
+<div class="actions"><a href="/ecosystem/revenue-settlement-reconciliation.html">Apri riconciliazione registri locali</a><a href="/ecosystem/business-operations-center.html">Business Operations Center</a><a href="/docs/CASHUP-FINANCIAL-COMMERCE-RECONCILIATION.md">Specifiche e gate tecnici</a></div>
+<section class="panel"><div class="tag">CONTRATTO</div><h2 id="status">Caricamento…</h2><p id="purpose" class="muted"></p><div id="sources" class="grid"></div></section>
+<h2>Lacune che bloccano la riconciliazione reale</h2><div id="gaps" class="grid"></div>
+<h2>Regole fondamentali</h2><div class="panel" id="rules"></div>
+<h2>Gate prima di collegare denaro reale</h2><div class="panel" id="gates"></div>
+<footer>CASHUP · IL MOVIMENTO PREMIA · Contratto di progetto. Non è contabilità, estratto conto, prova di pagamento, parere fiscale o autorizzazione ad attivare provider.</footer>
+</main><script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch("/ecosystem/financial-commerce-reconciliation-contract.json").then(r=>{if(!r.ok)throw Error("Contratto non disponibile");return r.json()}).then(c=>{
+ document.querySelector("#status").textContent=c.status;
+ document.querySelector("#purpose").textContent=c.purpose;
+ document.querySelector("#sources").innerHTML=c.sourceOfTruth.map(s=>'<article class="source"><span class="pill">'+esc(s.id)+'</span><h3>'+esc(s.table||s.storageKeys.join(", "))+'</h3><p>'+esc(s.role)+'</p><p class="muted">'+esc(s.authoritativeFor)+'</p></article>').join("");
+ document.querySelector("#gaps").innerHTML=c.knownGaps.map(g=>'<article class="gap"><span class="pill blocking">'+esc(g.severity)+'</span><h3>'+esc(g.id)+'</h3><p>'+esc(g.detail)+'</p></article>').join("");
+ document.querySelector("#rules").innerHTML=c.matchingRules.map(x=>'<div class="step">'+esc(x)+'</div>').join("");
+ document.querySelector("#gates").innerHTML=c.releaseGates.map((x,i)=>'<div class="step"><b>'+(i+1)+'.</b> '+esc(x)+'</div>').join("");
+}).catch(e=>{document.querySelector("#status").textContent="Contratto non disponibile";document.querySelector("#purpose").textContent=e.message;});
+</script></body></html>

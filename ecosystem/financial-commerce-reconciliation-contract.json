@@ -1,0 +1,207 @@
+{
+  "contractId": "cashup-financial-commerce-reconciliation-v1",
+  "schemaVersion": 1,
+  "status": "branch-only-integration-contract-not-live",
+  "purpose": "Definire una riconciliazione verificabile fra ordini, pagamenti, rimborsi, ledger, finanziamento partner e liquidazioni venditori senza dedurre incassi da semplici stati applicativi.",
+  "sourceOfTruth": [
+    {
+      "id": "financial-orders",
+      "table": "public.cashup_financial_orders",
+      "role": "ordine finanziario e importo/currency di riferimento",
+      "amountField": "amount_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "obbligazione commerciale registrata; non prova pagamento"
+    },
+    {
+      "id": "payment-intents",
+      "table": "public.cashup_financial_payment_intents",
+      "role": "tentativi e stato pagamento",
+      "amountField": "amount_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "stato provider associato all'intent; succeeded non prova settlement bancario"
+    },
+    {
+      "id": "provider-events",
+      "table": "public.cashup_financial_provider_events",
+      "role": "ricezione e verifica eventi provider",
+      "authoritativeFor": "evidenza evento verificato/processato solo se collegato in modo deterministico a intent e ordine"
+    },
+    {
+      "id": "journals",
+      "table": "public.cashup_financial_journals",
+      "role": "registrazioni contabili interne append-only",
+      "amountField": "cashup_financial_entries.amount_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "movimenti interni posted e bilanciati; non prova movimento bancario esterno"
+    },
+    {
+      "id": "partner-funding",
+      "table": "public.cashup_financial_partner_funding",
+      "role": "fondi partner e riconciliazione importi ricevuti",
+      "amountField": "amount_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "funding_status received/reconciled con evidence_reference; funding promesso/pending non è incasso"
+    },
+    {
+      "id": "commerce-orders",
+      "table": "public.cashup_commerce_orders",
+      "role": "ordine marketplace, buyer/seller, subtotale e status",
+      "amountField": "subtotal_minor + shipping_minor + tax_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "ordine e snapshot commerciale; non prova pagamento"
+    },
+    {
+      "id": "refunds",
+      "table": "public.cashup_commerce_refunds",
+      "role": "richiesta e stato rimborso collegati a return case e financial order",
+      "amountField": "amount_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "refund succeeded solo dopo conferma provider correlata; richiesto/approved/processing non è rimborso eseguito"
+    },
+    {
+      "id": "seller-settlements",
+      "table": "public.cashup_seller_settlements",
+      "role": "calcolo e stato liquidazione venditore",
+      "amountField": "net_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "paid + payout_reference è una dichiarazione applicativa; richiede evidenza payout provider/banca"
+    },
+    {
+      "id": "seller-settlement-items",
+      "table": "public.cashup_seller_settlement_items",
+      "role": "allocazioni immutabili per ordine",
+      "amountField": "gross_minor, commission_minor, processing_fee_minor",
+      "currencyField": "currency",
+      "authoritativeFor": "base del calcolo liquidazione; non prova payout"
+    },
+    {
+      "id": "local-affiliate-publisher-campaign",
+      "storageKeys": [
+        "cashup_affiliate_operations_v1",
+        "cashup_publisher_revenue_v1",
+        "cashup_sponsored_placements_v1"
+      ],
+      "role": "registri manuali browser-only",
+      "authoritativeFor": "dichiarazioni e stime locali; non sono evidenza ledger, incasso, fattura o accredito bancario"
+    }
+  ],
+  "matchingRules": [
+    "Usare ID/FK immutabili e riferimenti provider verificati; mai associare per nome, email, importo soltanto o data approssimata.",
+    "Ogni confronto deve avvenire per singola valuta ISO 4217 e importi interi in minor units; vietata la somma fra valute.",
+    "Un ordine è paid solo quando il flusso server verifica l'evento provider e aggiorna in modo atomico l'intent e gli stati correlati; un intent succeeded da solo non prova l'accredito bancario.",
+    "Un evento provider duplicato è idempotente per coppia provider/provider_event_id; eventi non verificati, orfani o non processati restano eccezioni.",
+    "Un journal contribuisce ai totali posted solo se status=posted e i debit/credit sono bilanciati nella stessa currency; pending/reversed restano separati.",
+    "Un refund contribuisce ai rimborsi eseguiti solo con status=succeeded e prova provider correlata; failed/cancelled/requested/approved/processing sono bucket distinti.",
+    "Una seller settlement è solo calcolata finché non esiste prova indipendente del payout; payout_reference testuale da sola non è prova.",
+    "Partner funding conta come ricevuto solo con status received/reconciled e riferimento evidenza controllato; i premi finanziati da partner non superano fondi effettivamente verificati.",
+    "Affiliate approved/settlement_recorded, publisher documented/reconciled e campagne spent sono stati dichiarativi finché non collegati a invoice/statement/provider settlement/bank evidence."
+  ],
+  "statusBuckets": {
+    "order": [
+      "draft",
+      "awaiting_payment",
+      "paid",
+      "fulfilment_pending",
+      "fulfilled",
+      "cancelled",
+      "refund_pending",
+      "partially_refunded",
+      "refunded",
+      "disputed"
+    ],
+    "paymentIntent": [
+      "created",
+      "requires_action",
+      "processing",
+      "succeeded",
+      "failed",
+      "cancelled",
+      "expired",
+      "partially_refunded",
+      "refunded"
+    ],
+    "providerEvent": [
+      "received",
+      "verified",
+      "processed",
+      "rejected",
+      "failed"
+    ],
+    "journal": [
+      "pending",
+      "posted",
+      "reversed"
+    ],
+    "partnerFunding": [
+      "pending",
+      "received",
+      "reconciled",
+      "held",
+      "reversed"
+    ],
+    "refund": [
+      "requested",
+      "approved",
+      "processing",
+      "succeeded",
+      "failed",
+      "cancelled"
+    ],
+    "sellerSettlement": [
+      "draft",
+      "review",
+      "approved",
+      "payable",
+      "paid",
+      "held",
+      "reversed"
+    ]
+  },
+  "knownGaps": [
+    {
+      "id": "provider-event-linkage",
+      "severity": "blocking",
+      "detail": "cashup_financial_provider_events non espone FK a payment_intent_id/order_id né amount/currency normalizzati; la sola payload hash non permette riconciliazione certa."
+    },
+    {
+      "id": "journal-source-integrity",
+      "severity": "blocking",
+      "detail": "cashup_financial_journals usa source_type/source_id testuali generici; manca vincolo FK/contratto di posting che leghi un journal a payment/refund/funding e alla prova provider."
+    },
+    {
+      "id": "bank-settlement-evidence",
+      "severity": "blocking",
+      "detail": "Non esiste un registro importato/verificato di estratti conto o payout provider; status paid e payout_reference non dimostrano l'effettivo accredito."
+    },
+    {
+      "id": "refund-provider-event-linkage",
+      "severity": "blocking",
+      "detail": "cashup_commerce_refunds ha provider e provider_refund_id opzionali, ma non una relazione verificata al provider event o al payment intent."
+    },
+    {
+      "id": "affiliate-publisher-evidence",
+      "severity": "blocking",
+      "detail": "I registri affiliate/publisher/campaign restano localStorage e non hanno collegamento server-side verificato a fatture, statement o movimenti bancari."
+    },
+    {
+      "id": "tax-accounting",
+      "severity": "blocking",
+      "detail": "La riconciliazione tecnica non calcola IVA, imposte, competenza, fatture o scritture fiscali/statutarie."
+    }
+  ],
+  "releaseGates": [
+    "Definire un provider e il suo protocollo eventi/refund/payout in sandbox, senza attivazione production.",
+    "Aggiungere linkage provider event -> payment intent -> financial order con idempotenza e vincoli server-side; mantenere payload minimizzato e hash.",
+    "Definire posting ledger server-side atomico per payment, refund, partner funding e reversal; non consentire scritture client.",
+    "Definire import statement/payout con fonte, periodo, currency, checksum, record ID e approvazione umana.",
+    "Creare test PostgreSQL reali per duplicati, eventi orfani, mismatch importo/currency, partial refund, reversal, settlement e isolamento RLS.",
+    "Review security/RLS/privileged functions/advisors e prova sandbox end-to-end.",
+    "Review fiscale/legale e approvazione esplicita prima di migrazioni live, provider credentials, transazioni o payout."
+  ],
+  "prohibitedShortcuts": [
+    "Nessun match per somiglianza o importo/data soltanto.",
+    "Nessun ricavo da budget, pipeline, ordine non pagato, payment intent creato, commissione approvata o settlement calcolata.",
+    "Nessun trasferimento automatico di fondi o payout da questa riconciliazione.",
+    "Nessuna esposizione di service_role o credenziali provider nel browser."
+  ]
+}

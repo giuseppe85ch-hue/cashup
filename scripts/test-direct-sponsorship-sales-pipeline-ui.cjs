@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs');const path=require('path');const assert=require('assert');
+const p=path.join(__dirname,'..','ecosystem','direct-sponsorship-sales-pipeline.html');const h=fs.readFileSync(p,'utf8');
+assert.ok(h.includes('const seed=')&&h.includes('cashup.direct-sponsor-pipeline.v1'));
+assert.ok(h.includes('Esporta backup JSON')&&h.includes('Ripristina dati iniziali'));
+assert.ok(h.includes('target="_blank" rel="noopener noreferrer"'));
+assert.ok(h.includes('Nessun contatto automatico')&&h.includes('non vengono inviati'));
+assert.ok(h.includes('data-field="pipelineStage"')&&h.includes('data-field="contactStatus"'));
+assert.ok(h.includes('Blob(')&&h.includes('localStorage'));
+console.log('PASS: local sponsorship CRM UI, browser-only persistence, filters, stage controls and JSON backup');

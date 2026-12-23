@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-21",
+  "title": "CASHUP detailed advertising and affiliate operating opportunities",
+  "status": "idea-backlog-not-implemented",
+  "totalIdeas": 500,
+  "categoryCount": 50,
+  "ideasPerCategory": 10,
+  "shards": [
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-01.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-02.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-03.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-04.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-05.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-06.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-07.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-08.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-09.json",
+    "ecosystem/ad-affiliate-detailed-ops/sector-operations-10.json"
+  ],
+  "recordFields": [
+    "buyer",
+    "productDefinition",
+    "monetization",
+    "revenueModel",
+    "salesChannel",
+    "buyerPain",
+    "keyKpi",
+    "pilotDesign",
+    "unitEconomics",
+    "geography",
+    "validationGate"
+  ],
+  "guardrails": [
+    "No sale of personal data",
+    "Explicit ad and affiliate disclosure",
+    "Consent and purpose limitation",
+    "No commission until validated eligible event and returns window",
+    "No duplicate attribution",
+    "No paid pilot or contract without founder approval",
+    "Country-specific legal and tax review",
+    "No guaranteed revenue"
+  ]
+}

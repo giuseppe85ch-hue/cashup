@@ -1,0 +1,34 @@
+# CASHUP GAMES — playable prototype register
+
+Status: 16 playable arcade prototypes are implemented and mounted in the feature branch (3 + 6 + 7). This register does not count catalog concepts as games and does not declare prototypes production-ready.
+
+| ID | Game | Implementation | Required QA before production |
+|---|---|---|---|
+| reflex | Riflessi CASHUP | 30-second target tapping on a 3×3 grid | deadline enforcement, restart cleanup, single-target selection, touch accuracy, accessibility |
+| memory | Memory CASHUP | 8 symbol pairs | matching, mismatch reset, restart during pending mismatch timeout, completion exactly once |
+| math | Sfida matematica | 30-second arithmetic | reject empty/non-integer answers (including zero-result questions), negative subtraction answers, timer cleanup, restart, scoring |
+| quiz | Quiz rapido | 5 randomized questions | answer correctness, no duplicate scoring, restart |
+| words | Parole in disordine | 5 word rounds | case/space handling, round completion, empty input |
+| sequence | Sequenza logica | memory sequence rounds | timeout/restart race, digit entry, sequence length |
+| guess | Indovina il numero | 1–50, seven distinct attempts | bounds, repeated guesses do not consume attempts, Enter submission, win/loss terminal state |
+| rps | Carta, forbice, sasso | 5 rounds against random CPU | all nine outcomes, terminal state, reset |
+| tic | Tris contro CASHUP | 3x3 player vs random CPU | all win lines, draw, no double moves, restart |
+| colors | Occhio ai colori | 10 color identification rounds | correct option uniqueness, scoring, completion |
+| path-memory | Percorso lampo | repeat a growing path on a 3×3 grid | sequence playback, stale flash and delayed-transition cancellation on restart, wrong-cell terminal state, restart |
+| secret-word | La parola segreta | letter-by-letter word guessing | repeated letters, win/loss, keyboard accessibility, terminal state |
+| target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, delayed-transition cancellation on restart, terminal state |
+| higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
+| number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |\n| merge-2048 | Fondi le tessere | 4×4 tile-merging puzzle with keyboard and touch controls | one merge per move, no-op handling, win/terminal state, score persistence, restart, keyboard focus |
+
+## Shared behavior
+
+- Scores and best scores are stored locally; signed-in progress is merged with the user's existing row by games/cloud-progress.js under the existing RLS model. Cross-device best-score merging is atomic through the cashup_save_game_progress database RPC. The play-count field retains the greatest client-reported cumulative count; it is not an authoritative cross-device sum. The RPC checks auth.uid(), validates the game allowlist and numeric bounds, runs as SECURITY INVOKER, and preserves the existing RLS rules. Failed online writes remain queued for retry on a later game event or auth refresh.
+- Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
+- The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
+- The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.\n- The seventh game in the second expansion uses stable ID: merge-2048.
+- The catalog remains 20,000 concepts, not 20,000 executable builds.
+- A game may be counted as launch-ready only after production UX, accessibility, localization, device testing, save/load, security review and regression QA.
+
+## Manual smoke test
+
+For each prototype: open the games page on mobile and desktop; start, complete, restart; refresh the page; verify local best/play counts; sign in and verify progress sync; sign out and verify no cross-account data; test keyboard/screen-reader labels and small screens; confirm no money/reward is awarded.

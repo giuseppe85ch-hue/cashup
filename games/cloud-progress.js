@@ -6,60 +6,86 @@ const supabase = createClient(
   "sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae"
 );
 
-let currentUser = null;
+let currentUserId = null;
 let sessionReady = false;
 const pendingEvents = [];
+let flushing = false;
 
-async function saveProgress(detail) {
+function setStatus(message) {
+  if (status) status.textContent = message;
+}
+
+async function saveProgress(detail, userId) {
   const gameId = String(detail.key || "");
-  if (!/^(reflex|memory|math|quiz)$/.test(gameId) || !currentUser) return;
-  const best = Math.max(0, Math.floor(Number(detail.best ?? detail.score) || 0));
-  const score = Math.max(0, Math.floor(Number(detail.score) || 0));
-  const plays = Math.max(1, Math.floor(Number(detail.plays) || 1));
-  const { error } = await supabase.from("player_game_progress").upsert({
-    user_id: currentUser.id,
-    game_id: "cashup-" + gameId,
-    save_slot: 1,
-    progress: { best_score: best, total_plays: plays, last_score: score },
-    level: 1,
-    score: best,
-    play_time_seconds: 0,
-    updated_at: new Date().toISOString()
-  }, { onConflict: "user_id,game_id,save_slot" });
-  if (status) status.textContent = error
-    ? "Partita salvata sul dispositivo; sincronizzazione online non riuscita."
-    : "Progressi sincronizzati con il tuo account CASHUP.";
+  if (!/^(reflex|memory|math|quiz|words|sequence|guess|rps|tic|colors|path-memory|secret-word|target-sum|higher-lower|number-race|merge-2048)$/.test(gameId) || !userId) return;
+
+  const boundedInteger = (value, maximum) => Math.min(maximum, Math.max(0, Math.floor(Number(value) || 0)));
+  const score = boundedInteger(detail.score, 1000000000000);
+  const best = Math.max(score, boundedInteger(detail.best, 1000000000000));
+  const plays = Math.max(1, boundedInteger(detail.plays, 1000000000));
+  const gameKey = "cashup-" + gameId;
+
+  // PostgreSQL merges values atomically and derives ownership from auth.uid().
+  // The expected owner is only a session guard; the database verifies it.
+  const { error } = await supabase.rpc("cashup_save_game_progress", {
+    p_expected_user_id: userId,
+    p_game_id: gameKey,
+    p_best_score: best,
+    p_score: score,
+    p_total_plays: plays
+  });
+
+  if (error) throw error;
+}
+
+async function flushPending(userId) {
+  if (flushing || !userId) return;
+  flushing = true;
+  try {
+    while (pendingEvents.length && currentUserId === userId) {
+      const detail = pendingEvents[0];
+      try {
+        await saveProgress(detail, userId);
+        if (pendingEvents[0] === detail) pendingEvents.shift();
+        if (currentUserId === userId) setStatus("Progressi sincronizzati con il tuo account CASHUP.");
+      } catch {
+        // Keep the failed event queued; a later game event or auth refresh retries it.
+        setStatus("Partita salvata sul dispositivo; sincronizzazione online non riuscita. Riproverò.");
+        break;
+      }
+    }
+  } finally {
+    flushing = false;
+    // If the account changed while a request was in flight, hand the remaining
+    // queue to the newly authenticated account only after the old flush ends.
+    if (pendingEvents.length && currentUserId && currentUserId !== userId) {
+      void flushPending(currentUserId);
+    }
+  }
 }
 
 window.addEventListener("cashup:game-played", (event) => {
   const detail = event.detail || {};
-  if (!sessionReady) pendingEvents.push(detail);
-  else if (currentUser) saveProgress(detail).catch(() => {
-    if (status) status.textContent = "Partita salvata sul dispositivo; sincronizzazione online non riuscita.";
-  });
-});
-
-supabase.auth.getSession().then(async ({ data, error }) => {
-  if (error) throw error;
-  currentUser = data.session?.user || null;
-  sessionReady = true;
-  if (status) status.textContent = currentUser
-    ? "Progressi collegati al tuo account CASHUP."
-    : "Accedi a CASHUP per sincronizzare i progressi su più dispositivi.";
-  if (currentUser) {
-    for (const detail of pendingEvents.splice(0)) await saveProgress(detail);
-  } else {
-    pendingEvents.length = 0;
+  if (!sessionReady) {
+    pendingEvents.push(detail);
+    return;
   }
-}).catch(() => {
-  sessionReady = true;
-  pendingEvents.length = 0;
-  if (status) status.textContent = "Sincronizzazione online momentaneamente non disponibile.";
+  if (currentUserId) {
+    pendingEvents.push(detail);
+    void flushPending(currentUserId);
+  }
 });
 
-supabase.auth.onAuthStateChange((_event, session) => {
-  currentUser = session?.user || null;
-  if (status) status.textContent = currentUser
-    ? "Progressi collegati al tuo account CASHUP."
-    : "Progressi salvati solo su questo dispositivo. Accedi per sincronizzarli.";
+supabase.auth.onAuthStateChange((event, session) => {
+  currentUserId = session?.user?.id || null;
+  sessionReady = true;
+
+  if (currentUserId) {
+    setStatus("Progressi collegati al tuo account CASHUP.");
+    if (pendingEvents.length) void flushPending(currentUserId);
+  } else {
+    // Never carry queued events across a sign-out into another account.
+    pendingEvents.length = 0;
+    setStatus("Progressi salvati solo su questo dispositivo. Accedi per sincronizzarli.");
+  }
 });

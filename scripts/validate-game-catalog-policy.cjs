@@ -1,0 +1,48 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const families = JSON.parse(fs.readFileSync(path.join(root, "games/families.json"), "utf8"));
+const policy = JSON.parse(fs.readFileSync(path.join(root, "games/catalog-policy.json"), "utf8"));
+const catalogIndex = JSON.parse(fs.readFileSync(path.join(root, "games/catalog-index.json"), "utf8"));
+const ids = families.families.map((x) => x.id);
+const required = ["board-games","cards","dice-games","bocce","hunting","animal-training","arcade-cabinet"];
+const categories = new Set(families.families.map((x) => x.category));
+const hunting = families.families.filter((x) => ["hunting","animal-training","animal-care"].includes(x.category));
+const failures = [];
+if (families.count !== families.families.length) failures.push("family count mismatch");
+if (families.count !== 345) failures.push("taxonomy must contain 345 game families");
+if (categories.size !== 100) failures.push("taxonomy must contain 100 unique categories");
+if (policy.taxonomy.currentCategoryCount !== categories.size) failures.push("taxonomy category count mismatch");
+const categoryStatusCounts = catalogIndex.categories.reduce((counts, item) => { counts[item.status] = (counts[item.status] || 0) + 1; return counts; }, {});
+if (catalogIndex.categories.length !== 1000 || new Set(catalogIndex.categories.map((x) => x.category_id)).size !== 1000) failures.push("discovery index must contain 1000 unique category records");
+if (catalogIndex.target_concepts !== null || catalogIndex.targets.totalIndexedCategoryRecords !== 1000 || catalogIndex.targets.totalApprovedPlanCategories !== 600 || catalogIndex.targets.additionalProposedCategories !== 400) failures.push("catalogue concept ceiling or category target metadata is stale");
+if (categoryStatusCounts.existing_category !== 100 || categoryStatusCounts.planned_category !== 500 || categoryStatusCounts.proposed_category !== 400) failures.push("discovery category status counts must be 100 authored, 500 planned and 400 proposed");
+if (policy.taxonomy.catalogDiscovery?.indexedCategoryRecords !== 1000 || policy.taxonomy.catalogDiscovery?.approvedPlanTotalCategories !== 600 || policy.taxonomy.catalogDiscovery?.plannedAdditionalCategories !== 500 || policy.taxonomy.catalogDiscovery?.additionalProposedCategories !== 400) failures.push("catalogue discovery taxonomy policy does not match the index");
+if (catalogIndex.target_categories !== 600 || catalogIndex.planned_categories !== 500 || catalogIndex.launch_target_complete_games !== 20000000 || catalogIndex.targets?.mainCatalogHasUpperLimit !== false || !catalogIndex.notes.some((note) => note.includes("open-ended above 25,000,000"))) failures.push("catalogue index contains stale category or launch targets");
+if (new Set(ids).size !== ids.length) failures.push("duplicate family IDs");
+for (const category of required) if (!categories.has(category)) failures.push("missing category: " + category);
+for (const id of ["chess-variants","international-checkers","backgammon-suite","go-strategy","shogi-arena","xiangqi-palace","briscola-italiana","scopa-italiana","tressette-table","dice-yacht","bocce-volo","petanque-world","hunting-waterfowl","hunting-upland-birds","hunting-big-game","hunting-small-game","hunting-wild-boar","hunting-dog-pointers","hunting-dog-retrievers","search-rescue-dogs","horse-training-academy","falconry-and-raptors","water-polo-arena","open-water-swimming","sea-swimming-crossings","ocean-kayak-racing","canoe-sprint","canoe-slalom","rowing-regatta","dragon-boat-racing","surfing-world-tour","powerboat-circuit","jet-ski-racing","wakeboard-park","underwater-hockey","lifesaving-sport","equestrian-palio-siena","horse-racing-gallop","horse-racing-trot","horse-racing-sulky","equestrian-polo","equestrian-show-jumping","equestrian-dressage","equestrian-eventing","equestrian-carriage-driving","target-sport-clay-pigeon","target-sport-sporting-clays","archery-olympic-target","archery-field-course","archery-3d-course"]) {
+  if (!ids.includes(id)) failures.push("missing family: " + id);
+}
+if (policy.mainCatalog.targetFullGames !== null || policy.mainCatalog.minimumCompleteGames !== 25000001 || policy.mainCatalog.hasUpperLimit !== false || policy.mainCatalog.launchReadyGames !== 20000000) failures.push("main catalog must be open-ended above 25 million with a 20 million launch gate");
+if (policy.miniGames.maximum !== null || policy.miniGames.targetCount !== 6500000 || policy.miniGames.requiredLaunchReadyCount !== 6500000 || policy.miniGames.currentIndexedConceptCount !== 20000 || policy.miniGames.currentPlayableCount !== 0 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game target/current evidence/separation mismatch");
+if (!policy.aquaticAndMarineSports.disciplines.includes("water-polo")) failures.push("water polo missing");
+if (!policy.aquaticAndMarineSports.disciplines.includes("offshore-sailing")) failures.push("offshore sea sports missing");
+if (policy.taxonomy.currentFamilyCount !== families.count) failures.push("taxonomy family count mismatch");
+if (policy.miniGames.catalogPath !== "games/mini-games/catalog.json") failures.push("mini-game section path missing");
+const miniCatalog = JSON.parse(fs.readFileSync(path.join(root, policy.miniGames.catalogPath), "utf8"));
+const miniShards = miniCatalog.shards.map((file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8")));
+const miniGames = miniShards.flatMap((shard) => shard.games);
+if (miniCatalog.count !== 20000 || miniGames.length !== 20000) failures.push("mini-game catalog must contain 20000 indexed entries");
+if (new Set(miniGames.map((x) => x.id)).size !== 20000) failures.push("mini-game IDs must be unique");
+if (miniGames.some((x) => x.playable !== false || x.status !== "concept")) failures.push("mini-game implementation status must remain explicit");
+if (policy.mainCatalog.countIncludesMiniGames !== false) failures.push("mini-games must be excluded from main count");
+if (policy.mainCatalog.generationPolicy.includes("never count") === false) failures.push("procedural variants must not count as complete games");
+if (hunting.length < 25) failures.push("hunting and animal-training coverage too small");
+if (!policy.boardAndTableGames.tournamentFormats.includes("double-elimination")) failures.push("board tournament formats missing");
+if (!policy.huntingAndAnimalWelfare.teamModes.includes("simulated-battue-team-event")) failures.push("hunting team formats missing");
+if (failures.length) {
+  console.error(failures.join("\\n"));
+  process.exit(1);
+}
+console.log(JSON.stringify({families: families.count, familyTaxonomyCategories: categories.size, discoveryCategoryRecords: catalogIndex.categories.length, discoveryCategoryStatusCounts: categoryStatusCounts, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainLaunchReadyGames: policy.mainCatalog.launchReadyGames, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameLaunchReadyTarget: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGames: policy.miniGames.currentPlayableCount, miniGamesSeparate: true, result: "PASS"}, null, 2));

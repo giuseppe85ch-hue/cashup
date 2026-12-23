@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "status": "prospect-list-not-contacted",
+  "title": "CASHUP Direct Brand Sponsorship Prospect Register",
+  "count": 12,
+  "disclaimer": "These are organizations with public sponsorship/partnership intake routes, not confirmed advertisers for CASHUP. Public criteria are not an invitation guarantee. No proposal has been submitted.",
+  "prospects": [
+    {
+      "id": "BRAND-001",
+      "brand": "Schneider Electric Italia",
+      "sector": "energia, automazione, sostenibilità, sport",
+      "market": "Italia / internazionale",
+      "route": "Modulo ufficiale per richieste di sponsorizzazione",
+      "url": "https://www.se.com/it/it/about-us/sponsorships/",
+      "publicEvidence": "Dichiara di valutare proposte di organizzazioni, eventi e piattaforme allineate a energia, efficienza, sostenibilità, innovazione e impatto sociale.",
+      "cashupPitch": "Campagna educativa su efficienza energetica e mobilità sostenibile, con missioni informative e contenuti sponsorizzati chiaramente etichettati.",
+      "priority": "high",
+      "readiness": "Serve presentare audience reale, progetto concreto, calendario e misurazione; CASHUP non deve promettere numeri non misurati."
+    },
+    {
+      "id": "BRAND-002",
+      "brand": "Neste",
+      "sector": "energia rinnovabile, mobilità, sostenibilità",
+      "market": "Paesi ammessi dal modulo; verificare focus geografico",
+      "route": "Modulo ufficiale per sponsorship e marketing cooperation",
+      "url": "https://www.neste.com/sponsorships-and-donations/apply-sponsorships",
+      "publicEvidence": "Accetta richieste di sponsorizzazione e cooperazione marketing tramite form, richiedendo obiettivi, target, copertura, paese, valore richiesto e altri sostenitori.",
+      "cashupPitch": "Progetto educativo digitale su mobilità e transizione energetica, con KPI di partecipazione e contenuti sponsorizzati.",
+      "priority": "high",
+      "readiness": "La proposta richiede un progetto e un target geografico ben definiti; candidature selettive."
+    },
+    {
+      "id": "BRAND-003",
+      "brand": "Qatar Airways",
+      "sector": "viaggi, turismo, sport, community",
+      "market": "Qatar / internazionale",
+      "route": "Portale ufficiale per proposta di sponsorizzazione",
+      "url": "https://www.qatarairways.com/en/sponsorship.html",
+      "publicEvidence": "Accetta proposte e valuta impatto comunitario, brand fit, ritorno misurabile e mercati target; richiede invio almeno 12 settimane prima.",
+      "cashupPitch": "Attivazione travel e community, guide di viaggio e iniziative digitali per viaggiatori, se CASHUP dispone di pubblico verificabile nei mercati target.",
+      "priority": "medium",
+      "readiness": "Serve proposta evento/attività concreta, pubblico e benefit; tempi minimi di 12 settimane."
+    },
+    {
+      "id": "BRAND-004",
+      "brand": "Aramco",
+      "sector": "energia, innovazione, tecnologia, comunità",
+      "market": "Internazionale, secondo priorità geografiche Aramco",
+      "route": "Portale ufficiale commercial sponsorship",
+      "url": "https://www.aramco.com/en/about-us/sponsorships/commercial-sponsorships",
+      "publicEvidence": "Invita organizzazioni a inviare proposte commerciali; richiede allineamento strategico, audience rilevante, visibilità, thought leadership e valore misurabile; anticipo di 90 giorni.",
+      "cashupPitch": "Contenuti e iniziative digitali su tecnologia, innovazione energetica e competenze, solo con progetto verificabile e rilevanza per stakeholder Aramco.",
+      "priority": "medium",
+      "readiness": "Esclude diverse tipologie di richieste, tra cui membership/programmi e attività non regolamentate; verificare criteri prima di preparare la candidatura."
+    },
+    {
+      "id": "BRAND-005",
+      "brand": "BMW UK",
+      "sector": "automotive, tecnologia, hospitality, eventi",
+      "market": "Regno Unito",
+      "route": "Partnership Hub con moduli per brand/services, property e talent",
+      "url": "https://partnerships.bmw.co.uk/en",
+      "publicEvidence": "Hub ufficiale accetta proposte di partnership per brand e servizi, eventi, turismo, hospitality, tecnologia e talent.",
+      "cashupPitch": "Progetto su mobilità, gaming/simulazione e contenuti automotive per un pubblico UK misurabile.",
+      "priority": "medium",
+      "readiness": "Hub britannico: occorre proposta specifica per UK e prova di audience/diritti di attivazione."
+    },
+    {
+      "id": "BRAND-006",
+      "brand": "British Airways",
+      "sector": "aviazione, viaggi, turismo, cultura",
+      "market": "Regno Unito / internazionale",
+      "route": "Email pubblica brandpartnership&sponsorship@ba.com",
+      "url": "https://www.britishairways.com/content/en/in/information/about-ba/sponsorship/submitting-a-proposal",
+      "publicEvidence": "Pubblica criteri e canale per inviare proposte; richiede forte legame britannico, coerenza di marca, ruolo concreto dello sponsor e almeno sei mesi di anticipo.",
+      "cashupPitch": "Iniziativa travel/cultura con contenuti per viaggiatori UK e integrazione multicanale, solo se CASHUP costruisce una presenza britannica autentica.",
+      "priority": "low",
+      "readiness": "Fit territoriale e tempi impegnativi; non inviare senza un progetto britannico concreto."
+    },
+    {
+      "id": "BRAND-007",
+      "brand": "Sonova",
+      "sector": "accessibilità, udito, inclusione, tecnologia",
+      "market": "Svizzera e aree locali attorno alle sedi; iniziative selezionate",
+      "route": "Modulo ufficiale di sponsoring",
+      "url": "https://www.sonova.com/sonova-sponsoring/",
+      "publicEvidence": "Accetta richieste via modulo, con criteri legati a udito, prevenzione, innovazione audio, impatto e prossimità alle sedi.",
+      "cashupPitch": "Progetto accessibile su giochi e contenuti inclusivi per persone con difficoltà uditive, con obiettivi e risultati verificabili.",
+      "priority": "high",
+      "readiness": "La prossimità geografica e il focus sull'udito sono criteri espliciti; verificare la fattibilità prima di contattare."
+    },
+    {
+      "id": "BRAND-008",
+      "brand": "stc Group",
+      "sector": "telecomunicazioni, digitale, gaming, community",
+      "market": "Arabia Saudita / GCC",
+      "route": "Modulo ufficiale sponsorship and partnership request",
+      "url": "https://www.stc.com/en/partnershub/sponsorship-form-request.html",
+      "publicEvidence": "Modulo ufficiale per richieste di partnership e sponsorizzazione; chiede brief, altri sponsor, luogo e allegati di proposta.",
+      "cashupPitch": "Attivazione mobile/gaming e missioni digitali nel GCC, con segmentazione per età e KPI verificabili.",
+      "priority": "high",
+      "readiness": "Serve un evento o progetto dettagliato e un profilo organizzativo credibile; non dichiarare partnership già esistenti."
+    },
+    {
+      "id": "BRAND-009",
+      "brand": "Mubadala",
+      "sector": "investimenti, tecnologia, innovazione, sport",
+      "market": "UAE / Abu Dhabi e mercati rilevanti",
+      "route": "Portale ufficiale per sponsorship proposal",
+      "url": "https://www.mubadala.com/en/sponsorship/sponsorship-proposal-submissions",
+      "publicEvidence": "Accetta proposte tramite portale e richiede almeno otto settimane; valuta obiettivi condivisi, stakeholder, audience e valore reciproco.",
+      "cashupPitch": "Progetto digitale di innovazione e competenze con misurazione dell'impatto e target coerente con le attività del gruppo.",
+      "priority": "medium",
+      "readiness": "Non sostiene progetti fuori dai propri obiettivi o privi di rilevanza per gli stakeholder; serve progetto concreto."
+    },
+    {
+      "id": "BRAND-010",
+      "brand": "Absa Group",
+      "sector": "servizi finanziari, sport, educazione, community",
+      "market": "Africa, soprattutto mercati serviti dal gruppo",
+      "route": "Email pubblica sponsorships@absa.co.za",
+      "url": "https://www.absa.africa/absa-sponsorships-live/",
+      "publicEvidence": "Pubblica un processo di candidatura che richiede territorio, durata, fee, obiettivi, diritti e misurazione dei benefici.",
+      "cashupPitch": "Educazione finanziaria non consulenziale, competizioni e iniziative community digitali nei mercati africani pertinenti.",
+      "priority": "medium",
+      "readiness": "La proposta richiede budget, durata, territorio e benefici misurabili; verificare i paesi serviti."
+    },
+    {
+      "id": "BRAND-011",
+      "brand": "Vale",
+      "sector": "industria, logistica, sostenibilità, inclusione",
+      "market": "Brasile",
+      "route": "Piattaforma ufficiale di sponsorship",
+      "url": "https://vale.com/sponsorship",
+      "publicEvidence": "Valuta progetti tecnici e istituzionali in mining, sostenibilità, logistica, innovazione, ingegneria e inclusione.",
+      "cashupPitch": "Progetto educativo digitale su logistica, sostenibilità o competenze STEM, se coerente con i requisiti locali.",
+      "priority": "low",
+      "readiness": "Richiede documenti societari, registrazione CNPJ, piano di lavoro e budget; CASHUP non è attualmente pronto a presentare una domanda societaria."
+    },
+    {
+      "id": "BRAND-012",
+      "brand": "Suncorp",
+      "sector": "servizi finanziari, assicurazioni, community",
+      "market": "Australia",
+      "route": "Modulo ufficiale new sponsorships",
+      "url": "https://www.suncorp.com.au/about-us/partnerships/new-sponsorships.html",
+      "publicEvidence": "Modulo pubblico che richiede informazioni su organizzazione, pubblico, obiettivi, date, benefici e coerenza con i marchi del gruppo; richiede anticipo di almeno sei mesi.",
+      "cashupPitch": "Progetto community e attività digitali inclusive con target australiano e misurazione dell'impatto.",
+      "priority": "low",
+      "readiness": "Richiede sei mesi di anticipo e audience/benefici dimostrabili; priorità futura."
+    }
+  ],
+  "requiredSalesPack": [
+    "CASHUP legal entity and contracting details, once established",
+    "current verified audience and traffic by country, age band and channel",
+    "product screenshots and stable demo",
+    "specific campaign concept, schedule and placements",
+    "measurable deliverables and reporting definitions",
+    "brand safety, moderation, privacy and age-safety policies",
+    "proposed price and full cost/margin model",
+    "references or prior campaign case studies, when available"
+  ],
+  "salesRules": [
+    "Do not claim registered company status before formation.",
+    "Do not fabricate user numbers, reach, engagement or conversion metrics.",
+    "Do not send proposals until the campaign inventory and product are live and measured.",
+    "Respect each sponsor's timing, territory, eligibility and prohibited-category criteria.",
+    "Keep sponsorship money, affiliate commission and partner-funded rewards in separate accounting records.",
+    "Never promise user cash rewards funded by CASHUP."
+  ]
+}

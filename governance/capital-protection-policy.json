@@ -1,0 +1,117 @@
+{
+  "policyId": "cashup-capital-protection-and-self-funding-policy",
+  "schemaVersion": 1,
+  "status": "founder-approved-project-policy",
+  "implementationStatus": "branch-only-policy-no-automatic-spending-or-financial-activation",
+  "principles": {
+    "protectPersonalFinancialStability": true,
+    "noDebtForProject": true,
+    "noUnapprovedSpending": true,
+    "noUnapprovedRecurringCommitments": true,
+    "noHiringOrPaidExternalGameDevelopmentWithoutSeparateApproval": true,
+    "retainFounderControlAndCASHUPIP": true,
+    "preserveAllApprovedDivisionsAndIdeas": true,
+    "buildInStagesWithoutDeclaringBacklogAsCompleted": true
+  },
+  "spendingControls": {
+    "defaultAuthorizedNewSpendMinor": 0,
+    "defaultAuthorizedRecurringSpendMinor": 0,
+    "currency": "EUR",
+    "meaning": "Zero is the default authorization ceiling until the founder explicitly approves a specific expense and limit; it is not a claim that existing services are free.",
+    "approvalRequiredBefore": {
+      "purchase": true,
+      "subscription": true,
+      "renewal": true,
+      "paidApi": true,
+      "advertisingBudget": true,
+      "providerActivation": true,
+      "contract": true,
+      "externalDevelopment": true,
+      "productionMigration": true,
+      "deploymentWithCost": true
+    },
+    "personalEmergencyReserveMustNotBeUsed": true,
+    "noBorrowingOrPersonalGuarantees": true
+  },
+  "productLifecycle": {
+    "stages": [
+      "idea",
+      "design",
+      "prototype",
+      "internal_test",
+      "cost_review",
+      "commercial_validation",
+      "approved_pilot",
+      "production"
+    ],
+    "productionGateRequires": [
+      "working_product_and_documented_scope",
+      "security_privacy_accessibility_and_legal_review_as_applicable",
+      "measured_or_quoted_one_time_and_recurring_costs",
+      "identified_customer_and_specific_value_proposition",
+      "unit_economics_and_break_even_scenario",
+      "support_and_refund_operating_plan",
+      "explicit_founder_release_approval"
+    ],
+    "backlogIsNotRevenue": true,
+    "prototypeIsNotProductionReady": true
+  },
+  "commercialValidation": {
+    "preferredFirstChannels": [
+      "organic_direct_sales",
+      "no_upfront_cost_affiliate_programmes_after_approval",
+      "partner_funded_sponsorship_after_signed_terms",
+      "free_tier_tools"
+    ],
+    "noPaidAcquisitionBeforePositiveMeasuredUnitEconomics": true,
+    "noCashbackOrCashRewardsWithoutVerifiedFunding": true,
+    "noPayToWin": true,
+    "adsAndAffiliateMustBeDisclosed": true,
+    "noRevenueForecastTreatedAsCash": true
+  },
+  "financialMeasurement": {
+    "reportSeparately": [
+      "gross_sales",
+      "refunds_and_reversals",
+      "net_revenue",
+      "variable_costs",
+      "fixed_costs",
+      "taxes_and_professional_fees",
+      "operating_result",
+      "cash_received",
+      "cash_available"
+    ],
+    "neverCombineCurrencies": true,
+    "approvedCommissionIsNotCashReceived": true,
+    "orderOrPaymentIntentIsNotRevenueUntilConfirmed": true,
+    "cashAvailableMustExcludeRestrictedOrPartnerFunds": true,
+    "founderAllocationAppliesOnlyToVerifiedDistributableProfit": true
+  },
+  "stopAndReviewTriggers": [
+    "any_unapproved_charge_or_contract",
+    "recurring_cost_without_named_owner_and_cancellation_plan",
+    "product_has_no_validated_customer_or_testable_demand",
+    "contribution_margin_is_zero_or_negative",
+    "cash_runway_or_personal_reserve_would_be_put_at_risk",
+    "security_legal_or_funding_gate_fails",
+    "actual_cost_exceeds_approved_ceiling"
+  ],
+  "rolloutTargets": {
+    "firstProof": "first_verified_paid_customer_or_partner_commission_received",
+    "nextMilestonesEUR": [
+      100,
+      500,
+      1000,
+      2500,
+      5000
+    ],
+    "targetType": "cumulative_verified_cash_received_not_forecast",
+    "notGuaranteed": true
+  },
+  "nonGoals": {
+    "sellCASHUP": false,
+    "promise100kRevenueByDate": false,
+    "pretendMillionsOfGamesAreImplemented": false,
+    "activateProvidersOrPaymentsAutomatically": false
+  }
+}

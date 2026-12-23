@@ -1,0 +1,41 @@
+# CASHUP — stato operativo 24 dicembre 2026
+
+## Ambito
+Visione integrale invariata. Parte societaria, fiscale e previdenziale sospesa su richiesta. Nessuna autorizzazione a spese, contratti, merge o deploy. Le quantità di giochi sono obiettivi, non risultati di produzione.
+
+## Evidenze CI recuperate
+- Run 50954819721: web/PWA, progetto iOS e bundle JS, test PostgreSQL commerce orders/returns/settlements, account deletion, financial ledger, shared commerce e trust reports: job conclusi con successo.
+- Run 50954819691: expo-check e android-release conclusi con successo.
+- Verificare sempre SHA del run rispetto al commit da rilasciare: questi esiti non certificano eventuali commit successivi. Non attestano un IPA firmato o un rilascio live.
+
+## Registro delle attività residue
+| Area | Stato / prossima evidenza |
+| --- | --- |
+| Android | APK già installato su Poco M7 4G; verificare artefatto del run più recente e test sul dispositivo. |
+| iOS | Bundle validato; build firmata e test su dispositivo/TestFlight non verificati. |
+| Web | PWA pubblica; modifiche del branch non pubblicate automaticamente. |
+| Passi | Ripetere test riposo 15 min, 100 movimenti braccio, 1000 passi reali; registrare conteggi e modello. Nessun premio spendibile prima della validazione. |
+| Pagamenti | Checkout non pagato; provider sandbox e riconciliazione end-to-end non verificati. Collegare eventi a ordini, registrazioni contabili, rimborsi e liquidazioni prima di abilitare denaro reale. |
+| Giochi | Catalogo di concetti e prototipi non equivale a giochi completi. Mantenere obiettivi approvati, separare conteggi per progettato, implementato, testato e pubblicato. |
+| Divisioni | Conservare tutte le divisioni e opportunità; verificare per ciascuna UI, dati, flussi reali, test e operatività, non soltanto schede e documenti. |
+| Partner | Prospect e proposte non equivalgono a contratti, contatti effettuati o ricavi. Nessuna spesa senza approvazione. |
+| Pubblicazione | PR 28 non unita al momento della verifica precedente; verificare stato e commit prima di ogni rilascio. Nessuna pubblicazione autorizzata da questo registro. |
+
+## Criterio di completamento
+Per ogni funzione: codice integrato, test pertinenti superati sul commit di rilascio, dati e servizi reali verificati, prova su piattaforma dove necessaria, documentazione e rollback. Le sole specifiche non sono funzionalità operative. Nessun taglio allo scope; attivazione subordinata alle evidenze e all'approvazione del proprietario.
+
+
+## Avanzamento successivo — prototipo arcade e sincronizzazione progressi
+- Aggiunto il prototipo originale **Fondi le tessere** (merge-2048) in `games/arcade-expansion.js`, con griglia 4×4, controlli touch/pulsanti e frecce da tastiera, gestione delle mosse senza effetto, stato di fine partita e salvataggio locale del punteggio.
+- Registrato il prototipo nel registro giocabile; la pagina mostra ora sette giochi nella seconda espansione. Totale censito: 16 prototipi giocabili nel ramo, non equivalenti a 16 giochi pronti per il lancio.
+- Collegato il nuovo ID al filtro client di sincronizzazione e all'allowlist della RPC SQL `cashup_save_game_progress`. La modifica SQL è soltanto nel ramo: la migration non è stata applicata al progetto Supabase live.
+- Aggiornati i test statici per registro, pagina, controlli da tastiera e allowlist della RPC. Le modifiche sono state inviate al branch; i workflow per l'ultimo commit sono in coda/in esecuzione e devono terminare con esito positivo prima di considerare verificato il codice.
+- Stato Supabase letto senza modifiche: 550 profili agente presenti, tutti `planned` (263 read_only e 287 approval_required); nessun agente è stato attivato. Il progetto live non contiene ancora le migration commerciali del branch.
+- Nessun merge, deploy, spesa, contratto, contatto commerciale o pagamento eseguito. APK, test fisici del contapassi, build iOS firmata, sandbox pagamenti e verifica completa delle divisioni restano gate aperti.
+
+
+## 24 dicembre 2026 — gestione delle verifiche CI
+- Aggiornati i gruppi di concorrenza dei workflow web/cross-platform e nativo per dare priorità all'esecuzione più recente sul branch, evitando che una coda di esecuzioni obsolete blocchi indefinitamente la verifica corrente.
+- Le modifiche ai workflow sono nel branch e non sono ancora certificate da una run conclusa sul commit finale.
+- Nessun deploy, merge, applicazione di migration sul progetto Supabase live, pagamento, firma iOS o spesa eseguiti.
+- La build iOS automatizzata presente nel workflow genera il progetto e il bundle JavaScript; non equivale a un'app iOS firmata, distribuita o provata su dispositivo.

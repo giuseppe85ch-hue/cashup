@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-no-contact-or-application",
+  "title": "CASHUP International Partner Expansion — Travel, eSIM, SaaS, Finance and Partner Platforms",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "PLAT-004",
+      "name": "impact.com Referral Partner Program",
+      "sector": "Partnership SaaS / enterprise referral",
+      "model": [
+        "Direct brand introductions",
+        "Technology partnerships",
+        "Agency partnerships"
+      ],
+      "publicTerms": "Official page advertises up to USD 30,000 per successful referral for qualifying partner types; no quotas stated for creators/consultants/affiliates; eligibility and payout criteria depend on route.",
+      "url": "https://impact.com/referral-partner-program/",
+      "priority": "high-potential-but-qualification-dependent",
+      "status": "researched-not-contacted",
+      "nextAction": "Confirm whether CASHUP qualifies as publisher/referrer without an existing agency or enterprise client portfolio; obtain qualifying conversion definition and written payout schedule."
+    },
+    {
+      "id": "PLAT-005",
+      "name": "Partnerize",
+      "sector": "Global partnership platform",
+      "model": [
+        "Publisher marketplace",
+        "Direct advertiser relationships"
+      ],
+      "publicTerms": "Official partner page describes access to hundreds of global advertiser programmes and payment infrastructure; no fixed commission or guaranteed publisher earnings published.",
+      "url": "https://partnerize.com/partners",
+      "priority": "high-scale-marketplace",
+      "status": "researched-not-applied",
+      "nextAction": "Verify publisher onboarding, Italy eligibility, fees, payout threshold, advertiser approval and supported app tracking."
+    },
+    {
+      "id": "TRAVEL-001",
+      "name": "Accor ALL",
+      "sector": "Hotels, travel and luxury hospitality",
+      "model": [
+        "Affiliate via Kwanko",
+        "Affiliate via CJ"
+      ],
+      "publicTerms": "40+ brands and 5,400+ hotels in nearly 130 countries; affiliate program supports Italy via Kwanko; remuneration based on net booked nights, subject to program terms.",
+      "url": "https://all.accor.com/a/en/affiliate-program.html",
+      "priority": "high",
+      "status": "researched-not-applied",
+      "nextAction": "Confirm Italian publisher criteria, approved media property, net-night commission, cancellation rules and mobile app attribution."
+    },
+    {
+      "id": "TRAVEL-002",
+      "name": "Travala",
+      "sector": "Travel booking and strategic sponsorship",
+      "model": [
+        "Affiliate",
+        "Esports/event sponsorship",
+        "Strategic partnership"
+      ],
+      "publicTerms": "Official page describes sponsorship discussions and a prior esports activation; no standard sponsorship amount published.",
+      "url": "https://www.travala.com/partnership",
+      "priority": "strategic-fit",
+      "status": "researched-not-contacted",
+      "nextAction": "Qualify audience and concrete event/competition inventory; request written sponsorship package and minimum guarantee only if a measurable property exists."
+    },
+    {
+      "id": "TRAVEL-003",
+      "name": "Holafly",
+      "sector": "Global eSIM",
+      "model": [
+        "Affiliate/referral",
+        "API",
+        "White-label",
+        "Co-branding"
+      ],
+      "publicTerms": "Official partner page describes flexible affiliate, API, white-label and co-branding models across 200+ destinations; commission rate not published on reviewed page.",
+      "url": "https://esim.holafly.com/it/esim-partners/",
+      "priority": "high",
+      "status": "researched-not-contacted",
+      "nextAction": "Request affiliate cash commission (not store credit), enterprise price list, API/white-label fees, minimum commitments and no-upfront option."
+    },
+    {
+      "id": "TRAVEL-004",
+      "name": "Airhub",
+      "sector": "Global eSIM and voucher distribution",
+      "model": [
+        "Affiliate",
+        "B2B voucher distribution",
+        "Retailer portal",
+        "API"
+      ],
+      "publicTerms": "Official page describes affiliate and voucher partner tracks for retailers, travel agencies, hotels and local mobile shops; no public commission schedule found.",
+      "url": "https://www.airhubapp.com/affiliate-partner",
+      "priority": "medium-high",
+      "status": "researched-not-contacted",
+      "nextAction": "Request commission rate, settlement terms, voucher wholesale margin, inventory risk and whether a commission-only arrangement is possible."
+    },
+    {
+      "id": "TRAVEL-005",
+      "name": "BetterRoaming",
+      "sector": "eSIM and international connectivity",
+      "model": [
+        "Affiliate",
+        "Co-branded codes",
+        "QR/deep links"
+      ],
+      "publicTerms": "Italian affiliate page describes commission for referred new users and promotional codes/QR/deep links; percentage not publicly stated.",
+      "url": "https://www.betterroaming.com/it/affiliate-partnerships/",
+      "priority": "medium-high",
+      "status": "researched-not-contacted",
+      "nextAction": "Request percentage, eligible sales, payout timing, app deep-link tracking and Italy eligibility."
+    },
+    {
+      "id": "TRAVEL-006",
+      "name": "99esim",
+      "sector": "eSIM wholesale and B2B connectivity",
+      "model": [
+        "Affiliate",
+        "Reseller",
+        "Wholesale",
+        "REST API"
+      ],
+      "publicTerms": "Official page describes partner pricing negotiated by business/volume, affiliate commission agreed per partner, wholesale prepaid or postpaid, and REST API/test environment; production economics not public.",
+      "url": "https://www.99esim.com/it/partner",
+      "priority": "high-potential-high-barrier",
+      "status": "researched-not-contacted",
+      "nextAction": "Seek affiliate-only or postpaid/no-inventory model first; require written margins, minimums, service levels, liability and payout terms."
+    },
+    {
+      "id": "SAAS-001",
+      "name": "Brand24",
+      "sector": "Social listening SaaS",
+      "model": [
+        "Affiliate",
+        "Agency",
+        "Content collaboration"
+      ],
+      "publicTerms": "Official page advertises up to 30% recurring commission; no fixed guaranteed income, approval and programme terms apply.",
+      "url": "https://brand24.com/partner-with-us/",
+      "priority": "medium-high",
+      "status": "researched-not-applied",
+      "nextAction": "Confirm recurring duration, commission base, attribution, country eligibility and payout schedule."
+    },
+    {
+      "id": "FIN-001",
+      "name": "WorldFirst",
+      "sector": "Cross-border business payments",
+      "model": [
+        "Affiliate",
+        "Ecosystem partner"
+      ],
+      "publicTerms": "Official EU page describes free affiliate participation, monthly commission payments and no cap on earnings; exact payout is competitive/custom and subject to approval.",
+      "url": "https://www.worldfirst.com/eu/affiliate-program/",
+      "priority": "high-but-regulated",
+      "status": "researched-not-applied",
+      "nextAction": "Confirm Italian eligibility, regulated financial promotion restrictions, qualified-customer definition, commission, payout and clawbacks."
+    }
+  ],
+  "hardStops": [
+    "Do not treat public marketing claims as enforceable CASHUP income.",
+    "Do not accept store credits as cash compensation unless separately approved.",
+    "No reseller inventory, prepaid balance, wholesale wallet, integration fee or certification spend without approval.",
+    "No financial promotion until legal/regulatory review and partner approval.",
+    "No minimum guarantees assumed without signed contract, payment schedule and enforceable remedies.",
+    "No contact, application, proposal or agreement without explicit founder approval."
+  ],
+  "activity": {
+    "contacted": 0,
+    "applications": 0,
+    "proposals": 0,
+    "contracts": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

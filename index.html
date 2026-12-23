@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08110c">
+<meta name="cashup-native-steps-bridge" content="v2">
  <link rel="manifest" href="/manifest.webmanifest">
 <title>CASHUP</title>
 <style>
@@ -47,28 +48,64 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <div class="balance"><small>IL TUO SALDO</small><div class="amount" data-cashup-value="0">0,00 €</div><small>Saldo dimostrativo · premi non ancora attivi</small></div>
 <h2>Il tuo spazio</h2>
 <div class="grid">
-<div class="card"><div class="emoji">👟</div><h3>CASHUP Steps</h3><p>Legge i passi registrati da Google Health Connect o Apple Salute e sincronizza il totale giornaliero.</p></div>
-<div class="card"><div class="emoji">🎮</div><h3>CASHUP GAMES</h3><p>Esplora 600 categorie previste e 10.000 schede concept; 100 categorie hanno titoli catalogati. Prova i 4 prototipi giocabili.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Entra nei giochi</a></div></div>
+<div class="card"><div class="emoji">👟</div><h3>CASHUP Steps</h3><p>Su Android legge il sensore hardware dei passi del telefono; su iPhone usa Apple Salute. La verifica anti-frode è ancora in corso.</p></div>
+<div class="card"><div class="emoji">🎮</div><h3>CASHUP GAMES</h3><p>Esplora le 100 categorie attualmente definite e 20.000 concept del catalogo principale. L'obiettivo è 2.000.000 di giochi completi; prova i 14 prototipi arcade, ancora in collaudo.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Entra nei giochi</a></div></div>
 <div class="card"><div class="emoji">🎁</div><h3>Ricompense</h3><p>Scopri il catalogo premi, in preparazione.</p></div>
 <div class="card"><div class="emoji">🏪</div><h3>Negozi</h3><p>Le offerte dei negozi arriveranno in futuro.</p></div>
 <div class="card"><div class="emoji">👥</div><h3>Invita amici</h3><p>La funzione inviti è in preparazione.</p></div>
 <div class="card"><div class="emoji">👛</div><h3>Wallet</h3><p>Qui potrai consultare il tuo saldo.</p></div>
 <div class="card"><div class="emoji">👤</div><h3>Profilo</h3><p>La tua area personale CASHUP.</p></div>
 </div>
-<div class="section notice">Registrazione e accesso email disponibili. CASHUP Steps legge il totale giornaliero da Health Connect o Apple Salute nella versione nativa. Premi e pagamenti reali non sono attivi.</div>
+<section class="section" id="ecosystem">
+<h2>Esplora l'ecosistema CASHUP</h2>\n<div class="actions"><a class="primary" href="/ecosystem/" style="display:inline-block;text-decoration:none">Esplora tutte le 76 aree CASHUP</a></div>
+<p class="muted">Un unico accesso alle aree del progetto. Le sezioni non ancora collegate a servizi reali sono indicate chiaramente come in preparazione.</p>
+<label for="ecosystem-search">Cerca un'area</label>
+<input id="ecosystem-search" type="search" placeholder="Es. viaggi, negozi, sport, AI…" autocomplete="off">
+<div class="actions" id="ecosystem-filters" aria-label="Filtra aree CASHUP">
+<button class="secondary" type="button" data-ecosystem-filter="all">Tutte</button>
+<button class="secondary" type="button" data-ecosystem-filter="active">Disponibili</button>
+<button class="secondary" type="button" data-ecosystem-filter="planned">In preparazione</button>
+</div>
+<div class="grid" id="ecosystem-grid" aria-live="polite">
+<article class="card" data-ecosystem-card data-status="active" data-search="arcade giochi game puzzle quiz"><div class="emoji">🎮</div><h3>Arcade & Games</h3><p>Quattordici prototipi giocabili disponibili nella versione di lavoro, non ancora certificati per il rilascio.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Apri i giochi</a></div></article>
+<article class="card" data-ecosystem-card data-status="active" data-search="passi movimento salute fitness"><div class="emoji">👟</div><h3>Steps & Movimento</h3><p>Contapassi in collaudo; i premi collegati restano sospesi.</p></article>
+<article class="card" data-ecosystem-card data-status="active" data-search="profilo account autenticazione"><div class="emoji">👤</div><h3>Account & Profilo</h3><p>Registrazione e accesso email disponibili.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="market negozi marketplace shopping"><div class="emoji">🛍️</div><h3>Market</h3><p>Marketplace e catalogo venditori da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="luxury lusso moda brand"><div class="emoji">💎</div><h3>Luxury</h3><p>Selezione premium e offerte partner in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="deals offerte sconti aste"><div class="emoji">🏷️</div><h3>Deals & Aste</h3><p>Offerte, promozioni e formato aste da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="seller venditori aziende"><div class="emoji">🏪</div><h3>Seller & Business</h3><p>Area aziende, negozi e gestione inserzioni da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="social amici community chat"><div class="emoji">👥</div><h3>Social & Community</h3><p>Profili sociali, gruppi e interazioni da realizzare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="creator contenuti video live"><div class="emoji">🎬</div><h3>Creator & Live</h3><p>Strumenti per creator, contenuti e dirette in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="media musica libri audiolibri"><div class="emoji">🎧</div><h3>Media</h3><p>Musica, libri, video e contenuti digitali da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="travel viaggi hotel voli esim"><div class="emoji">✈️</div><h3>Travel</h3><p>Viaggi, connettività e servizi partner da collegare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="food cibo ristoranti ricette"><div class="emoji">🍽️</div><h3>Food</h3><p>Ristorazione, ricette e offerte locali da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="home casa energia arredamento"><div class="emoji">🏡</div><h3>Home</h3><p>Casa, arredo, servizi ed energia in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="auto motor veicoli mobilita"><div class="emoji">🚘</div><h3>Auto & Motor</h3><p>Veicoli, accessori, mobilità e servizi da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="fishing pesca nautica"><div class="emoji">🎣</div><h3>Fishing</h3><p>Attrezzatura, community e contenuti dedicati.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="sports sport fitness competizioni"><div class="emoji">🏆</div><h3>Sports</h3><p>Sport, sfide e simulazioni da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="kids bambini famiglia educativo"><div class="emoji">🧸</div><h3>Kids & Family</h3><p>Esperienze adatte ai minori con protezioni dedicate da progettare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="jobs lavoro formazione"><div class="emoji">💼</div><h3>Jobs & Learning</h3><p>Competenze, formazione e opportunità professionali.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="brain ai intelligenza artificiale agenti"><div class="emoji">🧠</div><h3>CASHUP BRAIN & AI</h3><p>Architettura predisposta; agenti autonomi non attivi.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="translate lingue traduzione valute global"><div class="emoji">🌍</div><h3>Global & Translate</h3><p>Internazionalizzazione, traduzioni e valute da completare.</p></article>
+</div>
+<p class="muted" id="ecosystem-count" aria-live="polite">20 aree mostrate.</p>
+</section>
+<div class="section notice">Registrazione e accesso email disponibili. Su Android CASHUP Steps usa il sensore hardware del telefono; su iPhone usa Apple Salute. Premi e pagamenti reali non sono attivi.</div>
 </section>
 <section id="steps" class="page">
 <h1>CASHUP Steps 👟</h1>
-<p class="muted">Contapassi collegato a Google Health Connect su Android o Apple Salute su iPhone. Legge i passi registrati dal sistema.</p>
+<p class="muted">Su Android usa il sensore hardware TYPE_STEP_COUNTER del telefono; su iPhone usa Apple Salute. Il conteggio hardware Android è in fase di collaudo.</p>
 <div class="balance"><small>PASSI DI OGGI</small><div class="amount" id="step-count">0</div><small id="step-date">Conteggio giornaliero · si azzera a mezzanotte</small></div>
 <div class="grid">
 <div class="card"><div class="emoji">🎯</div><h3>Obiettivo</h3><p><strong>10.000</strong> passi al giorno</p></div>
 <div class="card"><div class="emoji">⭐</div><h3>Punti di oggi</h3><p><strong id="step-points">SOSPESI</strong><br>Punti non assegnati finché i passi non sono verificati</p></div>
 </div>
-<div class="actions"><button class="primary" id="step-start" type="button">Collega Salute e leggi i passi</button><button class="secondary" id="step-reset" type="button">Aggiorna passi</button></div>
-<p id="step-status" class="auth-status" aria-live="polite">Collega il servizio Salute del tuo dispositivo per leggere i passi.</p>
+<div class="actions"><button class="primary" id="step-start" type="button">Attiva il contapassi e leggi i passi</button><button class="secondary" id="step-reset" type="button">Aggiorna passi</button><button class="secondary" id="step-stop" type="button">Ferma contapassi in background</button><button class="secondary" id="step-diagnostics" type="button">Analizza le fonti dei passi</button></div>
+<p id="step-status" class="auth-status" aria-live="polite">Attiva il contapassi del dispositivo per leggere i passi.</p>
 <p id="step-cloud-status" class="auth-status" aria-live="polite">Accedi a CASHUP per sincronizzare i passi con il tuo account.</p>
-<div class="section notice">CASHUP legge soltanto il totale dei passi da Google Health Connect o Apple Salute, con il tuo consenso. I sistemi compatibili possono continuare a registrare i passi quando CASHUP è chiuso; CASHUP aggiorna il totale quando apri l'app e quando premi Aggiorna. Nel browser web il contapassi nativo non è disponibile. I punti sono sospesi: CASHUP non assegna punti o premi sulla base di totali non ancora verificati.</div>
+<p id="step-diagnostics-status" class="auth-status" aria-live="polite">La diagnostica è facoltativa e resta sul dispositivo.</p>
+<div id="step-diagnostics-list" class="section" aria-live="polite"></div>
+<div class="section notice">Su Android CASHUP legge il contatore hardware TYPE_STEP_COUNTER dopo il tuo consenso e mantiene il servizio attivo con una notifica persistente; puoi fermarlo da qui o dalla notifica. Il conteggio parte dalla prima attivazione del sensore e non recupera i passi precedenti della giornata. Force-stop, riavvio e ottimizzazione batteria Xiaomi devono ancora essere verificati sul telefono. Su iPhone CASHUP usa Apple Salute. Nel browser web il contapassi nativo non è disponibile. I punti sono sospesi: CASHUP non assegna punti o premi sulla base di totali non ancora verificati.</div>
 </section>
 <section id="rewards" class="page">
 <h1>Ricompense 🎁</h1><p class="muted">Il catalogo CASHUP è in preparazione.</p>
@@ -96,13 +133,20 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 </div>
 <p id="auth-status" class="auth-status" aria-live="polite">Controllo dello stato dell'account…</p>
 </div>
+<div class="auth-card" id="account-deletion-card">
+<h2 style="margin-top:0">Elimina account</h2>
+<p class="muted">Puoi richiedere la cancellazione del tuo account CASHUP. L'operazione è irreversibile. Prima di procedere, salva i dati che desideri conservare. I dati eventualmente soggetti a obblighi legali di conservazione e i file conservati separatamente possono richiedere una gestione distinta.</p>
+<div class="actions"><button class="secondary" id="delete-account-btn" type="button">Elimina il mio account</button></div>
+<p id="delete-account-status" class="auth-status" aria-live="polite">Accedi per visualizzare la procedura di cancellazione.</p>
+</div>
 <div class="auth-card" id="notification-settings">
 <h2 style="margin-top:0">Notifiche CASHUP 🔔</h2>
-<p class="muted">Imposta fino a due orari preferiti. Per ora salviamo soltanto le tue preferenze: l'invio delle notifiche non è ancora attivo.</p>
+<p class="muted">Imposta fino a tre orari preferiti. Le preferenze si sincronizzano con il tuo account; l’invio automatico dipende dai permessi e dal dispositivo.</p>
 <label class="notification-toggle"><input id="notifications-enabled" type="checkbox"> Attiva le preferenze di promemoria</label>
 <div class="notification-times">
-<div><label for="notification-time-1">Primo orario</label><input id="notification-time-1" type="time" value="12:00"></div>
-<div><label for="notification-time-2">Secondo orario</label><input id="notification-time-2" type="time" value="18:00"></div>
+<div><label for="notification-time-1">Primo orario</label><input id="notification-time-1" type="time" step="900" value="10:00"></div>
+<div><label for="notification-time-2">Secondo orario</label><input id="notification-time-2" type="time" step="900" value="15:00"></div>
+<div><label for="notification-time-3">Terzo orario (facoltativo)</label><input id="notification-time-3" type="time" step="900"></div>
 </div>
 <div class="actions"><button class="primary" id="save-notifications-btn" type="button">Salva preferenze</button></div>
 <p id="notification-status" class="auth-status" aria-live="polite">Accedi per caricare e salvare le tue preferenze.</p>
@@ -145,7 +189,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 </div>
 <div class="section notice">La registrazione usa Supabase Auth. Se la conferma email è attiva, dopo la registrazione apri il messaggio ricevuto via email e conferma l'indirizzo. Passi, premi e pagamenti non sono ancora attivi.</div>
 </section>
-<footer>CASHUP · Account email attivabile · Altre funzioni in sviluppo</footer>
+<footer>CASHUP · Account email attivabile · Funzioni in sviluppo<br><a href="/privacy.html" style="color:#42e890">Privacy</a> · <a href="/terms.html" style="color:#42e890">Termini di utilizzo</a></footer>
 </main>
 <nav>
 <button class="active" data-page="home" onclick="showPage('home',this)">⌂<br>Home</button>
@@ -235,17 +279,22 @@ const passwordEl = document.getElementById('auth-password');
 const notificationEnabledEl = document.getElementById('notifications-enabled');
 const notificationTime1El = document.getElementById('notification-time-1');
 const notificationTime2El = document.getElementById('notification-time-2');
+const notificationTime3El = document.getElementById('notification-time-3');
 const notificationStatusEl = document.getElementById('notification-status');
 const saveNotificationsButton = document.getElementById('save-notifications-btn');
 
 async function loadNotificationPreferences(user) {
   if (!user) {
+    notificationEnabledEl.checked = false;
+    notificationTime1El.value = '10:00';
+    notificationTime2El.value = '15:00';
+    notificationTime3El.value = '';
     notificationStatusEl.textContent = 'Accedi per caricare e salvare le tue preferenze.';
     return;
   }
   notificationStatusEl.textContent = 'Caricamento preferenze…';
   const { data, error } = await supabase.from('cashup_notification_preferences')
-    .select('enabled,local_times').eq('user_id', user.id).maybeSingle();
+    .select('enabled,local_times,timezone').eq('user_id', user.id).maybeSingle();
   if (error) {
     notificationStatusEl.textContent = 'Preferenze non disponibili: ' + readableError(error);
     return;
@@ -253,12 +302,14 @@ async function loadNotificationPreferences(user) {
   if (data) {
     notificationEnabledEl.checked = !!data.enabled;
     notificationTime1El.value = data.local_times?.[0] || '12:00';
-    notificationTime2El.value = data.local_times?.[1] || '18:00';
+    notificationTime2El.value = data.local_times?.[1] || '';
+    notificationTime3El.value = data.local_times?.[2] || '';
     notificationStatusEl.textContent = 'Preferenze caricate dal tuo account.';
   } else {
     notificationEnabledEl.checked = false;
     notificationTime1El.value = '12:00';
-    notificationTime2El.value = '18:00';
+    notificationTime2El.value = '15:00';
+    notificationTime3El.value = '';
     notificationStatusEl.textContent = 'Nessuna preferenza salvata. Puoi impostarla qui.';
   }
 }
@@ -268,9 +319,17 @@ saveNotificationsButton.addEventListener('click', async () => {
     notificationStatusEl.textContent = 'Collegamento al servizio non ancora pronto. Riprova tra poco.';
     return;
   }
-  const times = [notificationTime1El.value, notificationTime2El.value].filter(Boolean);
+  const times = [notificationTime1El.value, notificationTime2El.value, notificationTime3El.value].filter(Boolean);
   if (notificationEnabledEl.checked && times.length === 0) {
     notificationStatusEl.textContent = 'Scegli almeno un orario.';
+    return;
+  }
+  if (new Set(times).size !== times.length) {
+    notificationStatusEl.textContent = 'Gli orari devono essere tutti diversi.';
+    return;
+  }
+  if (times.some(time => !/^([01]\d|2[0-3]):(00|15|30|45)$/.test(time))) {
+    notificationStatusEl.textContent = 'Scegli orari a intervalli di 15 minuti.';
     return;
   }
   saveNotificationsButton.disabled = true;
@@ -281,8 +340,20 @@ saveNotificationsButton.addEventListener('click', async () => {
       notificationStatusEl.textContent = result.reason === 'sign_in_required'
         ? 'Prima accedi al tuo account CASHUP.'
         : 'Preferenze non salvate. Riprova.';
+    } else if (window.CASHUP_NATIVE_NOTIFICATIONS) {
+      try {
+        if (notificationEnabledEl.checked) {
+          await window.CASHUP_NATIVE_NOTIFICATIONS.scheduleDailyReminders(times);
+          notificationStatusEl.textContent = 'Preferenze salvate e promemoria programmati su questo dispositivo.';
+        } else {
+          await window.CASHUP_NATIVE_NOTIFICATIONS.cancelDailyReminders();
+          notificationStatusEl.textContent = 'Preferenze salvate e promemoria disattivati su questo dispositivo.';
+        }
+      } catch (nativeError) {
+        notificationStatusEl.textContent = 'Preferenze salvate nel tuo account, ma programmazione sul dispositivo non riuscita: ' + readableError(nativeError);
+      }
     } else {
-      notificationStatusEl.textContent = 'Preferenze salvate nel tuo account CASHUP.';
+      notificationStatusEl.textContent = 'Preferenze salvate nel tuo account. Per ricevere promemoria con CASHUP chiusa, attivali dall’app installata.';
     }
   } catch (error) {
     notificationStatusEl.textContent = 'Salvataggio non riuscito: ' + readableError(error);
@@ -507,14 +578,53 @@ document.getElementById('signout-btn').addEventListener('click', async () => {
   }
 });
 
-supabase.auth.onAuthStateChange((_event, session) => {
-  if (session?.user) {
-    showStatus('Accesso effettuato con: ' + session.user.email);
-    setTimeout(() => { loadCloudProfile(session.user); syncDailySteps(session.user); refreshVisitCount(); }, 0);
-  } else {
-    showStatus('Non hai ancora effettuato l’accesso.');
-    loadNotificationPreferences(null);
+const deleteAccountButton = document.getElementById('delete-account-btn');
+const deleteAccountStatus = document.getElementById('delete-account-status');
+deleteAccountButton.addEventListener('click', async () => {
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  const user = sessionData?.session?.user;
+  if (sessionError || !user) {
+    deleteAccountStatus.textContent = 'Accedi nuovamente per richiedere la cancellazione.';
+    return;
   }
+  const confirmed = window.confirm('ATTENZIONE: la cancellazione dell’account CASHUP è irreversibile. Vuoi continuare?');
+  if (!confirmed) return;
+  const typed = window.prompt('Per confermare, scrivi ELIMINA.');
+  if (typed !== 'ELIMINA') {
+    deleteAccountStatus.textContent = 'Cancellazione annullata: conferma non valida.';
+    return;
+  }
+  deleteAccountButton.disabled = true;
+  deleteAccountStatus.textContent = 'Richiesta di cancellazione in corso…';
+  try {
+    const { data, error } = await supabase.functions.invoke('cashup-account-delete', {
+      body: { confirm: true, user_id: user.id }
+    });
+    if (error) throw error;
+    if (!data?.ok || data?.deleted !== true) throw new Error('Il server non ha confermato la cancellazione.');
+    await supabase.auth.signOut({ scope: 'local' });
+    deleteAccountStatus.textContent = 'Account cancellato. La sessione locale è stata chiusa.';
+    showStatus('Account CASHUP cancellato.');
+  } catch (error) {
+    deleteAccountStatus.textContent = 'Cancellazione non completata: ' + readableError(error) + '. Se il problema persiste, contatta il supporto.';
+    deleteAccountButton.disabled = false;
+  }
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  setTimeout(async () => {
+    if (session?.user) {
+      showStatus('Accesso effettuato con: ' + session.user.email);
+      await loadCloudProfile(session.user);
+      await syncDailySteps(session.user);
+      await loadNotificationPreferences(session.user);
+      await refreshVisitCount();
+    } else {
+      showStatus('Non hai ancora effettuato l’accesso.');
+      await loadNotificationPreferences(null);
+      document.getElementById('email').value = '';
+    }
+  }, 0);
 });
 
 refreshSession();
@@ -536,6 +646,11 @@ if ("serviceWorker" in navigator) {
  const statusEl=document.getElementById('step-status');
  const startBtn=document.getElementById('step-start');
  const refreshBtn=document.getElementById('step-reset');
+ const stopBtn=document.getElementById('step-stop');
+ const diagnosticsBtn=document.getElementById('step-diagnostics');
+ const diagnosticsStatus=document.getElementById('step-diagnostics-status');
+ const diagnosticsList=document.getElementById('step-diagnostics-list');
+ let diagnosticsPending=false;
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  let day=today(),steps=0,refreshTimer=null,requestPending=false;
  function render(){
@@ -552,8 +667,8 @@ if ("serviceWorker" in navigator) {
   save();render();
   // Step totals are retained locally for display only. Do not sync or reward unverified totals.
   statusEl.textContent=steps>0
-   ? 'Totale riportato dal servizio Salute. CASHUP non può verificare ogni passo: i punti restano sospesi.'
-   : 'Collegamento riuscito. Il servizio Salute non ha ancora registrato passi per oggi.';
+   ? 'Totale registrato dal dispositivo. I punti restano sospesi finché la verifica anti-frode non sarà completata.'
+   : 'Contapassi attivato. Il dispositivo non ha ancora registrato passi per oggi.';
  }
  async function readSteps(){
   if(requestPending)return;
@@ -562,7 +677,7 @@ if ("serviceWorker" in navigator) {
    return;
   }
   requestPending=true;startBtn.disabled=true;refreshBtn.disabled=true;
-  statusEl.textContent='Richiesta del permesso e lettura dei passi…';
+  statusEl.textContent='Richiesta dei permessi, attivazione del sensore e lettura dei passi…';
   try{
    const total=await window.CASHUP_NATIVE_HEALTH.getTodaySteps();
    showSteps(total);
@@ -572,8 +687,66 @@ if ("serviceWorker" in navigator) {
    requestPending=false;startBtn.disabled=false;refreshBtn.disabled=false;
   }
  }
+ async function stopSteps(){
+  if(requestPending)return;
+  if(!window.CASHUP_NATIVE_HEALTH||typeof window.CASHUP_NATIVE_HEALTH.stopTracking!=='function'){
+   statusEl.textContent='Il controllo del contapassi è disponibile solo nell’app nativa CASHUP.';
+   return;
+  }
+  requestPending=true;stopBtn.disabled=true;
+  try{
+   await window.CASHUP_NATIVE_HEALTH.stopTracking();
+   statusEl.textContent='Contapassi in background fermato. Puoi riattivarlo quando vuoi.';
+  }catch(e){statusEl.textContent=e?.message||'Non riesco a fermare il contapassi.';}
+  finally{requestPending=false;stopBtn.disabled=false;}
+ }
+ async function diagnoseSources(){
+  if(diagnosticsPending)return;
+  if(!window.CASHUP_NATIVE_HEALTH||typeof window.CASHUP_NATIVE_HEALTH.getTodayStepSources!=='function'){
+   diagnosticsStatus.textContent='La diagnostica delle fonti è disponibile solo nella versione nativa aggiornata di CASHUP.';
+   return;
+  }
+  diagnosticsPending=true;diagnosticsBtn.disabled=true;diagnosticsList.replaceChildren();
+  diagnosticsStatus.textContent='Analisi delle registrazioni del servizio Salute…';
+  try{
+   const result=await window.CASHUP_NATIVE_HEALTH.getTodayStepSources();
+   const sources=Array.isArray(result)?result:(Array.isArray(result?.sources)?result.sources:[]);
+   const diagnostics=result&&!Array.isArray(result)?result.diagnostics:null;
+   if(diagnostics){
+    const card=document.createElement('div');card.className='card';
+    const title=document.createElement('strong');title.textContent='Diagnostica sensori Android';
+    const detail=document.createElement('p');detail.className='muted';
+    detail.textContent=[
+     'Servizio attivo: '+(diagnostics.trackingActive?'sì':'no'),
+     'Sensore step detector: '+(diagnostics.stepDetectorAvailable?'disponibile':'non disponibile'),
+     'Accelerometro: '+(diagnostics.accelerometerAvailable?'disponibile':'non disponibile'),
+     'Eventi step detector oggi: '+Math.round(diagnostics.detectorEventsToday||0),
+     'Campioni accelerometro oggi: '+Math.round(diagnostics.accelerometerSamplesToday||0),
+     'Ultimo delta contatore: '+Math.round(diagnostics.lastRawCounterDelta||0),
+     'Intervallo ultimo delta: '+Number(diagnostics.lastCounterIntervalSeconds||0).toFixed(2)+' s',
+     'Massima accelerazione lineare osservata: '+Number(diagnostics.maxLinearAcceleration||0).toFixed(2)+' m/s²'
+    ].join(' · ');
+    card.append(title,detail);diagnosticsList.append(card);
+   }
+   if(!sources.length){diagnosticsStatus.textContent='Nessuna registrazione dettagliata trovata per oggi.';return;}
+   sources.forEach(source=>{
+    const card=document.createElement('div');card.className='card';
+    const name=document.createElement('strong');name.textContent=source.sourceName||source.sourceId||'Origine non indicata';
+    const origin=document.createElement('p');origin.className='muted';
+    origin.textContent='Identificativo origine: '+String(source.sourceId||'non disponibile');
+    const detail=document.createElement('p');detail.className='muted';
+    detail.textContent=String(source.samples||0)+' registrazioni · somma campioni: '+Math.round(Number(source.steps)||0).toLocaleString('it-IT')+' passi';
+    card.append(name,origin,detail);diagnosticsList.append(card);
+   });
+   diagnosticsStatus.textContent='Diagnostica locale completata. I sensori descrivono l’attività rilevata ma non certificano da soli che ogni passo sia reale. La somma dei campioni può includere registrazioni sovrapposte e NON è il conteggio ufficiale.';
+  }catch(e){
+   diagnosticsStatus.textContent=e?.message||'Non riesco ad analizzare le origini dei passi.';
+  }finally{diagnosticsPending=false;diagnosticsBtn.disabled=false;}
+ }
  startBtn.addEventListener('click',readSteps);
+ stopBtn.addEventListener('click',stopSteps);
  refreshBtn.addEventListener('click',readSteps);
+ diagnosticsBtn.addEventListener('click',diagnoseSources);
  document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&document.getElementById('steps')?.classList.contains('active'))readSteps();
  });
@@ -582,11 +755,42 @@ if ("serviceWorker" in navigator) {
   if(saved&&saved.day===day)steps=Math.max(0,Number(saved.steps)||0);
  }catch(e){}
  render();
- statusEl.textContent='Premi “Collega Salute e leggi i passi” per autorizzare la lettura dal tuo dispositivo.';
+ statusEl.textContent='Premi “Attiva il contapassi e leggi i passi” per autorizzare il sensore. Su Android verrà mostrata una notifica persistente mentre il conteggio in background è attivo.';
 })();
 </script>
 
 <script src="/globalization.js"></script>
 <script src="/engagement.js"></script>
+<script>
+(function(){
+ const grid=document.getElementById("ecosystem-grid");
+ const search=document.getElementById("ecosystem-search");
+ const count=document.getElementById("ecosystem-count");
+ const filters=document.getElementById("ecosystem-filters");
+ if(!grid||!search||!count||!filters)return;
+ let mode="all";
+ function render(){
+  const query=search.value.trim().toLocaleLowerCase("it");
+  let visible=0;
+  grid.querySelectorAll("[data-ecosystem-card]").forEach(card=>{
+   const matchesText=(card.dataset.search+" "+card.textContent).toLocaleLowerCase("it").includes(query);
+   const matchesMode=mode==="all"||card.dataset.status===mode;
+   const show=matchesText&&matchesMode;
+   card.hidden=!show;
+   if(show)visible++;
+  });
+  count.textContent=visible+" aree mostrate.";
+ }
+ search.addEventListener("input",render);
+ filters.querySelectorAll("[data-ecosystem-filter]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   mode=button.dataset.ecosystemFilter;
+   filters.querySelectorAll("button").forEach(item=>item.classList.toggle("primary",item===button));
+   render();
+  });
+ });
+ render();
+})();
+</script>
 </body>
 </html>

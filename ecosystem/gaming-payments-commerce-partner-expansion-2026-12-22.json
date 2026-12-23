@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-22",
+  "status": "research-only-not-contacted",
+  "spend_authorized_eur": 0,
+  "contacts": 0,
+  "applications": 0,
+  "proposals": 0,
+  "contracts": 0,
+  "cash_received_eur": 0,
+  "principles": [
+    "No guaranteed revenue without signed enforceable contract and received funds",
+    "No paid SDK, deposit, prepaid wallet, advertising spend, debt or personal guarantee without explicit founder approval",
+    "No transfer of CASHUP IP or customer data",
+    "Validate Italian entity eligibility, tax treatment, GDPR/ePrivacy, financial-promotion rules, attribution, reversals and payout terms before any application"
+  ],
+  "prospects": [
+    {
+      "name": "Swapin",
+      "category": "payments referral",
+      "model": "up to 25% revenue share on eligible transaction fees",
+      "eligibility": "Business/legal entity account required; account verification",
+      "geography": "EU-facing; confirm Italy and service availability",
+      "risk": "Financial/crypto-adjacent payments; legal and product suitability review required",
+      "priority": "conditional",
+      "source": "https://www.swapin.com/business/affiliate-program-for-business-clients/"
+    },
+    {
+      "name": "xMoney",
+      "category": "merchant payments referral",
+      "model": "recurring commission while referred merchants process payments; exact rate not public",
+      "eligibility": "Existing network of merchants; approved partner onboarding",
+      "geography": "European merchants; confirm Italy",
+      "risk": "Requires qualified merchant pipeline; commission schedule must be disclosed before application",
+      "priority": "high-if-merchant-network"
+    },
+    {
+      "name": "PayDo",
+      "category": "merchant payments referral",
+      "model": "10–15% net revenue share standard; up to 20% VIP; VIP thresholds include 4+ qualified merchants/month and €3m+ monthly volume",
+      "eligibility": "High-volume partner thresholds make VIP unsuitable until proven",
+      "geography": "Confirm Italy and supported merchant verticals",
+      "risk": "Do not treat VIP terms as attainable baseline",
+      "priority": "conditional"
+    },
+    {
+      "name": "Razer",
+      "category": "gaming hardware affiliate",
+      "model": "up to 15% commission; 14-day attribution; monthly net sales payout",
+      "eligibility": "Affiliate approval and measurable gaming audience",
+      "geography": "40+ markets; verify Italy availability in application",
+      "risk": "Sales commissions, not sponsorship or guaranteed minimum",
+      "priority": "medium-after-audience"
+    },
+    {
+      "name": "Next Level Racing",
+      "category": "sim racing hardware affiliate",
+      "model": "Commission on validated sales; rate not public",
+      "eligibility": "Affiliate approval and relevant sim-racing audience",
+      "geography": "International; verify Italian shipping/commission terms",
+      "risk": "No public rate or guaranteed earnings",
+      "priority": "medium-after-audience"
+    },
+    {
+      "name": "GPBox",
+      "category": "motorsport marketplace affiliate",
+      "model": "Commission on tracked sales; monthly PayPal payout, £20 threshold; 30-day attribution",
+      "eligibility": "Affiliate approval; existing motorsport audience improves viability",
+      "geography": "International marketplace; verify Italy eligibility",
+      "risk": "Marketplace and payout terms require validation",
+      "priority": "medium-after-audience"
+    },
+    {
+      "name": "GameDistribution / Azerion",
+      "category": "HTML5 game distribution",
+      "model": "Advertising revenue share; SDK mandatory; approval may take up to 3 weeks",
+      "eligibility": "Original games, SDK integration, quality review",
+      "geography": "Web distribution; confirm territory and revenue-share percentage in contract",
+      "risk": "SDK and ad inventory requirements; review child-safety/privacy and exclusivity",
+      "priority": "high-for-web-game-distribution"
+    },
+    {
+      "name": "Whop Partners",
+      "category": "business referral / creator commerce",
+      "model": "up to 30% of Whop gross profit from referred businesses, recurring while they earn; 1% eligible ad spend claim",
+      "eligibility": "Legitimate business referrals; worldwide claim, confirm Italian payout/tax eligibility",
+      "geography": "Worldwide claim; confirm Italy",
+      "risk": "Referral revenue depends on referred businesses becoming active; not CASHUP sponsorship",
+      "priority": "conditional"
+    },
+    {
+      "name": "Verifo",
+      "category": "business payments referral",
+      "model": "25%+ on specified account/SEPA services and 10% SWIFT transfer commission",
+      "eligibility": "Approved referral partner; eligible referred businesses",
+      "geography": "Verify Italy, restricted jurisdictions and prohibited sectors",
+      "risk": "Financial services promotion and payout contract review",
+      "priority": "conditional"
+    },
+    {
+      "name": "Unigox",
+      "category": "business payments / crypto referral",
+      "model": "up to 20% of revenue generated by referred clients",
+      "eligibility": "Business referrals; provider verification",
+      "geography": "Confirm Italy and licensing perimeter",
+      "risk": "Crypto-related services; defer pending legal/licensing due diligence",
+      "priority": "defer-compliance"
+    }
+  ]
+}

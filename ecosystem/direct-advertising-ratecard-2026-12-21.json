@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "status": "internal-pricing-model-not-published",
+  "currency": "EUR",
+  "taxTreatment": "Prices are net of VAT unless legally required otherwise; confirm tax treatment before issuing offers.",
+  "principles": [
+    "No guaranteed audience or impressions until measured in production.",
+    "Never sell rankings without clear sponsored labels.",
+    "No personal-data transfer to advertisers without valid legal basis and appropriate notices/consent.",
+    "No cash rewards funded by CASHUP; partner-funded rewards must be prepaid or contractually secured.",
+    "No paid traffic purchases without explicit budget approval."
+  ],
+  "pricingMethod": {
+    "displayCpm": "(gross impressions / 1000) × negotiated CPM",
+    "cpc": "valid billable clicks × negotiated CPC",
+    "cpl": "accepted qualified leads × negotiated CPL",
+    "fixedSponsorship": "fixed fee × campaign duration",
+    "affiliate": "approved attributed net sales × confirmed commission rate",
+    "sponsorshipFloor": "direct costs + support/compliance cost + risk reserve + target contribution margin",
+    "discountRule": "Discount only against a defined volume/term commitment; never stack discounts that make the contribution margin negative."
+  },
+  "packages": [
+    {
+      "code": "BRAND_STARTER",
+      "name": "Brand visibility starter",
+      "format": "clearly labelled sponsored tile or category card",
+      "billing": "fixed weekly/monthly",
+      "bestFor": "local SMEs and new brands",
+      "kpis": [
+        "views",
+        "clicks",
+        "CTR",
+        "landing-page sessions"
+      ],
+      "deliveryGate": "only after live inventory and analytics verified"
+    },
+    {
+      "code": "CATEGORY_SPONSOR",
+      "name": "Category sponsor",
+      "format": "exclusive or non-exclusive sponsored category placement",
+      "billing": "fixed term + optional performance bonus",
+      "bestFor": "retail, travel, home, sport, food",
+      "kpis": [
+        "viewable impressions",
+        "clicks",
+        "qualified actions"
+      ],
+      "deliveryGate": "category traffic and exclusivity rules documented"
+    },
+    {
+      "code": "CONTENT_NATIVE",
+      "name": "Native content sponsorship",
+      "format": "sponsored guide, article or tutorial with disclosure",
+      "billing": "production fee + distribution fee",
+      "bestFor": "B2B, education, tech, tourism",
+      "kpis": [
+        "engaged reads",
+        "scroll depth",
+        "clicks",
+        "leads"
+      ],
+      "deliveryGate": "editorial review and ad disclosure"
+    },
+    {
+      "code": "NEWSLETTER",
+      "name": "Newsletter sponsor",
+      "format": "clearly labelled sponsor block",
+      "billing": "fixed send or CPM",
+      "bestFor": "opt-in audience and merchant offers",
+      "kpis": [
+        "delivered",
+        "unique clicks",
+        "CTR",
+        "unsubscribe rate"
+      ],
+      "deliveryGate": "consent, list provenance and deliverability checked"
+    },
+    {
+      "code": "REWARDED_MISSION",
+      "name": "Sponsored mission",
+      "format": "opt-in task, quiz, demo or visit with partner-funded benefit",
+      "billing": "CPE/CPA or prepaid fixed campaign",
+      "bestFor": "apps, games, product education",
+      "kpis": [
+        "valid completions",
+        "fraud rate",
+        "cost per validated action"
+      ],
+      "deliveryGate": "age gating, fraud controls, partner funding and server-side validation"
+    },
+    {
+      "code": "LEAD_GENERATION",
+      "name": "Qualified lead campaign",
+      "format": "user-requested quote/contact request",
+      "billing": "accepted lead or monthly package",
+      "bestFor": "home energy, insurance, B2B services",
+      "kpis": [
+        "consented leads",
+        "acceptance rate",
+        "contact rate",
+        "complaints"
+      ],
+      "deliveryGate": "specific consent, minimised fields, partner contract and deletion workflow"
+    },
+    {
+      "code": "AFFILIATE_COMMERCE",
+      "name": "Affiliate product selection",
+      "format": "curated comparison and tracked links",
+      "billing": "commission on validated sale",
+      "bestFor": "consumer products and software",
+      "kpis": [
+        "outbound clicks",
+        "conversion rate",
+        "net commission",
+        "reversal rate"
+      ],
+      "deliveryGate": "programme approval, disclosure and link testing"
+    },
+    {
+      "code": "B2B_LEAD_PARTNER",
+      "name": "B2B supplier showcase",
+      "format": "verified supplier profile + RFQ introduction",
+      "billing": "subscription or accepted RFQ fee",
+      "bestFor": "procurement, logistics, SaaS, industrial supply",
+      "kpis": [
+        "profile views",
+        "RFQs",
+        "accepted opportunities",
+        "renewal"
+      ],
+      "deliveryGate": "supplier due diligence and lead ownership rules"
+    }
+  ],
+  "salesStages": [
+    "prospect identified",
+    "fit and geography checked",
+    "decision-maker identified",
+    "discovery completed",
+    "audience and inventory fit verified",
+    "commercial proposal issued",
+    "terms and privacy reviewed",
+    "written approval and contract",
+    "prepayment or credit approval",
+    "campaign QA",
+    "campaign live",
+    "reporting and reconciliation",
+    "renewal or closure"
+  ],
+  "requiredMetrics": [
+    "ad_requests",
+    "eligible_impressions",
+    "viewable_impressions",
+    "clicks",
+    "CTR",
+    "CPC",
+    "CPM",
+    "leads_submitted",
+    "leads_accepted",
+    "CPL",
+    "affiliate_clicks",
+    "approved_sales",
+    "gross_commission",
+    "reversals",
+    "net_revenue",
+    "partner_funded_rewards",
+    "CASHUP_costs",
+    "contribution_margin",
+    "complaints",
+    "fraud_rate"
+  ],
+  "minimumGoLiveChecklist": [
+    "advertiser identity and destination URL reviewed",
+    "creative and landing page approved",
+    "sponsored/affiliate disclosure visible",
+    "geography, age and excluded categories set",
+    "privacy notice and consent path reviewed",
+    "frequency cap and placement rules set",
+    "tracking and attribution tested with test events",
+    "partner funding/payout terms documented",
+    "refund/reversal and dispute process documented",
+    "campaign owner and pause control assigned"
+  ]
+}

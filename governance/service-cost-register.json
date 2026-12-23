@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "project": "CASHUP",
+  "as_of": "2026-12-22",
+  "purpose": "Public price reference plus owner-side account billing audit; public prices are not proof of actual account charges.",
+  "controls": {
+    "new_spend_authorized_eur": 0,
+    "recurring_spend_authorized_eur": 0,
+    "never_assume_free_from_public_price": true,
+    "never_assume_paid_from_public_price": true,
+    "record_currency_without_unverified_fx_conversion": true,
+    "account_evidence_required": [
+      "billing plan screenshot or account export",
+      "invoice or payment receipt",
+      "usage report",
+      "next renewal date",
+      "payment method/auto-renewal status"
+    ],
+    "owner_action_required_for_changes": true
+  },
+  "services": [
+    {
+      "id": "cloudflare-pages",
+      "service": "Cloudflare Pages",
+      "purpose": "Hosting live web/PWA site cashup-859.pages.dev",
+      "observed_project": "cashup-859.pages.dev",
+      "account_plan": "not-verified",
+      "public_price_snapshot": {
+        "currency": "USD",
+        "free_static_assets": "$0; static asset requests are free and unlimited",
+        "workers_paid_minimum": "$5/month per account if Workers Paid is selected; Pages Functions billed as Workers",
+        "workers_free_allowance": "100,000 requests/day on Workers Free"
+      },
+      "billing_status": "unknown-for-this-account",
+      "risk": "Functions, Workers, storage/bindings or plan selection may create charges; static hosting alone does not establish total account bill.",
+      "action": "Inspect Cloudflare dashboard Billing, Workers & Pages usage, invoices and payment methods; confirm Pages Functions/Workers usage.",
+      "source_urls": [
+        "https://developers.cloudflare.com/pages/functions/pricing/",
+        "https://developers.cloudflare.com/workers/platform/pricing/"
+      ]
+    },
+    {
+      "id": "supabase",
+      "service": "Supabase",
+      "purpose": "Auth, Postgres and Edge Functions for CASHUP",
+      "observed_project": "fzcricigqqpzcujrenkf",
+      "account_plan": "Free plan previously reported; current organization billing must be reconfirmed",
+      "public_price_snapshot": {
+        "currency": "USD",
+        "free": "$0/month; 2 active projects per Free organization; 500 MB database, 5 GB egress, 1 GB file storage; inactivity pause after 1 week",
+        "pro": "from $25/month; usage overages and additional projects may add costs"
+      },
+      "billing_status": "likely-free-but-reconfirm-current-billing-page",
+      "risk": "Usage limits, project organization, custom domains, paid compute and add-ons can change bill; Free project may pause.",
+      "action": "Open Supabase organization Billing for plan, payment method, invoices, usage and project count; verify the project belongs to the expected Free organization.",
+      "source_urls": [
+        "https://supabase.com/pricing",
+        "https://supabase.com/docs/guides/platform/billing-on-supabase"
+      ]
+    },
+    {
+      "id": "github",
+      "service": "GitHub",
+      "purpose": "Source control, PR and GitHub Actions CI",
+      "observed_project": "giuseppe85ch-hue/cashup",
+      "account_plan": "Free plan previously reported; reconfirm account billing",
+      "public_price_snapshot": {
+        "currency": "USD",
+        "free": "GitHub Free includes $12/month of eligible compute usage and 500 MB artifact storage; limits and eligible products apply"
+      },
+      "billing_status": "likely-free-but-reconfirm-current-billing-page",
+      "risk": "Metered Actions/Packages/LFS/other usage can incur charges after included allowance; budgets and stop-usage controls should be checked.",
+      "action": "Inspect Settings > Billing & licensing > Usage, budgets, payment methods and Actions storage; set spend limit/stop usage where available.",
+      "source_urls": [
+        "https://docs.github.com/en/billing/reference/product-usage-included",
+        "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      ]
+    },
+    {
+      "id": "expo-eas",
+      "service": "Expo / EAS",
+      "purpose": "Expo app tooling and potential cloud builds; package scripts include EAS build commands",
+      "observed_project": "Expo SDK 54 dependency; EAS cloud build usage not confirmed",
+      "account_plan": "not-verified",
+      "public_price_snapshot": {
+        "currency": "USD",
+        "free": "$0/month; 15 Android + 15 iOS builds and 60 CI/CD workflow minutes per month",
+        "starter": "$19/month plus additional usage"
+      },
+      "billing_status": "unknown-no-paid-plan-authorized",
+      "risk": "Cloud builds, updates and higher usage can consume plan allowance or incur paid subscription/usage.",
+      "action": "Verify whether an Expo account/EAS project is connected, inspect plan, build usage, invoices and payment method; do not upgrade.",
+      "source_urls": [
+        "https://expo.dev/pricing"
+      ]
+    },
+    {
+      "id": "google-play-console",
+      "service": "Google Play Console",
+      "purpose": "Android app publication, if/when requested",
+      "observed_project": "APK testing previously confirmed; Play Console registration not confirmed",
+      "account_plan": "not-confirmed-enrolled",
+      "public_price_snapshot": {
+        "currency": "USD",
+        "registration": "$25 one-time registration fee"
+      },
+      "billing_status": "not-known-as-paid-or-enrolled",
+      "risk": "One-time fee only if registering; additional business/legal costs are separate and not included.",
+      "action": "Check whether a developer account already exists before paying; do not register twice.",
+      "source_urls": [
+        "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en-en"
+      ]
+    },
+    {
+      "id": "apple-developer-program",
+      "service": "Apple Developer Program",
+      "purpose": "App Store distribution and TestFlight",
+      "observed_project": "User previously stated not yet enrolled",
+      "account_plan": "not-enrolled-per-latest-known-status",
+      "public_price_snapshot": {
+        "currency": "USD",
+        "annual": "$99/year; local currency may be shown by Apple"
+      },
+      "billing_status": "no-membership-charge-expected-unless-enrolled",
+      "risk": "Annual recurring membership; not needed to continue web/Android work today.",
+      "action": "Do not enroll until iOS distribution is an approved and affordable milestone.",
+      "source_urls": [
+        "https://developer.apple.com/it/help/account/membership/program-enrollment/"
+      ]
+    },
+    {
+      "id": "domain-and-email",
+      "service": "Domain, DNS and email",
+      "purpose": "Custom domain, branded email and operational communications",
+      "observed_project": "Current public URL uses pages.dev; no paid custom domain/email confirmed",
+      "account_plan": "not-verified",
+      "public_price_snapshot": {
+        "currency": "varies",
+        "price": "provider- and domain-specific; no quote recorded"
+      },
+      "billing_status": "unknown",
+      "risk": "Domain renewal and mailbox subscriptions may recur even if hosting is free.",
+      "action": "Check domain registrar and email invoices/renewal dates; record exact amount, currency and next renewal.",
+      "source_urls": []
+    },
+    {
+      "id": "third-party-apis",
+      "service": "External APIs, AI models, maps, ads and affiliate integrations",
+      "purpose": "Future ecosystem integrations",
+      "observed_project": "No paid provider/API/ad network/affiliate tracking integration authorized or active in known project status",
+      "account_plan": "none-approved",
+      "public_price_snapshot": {
+        "currency": "varies",
+        "price": "not priced; no integration approved"
+      },
+      "billing_status": "no-approved-spend; verify no hidden subscriptions",
+      "risk": "Usage-based tokens, requests, storage, advertising and minimum commitments can scale unexpectedly.",
+      "action": "Inventory connected accounts and subscriptions; disable no service without checking production dependencies; require written cap before any activation.",
+      "source_urls": []
+    }
+  ]
+}

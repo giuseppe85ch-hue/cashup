@@ -1,0 +1,2011 @@
+{
+  "schemaVersion": 1,
+  "product": "CASHUP",
+  "createdAt": "2026-12-21",
+  "status": "opportunity-backlog-not-implemented",
+  "previousIdeaDocument": "docs/CASHUP-ECOSYSTEM-OPPORTUNITY-EXPANSION-2026-12-21.md",
+  "ideaCount": 200,
+  "categoryCount": 20,
+  "ideas": [
+    {
+      "id": "idea-001",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Dispensa e scadenze alimentari",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-002",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Confronto costo per dose e utilizzo",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-003",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Riordino ricorrente con approvazione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-004",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Registro garanzie e seriali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-005",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Archivio manuale scontrini e ricevute",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-006",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Planner traslochi e utenze",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-007",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Condivisione spese domestiche",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-008",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Checklist pulizie stagionali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-009",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Promemoria filtri e consumabili",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-010",
+      "category": "daily-life",
+      "area": "Vita quotidiana",
+      "title": "Bacheca prestito oggetti tra vicini",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-011",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Ricerca visuale di prodotti simili",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-012",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Ricerca per specifiche tecniche",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-013",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Alert storico prezzo verificato",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-014",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Confronto costo totale consegnato",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-015",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Avviso varianti e taglie disponibili",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-016",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Lista acquisti multi-negozio",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-017",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Valutatore compatibilità accessori",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-018",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Comparatore riparare o sostituire",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-019",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Schede trasparenza origine materiali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-020",
+      "category": "shopping-intelligence",
+      "area": "Shopping intelligence",
+      "title": "Assistente per regali basato su budget",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-021",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Planner guardaroba digitale",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-022",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Abbinamenti da capi già posseduti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-023",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Guida taglie multi-brand",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-024",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Registro cura tessuti e scarpe",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-025",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Mercatino outfit e bundle",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-026",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Noleggio abiti per occasioni",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-027",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Wishlist collezioni e lanci",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-028",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Passaporto digitale capo e manutenzione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-029",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Consulenza stilistica con disclosure",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-030",
+      "category": "fashion-lifestyle",
+      "area": "Moda e stile",
+      "title": "Calendario saldi e riassortimenti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-031",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Diario personale delle fragranze",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-032",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Comparatore note olfattive",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-033",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Mappa profumerie e campioncini",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-034",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Discovery set da venditori autorizzati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-035",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Registro batch e autenticità profumi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-036",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Routine cosmetica non clinica",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-037",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Promemoria apertura e PAO cosmetici",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-038",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Comparatore INCI da fonti attendibili",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-039",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Lista prodotti beauty da riacquistare",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-040",
+      "category": "fragrance-beauty",
+      "area": "Profumi e bellezza",
+      "title": "Gift finder per fragranze e cura",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-041",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Mercato produttori locali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-042",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Box stagionali da aziende agricole",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-043",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Tracciabilità lotto e provenienza",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-044",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Planner ricette anti-spreco",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-045",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Calcolatore porzioni e costo ricetta",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-046",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Calendario raccolti e mercati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-047",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Directory agriturismi e fattorie didattiche",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-048",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Prenotazione corsi cucina",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-049",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Confronto filiera corta e consegna",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-050",
+      "category": "food-agri",
+      "area": "Food e agricoltura",
+      "title": "Vetrina prodotti tipici regionali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-051",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Inventario casa con foto e garanzie",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-052",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Planner manutenzione impianti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-053",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Richiesta preventivi multi-artigiano",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-054",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Comparatore materiali edilizi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-055",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Registro consumi inseriti manualmente",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-056",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Directory tecnici con qualifiche verificate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-057",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Planner arredamento per misure",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-058",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Marketplace materiali recuperati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-059",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Gestione documenti locazione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-060",
+      "category": "home-property",
+      "area": "Casa e immobili",
+      "title": "Checklist consegna e riconsegna immobile",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-061",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Diario manutenzione veicolo",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-062",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Compatibilità ricambi via VIN da provider",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-063",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Comparatore costo possesso veicolo",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-064",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Registro pneumatici e stagionalità",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-065",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Pianificatore viaggi con soste",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-066",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Confronto ricarica e tariffe pubbliche",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-067",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Directory officine specializzate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-068",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Mercato accessori e ricambi usati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-069",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Planner car pooling aziendale",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-070",
+      "category": "mobility-auto",
+      "area": "Mobilità e automotive",
+      "title": "Promemoria scadenze con link a fonti ufficiali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-071",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Planner viaggio collaborativo",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-072",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Confronto prezzo totale e cancellazione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-073",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Passaporto digitale itinerario offline",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-074",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Registro documenti viaggio con promemoria",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-075",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Directory strutture accessibili verificate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-076",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Mappa fontanelle e servizi pubblici",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-077",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Guide audio locali con diritti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-078",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Marketplace esperienze di guide autorizzate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-079",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Planner viaggi pet-friendly",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-080",
+      "category": "travel-hospitality",
+      "area": "Viaggi e ospitalità",
+      "title": "Gestione budget viaggio condiviso",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-081",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Bacheca iniziative di quartiere",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-082",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Mappa servizi pubblici e orari verificati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-083",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Segnalazione disservizi con privacy",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-084",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Calendario mercati e fiere",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-085",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Scambio gratuito di oggetti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-086",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Volontariato e associazioni verificate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-087",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Mappa punti acqua e ricarica",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-088",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Percorsi accessibili collaborativi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-089",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Agenda attività per anziani",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-090",
+      "category": "local-community",
+      "area": "Territorio e comunità",
+      "title": "Vetrina imprese e artigiani locali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-091",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Diario abitudini e obiettivi personali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-092",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Promemoria pause e idratazione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-093",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Planner sonno senza diagnosi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-094",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Directory professionisti abilitati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-095",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Registro domande da porre al medico",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-096",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Agenda attività dolci e adattabili",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-097",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Diario alimentare facoltativo privato",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-098",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Percorsi benessere da fonti verificate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-099",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Supporto caregiver e turni condivisi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-100",
+      "category": "health-wellbeing",
+      "area": "Benessere e cura personale",
+      "title": "Mappa servizi di prossimità",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-101",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Percorsi microlearning personalizzati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-102",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Flashcard condivise e revisioni",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-103",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Simulatore colloquio multilingue",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-104",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Portfolio competenze con evidenze",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-105",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Scambio linguistico moderato",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-106",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Tutor booking tramite partner",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-107",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Laboratori STEM interattivi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-108",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Corsi sicurezza e certificazioni esterne",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-109",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Diario lettura e obiettivi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-110",
+      "category": "education-skills",
+      "area": "Formazione e competenze",
+      "title": "Competenze pratiche per lavori locali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-111",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Bacheca incarichi brevi verificati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-112",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Preventivi e gare tra fornitori",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-113",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Calcolatore margini per microimpresa",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-114",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Generatore catalogo prodotti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-115",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Planner turni e disponibilità",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-116",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "CRM contatti con consenso",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-117",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Registro formazione dipendenti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-118",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Vetrina professionisti e portfolio",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-119",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Matching competenze e progetti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-120",
+      "category": "jobs-business",
+      "area": "Lavoro e imprese",
+      "title": "Marketplace licenze software CASHUP",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-121",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Budget familiare manuale",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-122",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Calendario scadenze ricorrenti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-123",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Confronto commissioni dichiarate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-124",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Archivio garanzie e polizze",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-125",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Checklist sicurezza account",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-126",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Centro preferenze privacy e consensi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-127",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Avviso anomalie spesa inserite dall'utente",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-128",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Educazione finanziaria non personalizzata",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-129",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Registro rimborsi e contestazioni",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-130",
+      "category": "finance-protection",
+      "area": "Finanza personale e protezione",
+      "title": "Esportazione dati e ricevute ordinata",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-131",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Registro versioni e prove creazione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-132",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Generatore kit media brand",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-133",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Editor sottotitoli e trascrizioni",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-134",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Template presentazioni e pitch",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-135",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Storyboard interattivo",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-136",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Catalogo asset con licenze",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-137",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Marketplace preset e template originali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-138",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Calendario editoriale multi-canale",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-139",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Generatore schede prodotto multilingue",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-140",
+      "category": "creator-ip",
+      "area": "Creator e proprietà intellettuale",
+      "title": "Gestione liberatorie e autorizzazioni",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-141",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Agenda uscite e anteprime",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-142",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Catalogo podcast e audiolibri",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-143",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Riconoscimento musica con provider autorizzato",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-144",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Mappa cinema e spettacoli",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-145",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Archivio personale citazioni e note",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-146",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Club lettura e gruppi tematici",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-147",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Percorsi museali e culturali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-148",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Radio web directory con licenze",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-149",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Watch party con link legali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-150",
+      "category": "media-culture",
+      "area": "Media e cultura",
+      "title": "Scoperta eventi culturali locali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-151",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Editor missioni senza codice",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-152",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Tornei a gironi automatici",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-153",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Campionati community per abilità",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-154",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Replay e analisi partita",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-155",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Modalità allenamento adattiva",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-156",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Mappe e livelli UGC moderati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-157",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Hub clan e squadre",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-158",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Sfide asincrone tra amici",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-159",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Mercato cosmetici originali non pay-to-win",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-160",
+      "category": "games-esports",
+      "area": "Gaming ed esports",
+      "title": "Toolkit accessibilità per game creator",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-161",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Planner allenamenti multi-disciplina",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-162",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Calendario gare e iscrizioni partner",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-163",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Registro attrezzatura sportiva",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-164",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Mappa percorsi outdoor verificati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-165",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Diario pesca e condizioni dichiarate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-166",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Directory guide e istruttori abilitati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-167",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Gestione squadre amatoriali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-168",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Tornei locali e classifiche",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-169",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Planner escursioni con sicurezza",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-170",
+      "category": "sports-outdoor",
+      "area": "Sport e outdoor",
+      "title": "Registro manutenzione attrezzature",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-171",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Profilo famiglia con permessi granulari",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-172",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Agenda condivisa caregiver",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-173",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Modalità lettura facilitata",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-174",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Controlli accessibilità per ogni schermata",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-175",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Giochi cooperativi intergenerazionali",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-176",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Pianificatore attività inclusive",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-177",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Contenuti kids per fascia d'età",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-178",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Centro segnalazioni e blocco utenti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-179",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Comunicazione visuale personalizzabile",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-180",
+      "category": "family-accessibility",
+      "area": "Famiglia e accessibilità",
+      "title": "Preferenze accessibilità sincronizzate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-181",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Indice riparabilità da fonti verificate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-182",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Mappa riparatori e centri riuso",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-183",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Scambio materiali da costruzione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-184",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Registro manutenzione per allungare vita prodotti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-185",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Mercatino attrezzature agricole usate",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-186",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Mappa raccolta differenziata locale",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-187",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Comparatore costi di riparazione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-188",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Donazioni beni a enti verificati",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-189",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Passaporto prodotto e ricambi",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-190",
+      "category": "sustainability-circular",
+      "area": "Sostenibilità e circolarità",
+      "title": "Sfide comunitarie anti-spreco",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-191",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Comparatore eSIM e roaming",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-192",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Planner documenti e requisiti viaggio con fonti",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-193",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Directory coworking e spazi studio",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-194",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Mappa Wi-Fi pubblico dichiarato",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "sponsorship",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-195",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Assistente fusi orari per team",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "b2b-saas",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-196",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Traduzione menu e cartelli con revisione",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "commission",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-197",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Vetrina prodotti artigianali cross-border",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "premium",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-198",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Comparatore spedizioni partner",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "partner-funded",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-199",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Guida doganale informativa per paese",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "licensing",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "idea-200",
+      "category": "travel-global",
+      "area": "Servizi globali e connettività",
+      "title": "Supporto clienti multilingue con escalation umana",
+      "status": "idea-backlog",
+      "readiness": "not-implemented",
+      "monetization": "affiliate",
+      "requiresHumanApproval": true
+    }
+  ]
+}
