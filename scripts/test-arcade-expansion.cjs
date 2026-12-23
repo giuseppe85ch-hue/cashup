@@ -6,7 +6,7 @@ const arcade = fs.readFileSync("games/arcade.js", "utf8");
 const extra = fs.readFileSync("games/extra-arcade.js", "utf8");
 const register = fs.readFileSync("games/PLAYABLE_GAMES.md", "utf8");
 const cloud = fs.readFileSync("games/cloud-progress.js", "utf8");
-const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race"];
+const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race", "merge-2048"];
 for (const id of ids) {
   assert.ok(register.includes("| "+id+" |"), "missing playable register entry: "+id);
 }
@@ -63,6 +63,6 @@ assert.match(cloud,/while \(pendingEvents\.length && currentUserId === userId\)/
 assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUserId\)/,"queued events must resume under the new session after an old flush exits");
 
 
-assert.equal(ids.length,15,"expected fifteen unique playable game IDs");
-assert.match(register, /Status: 15 playable arcade prototypes/);
-process.stdout.write("PASS: fifteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
+assert.ok(source.includes("cashup_game_best_" + key), "merge-2048 must persist a local best score");\nassert.match(source, /grid\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");\nassert.match(source, /if\(before===board\.join\(","\)\)return/, "merge-2048 must ignore moves that do not change the board");\nassert.equal(ids.length,16,"expected sixteen unique playable game IDs");
+assert.match(register, /Status: 16 playable arcade prototypes/);
+process.stdout.write("PASS: sixteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
