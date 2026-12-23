@@ -12,12 +12,15 @@ on:
       - "package-lock.json"
       - "plugins/**"
       - ".github/workflows/android-apk-matrix.yml"
+      - ".github/workflows/native-app-check.yml"
+      - "games/**"
+      - "scripts/**"
 
 permissions:
   contents: read
 
 concurrency:
-  group: cashup-android-apk-${{ github.ref }}
+  group: cashup-android-apk-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
