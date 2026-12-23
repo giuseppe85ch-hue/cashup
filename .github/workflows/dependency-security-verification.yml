@@ -1,0 +1,49 @@
+name: CASHUP dependency security verification
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dependency-security-verification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Report dependency tree and audit details
+        if: always()
+        run: |
+          echo "=== tar dependency paths ==="
+          npm ls tar --all || true
+          echo "=== complete npm audit ==="
+          npm audit --json > /tmp/cashup-audit.json || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync('/tmp/cashup-audit.json', 'utf8'));
+          console.log('Severity totals:', JSON.stringify(report.metadata?.vulnerabilities || {}));
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable,
+              via: (item.via || []).map(v => typeof v === 'string' ? v : {
+                title: v.title, url: v.url, range: v.range, severity: v.severity
+              })
+            }));
+          }
+          NODE
+      - name: Enforce production dependency audit
+        run: npm audit --omit=dev --audit-level=high
