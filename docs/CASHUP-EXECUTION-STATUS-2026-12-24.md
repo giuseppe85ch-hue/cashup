@@ -32,3 +32,10 @@ Per ogni funzione: codice integrato, test pertinenti superati sul commit di rila
 - Aggiornati i test statici per registro, pagina, controlli da tastiera e allowlist della RPC. Le modifiche sono state inviate al branch; i workflow per l'ultimo commit sono in coda/in esecuzione e devono terminare con esito positivo prima di considerare verificato il codice.
 - Stato Supabase letto senza modifiche: 550 profili agente presenti, tutti `planned` (263 read_only e 287 approval_required); nessun agente è stato attivato. Il progetto live non contiene ancora le migration commerciali del branch.
 - Nessun merge, deploy, spesa, contratto, contatto commerciale o pagamento eseguito. APK, test fisici del contapassi, build iOS firmata, sandbox pagamenti e verifica completa delle divisioni restano gate aperti.
+
+
+## 24 dicembre 2026 — gestione delle verifiche CI
+- Aggiornati i gruppi di concorrenza dei workflow web/cross-platform e nativo per dare priorità all'esecuzione più recente sul branch, evitando che una coda di esecuzioni obsolete blocchi indefinitamente la verifica corrente.
+- Le modifiche ai workflow sono nel branch e non sono ancora certificate da una run conclusa sul commit finale.
+- Nessun deploy, merge, applicazione di migration sul progetto Supabase live, pagamento, firma iOS o spesa eseguiti.
+- La build iOS automatizzata presente nel workflow genera il progetto e il bundle JavaScript; non equivale a un'app iOS firmata, distribuita o provata su dispositivo.
