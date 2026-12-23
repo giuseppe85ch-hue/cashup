@@ -23,3 +23,12 @@ Visione integrale invariata. Parte societaria, fiscale e previdenziale sospesa s
 
 ## Criterio di completamento
 Per ogni funzione: codice integrato, test pertinenti superati sul commit di rilascio, dati e servizi reali verificati, prova su piattaforma dove necessaria, documentazione e rollback. Le sole specifiche non sono funzionalità operative. Nessun taglio allo scope; attivazione subordinata alle evidenze e all'approvazione del proprietario.
+
+
+## Avanzamento successivo — prototipo arcade e sincronizzazione progressi
+- Aggiunto il prototipo originale **Fondi le tessere** (merge-2048) in `games/arcade-expansion.js`, con griglia 4×4, controlli touch/pulsanti e frecce da tastiera, gestione delle mosse senza effetto, stato di fine partita e salvataggio locale del punteggio.
+- Registrato il prototipo nel registro giocabile; la pagina mostra ora sette giochi nella seconda espansione. Totale censito: 16 prototipi giocabili nel ramo, non equivalenti a 16 giochi pronti per il lancio.
+- Collegato il nuovo ID al filtro client di sincronizzazione e all'allowlist della RPC SQL `cashup_save_game_progress`. La modifica SQL è soltanto nel ramo: la migration non è stata applicata al progetto Supabase live.
+- Aggiornati i test statici per registro, pagina, controlli da tastiera e allowlist della RPC. Le modifiche sono state inviate al branch; i workflow per l'ultimo commit sono in coda/in esecuzione e devono terminare con esito positivo prima di considerare verificato il codice.
+- Stato Supabase letto senza modifiche: 550 profili agente presenti, tutti `planned` (263 read_only e 287 approval_required); nessun agente è stato attivato. Il progetto live non contiene ancora le migration commerciali del branch.
+- Nessun merge, deploy, spesa, contratto, contatto commerciale o pagamento eseguito. APK, test fisici del contapassi, build iOS firmata, sandbox pagamenti e verifica completa delle divisioni restano gate aperti.
