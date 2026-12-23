@@ -58,42 +58,66 @@ $("race-answer").addEventListener("keydown",e=>{if(e.key==="Enter")submitRace();
   if (!root || root.querySelector("#merge-tiles")) return;
   const box = document.createElement("div");
   box.className = "gamebox";
-  box.innerHTML = '<span class="pill">PROTOTIPO GIOCABILE</span><h3>Fondi le tessere</h3><p>Unisci tessere uguali con le frecce. Arriva a 2048.</p><div id="merge-tiles" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:300px"></div><p id="merge-status" aria-live="polite"></p><div id="merge-controls" style="display:flex;flex-wrap:wrap;gap:4px"></div>';
+  box.innerHTML = '<span class="pill">PROTOTIPO GIOCABILE</span><h3>Fondi le tessere</h3><p>Unisci tessere uguali con le frecce o i pulsanti. Arriva a 2048.</p><div id="merge-tiles" role="group" aria-label="Griglia di gioco 4 per 4" tabindex="0" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:300px"></div><p id="merge-status" aria-live="polite"></p><div id="merge-controls" style="display:flex;flex-wrap:wrap;gap:4px"></div>';
   root.appendChild(box);
   const grid = box.querySelector("#merge-tiles"), status = box.querySelector("#merge-status"), controls = box.querySelector("#merge-controls");
-  let board, score;
-  function spawn() {
-    const empty = board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
-    if(empty.length) board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<0.9?2:4;
+  let board, score, ended, wonRecorded, moves;
+  function recordMerge() {
+    const key = "merge-2048", bestKey = "cashup_game_best_" + key, playsKey = "cashup_game_plays_" + key;
+    const best = Math.max(Number(localStorage.getItem(bestKey) || 0), score);
+    const plays = Number(localStorage.getItem(playsKey) || 0) + 1;
+    const count = Number(localStorage.getItem("cashup_games_played") || 0) + 1;
+    localStorage.setItem(bestKey, String(best));
+    localStorage.setItem(playsKey, String(plays));
+    localStorage.setItem("cashup_games_played", String(count));
+    window.dispatchEvent(new CustomEvent("cashup:game-played", { detail: { key, score, best, plays, count } }));
+  }
+  function canMove() {
+    return board.some((v, i) => v === 0 || (i % 4 < 3 && v === board[i + 1]) || (i < 12 && v === board[i + 4]));
   }
   function draw() {
     grid.replaceChildren();
-    board.forEach(v=>{
-      const cell=document.createElement("div");
-      cell.textContent=v||"·";
-      cell.style.cssText="aspect-ratio:1;display:grid;place-items:center;border:1px solid currentColor;border-radius:6px;font-weight:bold;font-size:1.2em;opacity:"+(v?1:0.4);
+    board.forEach((v, i) => {
+      const cell = document.createElement("div");
+      cell.textContent = v || "·";
+      cell.setAttribute("aria-label", "Casella " + (i + 1) + ": " + (v || "vuota"));
+      cell.style.cssText = "aspect-ratio:1;display:grid;place-items:center;border:1px solid currentColor;border-radius:6px;font-weight:bold;font-size:1.2em;opacity:" + (v ? 1 : 0.4);
       grid.appendChild(cell);
     });
-    const moves=board.some((v,i)=>v===0||(i%4<3&&v===board[i+1])||(i<12&&v===board[i+4]));
-    status.textContent="Punti: "+score+(board.includes(2048)?" · Obiettivo raggiunto!":moves?"":" · Nessuna mossa: ricomincia.");
+    status.textContent = "Punti: " + score + " · Mosse: " + moves + (board.includes(2048) ? " · Obiettivo 2048 raggiunto!" : ended ? " · Partita terminata: nessuna mossa. Ricomincia." : "");
   }
   function move(dir) {
-    const before=board.join(",");
-    for(let line=0;line<4;line++){
-      const indices=Array.from({length:4},(_,j)=>dir==="left"?line*4+j:dir==="right"?line*4+3-j:dir==="up"?j*4+line:(3-j)*4+line);
-      const values=indices.map(i=>board[i]).filter(Boolean), merged=[];
-      for(let j=0;j<values.length;j++){
-        if(values[j]===values[j+1]){const v=values[j]*2;merged.push(v);score+=v;j++;}
+    if (ended) return;
+    const before = board.join(",");
+    for (let line = 0; line < 4; line++) {
+      const indices = Array.from({ length: 4 }, (_, j) => dir === "left" ? line * 4 + j : dir === "right" ? line * 4 + 3 - j : dir === "up" ? j * 4 + line : (3 - j) * 4 + line);
+      const values = indices.map(i => board[i]).filter(Boolean), merged = [];
+      for (let j = 0; j < values.length; j++) {
+        if (values[j] === values[j + 1]) { const v = values[j] * 2; merged.push(v); score += v; j++; }
         else merged.push(values[j]);
       }
-      indices.forEach((i,j)=>board[i]=merged[j]||0);
+      indices.forEach((i, j) => board[i] = merged[j] || 0);
     }
-    if(before!==board.join(",")) spawn();
+    if (before === board.join(",")) return;
+    moves++;
+    spawn();
+    if (board.includes(2048) && !wonRecorded) { wonRecorded = true; recordMerge(); }
+    ended = !canMove();
+    if (ended && !wonRecorded) recordMerge();
     draw();
   }
-  function reset(){board=Array(16).fill(0);score=0;spawn();spawn();draw();}
-  for(const [label,dir] of [["←","left"],["↑","up"],["↓","down"],["→","right"],["Ricomincia","reset"]]){
-    const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",dir);b.addEventListener("click",()=>dir==="reset"?reset():move(dir));controls.appendChild(b);
+  function spawn() {
+    const empty = board.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
+    if (empty.length) board[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
   }
+  function reset() { board = Array(16).fill(0); score = 0; moves = 0; ended = false; wonRecorded = false; spawn(); spawn(); draw(); grid.focus(); }
+  for (const [label, dir] of [["←", "left"], ["↑", "up"], ["↓", "down"], ["→", "right"], ["Ricomincia", "reset"]]) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-label", dir);
+    b.addEventListener("click", () => dir === "reset" ? reset() : move(dir)); controls.appendChild(b);
+  }
+  grid.addEventListener("keydown", event => {
+    const directions = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+    if (directions[event.key]) { event.preventDefault(); move(directions[event.key]); }
+  });
   reset();
 })();
