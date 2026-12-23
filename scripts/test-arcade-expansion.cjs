@@ -63,6 +63,6 @@ assert.match(cloud,/while \(pendingEvents\.length && currentUserId === userId\)/
 assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUserId\)/,"queued events must resume under the new session after an old flush exits");
 
 
-assert.ok(source.includes("cashup_game_best_" + key), "merge-2048 must persist a local best score");\nassert.match(source, /grid\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");\nassert.match(source, /if\(before===board\.join\(","\)\)return/, "merge-2048 must ignore moves that do not change the board");\nassert.equal(ids.length,16,"expected sixteen unique playable game IDs");
+assert.match(source, /const bestKey = "cashup_game_best_" \\+ key/, "merge-2048 must persist a local best score");\nassert.match(source, /grid\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");\nassert.match(source, /if\(before===board\.join\(","\)\)return/, "merge-2048 must ignore moves that do not change the board");\nassert.equal(ids.length,16,"expected sixteen unique playable game IDs");
 assert.match(register, /Status: 16 playable arcade prototypes/);
 process.stdout.write("PASS: sixteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
