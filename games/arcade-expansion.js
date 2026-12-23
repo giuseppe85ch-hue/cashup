@@ -51,3 +51,49 @@ $("race-start").onclick=()=>{clearInterval(raceTimer);raceRound=0;raceScore=0;ra
 $("race-submit").onclick=submitRace;
 $("race-answer").addEventListener("keydown",e=>{if(e.key==="Enter")submitRace();});
 })();
+
+/* CASHUP: original offline tile-merging prototype. No monetary rewards. */
+(() => {
+  const root = document.getElementById("cashup-arcade-expansion");
+  if (!root || root.querySelector("#merge-tiles")) return;
+  const box = document.createElement("div");
+  box.className = "gamebox";
+  box.innerHTML = '<span class="pill">PROTOTIPO GIOCABILE</span><h3>Fondi le tessere</h3><p>Unisci tessere uguali con le frecce. Arriva a 2048.</p><div id="merge-tiles" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:300px"></div><p id="merge-status" aria-live="polite"></p><div id="merge-controls" style="display:flex;flex-wrap:wrap;gap:4px"></div>';
+  root.appendChild(box);
+  const grid = box.querySelector("#merge-tiles"), status = box.querySelector("#merge-status"), controls = box.querySelector("#merge-controls");
+  let board, score;
+  function spawn() {
+    const empty = board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+    if(empty.length) board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<0.9?2:4;
+  }
+  function draw() {
+    grid.replaceChildren();
+    board.forEach(v=>{
+      const cell=document.createElement("div");
+      cell.textContent=v||"·";
+      cell.style.cssText="aspect-ratio:1;display:grid;place-items:center;border:1px solid currentColor;border-radius:6px;font-weight:bold;font-size:1.2em;opacity:"+(v?1:0.4);
+      grid.appendChild(cell);
+    });
+    const moves=board.some((v,i)=>v===0||(i%4<3&&v===board[i+1])||(i<12&&v===board[i+4]));
+    status.textContent="Punti: "+score+(board.includes(2048)?" · Obiettivo raggiunto!":moves?"":" · Nessuna mossa: ricomincia.");
+  }
+  function move(dir) {
+    const before=board.join(",");
+    for(let line=0;line<4;line++){
+      const indices=Array.from({length:4},(_,j)=>dir==="left"?line*4+j:dir==="right"?line*4+3-j:dir==="up"?j*4+line:(3-j)*4+line);
+      const values=indices.map(i=>board[i]).filter(Boolean), merged=[];
+      for(let j=0;j<values.length;j++){
+        if(values[j]===values[j+1]){const v=values[j]*2;merged.push(v);score+=v;j++;}
+        else merged.push(values[j]);
+      }
+      indices.forEach((i,j)=>board[i]=merged[j]||0);
+    }
+    if(before!==board.join(",")) spawn();
+    draw();
+  }
+  function reset(){board=Array(16).fill(0);score=0;spawn();spawn();draw();}
+  for(const [label,dir] of [["←","left"],["↑","up"],["↓","down"],["→","right"],["Ricomincia","reset"]]){
+    const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",dir);b.addEventListener("click",()=>dir==="reset"?reset():move(dir));controls.appendChild(b);
+  }
+  reset();
+})();
