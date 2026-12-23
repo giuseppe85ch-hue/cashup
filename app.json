@@ -12,7 +12,10 @@
     },
     "android": {
       "package": "com.cashup.mobile",
-      "versionCode": 1
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
+      ]
     },
     "plugins": [
       [
