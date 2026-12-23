@@ -1,6 +1,6 @@
 # CASHUP GAMES — playable prototype register
 
-Status: 15 playable arcade prototypes are implemented and mounted in the feature branch (3 + 6 + 6). This register does not count catalog concepts as games and does not declare prototypes production-ready.
+Status: 16 playable arcade prototypes are implemented and mounted in the feature branch (3 + 6 + 7). This register does not count catalog concepts as games and does not declare prototypes production-ready.
 
 | ID | Game | Implementation | Required QA before production |
 |---|---|---|---|
@@ -18,14 +18,14 @@ Status: 15 playable arcade prototypes are implemented and mounted in the feature
 | secret-word | La parola segreta | letter-by-letter word guessing | repeated letters, win/loss, keyboard accessibility, terminal state |
 | target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, delayed-transition cancellation on restart, terminal state |
 | higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
-| number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |
+| number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |\n| merge-2048 | Fondi le tessere | 4×4 tile-merging puzzle with keyboard and touch controls | one merge per move, no-op handling, win/terminal state, score persistence, restart, keyboard focus |
 
 ## Shared behavior
 
 - Scores and best scores are stored locally; signed-in progress is merged with the user's existing row by games/cloud-progress.js under the existing RLS model. Cross-device best-score merging is atomic through the cashup_save_game_progress database RPC. The play-count field retains the greatest client-reported cumulative count; it is not an authoritative cross-device sum. The RPC checks auth.uid(), validates the game allowlist and numeric bounds, runs as SECURITY INVOKER, and preserves the existing RLS rules. Failed online writes remain queued for retry on a later game event or auth refresh.
 - Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
 - The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
-- The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.
+- The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.\n- The seventh game in the second expansion uses stable ID: merge-2048.
 - The catalog remains 20,000 concepts, not 20,000 executable builds.
 - A game may be counted as launch-ready only after production UX, accessibility, localization, device testing, save/load, security review and regression QA.
 
