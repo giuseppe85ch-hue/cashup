@@ -709,7 +709,25 @@ if ("serviceWorker" in navigator) {
   diagnosticsPending=true;diagnosticsBtn.disabled=true;diagnosticsList.replaceChildren();
   diagnosticsStatus.textContent='Analisi delle registrazioni del servizio Salute…';
   try{
-   const sources=await window.CASHUP_NATIVE_HEALTH.getTodayStepSources();
+   const result=await window.CASHUP_NATIVE_HEALTH.getTodayStepSources();
+   const sources=Array.isArray(result)?result:(Array.isArray(result?.sources)?result.sources:[]);
+   const diagnostics=result&&!Array.isArray(result)?result.diagnostics:null;
+   if(diagnostics){
+    const card=document.createElement('div');card.className='card';
+    const title=document.createElement('strong');title.textContent='Diagnostica sensori Android';
+    const detail=document.createElement('p');detail.className='muted';
+    detail.textContent=[
+     'Servizio attivo: '+(diagnostics.trackingActive?'sì':'no'),
+     'Sensore step detector: '+(diagnostics.stepDetectorAvailable?'disponibile':'non disponibile'),
+     'Accelerometro: '+(diagnostics.accelerometerAvailable?'disponibile':'non disponibile'),
+     'Eventi step detector oggi: '+Math.round(diagnostics.detectorEventsToday||0),
+     'Campioni accelerometro oggi: '+Math.round(diagnostics.accelerometerSamplesToday||0),
+     'Ultimo delta contatore: '+Math.round(diagnostics.lastRawCounterDelta||0),
+     'Intervallo ultimo delta: '+Number(diagnostics.lastCounterIntervalSeconds||0).toFixed(2)+' s',
+     'Massima accelerazione lineare osservata: '+Number(diagnostics.maxLinearAcceleration||0).toFixed(2)+' m/s²'
+    ].join(' · ');
+    card.append(title,detail);diagnosticsList.append(card);
+   }
    if(!sources.length){diagnosticsStatus.textContent='Nessuna registrazione dettagliata trovata per oggi.';return;}
    sources.forEach(source=>{
     const card=document.createElement('div');card.className='card';
@@ -720,7 +738,7 @@ if ("serviceWorker" in navigator) {
     detail.textContent=String(source.samples||0)+' registrazioni · somma campioni: '+Math.round(Number(source.steps)||0).toLocaleString('it-IT')+' passi';
     card.append(name,origin,detail);diagnosticsList.append(card);
    });
-   diagnosticsStatus.textContent='Trovate '+sources.length+' origini dati. Confronta le origini prima e dopo una prova: la somma dei campioni può includere registrazioni sovrapposte e NON è il conteggio ufficiale.';
+   diagnosticsStatus.textContent='Diagnostica locale completata. I sensori descrivono l’attività rilevata ma non certificano da soli che ogni passo sia reale. La somma dei campioni può includere registrazioni sovrapposte e NON è il conteggio ufficiale.';
   }catch(e){
    diagnosticsStatus.textContent=e?.message||'Non riesco ad analizzare le origini dei passi.';
   }finally{diagnosticsPending=false;diagnosticsBtn.disabled=false;}
