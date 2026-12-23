@@ -59,6 +59,7 @@ class CashupStepCounterModule(
       putString("sensorName", sensor.name)
       putString("sensorVendor", sensor.vendor)
       putBoolean("backgroundTrackingRequested", true)
+      putBoolean("trackingActive", preferences.getBoolean("tracking_active", false))
       putBoolean("stepDetectorAvailable", detectorSensor != null)
       putBoolean("accelerometerAvailable", accelerometer != null)
       putDouble("detectorEventsToday", preferences.getLong("detector_events_today", 0L).toDouble())
