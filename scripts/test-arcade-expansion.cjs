@@ -64,7 +64,7 @@ assert.match(cloud,/while \(pendingEvents\.length && currentUserId === userId\)/
 assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUserId\)/,"queued events must resume under the new session after an old flush exits");
 
 
-assert.match(source, /const bestKey = "cashup_game_best_" \+ key/, "merge-2048 must persist a local best score");
+assert.match(source, /bestKey = "cashup_game_best_" \+ key/, "merge-2048 must persist a local best score");
 assert.match(source, /grid\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");
 assert.match(source, /if\(before===board\.join\(","\)\)return/, "merge-2048 must ignore moves that do not change the board");
 assert.equal(ids.length,16,"expected sixteen unique playable game IDs");
