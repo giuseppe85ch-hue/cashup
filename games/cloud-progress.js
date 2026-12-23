@@ -17,7 +17,7 @@ function setStatus(message) {
 
 async function saveProgress(detail, userId) {
   const gameId = String(detail.key || "");
-  if (!/^(reflex|memory|math|quiz|words|sequence|guess|rps|tic|colors|path-memory|secret-word|target-sum|higher-lower|number-race)$/.test(gameId) || !userId) return;
+  if (!/^(reflex|memory|math|quiz|words|sequence|guess|rps|tic|colors|path-memory|secret-word|target-sum|higher-lower|number-race|merge-2048)$/.test(gameId) || !userId) return;
 
   const boundedInteger = (value, maximum) => Math.min(maximum, Math.max(0, Math.floor(Number(value) || 0)));
   const score = boundedInteger(detail.score, 1000000000000);
