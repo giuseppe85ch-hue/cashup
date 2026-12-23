@@ -47,7 +47,7 @@ assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected
 assert.ok(source.includes("Fondi le tessere"), "the seventh merge-2048 game must be mounted in the second expansion");
 assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflexActive=false;clearInterval\(reflexTimer\)/,"reflex game must finish once and clear its timer");
 assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
-assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\)\$/,"cloud progress must allow all fifteen playable game IDs");
+assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\|merge-2048\)\$/,"cloud progress must allow all sixteen playable game IDs");
 assert.match(cloud,/supabase\.auth\.onAuthStateChange\(\(event, session\)/,"cloud progress must react to auth sessions");
 assert.match(cloud,/if\s*\(pendingEvents\.length\) void flushPending\(currentUserId\)/,"queued pre-session game events must flush after sign-in");
 assert.match(cloud,/pendingEvents\.length = 0/,"queued events must be cleared on sign-out to prevent cross-account writes");
