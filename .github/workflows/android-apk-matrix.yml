@@ -20,13 +20,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: cashup-android-apk-${{ github.run_id }}
-  cancel-in-progress: false
+  group: cashup-android-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   android-apk:
     name: Android APK — ${{ matrix.abi }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
