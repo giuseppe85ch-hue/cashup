@@ -33,17 +33,17 @@ for (const id of ["cashup-arcade-expansion", "reflex-grid", "reflex-status", "re
   assert.ok(source.includes(id), "missing UI contract: "+id);
 }
 assert.ok(page.includes('id="cashup-arcade-expansion"'), "arcade expansion is not mounted");
-assert.ok(!page.includes('id="target"') && !page.includes('id="start"'), "standalone duplicate Reflex game must not be mounted; Reflex exists in the six-game expansion only");
+assert.ok(!page.includes('id="target"') && !page.includes('id="start"'), "standalone duplicate Reflex game must not be mounted; Reflex exists in the seven-game expansion only");
 assert.ok(page.includes("fetch('/games/catalog-index.json')"), "arcade browser must use the authoritative category index");
 assert.ok(page.includes("status===\'proposed_category\'"), "proposed categories must remain distinct from authored categories");
 assert.ok(page.includes("1.000</b><span>record categoria indicizzati</span>"), "category counter must describe indexed records, not approved categories");
 assert.ok(page.includes('src="/games/arcade-expansion.js"'), "arcade expansion script is not loaded");
 assert.ok(page.includes("Questi tre prototipi sono giocabili subito."), "first arcade section count must match arcade.js");
-assert.ok(page.includes("Altri sei giochi CASHUP"), "second expansion heading must report six games");
-assert.ok(page.includes("Sei prototipi aggiuntivi"), "second expansion description must report six games");
+assert.ok(page.includes("Altri sette giochi CASHUP"), "second expansion heading must report seven games");
+assert.ok(page.includes("Sette prototipi aggiuntivi"), "second expansion description must report seven games");
 assert.ok(arcade.includes("Memory CASHUP") && arcade.includes("Sfida matematica") && arcade.includes("Quiz rapido"), "the first arcade section must contain three games");
 assert.equal((extra.match(/NUOVO PROTOTIPO/g)||[]).length,6,"expected six games in the first expansion");
-assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected six games in the second expansion");
+assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected six legacy games in the second expansion");
 assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflexActive=false;clearInterval\(reflexTimer\)/,"reflex game must finish once and clear its timer");
 assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
 assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\)\$/,"cloud progress must allow all fifteen playable game IDs");
