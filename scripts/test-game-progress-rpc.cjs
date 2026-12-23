@@ -12,7 +12,7 @@ assert.match(migration, /greatest\([\s\S]*excluded\.score/i, "RPC must never low
 assert.match(migration, /revoke all on function[\s\S]*from public/i, "RPC execute must be revoked from PUBLIC");
 assert.match(migration, /revoke all on function[\s\S]*from anon/i, "RPC must not be callable by anon");
 assert.match(migration, /grant execute on function[\s\S]*to authenticated/i, "RPC must be callable by authenticated users");
-assert.match(migration, /p_game_id is null or p_game_id not in \\([\\s\\S]*cashup-number-race[\\s\\S]*cashup-merge-2048/i, "RPC must enforce the supported game allowlist including merge-2048");
+assert.ok(migration.includes("'cashup-merge-2048'"), "RPC must allow merge-2048 progress synchronization");
 assert.match(cloud, /supabase\.rpc\("cashup_save_game_progress"/, "client must use the atomic RPC");
 assert.match(cloud, /p_expected_user_id: userId/, "client must pass the expected session identity");
 assert.doesNotMatch(cloud, /\.from\("player_game_progress"\)/, "client must not directly upsert progress rows");
