@@ -66,7 +66,7 @@ assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUs
 
 assert.match(source, /bestKey = "cashup_game_best_" \+ key/, "merge-2048 must persist a local best score");
 assert.match(source, /grid\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");
-assert.match(source, /if\(before===board\.join\(","\)\)return/, "merge-2048 must ignore moves that do not change the board");
+assert.match(source, /if\s*\(\s*before\s*===\s*board\.join\(","\)\s*\)\s*return/, "merge-2048 must ignore moves that do not change the board");
 assert.equal(ids.length,16,"expected sixteen unique playable game IDs");
 assert.match(register, /Status: 16 playable arcade prototypes/);
 process.stdout.write("PASS: sixteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
