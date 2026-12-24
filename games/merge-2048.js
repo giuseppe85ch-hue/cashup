@@ -23,7 +23,7 @@
           typeof saved.ended !== "boolean" || typeof saved.recorded !== "boolean" ||
           !(saved.undoState === null || (saved.undoState && Array.isArray(saved.undoState.board) && saved.undoState.board.length === 16 &&
             saved.undoState.board.every(v => Number.isInteger(v) && (v === 0 || (v >= 2 && (v & (v - 1)) === 0))) &&
-            Number.isSafeInteger(saved.undoState.score) && saved.undoState.score >= 0)) return false;
+            Number.isSafeInteger(saved.undoState.score) && saved.undoState.score >= 0))) return false;
       board = saved.board.slice(); score = saved.score; ended = saved.ended; recorded = saved.recorded;
       undoState = saved.undoState ? {board:saved.undoState.board.slice(),score:saved.undoState.score} : null;
       return true;
