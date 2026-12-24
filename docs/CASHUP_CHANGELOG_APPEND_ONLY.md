@@ -28,3 +28,10 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Tipo:** evidenza tecnica / riconciliazione asset.
 - **Stato:** documented_partial.
 - **Esito:** letti pacchetti iniziali web, Android WebView, Expo mobile v1/v2, backend starter, piano lancio globale e workbook economico; identificati mismatch wallet/schema, Steps non collegato nei vecchi scaffold, modello XLSX con premi ipotetici al 40% non approvato e differenze fra demo e stato live.
+
+
+## 2026-12-24 — CASHUP-20261224-005
+- **Origine:** recupero conversazioni storiche e confronto con audit Supabase live.
+- **Tipo:** registro provenienza approvazioni e rettifica stato tecnico.
+- **Esito:** create `CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md` e addendum audit asset; distinte le approvazioni specifiche (Profumi, Pay, globalizzazione, AutoCare AI) dal «Procedi» generale e dalle proposte dell'assistente.
+- **Stato Supabase:** 4 Edge Functions risultano live nell'audit 24/12; vecchia scheda 19/11 senza Edge Functions è storica. MFA TOTP account e backup/restore restano non certificati.
