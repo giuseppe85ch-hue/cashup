@@ -826,3 +826,7 @@ Questo documento è un inventario **path/metadata**, non una lettura completa de
 
 ## 7. Prossimo livello di verifica
 Per ogni file, associare: contenuto letto; funzione; fonte/provenienza; dipendenze; test che lo coprono; stato implementativo (idea/scaffold/prototype/beta/active/release); rischio; duplicati; owner; collegamento alla divisione economica e al modulo; decisioni utente applicabili. Non inferire questi dati dalla sola estensione o dal nome.
+
+
+## Delta del repository dopo lo snapshot iniziale
+L'inventario iniziale era una fotografia del tree da 602 file. Il branch è poi cresciuto; la fotografia corrente del 24/12/2026 restituisce 605 file e 645 entries non troncati. I file aggiunti dopo lo snapshot sono registrati nel Git tree corrente e nei commit successivi. Non usare il conteggio 602 come conteggio attuale.
