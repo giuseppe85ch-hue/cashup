@@ -33,7 +33,7 @@ if (policy.miniGames.catalogPath !== "games/mini-games/catalog.json") failures.p
 const miniCatalog = JSON.parse(fs.readFileSync(path.join(root, policy.miniGames.catalogPath), "utf8"));
 const miniShards = miniCatalog.shards.map((file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8")));
 const miniGames = miniShards.flatMap((shard) => shard.games);
-if (miniCatalog.count !== 20000 || miniCatalog.targetCount !== policy.miniGames.requiredLaunchReadyCount || miniCatalog.requiredLaunchReadyCount !== policy.miniGames.requiredLaunchReadyCount || miniGames.length !== 20000) failures.push("mini-game catalogue must contain 20,000 indexed concepts and preserve the separate 6,500,000 launch target");
+if (miniCatalog.count !== 20000 || miniCatalog.targetCount !== policy.miniGames.requiredLaunchReadyCount || miniCatalog.requiredLaunchReadyCount !== policy.miniGames.requiredLaunchReadyCount || miniGames.length !== 20000) failures.push("mini-game catalogue must contain 20,000 indexed concepts and preserve the separate 20,000 launch target");
 if (new Set(miniGames.map((x) => x.id)).size !== 20000) failures.push("mini-game IDs must be unique");
 if (miniGames.some((x) => x.playable !== false || x.status !== "concept")) failures.push("mini-game implementation status must remain explicit");
 if (policy.mainCatalog.countIncludesMiniGames !== false) failures.push("mini-games must be excluded from main count");
