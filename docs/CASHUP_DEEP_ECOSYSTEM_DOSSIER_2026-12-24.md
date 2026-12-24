@@ -1571,3 +1571,59 @@ They are separate from the 20,000 mini-game concept records. The README says the
 
 ## S.4 Verified scope versus launch gate
 The 16 main arcade prototypes and four mini-game implementations are concrete playable code, unlike the 20,000 main concepts and 20,000 mini-game concepts. They are still prototypes and must not be reported as production-ready. The current policy launch gates remain 20,000,000 complete main games and 6,500,000 complete mini-games separately; current indexed counts are zero complete main games and zero playable entries in the 20,000 mini-game concept catalogue.
+
+
+# Appendix T — Supabase branch implementation and CI reconciliation (24 December 2026)
+
+## T.1 Scope and evidence boundary
+This appendix records a targeted source audit of the Supabase SQL migrations, Edge Function entrypoints and GitHub Actions for PR #32 at head `90cc99203f46ef9689a3012651a05d334c57f3d6`. It is a branch-source and CI audit. It does not claim that branch migrations were applied to the live Supabase project, that secrets/providers are configured, or that money is being processed.
+
+## T.2 Changed-file perimeter
+The paginated PR filename inventory returned 538 changed paths:
+- 147 under `docs/`
+- 135 under `ecosystem/`
+- 51 under `games/`
+- 127 under `scripts/`
+- 28 SQL files under `supabase/`
+- 13 Supabase function files (12 function entrypoints plus one shared payment-provider contract)
+These are PR changed paths, not the complete repository inventory. The broader repository snapshot previously recorded 587 tracked files; the two counts have different scopes.
+
+## T.3 Edge Function source inventory
+The branch contains these function entrypoints:
+- `cashup-account-delete`
+- `cashup-ad-reward-verify`
+- `cashup-auction-bid`
+- `cashup-commerce-cart`
+- `cashup-commerce-expire-reservations`
+- `cashup-commerce-orders`
+- `cashup-commerce-return-review`
+- `cashup-commerce-review`
+- `cashup-content-moderate`
+- `cashup-content-moderation-queue`
+- `cashup-seller-settlement-review`
+- `cashup-trust-review`
+- shared `_shared/payment-provider.ts`
+
+The reviewed source uses Supabase Auth user verification in user-facing functions and service-role clients for privileged server-side operations. The ad-reward verifier checks a provider signature and timestamp/replay window; the reservation-expiry scheduler is the sole function configured with `verify_jwt = false` and uses a dedicated cron secret. These are source observations, not a penetration-test result. Provider secrets, production deployment, webhook delivery, payout certification and operational monitoring remain separately unverified.
+
+## T.4 Migration families observed
+The changed migration set includes the global ecosystem foundation and seed, account-deletion history, expanded domain registry and 84-module registry, unified module records, reward claims, financial-core schema, trust reports, shared commerce, orders/returns/settlements, cart/tax/shipping quotes, atomic quote-to-order checkout, content governance, local-content import, business-operations import and atomic game progress. The branch also contains PostgreSQL regression tests for account deletion, commerce, financial ledger, game progress, rewards, trust reports, module-record RLS and import/governance workflows.
+
+The financial and commerce SQL is substantial schema and server-side workflow preparation, including order/payment-intent/provider-event/wallet/ledger concepts, seller/listing, checkout, reservation, return/refund and settlement paths. Its presence does not mean an external PSP, bank, tax, shipping, KYC/KYB or payout provider is connected. No live migration or provider activation was performed during this audit.
+
+## T.5 CI result after validator correction
+For PR #32 at head `90cc99203f46ef9689a3012651a05d334c57f3d6`, four workflow runs were retrieved and all completed successfully:
+- CASHUP product workspace checks — success.
+- CASHUP dependency security verification — success.
+- CASHUP cross-platform checks — success; its jobs included PostgreSQL account-deletion regression, shared-commerce security, orders/returns/settlements, web/PWA, financial ledger, tile-game undo, iOS project/bundle, game-progress owner isolation/RPC and trust-report security.
+- CASHUP native app validation — success; `expo-check` and `android-release` jobs completed successfully.
+
+This resolves the previously observed failing workspace-contract validator on the earlier commit after its stale game-target assertions were corrected to match the policy file: 25,000,000 full main-catalog target, 20,000,000 main launch gate, and 6,500,000 separate mini-game target/launch gate.
+
+CI success is bounded to the jobs and code at this commit. It is not proof of a production Android release distributed to stores, an iOS App Store release, a live database migration, live payments, anti-fraud effectiveness, or end-to-end certification of all 84 modules.
+
+## T.6 PR state and release boundary
+At the same head, PR #32 remains open, draft, unmerged, with 538 changed files and 2,046 commits. No merge to `main`, production deployment, live migration, external-provider activation, payout, or binding commercial commitment was performed. The branch remains a proposed integration, not the production release.
+
+## T.7 Remaining verification work
+The following remain distinct workstreams: reconcile every branch migration against live migration history and schema; enumerate all policies, grants, triggers, RPCs and FK actions; inspect every Edge Function authorization/role boundary and negative-path test; confirm deployed function versions and secret configuration without exposing secret values; map all 84 modules to specialized UI, server routes, tables, policies, tests and live status; and verify store-distribution/release artifacts on actual target devices.
