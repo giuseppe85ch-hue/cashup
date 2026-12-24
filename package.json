@@ -122,7 +122,8 @@
     "test:autocare": "node --check autocare/core.js && node scripts/test-autocare-workspace.cjs",
     "test:auctions": "node scripts/test-auctions-desk.cjs",
     "test:seller-catalog": "node scripts/test-seller-catalog-desk.cjs",
-    "test:orders-returns": "node scripts/test-orders-returns-desk.cjs"
+    "test:orders-returns": "node scripts/test-orders-returns-desk.cjs",
+    "test:customer-crm": "node scripts/test-customer-crm-loyalty-desk.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
