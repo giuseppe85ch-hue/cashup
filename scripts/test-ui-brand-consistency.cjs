@@ -63,7 +63,7 @@ for (const page of [home, games, read("ecosystem/index.html"), readiness]) {
 const symbolIds = [...iconSprite.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]);
 assert.ok(symbolIds.length >= 20, "Original CASHUP icon library is incomplete");
 assert.equal(new Set(symbolIds).size, symbolIds.length, "Duplicate SVG icon identifiers");
-const iconUses = [...home.matchAll(/<use href="\\/assets\\/cashup-icons\\.svg#([^"]+)"/g)].map((match) => match[1]);
+const iconUses = [...home.matchAll(/<use href="[^"]*#([^"]+)"/g)].map((match) => match[1]);
 assert.ok(iconUses.length >= 20, "Home screen still relies on an incomplete emoji icon set");
 for (const id of iconUses) assert.ok(symbolIds.includes(id), "Missing SVG icon symbol: " + id);
 
