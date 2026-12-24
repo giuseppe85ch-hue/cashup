@@ -58,3 +58,7 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 - `CASHUP_CONTINUATION_AUDIT_2026-12-24_1940.md`: fotografia branch/PR/CI aggiornata alle 19:40 UTC e stato Library/Supabase.
 
 - `CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md`: inventario ricorsivo file-by-file del Git tree, con path, blob SHA, dimensioni e conteggi; non sostituisce la revisione dei contenuti.
+
+
+## Recupero accelerato — 24/12/2026
+- `CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`: inventario ricorsivo Git, stato rami/PR/issue, fonti master lette, discrepanze e ordine di completamento accelerato.
