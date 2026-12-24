@@ -6114,16 +6114,16 @@
   "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
   "planned_categories": 500,
-  "launch_target_complete_games": 20000000,
+  "launch_target_complete_games": null,
   "currently_complete_games": 0,
   "currently_playable_prototypes": 16,
   "category_target_distribution": null,
   "targets": {
-    "mainCatalogMinimumCompleteGames": 20000000,
+    "mainCatalogMinimumCompleteGames": 25000001,
     "mainCatalogTotalCompleteGames": null,
     "mainCatalogHasUpperLimit": null,
-    "mainCatalogLaunchReadyGames": 20000000,
-    "miniGamesLaunchReady": 6500000,
+    "mainCatalogLaunchReadyGames": null,
+    "miniGamesLaunchReady": 20000,
     "miniGamesExcludedFromMainTarget": true,
     "categoryExpansionPath": "games/catalog-expansion-2026-12-21.json",
     "totalIndexedCategoryRecords": 1000,
@@ -6131,5 +6131,7 @@
     "additionalProposedCategories": 400,
     "plannedAdditionalCategories": 500
   },
-  "indexed_category_records": 1000
+  "indexed_category_records": 1000,
+  "main_catalog_target_description": "More than 25,000,000 distinct complete games; exact total and upper ceiling not specified.",
+  "launch_gate_description": "No numeric launch count recovered from direct user decision; every title in launch scope must be complete and QA approved."
 }
