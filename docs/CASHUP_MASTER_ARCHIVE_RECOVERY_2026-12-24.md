@@ -1,0 +1,98 @@
+# CASHUP — Registro maestro di recupero e decisioni
+Data di registrazione: 24/12/2026
+Repository: giuseppe85ch-hue/cashup
+Branch di lavoro: integration/cashup-main-sync-2026-12-24
+PR di riferimento: #32
+Stato di questo documento: registro di recupero incrementale; NON certifica il completamento dell'ecosistema.
+
+## 1. Regola di autorità e conservazione
+Questo registro integra, non cancella né sovrascrive, i documenti e le decisioni precedenti. In caso di conflitto prevale la decisione esplicita dell'utente più recente, mantenendo le versioni precedenti nella cronologia. Ogni voce deve distinguere:
+- decisione esplicita dell'utente;
+- proposta dell'assistente;
+- documentazione o codice presente nel repository;
+- implementazione verificata con test;
+- elemento non verificato o ancora bloccato.
+
+Non trasformare mai un concept, una scheda, un record di catalogo, un prototipo, una roadmap o un test non eseguito in un prodotto completato.
+
+## 2. Decisioni utente recuperate per il 23–24 dicembre 2026
+Le seguenti decisioni sono state recuperate dal contesto delle conversazioni e devono essere considerate vincolanti:
+- 23–24 dicembre: richiesta di recuperare integralmente e cronologicamente tutto CASHUP dall'inizio, senza perdere decisioni, approvazioni, requisiti, correzioni, idee, vincoli e stato dei lavori.
+- 24 dicembre: richiesta di accelerare, procedere su più filoni insieme e completare/verificare tutto ciò che resta, mantenendo l'intero ecosistema e senza ridurre la portata.
+- 24 dicembre: l'utente ha respinto esplicitamente la riduzione del progetto a 84 moduli; gli 84 moduli non sono l'architettura definitiva né il limite dell'ecosistema.
+- 24 dicembre: correzione esplicita del target giochi: almeno 25.000.000 giochi principali, senza limite massimo. I precedenti target da 2.000.000 e i riferimenti precedenti a 20.000/altre quantità non possono prevalere su questa correzione.
+- La richiesta di giochi completi significa prodotti originali realmente implementati, giocabili, testati e approvati; concept, varianti procedurali, prototipi e record catalogo non contano come giochi completi.
+- CASHUP BRAIN: 550 profili/ruoli progettati, 263 consultivi e 287 soggetti ad approvazione; zero agenti attivi, spesa automatica pari a zero ed emergency stop attivo. I profili non sono agenti operativi.
+- Vincoli di sicurezza e spesa: nessun costo, upgrade, abbonamento, acquisto, assunzione o impegno economico senza approvazione esplicita; nessuna attivazione automatica BRAIN.
+- Nessun merge su main, deploy di produzione, migrazione Supabase live, attivazione di pagamenti, wallet monetario, cashback o premi reali senza autorizzazione esplicita.
+- Proprietà intellettuale CASHUP: sviluppo interno dei giochi e dei prodotti software, senza affidare lo sviluppo a studi o sviluppatori esterni a pagamento.
+- L'intero ecosistema, tutte le divisioni e le idee approvate devono essere preservati; la prudenza economica può regolare la sequenza e le condizioni di attivazione, non cancellare lo scope.
+- Il 24 dicembre l'utente ha chiesto di non essere interrotto continuamente con riepiloghi e di proseguire il lavoro in modo continuativo.
+
+## 3. Correzione del catalogo giochi — conflitto da risolvere nel codice
+I file correnti nel branch contengono ancora il target storico di 2.000.000 giochi principali e 20.000 mini-giochi. Questo è in conflitto con la correzione utente più recente recuperata il 24/12/2026: 25.000.000+ giochi principali, senza limite massimo.
+Conseguenze:
+- Il valore nei file JSON non rappresenta più la decisione utente aggiornata.
+- Non dichiarare 2.000.000 come target corrente.
+- Non assumere che 20.000 sia il target definitivo dei mini-giochi dopo la correzione più recente; il perimetro/numero dei mini-giochi deve essere ricostruito dalle istruzioni cronologiche più recenti, senza ridurlo per deduzione.
+- Aggiornare in modo coordinato policy, index, manifest, validator, documentazione e test solo dopo aver raccolto tutte le istruzioni più recenti sul numero e sulla separazione dei mini-giochi. Non effettuare aggiornamenti parziali che creino altri conflitti.
+- La qualità resta individuale: ogni gioco deve avere gameplay proprio, controlli, progressione, contenuti, asset originali o licenziati, audio, salvataggi, accessibilità, sicurezza/multiplayer ove applicabile e QA su runtime/dispositivi pertinenti.
+
+## 4. Stato repository verificato durante il recupero
+Verifica GitHub eseguita il 24/12/2026:
+- Repository: giuseppe85ch-hue/cashup.
+- PR #32: aperta, draft, non merged, mergeable=true.
+- Branch head: integration/cashup-main-sync-2026-12-24.
+- Head SHA osservato: 30ab02825c25c58310dbef448396ba1281561699.
+- Base: main.
+- PR riporta 533 file modificati e 1.914 commit.
+- Documento docs/CASHUP_FULL_ECOSYSTEM_COMPLETION_PROGRAM_2026-12-24.md presente nel branch: è un programma/roadmap, non prova che i lavori siano completati.
+- La roadmap presente contiene filoni tecnici, sicurezza/privacy, Core/Connect, Games, Steps/Rewards, Commerce, pagamenti, advertising/affiliate, licensing, BRAIN/AI, Creator/Media/Social, verticali, accessibilità/localizzazione, legal/fiscale e crescita/analytics.
+- La roadmap riporta ancora target di catalogo obsoleti e un head precedente; va aggiornata senza perdere la cronologia.
+
+## 5. Stato dei cataloghi giochi letto nel branch
+- games/catalog-policy.json: targetFullGames=2.000.000; minimumCompleteGames=2.000.000; launchReadyGames=2.000.000; miniGames.targetCount=20.000; requiredLaunchReadyCount=20.000.
+- games/catalog-index.json: dichiara 20.000 concetti principali, 16 prototipi giocabili e 0 giochi completi; include tassonomia/famiglie e record di scoperta, ma non costituisce giochi completi.
+- games/mini-games/catalog.json: 20.000 record indicizzati come concetti e 0 mini-giochi release-verified giocabili.
+- I dati del repository devono essere allineati alla decisione più recente; fino ad allora vanno considerati storici/in conflitto, non autorevoli per il target attuale.
+
+## 6. Stato tecnico e blocchi riportati dalla documentazione del branch
+La roadmap e i registri del branch riportano, da verificare sui sistemi effettivi prima di ogni dichiarazione:
+- 84 moduli registrati: non costituiscono il limite dell'ecosistema e l'utente ha respinto la riduzione a 84.
+- 16 prototipi di gioco riportati in documentazione; non equivalgono a giochi completi e release-ready.
+- 550 profili BRAIN progettati, zero attivi.
+- Supabase: la roadmap riporta 20 tabelle applicative, RLS su tutte, 16 configurazioni FORCE RLS, 16 migrazioni e 4 Edge Functions; la stessa roadmap indica incomplete la cancellazione account e la sincronizzazione cloud dei giochi. Questi numeri non sono qui ricertificati tramite interrogazione live.
+- Sincronizzazione cloud progressi gioco: RPC cashup_save_game_progress segnalata come assente dal database live nella documentazione; migrazione non applicata senza autorizzazione.
+- Contapassi: sovrastima/falsi passi da movimento del braccio sul dispositivo dell'utente ancora da risolvere con test fisici ripetibili.
+- Pagamenti, wallet monetario, cashback, premi reali e payout non devono essere considerati attivi senza prove e autorizzazione.
+- Backup completo Supabase non attestato; la scheda tecnica precedente specifica che un inventario testuale non equivale a un dump ripristinabile.
+
+## 7. Vincoli economici e commerciali persistenti
+- Nessuna spesa o costo ricorrente senza approvazione esplicita.
+- Cashback e premi solo se finanziati da commissioni/partner effettivamente incassate e riconciliate; CASHUP non anticipa premi non coperti.
+- Monetizzazione da sviluppare: pubblicità, affiliazioni, offerwall, missioni sponsorizzate, visibilità/listing a pagamento, abbonamenti, cosmetici/boosters non pay-to-win, licensing e servizi B2B/B2C.
+- Nessun pay-to-win nelle competizioni con premi monetari.
+- Le trattative commerciali non vincolanti precedentemente autorizzate restano possibili solo quando CASHUP è sufficientemente pronto e le informazioni sono verificate; nessun contratto, firma o impegno vincolante senza approvazione.
+- Allocazione degli utili indicata dall'utente: 30% compenso fondatore, 25% sviluppo, 20% riserva, 15% marketing/acquisizione, 10% innovazione/tecnologia, applicata al profitto distribuibile dopo costi, imposte e riserve obbligatorie.
+
+## 8. Divisioni e ambito da preservare
+L'elenco seguente è una mappa di aree già emerse, non un inventario completo né un limite numerico: Market, Luxury, Live, Deals, Seller, Auctions, Arcade/Games, Motor, Fishing, Kids, Sports, Sim, Social, Creator, Media, Music, Travel, Food, Home, Auto/Mobility, Jobs, Education, Connect, Brain, AI, Labs, Studio, Translate, Agents, Software/Licensing/Technology, prodotti quotidiani e profumeria/fragrance, strumenti per musica, immagini, video e documenti. Devono essere recuperate anche tutte le altre divisioni e idee storiche, comprese quelle non elencate qui.
+Sono inoltre requisiti di ambito già emersi: mercati globali, multilingua e multi-valuta; Android, iOS e web integrati; compatibilità e distribuzione per gli ecosistemi mobili pertinenti; giochi brevi e profondi per bambini, adolescenti, adulti e persone con disabilità; aste, sport, simulazioni, pesca, caccia simulata con tutela animale, cani e addestramento, sport equestri e acquatici.
+
+## 9. Attività di recupero ancora necessarie
+Questo registro non si dichiara completo. Restano da recuperare e riconciliare:
+1. Tutte le conversazioni e i messaggi del 23 e 24 dicembre, dall'inizio alla fine, comprese correzioni successive e allegati.
+2. Tutti i documenti, gli addendum, i registri, i file e i commit citati nelle conversazioni, con fonti e date.
+3. Tutte le decisioni storiche su giochi principali e mini-giochi, categorie, famiglie, generi, contenuti e requisiti; conservare ogni versione e marcare chiaramente quella superata.
+4. L'inventario completo delle divisioni, dei prodotti, dei moduli e delle funzionalità, senza ridurlo a 84 voci.
+5. La matrice codice → requisito → test → prova → stato per l'intero repository e per le integrazioni esterne.
+6. La verifica corrente di PR, branch, CI, workflow, Supabase e deploy, senza eseguire azioni live non autorizzate.
+7. La creazione di un indice storico con riferimenti a ogni fonte e un changelog append-only delle decisioni.
+
+## 10. Regola per gli aggiornamenti successivi
+Ogni nuova sessione deve prima consultare questo registro, la cronologia delle decisioni e il repository. A ogni nuova decisione:
+- aggiungere una voce datata senza cancellare la precedente;
+- riportare la fonte e il contesto;
+- marcare se è approvata, proposta, superata o in conflitto;
+- aggiornare in modo coordinato i documenti e i test interessati;
+- non annunciare avanzamenti senza commit, test e prove osservabili.
