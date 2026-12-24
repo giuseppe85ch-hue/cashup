@@ -11,7 +11,7 @@
     "build:android:apk": "eas build --platform android --profile preview",
     "build:android:store": "eas build --platform android --profile production",
     "postinstall": "node scripts/patch-expo-cli-tar-v8.cjs",
-    "test:game-catalog": "node scripts/validate-games.mjs && node scripts/test-procedural-game-catalog.cjs",
+    "test:game-catalog": "node scripts/validate-games.mjs && node scripts/test-procedural-game-catalog.cjs && npm run test:mini-game-variants",
     "test:arcade-expansion": "node --check games/arcade-expansion.js && node scripts/test-arcade-expansion.cjs && node scripts/test-game-progress-rpc.cjs",
     "test:arcade-favorites": "node --check games/favorites.js && node scripts/test-arcade-favorites.cjs",
     "test:merge-2048": "node --check games/merge-2048-engine.js && node --check games/merge-2048.js && node scripts/test-merge-2048.cjs",
@@ -124,7 +124,8 @@
     "test:seller-catalog": "node scripts/test-seller-catalog-desk.cjs",
     "test:orders-returns": "node scripts/test-orders-returns-desk.cjs",
     "test:customer-crm": "node scripts/test-customer-crm-loyalty-desk.cjs",
-    "test:booking": "node scripts/test-booking-appointments-desk.cjs"
+    "test:booking": "node scripts/test-booking-appointments-desk.cjs",
+    "test:mini-game-variants": "node --check games/mini-games/procedural-catalog.js && node scripts/test-mini-game-procedural-catalog.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
