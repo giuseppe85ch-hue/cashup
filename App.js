@@ -4,6 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { WebView } from "react-native-webview";
 import * as HealthKit from "@appeeky/expo-healthkit";
+const { isTrustedHttpsUrl } = require("./security/trusted-origin.cjs");
 
 const CASHUP_URL = process.env.EXPO_PUBLIC_CASHUP_URL || "https://cashup-859.pages.dev/";
 const TRUSTED_ORIGIN = CASHUP_URL.match(/^https:\/\/[^/]+/)?.[0] || "https://cashup-859.pages.dev";
@@ -325,6 +326,7 @@ export default function App() {
   }, [sendResult]);
 
   const onMessage = useCallback((event) => {
+    if (!isTrustedHttpsUrl(event.nativeEvent?.url, TRUSTED_ORIGIN)) return;
     try {
       const message = JSON.parse(event.nativeEvent.data || "{}");
       if (message.type === "CASHUP_SCHEDULE_REMINDERS" && typeof message.requestId === "string") {
@@ -341,10 +343,10 @@ export default function App() {
     } catch (_) {
       // Ignore malformed messages from the embedded page.
     }
-  }, [readTodaySteps, readTodayStepSources, stopStepTracking, scheduleDailyReminders, cancelDailyReminders]);
+  }, [isTrustedHttpsUrl, readTodaySteps, readTodayStepSources, stopStepTracking, scheduleDailyReminders, cancelDailyReminders]);
 
   const allowNavigation = useCallback((request) => {
-    return request.url === TRUSTED_ORIGIN || request.url.startsWith(TRUSTED_ORIGIN + "/");
+    return isTrustedHttpsUrl(request.url, TRUSTED_ORIGIN);
   }, []);
 
   return (
