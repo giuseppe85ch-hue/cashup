@@ -8,12 +8,12 @@ const migrations = [
 const records = new Map();
 for (const { file, expected } of migrations) {
   const sql = fs.readFileSync(file, "utf8");
-  if (!/insert\\s+into\\s+public\\.cashup_ecosystem_modules[\\s\\S]*?values/i.test(sql)) {
+  if (!/insert\s+into\s+public\.cashup_ecosystem_modules[\s\S]*?values/i.test(sql)) {
     throw new Error(file + ": module registry INSERT missing");
   }
   let count = 0;
-  for (const line of sql.split(/\\r?\\n/)) {
-    const match = line.match(/^\\s*\\('([^']+)','([^']+)','([^']+)','([^']*)','([^']+)','(planned|beta|active|paused|retired)'/);
+  for (const line of sql.split(/\r?\n/)) {
+    const match = line.match(/^\s*\('([^']+)','([^']+)','([^']+)','([^']*)','([^']+)','(planned|beta|active|paused|retired)'/);
     if (!match) continue;
     const [, key, title, sector, description, route, status] = match;
     if (!/^[a-z0-9][a-z0-9_-]{1,63}$/.test(key)) throw new Error("Invalid module key: " + key);
