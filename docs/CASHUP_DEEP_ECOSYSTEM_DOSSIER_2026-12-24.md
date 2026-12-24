@@ -1502,3 +1502,29 @@ The read-only live audit document `docs/CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md
 
 ## Q.6 What repository test coverage means — and does not mean
 The branch contains 120 CJS test scripts, 9 MJS test scripts, 2 MJS validators, 11 SQL Postgres test files and 5 workflows. These test local contracts, policy files, mock/local workspaces and selected SQL definitions. They do not prove that all 84 modules are end-to-end complete, that all external providers are connected, that every payment flow has settled real funds, or that all mobile devices/store builds are certified. The package scripts must be run on the exact branch head; the final Actions results must be captured after all jobs finish.
+
+
+# APPENDIX R — User-facing app, 84-module navigation and operational workspace audit (24 December 2026)
+
+## R.1 Main application surface versus full ecosystem registry
+- The main `index.html` is an Italian web/PWA entrypoint with Home, STEPS, rewards, shops, referrals, wallet, profile, Supabase email authentication, local profile caching, daily-step sync hooks and native-step bridge calls.
+- Its visible home ecosystem card list is a legacy/high-level subset: Account, Steps, Arcade, Market, Luxury, Deals/Auctions, Seller, Social, Creator/Live, Media, Travel, Food, Home, Auto/Motor, Fishing, Sports, Kids/Family, Jobs/Learning, BRAIN/AI and Global/Translate. It does not enumerate every one of the 84 modules on that home screen.
+- The separate `ecosystem/index.html` fetches `ecosystem/modules.json` and dynamically lists all 84 modules, filters by readiness/category and opens a generic workspace. The 84-module directory therefore exists in the repository as a separate surface; the old home page should not be treated as the complete 84-module directory.
+- `ecosystem/workspace.html` fetches both module registry and module specification. It exposes overview, generic workspace, records and settings; the generic workspace provides five workspaces per module (420 total), local draft persistence, optional cloud records under authenticated owner scope, export, and placeholders for provider/payment/analytics/notification integration slots. Its own UI says integrations are merely prepared and external services are not active. The presence of 420 named workspaces does not mean 420 finished business workflows.
+
+## R.2 Specialized desks and route mapping
+- The dynamic ecosystem directory has 33 specialized-desk mapping entries, with repeated IDs/aliases (for example advertising-network and partner-revenue map to multiple candidate desks). All 33 mapped target files exist in the repository.
+- The map includes commerce, luxury, deals/auctions, seller, social, creator, live events, travel/local, everyday/food, motor/mobility, fishing/outdoor, sports, kids/family, BRAIN/AI, support/trust, compliance, anti-fraud, campaign measurement, advertising placements, affiliate operations, publisher revenue, merchant feed and creator-rights workspaces.
+- Some module IDs do not have a dedicated specialized desk mapping and instead open the generic workspace. A specialized HTML file existing is not by itself proof of a complete backend, connected provider, secure public workflow or production-ready feature.
+- The specialized route map has duplicate object keys in its source literal (e.g. `advertising-network`, `partner-revenue`); JavaScript retains only the last value for duplicate keys. This should be normalized so the intended desk is unambiguous.
+
+## R.3 What the generic workspace actually persists
+- The workspace can create, edit, delete, export and list private draft records locally in the browser; when the signed-in user and server tables are available, it can read/write owner-scoped records in Supabase.
+- Cloud operations reference `cashup_module_records`, `cashup_module_record_versions`, and `cashup_module_moderation_events`; governance history and moderation depend on the corresponding live schema/functions. The live audit records the unified module-record migration/table set as part of the 16 remote migrations; this is a generic record layer, not a fully modeled domain backend for each of the 84 modules.
+- The workspace deliberately keeps publishing, payments, orders and external integrations disabled until their dedicated gates pass. This is a safe preparation environment and private draft tool, not a live marketplace/social/streaming/travel/health/payment service.
+
+## R.4 Correction to Appendix Q test-file counts
+The repository tree shows 127 files under `scripts/`, of which 120 have the `.cjs` extension and 7 have the `.mjs` extension; the global tree also contains two further root/non-script MJS files, giving 9 MJS files repository-wide. The two MJS test scripts are `test-content-service.mjs` and `test-content-archive.mjs`; the remaining MJS files include validators/utility scripts. Therefore Appendix Q's phrase "9 MJS test scripts, 2 MJS validators" was too broad and is corrected here: do not infer all 9 MJS files are tests. The 120 CJS test scripts are the large CJS test set, but a full execution report is still required.
+
+## R.5 Current product truth
+The main app visibly describes only account/profile as active, STEPS and games as beta, and other high-level divisions as planned; its own copy says step rewards remain suspended and the ecosystem divisions are still to be integrated. This is consistent with the registry's broad distinction between one active module, beta modules and planned modules, not with a claim that the entire 84-module ecosystem is complete.
