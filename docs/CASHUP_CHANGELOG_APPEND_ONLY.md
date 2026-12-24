@@ -1,0 +1,30 @@
+# CASHUP — registro append-only dei passaggi e delle decisioni
+Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce con fonti, stato e commit.
+
+## 2026-12-24 — CASHUP-20261224-001
+- **Origine:** richiesta esplicita dell'utente in conversazione.
+- **Testo fedele:** l'utente chiede di salvare e aggiornare sempre ogni passaggio e ogni nuova idea nel progetto ed ecosistema CASHUP, mantenendo tutto disponibile e senza perdere nulla.
+- **Tipo:** vincolo operativo / richiesta di conservazione.
+- **Stato:** captured; protocollo implementato in `docs/CASHUP_CHANGE_CAPTURE_PROTOCOL.md`.
+- **Esito persistito:** indice Library, crosswalk tassonomico, protocollo append-only e registro master creati/aggiornati.
+
+## 2026-12-24 — CASHUP-20261224-002
+- **Origine:** recupero di conversazione storica del 21/12/2026, 23:34 UTC.
+- **Testo fedele:** catalogo giochi principale «più di 25 milioni»; «25 milioni non lo consideriamo più».
+- **Tipo:** decisione quantitativa utente.
+- **Stato:** approved_current.
+- **Effetto:** target principale superiore a 25.000.000; totale esatto e tetto superiore non specificati; nessuna soglia numerica primaria per giochi principali al lancio recuperata.
+- **Rettifica:** i valori 20.000.000 di giochi principali al lancio e 6.500.000 mini-giochi erano riepiloghi dell'assistente, non decisioni numeriche dell'utente; ritirati dalla policy attiva.
+
+## 2026-12-24 — CASHUP-20261224-003
+- **Origine:** memoria di conversazioni recenti e registro progetto.
+- **Testo fedele:** 20.000 mini-giochi in una sezione separata, non conteggiati nel catalogo principale.
+- **Tipo:** requisito quantitativo utente.
+- **Stato:** approved_current.
+- **Effetto:** 20.000 mini-giochi richiesti; tutti quelli inclusi nel lancio devono essere completi e QA approvati. Stato attuale: 20.000 concept, 4 prototipi, 0 release-verified.
+
+## 2026-12-24 — CASHUP-20261224-004
+- **Origine:** audit dei pacchetti Library.
+- **Tipo:** evidenza tecnica / riconciliazione asset.
+- **Stato:** documented_partial.
+- **Esito:** letti pacchetti iniziali web, Android WebView, Expo mobile v1/v2, backend starter, piano lancio globale e workbook economico; identificati mismatch wallet/schema, Steps non collegato nei vecchi scaffold, modello XLSX con premi ipotetici al 40% non approvato e differenze fra demo e stato live.
