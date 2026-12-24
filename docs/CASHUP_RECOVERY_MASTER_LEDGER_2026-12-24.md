@@ -329,3 +329,7 @@ Corretto il conteggio riportato nell'addendum precedente: la traceability JSON c
 - CI sul head: product workspace, dependency security ed expo-check in progress; cross-platform pending. Nessuna certificazione di workflow verde.
 - Library: nuovo inventario completo metadata 102 file con 15 ZIP (9 contenuti binari unici), 7 HTML, 4 APK debug (3 contenuti unici), 32 PNG, 36 JPEG, 2 PDF, 2 XLSX, 3 TXT, 1 JSON. APK non installati/testati; JPEG non classificati visivamente; PNG non selezionati come brand finale.
 - Riferimenti: `CASHUP_LIBRARY_INVENTORY_2026-12-24.md`, `CASHUP_CONTINUATION_AUDIT_2026-12-24_1940.md`, changelog entry `CASHUP-20261224-010`.
+
+
+## Addendum inventario repository file-by-file (24/12/2026)
+Creato `docs/CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md` dal Git tree ricorsivo non troncato: 604 file/Blob, 40 directory. Il documento elenca ogni path, estensione, dimensione e blob SHA e fornisce conteggi per area. È solo metadata inventory; la lettura semantica dei contenuti di tutti i file resta una tranche separata.
