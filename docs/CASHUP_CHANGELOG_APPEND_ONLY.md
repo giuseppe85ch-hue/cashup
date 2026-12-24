@@ -244,3 +244,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Divergenza:** 2.218 ahead/2 behind.
 - **CI:** product in progress, security queued, native Expo in progress; nessun cross-platform completo sullo stesso head.
 - **Nessuna azione live:** merge, deploy, migration, spend o provider activation.
+
+
+## 2026-12-24 — CASHUP-20261224-020
+- **Origine:** lettura job-level dei run CI sul commit codice `312210888624f256128c895488cf54aef8ec18c4`.
+- **Success:** product workspace, dependency security, Expo check, tile undo, account deletion SQL, web/PWA.
+- **Pending:** Android release (setup-node step cancellato), shared commerce security, trust report, game progress isolation/RPC, commerce orders/returns.
+- **Cancelled:** iOS project/JS bundle, financial ledger integration.
+- **Conclusione:** CI non completa; nessuna release Android/iOS certificata.
