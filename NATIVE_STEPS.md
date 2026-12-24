@@ -94,3 +94,7 @@ Questi sono target interni di QA, non risultati già ottenuti:
 - Il workflow Android nativo sul commit più recente è ancora in coda; una precedente esecuzione è rimasta bloccata. È stato isolato il gruppo di concorrenza per ogni run e si è predisposta la matrice APK a partire dalle modifiche native/giochi, così da ottenere artefatti distinti per arm64-v8a, armeabi-v7a e x86_64.
 - Nessun APK del commit più recente è ancora verificato o installato sul Poco M7 4G. Il test fisico del contapassi resta aperto: il campione precedente di 20 passi reali ha prodotto 38 conteggi; non si applicano correzioni arbitrarie.
 - Nessun merge, deploy di produzione, migration live, pagamento, firma iOS o spesa eseguiti.
+
+
+## Audit codice 24/12/2026
+L'audit `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md` ha verificato che solo `TYPE_STEP_COUNTER` alimenta il totale; detector e accelerometro sono diagnostici e non filtrano i falsi passi. Il filtro `elapsedSeconds*4+30` scarta solo delta molto grandi e può accettare 38 passi in 20 secondi (soglia 110), quindi non risolve il +90% misurato sul Poco M7. Il totale web è locale e non sincronizzato/premiato. Test fisici restano obbligatori; non applicare correzioni percentuali arbitrarie.
