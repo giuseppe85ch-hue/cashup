@@ -235,3 +235,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **CI sul codice `f5e4487...`:** product workspace SUCCESS; dependency security SUCCESS; Expo check SUCCESS; 8 cross-platform jobs SUCCESS; Android release e iOS project/bundle CANCELLED.
 - **Interpretazione:** controlli automatici significativi superati, ma nessun APK/IPA di release certificato e nessuna release mobile completa.
 - **File aggiornati:** repository inventory, latest audit, master ledger e changelog.
+
+
+## 2026-12-24 — CASHUP-20261224-019
+- **Origine:** polling finale GitHub dopo gli aggiornamenti documentali.
+- **Head:** `312210888624f256128c895488cf54aef8ec18c4`; tree 614 file/654 entries.
+- **PR #32:** open/draft/non-merged, 565 files changed, mergeable_state unstable.
+- **Divergenza:** 2.218 ahead/2 behind.
+- **CI:** product in progress, security queued, native Expo in progress; nessun cross-platform completo sullo stesso head.
+- **Nessuna azione live:** merge, deploy, migration, spend o provider activation.
