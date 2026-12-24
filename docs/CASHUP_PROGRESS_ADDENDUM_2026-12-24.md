@@ -34,3 +34,15 @@ Stato PR: aperta, draft, non merged; nessuna modifica a main o produzione.
 
 ## Sicurezza e autorizzazioni
 Nessun acquisto, spesa, contratto, account partner, attivazione di pagamenti/premi, migrazione Supabase live, deploy produzione o merge su main è stato eseguito. Le modifiche sono limitate al branch di integrazione. Le operazioni irreversibili richiedono approvazione esplicita.
+
+
+## Aggiornamento workspace operativi — 24/12/2026, tranche CRM e Booking
+
+- Aggiunto `ecosystem/customer-crm-loyalty-desk.html`: anagrafica locale di contatti, lead, clienti e partner, follow-up, ricerca, consenso marketing esplicito, CSV e backup JSON.
+- Aggiunto `ecosystem/booking-appointments-desk.html`: agenda locale per servizi/strutture/operatori, prenotazioni con data/ora/durata, controllo sovrapposizioni per operatore, ciclo richiesta/confermata/completata/annullata, ricerca, CSV e backup JSON.
+- I due desk sono collegati a `ecosystem/index.html`; entrambi sono prototipi browser-local e non sono CRM cloud, sistema di invio marketing, calendario sincronizzato, servizio di conferma o incasso.
+- Test statici dedicati: `scripts/test-customer-crm-loyalty-desk.cjs` e `scripts/test-booking-appointments-desk.cjs`; comandi `npm run test:customer-crm` e `npm run test:booking`.
+- Corretto il test Booking per verificare correttamente `localStorage.setItem`.
+- Corretto il workflow `.github/workflows/product-workspaces.yml`: aggiunti i percorsi CRM, Ordini/Resi e Booking ai trigger push del branch `integration/**`, oltre ai test associati. Prima della correzione, questi percorsi non erano tutti inclusi nei trigger push.
+- Verifica via GitHub Contents: file, comandi, percorsi e step workflow presenti. Per il commit `5a5d84c79b7b88f83bad7605eac32cc242d40c47` non risultano workflow run push restituiti al controllo; quindi nessun test CI è dichiarato superato. Tentativo di clone per esecuzione Node locale non riuscito per assenza di risoluzione DNS nel runtime.
+- Nessun merge in `main`, deploy, modifica Supabase, spesa, provider, pagamento, pubblicazione o attivazione commerciale.
