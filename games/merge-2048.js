@@ -41,14 +41,16 @@
     });
     $("merge-score").textContent=String(score);
     $("merge-best").textContent=String(Math.max(best(),score));
-    game.querySelectorAll("[data-move]").forEach(b=>b.disabled=ended);\n    $("merge-undo").disabled = ended || !undoState;
+    game.querySelectorAll("[data-move]").forEach(b=>b.disabled=ended);
+    $("merge-undo").disabled = ended || !undoState;
   }
   function finish(message) { ended=true; $("merge-status").textContent=message+" Punteggio: "+score+"."; record(); render(); }
   function move(direction) {
     if (ended) return;
     const result=engine.move(board,direction);
     if (!result.changed) return;
-    undoState = { board: board.slice(), score };\n    board=result.board; score+=result.score; spawn();
+    undoState = { board: board.slice(), score };
+    board=result.board; score+=result.score; spawn();
     if (board.includes(2048)) { finish("Hai raggiunto 2048!"); return; }
     if (!engine.hasMoves(board)) { finish("Nessuna mossa disponibile."); return; }
     $("merge-status").textContent="Continua: unisci le tessere uguali.";
@@ -71,6 +73,12 @@
     if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
     move(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
   });
-  $("merge-undo").addEventListener("click",()=>{\n    if(ended || !undoState) return;\n    board=undoState.board; score=undoState.score; undoState=null;\n    $("merge-status").textContent="Ultima mossa annullata. Puoi scegliere una nuova direzione.";\n    render(); boardEl.focus({preventScroll:true});\n  });\n  $("merge-new").addEventListener("click",start);
+  $("merge-undo").addEventListener("click",()=>{
+    if(ended || !undoState) return;
+    board=undoState.board; score=undoState.score; undoState=null;
+    $("merge-status").textContent="Ultima mossa annullata. Puoi scegliere una nuova direzione.";
+    render(); boardEl.focus({preventScroll:true});
+  });
+  $("merge-new").addEventListener("click",start);
   start();
 })();
