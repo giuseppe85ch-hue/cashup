@@ -13,6 +13,7 @@
     "postinstall": "node scripts/patch-expo-cli-tar-v8.cjs",
     "test:game-catalog": "node scripts/validate-games.mjs && node scripts/test-procedural-game-catalog.cjs",
     "test:arcade-expansion": "node --check games/arcade-expansion.js && node scripts/test-arcade-expansion.cjs && node scripts/test-game-progress-rpc.cjs",
+    "test:arcade-favorites": "node --check games/favorites.js && node scripts/test-arcade-favorites.cjs",
     "game:scaffold": "node scripts/new-game-package.mjs",
     "test:game-factory": "node --check scripts/new-game-package.mjs && node scripts/test-game-package-factory.cjs",
     "test:ecosystem": "node scripts/test-ecosystem-catalog.cjs",
