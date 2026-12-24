@@ -230,3 +230,15 @@ Current PR states rechecked: #32 open/draft/unmerged/mergeable (538 files, +323,
 - Verified dossier size after append: 159,054 characters.
 
 Appendix J preserves the early no-cost instruction alongside later dated budgets for reconciliation by scope, and keeps approved feature scope separate from implementation/release evidence. No PR was merged and no production deployment or live migration was performed.
+
+
+## Update 24 December 2026 — Security, step-counter and game-factory source audit (Appendix K)
+
+Appendix K adds source-level reconciliation for the 22 Dec security/privacy/continuity requirements, privacy data inventory, independent step-counter plan, 15 Dec technical addendum, current Android/iOS bridge source and test script, 25M/20M/6.5M game factory policy, open-ended >25M strategic ambition, Arcadify gap register and PR reconciliation.
+The current Android implementation uses a single hardware `Sensor.TYPE_STEP_COUNTER` as its step total, with `TYPE_STEP_DETECTOR` and accelerometer as diagnostics only; iOS uses HealthKit aggregate queries and per-source diagnostics. It does not use Health Connect as the Android fallback in the current branch implementation. A plausibility bound filters large deltas but does not establish that small arm-movement false positives are eliminated. Static tests passed on 23 Dec, but the physical Poco M7 4G accuracy matrix remains a separate release gate.
+The game policy review preserves 25M complete main-game portfolio, 20M complete QA-ready launch gate, 6.5M separate mini-games and the later open-ended >25M ambition. It also flags the need to reconcile a 1,000-game batch section with the newer 20M gate, without treating any concept/prototype as complete.
+- Dossier commit: `29823cca327f112bd8e588cb02ff3c713b55baee`
+- Dossier content blob SHA: `4accef0a6e79aadb6a64558d53ee7ebc45032585`
+- Verified dossier size after append: 168,644 characters.
+
+No physical-device sensor test, live RLS change, migration, production deployment, paid provider activation or PR merge was performed.
