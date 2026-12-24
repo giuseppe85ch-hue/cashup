@@ -60,3 +60,7 @@ H. Piani commerciali, analytics, QA e rilascio.
 
 ## Vincoli di governance
 Sviluppo interno CASHUP e proprietà IP CASHUP. L'approvazione dell'integrazione non autorizza spese, abbonamenti, contatti vincolanti, contratti, merge su main, deploy, migrazioni live o attivazioni di servizi esterni. Ogni azione di questo tipo richiede approvazione esplicita.
+
+
+## Verifica implementazione 24/12/2026
+L'audit `CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md` confronta il prototipo con la specifica: sono presenti solo garage/fuel/reminders locali e export JSON; calcolo pieno-pieno e test statici/unitari. Non sono presenti AI, OBD-II, cloud/account, sync, marketplace/officine, fleet, notifiche automatiche o ricavi. Dati in localStorage non cifrato. Issue #39 aperta. Nessuna spesa o integrazione esterna.
