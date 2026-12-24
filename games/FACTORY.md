@@ -11,7 +11,7 @@ This factory supports CASHUP-owned game development. It does not purchase third-
 - Detailed discovery taxonomy: 1,000 indexed records, comprising 100 authored categories, 500 categories in the approved 600-category expansion plan, and 400 additional proposals. The 400 proposals are not approved or authored categories.
 - Current main catalogue: 20,000 design concepts, not completed games.
 - Current playable register: 16 arcade prototypes, not certified production releases (per `games/PLAYABLE_GAMES.md`).
-- Current mini-game catalogue: 20,000 concepts; current standalone playable count is 4 (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), not certified production releases. This current concept count is not the 6,500,000 launch target.
+- Current mini-game catalogue: 20,000 concepts; current standalone playable implementation count is 4 (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), not certified production releases. The approved launch target remains 20,000 complete mini-games.
 
 ## Taxonomy layers
 
