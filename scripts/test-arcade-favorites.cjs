@@ -17,4 +17,10 @@ assert.match(sw, /cashup-v9/);
 for (const asset of ["/games/extra-arcade.js","/games/arcade-expansion.js","/games/catalog-browser.js","/games/favorites.js","/games/merge-2048-engine.js","/games/merge-2048.js"]) {
   assert.ok(sw.includes(asset), "service worker missing offline asset: "+asset);
 }
-console.log("Arcade favorites/recent mapping and offline asset checks passed.");
+const arcade = fs.readFileSync("games/index.html", "utf8");
+assert.match(arcade, /id="gameStatus"/);
+assert.match(arcade, /status===\x27playable\x27\?g\.playable===true/);
+const mergeUi = fs.readFileSync("games/merge-2048.js", "utf8");
+assert.match(mergeUi, /root\.append\(game\)/);
+assert.match(mergeUi, /key:"merge-2048"/);
+console.log("Arcade favorites, catalog filters, recent mapping and offline asset checks passed.");
