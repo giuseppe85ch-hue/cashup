@@ -207,3 +207,115 @@ STEPS ha falsi positivi da movimento del braccio; nessun premio finché accurate
 
 ## 25. Metodo per completare il recupero
 Ogni elemento deve avere ID stabile, titolo, descrizione originale, data, fonte, autore, approvazione, stato, dipendenze, modello ricavo, costi noti/ignoti, gate, decisioni successive e prova/commit. Non sovrascrivere record precedenti. Se due voci sembrano duplicate, mantenere entrambi gli ID e collegarli come possibili duplicati fino a revisione umana. Nessun totale aggregato va chiamato “prodotti unici” senza deduplicazione documentata.
+
+
+# APPENDICE A — Motore ricavi, architettura tecnica e disciplina commerciale
+Aggiornamento: 24 dicembre 2026. Questa appendice conserva le distinzioni delle fonti economiche e non converte piani in ricavi.
+
+## A1. Fonti economiche primarie e integrità
+- `CASHUP_REVENUE_ENGINE_PORTFOLIO_2026-12-11.md`, blob SHA `b2a06445be17fbe5bfcab0bd8b4166c949068466`, 207 righe: strategic operating draft; esplicitamente non forecast, contratto o ricavo attivato.
+- `CASHUP_REVENUE_INTEGRATION_ARCHITECTURE.md`, blob SHA `e08b2bf97ff7fa6a7c4fbe2af91b9fdad068afe5`, 78 righe: proposed implementation contract; nessuna credenziale provider o integrazione commerciale live.
+- `CASHUP_ZERO_UPFRONT_REVENUE_PLAN_2026-12-09.md`, blob SHA `259f878922ca171eecbbab09cb1337cf2a31a435`, 67 righe: canali senza anticipo, ma non senza lavoro, compliance, approvazione o rischio.
+- `CASHUP-500-AD-AFFILIATE-DETAILED-OPERATIONS-2026-12-21.md`, blob SHA `3d04d8d873ce535ebba0780cd63b3a8fc77bd63b`, 120 righe: 500 schede in 50 linee verticali, 10 varianti per linea; catalogo operativo da validare, non pipeline commerciale attiva.
+- `CASHUP-INTERNATIONAL-SPONSORSHIP-COMMERCIAL-DOSSIER-2026-12-22.md`, blob SHA `3fe8ccb9bfde040220826350ea8fe228270a03f1`, 119 righe: due prospect aggiuntivi DHL Group e Advantest; nessun contatto, candidatura o proposta inviata; €0 spesa autorizzata.
+- `CASHUP-PARTNER-ACQUISITION-EXECUTION-PACK-2026-12-22.md`, blob SHA `c541408cb06b2d86bfe1c708b4b4f7ed4e9eb658`, 178 righe: manuale di qualifica e negoziazione; nessun outreach o application inviato.
+- `CASHUP_REVENUE_OPPORTUNITIES_AND_PARTNER_PIPELINE_2026-12-20.md`: il percorso non è presente sul branch consultato (404). Non dichiararne contenuti recuperati; cercare il nome esatto in Library e nella lista repository prima di ricostruirlo.
+
+## A2. Catalogo dei flussi di ricavo (non esclusivo)
+Le fonti economiche elencano queste superfici:
+1. Sponsorship diretta di brand, divisioni e categorie.
+2. Missioni sponsorizzate, con campaign fee e budget premio finanziato.
+3. Challenge sponsorizzate, tornei e stagioni.
+4. Listing merchant e paid placement con etichetta pubblicitaria.
+5. Affiliate commerce (CPS/CPA) con vendite validate.
+6. Coupon e codici promozionali confermati dal merchant.
+7. Cashback derivato solo da commissione approvata, al netto di fee e riserva.
+8. Luxury/premium deal placement.
+9. Travel, hotel, trasporti, attività, ticket ed esperienze affiliate.
+10. Sponsorship di turismo, destinazioni, città, aeroporti ed eventi.
+11. Automotive, mobility, telecom, elettronica, energia e food campaigns.
+12. App advertising: display, native, CPM/CPC/CPA o revenue share.
+13. Rewarded ads opzionali, con callback firmata lato server e limite abusi.
+14. Offerwall solo se provider e advertiser autorizzano traffico incentivato.
+15. Qualified lead referral/CPL con consenso e definizione scritta di lead valido.
+16. Install/trial referral solo se traffico incentivato è consentito e il postback è validato.
+17. Seller subscriptions, listing fee e marketplace commission.
+18. Live auctions e transaction fees solo dopo seller verification, pagamenti, dispute e compliance.
+19. Premium subscription e VIP per valore reale, cancellazione e supporto.
+20. Cosmetic purchases, avatar, temi e personalizzazione non competitiva.
+21. Game packs e contenuti opzionali, con diritti e age rating.
+22. Creator/UGC campaign coordination e licensing dei diritti.
+23. Newsletter/editorial sponsorship con audience consentita e misurata.
+24. B2B insights aggregati privacy-safe, senza vendita di dati personali.
+25. B2B SaaS, merchant tools, software referral ricorrenti.
+26. Licensing, white-label, API, reseller e licenze di moduli proprietari.
+27. Branded mini-game licensing, workforce learning ed education licensing.
+28. Commerce media, offline-to-online/QR/NFC, destination marketing.
+29. Recurring partner-funded loyalty per merchant.
+30. Eventi, ticket, esperienze e servizi professionali/di formazione quando CASHUP possiede requisiti e capacità.
+
+Le fonti non autorizzano a considerare questi flussi equivalenti per readiness: ciascuno ha un proprio gate, rischio, ciclo vendita e modello di cassa.
+
+## A3. Architettura tecnica condivisa obbligatoria
+Web, Android e iOS devono condividere catalogo, regole di campagna, disclosure, attribuzione e ledger. Gli SDK possono differire, ma decisioni economiche e accrediti restano server-authoritative.
+Componenti previsti:
+- Revenue catalog: provider, programmi, merchant, offerte, placement, campagne, paesi, valute, verticali, commissioni, restrizioni, date e stato revisione.
+- Approval workflow: provider, merchant, offerta, coupon, creatività e missione iniziano draft/pending; niente auto-publishing.
+- Offer delivery: inviare al client solo offerte attive, approvate, country-eligible e age-appropriate; segreti API mai nei client.
+- Attribution: ID click/evento first-party, campagna, timestamp e stato consenso; soltanto tracking ammesso dal partner; vietati fingerprinting e tracking occulto.
+- Postbacks: verifica server-side di firma/segreti; idempotenza per evitare doppie conversioni o doppi accrediti.
+- Commission ledger immutabile con stati pending, approved, reversed, paid; importo lordo, valuta, fee e trattamento fiscale.
+- Cashback liabilities separato: credito solo dopo approvazione e finestra di validazione; importo non superiore alla commissione effettivamente disponibile meno fee e riserva.
+- Sponsor campaign budget: fondi confermati prima della campagna; registrare credito sponsor, fondi ricevuti, allocazione premi, prova delivery e riconciliazione.
+- Reporting: impression, click, lead, install, ordini, GMV, commissioni pending/approved, storni, ricavi CASHUP, passività cashback, imposte e utile netto separati.
+- API comune cross-platform; wallet, campaign rules e attribution mai affidati al client.
+
+## A4. Modello dati minimo specificato
+La proposta elenca: `revenue_providers`, `revenue_programs`, `revenue_offers`, `revenue_clicks`, `revenue_conversions`, `revenue_commission_ledger`, `cashback_liabilities`, `sponsor_campaigns`, `merchant_profiles`, `merchant_placements`, `lead_submissions`, `revenue_audit_log`.
+Requisiti: RLS su tutte le tabelle; least privilege; segreti provider server-only; service-role isolato; ownership checks; retention/deletion; audit. Utenti pubblici non possono inserire conversioni, approvare offerte, modificare commissioni o accreditare wallet. La lista è specifica proposta per migrazioni revisionate, non attestazione che tutte le tabelle siano state create o siano live.
+
+## A5. Gate di attivazione per classe
+- G0 Readiness: privacy/terms/support, consent manager, retention/export/deletion, RLS, sicurezza e monitoraggio.
+- G1 Affiliate: account publisher approvato, programma merchant approvato, attribuzione testata, disclosure e geo-eligibility.
+- G2 Sponsorship/listing: ordine firmato, identità sponsor/merchant, billing/tax e delivery evidence.
+- G3 Ads/rewarded: approvazione network, policy piattaforme, consenso, SDK, callback server-side firmata e frequency cap.
+- G4 CPL/install: informativa e base giuridica/consenso appropriati, invio sicuro, antifrode e criteri qualità partner.
+- G5 Cashback/premi: commissione approvata o fondi sponsor, riserva, storni, termini e riconciliazione indipendente.
+- G6 Aste/transaction fee: seller verification, obblighi marketplace/consumer, partner pagamenti/escrow, chargeback/dispute e revisione giurisdizionale.
+La preparazione del codice non equivale ad abilitazione: fino al superamento del gate la funzione resta disabilitata e non raccoglie dati, non promette premi e non mostra disponibilità live.
+
+## A6. Qualificazione e negoziazione commerciale
+Il Revenue Engine propone score 0–5: budget/capacità di pagamento 20%; fit prodotto 15%; fattibilità near-term 15%; margine contributivo 15%; rinnovo 10%; valore territorio 10%; misurabilità 10%; reputazione/privacy/compliance 5%. Lo score non scavalca hard gates.
+Il Partner Acquisition Pack usa una seconda scorecard da 100 punti: strategic/audience fit 15; economic potential 20; payment protection 20; eligibility/access 10; repeatability 10; operational simplicity 10; compliance/brand safety 10; IP/exclusivity safety 5. Bande: 80–100 review fondatore; 65–79 nurture; 50–64 ricerca bassa priorità; sotto 50 non perseguire attivamente. Valori ignoti = zero finché non provati.
+Hard stop: anticipo CASHUP non approvato, deposito o membership, prestiti/garanzie personali, inventory risk, dati o audience inventati, trasferimento IP/codice/brand/database, esclusiva illimitata, dati personali senza base/consenso, pubblicità comportamentale ai minori, premi unfunded, attribuzione opaca, storni illimitati o commissioni modificabili unilateralmente.
+Strutture da chiedere: fee fissa prepagata; minimo garantito contrattuale; fisso + CPA/CPL validato; revenue share ricorrente con coda definita; budget missione/evento prefinanziato; sponsorship annuale con prepagamenti; licenza limitata con anticipo + royalty e audit. Minimo garantito solo se obbligo esigibile nel contratto firmato e condizioni soddisfatte.
+Pipeline CRM: new → screened → qualified → contact identified → contacted → meeting → proposal → negotiation → signed → prepaid → live → reported → renewal/closed-lost. Stati economici separati: earned, approved, invoiced, received, available. Un click, lead non accettato, ordine non pagato, commissione pending o budget promesso non è incasso.
+SLA interno: ogni prospect ha owner, fonte ufficiale, data verifica, territorio, score e next action; follow-up dopo 7–10 giorni lavorativi e secondo follow-up dopo altri 10–15, poi stop; review pipeline settimanale e riconciliazione mensile. No mass email o scraping.
+
+## A7. Prospect e opportunità sponsorship documentate
+- DHL Group: fit ipotetico con Games, Motors, Machines & Mobility, Travel, Live; partnership pubbliche esistenti in sport, moda/cultura e motorsport, incluso ESL FACEIT Group. Non prova programma aperto o budget per CASHUP.
+- Advantest: fit ipotetico con Games/Arcade/esports/Electronics/APAC; sponsorship documentata con PGL per Counter-Strike 2 Major Singapore 2026. Non prova budget o accesso per CASHUP.
+- Esports Foundation Club Program 2027: dossier riporta fino a USD 1M per ciascuno dei 32 Club Program Partners e fino a USD 100k per 100 Club Program Members; scadenza riportata 31/12/2026, ma requisiti club esports privato costituito, storia competitiva e seguito consolidato non dimostrati per CASHUP. Non contabilizzare come ricavo e non candidarsi senza eleggibilità provata.
+- Pacchetti proposti, non listino: Division Founding Partner; Global Category Partner; Official Event Partner; Performance Partner; Technology Partner; IP License Partner. Prezzi non fissati perché audience, impression, conversioni e inventory non sono misurati.
+- Media kit non pronto finché mancano soggetto legale, metriche attive con fonte/periodo, audience per paese/piattaforma, inventory realmente erogabile, eventi confermati, casi studio, politiche safety e poteri di firma.
+
+## A8. Catalogo 500 advertising/affiliate operations
+Il documento del 21 dicembre dichiara 500 schede: 50 linee verticali × 10 varianti. Ogni scheda dovrebbe contenere buyer, definizione prodotto, monetizzazione, canale vendita, problema da risolvere, requisiti e modalità operative. È un inventario di ipotesi e procedure, non 500 clienti, contratti o opportunità validate. La selezione richiede: 10 buyer interviews, 5 alternative concorrenti, willingness-to-pay, CAC, gross margin, churn, compliance e proof of delivery.
+Non aggregare questo catalogo con il 500-entry ad/affiliate expansion o con i 5.000 opportunity shards senza identificare ID, origine, sovrapposizioni e definizione del record.
+
+## A9. No-upfront non significa gratis o immediato
+Canali candidati: Awin, Tradedoubler, Amazon Associates Italia, AdMob, AdSense. Le fonti descrivono registrazione potenzialmente gratuita, ma restano review/approvazione, eligibility sito/app, termini advertiser, payout threshold, compliance e fiscalità. Nessuno è un account CASHUP live sulla base di queste fonti.
+Ordine suggerito dalla fonte: (A) preparazione gratuita: directory partner, editorial rules, approval queue, disclosure, tracking e ledger; (B) test piccoli: programmi gratuiti idonei, pochi offer pertinenti, link attribution testati, coupon sponsor; CPL solo dopo privacy/consenso/retention/deletion; (C) in-app ads solo dopo store eligibility, consent, SDK, policy e callback. Non comprare traffico, inventory, lead o premi.
+Il “zero upfront” non esclude costi di elaborazione pagamenti, tasse, consulenza, conformità, supporto, integrazione o costo del tempo. Non significa reddito certo.
+
+## A10. Mercati e sequenza commerciale
+Wave 1: UAE, Arabia Saudita, Kuwait per sponsor diretti, retail, travel, telecom, automotive, gaming e media regionali. Wave 2: Qatar, Bahrain, Oman, Giappone e Singapore. Cina in workstream separato per piattaforme, distribuzione, dati, advertising, pagamenti e diritto locale. Altri mercati restano nel disegno globale, ma l'espansione avviene solo dopo meeting qualificati, contratti conformi, incassi e campagne consegnabili.
+Piano 30 giorni del Revenue Engine: giorni 1–5 media kit veritiero e materiali; 6–10 verificare 25–40 organizzazioni; 11–20 5–10 contatti personalizzati e call; 21–30 proposte solo con inventory reale e possibile piccolo pilot prepagato. Sono target di processo, non promesse e non autorizzazione automatica a contattare.
+
+## A11. Conflitti e risoluzioni
+1. Il portafoglio economico è molto più ampio della sola pubblicità: mantenere tutti i canali nel perimetro.
+2. I documenti del 9, 11, 20, 21 e 22 dicembre hanno finalità differenti: piano zero-upfront, portfolio ricavi, architettura tecnica, cataloghi operativi, dossier sponsorship e playbook acquisizione. Non sommare i conteggi come clienti o ricavi.
+3. I prospetti 30 prodotti prioritari, 56+44, 500 operations, 5.000 opportunity e 1.230 cataloghi sono registri distinti con unità di conteggio diverse.
+4. Nessuna fonte consultata documenta account network approvati, SDK live, feed offerte, contratti, campagne, payout o cash receipts. Baseline commerciale verificata nei dossier: 0 outreach, 0 applications, 0 proposals, 0 contracts, 0 campaigns, €0 cash received, €0 new spend authorized.
+5. L'eventuale documento pipeline del 20 dicembre è assente dal path esatto sul branch. È una lacuna di recupero, non prova che il documento non esista altrove.
+
