@@ -54,3 +54,5 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 
 ## Audit di prosecuzione 24/12/2026
 - `CASHUP_CONTINUATION_AUDIT_2026-12-24_1934.md`: verifica dei 84 moduli/33 divisioni, conteggi opportunità 5.000+500+500 e CI; corregge il conteggio divisioni coperte da moduli e registra i limiti Library.
+
+- `CASHUP_CONTINUATION_AUDIT_2026-12-24_1940.md`: fotografia branch/PR/CI aggiornata alle 19:40 UTC e stato Library/Supabase.
