@@ -28,3 +28,9 @@
 
 ## Regola di continuità
 Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare branch/head, PR, CI, fonti e stato live. Ogni aggiornamento deve essere salvato con commit e annotato nel registro. Non dichiarare completato un elemento senza evidenza. Le decisioni storiche restano conservate; le nuove decisioni le superano solo quando sono esplicite e datate.
+
+
+## Nuovi registri aggiunti il 24/12/2026
+- `CASHUP_DIVISION_TAXONOMY_CROSSWALK_2026-12-24.md`: confronto 33 divisioni economiche ↔ 26 aree di monetizzazione, con lacune esplicite.
+- `CASHUP_LIBRARY_SOURCE_INVENTORY_2026-12-24.md`: indice metadati dei 56 artefatti Library identificati come CASHUP.
+- `CASHUP_CHANGE_CAPTURE_PROTOCOL.md`: regola append-only per ogni futura idea, decisione, passaggio e verifica.
