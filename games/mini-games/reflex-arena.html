@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b16"><title>CASHUP Reflex Arena</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#071b16;color:#f4fff8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px}
+main{width:min(720px,100%);background:#102820;border:1px solid #28644b;border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 60px #0008}
+h1{margin:0;color:#a8f0c4;font-size:clamp(2rem,7vw,3rem)}p{color:#c6ddd0;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:#071b16;padding:12px;border-radius:14px;text-align:center}.stat b{display:block;font-size:1.5rem;color:#ffd76b}
+#arena{height:310px;position:relative;background:#06140f;border:2px solid #28644b;border-radius:18px;overflow:hidden;touch-action:manipulation}
+#target{position:absolute;width:72px;height:72px;border:0;border-radius:50%;background:#ffd76b;color:#14251c;font-size:1.8rem;font-weight:900;box-shadow:0 0 25px #ffd76b88;cursor:pointer;display:none}
+button.action{margin-top:16px;background:#a8f0c4;color:#071b16;border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:1rem;cursor:pointer}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+#message{min-height:3em;font-weight:650}small{color:#9dbbab}
+</style></head>
+<body><main>
+<p><strong>CASHUP ARCADE · MINI-GAME ORIGINALE</strong></p><h1>Reflex Arena</h1>
+<p>Colpisci il bersaglio appena appare. Dieci round, riflessi e precisione: ogni millisecondo conta.</p>
+<section class="stats" aria-label="Statistiche partita">
+<div class="stat">ROUND<b id="round">0/10</b></div><div class="stat">PUNTI<b id="score">0</b></div><div class="stat">MEDIA<b id="average">—</b></div>
+</section>
+<div id="arena" aria-label="Area di gioco"><button id="target" aria-label="Colpisci il bersaglio">!</button></div>
+<p id="message" role="status" aria-live="polite">Premi Inizia e attendi il bersaglio. Non cliccare prima!</p>
+<button class="action" id="start">Inizia partita</button>
+<p><small>Record locale: <span id="best">0</span> punti · Controlli touch e mouse · Nessun account necessario.</small></p>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),arena=$('arena'),target=$('target');
+let round=0,score=0,times=[],state='idle',shownAt=0,timer=0;
+const bestKey='cashup-reflex-arena-best-v1';
+$('best').textContent=localStorage.getItem(bestKey)||'0';
+function render(){ $('round').textContent=round+'/10';$('score').textContent=score;$('average').textContent=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' ms':'—';}
+function finish(){state='done';target.style.display='none';const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);$('message').textContent='Partita completata! '+score+' punti · reazione media '+avg+' ms.';const old=Number(localStorage.getItem(bestKey)||0);if(score>old){localStorage.setItem(bestKey,String(score));$('best').textContent=score;$('message').textContent+=' Nuovo record!';}$('start').textContent='Gioca ancora';}
+function next(){if(round>=10){finish();return;}state='waiting';target.style.display='none';$('message').textContent='Round '+(round+1)+': preparati…';timer=setTimeout(()=>{if(state!=='waiting')return;state='ready';const maxX=Math.max(0,arena.clientWidth-76),maxY=Math.max(0,arena.clientHeight-76);target.style.left=Math.floor(Math.random()*maxX)+'px';target.style.top=Math.floor(Math.random()*maxY)+'px';target.style.display='block';shownAt=performance.now();$('message').textContent='ORA!';},700+Math.random()*1800);}
+function hit(){if(state==='ready'){const ms=Math.round(performance.now()-shownAt);times.push(ms);round++;score+=Math.max(10,Math.round(1000-ms/3));state='hit';target.style.display='none';render();$('message').textContent='Preso in '+ms+' ms. '+(round<10?'Prossimo round…':'');setTimeout(next,650);}else if(state==='waiting'){clearTimeout(timer);state='early';$('message').textContent='Troppo presto! Penalità: -100 punti.';score=Math.max(0,score-100);render();setTimeout(()=>{if(state==='early')next();},800);}}
+target.addEventListener('click',hit);
+arena.addEventListener('click',e=>{if(e.target===arena&&state==='waiting')hit();});
+$('start').addEventListener('click',()=>{clearTimeout(timer);round=0;score=0;times=[];state='idle';render();$('start').textContent='Partita in corso…';$('start').disabled=true;next();const poll=setInterval(()=>{if(state==='done'){clearInterval(poll);$('start').disabled=false;}},100);});
+document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&state==='ready'){e.preventDefault();hit();}});
+render();
+})();
+</script></body></html>
