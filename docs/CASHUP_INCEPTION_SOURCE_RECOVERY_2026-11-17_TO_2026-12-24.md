@@ -119,3 +119,87 @@ Queste lacune non autorizzano a inventare voci mancanti o a dichiarare il recupe
 
 ## 10. Regola per i prossimi aggiornamenti
 Ogni elemento recuperato deve riportare: data o intervallo, fonte precisa, contenuto, autore/stato (decisione del fondatore, proposta, ricerca, generazione), eventuale decisione successiva, stato di implementazione e prova. Non limitare mai la ricostruzione ai giochi: l'oggetto è l'intero ecosistema CASHUP dall'origine.
+
+
+---
+
+## 11. Reperimento successivo delle fonti primarie mancanti — 24 dicembre 2026
+
+La ricerca successiva ha individuato nel repository le fonti che il §9 indicava come da recuperare. Questa sezione corregge lo stato di avanzamento: i documenti esistono e sono stati aperti/analizzati in questa tranche; il loro contenuto originale resta conservato nei file sorgente, senza sostituirlo con una sintesi.
+
+### 11.1 Roadmap originale 23 novembre
+Fonte primaria: `docs/SECTOR_DELIVERY_ROADMAP.md` (SHA `bd47bb3e18ae1160cc079b6447e7667eb332ee11`).
+- Versione 1.0, 23/11/2026; 173 righe fisiche (172 sostanziali).
+- Nove fasi: 0 fondazioni; 1 primo motore commerciale; 2 venditori/community/contenuti; 3 live commerce/media/aste; 4 arcade/intrattenimento; 5 verticali specializzate; 6 altri verticali; 7 AI/automazione; 8 crescita internazionale/distribuzione.
+- Include gate operativi, registro sintetico per settore, dipendenze e regole di costo/approvazione.
+- È una roadmap di consegna, non prova di implementazione o di disponibilità commerciale.
+
+### 11.2 Cataloghi 56 + 44, CONNECT e MEDIA
+Fonte primaria: `docs/ADDENDUM_CATALOGHI_56_44_ROADMAP_CONNECT_MEDIA_2026-12-15.md` (SHA `8100f4a7bf00ff4006a745b99d6d4c41015c1eb6`).
+- 56 opportunità globali numerate e 44 nuovi prodotti/servizi 2027 numerati, ciascuno con nome e descrizione; sono cataloghi distinti e non 100 prodotti implementati.
+- La fonte riporta le priorità iniziali e i modelli SaaS, licenze, commissioni, setup/formazione, API e white-label da validare.
+- La fonte include la specifica CONNECT (identità pubblica, amici, inviti, gruppi, chat, presenza, matchmaking, lobby, voce subordinata a costi e moderazione, tornei e anti-cheat).
+- La fonte include i prodotti MUSIC ID, Music Rights Desk, Audio Notes, Audio Studio, Video Studio, Image Studio, Office/Document Studio e Media/Publishing, con diritti, cataloghi e licenze come prerequisiti.
+- Conservare il file integrale come fonte canonica dei due cataloghi; non riscriverne le 100 voci in un elenco abbreviato.
+
+### 11.3 Mappa 360° delle opportunità
+Fonte: `docs/CASHUP-360-OPPORTUNITY-MAP.md` (SHA `b261cafad73bee130ea8077d785277a69cd3e709`).
+- Quattordici famiglie: AI/agenti/automazione; Create immagini/video/audio/design; Office/documenti/conoscenza; Business OS; Commerce/marketplace/scambi; Learn/lavoro/competenze; Life/casa/servizi; Mobility/Motor/Travel; Health/Accessibility; Games/Social/Entertainment; Trust/Security/Privacy; Data/Maps/Intelligence; Developer Platform; Media/Publishing.
+- Include idee differenzianti da investigare, modelli di ricavo, canali di vendita/distribuzione, motore continuo di ricerca, priorità, protezione IP e piano di lavoro.
+- Stato dichiarato dalla fonte: portafoglio di ipotesi e backlog di ricerca, non prova di novità assoluta o prodotti già disponibili.
+
+### 11.4 Specifica maestra dell'intero ecosistema
+Fonte: `docs/CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md` (SHA `7766ee1a51b5414b1255452f89cccc667fd7dd9c`; circa 83 KB).
+- È il documento di specifica più ampio reperito: 25 sezioni/verticali principali, funzioni STEPS, giochi, modello economico, strategia internazionale, IP, piattaforme, BRAIN, privacy, stato verificabile e criteri di completamento.
+- Appendice tecnica: registro effettivo di 84 moduli, matrice economica di 33 divisioni, catalogo Machines & Mobility di 326 concept, ripartizione per 16 famiglie e criteri IP/release.
+- Il file è una specifica di consolidamento: non dichiarare operative le divisioni solo perché presenti nella specifica.
+
+### 11.5 Audit del portafoglio opportunità
+Fonte: `docs/CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md` (SHA `05aaa0070410ad85c20a6692fa114f8fda119edf`).
+- Analizza dieci shard della matrice di 5.000 opportunità, con 100 settori e dieci modelli ripetuti; registra un portfolio commerciale prioritario di 30 prodotti e cataloghi complementari indicati come 1.230 idee.
+- Verifica la struttura e i conteggi documentali, non la domanda reale, i ricavi, la qualità commerciale o l'implementazione.
+- Elenca i JSON sorgente in `ecosystem/`; tali shard vanno preservati e normalizzati senza cancellare identificativi.
+
+### 11.6 Ricostruzione storica dettagliata e registri centrali
+Fonti da mantenere collegate:
+- `docs/RICOSTRUZIONE_STORICA_DETTAGLIATA_CASHUP_2026-12-15.md` (35.944 caratteri; SHA `79f3bd37a9c772708dcf5db21135d3f52723251f`): ricostruzione estesa con cronologia, decisioni, cataloghi, CONNECT, giochi, opportunità e addenda successivi.
+- `docs/CASHUP_MASTER_REGISTRY_INDEX_2026-12-15.md` (SHA `0643d2ed127b9f0c368b2ba116898d1444c022d9`): indice dei registri e delle fonti.
+- `docs/REGISTRO_STORICO_DECISIONI_CASHUP_2026-12-15.md` (SHA `e6615932f82e23a20892275ef21392e04011061e`): registro decisioni.
+- `docs/REGISTRO_LACUNE_E_RICONCILIAZIONE_CASHUP_2026-12-15.md` (SHA `9a15a1baacf607e94164d883b65508c19e424e1a`): lacune e riconciliazione.
+- `docs/ARCHIVIO_MAESTRO_CASHUP_2026-12-15.md` (SHA `4667e9d3a7c21703c85ac1564e16dfbe7d8447bf`): archivio maestro precedente.
+- `docs/CASHUP_MASTER_ARCHIVE_RECOVERY_2026-12-24.md` (SHA `b31292d5957265b13e9c301e0d9e293b36e3f45e`): registro incrementale 23–24 dicembre.
+- `docs/CASHUP_MASTER_RECOVERY_INCEPTION_TO_2026-12-24.md` (SHA `61592d43799a500ac021ce866066913eeae96f4b`): master recovery cronologico e inventario completo delle divisioni, con limiti dichiarati.
+
+### 11.7 Registri economici, partner e opportunità da riconciliare
+La directory `docs/` contiene inoltre fonti distinte da non appiattire in un singolo numero:
+- `CASHUP_REVENUE_ENGINE_PORTFOLIO_2026-12-11.md`, `CASHUP_REVENUE_INTEGRATION_ARCHITECTURE.md`, `CASHUP_REVENUE_OPPORTUNITIES_AND_PARTNER_PIPELINE_2026-12-20.md`, `CASHUP_ZERO_UPFRONT_REVENUE_PLAN_2026-12-09.md`;
+- `CASHUP-500-AD-AFFILIATE-EXPANSION-2026-12-21.md`, `CASHUP-500-AD-AFFILIATE-DETAILED-OPERATIONS-2026-12-21.md`, `CASHUP-ADVERTISING-AFFILIATE-EXPANSION-2026-12-20.md`, `CASHUP-INTERNATIONAL-ADVERTISING-AFFILIATE-EXPANSION-2026-12-21.md`;
+- `CASHUP-WORLDWIDE-PARTNER-EXPANSION_2026-12-11.md`, `CASHUP-INTERNATIONAL-SPONSORSHIP-COMMERCIAL-DOSSIER-2026-12-22.md`, `CASHUP-PARTNER-ACQUISITION-EXECUTION-PACK-2026-12-22.md`, `ADDENDUM_PARTNERSHIP_EMAIL_CI_AUDIT_2026-12-15.md`;
+- `CASHUP-5000-PROFIT-FOCUSED-GLOBAL-OPPORTUNITIES-2026-12-21.md`, `CASHUP-NEW-MONETIZATION-120-OPPORTUNITIES-2026-12-21.md`, `CASHUP-NEW-OPPORTUNITIES-AND-PRODUCT-BACKLOG-2027.md`, `CASHUP-GLOBAL-OPPORTUNITIES-AND-NEW-MARKETS.md`, `CASHUP-ECOSYSTEM-OPPORTUNITY-EXPANSION-2026-12-21.md`.
+Questi file sono registri e ricerche, non prova di partnership concluse o incassi.
+
+### 11.8 Prodotti autonomi e specifiche aggiunte il 24 dicembre
+Fonti da integrare nel portfolio, senza confonderle con divisioni già live:
+- `CASHUP_AUTOCARE_AI_PRODUCT_SPEC_2026-12-24.md`;
+- `LOCALPOST_AI_PRODUCT_SPEC_2026-12-24.md`;
+- `REPUTAAI_HOSPITALITY_PRODUCT_SPEC_2026-12-24.md`;
+- `CASHUP-FRAGRANCE-AND-GLOBAL-PAYMENTS-ECOSYSTEM.md`;
+- `CASHUP-EVERYDAY-ESSENTIAL-PRODUCTS.md`;
+- `CASHUP-MACHINES-MOBILITY-WORLD.md`;
+- `CASHUP_MARKETPLACE_SELLER_AUCTION_SPEC.md`.
+AutoCare AI è stato approvato come prodotto CASHUP AUTO & MOBILITY; la sua specifica e i test vanno distinti da backup cloud, multi-tenant, OBD, dati OEM e AI reale non verificati.
+
+### 11.9 Altri addenda tecnici, economici e di governance
+- `CASHUP_FULL_ECOSYSTEM_COMPLETION_PROGRAM_2026-12-24.md`;
+- `CASHUP_CUMULATIVE_ECOSYSTEM_AUDIT_2026-12-24.md`;
+- `CASHUP_OPPORTUNITY_TO_MODULE_CROSSWALK_2026-12-24.md`;
+- `CASHUP_PROGRESS_ADDENDUM_2026-12-24.md`;
+- `CASHUP_RECOVERY_2026-12-23_24_MASTER_ADDENDUM.md`;
+- `CASHUP_RECOVERY_LEDGER_2026-12-23_24.md`;
+- `CASHUP_HISTORICAL_PR_RECONCILIATION_2026-12-24.md`;
+- `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md`;
+- `CASHUP-EXECUTION-STATUS-2026-12-24.md`;
+- `DEVELOPMENT_REGISTER.md`.
+
+### 11.10 Stato del recupero dopo questa tranche
+Le fonti sopra sono state individuate e i documenti principali aperti per intestazioni, contenuti e limiti. Il recupero non è ancora una trascrizione integrale di ogni messaggio di chat: questa distinzione resta obbligatoria. Il passo successivo è riconciliare le singole decisioni e i cataloghi JSON con ID, data, fonte, stato, versione e decisione successiva, poi verificare che nessuna voce sia stata persa. Non sommare cataloghi sovrapposti; non cancellare alias; non dichiarare live ciò che è soltanto specificato o pianificato.
