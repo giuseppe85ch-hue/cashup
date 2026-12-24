@@ -265,3 +265,12 @@ Il recupero documentale è completo solo quando tutte le fonti accessibili sono 
 - Head successivo dopo il salvataggio del registro: `ea892e84df100314b06fd25dedb2916c682da7fa`. Le nuove run CI su questo head erano pending/queued al momento dell'ultima lettura; occorre attendere gli esiti sul commit esatto.
 - Nessun merge, deploy, migrazione live, spesa, provider, pagamento, contatto commerciale o contratto eseguito.
 - Questo addendum migliora la persistenza e l'indicizzazione; non certifica il recupero totale di ogni chat/file né il completamento tecnico/commerciale.
+
+
+## Addendum successivo — correzione inventario mini-giochi e nuova CI (24/12/2026)
+
+- Corretto `games/mini-games/catalog.json`: 20.000 concept indicizzati; 0 mini-giochi release-ready; 4 prototipi giocabili separati. La distinzione corrisponde a `games/catalog-policy.json` e `games/mini-games/README.md`.
+- Il controllo product-workspaces sul commit `ca21cf5285dd0fab5b02ea0c1ab0e04159a59244` è SUCCESS; dependency security sullo stesso commit è SUCCESS. La run cross-platform su quel commit ha fallito al test della discovery taxonomy; il dettaglio del controllo ha permesso di individuare che il catalog JSON non riportava il conteggio dei 4 prototipi separatamente. La correzione è stata salvata nel commit `c352f46a7454780c80cdc2836bed7be8b23b0e1c`.
+- Sul commit di codice `c352f46a7454780c80cdc2836bed7be8b23b0e1c` sono state avviate nuove run: cross-platform `51651340341`, dependency security `51651340329`, native app `51651340437`; tutte risultavano queued al momento della lettura. Non attribuire loro un esito.
+- Il product workspace checks era SUCCESS sul precedente commit documentale `9b1481ec8616ef810a2d4240c8a01dc4a56e60a2`; non equivale al test del commit c352f46.
+- Ultima verifica branch dopo la correzione: PR #32 open, draft, non merged. Nessun deploy o modifica live.
