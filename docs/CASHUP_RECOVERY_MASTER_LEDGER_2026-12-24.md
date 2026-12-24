@@ -333,3 +333,7 @@ Corretto il conteggio riportato nell'addendum precedente: la traceability JSON c
 
 ## Addendum inventario repository file-by-file (24/12/2026)
 Creato `docs/CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md` dal Git tree ricorsivo non troncato: 604 file/Blob, 40 directory. Il documento elenca ogni path, estensione, dimensione e blob SHA e fornisce conteggi per area. È solo metadata inventory; la lettura semantica dei contenuti di tutti i file resta una tranche separata.
+
+
+## Rettifica issue #33 — coerenza target giochi (24/12/2026)
+Confrontati i file giochi attivi: `games/catalog-policy.json` e `games/catalog-index.json` già riportano oltre 25.000.000 giochi principali completi, nessun gate numerico principale al lancio e 20.000 mini-giochi separati. Rilevata e corretta la residua affermazione obsoleta di 6.500.000 mini-giochi in `games/PLAYABLE_GAMES.md` e nel messaggio di errore di `scripts/validate-game-catalog-policy.cjs`. Stato prototipi: 16 arcade, 4 mini-game; zero release-verified. Issue #33 aggiornata con commento di provenienza (ID 8044293905), resta aperta fino a CI e controllo incrociato finale.
