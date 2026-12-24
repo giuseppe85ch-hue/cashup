@@ -15,6 +15,7 @@ create or replace function auth.uid() returns uuid
 language sql stable
 as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth to anon,authenticated,service_role;
+grant usage on schema public to authenticated;
 grant execute on function auth.uid() to anon,authenticated,service_role;
 
 insert into auth.users(id) values
@@ -60,8 +61,13 @@ begin
     'public.cashup_save_game_progress(uuid,text,bigint,bigint,bigint)','EXECUTE') then
     raise exception 'anon can execute game progress RPC';
   end if;
-  if has_function_privilege('public',
-    'public.cashup_save_game_progress(uuid,text,bigint,bigint,bigint)','EXECUTE') then
+  if exists (
+    select 1
+    from pg_proc p,
+         aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) acl
+    where p.oid='public.cashup_save_game_progress(uuid,text,bigint,bigint,bigint)'::regprocedure
+      and acl.grantee=0 and acl.privilege_type='EXECUTE'
+  ) then
     raise exception 'PUBLIC can execute game progress RPC';
   end if;
   if (select prosecdef from pg_proc where oid='public.cashup_save_game_progress(uuid,text,bigint,bigint,bigint)'::regprocedure) then
