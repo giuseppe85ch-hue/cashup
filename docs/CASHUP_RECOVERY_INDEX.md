@@ -84,3 +84,5 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider-neutral, nessun SDK/adapter/credenziale/network call; `financial-core-contract.json` design-contract-not-live e provider not selected/not connected. Migrations financial core/commerce 20–21/12 e seller settlement review restano branch-only, non live. La funzione settlement review richiede finance_operator, transizioni allowlisted e restituisce money_transferred=false. Dashboard revenue legge localStorage/manual entries, non prove bancarie. Nessun checkout, payment, refund, payout, provider o migrazione live. Dettagli in `CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md`.
 
 - `CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md`: confronto tra specifica AutoCare approvata e prototipo reale; funzioni presenti, lacune AI/OBD/cloud/marketplace/fleet e roadmap.
+
+- `CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md`: audit Auctions, Seller Catalog e Orders/Returns; preserva le aste e separa desk locali da marketplace live.
