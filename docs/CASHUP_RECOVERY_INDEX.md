@@ -76,3 +76,5 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 - Il documento `CASHUP-LAUNCH-COMPLETENESS-REQUIREMENTS-2026-12-21.md` conserva i requisiti storici del 21 dicembre ma include un addendum che dichiara superati i target 20M/6,5M; la fonte corrente è `CASHUP-GAMES-DECISIONS-2026-12-24.md`.
 - Il deep audit documenta anche il test fisico Steps fallito (+90%), i gate account deletion/Supabase live, la discordanza di 8 stati modulo e i due commit main relativi a Reflex Arena.
 - Il changelog append-only contiene le rettifiche 013–017 e conserva i precedenti snapshot come storia, non come stato corrente.
+
+- `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md`: audit del modulo Kotlin, foreground service, permessi, bridge, logica delta, diagnostica e blocchi di accuratezza/antifrode Steps.
