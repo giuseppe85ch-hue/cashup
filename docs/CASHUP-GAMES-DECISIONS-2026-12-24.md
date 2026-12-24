@@ -10,7 +10,7 @@ Ambito: requisiti di catalogo, lancio, mini-giochi, tassonomia, proprietà intel
 
 ## 2. Cronologia e risoluzione dei conflitti
 Le precedenti quantità (100, 200, 600, 1.000 giochi al lancio; cataloghi da 2M, 10M, 60M e altre cifre) restano nella cronologia storica e non sovrascrivono questa decisione.
-Il 24 dicembre 2026 l'utente ha esplicitamente aggiornato il catalogo principale a **25.000.000**, senza tetto, sostituendo il precedente obiettivo di 2.000.000. La specifica più recente associata fissa 20.000.000 di giochi principali completi al lancio e 6.500.000 mini-giochi completi al lancio, separati. Le vecchie indicazioni di 2.000.000 schede e 1.000 giochi al lancio presenti in documenti precedenti sono obsolete.
+Il 24 dicembre 2026 l'utente ha esplicitamente aggiornato il catalogo principale a **25.000.000**, sostituendo il precedente obiettivo di 2.000.000. La specifica più recente associata fissa 20.000.000 di giochi principali completi al lancio. L'utente richiede tutti i mini-giochi completi al lancio; il numero 6.500.000 resta un target numerico provvisorio documentato in precedenti ricostruzioni dell'assistente, senza conferma primaria diretta recuperata. Le vecchie indicazioni di 2.000.000 schede e 1.000 giochi al lancio presenti in documenti precedenti sono obsolete.
 Nessuna quantità proposta o generata dall'assistente prevale su una decisione esplicita più recente dell'utente.
 
 ## 3. Stato effettivo rilevato nel repository
