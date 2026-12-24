@@ -94,7 +94,7 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
-      - name: Check 25M main-game portfolio, 20M launch gate and 6.5M separate mini-game target
+      - name: Validate more than 25M distinct main games, no numeric launch gate, and 20K separate mini-games
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
