@@ -253,3 +253,15 @@ Il recupero documentale è completo solo quando tutte le fonti accessibili sono 
 ## 14. Registro aggiornamenti
 - 24/12/2026: nuova fotografia branch 628 oggetti/588 file; 84 moduli e 33 divisioni da matrice economica; discrepanza mappa monetizzazione 26; status CI e failure del gate giochi registrati; semantica policy giochi corretta senza inventare decisioni non confermate.
 - Ogni nuovo aggiornamento deve aggiungere data, commit SHA, file modificati, test e stato; non sovrascrivere le fotografie precedenti.
+
+
+## Addendum corrente — 24 dicembre 2026 (recupero persistente)
+
+- Creato `docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md` come registro maestro persistente, con elenco completo degli 84 moduli, delle 33 divisioni economiche, dei vincoli, dei cataloghi, dei sistemi e delle lacune.
+- Creato `docs/CASHUP_RECOVERY_INDEX.md` come punto d'ingresso unico ai registri canonici.
+- Snapshot branch prima di questi file: 628 oggetti, 588 file, 40 directory, non troncato. Snapshot main: 78 oggetti. PR #32 open/draft/not merged.
+- Moduli: 84 (1 active, 10 beta, 73 planned). Matrice economica: 33 divisioni. Traceability: 84 mapping. La mappa monetizzazione separata ha 26 voci: discrepancy aperta, da riconciliare senza perdere record.
+- Giochi: corretta la semantica dei contatori e del ceiling non confermato. I quattro mini-game prototypes non vengono più confusi con giochi mini release-ready. Sul commit `ca21cf5285dd0fab5b02ea0c1ab0e04159a59244`, product workspace checks e dependency security sono SUCCESS; cross-platform e native ancora in corso al controllo.
+- Head successivo dopo il salvataggio del registro: `ea892e84df100314b06fd25dedb2916c682da7fa`. Le nuove run CI su questo head erano pending/queued al momento dell'ultima lettura; occorre attendere gli esiti sul commit esatto.
+- Nessun merge, deploy, migrazione live, spesa, provider, pagamento, contatto commerciale o contratto eseguito.
+- Questo addendum migliora la persistenza e l'indicizzazione; non certifica il recupero totale di ogni chat/file né il completamento tecnico/commerciale.
