@@ -318,3 +318,7 @@ Progetto `fzcricigqqpzcujrenkf` ACTIVE_HEALTHY, PostgreSQL 17.12. Read-only audi
 
 ## Addendum inventario Library e APK (24/12/2026)
 Inventario paginato completato per i 102 file della Library. 15 ZIP = 9 contenuti unici, 6 duplicati binari; 7 HTML con una coppia identica; 4 APK debug con 3 contenuti unici (app-debug e cashup-steps-debug identici); 32 PNG, 36 JPEG, 2 PDF, 2 XLSX, 3 TXT, 1 JSON. Nove ZIP unici aperti/analizzati. Il mini-game `tap-rush.html` è demo locale e non release-verified. APK non installati/testati in questa tranche. Dettagli, hash e nomi in `CASHUP_LIBRARY_INVENTORY_2026-12-24.md`.
+
+
+## Rettifica audit divisioni/moduli — 24/12/2026 19:34 UTC
+Corretto il conteggio riportato nell'addendum precedente: la traceability JSON copre **27** divisioni economiche, non 26. Le **6** divisioni senza moduli sono division-05, division-06, division-23, division-25, division-27, division-32. La division-28 ha due mapping. Separatamente, sei divisioni non hanno categoria monetization diretta: division-01, division-02, division-03, division-28, division-30, division-31. I due insiemi sono diversi. Fonte di correzione: `docs/CASHUP_CONTINUATION_AUDIT_2026-12-24_1934.md`.
