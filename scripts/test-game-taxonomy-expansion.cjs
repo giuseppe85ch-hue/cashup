@@ -29,13 +29,14 @@ assert.deepEqual(expansion.categories.map(x => x.category_id), Array.from({lengt
 assert.equal(expansion.totalPlannedCategoryCount, 1000);
 assert.equal(index.targets.mainCatalogTotalCompleteGames, null);
 assert.equal(index.targets.mainCatalogMinimumCompleteGames, 20000000);
-assert.equal(index.targets.mainCatalogHasUpperLimit, false);
+assert.equal(index.targets.mainCatalogHasUpperLimit, null, "do not infer an uncapped target without a primary founder decision");
 assert.equal(index.targets.mainCatalogLaunchReadyGames, 20000000);
 assert.equal(index.targets.miniGamesLaunchReady, 6500000);
 assert.equal(mini.targetCount, 6500000);
 assert.equal(mini.requiredLaunchReadyCount, 6500000);
 assert.equal(mini.currentIndexedConceptCount, 20000);
 assert.equal(mini.currentPlayableCount, 0);
+assert.equal(mini.currentPlayablePrototypeCount, 4, "standalone prototypes must be counted separately from release-ready mini-games");
 assert.equal(mini.count, 20000, "current concept count must not be inflated to target");
 assert.equal(mini.excludedFromMainGamesTarget, true);
 console.log("PASS: 100 family categories; 1,000 discovery records (100 authored, 500 planned, 400 proposed); 25M main-game portfolio target, 20M complete-game launch gate and separate 6.5M complete mini-game target; current playable count remains evidence-based.");
