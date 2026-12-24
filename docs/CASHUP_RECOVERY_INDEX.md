@@ -94,3 +94,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`: aggiornamento job-level CI, stato PR/branch e conteggio 614 file.
 
 - `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`: snapshot finale head 312210, 614 file, PR/CI status.
+
+- Latest CI job-level status: product/security/Expo/web/account deletion/tile undo success; Android release, iOS bundle and financial-ledger cancelled/incomplete; other DB tests pending.
