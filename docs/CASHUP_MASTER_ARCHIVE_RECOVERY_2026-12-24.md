@@ -181,3 +181,18 @@ Appendix G documents the 16 Machines & Mobility families and 326 unimplemented c
 - Live GitHub read in this tranche: PR #32 open, unmerged, base main, head branch `integration/cashup-main-sync-2026-12-24`, head SHA `43c4412287eb1e5a6c59c23df1c92bc70bdebce4`; no merge/deploy/live migration/spend/provider activation was performed.
 
 This remains an append-only recovery checkpoint. It does not declare total historical recovery or technical completion. Remaining tasks are the full game/mini-game JSON audit, complete repository/specification inventory, source-to-test-to-database-to-deployment traceability, remaining conversation/library transcript recovery and final discrepancy closure.
+
+
+## Update 24 December 2026 — Game catalogue and CI target reconciliation (Appendix H)
+
+Appendix H records the recursive branch inventory (587 blobs; 177 docs paths; 136 JSON/CSV/YAML files), the 20,000-concept main catalogue's 19 authoritative shards, the separate 20,000-concept mini-game index across ten shards, 16 arcade prototypes and four standalone mini-game implementations (none certified as production releases). It distinguishes the extra legacy `games/catalog-1000.json` from the 19-file authoritative index and preserves the 100 broad categories / 345 families / 1,000 discovery records (100 existing, 500 planned, 400 proposed).
+
+A live CI audit exposed stale 2M/20K checks against the latest policy (25M complete main-game portfolio, 20M complete launch gate, 6.5M separate complete mini-games). The dependent catalogue index, mini-game manifest, policy tests and workflow labels were aligned to that policy on the integration branch. This does not claim CI success: exact-head runs were still pending/in progress when recorded. Earlier exact-head runs failed at the catalogue validation step and stale target gate; the run IDs and URLs are recorded in Appendix H.
+
+- Dossier commit: `e6749d2dc047dc8735e51178d518786528c87819`
+- Dossier content blob SHA: `35bd403514af746f6c036a4291789be063930948`
+- Verified dossier size after append: 136,026 characters.
+- Latest observed pre-index-update branch head: `207014b9eedca82644925571601ac1458a72d52a`; subsequent dossier/index writes advance it again.
+- No merge to main, production deployment, live migration, spend or partner/provider activation.
+
+Historical source registers from 15 Dec still explicitly list unclosed recovery gaps. Appendix H preserves those requirements and does not declare total recovery complete.
