@@ -11,12 +11,18 @@
   const boardEl = $("merge-board");
   let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null, undoState = null;
   const bestKey = "cashup_game_best_merge-2048", playsKey = "cashup_game_plays_merge-2048", stateKey = "cashup_game_state_merge-2048";
+  function readStored(key, fallback = null) {
+    try { return localStorage.getItem(key); } catch (_) { return fallback; }
+  }
+  function writeStored(key, value) {
+    try { localStorage.setItem(key, String(value)); return true; } catch (_) { return false; }
+  }
   function saveState() {
-    try { localStorage.setItem(stateKey, JSON.stringify({board,score,ended,recorded,undoState})); } catch (_) { /* storage may be unavailable */ }
+    writeStored(stateKey, JSON.stringify({board,score,ended,recorded,undoState}));
   }
   function restoreState() {
     try {
-      const saved = JSON.parse(localStorage.getItem(stateKey) || "null");
+      const saved = JSON.parse(readStored(stateKey) || "null");
       if (!saved || !Array.isArray(saved.board) || saved.board.length !== 16 ||
           !saved.board.every(v => Number.isInteger(v) && (v === 0 || (v >= 2 && (v & (v - 1)) === 0))) ||
           !Number.isSafeInteger(saved.score) || saved.score < 0 ||
@@ -29,7 +35,7 @@
       return true;
     } catch (_) { return false; }
   }
-  const best = () => Number(localStorage.getItem(bestKey) || 0);
+  const best = () => Number(readStored(bestKey, "0") || 0);
   function spawn() {
     const empty = board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
     if (!empty.length) return;
@@ -40,11 +46,11 @@
     if (recorded) return;
     recorded = true;
     const nextBest = Math.max(best(), score);
-    const plays = Number(localStorage.getItem(playsKey) || 0) + 1;
-    const count = Number(localStorage.getItem("cashup_games_played") || 0) + 1;
-    localStorage.setItem(bestKey, String(nextBest));
-    localStorage.setItem(playsKey, String(plays));
-    localStorage.setItem("cashup_games_played", String(count));
+    const plays = Number(readStored(playsKey, "0") || 0) + 1;
+    const count = Number(readStored("cashup_games_played", "0") || 0) + 1;
+    writeStored(bestKey, nextBest);
+    writeStored(playsKey, plays);
+    writeStored("cashup_games_played", count);
     window.dispatchEvent(new CustomEvent("cashup:game-played", {detail:{key:"merge-2048",score,best:nextBest,plays,count}}));
   }
   function render() {
