@@ -1674,3 +1674,107 @@ Registro: target documentato 25M giochi catalogo principale, almeno 20M completi
 Opportunità: 120 idee in 12 verticali (commerce media, servizi locali, travel/mobilità, casa/energia, SaaS B2B, formazione, amministrazione, creator/editoria, gaming, food/beauty, industria/logistica, riparazione/riuso). Candidati da verificare: Teleport Affiliate, Keeper/Norton/AdGuard via Admitad, Eviqo, Adscend, RevU, Offerwall.GG, Unity Tapjoy, Google Ad Manager Offerwall. Non sono partnership attive. Condizioni e paesi da verificare prima di qualsiasi uso.
 
 Catalogo distinto 5.000 ipotesi in 100 settori, 50 ciascuno, dieci shard in ecosystem/profit-opportunities/ e indice ecosystem/profit-focused-global-opportunities-2026-12-21.json. Priorità SaaS ricorrente, licensing IP, commissioni marketplace, lead con consenso, sponsored visibility, analytics/formazione. Per ogni idea buyer, pattern, monetizzazione, punteggio qualitativo, cluster geografico e metodo di validazione. Non sommare automaticamente con altri cataloghi. Gate: 10 buyer, 5 alternative, disponibilità a pagare, canale acquisizione, margine/CAC/supporto/churn, privacy e norme locali. Test npm run test:profit-focused-opportunities verifica integrità, non domanda o redditività. Fonti master e blueprint sono storiche; non sovrascrivono decisioni più recenti. Nessun contatto, spesa o deploy da questa appendice.
+
+
+## Appendice V — Audit integrale dei 5.000 record opportunità
+
+Letti e analizzati tutti i dieci shard dell'indice, non solo il riepilogo. Conteggi strutturali (non validazione commerciale):
+
+```json
+{
+  "records": 5000,
+  "uniqueIds": 5000,
+  "categories": 100,
+  "uniqueTitles": 5000,
+  "models": {
+    "subscription": 3000,
+    "lead-fee": 500,
+    "commission": 500,
+    "premium": 500,
+    "licensing": 500
+  },
+  "monetization": {
+    "b2b-saas": 1000,
+    "automation": 500,
+    "monitoring": 500,
+    "comparison": 500,
+    "marketplace": 500,
+    "workflow": 500,
+    "analytics": 500,
+    "training": 500,
+    "licensing": 500
+  },
+  "fields": [
+    "id",
+    "category",
+    "title",
+    "customer",
+    "proposedProduct",
+    "monetization",
+    "revenueModel",
+    "revenuePotentialScore",
+    "priority",
+    "geography",
+    "validation",
+    "status",
+    "readiness",
+    "humanApprovalRequired",
+    "legalAndDataReviewRequired",
+    "noGuaranteedRevenue"
+  ],
+  "shards": [
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-01.json",
+      "sha": "b1679cd20a2ab48e4267ee2fcf334ddca1759696",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-02.json",
+      "sha": "df1df56233750a4a6dbb6e83e4c7abb36a7a7cfd",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-03.json",
+      "sha": "66445e0ec5f0c66c42582cbc1a481a889648a50c",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-04.json",
+      "sha": "55025b56b7e9d9f3f353fd0cf475c57b5914ca63",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-05.json",
+      "sha": "bd0785e1b1afc80d811f2a9c2fffb70b59811644",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-06.json",
+      "sha": "aa6802706361c17884e300a2891d5c00f28d98a2",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-07.json",
+      "sha": "ffe8c2b57b3c9da6d1c51371e89d84f3dc9bcb15",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-08.json",
+      "sha": "bbb0321300c590b44b050e6eb91a6c0956e2d3f7",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-09.json",
+      "sha": "7184a7e03fdaa2690c45d418122c7db24f46019d",
+      "records": 500
+    },
+    {
+      "path": "ecosystem/profit-opportunities/sector-opportunities-10.json",
+      "sha": "a45368bfe5f921b04834bb161f1b84e885d65fd9",
+      "records": 500
+    }
+  ]
+}
+```
+
+Il catalogo è un backlog di ipotesi, non un portafoglio di prodotti già implementati o di ricavi. Le categorie e i titoli unici non dimostrano unicità semantica. Per ogni opportunità restano da verificare domanda, concorrenza, costi, compliance e collegamento ai moduli; nessuna attivazione o spesa autorizzata. I blob SHA identificano le fonti effettivamente lette.
