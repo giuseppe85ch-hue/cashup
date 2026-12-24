@@ -228,3 +228,15 @@ For every new decision: capture date/time, exact user wording/source, decision o
 For every module: map requirement → specification → implementation paths → automated tests → manual/device/provider QA → branch/commit → production state → evidence. Keep unimplemented modules visible and continue working without dropping them.
 For every catalogue: count distinct complete products only after individual quality gates; report concepts, prototypes, production-ready and live separately.
 For every release: state precisely what was built, signed, installed, tested and published. Never imply success from an in-progress job or a simulator-only build.
+
+
+## 12. Fonti primarie recuperate e collegate — tranche successiva del 24 dicembre
+L'indice di recupero è stato ampliato dopo aver individuato e aperto le fonti che mancavano al primo passaggio:
+- `docs/CASHUP_INCEPTION_SOURCE_RECOVERY_2026-11-17_TO_2026-12-24.md`: recupero delle fonti di origine, cataloghi, roadmap e registri, con cronologia e stato delle lacune.
+- `docs/CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md`: specifica maestra dell'ecosistema (circa 83 KB), 25 sezioni/verticali principali, appendice con 84 moduli, 33 divisioni economiche e catalogo Machines & Mobility di 326 concept.
+- `docs/ADDENDUM_CATALOGHI_56_44_ROADMAP_CONNECT_MEDIA_2026-12-15.md`: cataloghi integrali 56 + 44, roadmap 172 righe sostanziali, CONNECT e MEDIA/MUSIC/Studio.
+- `docs/SECTOR_DELIVERY_ROADMAP.md`: roadmap originale del 23 novembre, 173 righe fisiche/172 sostanziali, fasi 0–8.
+- `docs/CASHUP-360-OPPORTUNITY-MAP.md`: mappa 360° con famiglie AI, Create, Office, Business OS, Commerce, Learn, Life, Mobility, Health/accessibilità, Games/Social, Trust, Data, Developer Platform e Media.
+- `docs/CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md`: audit documentale dei cataloghi da 5.000 opportunità, 30 priorità e cataloghi complementari; non prova ricavi o domanda.
+- `docs/RICOSTRUZIONE_STORICA_DETTAGLIATA_CASHUP_2026-12-15.md`, `docs/CASHUP_MASTER_REGISTRY_INDEX_2026-12-15.md`, `docs/REGISTRO_STORICO_DECISIONI_CASHUP_2026-12-15.md`, `docs/REGISTRO_LACUNE_E_RICONCILIAZIONE_CASHUP_2026-12-15.md`.
+I file originali restano autoritativi per il loro contenuto completo; questo master recovery li indicizza e non li sostituisce. La ricostruzione resta non verbatim rispetto a messaggi di chat non disponibili.
