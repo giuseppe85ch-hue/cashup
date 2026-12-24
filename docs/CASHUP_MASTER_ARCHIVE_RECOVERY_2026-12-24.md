@@ -210,3 +210,23 @@ A read-only Supabase refresh confirms ACTIVE_HEALTHY, 20 public application tabl
 - Read-only Supabase inspection only: no DDL, migration, RLS/Auth changes, Edge Function deployment, secret read, account deletion, data mutation, provider activation or spend.
 
 Appendix I also records remaining image visual classification, HTML snapshot comparison, APK signing/source correspondence, MFA factor-state verification and deployed ad-reward mismatch review. This is another recovery checkpoint, not a declaration that all historical or technical work is complete.
+
+
+## Update 24 December 2026 — Conversation decisions and verified Android preview release (Appendix J)
+
+Appendix J adds recovered dated conversation evidence:
+- 17 Nov zero-cost constraint and first web prototype/repository history;
+- 20 Nov 26-product Web/Android/iOS roadmap and detailed MOTOR/offshore/sailing game scope;
+- 22 Nov approved CLUB, PRICE, MISSIONS, SOCIAL, AI ASSISTANT, VIP and BRAIN, premium brand direction, plus separately classified Shazam-like music search request;
+- 23 Nov approval for 20 genuinely functioning launch games;
+- 14 Dec daily-use product and CASHUP-owned IP expansion;
+- 20 Dec historical 2M/20K game-count snapshot, explicitly superseded by later 25M/20M/6.5M policy;
+- 23 Dec prohibition on asking the user to install incomplete/test APKs.
+It also records the 23 Dec CI success on commit `ff7cf8ec5ef2b6d605b0b3c9a87466fef7ef1b7d`: native validation and cross-platform runs succeeded; the Android release job built and emulator-installed/launched the preview APK. Artifact `cashup-android-release` contained a 60,159,908-byte APK with verified SHA-256 `09462c9e0146a11abebedf603e2a51f203d5a0126713b42a0da2829c2c918d78`. It targets the PR preview, not production, and is not the final physical-device/iOS/store release.
+Current PR states rechecked: #32 open/draft/unmerged/mergeable (538 files, +323,874/-1,605; head `bf5946ec6cbc810351eda6cd798f8b90f714b2dc`); #28 open/draft/unmerged/not mergeable (434 files, +315,345/-1,564; head `88f65e06988d605034080e9d9ef9416afc43528a`).
+
+- Dossier commit: `533ecb3be39ef031ace67feaf048471c6dcc2327`
+- Dossier content blob SHA: `de9aa1d5e2a602503ef7a68e4fa6dd04783665c4`
+- Verified dossier size after append: 159,054 characters.
+
+Appendix J preserves the early no-cost instruction alongside later dated budgets for reconciliation by scope, and keeps approved feature scope separate from implementation/release evidence. No PR was merged and no production deployment or live migration was performed.
