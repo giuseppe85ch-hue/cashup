@@ -75,3 +75,7 @@ Il test statico non equivale a integrazione o rilascio.
 7. Applicare le migrazioni solo a staging autorizzato; verificare RLS, accounting invariants e backup/restore.
 8. Eseguire canary controllato in produzione solo dopo approvazione specifica.
 9. Riconoscere ricavo CASHUP soltanto se previsto da contratto e realmente maturato/incassato. La fee PSP è normalmente un costo del merchant, non ricavo CASHUP.
+
+
+## Fragrance — stato implementativo verificato
+Nel repository il solo percorso trovato con riferimento a fragrance/perfume/profumi è `docs/CASHUP-FRAGRANCE-AND-GLOBAL-PAYMENTS-ECOSYSTEM.md`. Non sono presenti moduli di catalogo prodotti, SKU, feed supplier, storefront, checkout fragrance, inventario, documenti di autenticità o contratti supplier. CASHUP Profumi è quindi una direzione/prodotto approvato e documentato, non un negozio o catalogo già operativo. Nessun fornitore, SKU, stock, commissione, ordine o ricavo verificato; nessun acquisto o accordo autorizzato.
