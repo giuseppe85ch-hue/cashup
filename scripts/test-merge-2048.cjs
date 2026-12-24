@@ -23,4 +23,47 @@ assert.match(ui, /undoState = \{ board: board\.slice\(\), score \}/, "each valid
 assert.match(ui, /if\(ended \|\| !undoState\) return/, "undo must be unavailable without a saved move or after game end");
 assert.match(ui, /board=undoState\.board; score=undoState\.score; undoState=null/, "undo must restore board and score exactly once");
 assert.match(ui, /undoState=null;\s*spawn\(\); spawn\(\)/, "a new game must clear previous undo history");
+
+const vm = require("node:vm");
+class FakeElement {
+  constructor() { this.children=[]; this.listeners={}; this.dataset={}; this.style={}; this.disabled=false; this.textContent=""; this.value=""; }
+  addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+  click() { if (!this.disabled) for (const fn of this.listeners.click || []) fn({target:this}); }
+  append(child) { this.children.push(child); }
+  replaceChildren(...children) { this.children=children; }
+  setAttribute() {}
+  focus() {}
+}
+const ids = ["merge-score","merge-best","merge-board","merge-status","merge-new","merge-undo"];
+const nodes = Object.fromEntries(ids.map(id=>["#"+id,new FakeElement()]));
+const moveButtons = ["up","left","down","right"].map(direction=>{const b=new FakeElement();b.dataset.move=direction;return b;});
+const gameNode = new FakeElement();
+gameNode.querySelector = selector => nodes[selector] || null;
+gameNode.querySelectorAll = selector => selector === "[data-move]" ? moveButtons : [];
+let firstElement = true;
+const root = { append(node) { this.game=node; } };
+const document = {
+  getElementById() { return root; },
+  createElement() { if (firstElement) { firstElement=false; return gameNode; } return new FakeElement(); }
+};
+const stored = new Map();
+const localStorage = { getItem(key) { return stored.has(key) ? stored.get(key) : null; }, setItem(key,value) { stored.set(key,String(value)); } };
+const window = { dispatchEvent() {} };
+vm.runInNewContext(ui, {
+  document, window, localStorage,
+  CustomEvent: class { constructor(type, options) { this.type=type; this.detail=options && options.detail; } },
+  Math: Object.assign({}, Math, { random: () => 0 }), Array, String, Number
+});
+const boardNode = nodes["#merge-board"];
+const values = () => boardNode.children.map(cell=>cell.textContent);
+assert.deepEqual(values().slice(0,2), ["2","2"], "new game must start with two tiles in the deterministic test");
+moveButtons.find(button=>button.dataset.move==="left").click();
+assert.deepEqual(values().slice(0,2), ["4","2"], "valid move must merge tiles and spawn a new tile");
+assert.equal(nodes["#merge-score"].textContent, "4", "merge score must update");
+assert.equal(nodes["#merge-undo"].disabled, false, "undo must become available after a valid move");
+nodes["#merge-undo"].click();
+assert.deepEqual(values().slice(0,2), ["2","2"], "undo must restore the exact previous board");
+assert.equal(nodes["#merge-score"].textContent, "0", "undo must restore the previous score");
+assert.equal(nodes["#merge-undo"].disabled, true, "undo must be one-use and clear after restoration");
+
 console.log("CASHUP tile-merging engine and one-step undo tests passed.");
