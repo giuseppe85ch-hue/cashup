@@ -838,3 +838,17 @@ Snapshot corrente: 647 entries, 607 file, 40 directory, `truncated=false`. Quest
 - `docs/CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md` — 84.674 byte; blob `5d1f9ff5a82e045808ed4a25cf890cb008af30d1` (questo documento, non elencabile nella propria tabella originaria).
 - `docs/CASHUP_REPOSITORY_INVENTORY_2026-12-24.md` — 64.530 byte; blob `602f86018edf3e74c1ec74f9f91b1d49dd48175e`.
 Il conteggio 604 resta valido per il commit dello snapshot; 607 è il conteggio corrente. Aggiornare questo delta dopo ogni nuova tranche che aggiunge file.
+
+
+## Delta aggiornato al tree 24/12/2026 — snapshot 613 file
+Tree: 653 entries, 613 file, 40 directory, non troncato. L'elenco principale del file è lo snapshot da 604 blob sul commit `83fb62ee8ac7d28677754395dbd07dfa44303d24`. I nove path successivi non presenti nella tabella originaria sono:
+- `docs/CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md` — 4089 byte; blob `3fe7ef2b2cf91f5b4370a4d42d37eabbce92788e`.
+- `docs/CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md` — 5864 byte; blob `9b38a53cd4762c2675f8f008b39cf0e8dfaa4714`.
+- `docs/CASHUP_CONTINUATION_AUDIT_2026-12-24_1948.md` — 4109 byte; blob `14a210468f9e5934a45ea019bf1ce6a35859728a`.
+- `docs/CASHUP_LOCALPOST_REPUTAAI_IMPLEMENTATION_AUDIT_2026-12-24.md` — 4101 byte; blob `23944dde27be0123eefa993d6ca791ec66e00f31`.
+- `docs/CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md` — 4766 byte; blob `7b4bdda8dac73c3c47480f0f260bf846405072e6`.
+- `docs/CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md` — 6401 byte; blob `575ddea454c96e491fa7aa79d1b89aaf0c18b0b5`.
+- `docs/CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md` — 85577 byte; blob `48c2512be66a22c68823951d018aabd70dc76047`.
+- `docs/CASHUP_REPOSITORY_INVENTORY_2026-12-24.md` — 64823 byte; blob `66a38d1d404e2c8e85a6bcd59d86cea2fcf34a68`.
+- `docs/CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md` — 5494 byte; blob `91fdcab55cec837cda307576ca2d6aefa10feab6`.
+Il numero corrente 613 è una fotografia successiva; non sostituire i 604 file del commit iniziale senza conservare il riferimento storico.
