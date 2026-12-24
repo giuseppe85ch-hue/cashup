@@ -6103,8 +6103,8 @@
   ],
   "notes": [
     "The main catalogue currently contains 20,000 authored concepts, not 20,000 complete games.",
-    "The main-game catalog target is 25,000,000 individually complete original CASHUP games, with at least 20,000,000 complete, playable, tested and quality-approved games required at launch.",
-    "Mini-games are a separate catalogue with a 20,000 complete-game launch target; they are excluded from the main-game count.",
+    "The main-game catalogue requirement is more than 25,000,000 distinct complete original CASHUP games; the exact final total and upper ceiling are unspecified. No numeric main-catalogue launch count has been recovered from a direct user decision; every title actually included at launch must be complete, playable, tested and approved.",
+    "Mini-games are a separate catalogue with a user-requested target of 20,000 distinct titles, excluded from the main-game count. The section target is not evidence that 20,000 are implemented or release-ready; all titles included in launch scope must be complete and QA-approved.",
     "The broad family taxonomy has 100 categories across 345 game families.",
     "The detailed discovery index has 1,000 records: 100 existing/authored, 500 planned within the approved 600-record plan, and 400 proposals not yet approved or authored.",
     "Concepts, prototypes, complete games and release-ready games must never be counted as interchangeable."
