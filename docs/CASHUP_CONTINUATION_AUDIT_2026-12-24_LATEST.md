@@ -46,3 +46,11 @@ Audit read-only precedente: 20 tabelle applicative tutte RLS, 16 FORCE RLS, 4 no
 - Compare main: 2.212 commit ahead, 2 behind; 300 file diff. I due commit mancanti su branch restano la correzione e la rimozione di Reflex Arena su main.
 - Ultima suite completa avviata sul commit codice `f5e44872685e0a7c2952222443616d68adfef3c3`: dependency security SUCCESS; product workspace SUCCESS; native expo-check SUCCESS ma android-release CANCELLED; cross-platform: 8 job SUCCESS (account deletion SQL, shared commerce security, tile game undo, commerce orders/returns/settlements, financial ledger, game progress owner isolation/RPC, trust report security, web/PWA) e iOS project/JS bundle CANCELLED. Non è un rilascio Android/iOS e non è CI interamente verde.
 - I commit successivi hanno aggiornato documentazione/registro; nessun deploy o merge.
+
+
+## Snapshot head successivo — `312210888624f256128c895488cf54aef8ec18c4`
+- Tree: 654 entries, 614 file, 40 directory, non troncato.
+- PR #32: open, draft, non merged, 565 file changed, mergeable true / unstable.
+- Compare main: 2.218 ahead, 2 behind.
+- CI sul nuovo head: product workspace in progress; dependency security queued; native Expo check in progress. Non è stato osservato un cross-platform run completato sul medesimo head. Run precedente `3f4b3f81...`: product e dependency SUCCESS, cross-platform CANCELLED, native ancora in progress al momento dell'ultimo snapshot.
+- Nessun merge, deploy o intervento live.
