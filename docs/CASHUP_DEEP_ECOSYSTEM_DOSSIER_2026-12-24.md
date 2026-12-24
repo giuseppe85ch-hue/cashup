@@ -1369,3 +1369,44 @@ The APKs include multi-ABI native libraries (arm64-v8a, armeabi-v7a, x86 and x86
 
 ## O.5 Security and release checklist arising from the binaries
 Before a production build, generate a signed non-debug release with `debuggable=false`, backup policy reviewed/disabled or explicitly scoped, cleartext traffic disabled, only justified permissions retained, release signing provenance recorded, embedded endpoint allowlist verified, Health Connect consent and data handling reviewed, and physical-device tests completed. The current audit did not rebuild, sign, install or publish any APK.
+
+
+# APPENDIX P — Complete raw game-catalogue, mini-game, taxonomy and prototype reconciliation (24 December 2026)
+
+## P.1 Main catalogue — raw files versus canonical index
+The canonical `games/catalog-index.json` (SHA `4eef288aeb449be88357a059d320cbb0fac9637d`) lists 19 shard files:
+- `games/catalog.json`: 2,000 records, IDs CU-0001–CU-2000.
+- `games/catalog-2001-3000.json` through `games/catalog-9001-10000.json`: 8 shards × 1,000 records.
+- `games/catalog-10001-11000.json` through `games/catalog-19001-20000.json`: 10 shards × 1,000 records, using CU2 ID series.
+Canonical index total: 20,000 concepts, 20,000 authored concepts, 100 authored categories; zero complete games and 16 playable arcade prototypes. All 19 index paths were fetched and parsed. Every one of the 20,000 records has a unique ID, status `planned`, `playable=false`, and `test_status=not_tested`.
+A further `games/catalog-1000.json` (SHA `bc9d1707d8fe597285450bedf023839631ba78ba`) contains 1,000 more records but is not included in the canonical index's 19-file list. Including it produces 21,000 raw records across all files, all with unique IDs, but 260 duplicate-title groups when compared with the indexed catalogue (for example, Neon Dash, Neon Bounce, Neon Runner and Neon Breaker appear under different IDs/categories). This extra shard must be treated as an unindexed historical/overlap layer, not silently added to the canonical count.
+The 20,000-record index's canonical file ranges are complete in their stated ID scheme; the unindexed extra 1,000 use a separate `CU-01-xxx` scheme. No duplicate IDs were found across the 21,000 raw records.
+
+## P.2 Concept quality and duplication signals
+The full 21,000-record parse found 260 repeated-title groups and 450 repeated-description groups. Many descriptions are reusable generic templates repeated across different titles/categories (e.g. the same one-line genre/level description reused across 100 records). These are validly indexed design concepts but are not evidence of 21,000 individually designed game mechanics, content sets or executable products. The catalogue's own status fields confirm planning only.
+Schema also varies between generations: the unindexed 1,000-record shard uses `concept`, `platforms` and camelCase `testStatus`, and omits `playable`; later shards use `description`, `platform`, `test_status` and `playable=false`. A unified schema validation/normalization pass is needed before treating every file as one consistent production database.
+
+## P.3 Mini-game catalogue — full 10-shard parse
+`games/mini-games/catalog.json` (SHA `73992e81b906147f1d91e10ffd717dfa2b89ddaf`) declares 10 shards, 20,000 indexed concepts, target 6,500,000 release-ready mini-games, exclusion from the main-games target, and `currentPlayableCount=0`.
+All ten files `catalog-01.json` through `catalog-10.json` were fetched and parsed: 2,000 records each, 20,000 total, all status `concept`, all `playable=false`, with no per-record `test_status` and no `category` field. IDs are unique across the 20,000 records; no duplicate normalized titles or descriptions were found. This confirms a concept backlog, not 20,000 built mini-games.
+The separate factory/README describes four standalone playable implementations (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit) but explicitly says they are not certified production releases. This is compatible with a manifest count of zero release-verified playable titles: four local implementations do not pass the release gate automatically.
+
+## P.4 Taxonomy and family model
+- `games/catalog-index.json` includes 1,000 distinct taxonomy records: 100 `existing_category`, 500 `planned_category`, 400 `proposed_category`. The first 100 have 100 concept records allocated each. Planned and proposed categories are not authored/implemented game categories.
+- `games/catalog-expansion-2026-12-21.json` labels the 600-category base-plus-expansion and 400 additional entries as a proposed taxonomy expansion; it does not create games.
+- `games/catalog-350-categories-plan.json` identifies itself as a historical/superseded snapshot of the 600-category plan; retain for chronology, not current category count.
+- `games/families.json` contains 345 family records. A family is a mechanics/modes/input template, not an individual finished game.
+- The strategic policy keeps 25M distinct complete main games as the portfolio target, at least 20M individually implemented, tested and approved at launch, and 6.5M separately complete mini-games. The global catalogue ambition is open-ended above the base target. None of these target values should be confused with the current 20K concept index.
+
+## P.5 Executable prototypes and test boundary
+`games/PLAYABLE_GAMES.md` lists 16 playable arcade prototypes: reflex, memory, math, quiz, words, sequence, guess, rps, tic, colors, path-memory, secret-word, target-sum, higher-lower, number-race and merge-2048. They are browser-side prototypes with local best/play counters; the register says scores are not anti-cheat verified and do not award cash, cashback or redeemable points. Cloud progress uses an authenticated server RPC for selected progress fields, but a client-reported cumulative play count is not an authoritative cross-device sum.
+`games/mini-games/README.md` lists four separate local playable mini-games. Their scores are local; no account/network dependency is required for play. Runtime/device/accessibility/regression checks remain required.
+The game pages/scripts implement local browser gameplay; the catalogue generator creates design configurations and expressly says these variants are not complete playable games. Static tests validate source contracts, not individual game quality, accessibility, device compatibility, multiplayer integrity, anti-cheat, licensing or store readiness.
+
+## P.6 Critical distinctions retained in the master archive
+1. 20,000 canonical main concepts ≠ 20,000 completed games.
+2. 21,000 raw main records including the unindexed shard ≠ 21,000 canonical unique designs; 260 title groups overlap.
+3. 20,000 mini concepts ≠ 20,000 playable mini-games.
+4. 345 families ≠ 345 individual titles.
+5. 1,000 taxonomy records ≠ 1,000 approved categories; only 100 are existing/authored.
+6. 16 arcade prototypes and four mini-game implementations ≠ production releases or the 20M/6.5M launch gates.
