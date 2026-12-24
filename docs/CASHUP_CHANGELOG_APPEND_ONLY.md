@@ -201,3 +201,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Stato reale:** prototipo locale garage/fuel/reminders/export; test di consumo e isolamento vehicleId. AI, OBD-II, cloud, sync, marketplace, officine, fleet e notifiche automatiche assenti.
 - **Rischio:** localStorage non cifrato; non presentare come prodotto AI o servizio commerciale operativo.
 - **File:** `CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-015
+- **Origine:** lettura delle pagine Auctions Desk, Seller Catalog, Orders & Returns e test statici.
+- **Decisione preservata:** Auctions resta nel perimetro CASHUP; nessuna omissione o cancellazione.
+- **Stato reale:** tre desk localStorage, senza backend/Supabase/PSP; aste non vincolanti; catalogo seller non pubblica; Orders & Returns non incassa/rimborsa.
+- **Test:** controlli statici, non e2e transazionali.
+- **File:** `CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md`.
