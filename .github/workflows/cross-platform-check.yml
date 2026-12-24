@@ -2,7 +2,7 @@ name: CASHUP cross-platform checks
 
 concurrency:
   group: cashup-cross-platform-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 on:
   workflow_dispatch:
