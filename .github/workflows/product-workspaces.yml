@@ -7,8 +7,11 @@ on:
       - "reputai/**"
       - "autocare/**"
       - "ecosystem/auctions-desk.html"
+      - "ecosystem/seller-catalog-desk.html"
+      - "scripts/test-seller-catalog-desk.cjs"
       - "scripts/test-auctions-desk.cjs"
       - "scripts/test-*-workspace.cjs"
+      - "scripts/test-seller-catalog-desk.cjs"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
@@ -42,3 +45,5 @@ jobs:
         run: npm run test:autocare
       - name: Check CASHUP Auctions Desk
         run: npm run test:auctions
+      - name: Check CASHUP Seller Catalog
+        run: npm run test:seller-catalog
