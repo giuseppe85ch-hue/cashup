@@ -22,5 +22,8 @@
   "status": "concept-catalog; 20,000 indexed concepts; 0 release-verified playable; separate target 20,000 complete mini-games",
   "currentIndexedConceptCount": 20000,
   "currentPlayableCount": 0,
-  "requiredLaunchReadyCount": 6500000
+  "requiredLaunchReadyCount": 6500000,
+  "currentPlayablePrototypeCount": 4,
+  "currentReleaseVerifiedCount": 0,
+  "statusClarification": "20,000 indexed concepts; four standalone playable prototypes are listed in README; zero release-verified mini-games. Prototype count is separate from completed release count."
 }
