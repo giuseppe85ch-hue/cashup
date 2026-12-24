@@ -296,3 +296,10 @@ Il recupero documentale è completo solo quando tutte le fonti accessibili sono 
 ## Addendum asset iniziali ispezionati (24/12/2026)
 
 Creato `docs/CASHUP_EARLY_ASSET_RECONCILIATION_2026-12-24.md`: analizzati i pacchetti global launch, Android WebView wrapper, mobile v1/v2, backend starter, web/V2 prototype, pacchetto avvio e workbook economico. Evidenziati come storici/demo i parametri 1.000 passi=10 punti, cap 100 punti/die, budget premi XLSX 40%, obiettivo economico simulato 10k MAU × 0,50 €/utente/mese, e strategia pilota Italia; nessuno di questi è automaticamente una decisione economica vigente o un'autorizzazione. Rilevato mismatch wallet client `points_delta/reason` vs SQL starter `points/entry_type`; vecchi mobile steps adapters restituiscono null/non_connected.
+
+
+## Addendum approvazioni e stato Supabase (24/12/2026)
+
+- Creato `docs/CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md`: approvazioni utente recuperate per CASHUP PROFUMI, CASHUP PAY ed espansione internazionale (14/12 23:19:40 UTC), AutoCare AI (24/12) e requisito giochi oltre 25M (21/12 23:34 UTC). Il generico «Procedi» del 24/12 autorizza la prosecuzione del lavoro, non ogni divisione o impegno esterno. Aste preservate come requisito da non omettere; non dichiarare marketplace/aste operative.
+- La scheda tecnica del 19/11 diceva nessuna Edge Function e nessun MFA TOTP verificato; l'audit live 24/12 documenta quattro Edge Functions, migrazione MFA AAL2 e stato TOTP non certificato. La scheda vecchia è uno snapshot storico, non lo stato corrente.
+- Audit Supabase 24/12: 20 tabelle RLS, 16 FORCE RLS, 4 non FORCE; 16 migrazioni con divergenza BRAIN iniziale; 4 Edge Functions live, ma webhook ad reward non prova provider/eventi live; nessun evento ads presente. Backup/restore completo verificato non dimostrato.
