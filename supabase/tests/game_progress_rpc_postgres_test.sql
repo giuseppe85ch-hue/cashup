@@ -103,7 +103,7 @@ end;
 $$;
 
 -- Verify the newly mounted tile-merging prototype is in the server allowlist.
-do $
+do $$
 begin
   if not exists (
     select 1 from public.player_game_progress
@@ -113,7 +113,7 @@ begin
     raise exception 'merge-2048 progress was not accepted by the RPC';
   end if;
 end;
-$;
+$$;
 
 -- An authenticated second user cannot see or overwrite the first user's save.
 select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
