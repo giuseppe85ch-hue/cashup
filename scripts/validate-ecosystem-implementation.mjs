@@ -14,14 +14,14 @@ assert.equal(api.domainModels.length,84,"every module must have an API data cont
 assert.equal(specs.modules.reduce((n,m)=>n+m.workspaces.length,0),420,"five workspaces per module");
 assert.equal(new Set(modules.modules.map(m=>m.id)).size,84,"module IDs must be unique");
 assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,84,"domain model IDs must be unique");
-assert.match(game,/25_000_000/,"separate procedural variant index must expose twenty-five million variants");
-assert.equal(gamePolicy.mainCatalog.targetFullGames,25_000_000,"the approved main catalogue full target must be twenty-five million complete games");
-assert.equal(gamePolicy.mainCatalog.minimumCompleteGames,20_000_000,"the main catalogue minimum complete-game launch gate must remain twenty million");
-assert.equal(gamePolicy.mainCatalog.hasUpperLimit,false,"the main catalogue must remain open-ended");
-assert.equal(gamePolicy.mainCatalog.launchReadyGames,20_000_000,"twenty million complete main games are required at launch");
+assert.match(game,/25_000_000/,"procedural variant index is separate from completed distinct game products");
+assert.equal(gamePolicy.mainCatalog.targetFullGames,null,"no exact total of complete main games is set");
+assert.equal(gamePolicy.mainCatalog.minimumCompleteGames,25_000_001,"the user requirement is more than twenty-five million distinct complete main games");
+assert.equal(gamePolicy.mainCatalog.hasUpperLimit,null,"do not infer an unlimited ceiling");
+assert.equal(gamePolicy.mainCatalog.launchReadyGames,null,"no numeric main-game launch gate was recovered from a direct user decision");
 assert.equal(gamePolicy.mainCatalog.countIncludesMiniGames,false,"mini-games must remain excluded from the main catalogue target");
-assert.equal(gamePolicy.miniGames.targetCount,6_500_000,"the separate mini-game catalogue target must remain 6.5 million");
-assert.equal(gamePolicy.miniGames.requiredLaunchReadyCount,6_500_000,"6.5 million complete mini-games are required at launch");
+assert.equal(gamePolicy.miniGames.targetCount,20_000,"the user requested 20,000 mini-games in a separate section");
+assert.equal(gamePolicy.miniGames.requiredLaunchReadyCount,20_000,"20,000 complete mini-games are required in the separate launch section");
 assert.equal(gamePolicy.miniGames.maximum,null,"the separate mini-game catalogue must not have a fixed upper limit");
 assert.match(game,/module\.exports/,"game catalogue must export its paging API");
 assert.match(workspace,/localStorage/,"workspace must support local draft persistence");
@@ -34,4 +34,4 @@ assert.match(recordsMigration,/enable row level security/i,"module records must 
 assert.match(recordsMigration,/owner_user_id=auth\.uid\(\)/,"module record policies must enforce owner identity");
 assert.match(workspace,/exportRecords/,"workspace must support data export");
 assert.match(index,/workspace\.html\?module=/,"module directory must link to the interactive workspace");
-console.log("PASS: 84 modules, 420 workspaces, 84 domain contracts, owner-scoped workspace, RLS migration, 2M complete main-game launch target, separate 20K mini-game launch target, 25M procedural variant index only and 25M procedural variant index.");
+console.log("PASS: 84 modules, 420 workspaces, 84 domain contracts, owner-scoped workspace, RLS migration, more than 25M distinct complete main-game catalogue requirement, no numeric main-game launch gate, separate 20K mini-game section, and a distinct procedural-variant index.");
