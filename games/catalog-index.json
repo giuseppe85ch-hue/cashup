@@ -6121,7 +6121,7 @@
   "targets": {
     "mainCatalogMinimumCompleteGames": 20000000,
     "mainCatalogTotalCompleteGames": null,
-    "mainCatalogHasUpperLimit": false,
+    "mainCatalogHasUpperLimit": null,
     "mainCatalogLaunchReadyGames": 20000000,
     "miniGamesLaunchReady": 6500000,
     "miniGamesExcludedFromMainTarget": true,
