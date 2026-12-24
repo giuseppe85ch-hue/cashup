@@ -7,10 +7,10 @@
     "unit": "distinct complete game products",
     "qualityStandard": "A title counts only after its own implemented gameplay loop, controls, progression, content, original or licensed assets, audio, save state, accessibility, multiplayer/security where applicable, device QA and release approval are complete.",
     "generationPolicy": "Procedural seeds, reskins, difficulty changes, map rotations, rule presets and cosmetic variations never count as separate complete games.",
-    "currentStatus": "Latest recovered founder decision: 25,000,000 distinct complete main games overall; launch gate at least 20,000,000 individually complete, playable, tested and quality-approved. Concepts and prototypes do not count.",
-    "launchReleasePolicy": "Before launch, at least 20,000,000 individually completed, playable, tested and quality-approved main games are required; the 25,000,000 complete-game target remains in force. No concepts, scaffolds, procedural variants, reskins or prototypes count.",
+    "currentStatus": "Latest explicit founder requirement recovered: 25,000,000 distinct complete main games. Launch gate: at least 20,000,000 individually complete, playable, tested and quality-approved. No concept or prototype counts.",
+    "launchReleasePolicy": "Before launch, at least 20,000,000 individually completed, playable, tested and quality-approved main games are required; the 25,000,000 main-game target remains in force. No concepts, scaffolds, procedural variants, reskins or prototypes count.",
     "minimumCompleteGames": 20000000,
-    "hasUpperLimit": false,
+    "hasUpperLimit": null,
     "launchReadyGames": 20000000,
     "currentIndexedConceptCount": 20000,
     "currentPlayablePrototypeCount": 16,
@@ -28,10 +28,11 @@
     "currentIndexedConceptCount": 20000,
     "currentPlayableCount": 4,
     "maximum": null,
-    "status": "Latest recovered factory decision: 6,500,000 individually complete, tested mini-games in a separate section; current index contains 20,000 concepts and does not prove completion.",
-    "completionPolicy": "Target: 6,500,000 distinct, complete, playable and tested CASHUP mini-games in a separate section, excluded from the main-game count. Concepts, scaffolds, seeds, reskins and variations never count as completed mini-games.",
+    "status": "Founder requirement: all mini-games must be complete and ready at launch in a separate section. The 6,500,000 numerical target is recorded in prior assistant-generated documentation; primary user confirmation of this exact number has not been recovered.",
+    "completionPolicy": "All mini-games required by the founder must be distinct, complete, playable, tested and approved at launch in a separate section excluded from the main-game count. 6,500,000 is a documented provisional operational target whose direct primary-user provenance has not been recovered. Concepts, scaffolds, seeds, reskins and variations never count as completed mini-games.",
     "currentReleaseVerifiedCount": 0,
-    "statusClarification": "Current repository snapshot: 20,000 indexed concepts, four standalone playable implementations (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), zero release-verified mini-games."
+    "statusClarification": "Current repository snapshot: 20,000 indexed concepts, four standalone playable implementations (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), zero release-verified mini-games.",
+    "targetProvenance": "Prior assistant-generated reconstruction; exact primary user confirmation not found in recovered source."
   },
   "taxonomy": {
     "currentFamilyCount": 345,
