@@ -88,3 +88,14 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **CI:** product workspace, dependency security e expo-check in progress; cross-platform pending. Nessuna dichiarazione di CI verde.
 - **Library:** inventario completo metadata 102 file; dettagli binari in `CASHUP_LIBRARY_INVENTORY_2026-12-24.md`; contenuti JPEG e test APK restano parziali.
 - **Stato:** append-only snapshot, nessuna modifica produzione, merge, deploy o spesa.
+
+
+## 2026-12-24 — CASHUP-20261224-011
+- **Origine:** nuova richiesta del fondatore di accelerare il recupero integrale, aggiornare tutto e conservare ogni passaggio nel progetto.
+- **Verifica GitHub:** branch integrazione/PR #32 allineati a head `8efd6155d5faa2ff47fbb5fe486d40ebdf378c63`; PR #32 open, draft, non merged. Albero ricorsivo 642 oggetti, non troncato; `main` 78 oggetti. Compare: branch 2.137 commit ahead e 2 commit behind main; sincronizzazione da riconciliare, non automatizzare.
+- **Inventario:** 192 documenti docs, 136 file ecosystem, 127 script, 61 file games e 42 file supabase. 20 PR aperte e 26 issue aperte nello snapshot.
+- **Fonti lette in questa tranche:** recovery index, master recovery inception-to-date, master archive recovery, master ecosystem spec, deep ecosystem dossier, cumulative audit, completion program, historical PR reconciliation, founder approval provenance e Supabase live audit. Il file `CASHUP_GAMES_DECISIONS_2026-12-24.md` ha restituito 404 e va corretto/verificato nell'indice.
+- **CI sul head:** android-release ed expo-check cancellati; audit, product-workspaces e Cloudflare Pages in corso. Non equivale a CI completa né release.
+- **File persistito:** `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`, con inventario, discrepanze, stato, criteri e ordine accelerato.
+- **Limiti:** i 642 oggetti non sono stati tutti letti individualmente; 192 documenti e file di codice richiedono audit contenutistico sistematico. Tutti i thread di chat non sono disponibili come trascrizione integrale. Nessuna modifica live, merge, deploy produzione, spesa o contatto commerciale.
+- **Stato:** checkpoint documentale salvato e verificato; recupero e completamento complessivo ancora in lavorazione.
