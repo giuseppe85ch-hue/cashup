@@ -51,5 +51,21 @@ assert.ok(home.includes("Sedici prototipi giocabili"), "Home arcade prototype co
 assert.ok(games.includes("Questi tre prototipi") && games.includes("Sei nuovi prototipi") && games.includes("Sette prototipi aggiuntivi"), "Arcade section counts need review");
 assert.ok(native.includes("Pressable") && native.includes("errorOverlay") && native.includes("Riprova"), "Native connection-error retry screen missing");
 
+
+const visualCss = read("assets/cashup-visual-system.css");
+const iconSprite = read("assets/cashup-icons.svg");
+assert.ok(visualCss.includes("@media(prefers-reduced-motion:reduce)"), "Reduced-motion accessibility rules missing");
+assert.ok(visualCss.includes(":focus-visible"), "Visible keyboard focus rules missing");
+assert.ok(visualCss.includes("--cu-green") && visualCss.includes("--cu-gold"), "CASHUP brand tokens missing");
+for (const page of [home, games, read("ecosystem/index.html"), readiness]) {
+  assert.ok(page.includes("/assets/cashup-visual-system.css"), "Shared visual system is not linked on every primary screen");
+}
+const symbolIds = [...iconSprite.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]);
+assert.ok(symbolIds.length >= 20, "Original CASHUP icon library is incomplete");
+assert.equal(new Set(symbolIds).size, symbolIds.length, "Duplicate SVG icon identifiers");
+const iconUses = [...home.matchAll(/<use href="\\/assets\\/cashup-icons\\.svg#([^"]+)"/g)].map((match) => match[1]);
+assert.ok(iconUses.length >= 20, "Home screen still relies on an incomplete emoji icon set");
+for (const id of iconUses) assert.ok(symbolIds.includes(id), "Missing SVG icon symbol: " + id);
+
 console.log("CASHUP UI and brand consistency: PASS");
 console.log(JSON.stringify({ modules: modules.modules.length, homePreviewAreas: 20, icon: width + "x" + height, arcadePrototypes: 3 + 6 + 7 }, null, 2));
