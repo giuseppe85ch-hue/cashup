@@ -1,5 +1,7 @@
 const assert = require("node:assert/strict");
 const game = require("../games/merge-2048-engine.js");
+const fs = require("node:fs");
+const ui = fs.readFileSync("games/merge-2048.js", "utf8");
 const board = (rows) => rows.flat();
 let r = game.move(board([[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]]),"left");
 assert.deepEqual(r.board.slice(0,4),[4,4,0,0]); assert.equal(r.score,8); assert.equal(r.changed,true);
@@ -16,4 +18,9 @@ assert.equal(game.hasMoves(full),false);
 assert.equal(game.hasMoves(board([[2,2,4,8],[16,32,64,128],[256,512,1024,2],[4,8,16,32]])),true);
 assert.equal(game.move(full,"left").changed,false);
 assert.throws(()=>game.move([1,2],"left"),TypeError);
-console.log("CASHUP tile-merging engine tests passed.");
+assert.ok(ui.includes('id="merge-undo"'), "game UI must expose a one-step undo control");
+assert.match(ui, /undoState = \{ board: board\.slice\(\), score \}/, "each valid move must preserve the prior board and score");
+assert.match(ui, /if\(ended \|\| !undoState\) return/, "undo must be unavailable without a saved move or after game end");
+assert.match(ui, /board=undoState\.board; score=undoState\.score; undoState=null/, "undo must restore board and score exactly once");
+assert.match(ui, /undoState=null;\s*spawn\(\); spawn\(\)/, "a new game must clear previous undo history");
+console.log("CASHUP tile-merging engine and one-step undo tests passed.");
