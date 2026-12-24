@@ -18,7 +18,8 @@ Status: 16 playable arcade prototypes are implemented and mounted in the feature
 | secret-word | La parola segreta | letter-by-letter word guessing | repeated letters, win/loss, keyboard accessibility, terminal state |
 | target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, delayed-transition cancellation on restart, terminal state |
 | higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
-| number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |\n| merge-2048 | Fondi le tessere | 4×4 tile-merging puzzle with keyboard and touch controls | one merge per move, no-op handling, win/terminal state, score persistence, restart, keyboard focus |
+| number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |
+| merge-2048 | Fondi le tessere | 4×4 tile-merging puzzle with keyboard and touch controls | one merge per move, no-op handling, win/terminal state, score persistence, restart, keyboard focus |
 
 ## Shared behavior
 
@@ -32,3 +33,15 @@ Status: 16 playable arcade prototypes are implemented and mounted in the feature
 ## Manual smoke test
 
 For each prototype: open the games page on mobile and desktop; start, complete, restart; refresh the page; verify local best/play counts; sign in and verify progress sync; sign out and verify no cross-account data; test keyboard/screen-reader labels and small screens; confirm no money/reward is awarded.
+
+
+## Mini-games — separate playable register
+
+The mini-game section is separate from the main-game catalogue and never contributes to the main-game count.
+
+- Indexed mini-game concepts: 20,000 (concepts only).
+- Standalone playable implementations: 4 — Memory Grid, Reflex Arena, Number Sprint and Brick Orbit (see `games/mini-games/README.md`).
+- Release-verified mini-games: 0 in the current repository snapshot.
+- Approved launch target: 6,500,000 complete, playable, tested and approved mini-games, separately counted.
+
+The four implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
