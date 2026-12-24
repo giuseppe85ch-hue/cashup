@@ -1,0 +1,11 @@
+const fs=require("node:fs");const vm=require("node:vm");const core=require("../localpost/core.cjs");
+const html=fs.readFileSync("localpost/index.html","utf8");
+for(const token of ['id="generate"','id="save"','id="drafts"','localStorage','data-edit=','data-delete=','Esporta archivio JSON','Nessun collegamento social attivo','LocalPostCore.generate'])if(!html.includes(token))throw new Error("LocalPost workspace missing "+token);
+const generated=core.generate({business:"Officina Rossi",sector:"officina",city:"Roma",tone:"professionale",offer:"Check-up su appuntamento",goal:"prenotazioni"});
+if(!generated.text.includes("Officina Rossi")||!generated.text.includes("Roma")||!generated.text.includes("Check-up su appuntamento"))throw new Error("Generated content omitted supplied details");
+let failed=false;try{core.generate({business:"",sector:"altro"})}catch(e){failed=true}if(!failed)throw new Error("Empty business name should be rejected");
+const draft=core.normalizeDraft({id:"test-1",text:"Contenuto",status:"approvato"});
+if(draft.status!=="approvato"||draft.id!=="test-1")throw new Error("Draft normalization failed");
+const unsafe=core.generate({business:"<img>",sector:"altro",tone:"amichevole"});if(!unsafe.text.includes("<img>"))throw new Error("Core should preserve user text; HTML layer must escape it");
+if(!html.includes("function escapeHtml"))throw new Error("HTML output escaping missing");
+console.log("LocalPost workspace checks passed: generation inputs, validation, draft normalization, local CRUD hooks, export and output escaping.");
