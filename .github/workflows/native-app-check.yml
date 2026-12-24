@@ -45,6 +45,9 @@ jobs:
         run: |
           node --check games/arcade.js
           node --check games/extra-arcade.js
+          node --check games/arcade-expansion.js
+          node --check games/favorites.js
+          npm run test:arcade-favorites
       - name: Check cloud progress module syntax
         run: node --input-type=module --check < games/cloud-progress.js
       - name: Check Expo dependency compatibility
