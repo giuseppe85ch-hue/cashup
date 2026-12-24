@@ -44,6 +44,10 @@ on:
       - "scripts/test-auctions-desk.cjs"
       - "scripts/test-seller-catalog-desk.cjs"
       - "scripts/test-*-workspace.cjs"
+      - "games/procedural-catalog.js"
+      - "games/mini-games/procedural-catalog.js"
+      - "scripts/test-procedural-game-catalog.cjs"
+      - "scripts/test-mini-game-procedural-catalog.cjs"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
 permissions:
