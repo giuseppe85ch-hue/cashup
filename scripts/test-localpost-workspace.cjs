@@ -1,4 +1,4 @@
-const fs=require("node:fs");const vm=require("node:vm");const core=require("../localpost/core.cjs");
+const fs=require("node:fs");const vm=require("node:vm");const core=require("../localpost/core.js");
 const html=fs.readFileSync("localpost/index.html","utf8");
 for(const token of ['id="generate"','id="save"','id="drafts"','localStorage','data-edit=','data-delete=','Esporta archivio JSON','Nessun collegamento social attivo','LocalPostCore.generate'])if(!html.includes(token))throw new Error("LocalPost workspace missing "+token);
 const generated=core.generate({business:"Officina Rossi",sector:"officina",city:"Roma",tone:"professionale",offer:"Check-up su appuntamento",goal:"prenotazioni"});
