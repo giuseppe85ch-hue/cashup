@@ -98,4 +98,29 @@ assert.deepEqual(restoredNodes["#merge-board"].children.slice(0,2).map(cell=>cel
 assert.equal(restoredNodes["#merge-score"].textContent, "0", "undo after reload must restore the prior score");
 
 
+
+const blockedNodes = Object.fromEntries(ids.map(id=>["#"+id,new FakeElement()]));
+const blockedMoves = ["up","left","down","right"].map(direction=>{const b=new FakeElement();b.dataset.move=direction;return b;});
+const blockedGameNode = new FakeElement();
+blockedGameNode.querySelector = selector => blockedNodes[selector] || null;
+blockedGameNode.querySelectorAll = selector => selector === "[data-move]" ? blockedMoves : [];
+let blockedFirst = true;
+const blockedRoot = { append(node) { this.game=node; } };
+const blockedDocument = {
+  getElementById() { return blockedRoot; },
+  createElement() { if (blockedFirst) { blockedFirst=false; return blockedGameNode; } return new FakeElement(); }
+};
+const blockedStorage = {
+  getItem() { throw new Error("storage disabled"); },
+  setItem() { throw new Error("storage disabled"); }
+};
+vm.runInNewContext(ui, {
+  document: blockedDocument, window, localStorage: blockedStorage,
+  CustomEvent: class { constructor(type, options) { this.type=type; this.detail=options && options.detail; } },
+  Math: deterministicMath, Array, String, Number
+});
+blockedMoves.find(button=>button.dataset.move==="left").click();
+assert.equal(blockedNodes["#merge-score"].textContent, "4", "gameplay must remain functional when browser storage throws");
+assert.equal(blockedNodes["#merge-undo"].disabled, false, "undo must remain available when browser storage throws");
+
 console.log("CASHUP tile-merging engine and one-step undo tests passed.");
