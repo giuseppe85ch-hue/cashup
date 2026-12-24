@@ -90,3 +90,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_LOCALPOST_REPUTAAI_IMPLEMENTATION_AUDIT_2026-12-24.md`: confronto LocalPost/ReputaAI tra specifiche approvate e prototipi template-based, con gap AI, backend, provider, pubblicazione e billing.
 
 - `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`: checkpoint integrato più recente con branch/PR/CI, divisioni/moduli, giochi, Steps, Pay, AutoCare, aste, LocalPost/ReputaAI, Fragrance e Supabase live.
+
+- `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`: aggiornamento job-level CI, stato PR/branch e conteggio 614 file.
