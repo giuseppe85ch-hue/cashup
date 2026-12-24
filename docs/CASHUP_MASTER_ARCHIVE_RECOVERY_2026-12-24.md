@@ -96,3 +96,17 @@ Ogni nuova sessione deve prima consultare questo registro, la cronologia delle d
 - marcare se è approvata, proposta, superata o in conflitto;
 - aggiornare in modo coordinato i documenti e i test interessati;
 - non annunciare avanzamenti senza commit, test e prove osservabili.
+
+
+## 11. Recupero esteso delle fonti di progetto — 24/12/2026
+La ricognizione non si limita ai giochi e ha ora individuato/aperto le fonti primarie seguenti:
+- Documento maestro dell'ecosistema: `CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md` (83 KB; 25 aree/verticali principali; appendice 84 moduli, 33 divisioni economiche e 326 concept Machines & Mobility).
+- Recupero delle fonti di origine: `CASHUP_INCEPTION_SOURCE_RECOVERY_2026-11-17_TO_2026-12-24.md`.
+- Cataloghi 56 + 44, CONNECT, MEDIA e MUSIC: `ADDENDUM_CATALOGHI_56_44_ROADMAP_CONNECT_MEDIA_2026-12-15.md`.
+- Roadmap 23/11: `SECTOR_DELIVERY_ROADMAP.md`, 172 righe sostanziali, nove fasi 0–8.
+- Mappa 360°: `CASHUP-360-OPPORTUNITY-MAP.md`.
+- Audit portafoglio: `CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md`, che verifica struttura e conteggi documentali, non ricavi o domanda.
+- Ricostruzione storica estesa: `RICOSTRUZIONE_STORICA_DETTAGLIATA_CASHUP_2026-12-15.md`.
+- Registri: `CASHUP_MASTER_REGISTRY_INDEX_2026-12-15.md`, `REGISTRO_STORICO_DECISIONI_CASHUP_2026-12-15.md`, `REGISTRO_LACUNE_E_RICONCILIAZIONE_CASHUP_2026-12-15.md`.
+
+I cataloghi 56 e 44 sono distinti; altri cataloghi (54, 35, 120, 500, 5.000 e ulteriori shard) si sovrappongono in parte. Non vanno sommati come prodotti unici senza riconciliazione degli ID. Le fonti restano conservate separatamente e devono essere collegate senza cancellare alias o provenienza.
