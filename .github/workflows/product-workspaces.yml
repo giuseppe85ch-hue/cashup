@@ -8,7 +8,10 @@ on:
       - "autocare/**"
       - "ecosystem/auctions-desk.html"
       - "ecosystem/seller-catalog-desk.html"
+      - "ecosystem/orders-returns-desk.html"
+      - "scripts/test-orders-returns-desk.cjs"
       - "scripts/test-seller-catalog-desk.cjs"
+      - "scripts/test-orders-returns-desk.cjs"
       - "scripts/test-auctions-desk.cjs"
       - "scripts/test-*-workspace.cjs"
       - "scripts/test-seller-catalog-desk.cjs"
@@ -51,3 +54,5 @@ jobs:
         run: npm run test:auctions
       - name: Check CASHUP Seller Catalog
         run: npm run test:seller-catalog
+      - name: Check CASHUP Orders & Returns
+        run: npm run test:orders-returns
