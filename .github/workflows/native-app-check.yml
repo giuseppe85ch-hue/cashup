@@ -2,7 +2,7 @@ name: CASHUP native app validation
 
 concurrency:
   group: cashup-native-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 on:
   workflow_dispatch:
