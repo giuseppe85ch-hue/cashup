@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs');const assert=require('node:assert/strict');
+const h=fs.readFileSync('games/mini-games/number-sprint.html','utf8');
+for(const [n,p] of Object.entries({
+'60 secondi':/seconds=60/,
+'operazioni aritmetiche':/const ops=\['\+','−','×'\]/,
+'risposte validate':/value===correct\(\)/,
+'limite tre errori':/errors>=3/,
+'progressione difficoltà':/Math\.floor\(score\/50\)/,
+'cronometro':/setInterval\(/,
+'record persistente':/cashup_number_sprint_best/,
+'input numerico mobile':/inputmode="numeric"/,
+'form accessibile':/aria-label="La tua risposta"/,
+'fine partita':/function end\(msg\)/
+}))assert.match(h,p,n);
+console.log('PASS: Number Sprint static gameplay checks.');
