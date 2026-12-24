@@ -1820,3 +1820,12 @@ La PR #32 è stata letta tramite GitHub: stato open, non merged, head `2ef9ed4b2
 
 ### X.8 Limite di copertura di questa tranche
 Il recupero è più ampio ma non ancora un inventario decisionale uno-a-uno di tutti i 177 documenti, tutti i 587 file, tutti i record JSON, tutti i thread PR e tutte le conversazioni. Le fonti storiche recuperate nella Library sono solo parziali; il master stesso distingue recupero documentale da trascrizione integrale delle chat. Il completamento assoluto non può essere attestato sulla base di una fotografia Git o di un dossier, finché ogni fonte e requisito non sia riconciliato e ogni implementazione verificata.
+
+
+## Provenance correction — quantitative game targets (24/12/2026)
+
+The current direct-user decision recovered from 21 December 2026 23:34 UTC is **more than 25 million** main-catalogue games; the user explicitly said that 25 million is no longer sufficient. Do not interpret the 25,000,000 procedural variant index in `games/procedural-catalog.js` as 25 million distinct complete games. Exact final total and upper ceiling remain unspecified. No direct user-defined numerical main-game launch gate has been recovered; every game actually included in launch scope must be complete, playable, tested and approved.
+
+The separate mini-game section target is **20,000**, excluded from the main total. The previously documented 6,500,000 mini-game target and 20,000,000 main-game launch gate were assistant-generated reconstructions, not primary user decisions; they have been retired from active policy. Current repository evidence remains 20,000 indexed mini-game concepts, four playable prototypes and zero release-verified mini-games.
+
+Historical statements below that report exactly 25M, 20M at launch or 6.5M mini-games are retained as dated prior snapshots and are superseded by this correction. They must not be used as current policy.
