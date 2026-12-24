@@ -108,3 +108,10 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Correzioni:** `games/PLAYABLE_GAMES.md` non deve più riportare il target assistente 6.500.000; `scripts/validate-game-catalog-policy.cjs` non deve più presentare tale target nel messaggio di errore. Policy/index/catalogo mini e altri validator sono stati già riallineati in commit precedenti.
 - **Issue:** commento di provenienza pubblicato in issue #33 (comment ID 8044293905); issue resta open fino a CI e controllo incrociato finale.
 - **Stato:** aggiornamento su branch, non merge né release.
+
+
+## 2026-12-24 — CASHUP-20261224-012
+- **Origine:** snapshot ricorsivo Git tree del branch dopo le correzioni giochi.
+- **Esito:** inventario creato in `docs/CASHUP_REPOSITORY_INVENTORY_2026-12-24.md`, con percorso, blob SHA e byte per ciascuno dei 605 file esistenti allo snapshot; 40 directory; tree non troncato. Il manifest stesso è stato creato dopo lo snapshot e quindi non compare nella propria lista.
+- **Distribuzione:** docs 195, ecosystem 136, scripts 127, games 61, supabase 42, .github 5 e gli altri file root/componenti; estensioni principali: 199 MD, 131 JSON, 120 CJS, 71 HTML, 28 SQL.
+- **Limite:** manifest dei file e hash, non revisione completa del contenuto di tutti i 605 file.
