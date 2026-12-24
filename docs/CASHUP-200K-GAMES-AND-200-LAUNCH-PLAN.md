@@ -1,3 +1,5 @@
+> **Nota di autorità (24/12/2026):** questo piano conserva la cronologia e il dettaglio del backlog, ma i target operativi sono governati da `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md` e `games/catalog-policy.json`. Il target principale corrente è 25.000.000, con almeno 20.000.000 completi al lancio. L'utente richiede tutti i mini-giochi completi al lancio; 6.500.000 è un valore numerico provvisorio riportato da documentazione precedente, non una conferma primaria diretta recuperata. Le sezioni che parlano di 1.000 giochi o 2.000.000 voci sono piani storici superati e non requisiti correnti.
+
 # CASHUP — Piano catalogo 25 milioni e lancio completo
 
 ## Obiettivi approvati — requisiti aggiornati 21 dicembre 2026
