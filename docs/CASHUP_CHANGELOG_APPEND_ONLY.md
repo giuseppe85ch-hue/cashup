@@ -123,3 +123,12 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Provenienza:** il file decisioni giochi esiste in `docs/`; il 404 precedente era un percorso incompleto, non un file mancante. Stato rilevato: 20.000 concept main, 16 prototipi arcade, 20.000 concept mini, 4 prototipi mini, zero release-verified per entrambe le categorie.
 - **Repository:** corretti `games/catalog-index.json` e `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`; nessuna modifica a main, Supabase live, produzione, spese o provider.
 - **Limite:** correzione di coerenza documentale/policy; non equivale a completamento dei giochi o del progetto.
+
+
+## 2026-12-24 — CASHUP-20261224-010
+- **Origine:** confronto diretto di registry, specifications, workspace UI e migration SQL nel branch.
+- **Risultato:** 84 moduli, 84 specs, 420 workspace definitions, 84 mapping economici; 8 differenze registry status vs spec readiness.
+- **Stato cloud:** UI tenta `cashup_module_records` e `cashup_module_record_versions`; branch migrations creano le tabelle ma non risultano applicate live secondo l'audit 19:28 UTC. Fallback localStorage previsto.
+- **Correzione CI:** aggiornata la label dello step giochi nel workflow product-workspaces ai target attuali (>25M, nessun gate numerico principale, 20K mini separati).
+- **Path:** corretto riferimento al file giochi: nome effettivo `CASHUP-GAMES-DECISIONS-2026-12-24.md` con trattini.
+- **File:** `CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md`.
