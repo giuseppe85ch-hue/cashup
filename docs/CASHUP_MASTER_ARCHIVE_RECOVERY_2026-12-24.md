@@ -156,3 +156,28 @@ Appendix F was added to the deep dossier after fetching and reviewing the full 3
 - It records that successful CI/build evidence is not equivalent to physical-device, iOS store or production certification.
 
 Documentation-only branch update. No merge, deploy, paid service, partner activation, spending, contract, wallet/payment/reward activation or live database change.
+
+
+## Update 24 December 2026 — Product portfolio and commercial evidence (Appendix G)
+
+Appendix G added to `docs/CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md` after source-fetching eight further product/commercial specifications:
+- Everyday essential products — `2fc27e8bd4c284f73068dcd46e840dc8b4c30bbf`
+- Machines & Mobility World — `5769fe3a76fe93ef07fc16380c98857ec2e423c0`
+- Fragrance & Global Payments — `a6d680c1235a4683501cd967ec2485e115e0199a`
+- AutoCare AI — `d886595d5373b85bdc51b59c58b0f25104da897e`
+- LocalPost AI — `a26e47d6aa4ad4dfc3df7e36ca37e94a3f21e6c9`
+- ReputaAI Hospitality — `07567cfa32a3bf656b15c0fed9dea01565890ab8`
+- Marketplace/Seller/Auctions — `ec734ed101f738475be10983bf6485dd5ca3aac6`
+- Worldwide partner expansion — `7f5d93f5072f2f6ecf00fe6fe77cc683999b685b`
+- Partnership email/CI audit — `0d5181e3147d03a63a09d326b7466c0ed0ee3ef7`
+- New 2027 product backlog — `ec7ccf241543b2c6550fe70f20071d3cca31b6be`
+- Global opportunities/new markets — `19433072598de8f01d18da9687a43964f22c3858`
+
+Appendix G documents the 16 Machines & Mobility families and 326 unimplemented concepts, explicit product acceptance gates and prototype limitations, the distinction between local-browser seller/auction preparation and a live marketplace, payment/fragrance regulatory/provider gates, partner response vs actual acceptance, and the difference between gross publisher commission and platform fees. It also flags a 15-vs-16 arcade prototype count discrepancy for source/test reconciliation.
+
+- Dossier commit: `98a198102640983908bc623563382bb4ad1d2b11`
+- Dossier content blob SHA: `308628f4cd054e019307811585d6b82ec4e16331`
+- Verified dossier size after append: 125,629 characters.
+- Live GitHub read in this tranche: PR #32 open, unmerged, base main, head branch `integration/cashup-main-sync-2026-12-24`, head SHA `43c4412287eb1e5a6c59c23df1c92bc70bdebce4`; no merge/deploy/live migration/spend/provider activation was performed.
+
+This remains an append-only recovery checkpoint. It does not declare total historical recovery or technical completion. Remaining tasks are the full game/mini-game JSON audit, complete repository/specification inventory, source-to-test-to-database-to-deployment traceability, remaining conversation/library transcript recovery and final discrepancy closure.
