@@ -84,6 +84,9 @@ select public.cashup_save_game_progress(
 select public.cashup_save_game_progress(
  '10000000-0000-4000-8000-000000000001','cashup-reflex',5,4,2
 );
+select public.cashup_save_game_progress(
+ '10000000-0000-4000-8000-000000000001','cashup-merge-2048',128,128,1
+);
 
 do $$
 declare v_row public.player_game_progress%rowtype;
@@ -98,6 +101,19 @@ begin
   end if;
 end;
 $$;
+
+-- Verify the newly mounted tile-merging prototype is in the server allowlist.
+do $
+begin
+  if not exists (
+    select 1 from public.player_game_progress
+    where user_id=auth.uid() and game_id='cashup-merge-2048'
+      and progress->>'best_score'='128'
+  ) then
+    raise exception 'merge-2048 progress was not accepted by the RPC';
+  end if;
+end;
+$;
 
 -- An authenticated second user cannot see or overwrite the first user's save.
 select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',false);
