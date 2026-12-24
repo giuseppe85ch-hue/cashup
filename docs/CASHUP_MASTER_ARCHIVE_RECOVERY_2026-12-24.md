@@ -322,3 +322,12 @@ The live Supabase audit remains read-only: 20 application tables (all RLS, 16 FO
 - Dossier commit: `eb14a032c49b10042b6f50e60333810213c8e467`
 - Dossier content blob SHA: `4d9143d02a24220ad319ac06ff11dac4f4a4c9c8`
 - Verified dossier size after append: 218,829 characters.
+
+
+## Update 24 December 2026 — Main app and 84-module workspace surface (Appendix R)
+
+Appendix R distinguishes the legacy main PWA home from the separate 84-module ecosystem directory. The main page exposes a high-level subset; `ecosystem/index.html` dynamically loads all 84 registry modules; `ecosystem/workspace.html` supplies 420 named generic workspaces (five per module), local/private drafts, optional owner-scoped cloud records and export, with provider/payment/analytics/notification slots explicitly not active. The 33 specialized-desk mapping entries all point to existing files but include duplicate IDs/aliases and some modules use only the generic workspace.
+A correction is also recorded: the repository has 127 files under `scripts/` (120 CJS and 7 MJS); only two MJS files are test scripts, while other MJS files are validators/utilities. Do not describe all nine repository MJS files as tests.
+- Dossier commit: `9b72a82fbb905b187dcb6dc1898048a44618f7d7`
+- Dossier content blob SHA: `3ea4f0169e5d082d4bf28c4212f55d7b8104f816`
+- Verified dossier size after append: 223,665 characters.
