@@ -357,3 +357,7 @@ Verificati Kotlin service/bridge, Expo config plugin, App.js, index.html e test 
 
 ## Stato implementativo verificato — 24/12/2026
 L'audit `CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md` conferma che il contratto provider-neutral è solo un'interfaccia; nessun adapter/SDK/credenziale o provider selezionato; il financial-core contract è `design-contract-not-live`; checkout/refund/payout non sono live. Le migrazioni financial core e commerce del 20–21/12 e la funzione seller settlement review sono nel branch ma non nella migration history/deployment live. Il cruscotto ricavi legge localStorage e dati manuali, non prova incassi bancari. Nessuna spesa, provider, pagamento, refund, payout o migrazione live effettuata.
+
+
+## Addendum AutoCare AI (24/12/2026)
+Issue #39 aperta; prodotto approvato come direzione/IP, ma stato reale: prototipo locale garage/Fuel Tracker/promemoria manuali/export JSON; calcolo pieno-pieno e test statici/unitari. Nessuna AI, OBD-II, cloud/account/sync, notifiche automatiche, marketplace/officine, Fleet o ricavi. Dati in localStorage non cifrato; nessun cliente pagante. Dettagli e roadmap in `CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
