@@ -10,7 +10,10 @@ on:
       - "ecosystem/seller-catalog-desk.html"
       - "ecosystem/orders-returns-desk.html"
       - "ecosystem/customer-crm-loyalty-desk.html"
+      - "ecosystem/booking-appointments-desk.html"
+      - "scripts/test-booking-appointments-desk.cjs"
       - "scripts/test-customer-crm-loyalty-desk.cjs"
+      - "scripts/test-booking-appointments-desk.cjs"
       - "scripts/test-orders-returns-desk.cjs"
       - "scripts/test-customer-crm-loyalty-desk.cjs"
       - "scripts/test-seller-catalog-desk.cjs"
@@ -61,3 +64,5 @@ jobs:
         run: npm run test:orders-returns
       - name: Check CASHUP Customer CRM
         run: npm run test:customer-crm
+      - name: Check CASHUP Booking Desk
+        run: npm run test:booking
