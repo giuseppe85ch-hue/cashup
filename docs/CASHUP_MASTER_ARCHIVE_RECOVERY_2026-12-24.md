@@ -242,3 +242,16 @@ The game policy review preserves 25M complete main-game portfolio, 20M complete 
 - Verified dossier size after append: 168,644 characters.
 
 No physical-device sensor test, live RLS change, migration, production deployment, paid provider activation or PR merge was performed.
+
+
+## Update 24 December 2026 — Financial, commerce and launch-gate reconciliation (Appendix L)
+
+Appendix L records the branch-only financial ledger, checkout/quote, stock reservation, return/refund and seller settlement foundations; the gaps in provider-event/payment-intent linkage, bank evidence, refunds, payouts and statutory accounting; the browser-local revenue reconciliation and pricing planners; service-cost billing verification limits; privacy/account-deletion blockers; and the commercial/legal activation gates.
+A read-only comparison with the live Supabase table inventory confirms that the financial-commerce tables, seller/listing/auction tables and shared-commerce migrations described in the branch are not live. The current live points ledger is not a real-money wallet. No PSP, production credentials, payout account, customer funds, cashback liability, seller payout, migration, contract or spend was activated.
+The review also preserves historical 15 Dec discrepancies: 2M/20K game target and 14 prototypes versus later 25M/20M/6.5M policy and 16 prototypes; 24+52 domain registry expansion while its document says 50 seeded entries.
+
+- Dossier commit: `1e53a9316af5883c569feac2181bfeea1c634c06`
+- Dossier content blob SHA: `449e12244483fd0fd6e6e4d1885e1117fb5d8f1c`
+- Verified dossier size after append: 177,643 characters.
+
+No live migrations, payment integrations, provider activations, contracts, account upgrades, or production release actions were performed.
