@@ -116,7 +116,8 @@
     "test:module-economic-traceability": "node scripts/test-module-economic-traceability.cjs",
     "test:native-bridge-origin": "node scripts/test-native-bridge-origin.cjs",
     "test:cloud-progress-isolation": "node scripts/test-cloud-progress-owner-isolation.cjs",
-    "test:quality-suite": "node scripts/run-cashup-quality-suite.cjs"
+    "test:quality-suite": "node scripts/run-cashup-quality-suite.cjs",
+    "test:localpost": "node --check localpost/core.js && node scripts/test-localpost-workspace.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
