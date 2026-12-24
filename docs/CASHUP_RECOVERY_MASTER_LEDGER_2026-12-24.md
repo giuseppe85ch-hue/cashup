@@ -369,3 +369,7 @@ Confermata la presenza di Auctions Desk, Seller Catalog & Stock e Orders & Retur
 
 ## Addendum LocalPost AI e ReputaAI (24/12/2026)
 Audit diretto di core/UI/test/spec: LocalPost usa template statici per copy e bozze localStorage; ReputaAI usa risposte predefinite per rating/keyword e localStorage. Entrambi hanno test deterministici, ma nessun modello AI/LLM, backend/multi-tenant, connettore social/review, pubblicazione reale, analytics provider o billing. “Mark as published” in ReputaAI è stato locale. Dettagli e roadmap in `CASHUP_LOCALPOST_REPUTAAI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
+
+
+## Checkpoint integrato 24/12/2026
+Head `f5e44872685e0a7c2952222443616d68adfef3c3`; tree 613 file/653 entries; PR #32 open/draft/non-merged, 564 file changed, mergeable_state unstable. Branch 2.205 ahead/2 behind; due main commits remove Reflex Arena, branch still contains prototype. CI head: product queued, dependency in progress, native/cross-platform queued. Audit integrato in `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`.
