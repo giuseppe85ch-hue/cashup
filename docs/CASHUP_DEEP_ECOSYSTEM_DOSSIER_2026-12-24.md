@@ -319,3 +319,79 @@ Piano 30 giorni del Revenue Engine: giorni 1–5 media kit veritiero e materiali
 4. Nessuna fonte consultata documenta account network approvati, SDK live, feed offerte, contratti, campagne, payout o cash receipts. Baseline commerciale verificata nei dossier: 0 outreach, 0 applications, 0 proposals, 0 contracts, 0 campaigns, €0 cash received, €0 new spend authorized.
 5. L'eventuale documento pipeline del 20 dicembre è assente dal path esatto sul branch. È una lacuna di recupero, non prova che il documento non esista altrove.
 
+
+
+# APPENDICE B — Specifiche prodotto, confini funzionali e criteri di accettazione
+Aggiornamento: 24 dicembre 2026. Le specifiche sono fonti di requisiti, non certificati di rilascio. Gli stati approvato/proposto/implementato sono distinti per ogni funzione.
+
+## B1. CASHUP AutoCare AI — AUTO & MOBILITY
+Fonte `docs/CASHUP_AUTOCARE_AI_PRODUCT_SPEC_2026-12-24.md`, SHA blob `d886595d5373b85bdc51b59c58b0f25104da897e`, 63 righe. Approvata come direzione/prodotto da sviluppare; non attestata come prodotto commerciale live.
+Prodotto autonomo per privati, famiglie, officine, professionisti e flotte. IP, software e marchio originali CASHUP. Ricavi futuri: piani B2C/B2B, SaaS flotte/officine, licenze, white-label e referral/commissioni su servizi realmente conclusi.
+- Garage digitale: più veicoli, dati identificativi, proprietario/utente autorizzato, documenti, storico e condivisione controllata.
+- Fuel Tracker: data, odometro, litri, prezzo, pieno/parziale, carburante, costo e calcolo consumi/costo per km. Regole: pieno-pieno come base, parziali intermedi accumulati fino al successivo pieno, odometro non decrescente, veicolo corretto, unità e valuta esplicite; correggere record senza cancellare audit.
+- Manutenzione: tagliandi, olio/filtri, freni, gomme, batteria, riparazioni, ricambi e scadenze basate su km/data.
+- Scadenziario: revisione, assicurazione, bollo ove applicabile, documenti e notifiche configurabili.
+- Assistente AI: riepiloghi e spiegazioni su dati e fonti; distinguere fatto, stima e suggerimento; mai presentare una diagnosi remota come certezza o sostituire un professionista.
+- OBD-II e dati OEM: integrazioni future, solo con protocolli/dispositivi compatibili, consenso, test e accordi. Un codice errore non è diagnosi.
+- Officine/marketplace: ricerca, preventivi, prenotazioni, ricambi, pneumatici, recensioni e commissioni dichiarate; nessuna prenotazione o transazione fittizia.
+- Fleet Manager: veicoli, conducenti, manutenzioni, consumi, costi, scadenze e report.
+Criteri: test matematici su pieno-pieno e parziali; odometro monotono; import/export; backup/restore; multi-veicolo; ruoli e permessi; privacy e cancellazione; offline/error handling; unit test e regressioni. Il prototipo locale non dimostra sincronizzazione cloud certificata, OBD, OEM o AI connessa.
+
+## B2. CASHUP LocalPost AI — Business & Marketing
+Fonte `docs/LOCALPOST_AI_PRODUCT_SPEC_2026-12-24.md`, SHA `a26e47d6aa4ad4dfc3df7e36ca37e94a3f21e6c9`, 94 righe. Approvata come prodotto da sviluppare, non operativa.
+SaaS autonomo per negozi, professionisti, ristoranti, bar, officine, hospitality, PMI, multi-sede, franchising e agenzie. Il cliente acquista un diritto d'uso; CASHUP conserva IP e codice.
+- Tenant/workspace: aziende, brand, sedi, utenti, ruoli, permessi, isolamento rigoroso dei dati.
+- Brand kit: logo, colori, tono, lingua, target, offerte, catalogo prodotti/servizi e linee guida.
+- Content calendar: campagne, canali, calendario, bozze, versioni, commenti, approvazioni e storico.
+- AI copy studio: post, titoli, CTA, hashtag, descrizioni, email, offerte, localizzazione e adattamento del tono.
+- Visual studio: immagini, video, template, varianti, sottotitoli e brand kit; provenienza e licenze degli asset.
+- Industry packs: modelli specifici per ristorazione, retail, automotive, hospitality, servizi e professionisti.
+- Social connectors: OAuth e API ufficiali; autorizzazioni minime, token protetti server-side, rate limits e revoca.
+- Analytics: contenuti programmati/pubblicati, engagement, click e conversioni soltanto dove i provider consentono accesso.
+Gate: tenant isolation, credenziali protette, approvazione umana prima della pubblicazione, policy piattaforme, diritti asset, audit log, controllo costo per generazione, consenso e retention. Bozza generata ≠ contenuto pubblicato; connettore progettato ≠ API collegata.
+
+## B3. CASHUP ReputaAI Hospitality
+Fonte `docs/REPUTAAI_HOSPITALITY_PRODUCT_SPEC_2026-12-24.md`, SHA `07567cfa32a3bf656b15c0fed9dea01565890ab8`, 48 righe. Direzione approvata; non production-ready.
+Prodotto SaaS autonomo per hotel, B&B, ristoranti e hospitality. La baseline prototipale descritta è una dashboard HTML con record recensioni demo, viste pending/history, template IT/EN/FR, persistenza localStorage e azione locale “mark as published”. I dati sono statici/demo: non è connesso a provider di recensioni e il click non pubblica su Google, Booking.com, TripAdvisor o altri. Il generatore è template-based, non un modello AI collegato.
+Target funzionale: workspace multi-tenant; connessioni provider autorizzate; ingestione e deduplica; provenienza, timestamp e rating; risposta AI ancorata al testo recensione e al profilo approvato; bozze multilingue modificabili; moderazione/safety; approvazione umana; pubblicazione solo dove API e termini lo consentono; analytics e audit. Divieti: recensioni false, manipolazione rating, astroturfing, pubblicazioni simulate o violazioni policy. Test: isolamento tenant, OAuth/token, rate limits, privacy, accuratezza, audit e fallback manuale.
+
+## B4. CASHUP Fragrance e CASHUP Pay Network
+Fonte `docs/CASHUP-FRAGRANCE-AND-GLOBAL-PAYMENTS-ECOSYSTEM.md`, SHA `a6d680c1235a4683501cd967ec2485e115e0199a`, 161 righe. Documento strategico, non integrazione o autorizzazione normativa.
+**Fragrance**: discovery e commercio affidabile per designer, luxury, niche, independent/emerging, profumeria araba/Golfo (oud, amber, musk, rose, saffron, incense, gourmand), everyday/value, gift sets, discovery kits, campioni e travel size. Funzioni: profilo olfattivo, famiglie/note, filtri, raccomandazioni, collezioni, regali, riacquisto, contenuti e comparazione. Monetizzazione: affiliate, commissioni seller, placement sponsorizzato, subscription/club, bundle e private label soltanto dopo validazione. Gate: autenticità, provenienza, etichettatura, sicurezza cosmetici, allergeni, trasporto di liquidi/alcolici/infiammabili, import/export, resi e responsabilità seller. Strategia preferita senza stock: affiliate, commissione, dropship solo con partner affidabile; niente inventario o private label senza approvazione.
+**Pay Network**: orchestrazione/integrazione di PSP autorizzati per paese, non custodia CASHUP dei fondi né attività regolamentata autonoma. Checkout hosted/tokenized, dati carta non conservati da CASHUP, catalogo provider per paese, settlement, refund e chargeback. Distinguere denaro, punti, crediti promozionali e premi. Ricavi possibili referral/commissioni o servizi merchant solo entro perimetro consentito. Gate: due diligence PSP, paese, KYC/AML se applicabile, PSD2/SCA, PCI scope, chargeback, payout, settlement, contratti e parere legale. Le shortlist provider non sono partnership.
+Fasi indicate: diligence gratuita; test a basso rischio; marketplace; solo dopo analisi economics piattaforma. Nessun provider attivato è provato dal documento.
+
+## B5. CASHUP Everyday — prodotti quotidiani
+Fonte `docs/CASHUP-EVERYDAY-ESSENTIAL-PRODUCTS.md`, SHA `2fc27e8bd4c284f73068dcd46e840dc8b4c30bbf`, 129 righe. Portfolio di bisogni e idee, non catalogo di prodotti venduti.
+Catalogo digitale:
+- Casa/bollette: Home Ledger, Utility Watch, Appliance Passport, Home Repair Planner, Shared Household.
+- Spesa/cucina: Pantry & Expiry, Smart Basket, Meal Planner, Food Waste Saver, Household Refill.
+- Tempo/acquisti: Daily Desk, Subscription Radar, Returns & Warranty, Package Hub, Errand Optimizer.
+- Persone/animali/accessibilità: Personal Vault, Family & Care Organizer, Pet Passport, Accessibility Companion, Senior Simple.
+- Mobilità/manutenzione: Vehicle Wallet, Mobility Cost, Repair Match, Home Hub, Smart Labels, Accessibility Kit.
+La fonte contiene anche opportunità fisiche/hardware e B2B: tenerle nel backlog e recuperare l'elenco completo prima di attribuire loro conteggi o stato. Modelli: SaaS, premium, affiliate, commissioni, licenze, white-label, B2B, bundle e servizi. Priorità basata su frequenza problema, willingness-to-pay, concorrenza, cost-to-serve, compliance, retention e distribuzione. Nessuno stock, hardware, private label o acquisto senza approvazione.
+
+## B6. Machines & Mobility World
+Fonte `docs/CASHUP-MACHINES-MOBILITY-WORLD.md`, SHA `5769fe3a76fe93ef07fc16380c98857ec2e423c0`, 155 righe. Direzione di catalogo approvata; non prova giochi finiti.
+Le 16 famiglie: Automotive & Motorsport; Aircraft & Aviation; Helicopter & Rescue; Marine & Powerboat; Motorcycles & Two Wheels; Agriculture & Tractors; Snow & Ice Machines; Trucks & Heavy Transport; Railways & Locomotives; Construction & Industrial Machines; Karting & Micromobility; Offroad & Special Vehicles; Emergency & Rescue Vehicles; Robotics & Autonomous Machines; Space & Exploration Vehicles; Alternative Flight & Ballooning.
+Lenti di gameplay possibili: discovery/acquisition/salvage; diagnosi/riparazione/restauro; ingegneria; design/prototipazione/produzione; tuning/setup/performance; carriera operatore/pilota; sport/racing/time trial/giudizio; logistica/fleet/port/airport/factory management; collezione/musei/aste/storia; esplorazione/soccorso; gestione team e campionati. Ogni gioco deve avere loop originale, progressione, obiettivi, tutorial, controlli, accessibilità, audio/visual, save, bilanciamento, QA, diritti e monetizzazione etica. Nomi/marchi/campionati reali richiedono licenze o uso di denominazioni originali non confondibili. Nessun acquisto licenza senza approvazione.
+La fonte dettaglia anche la direzione “CASHUP ELECTRIC” e “CASHUP DAKAR”, motorsport e veicoli speciali. Conservare il catalogo originale e i relativi ID: questa appendice non lo sostituisce.
+
+## B7. MARKET, SELLER e AUCTIONS — contratto implementativo
+Fonte `docs/CASHUP_MARKETPLACE_SELLER_AUCTION_SPEC.md`, SHA `ec734ed101f738475be10983bf6485dd5ca3aac6`, 70 righe. Stato esplicito: specification, not a live marketplace.
+Ruolo: discovery e orchestrazione transazioni; il venditore legale e il responsabile fulfilment devono essere espliciti in ogni listing. CASHUP non assume custodia della merce. Identità, forma giuridica, giurisdizione, beneficial ownership, rischio e payout eligibility seller sono verificati server-side; documento caricato o campo browser non equivale a verifica.
+Entità canoniche: Seller account; Store; Listing; Auction; Bid; Order; Seller settlement; Moderation case. Campi essenziali includono owner, giurisdizione, stato verifica, SKU, condizione, quantità, valuta, prezzo, spedizione, resi, media, moderazione, modalità asta, server timestamps, incremento, reserve, buy-now, idempotency key, snapshot commissioni, pagamenti, fulfilment, rimborsi, dispute e audit.
+State machines:
+- Seller: draft → submitted → under_review → verified/rejected/needs_information → suspended/closed.
+- Listing: draft → submitted → moderation → approved → scheduled → published → paused/sold_out/expired/removed.
+- Auction: draft → scheduled → open → closing → ended/cancelled.
+- Bid: received → accepted/rejected.
+- Order: draft → awaiting_payment → paid → fulfilment_pending → fulfilled, con cancellazione/rimborso/dispute espliciti.
+- Settlement: pending → held → eligible → approved → submitted → reconciled.
+Invarianti aste: lock riga asta e serializzazione; server clock; validazione stato e tempo nella transazione; incrementi strettamente crescenti; idempotenza; anti-sniping deterministico e pubblicato prima dell'apertura; reserve privato salvo termini; vincitore calcolato una sola volta; no deposito, escrow, capture o payout prima di provider e modello legale approvati.
+Comandi server-only proposti: seller_submit/review, store_publish, listing_submit/moderation/publish, inventory_adjust, auction_schedule/open/place_bid/close/cancel, order_quote/create, checkout_create, webhook_verify, refund_request/confirm, settlement_reconcile e payout_approve. Tutti con autenticazione, autorizzazione, schema validation, rate limit, idempotenza, audit e transazioni sicure. Nessuna scrittura diretta client sullo stato finanziario o sulle offerte.
+Gate: revisione legale Italia/UE (marketplace, consumer rights, recesso/resi, DSA, IVA/fatturazione, DAC7 dove applicabile, PSD2/AML, privacy/minori); seller verification; moderazione e prodotti vietati; IP/takedown; sicurezza prodotto; termini aste; sandbox pagamenti/webhook firmati/replay protection/refund/chargeback; test concorrenza, race close, oversell e doppio checkout; accessibilità, localizzazione, valute, tasse, spedizione, supporto e incident response.
+Confine implementativo esplicito: Commerce Desk è draft locale browser per campi seller/listing/auction; Seller Desk è strumento locale di preparazione profilo e checklist. Non eseguono KYC/KYB, upload di documenti sensibili, backend seller/listing/auction, pubblicazione, offerte, checkout o movimento fondi.
+
+## B8. Principio comune per i prodotti autonomi
+Ogni prodotto deve avere: owner e target; problema misurabile; MVP completo e non simulato; specifica funzionale; architettura e threat model; UX/accessibilità; dati e permessi; dipendenze/partner; costi di sviluppo/servizio; unit economics; modello supporto; compliance; test automatici e manuali; release checklist; rollback; analytics e feedback. Il fatto che una specifica sia approvata non autorizza spesa, contratto, account premium, acquisto API, pubblicazione o attivazione provider.
