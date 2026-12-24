@@ -1,0 +1,20 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const source = fs.readFileSync("games/favorites.js", "utf8");
+const expected = [
+  "memory","math","quiz","words","sequence","guess","rps","tic","colors",
+  "reflex","path-memory","secret-word","target-sum","higher-lower","number-race"
+];
+for (const id of expected) assert.ok(source.includes('"'+id+'"'), "missing game mapping: "+id);
+assert.match(source, /event\.detail\?\.key/);
+assert.match(source, /item\.gameKey === gameKey/);
+assert.match(source, /state\.recent = \[game\.id/);
+assert.doesNotMatch(source, /document\.activeElement/);
+assert.match(source, /cashup_arcade_library_v1/);
+assert.match(source, /aria-pressed/);
+const sw = fs.readFileSync("sw.js", "utf8");
+assert.match(sw, /cashup-v8/);
+for (const asset of ["/games/extra-arcade.js","/games/arcade-expansion.js","/games/catalog-browser.js","/games/favorites.js"]) {
+  assert.ok(sw.includes(asset), "service worker missing offline asset: "+asset);
+}
+console.log("Arcade favorites/recent mapping and offline asset checks passed.");
