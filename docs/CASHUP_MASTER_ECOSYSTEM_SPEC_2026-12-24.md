@@ -1072,3 +1072,102 @@ Totale concept nel file: 326. Elenco completo riportato qui sotto:
 - Ogni divisione deve specificare costi variabili, commissioni, imposte, rimborsi, frodi, assistenza e margine netto.
 - Nessun budget spesa o ricorrente è autorizzato nel file di matrice.
 - Ogni attivazione deve superare i gate specifici della divisione.
+
+
+## A5. Ripartizione dei 326 concept Machines & Mobility per divisione
+
+Conteggi ricavati raggruppando il campo `domainName` del JSON, non stimati:
+### Automotive & Motorsport — 110 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Dal Rottame al Bolide; Garage dei Miracoli; Motore Leggendario; Telaio da Campione; Trapianto di Cavalli; Officina Sotto Pressione; City Car Evolution; Sleeper Legends; Street to Track; Turbo Factory; Classic Tuning Masters; Supercar Evolution; Rally Replica Garage; Lightweight Challenge; Electric Performance Lab; Hillclimb Legends; Montagna Italiana; Historic Hillclimb; Prototype Mountain; Formula in Salita; GT World Rivals; Touring Car Masters; Endurance Empire; Prototype Challenge; Formula Career; Track Day Unlimited; One Make Championship; Pit Stop Strategy; Circuit Architect; Rally Legends Garage; Gravel Masters; Snow Rally; Rallycross Arena; Desert Raid; Mud Warriors; Co-Driver Academy; Historic Rally Tour; Drift Kings CASHUP; Tandem Drift League; Gymkhana Masters; Slalom Racing; Parking Challenge; Precision Driver; Build Your Supercar; Prototype Designer; Race Team Manager; Motorsport Tycoon; Racing Auction House; Car Collection Empire; Engine Engineer; Aerodynamics Lab; The Forgotten Barn; One Car Ten Races; Budget vs Supercar; The Impossible Build; The Last Garage; Legends Reborn; Global Garage Exchange; CASHUP World Motorsport; Rally: Alpine Tarmac Championship; Rally: Gravel Stages World Tour; Rally: Snow and Ice Masters; Rally Raid: Desert Endurance Expedition; Rally Raid: Cross-Continent Marathon; Rallycross: Mixed-Surface Arena; Hillclimb: Mountain Pass Legends; Historic Rally Revival; Rally Co-Driver and Pace-Note Academy; Rally Team Principal and Service Park; Drag Racing: Eighth-Mile Showdown; Drag Racing: Quarter-Mile Championship; Drag Racing: Half-Mile Velocity Trials; Drag Racing: One-Mile Supersprint; Drag Racing: Multi-Distance Grand Slam; American Stock Car Oval Series; Short Track Saturday Night; Dirt Track Sprint Car World; Midget and Modified Dirt Nationals; American Road Course Endurance; Time Attack and Track Day League; Figure-Eight and Stadium Racing; Demolition Derby: Fictional Arena League; Ice Oval and Snowcross Racing; Desert Trophy Truck Challenge; Rock Crawling and Technical 4x4 Trials; Mud Bog and Tractor Pull Arena; CASHUP NASCAR: Stock Car World Career; NASCAR-Style Cup Stock Car Championship; NASCAR-Style Xfinity Development Series; NASCAR-Style Truck Racing Series; NASCAR Short Track and Regional Tour; NASCAR Superspeedway Drafting Masters; NASCAR Road Course Challenge; NASCAR Dirt Track Exhibition Series; Stock Car Qualifying and Pole Position; Stock Car Pit Crew Strategy Simulator; Stock Car Team Owner and Race Operations; Stock Car Multi-Race Season Manager; Stock Car Legends: Historic Era Career; CASHUP ELECTRIC: EV Racing World; Electric Performance Garage and Battery Engineering; Electric Formula and Prototype Endurance; EV Hillclimb and Time Attack League; Electric Rally and Rallycross Championship; EV Conversion, Restoration and Tuning Lab; CASHUP DAKAR: Cross-Country Rally Raid; Dakar-Style Navigation and Marathon Rally; Desert Bivouac, Service Crew and Logistics; Rally Raid Motorbike and Quad Expedition; Rally Raid Truck and UTV Challenge
+
+### Aircraft & Aviation — 22 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Aircraft Resurrection; Hangar Legends; Vintage Flyers; Air Racing Championship; Sky Acrobatics; Airshow Empire; Aircraft Engineer; Flight Test Academy; Cargo Airlines; Bush Pilot Adventures; Mountain Air Rescue; Seaplane Challenge; Glider Masters; Jet Factory; Airport Tycoon; Air Fleet Manager; Aviation Museum; Crosswind Challenge; Sky Rally; The Last Hangar; Air Race and Precision Navigation Series; Glider Cross-Country and Precision Trials
+
+### Helicopter & Rescue — 10 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Helicopter Legends; Rescue Pilot; Mountain Helicopter; Fire Helicopter Team; Offshore Helicopter; Helicopter Construction; Rotor Racing; Rescue Fleet Manager; Search & Rescue World; Vintage Rotor
+
+### Marine & Powerboat — 23 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Powerboat Racing; Offshore Legends; Hydroplane Masters; Classic Boat Resurrection; Wooden Boat Workshop; Yacht Designer; Sailing Championship; Ocean Explorer; Shipyard Empire; Cargo Ship Manager; Port Tycoon; Ferry Empire; Fishing Fleet; Deep Sea Challenge; Jet Ski World; Watercraft Tuning; Submarine Explorer; Ocean Rescue; Sailboat Restoration; Global Maritime Empire; Offshore Powerboat Endurance World; Hydroplane and Unlimited Boat Racing; Sailing Regatta and Ocean Passage Cup
+
+### Motorcycles & Two Wheels — 24 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Motorcycle Resurrection; Moto Career; Superbike Legends; Motocross World; Enduro Masters; Trial Challenge; Speedway Legends; Drag Bike Racing; Hillclimb Moto; Cafe Racer Garage; Custom Bike Empire; Adventure Motorcycle; Electric Moto Lab; Scooter Evolution; Motorcycle Mechanic; Vintage Motorcycle Museum; Sidecar Racing; Quad Racing; Supermoto Challenge; Two Wheels World; American Flat Track Championship; Supercross Stadium Tour; Enduro and Hard Enduro Expedition; Hillclimb Motorcycle Masters
+
+### Agriculture & Tractors — 16 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Tractor Resurrection; Tractor Legends; Tractor Pulling Championship; Farm Machine Garage; Harvest Masters; Combine Harvester Simulator; Vintage Farm Empire; Modern Farm Engineering; Tractor Custom Garage; Agricultural Transport; Forestry Machines; Farm Fleet Manager; Agricultural Innovation Lab; Mud Tractor Challenge; World Farming Tycoon; Tractor Pull and Agricultural Trials
+
+### Snow & Ice Machines — 16 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Snowmobile Racing; Snowmobile Resurrection; Ice Rally Legends; Ice Speedway; Snowcat Simulator; Ski Resort Empire; Snow Grooming Masters; Bobsleigh Engineering; Skeleton Challenge; Alpine Racing Manager; Snow Rescue; Ice Boat Racing; Winter Truck Challenge; Frozen Mountain Explorer; Winter Machines World; Snowmobile Cross-Country and Oval Series
+
+### Trucks & Heavy Transport — 15 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Truck Resurrection; Truck Racing Championship; Heavy Haul Masters; Monster Truck Arena; Bus Restoration; Coach Empire; Logistics World; Road Train Simulator; Offroad Truck Challenge; Electric Truck Lab; Fire Truck Heroes; Rescue Vehicle Garage; Monster Truck Freestyle and Racing League; Big Rig Truck Pull Championship; Truck Circuit and Endurance Cup
+
+### Railways & Locomotives — 11 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Steam Locomotive Resurrection; Railway Empire Builder; Train Driver Legends; High Speed Challenge; Freight Train Manager; Railway Workshop; Vintage Rail Museum; Railway Engineering; Mountain Railway; Metro City Manager; Rail Heritage Timekeeping and Precision Challenge
+
+### Construction & Industrial Machines — 13 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Excavator Masters; Bulldozer Challenge; Crane Operator; Mining Empire; Giant Machines; Construction Fleet; Demolition Masters; Road Builder; Bridge Engineering; Industrial Restoration; Factory Machine Designer; Heavy Equipment Auction; Heavy Equipment Precision Operator Trials
+
+### Karting & Micromobility — 11 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Go Kart Legends; Mini Moto Circuit; Pocket Bike Challenge; BMX Freestyle; Mountain Bike World; Downhill Masters; Cross Country Cycling; E Bike Engineering; Scooter Sport Lab; Urban Mobility Manager; Kart Sprint, Endurance and Relay Cup
+
+### Offroad & Special Vehicles — 11 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Buggy Racing World; UTV Challenge; Rock Crawling Masters; Dune Buggy Expedition; Amphibious Machines; Expedition Vehicle Garage; Overland World; Extreme Vehicle Challenge; Historic Utility Vehicles; Special Vehicle Designer; UTV and Side-by-Side Desert Rally
+
+### Emergency & Rescue Vehicles — 11 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Rescue Fleet Tycoon; Fire Engine Legends; Ambulance Garage; Airport Ground Crew; Mountain Rescue Machines; Coastguard Fleet; Disaster Response Logistics; Emergency Vehicle Restoration; Urban Fire Response; Rescue Operations Manager; Rescue Fleet Teamwork and Timed Response Trials
+
+### Robotics & Autonomous Machines — 11 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Drone Racing World; Robot Arena Engineering; Autonomous Mobility Lab; Robot Farm; Industrial Robot Designer; Rescue Drone Mission; Warehouse Automation Tycoon; Underwater Robotics Lab; RoboRally Constructors; Future Mobility Challenge; Autonomous Robotics Racing Grand Prix
+
+### Space & Exploration Vehicles — 11 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Lunar Rover Garage; Mars Expedition Fleet; Spacecraft Hangar; Planetary Rover Challenge; Orbital Cargo Manager; Space Station Engineer; Asteroid Survey Mission; Interplanetary Transport Tycoon; Deep Space Explorer; Machines of the Future; Planetary Rover Endurance and Navigation Trials
+
+### Alternative Flight & Ballooning — 11 concept
+- Tipologie presenti: simulation, management, restoration, competition, engineering
+- Titoli: Balloon Festival Tycoon; Airship Legends; Dirigible Restoration; Paraglider Challenge; Hang Glider World; Aerostat Engineering; Precision Balloon Rally; Vintage Airship Museum; Sky Expedition Manager; Experimental Flight Lab; Drone Racing and Precision Flight League
+
+La somma delle 16 divisioni è 326 concept. Il catalogo prevede cinque tipologie ricorrenti: simulazione, gestione, restauro, competizione e ingegneria. I concept sono marcati `idea-backlog` e `not-implemented`; non sono giochi funzionanti.
+
+## A6. Espansione motorsport aggiunta al catalogo
+
+Il campo `racingExpansion` registra **73 concept aggiunti** nella versione di espansione, con focus su:
+- rally;
+- motorsport americano;
+- drag racing a più distanze;
+- competizioni cross-divisione;
+- famiglie CASHUP NASCAR, CASHUP ELECTRIC e CASHUP DAKAR;
+- motorizzazioni elettriche per auto, moto, micromobilità, fuoristrada, nautica, ferrovie, aviazione, droni, agricoltura, costruzioni, miniere, emergenza, industria, robotica, magazzini, sistemi edilizi, mezzi subacquei e spaziali.
+
+Dettagli obbligatori:
+- drag racing: 1/8 miglio, 1/4 miglio, 1/2 miglio e 1 miglio, oltre a una competizione multi-distanza;
+- NASCAR: stock car ovali, superspeedway, short track, road course, truck/development series, qualifiche, pit crew, gestione team e stagioni. Il marchio ufficiale, loghi, nomi di serie, team, piloti, auto, livree e circuiti richiedono diritti; altrimenti usare equivalenti originali fittizi;
+- ELECTRIC: famiglia trasversale permanente su propulsione elettrica, batterie, inverter, controlli, ricarica, conversione, restauro, flotte e circolarità;
+- DAKAR: rally-raid per auto, moto, quad, camion e UTV, navigazione, bivacchi, endurance, squadre assistenza e logistica.
+
+## A7. Personalizzazione universale
+
+Il catalogo richiama `games/universal-customization-calibration-policy.json`: ogni concept deve supportare personalizzazione e calibrazione guidate dall'utente, anteprima e test pertinenti, entro limiti di compatibilità, sicurezza e fair play. Le modifiche non devono essere applicate senza anteprima e prova quando rilevante.
+
+## A8. Criteri IP e release specifici per Machines & Mobility
+
+La policy del catalogo impone:
+- sviluppo interno CASHUP e titolarità di codice, gameplay, grafica, audio, nomi e mondi originali;
+- uso di convenzioni generali di genere come ispirazione, senza copiare format, sceneggiature, episodi, asset, brand, circuiti o segreti commerciali;
+- veicoli originali/fittizi come impostazione predefinita; marchi, loghi, design protetti, circuiti, eventi e likeness reali richiedono autorizzazioni;
+- ogni gioco deve avere loop di gioco distinto, contenuti, UX, accessibilità, localizzazione, privacy/sicurezza, test automatici, QA su dispositivi, revisione prestazioni e approvazione release;
+- concept, scaffold, variazione procedurale, reskin, rotazione di mappa o preset di difficoltà non valgono come giochi completi.
