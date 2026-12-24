@@ -979,3 +979,76 @@ The games directory listing visibly includes large JSON catalog shards (for exam
 10. Preserve all governance gates: no spend, paid accounts, contracts, main merge, production deploy, live migration, payments, cash rewards or external provider activation without the relevant explicit approval.
 
 Appendix G is a source-verified addition, not a declaration that the entire historical or technical recovery is complete.
+
+
+# APPENDIX H — Game-catalogue evidence audit, historical decision reconciliation and CI correction (24 December 2026)
+
+## H.1 Authoritative source inventory and exact indexed scope
+The recursive Git tree for the integration branch was read with `truncated=false`: 587 blobs total, 177 paths under `docs/`, 136 JSON/CSV/YAML files and 86 game-related paths under the search filter. This is a branch inventory, not proof that all historical chat or external sources are represented.
+The current main catalogue index is `games/catalog-index.json` (pre-correction blob SHA `f3baf42d7e7a072da5591107266d3fcb3fbc2f78`). It declares 20,000 concepts across 19 authoritative files: `games/catalog.json` (2,000, IDs CU-0001–CU-2000), eight subsequent 1,000-entry CU ranges (CU-2001–CU-10000) and ten 1,000-entry CU2 batches (CU2-00001–CU2-10000). The 19 file counts sum to 20,000. The separate `games/catalog-1000.json` file is not in the authoritative index or `scripts/validate-games.mjs` file list; treat it as a legacy/extra catalogue pending explicit disposition, not as an additional 1,000 to add to the current indexed total.
+The main index records 100 broad family categories, 345 game families, and 1,000 detailed discovery records: 100 `existing_category`, 500 `planned_category`, 400 `proposed_category`. The 600-category plan is a historical snapshot; the 400 additional records are proposals, not approved categories.
+
+## H.2 Main catalogue implementation truth
+The authoritative indexed catalogue declares `total_concepts=20000`, `currently_complete_games=0`, and `currently_playable_prototypes=16`. `games/PLAYABLE_GAMES.md` lists 16 arcade prototypes and explicitly states that they are not production-ready, scores are not anti-cheat verified, and they award no cash, cashback or redeemable points. All 20,000 concepts are not equivalent to completed titles.
+The main batch files sampled in this review expose `planned` status and `playable=false`; the later CU2 batches also expose `test_status=not_tested`. The catalogue-validation script `scripts/validate-games.mjs` is designed to parse all 19 indexed files, enforce required fields, unique IDs and normalized unique titles, check file ranges/counts, verify index totals and taxonomy/policy metadata. Its correctness is not a passed result until a current GitHub Actions run reports success. A historical CI run on commit `ed717e264fdd0cdde7aaf7be4da8e60f5528f22f` failed at the `Validate CASHUP Games catalog` step; see H.5.
+
+## H.3 Mini-game catalogue truth
+The mini-game manifest `games/mini-games/catalog.json` lists ten shards of 2,000 each, 20,000 indexed concepts, `currentPlayableCount=0`, and zero release-verified playable mini-games. Each of the ten shard files was parsed in this review; each contained 2,000 entries, with status `concept` and `playable=false`. IDs progress from `mini-0001` through `mini-20000`. The standalone README documents four implemented mini-game workspaces (Memory Grid, Reflex Arena, Number Sprint and Brick Orbit), but explicitly says they are not certified releases. This four-title implementation register and the manifest's zero release-verified count are different measures, not a contradiction.
+The latest policy source `games/catalog-policy.json` sets the separate mini-game target at 6,500,000 complete and tested games, with 20,000 concepts currently indexed and zero release-verified playable. The earlier 20,000 mini-game target recorded in the manifest and CI checks was stale and has now been aligned to the latest policy; historical snapshots are not erased.
+
+## H.4 Conflicting numeric targets discovered and correction applied
+Before correction, the authoritative policy and its consumers disagreed:
+- `games/catalog-policy.json`: main full-game portfolio 25,000,000; minimum/launch-ready complete main games 20,000,000; mini-games 6,500,000.
+- `games/catalog-index.json`: launch target fields still said 2,000,000 main and 20,000 mini.
+- `games/mini-games/catalog.json`: target fields still said 20,000, although its indexed concept count is 20,000.
+- `scripts/test-game-taxonomy-expansion.cjs`, `scripts/validate-game-catalog-policy.cjs`, and workflow labels still encoded the superseded 2M/20K targets.
+The correction preserved the latest policy and changed only dependent metadata, tests and labels:
+- `games/catalog-index.json`: `launch_target_complete_games=20000000`, `targets.mainCatalogMinimumCompleteGames=20000000`, `targets.mainCatalogLaunchReadyGames=20000000`, `targets.miniGamesLaunchReady=6500000`.
+- `games/mini-games/catalog.json`: target and required launch-ready count now 6,500,000; current indexed concept count remains 20,000 and current playable count remains zero.
+- `scripts/test-game-taxonomy-expansion.cjs`: updated expectations to 20M main launch gate and 6.5M mini-game target.
+- `scripts/validate-game-catalog-policy.cjs`: updated checks to 25M main portfolio, 20M complete main-game launch gate and 6.5M mini-game target; current concept and playable evidence remain separately checked.
+- `.github/workflows/product-workspaces.yml` and `.github/workflows/cross-platform-check.yml`: labels now describe the current policy.
+The changes are on the integration branch only; they do not merge or deploy to main.
+
+## H.5 CI evidence and current status at the time of this append
+Before the correction, GitHub Actions for head `ed717e264fdd0cdde7aaf7be4da8e60f5528f22f` showed:
+- Product workspace checks: failed; job `product-workspaces`, step `Check 2M main-game target and 20K separate mini-game target`.
+- Native app validation: failed; `expo-check`, step `Validate CASHUP Games catalog`; Android release job skipped as dependent on expo-check.
+- Cross-platform checks: web/PWA job failed at `Validate game catalog`; downstream steps in that job were skipped. Other PostgreSQL jobs were still running at the captured time.
+After the correction, branch head became `207014b9eedca82644925571601ac1458a72d52a`. New workflow runs were observed:
+- dependency security verification run `51633791414`: in progress at the time of the query;
+- cross-platform checks `51633791320`: pending;
+- product workspace checks `51633791275`: in progress;
+- native app validation `51633791263`: in progress.
+No success is claimed until these exact-head runs complete and their relevant jobs/steps pass. CI run links: `https://github.com/giuseppe85ch-hue/cashup/actions/runs/51633791320`, `https://github.com/giuseppe85ch-hue/cashup/actions/runs/51633791275`, `https://github.com/giuseppe85ch-hue/cashup/actions/runs/51633791263`, `https://github.com/giuseppe85ch-hue/cashup/actions/runs/51633791414`.
+
+## H.6 Source hashes for the game evidence reviewed
+- `games/PLAYABLE_GAMES.md`: `d86e0d8fb01de50a622c7e908df6af610a70da8d`
+- `games/FACTORY.md`: `d09a285444209016e703bbe74fa9e87e2cc83741`
+- `games/mini-games/README.md`: `22aa65cc021a06fc9c07a1931a88283ef55d16a9`
+- `games/catalog-policy.json`: `e8c6e2d8cced4737b92971c3f3fffbca4aa79b20`
+- `games/catalog-index.json` before aligned update: `f3baf42d7e7a072da5591107266d3fcb3fbc2f78`
+- `games/mini-games/catalog.json` before aligned update: `b559cb89637f195ddfdf68fd0d4ea92ef4313c0a`
+- `scripts/validate-games.mjs`: `0624c4e67aa8a8083dd8be4d28594fab3059f70a`
+- `scripts/validate-game-catalog-policy.cjs` before aligned update: `3e06e50d1c4555b19ad5e0f32190d45d252f20d7`
+- `scripts/test-game-taxonomy-expansion.cjs` before aligned update: `017e101fe748e69370d1f6f42ad139711363c158`
+- `games/machines-mobility-catalog.json`: `fa3ca374798acc7a13c79f42b61b8c5200bca990`; 16 divisions, 326 concepts, all backlog/not implemented.
+- `games/electric-motors-mobility-catalog.json`: `cf87a0fc13fe56708e94f76e6d37c223b230448f`; 24 domains, 120 concepts.
+
+## H.7 Historical decision records and explicit unresolved recovery register
+The following source files were fetched and reviewed:
+- `docs/REGISTRO_STORICO_DECISIONI_CASHUP_2026-12-15.md` — `e6615932f82e23a20892275ef21392e04011061e`; append-only decisions, founder economics, internal game ownership, no-spend rules and correction method.
+- `docs/REGISTRO_LACUNE_E_RICONCILIAZIONE_CASHUP_2026-12-15.md` — `9a15a1baacf607e94164d883b65508c19e424e1a`; records required source/chat recovery, full docs inventory, games reconciliation, 56+44 opportunity reconciliation, partner/email evidence and exact PR/CI/deploy status.
+- `docs/RICOSTRUZIONE_STORICA_DETTAGLIATA_CASHUP_2026-12-15.md` — `79f3bd37a9c772708dcf5db21135d3f52723251f`; detailed chronology from 17 Nov through 15 Dec and a still-open lacuna section.
+- `docs/CASHUP_FULL_PROJECT_AUDIT_2026-12-09.md` — `925ab5ebfd257deafb2feb239c288b7dcb33a521`; historical main-branch audit, including explicit limits (no independent penetration test, no all-device physical QA, no legal/fiscal review, no load test and no real provider account validation).
+
+These records explicitly prohibit declaring archive completion while their listed gaps remain unresolved. The current recovery must therefore continue by inventorying and reconciling all 177 docs, the remaining 136 data/config files, code/tests/migrations/workflows, every relevant historical conversation/library source and external connected evidence. Do not equate branch documentation with a finished, deployed, secure or commercially operational ecosystem.
+
+## H.8 Next gates
+1. Observe all exact-head GitHub Actions runs after the policy correction; diagnose and fix any remaining failing checks on the integration branch.
+2. Run/verify all 19 main catalogue shard validation, uniqueness and range checks plus all ten mini-game shard checks; distinguish concept records from playable implementation evidence.
+3. Review all 177 documentation paths, starting with the remaining historical registers, completion/release plans, security/privacy, Supabase live audits, module registries, opportunity catalogues and partner evidence.
+4. Review the remaining JSON/YAML/configuration and code/test files, building a source-to-requirement-to-test-to-database-to-release traceability register.
+5. Recover every accessible conversation/library source from 17 Nov through 24 Dec; record unavailable/unindexed sources explicitly rather than claiming universal recovery.
+6. Reconcile all historical decisions and superseded targets in append-only form.
+7. Refresh PR, branch, CI, deployment, Supabase, partner/email and provider status immediately before any completion statement.
