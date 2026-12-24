@@ -158,3 +158,18 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Moduli:** 84 registry, 84 specs, 8 readiness discrepancies; 420 workspace definitions. Migrazioni workspace non live.
 - **Inventario:** delta 604→607 file registrato nel file inventory.
 - **File:** `CASHUP_CONTINUATION_AUDIT_2026-12-24_1948.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-015
+- **Origine:** confronto dei requisiti storici di lancio giochi con il registro decisioni corrente; audit README, NATIVE_STEPS, account deletion gate, Supabase live audit e CI.
+- **Correzione storica:** aggiunto addendum di supersessione a `docs/CASHUP-LAUNCH-COMPLETENESS-REQUIREMENTS-2026-12-21.md`: i vecchi valori 20M giochi principali al lancio e 6,5M mini-giochi sono mantenuti solo come storia, non come target attivi.
+- **Prove operative:** Android Steps ha un test fisico documentato di 20 passi reali conteggiati come 38 (+90%), quindi accuratezza non superata. Android release e cross-platform CI osservate CANCELLED; expo-check, product-workspaces e dependency audit SUCCESS nella run osservata, ma non certificano la nuova versione workflow né il rilascio.
+- **Supabase:** account deletion e cloud game progress non risultano attivi live; 20 tabelle RLS, 16 FORCE, 4 non-FORCE; 16 migrations; 4 Edge Functions attive; 0 ledger e 0 commissioni nello snapshot.
+- **Persistenza:** deep audit aggiornato con prove e gate; nessuna modifica live, merge, deploy, spesa o provider.
+
+
+- **Origine:** snapshot aggiornato del compare Git e verifica dei registri canonici.
+- **GitHub:** branch integrazione 2.175 commit ahead e 2 commit behind rispetto a main; PR #32 ancora open/draft/non-merged. La divergenza dei due commit main è stata ispezionata: aggiunta e successiva rimozione di Reflex Arena.
+- **Governance:** 20 PR aperte; 10 issue aperte restituite dalla ricerca GitHub corrente. Conteggi aggiornati rispetto agli snapshot storici, non congelati come valori permanenti.
+- **CI associata al commit esaminato:** expo-check SUCCESS; product-workspaces SUCCESS; dependency audit SUCCESS; Android release CANCELLED; cross-platform CANCELLED. Il nome step di product-workspaces nella run conserva un'etichetta quantitativa storica, mentre il file workflow attuale è corretto; serve esecuzione nuova sul commit corrente per certificare la correzione.
+- **Stato:** branch non sincronizzato automaticamente, main invariato, nessun deploy o modifica live.
