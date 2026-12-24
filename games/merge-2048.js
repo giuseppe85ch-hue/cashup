@@ -12,7 +12,7 @@
   let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null, undoState = null;
   const bestKey = "cashup_game_best_merge-2048", playsKey = "cashup_game_plays_merge-2048", stateKey = "cashup_game_state_merge-2048";
   function saveState() {
-    try { localStorage.setItem(stateKey, JSON.stringify({board,score,ended,recorded})); } catch (_) { /* storage may be unavailable */ }
+    try { localStorage.setItem(stateKey, JSON.stringify({board,score,ended,recorded,undoState})); } catch (_) { /* storage may be unavailable */ }
   }
   function restoreState() {
     try {
@@ -20,8 +20,12 @@
       if (!saved || !Array.isArray(saved.board) || saved.board.length !== 16 ||
           !saved.board.every(v => Number.isInteger(v) && (v === 0 || (v >= 2 && (v & (v - 1)) === 0))) ||
           !Number.isSafeInteger(saved.score) || saved.score < 0 ||
-          typeof saved.ended !== "boolean" || typeof saved.recorded !== "boolean") return false;
+          typeof saved.ended !== "boolean" || typeof saved.recorded !== "boolean" ||
+          !(saved.undoState === null || (saved.undoState && Array.isArray(saved.undoState.board) && saved.undoState.board.length === 16 &&
+            saved.undoState.board.every(v => Number.isInteger(v) && (v === 0 || (v >= 2 && (v & (v - 1)) === 0)) &&
+            Number.isSafeInteger(saved.undoState.score) && saved.undoState.score >= 0))) return false;
       board = saved.board.slice(); score = saved.score; ended = saved.ended; recorded = saved.recorded;
+      undoState = saved.undoState ? {board:saved.undoState.board.slice(),score:saved.undoState.score} : null;
       return true;
     } catch (_) { return false; }
   }
