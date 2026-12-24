@@ -41,3 +41,8 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 - `CASHUP_CHANGELOG_APPEND_ONLY.md`: registro cronologico delle nuove richieste, decisioni, correzioni e prove.
 
 - `CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md`: registro delle approvazioni utente effettivamente recuperate e dei loro limiti.
+
+
+## Riconciliazioni aggiuntive
+- `CASHUP_DIVISION_MONETIZATION_CROSSWALK_AUDIT_2026-12-24.md`: audit 33 divisioni economiche, 26 voci monetization e tracciabilità 84 moduli; elenca gap di mapping e regole per crosswalk senza alterare fonti.
+- Cataloghi opportunità: l'audit portfolio registra 7.230 record-occurrence aritmetiche su più registri; non sono 7.230 opportunità uniche convalidate.
