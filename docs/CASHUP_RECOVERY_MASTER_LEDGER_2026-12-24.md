@@ -373,3 +373,7 @@ Audit diretto di core/UI/test/spec: LocalPost usa template statici per copy e bo
 
 ## Checkpoint integrato 24/12/2026
 Head `f5e44872685e0a7c2952222443616d68adfef3c3`; tree 613 file/653 entries; PR #32 open/draft/non-merged, 564 file changed, mergeable_state unstable. Branch 2.205 ahead/2 behind; due main commits remove Reflex Arena, branch still contains prototype. CI head: product queued, dependency in progress, native/cross-platform queued. Audit integrato in `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`.
+
+
+## Ultimo checkpoint CI e branch — 24/12/2026
+Branch head documentale `3f4b3f81ceccc61263513754bf9ef67810feb68e`; 614 file, 654 entries; PR #32 open/draft/non-merged, 565 file changed, mergeable_state unstable. Compare main 2.212 ahead/2 behind. Ultima suite sul commit codice `f5e4487...`: product workspace e dependency security SUCCESS; expo-check SUCCESS; 8 cross-platform jobs SUCCESS; Android release e iOS bundle CANCELLED. Quindi non è una release mobile e CI non è completamente verde. Dettagli in `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`.
