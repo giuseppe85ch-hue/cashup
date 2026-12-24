@@ -53,3 +53,23 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Bloccanti:** RPC `cashup_save_game_progress` assente live; account-delete function assente; 6 FK BRAIN ON DELETE NO ACTION; warnings Auth/SECURITY DEFINER.
 - **Sicurezza operativa:** nessuna migrazione, DDL, DML, deploy, modifica RLS/Auth o spesa eseguita.
 - **File aggiornati:** `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md` e Master Ledger.
+
+
+## 2026-12-24 — CASHUP-20261224-007
+- **Origine:** ricalcolo diretto dei registri JSON del branch e verifica dei dieci shard opportunità.
+- **Tipo:** correzione audit / evidenza strutturale.
+- **Esito divisioni:** 84 moduli, 84 mapping unici; 27 divisioni con almeno un modulo, 6 senza modulo (division-05, 06, 23, 25, 27, 32). Corretto il precedente errore che includeva division-28, già mappata ad advertising-network.
+- **Distinzione:** sei divisioni senza modulo non sono le stesse sei divisioni senza categoria monetization diretta (division-01, 02, 03, 28, 30, 31).
+- **Esito opportunità:** 5.000 profit opportunities = 5.000 ID e titoli unici nei 10 shard, 100 settori, 50 per settore; 500 ad/affiliate opportunities = 500 ID e titoli unici; 500 detailed-ops = 500 ID e titoli unici. Tutti i 6.000 record sono backlog/not-implemented.
+- **Stato:** verificato sui file del branch; non equivale a validazione di mercato o implementazione.
+
+## 2026-12-24 — CASHUP-20261224-008
+- **Origine:** stato GitHub Actions sul commit `a3032f9e370814f508a8acc13fddd5d816d19d59`.
+- **Tipo:** evidenza CI.
+- **Esito:** product workspace SUCCESS; dependency security SUCCESS; native app validation non completa perché android-release è CANCELLED (expo-check SUCCESS); cross-platform: tile undo, Web/PWA, shared commerce security, orders/returns/settlements, account deletion migration regression, financial ledger, game progress owner isolation/RPC e trust report risultano SUCCESS nei job visibili; iOS project/JS bundle validation risulta CANCELLED. Non dichiarare l'intero workflow verde.
+- **Stato:** run 51653508586, 51653508424, 51653508440, 51653508523; verifica parziale, non release certification.
+
+## 2026-12-24 — CASHUP-20261224-009
+- **Origine:** nuova scansione paginata della Library.
+- **Esito:** 102 elementi totali in Library, 100 nella prima pagina e 2 nella seconda, nessun warning e nessun cursore residuo. Il precedente inventario di 53 artefatti CASHUP resta una classificazione per contenuto/nome, non coincide con i 45 nomi che contengono letteralmente CASHUP/CashUp; gli 8 artefatti CASHUP senza quella stringa devono restare inclusi. Il resto della Library comprende file non CASHUP e non va importato nel progetto.
+- **Stato:** metadata inventory complete for the 102 listed items; file-by-file content review and comparison remain partial.
