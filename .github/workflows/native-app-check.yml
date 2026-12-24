@@ -48,6 +48,7 @@ jobs:
           node --check games/arcade-expansion.js
           node --check games/favorites.js
           npm run test:arcade-favorites
+          npm run test:merge-2048
       - name: Check cloud progress module syntax
         run: node --input-type=module --check < games/cloud-progress.js
       - name: Check Expo dependency compatibility
