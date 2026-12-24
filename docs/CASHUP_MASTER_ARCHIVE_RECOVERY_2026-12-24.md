@@ -117,3 +117,15 @@ I cataloghi 56 e 44 sono distinti; altri cataloghi (54, 35, 120, 500, 5.000 e ul
 - Copre origine e cronologia, 33 divisioni, 84 moduli, Core, commerce/aste, STEPS/wallet, games, CONNECT, media, 56+44 cataloghi, 5.000 opportunità, 1.230 cataloghi complementari, portfolio 30 prodotti, 500 operations advertising/affiliate, revenue engine, partner, AutoCare AI, LocalPost AI, ReputaAI, Fragrance/Pay Network, Everyday, Machines & Mobility, audit Supabase, PR/CI e release gates.
 - Versione dossier aggiornata nel branch con commit 13eb7d0f3e2b0369e0d746191f48db27453808d; SHA contenuto 5b95349e016a56ea3fd870a70f264e99238b2e34.
 - Classificazione: dossier di consolidamento basato sulle fonti citate; non trascrizione integrale di tutte le conversazioni e non dichiarazione di ecosistema completato.
+
+
+## Update 24 December 2026 — Deep revenue/opportunity reconciliation
+
+The deep dossier was extended with Appendix D, covering seven source documents on the revenue pipeline, 500 advertising/affiliate hypotheses, 5,000 profit-focused opportunities, 120 monetization ideas, 300 international advertising concepts and the wider twelve-domain ecosystem expansion.
+
+- Dossier: `docs/CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md`
+- Commit: `4facd0a596d509f34209454771535598e46dc9d6`
+- Content blob SHA: `eacd7ef0145b1807ed3c4408e5f787a4e577dc86`
+- Dossier size after append: 82,422 characters.
+- Appendix D distinguishes idea/concept counts from implemented products, deduplicates unlike catalogue units, records dated partner email terms/status, and preserves legal, technical, reward-liability and founder-approval gates.
+- This remains a branch documentation update only: no merge to main, deployment, paid account, partner integration, contract, campaign, customer payment or live database change.
