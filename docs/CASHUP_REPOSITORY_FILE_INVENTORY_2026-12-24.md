@@ -830,3 +830,11 @@ Per ogni file, associare: contenuto letto; funzione; fonte/provenienza; dipenden
 
 ## Delta del repository dopo lo snapshot iniziale
 L'inventario iniziale era una fotografia del tree da 602 file. Il branch è poi cresciuto; la fotografia corrente del 24/12/2026 restituisce 605 file e 645 entries non troncati. I file aggiunti dopo lo snapshot sono registrati nel Git tree corrente e nei commit successivi. Non usare il conteggio 602 come conteggio attuale.
+
+
+## Delta aggiornato al tree 24/12/2026 19:48 UTC
+Snapshot corrente: 647 entries, 607 file, 40 directory, `truncated=false`. Questo inventario file-by-file era stato generato sul commit `83fb62ee8ac7d28677754395dbd07dfa44303d24` con 604 file. Tre path successivi non presenti nella tabella originaria:
+- `docs/CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md` — 4.766 byte; blob `7b4bdda8dac73c3c47480f0f260bf846405072e6`.
+- `docs/CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md` — 84.674 byte; blob `5d1f9ff5a82e045808ed4a25cf890cb008af30d1` (questo documento, non elencabile nella propria tabella originaria).
+- `docs/CASHUP_REPOSITORY_INVENTORY_2026-12-24.md` — 64.530 byte; blob `602f86018edf3e74c1ec74f9f91b1d49dd48175e`.
+Il conteggio 604 resta valido per il commit dello snapshot; 607 è il conteggio corrente. Aggiornare questo delta dopo ogni nuova tranche che aggiunge file.
