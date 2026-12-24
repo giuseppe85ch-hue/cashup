@@ -597,3 +597,83 @@ These counts describe different datasets and may overlap semantically. They must
 The newly reviewed sources materially broaden the documented commercial opportunity set and add concrete B2B workflow products alongside the advertising/affiliate ecosystem. The most actionable low-capital validation candidates explicitly named in the source material are quote follow-up, digital front desk, CRM rescue, small-hotel desk, field-service workflows, merchant listing/returns/warranty administration and narrow SME AI workflow setup. They remain candidates: the source itself records no paid pilot/customer and no implementation from the opportunity document.
 
 No new contract, partner account, paid campaign, provider integration, customer payment, production deployment or revenue is asserted by this appendix. All original source files and catalogue shards remain the authoritative detail; this appendix is a navigational and reconciliation layer, not a replacement for them.
+
+
+---
+
+## APPENDIX E — Opportunity portfolio integrity, module crosswalk and historical PR gaps (24 December 2026)
+
+### E1. Additional source files inspected
+
+| Source | Blob SHA | Size |
+|---|---|---:|
+| `CASHUP_OPPORTUNITY_TO_MODULE_CROSSWALK_2026-12-24.md` | `f01aed9f25ec141d7c0e8c3baf41c02ef29c8d24` | 9,408 chars / 116 lines |
+| `CASHUP_HISTORICAL_PR_RECONCILIATION_2026-12-24.md` | `1f9ff00269f25c950f15b79e25e47e65ad541726` | 7,164 chars / 64 lines |
+| `CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md` | `05aaa0070410ad85c20a6692fa114f8fda119edf` | 13,985 chars / 163 lines |
+
+Fetched from the integration branch `integration/cashup-main-sync-2026-12-24`. The following records preserve what those source audits assert; they do not upgrade a planned module or historical PR artifact into a live/released feature.
+
+### E2. Portfolio count integrity — important correction to aggregate claims
+
+The portfolio audit reports:
+- The ten profit-opportunity JSON shards were all checked: **500 records per shard, 5,000 total, 100 categories, 50 records per category**.
+- Every one of those 5,000 records is labelled `idea-backlog` and `not-implemented`.
+- The 30-product commercial priority portfolio is explicitly a prioritization hypothesis, not a validated demand ranking; all 30 are marked not implemented.
+- Six complementary registers contain **1,230 records**. Their normalized titles yield **1,229 distinct titles plus one exact-duplicate group**.
+- The audit warns against claiming that 7,230 records are fully deduplicated unique products. 7,230 is a document-level sum across catalogue datasets, not a verified unique-product count.
+- The 500 advertising/affiliate, 120 monetization, 300 international advertising concepts and other registers may overlap in meaning and buyer/problem patterns. A stable-ID crosswalk is required before any unique-opportunity total can be published.
+
+This corrects a common counting hazard: adding catalogues with different scopes and overlapping titles does not create an equivalent count of unique products, unique revenue streams or implemented functionality.
+
+### E3. Module registry and mapping limits
+
+The portfolio audit records a registry of **84 modules in 22 categories**, with declared states of **1 active, 10 beta and 73 planned**. These are registry labels, not independent evidence that a module has passed end-to-end testing, security review, production deployment or user acceptance.
+
+The crosswalk groups commercial products into five shared-service clusters:
+A. advertising, measurement and campaign operations;
+B. affiliate, attribution and settlement;
+C. commerce, local discovery and B2B leads;
+D. creator, publisher and intellectual property;
+E. vertical, international and trust products.
+
+The crosswalk's explicit rule is to reuse common services without merging product identities or reducing approved scope. A shared partner registry, campaign controls, attribution and settlement components can support multiple distinct products, but product-specific buyer, user journey, data, legal boundary and acceptance criteria remain separate. The mapping is a planning/crosswalk aid, not proof that all mapped dependencies already exist.
+
+### E4. Historical PR reconciliation — missing work must not be assumed integrated
+
+The historical PR audit is intended to distinguish code present, code absent, old migrations and unverified functions. Its findings include:
+
+- **PR #32** is recorded as the current main integration PR, still draft and not merged at the time of the audit.
+- **BRAIN:** the `brain/` directory and related files were not present in the PR #32 integration tree examined by the audit. Do not claim BRAIN is integrated into the working repository merely because BRAIN modules appear in ecosystem registers.
+- **PR #3 / progress and games:** seven paths were already present in PR #32; `GAME_PROGRESS.md` and `database/player_progress_saves.sql` remained absent in that comparison.
+- **PR #25 / pedometer diagnostics:** the historical `.github/workflows/pedometer-diagnostic.yml` was absent from PR #32; some of its purpose was covered by the then-current native workflow, `NATIVE_STEPS.md` and `test:native-steps`.
+- **PR #26 / unified release gate:** `.github/workflows/unified-release-gate.yml` was absent from PR #32.
+- **PR #7 and #6 / iOS simulator:** the historical `.github/workflows/ios-simulator-build.yml` was absent from PR #32.
+- **PR #28:** 433 of 434 changed paths overlapped PR #32; the one non-overlapping 120-monetization register was already in PR #32. PR #28 was not mergeable and should not be merged separately.
+- **PR #27:** all 13 changed paths were already present in PR #32; concept records must remain distinguished from complete games.
+- **PR #29, #16, #15, #13, #12, #8 and #5:** their changed paths were reported present in PR #32, but the audit says current contents should be checked before closing historical PRs.
+
+These findings are a snapshot of the audit's tree comparison, not a live recheck of every PR head in this appendix. Revalidate exact branch heads and file contents before any merge or PR closure. No cherry-pick or merge is implied.
+
+### E5. Commercial validation remains separate from catalogue integrity
+
+A passing catalogue test can establish record counts, schema or status labels. It cannot establish:
+- that a buyer exists or will pay;
+- that a partner has accepted CASHUP;
+- that commission terms are still current;
+- that an integration works in production;
+- that unit economics remain positive after refunds, fraud, support, tax and payout fees;
+- that legal/privacy obligations are satisfied;
+- that a listed module is production-ready.
+
+Each candidate still requires a named buyer, a concrete recurring problem, a measurable outcome, willingness-to-pay evidence, delivery-cost estimate, acquisition channel, compliance review and founder-approved pilot boundary.
+
+### E6. Remaining verification actions preserved
+
+1. Re-fetch the current PR #32 head and compare the exact tree before relying on any historical PR audit.
+2. Inspect all six complementary catalogue registers and their record IDs; reproduce the 1,230-record / 1,229-title calculation and locate the exact duplicate group.
+3. Build a stable-ID crosswalk from opportunity records to product IDs, module IDs, divisions, buyer segments, revenue model, country gates and implementation state.
+4. Reconcile all 84 module records against source code, tests, database migrations, deployment evidence and end-to-end acceptance.
+5. For each of the 30 prioritized commercial products, preserve the prioritization hypothesis while separately recording buyer interviews, evidence strength, willingness to pay, legal gates and unit economics.
+6. Recheck every historical PR finding against live GitHub state before merging, closing or declaring superseded.
+
+No spending, partner application, commercial outreach, SDK/API activation, contract, merge, deployment or live database migration is authorized by these audit documents or this appendix.
