@@ -123,6 +123,10 @@ window.addEventListener("cashup:game-played", (event) => {
 
 supabase.auth.onAuthStateChange((event, session) => {
   const nextUserId = session?.user?.id || null;
+  if (currentUserId !== nextUserId) {
+    // Events queued before login or under another account must never be reassigned.
+    pendingEvents.length = 0;
+  }
   switchLocalProgressOwner(nextUserId || "guest");
   currentUserId = nextUserId;
   sessionReady = true;
