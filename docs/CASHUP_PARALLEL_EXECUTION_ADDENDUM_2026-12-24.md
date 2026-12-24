@@ -81,3 +81,38 @@ Un elemento passa a “operativa” solo dopo integrazione, sicurezza, accessibi
 4. Aggiornare la matrice di stato dei moduli con prove, non solo test di presenza.
 5. Separare in modo definitivo conteggio concept, varianti, giochi completi, mini-giochi e categorie.
 6. Continuare simultaneamente le corsie di prodotto, commerce, games, globalizzazione e monetizzazione.
+
+
+## 9. Aggiornamento operativo successivo — commit `c4ae59b630a7ef23e58d372346e2a2feb142b9a6`
+**Verifica:** 24 dicembre 2026, 04:10 UTC circa. Questo aggiornamento prevale sui numeri PR precedenti.
+
+### Repository e CI
+- PR #32 resta aperta, draft, non merged, mergeable secondo GitHub; head `c4ae59b630a7ef23e58d372346e2a2feb142b9a6`; 487 file changed, 1.773 commit, +320.080/-1.600.
+- Sul nuovo head, GitHub Actions ha avviato tre run: cross-platform `51506443062` pending senza job ancora esposti; dependency security `51506443066` in progress; native app `51506443079` in progress. Per native, `expo-check` è in progress all'installazione dipendenze. Non esiste ancora un esito CI finale sul nuovo head.
+- La workflow cross-platform include il path `docs/CASHUP-VISUAL-SYSTEM-2026-12-24.md`; la directory docs ora conferma che il file esiste. Il precedente 404 era un controllo di contenuto puntuale non coerente con la successiva enumerazione del branch e non va trattato come prova che il file manchi.
+- Il workflow contiene un'ampia batteria di test automatici (UI/brand, moduli, cataloghi, commercial/finance, commerce/payments, trust/security, PostgreSQL, account deletion, games, globalization e native steps). Il numero di test non prova da solo che tutti i moduli siano prodotti completi.
+
+### Correzione difensiva account deletion
+- Individuata policy CORS wildcard `Access-Control-Allow-Origin: *` nella Edge Function `cashup-account-delete`.
+- Corretto il codice nel branch: allowlist esatta, default `https://cashup-859.pages.dev`, configurazione aggiuntiva tramite `CASHUP_ALLOWED_ORIGINS`, rifiuto di origini non autorizzate, validazione di origin canoniche e `Vary: Origin`; nessuna wildcard.
+- Aggiornato `scripts/test-account-deletion-function.cjs` per verificare staticamente allowlist, rifiuto wildcard, origine non ammessa e header varianti.
+- Commit codice `0e154be312eb07d1da11b992e75e0a871faf5693`; commit test `c4ae59b630a7ef23e58d372346e2a2feb142b9a6`.
+- La correzione è nel branch, non deployata. Prima del test reale bisogna impostare `CASHUP_ALLOWED_ORIGINS` con le origini web preview effettivamente utilizzate, oltre all'origine principale. Le richieste native senza header Origin non dipendono da CORS. Test statico CI ancora in corso; nessuna cancellazione account reale eseguita.
+
+### Verifica approfondita del registro ecosistema
+- `ecosystem/modules.json`: 84 moduli, conteggio verificato 1 active, 10 beta, 73 planned.
+- `ecosystem/module-specifications.json`: 84 specifiche e 420 workspace (cinque per modulo).
+- `ecosystem/api-contracts.json`: 84 domain models. Il contratto usa un modello dati condiviso e operazioni generiche; la presenza di 84 modelli/specification/workspace non equivale a 84 servizi verticali completi e distinti.
+- La workflow ha un validatore che controlla anche IDs, modelli, workspaces, RLS e contratti. Questo dimostra coerenza strutturale, non la piena esecuzione reale di tutte le funzionalità.
+- La scansione dell'albero Git non può verificare i route `/steps`, `/market`, ecc. come file fisici: sono path logici/app. Non classificare come mancanti senza verificare router e UI runtime. I soli stati ufficiali restano quelli del registro e le prove funzionali disponibili.
+
+### Decisioni numeriche da non alterare senza riconciliazione
+- `games/catalog-policy.json` nel branch: catalogo principale open-ended oltre 25 milioni; minimo 25.000.001 concetti/obiettivo, 20.000.000 giochi completi richiesti al lancio; mini-giochi separati con target 6.500.000.
+- `games/catalog-index.json` conta 20.000 concept, non giochi completi.
+- `games/mini-games/catalog.json` conta 20.000 concept e dichiara 0 mini-giochi giocabili verificati.
+- Un test fisico/documentale precedente e la memoria decisionale dell'utente riportano 20.000 mini-giochi separati; il codice CI attuale invece impone 6,5 milioni. Va aperta una decisione formale con cronologia e approvazione dell'utente: non sovrascrivere nessuno dei due target in silenzio.
+- Anche il numero di prototipi oscilla tra 15 nel `catalog-policy.json` e 16 in issue/documentazione più recenti. Conteggio da rigenerare automaticamente dal catalogo giocabile e poi sincronizzare.
+- Il main-catalog launch target 20 milioni e l'ambizione >25 milioni sono policy repository più recenti, ma vanno confrontati con le decisioni esplicite utente prima di essere trattati come decisione finale. Non conteggiare concept, varianti procedurali o skin come giochi completi.
+
+### Stato live invariato
+Nessun aggiornamento al database live, nessuna migrazione, nessun deploy Edge Function, nessun deploy Cloudflare, nessun merge, nessuna pubblicazione, nessun provider o agente attivato. La RPC game progress è ancora assente dal live; la cancellazione account resta non deployata; il contapassi resta non validato sul Poco M7.
