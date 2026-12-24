@@ -340,3 +340,14 @@ The main game cloud-progress source calls `cashup_save_game_progress`, but the l
 - Dossier commit: `fda9758a463b80721e7eefddf513ecc034ebe7c0`
 - Dossier content blob SHA: `e7a33b5c773f31f90fb054fe9c9cbd4a986098b2`
 - Verified dossier size after append: 227,369 characters.
+
+
+## Update 24 December 2026 — Supabase implementation and CI reconciliation (Appendix T)
+
+Appendix T records the PR #32 changed-file perimeter (538 paths), inventories 12 Supabase Edge Function entrypoints plus the shared payment-provider contract, and summarizes the SQL migration families for the ecosystem registry, account deletion, unified module records, rewards, financial core, trust, commerce, checkout, content governance, imports and game progress. It distinguishes branch SQL from live database deployment and provider activation.
+
+At PR head `90cc99203f46ef9689a3012651a05d334c57f3d6`, all four GitHub Actions workflow runs completed successfully: product workspace checks, dependency security verification, cross-platform checks (including PostgreSQL/web/iOS jobs), and native app validation (Expo and Android). PR #32 remains open, draft and unmerged; CI success is not a production release or proof of live migrations/payments.
+
+- Dossier commit: `c9790155984b2b833f4e91766465060ee30921de`
+- Dossier content blob SHA: `4e4e64fd8ad2850ba557c186003666186bb71f30`
+- Dossier Appendix T records source boundaries, migration/function inventory, CI results and remaining live verification work.
