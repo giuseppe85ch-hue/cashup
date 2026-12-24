@@ -4,7 +4,7 @@ const p='games/mini-games/reflex-arena.html';
 const s=fs.readFileSync(p,'utf8');
 const checks=[
 ['documento HTML italiano',/<html lang="it">/.test(s)],
-['dieci round',/round>=10/.test(s)&&/round+'\/10'/.test(s)],
+['dieci round',/round>=10/.test(s)&&s.includes("round+'/10'")],
 ['bersaglio interattivo',/target\.addEventListener\('click',hit\)/.test(s)],
 ['penalità per anticipo',/Troppo presto/.test(s)],
 ['record locale',/cashup-reflex-arena-best-v1/.test(s)],
