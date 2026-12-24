@@ -1336,3 +1336,36 @@ The duplicated `ISTRUZIONI_CASHUP_ANDROID.txt` files (794 bytes each) are byte-i
 
 ## N.5 Scope of this visual tranche
 The 68 image files were visually inspected in contact sheets and hashed for exact duplicates. The 4 historical APK files remain separate binary artefacts with recorded Library names, sizes and upload dates; this appendix does not claim their signing certificates, package IDs, embedded source commit, API endpoints, permissions, SDK provenance, or runtime behaviour have been independently audited. The 98,834-byte INPS PDF is a personal administrative record rather than a CASHUP product artefact and is excluded from project-scope extraction.
+
+
+# APPENDIX O — Forensic inventory of four historical Android APKs (24 December 2026)
+
+## O.1 Binary inventory, exact duplicates and package identity
+All four APK objects in the Library were materialized, opened as ZIP/APK containers, SHA-256 hashed, and their binary Android manifests parsed. Upload names/dates/sizes:
+- `app-debug.apk` — 19 Nov 2026 13:23, 114,830,433 bytes.
+- `cashup-steps-debug.apk` — 19 Nov 2026 13:38, 114,830,433 bytes.
+- `CASHUP-Android-debug.apk` — 19 Nov 2026 19:55, 115,749,006 bytes.
+- `app-debug(1).apk` — 20 Nov 2026 00:02, 117,023,151 bytes.
+Exact-byte SHA-256:
+- `app-debug.apk` and `cashup-steps-debug.apk` are the same binary: `6ec0c85afa808abf82782f6b9a769d7a978df531881bb592958153332bd02d99`.
+- `CASHUP-Android-debug.apk`: `63666cdb15b04ec3b2d92d6ba6a486635a884d031815e2a1777f32491a9c51d5`.
+- `app-debug(1).apk`: `9081fdcbb35b9c3576a9d54d0403a0e5c5bb8bba34ebe0bd3c858f70309afb2c`.
+Thus four filenames represent three byte-distinct APK builds. All parsed manifests use package `com.cashup.mobile`, versionCode 1, versionName 1.0.0, minSdk 26 and targetSdk 36.
+
+## O.2 Debug-only configuration and release suitability
+All four parsed manifests declare the application debuggable, allowBackup enabled and cleartext traffic allowed. They are debug builds, not production release candidates. The manifests include Android health read-step permission; one build also includes notifications, boot, network-state and wake-lock permissions, while the two newest binaries contain the Health Connect rationale/service components. Signing certificate identity, signing lineage, provenance/CI commit, store compliance and actual device behaviour were not verified with Android SDK signing tools in this audit. These APKs must not be presented as production-ready or distributed as final release packages.
+
+## O.3 Health Connect bridge recovered from the 20 Nov JavaScript bundle
+The `app-debug(1).apk` contains `assets/index.android.bundle` (1,274,013 bytes). String/source inspection confirms a React Native WebView loading `https://cashup-859.pages.dev/`, with a native JavaScript message bridge for today's steps and notification reminders. The embedded Android health module checks Health Connect availability, requests read authorization for stepCount, queries the cumulative daily sum from local midnight to now, and returns the total to the web page.
+This is stronger historical evidence than the 18 Nov instruction file, which said Health Connect was not integrated/verified at that earlier checkpoint. The chronology is therefore:
+1. 18 Nov source instructions: Health Connect not integrated/verified.
+2. 19 Nov APK snapshots: health permission/dependency components present in manifests, but the two exact duplicate first builds have no embedded JS bundle.
+3. 20 Nov APK: explicit Health Connect authorization/query bridge and WebView integration embedded in the bundle.
+The APK's presence of a working-looking code path is not a successful physical-device accuracy test, nor proof that the Health Connect app/service was available, authorized or returning correct values on the user's Poco M7. Later native STEP_COUNTER implementation and the physical accuracy matrix are separate development stages.
+
+## O.4 Android architecture reconciliation
+The 20 Nov APK is a web wrapper with native Health Connect bridge, not evidence that the full CASHUP ecosystem was implemented natively in Android. The current integration branch later changed the Android step-source design to a single hardware `Sensor.TYPE_STEP_COUNTER` source with diagnostic-only STEP_DETECTOR/accelerometer, as recorded in Appendix K. These are distinct historical architectures and must not be conflated.
+The APKs include multi-ABI native libraries (arm64-v8a, armeabi-v7a, x86 and x86_64). ABI coverage does not prove installation or certification on every Android OEM/device, nor support for iOS, Huawei AppGallery or other stores.
+
+## O.5 Security and release checklist arising from the binaries
+Before a production build, generate a signed non-debug release with `debuggable=false`, backup policy reviewed/disabled or explicitly scoped, cleartext traffic disabled, only justified permissions retained, release signing provenance recorded, embedded endpoint allowlist verified, Health Connect consent and data handling reviewed, and physical-device tests completed. The current audit did not rebuild, sign, install or publish any APK.
