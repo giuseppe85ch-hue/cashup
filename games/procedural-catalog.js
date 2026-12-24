@@ -118,10 +118,10 @@ const RULESETS = ["classic","precision","survival","endurance","marathon","zen",
 function hash32(value) { let h=2166136261; for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619);} return h>>>0; }
 function choose(list,seed,salt){return list[hash32(seed+":"+salt)%list.length];}
 function gameAt(index){
- if(!Number.isSafeInteger(index)||index<0||index>=10_000_000) throw new RangeError("Game index must be between 0 and 9,999,999.");
+ if(!Number.isSafeInteger(index)||index<0||index>=25_000_000) throw new RangeError("Game index must be between 0 and 24,999,999.");
  const id="CUP-"+String(index+1).padStart(8,"0"), family=FAMILIES[index%FAMILIES.length], seed=id+":"+family.id;
  const theme=choose(THEMES,seed,"theme");
  return {id,title:theme.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" ")+" — "+family.category+" "+(index+1),familyId:family.id,category:family.category,mechanic:choose(family.mechanics,seed,"mechanic"),mode:choose(family.modes,seed,"mode"),theme,difficulty:choose(DIFFICULTIES,seed,"difficulty"),ruleset:choose(RULESETS,seed,"ruleset"),levelCount:10+(hash32(seed+":levels")%91),input:family.input,status:"generated-variant",playable:false,releaseGates:["gameplay-implementation","original-art-and-audio","content-rights","accessibility","device-qa","anti-cheat-review"]};
 }
-function getGamePage({offset=0,limit=50}={}){if(!Number.isSafeInteger(offset)||offset<0||offset>=10_000_000)throw new RangeError("offset must be in [0, 9,999,999].");if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError("limit must be in [1, 500].");const items=[];for(let i=offset;i<Math.min(10_000_000,offset+limit);i++)items.push(gameAt(i));return{total:10_000_000,offset,limit:items.length,items};}
-module.exports={FAMILIES,gameAt,getGamePage,TOTAL_VARIANTS:10_000_000};
+function getGamePage({offset=0,limit=50}={}){if(!Number.isSafeInteger(offset)||offset<0||offset>=25_000_000)throw new RangeError("offset must be in [0, 24,999,999].");if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError("limit must be in [1, 500].");const items=[];for(let i=offset;i<Math.min(25_000_000,offset+limit);i++)items.push(gameAt(i));return{total:25_000_000,offset,limit:items.length,items};}
+module.exports={FAMILIES,gameAt,getGamePage,TOTAL_VARIANTS:25_000_000};
