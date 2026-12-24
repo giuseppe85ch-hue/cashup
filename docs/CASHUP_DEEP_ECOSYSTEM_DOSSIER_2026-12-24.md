@@ -1528,3 +1528,46 @@ The repository tree shows 127 files under `scripts/`, of which 120 have the `.cj
 
 ## R.5 Current product truth
 The main app visibly describes only account/profile as active, STEPS and games as beta, and other high-level divisions as planned; its own copy says step rewards remain suspended and the ecosystem divisions are still to be integrated. This is consistent with the registry's broad distinction between one active module, beta modules and planned modules, not with a claim that the entire 84-module ecosystem is complete.
+
+
+# APPENDIX S — Concrete game implementations and quality boundary (24 December 2026)
+
+## S.1 Main arcade prototype register: 16
+`games/PLAYABLE_GAMES.md` lists 16 implemented, mounted arcade prototypes, split 3 + 6 + 7:
+1. Riflessi CASHUP (`reflex`) — 30-second 3×3 target tapping.
+2. Memory CASHUP (`memory`) — eight symbol pairs.
+3. Sfida matematica (`math`) — timed arithmetic.
+4. Quiz rapido (`quiz`) — five randomized questions.
+5. Parole in disordine (`words`) — five word rounds.
+6. Sequenza logica (`sequence`) — memory sequence rounds.
+7. Indovina il numero (`guess`) — 1–50, seven distinct attempts.
+8. Carta, forbice, sasso (`rps`) — five rounds versus random CPU.
+9. Tris contro CASHUP (`tic`) — 3×3 player versus random CPU.
+10. Occhio ai colori (`colors`) — ten color-identification rounds.
+11. Percorso lampo (`path-memory`) — growing path on 3×3 grid.
+12. La parola segreta (`secret-word`) — letter-by-letter word guessing.
+13. Somma bersaglio (`target-sum`) — choose two cells matching a sum.
+14. Più alto o più basso (`higher-lower`) — predict number direction.
+15. Corsa numerica (`number-race`) — ten timed arithmetic questions.
+16. Fondi le tessere (`merge-2048`) — 4×4 tile-merging puzzle.
+
+The files contain actual gameplay code and the game index mounts the prototypes. They are local/browser prototypes, not a fully certified game service. The register itself lists per-game unresolved QA such as restart/timer races, input validation, tie/terminal states, accessibility, keyboard/screen-reader labels, mobile touch accuracy, localization, save/load, security and regression coverage.
+
+## S.2 Separate mini-game section: four implemented
+The mini-game README and games index identify four standalone gameplay implementations:
+- Memory Grid (`memory-grid.html`): sequence-memory on 5×5 grid.
+- Reflex Arena (`reflex-arena.html`): ten reaction rounds, keyboard/touch.
+- Number Sprint (`number-sprint.html`): 60-second arithmetic rounds.
+- Brick Orbit (`brick-orbit.html`): brick-breaker with paddle/ball, levels, lives, pause and restart.
+
+They are separate from the 20,000 mini-game concept records. The README says they are not certified production releases; some source checks are wired into the game test script but their execution in Node or GitHub Actions was still pending at the source-document checkpoint. No mini-game awards cash, cashback or redeemable points.
+
+## S.3 Progress and anti-cheat limitations
+- Main arcade scores and best scores are stored locally. The source register describes a cloud best-score merge through `cashup_save_game_progress`, with server allowlist, numeric bounds, SECURITY INVOKER and existing RLS.
+- The live Supabase audit found that this RPC and its migration are absent from the live database. Thus cloud cross-device game progress is not currently operational despite branch code calling the function.
+- The play-count merge is a maximum of client-reported cumulative counts, not a trustworthy cross-device sum. Scores are not anti-cheat verified.
+- No cash, cashback or redeemable points are awarded by these prototypes.
+- The separate mini-game implementations store best scores locally and do not depend on account/network.
+
+## S.4 Verified scope versus launch gate
+The 16 main arcade prototypes and four mini-game implementations are concrete playable code, unlike the 20,000 main concepts and 20,000 mini-game concepts. They are still prototypes and must not be reported as production-ready. The current policy launch gates remain 20,000,000 complete main games and 6,500,000 complete mini-games separately; current indexed counts are zero complete main games and zero playable entries in the 20,000 mini-game concept catalogue.
