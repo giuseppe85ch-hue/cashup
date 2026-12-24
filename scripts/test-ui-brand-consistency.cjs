@@ -1,0 +1,55 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+
+const root = process.cwd();
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const json = (file) => JSON.parse(read(file));
+const modules = json("ecosystem/modules.json");
+const app = json("app.json");
+const manifest = json("manifest.webmanifest");
+const home = read("index.html");
+const readiness = read("ecosystem/readiness.html");
+const games = read("games/index.html");
+const native = read("App.js");
+
+function asset(relative) {
+  const clean = String(relative).replace(/^\.\//, "").replace(/^\//, "");
+  const full = path.join(root, clean);
+  assert.ok(fs.existsSync(full), "Missing branding asset: " + relative);
+  return full;
+}
+
+assert.equal(modules.moduleCount, modules.modules.length, "Ecosystem registry count mismatch");
+const iconPath = asset(app.expo.icon);
+const png = fs.readFileSync(iconPath);
+assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a", "App icon must be a PNG");
+const width = png.readUInt32BE(16);
+const height = png.readUInt32BE(20);
+assert.equal(width, height, "App icon must be square");
+assert.equal(manifest.icons[0].src, "/" + path.relative(root, iconPath).replace(/\\/g, "/"));
+assert.equal(manifest.icons[0].sizes, width + "x" + height, "PWA icon dimensions must match the PNG");
+assert.equal(app.expo.splash.image, app.expo.icon, "Splash must use the approved CASHUP brand asset");
+assert.equal(app.expo.android.adaptiveIcon.foregroundImage, app.expo.icon, "Android adaptive icon must use the approved brand asset");
+assert.ok(home.includes('rel="manifest" href="/manifest.webmanifest"'), "PWA manifest link missing");
+assert.ok(home.includes('rel="icon"') && home.includes('rel="apple-touch-icon"'), "Browser and Apple home-screen icons missing");
+
+assert.ok(home.includes("Esplora tutte le " + modules.modules.length + " aree CASHUP"), "Home ecosystem count is stale");
+assert.ok(readiness.includes("Vista unica delle " + modules.modules.length + " aree registrate"), "Readiness count is stale");
+assert.equal((home.match(/data-ecosystem-card/g) || []).length, 20, "Home preview should show 20 representative areas");
+assert.ok(home.includes('data-ecosystem-filter="beta"'), "Home must expose the beta/in-test filter");
+for (const [needle, id] of [["data-search=\"arcade", "games"], ["data-search=\"passi", "steps"], ["data-search=\"profilo", "account"]]) {
+  const match = home.match(new RegExp('data-status="(active|beta|planned)" ' + needle));
+  assert.ok(match, "Missing home preview status for " + id);
+  const registered = modules.modules.find((item) => item.id === id);
+  assert.equal(match[1], registered.status, "Home status mismatch for " + id);
+}
+assert.ok(home.includes('fetch("/ecosystem/modules.json")'), "Home preview must read the live module count");
+assert.ok(!home.includes("\\n"), "Home contains literal escaped newlines");
+assert.ok(!games.includes("\\n"), "Games page contains literal escaped newlines");
+assert.ok(home.includes("Sedici prototipi giocabili"), "Home arcade prototype count is stale");
+assert.ok(games.includes("Questi tre prototipi") && games.includes("Sei nuovi prototipi") && games.includes("Sette prototipi aggiuntivi"), "Arcade section counts need review");
+assert.ok(native.includes("Pressable") && native.includes("errorOverlay") && native.includes("Riprova"), "Native connection-error retry screen missing");
+
+console.log("CASHUP UI and brand consistency: PASS");
+console.log(JSON.stringify({ modules: modules.modules.length, homePreviewAreas: 20, icon: width + "x" + height, arcadePrototypes: 3 + 6 + 7 }, null, 2));
