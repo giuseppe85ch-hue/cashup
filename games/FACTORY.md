@@ -4,9 +4,9 @@ This factory supports CASHUP-owned game development. It does not purchase third-
 
 ## Approved catalogue targets
 
-- Main catalogue target: 25,000,000 individually distinct, complete CASHUP-owned games; the ambition remains open-ended and is not reduced by procedural variants or concept counts.
+- Main catalogue target: 25,000,000 individually distinct, complete CASHUP-owned games. Do not attribute an uncapped-growth rule to the founder without a direct source.
 - Launch gate: at least 20,000,000 main games must be individually implemented, playable, tested and quality-approved before launch; the 25,000,000 complete-game target remains in force.
-- Mini-games: 6,500,000 individually complete and tested mini-games in a separate section, never included in the main-game count.
+- Mini-games: All mini-games complete and tested in a separate section, never included in the main-game count; 6,500,000 remains the documented provisional numerical planning target pending direct primary-source confirmation.
 - Current family taxonomy: 345 game families across 100 broad classification categories.
 - Detailed discovery taxonomy: 1,000 indexed records, comprising 100 authored categories, 500 categories in the approved 600-category expansion plan, and 400 additional proposals. The 400 proposals are not approved or authored categories.
 - Current main catalogue: 20,000 design concepts, not completed games.
