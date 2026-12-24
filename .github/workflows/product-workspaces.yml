@@ -27,6 +27,8 @@ on:
       - "scripts/test-mini-game-procedural-catalog.cjs"
       - "games/mini-games/reflex-arena.html"
       - "scripts/test-reflex-arena.cjs"
+      - "games/mini-games/number-sprint.html"
+      - "scripts/test-number-sprint.cjs"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
@@ -52,6 +54,8 @@ on:
       - "scripts/test-mini-game-procedural-catalog.cjs"
       - "games/mini-games/reflex-arena.html"
       - "scripts/test-reflex-arena.cjs"
+      - "games/mini-games/number-sprint.html"
+      - "scripts/test-number-sprint.cjs"
       - "games/mini-games/memory-grid.html"
       - "scripts/test-memory-grid-mini-game.cjs"
       - "package.json"
