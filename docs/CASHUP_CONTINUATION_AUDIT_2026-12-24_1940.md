@@ -40,3 +40,7 @@ L'ultimo audit read-only registrato è quello delle 19:28 UTC: progetto ACTIVE_H
 6. Crosswalk business e monetization delle 33 divisioni con decisioni esplicite; nessuna assegnazione inventata.
 7. Test fisici Android/iOS, Steps accuracy, account deletion, backup/restore e flussi finanziari in sandbox; nessuna modifica live senza autorizzazione.
 8. Recupero delle chat non indicizzate e delle fonti esterne non presenti nella Library: l'inventario Library non equivale alla storia completa dell'utente.
+
+
+## Path correction
+The actual game decision document on this branch is `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md` (hyphens); the underscore spelling returns 404. This is a path mismatch, not a missing decision record.
