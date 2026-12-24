@@ -6,6 +6,8 @@ on:
       - "localpost/**"
       - "reputai/**"
       - "autocare/**"
+      - "ecosystem/auctions-desk.html"
+      - "scripts/test-auctions-desk.cjs"
       - "scripts/test-*-workspace.cjs"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
@@ -38,3 +40,5 @@ jobs:
         run: npm run test:reputaai
       - name: Check AutoCare AI workspace
         run: npm run test:autocare
+      - name: Check CASHUP Auctions Desk
+        run: npm run test:auctions
