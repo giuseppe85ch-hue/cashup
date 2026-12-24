@@ -64,7 +64,9 @@
       boardEl.append(cell);
     });
     $("merge-score").textContent=String(score);
-    $("merge-best").textContent=String(Math.max(best(),score));
+    const bestScore = Math.max(best(), score);
+    writeStored(bestKey, bestScore);
+    $("merge-best").textContent=String(bestScore);
     game.querySelectorAll("[data-move]").forEach(b=>b.disabled=ended);
     $("merge-undo").disabled = ended || !undoState;
     saveState();
