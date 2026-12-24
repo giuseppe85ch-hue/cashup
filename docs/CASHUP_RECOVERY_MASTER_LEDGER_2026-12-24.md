@@ -361,3 +361,7 @@ L'audit `CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md` conferma che il contratt
 
 ## Addendum AutoCare AI (24/12/2026)
 Issue #39 aperta; prodotto approvato come direzione/IP, ma stato reale: prototipo locale garage/Fuel Tracker/promemoria manuali/export JSON; calcolo pieno-pieno e test statici/unitari. Nessuna AI, OBD-II, cloud/account/sync, notifiche automatiche, marketplace/officine, Fleet o ricavi. Dati in localStorage non cifrato; nessun cliente pagante. Dettagli e roadmap in `CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
+
+
+## Addendum Auctions & Commerce Desks (24/12/2026)
+Confermata la presenza di Auctions Desk, Seller Catalog & Stock e Orders & Returns. Tutti sono prototipi localStorage senza Supabase/backend/provider; i test associati sono statici. Aste preservate come parte dell'ecosistema, ma offerte non vincolanti e nessun escrow/payment. Catalogo seller non pubblica prodotti; Orders & Returns non incassa né rimborsa. Migrazioni commerce branch-only non live. Dettagli in `CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md`.
