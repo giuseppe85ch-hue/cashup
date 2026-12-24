@@ -179,9 +179,9 @@ Fonti principali:
 
 ## 6. Giochi — riferimento decisionale
 Fonte normativa: `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`; policy tecnica: `games/catalog-policy.json`.
-- Catalogo principale: 25.000.000 giochi distinti e completi come obiettivo.
-- Gate al lancio: almeno 20.000.000 giochi principali completi, giocabili, testati e approvati singolarmente.
-- Mini-giochi: l'utente richiede tutti i mini-giochi completi al lancio, in sezione separata. Il numero 6.500.000 è registrato nei documenti precedenti ma la conferma primaria diretta non è stata recuperata: trattarlo come target numerico provvisorio, non come citazione certa dell'utente.
+- Catalogo principale: **più di 25.000.000** giochi distinti e completi; 25 milioni esatti sono stati esplicitamente giudicati insufficienti dall'utente il 21/12/2026. Totale esatto e tetto superiore non specificati.
+- Gate al lancio principale: nessuna soglia numerica primaria recuperata. Ogni gioco incluso nel lancio deve essere completo, giocabile, testato e approvato singolarmente.
+- Mini-giochi: **20.000** nella sezione separata, esclusi dal conteggio principale. Tutti quelli inclusi nel lancio devono essere completi e collaudati. Il precedente valore 6.500.000 e il gate principale 20.000.000 erano riepiloghi dell'assistente, non decisioni numeriche dell'utente.
 - Stato del registro: 20.000 concept principali; 16 prototipi arcade; 0 giochi principali release-verified. Mini: 20.000 concept, 4 prototipi autonomi (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), 0 release-verified.
 - Tassonomia: 345 famiglie, 100 categorie generali redatte, piano di 600 categorie (100 redatte + 500 pianificate), 1.000 record discovery (100 existing, 500 planned, 400 proposed). Le 400 proposte non sono approvate.
 - Un gioco conta soltanto se è implementato, autonomo, giocabile end-to-end, con loop, controlli, contenuti, salvataggi dove pertinenti, asset CASHUP/licenziati, accessibilità, sicurezza/anti-cheat dove pertinenti, QA dispositivo e approvazione release. Varianti procedurali, reskin, seed e concept non contano.
