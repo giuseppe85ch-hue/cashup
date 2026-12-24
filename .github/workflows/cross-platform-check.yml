@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate CASHUP UI, screens and brand assets
+        run: npm run test:ui-brand-consistency
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
       - name: Validate approved Machines & Mobility divisions and concept catalogue
