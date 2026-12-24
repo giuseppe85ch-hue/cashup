@@ -7,6 +7,8 @@ r = game.move(board([[2,2,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]),"left");
 assert.deepEqual(r.board.slice(0,4),[4,4,0,0]); assert.equal(r.score,4);
 r = game.move(board([[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0]]),"up");
 assert.deepEqual([r.board[0],r.board[4],r.board[8],r.board[12]],[4,4,0,0]); assert.equal(r.score,8);
+r = game.move(board([[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0]]),"down");
+assert.deepEqual([r.board[0],r.board[4],r.board[8],r.board[12]],[0,0,4,4]); assert.equal(r.score,8);
 r = game.move(board([[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,2,2,0]]),"right");
 assert.deepEqual(r.board.slice(12,16),[0,0,2,4]); assert.equal(r.score,4);
 const full = board([[2,4,8,16],[32,64,128,256],[512,1024,2,4],[4,8,16,32]]);
