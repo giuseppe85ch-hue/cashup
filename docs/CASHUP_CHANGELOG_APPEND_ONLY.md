@@ -140,3 +140,11 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Crosswalk:** 84 mapping coprono 27/33 divisioni; 6 senza mapping: division-05, 06, 23, 25, 27, 32. Le 26 voci del monetization map sono aree/prodotti e non possono essere assunte come division IDs.
 - **Persistenza:** risultati dettagliati aggiunti a `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`; nessuna modifica runtime o live.
 - **Limite:** verifica strutturale dei registri, non prova di implementazione, test o release dei moduli.
+
+
+## 2026-12-24 — CASHUP-20261224-016
+- **Origine:** ispezione puntuale dei due commit mancanti da `main` nel compare Git.
+- **Commit:** `75e366361ec6b5096a90b1508717102fadbd5a16` aggiunge `games/mini-games/reflex-arena.html`; `6da2bb95e02e9672db23509475d2f611666fe3d2` elimina lo stesso file come “unintended branch-only”.
+- **Effetto verificato:** il file esiste nel branch integrazione e non esiste in main; il delta netto è una cancellazione. Il branch ha 2.158 commit ahead e 2 behind nello snapshot.
+- **Decisione operativa:** nessuna sincronizzazione automatica, cherry-pick o merge; Reflex Arena è un prototipo nel catalogo mini branch e va revisionato nel diff prima di qualunque integrazione.
+- **Persistenza:** analisi aggiunta al deep audit. Nessuna modifica a main o produzione.
