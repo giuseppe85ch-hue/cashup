@@ -1,0 +1,255 @@
+# CASHUP — Registro maestro persistente di recupero, decisioni e stato
+**Data di aggiornamento:** 24 dicembre 2026  
+**Repository:** `giuseppe85ch-hue/cashup`  
+**Branch:** `integration/cashup-main-sync-2026-12-24`  
+**Scopo:** indice centrale e registro incrementale per conservare fonti, decisioni, stato reale, conflitti e verifiche senza sovrascrivere la storia.
+
+> Questo documento è un indice di continuità e una fotografia verificata del branch, non una dichiarazione che tutto CASHUP sia già recuperato, implementato o pronto al lancio. Le fonti canoniche dettagliate restano nei rispettivi file; non duplicare o cancellare i registri originari.
+
+## 1. Regola permanente di conservazione
+Ogni elemento deve conservare:
+1. fonte originale (conversazione, Library, documento, file, commit, test o provider);
+2. data e versione;
+3. tipo di autorità: decisione esplicita dell'utente, vincolo, approvazione, proposta dell'assistente, requisito, dato di codice, risultato di test, stato live;
+4. stato: idea, approvato, specificato, pianificato, in sviluppo, prototipo, testato, operativo, pubblicato, bloccato, superato;
+5. dipendenze, costi, licenze, rischio e criterio di completamento;
+6. riferimento stabile (percorso file, ID, commit SHA, PR, issue o run CI).
+Non cancellare vecchie decisioni: marcarle superate e collegarle alla decisione più recente. Nessun record di catalogo equivale a prodotto; nessuna schermata equivale a funzione; nessun test statico equivale a prova live; nessun prospect equivale a partner; nessuna commissione non incassata equivale a ricavo.
+
+## 2. Identità e perimetro invariato
+- Marchio CASHUP; slogan UI **IL MOVIMENTO PREMIA**; testo PWABuilder **CASHUP – Passi, premi e cashback**.
+- Ecosistema internazionale, multilingua, multivaluta e multipiattaforma: Web/PWA, Android, iOS e distribuzione OEM/Huawei da verificare.
+- Non è una semplice app contapassi. Il perimetro include commerce, giochi, servizi, contenuti, produttività, mobilità, AI, pagamenti, pubblicità, affiliate, prodotti digitali e opportunità B2B.
+- Tutte le idee approvate e storiche vanno preservate, comprese aste, Deals VIP, seller tools, live, marketplace, prodotti quotidiani, profumi, AI, media, musica, creator, documenti, immagini/video, local discovery e prodotti autonomi.
+- La roadmap storica dei 26 prodotti (20 specializzati, 5 AI e piattaforma) e la tassonomia successiva di 84 moduli sono livelli diversi: conservare entrambi e non dedurre che siano 26 prodotti già implementati.
+
+## 3. Vincoli permanenti e governance
+- Nessuna spesa, abbonamento, upgrade, assunzione, licenza, provider a pagamento, contratto, migrazione live, merge su main, deploy o attivazione finanziaria senza autorizzazione esplicita.
+- Sviluppo giochi e software proprietari internamente da CASHUP; non pagare studi, freelance o creator esterni per produrre giochi. Collaborazioni distributive/licensing solo dopo verifica e approvazione.
+- Nessun dipendente previsto; evitare costi fissi e ricorrenti inutili. Costi di servizi già esistenti non vanno assunti pari a zero: verificare account, uso e fatture.
+- Premi e cashback soltanto con copertura partner effettivamente finanziata/incassata e regole verificate; niente premi a carico di CASHUP e niente pay-to-win nelle competizioni cash.
+- Provider checkout integrati non fanno automaticamente di CASHUP un istituto di pagamento o custode di fondi.
+- BRAIN resta inattivo: nessun agente, modello, tool o spesa automatica senza approvazione.
+- Ripartizione degli utili distribuibili dopo costi, imposte e riserve obbligatorie: 30% compenso fondatore, 25% sviluppo/reinvestimento, 20% riserva aziendale, 15% marketing/acquisizione, 10% innovazione/tecnologia.
+- Ogni divisione deve mantenere modello economico, costi una tantum, costi ricorrenti, costi variabili, finanziamento, break-even e gate. Nessuna previsione senza evidenze.
+
+## 4. Architettura e registri: livelli che non vanno confusi
+### 4.1 Moduli
+`ecosystem/modules.json`: **84 moduli**; stato al branch consultato: **1 active, 10 beta, 73 planned**. Il file è un registro di moduli, non una certificazione che siano tutti operativi.
+
+Elenco completo e stato rilevato:
+- `steps` — CASHUP Steps [beta]
+- `games` — CASHUP Games [beta]
+- `account` — Account & Profile [active]
+- `wallet` — Wallet [planned]
+- `rewards` — Rewards [planned]
+- `market` — Market [planned]
+- `luxury` — Luxury [planned]
+- `deals-auctions` — Deals & Auctions [planned]
+- `seller` — Seller & Business [planned]
+- `social` — Social & Community [planned]
+- `creator` — Creator Studio [planned]
+- `live` — Live [planned]
+- `media` — Media [planned]
+- `travel` — Travel [planned]
+- `food` — Food [planned]
+- `home` — Home [planned]
+- `motor` — Auto & Motor [planned]
+- `fishing` — Fishing [planned]
+- `sports` — Sports [planned]
+- `kids-family` — Kids & Family [planned]
+- `jobs-learning` — Jobs & Learning [planned]
+- `brain-ai` — CASHUP BRAIN & AI [planned]
+- `global-translate` — Global & Translate [planned]
+- `events` — Events & Challenges [planned]
+- `everyday` — CASHUP Everyday [planned]
+- `fragrance` — CASHUP Fragrance [planned]
+- `beauty-care` — CASHUP Beauty & Care [planned]
+- `fashion` — CASHUP Fashion [planned]
+- `watches-jewelry` — CASHUP Watches & Jewelry [planned]
+- `electronics` — CASHUP Electronics [planned]
+- `books-knowledge` — CASHUP Books & Knowledge [planned]
+- `music-audio` — CASHUP Music & Audio [planned]
+- `video-cinema` — CASHUP Video & Cinema [planned]
+- `office-studio` — CASHUP Office & Document Studio [planned]
+- `image-studio` — CASHUP Image Studio [planned]
+- `video-studio` — CASHUP Video Studio [planned]
+- `music-studio` — CASHUP Music Studio [planned]
+- `health-wellness` — CASHUP Health & Wellness [planned]
+- `fitness-training` — CASHUP Fitness & Training [planned]
+- `pets` — CASHUP Pets [planned]
+- `local-services` — CASHUP Local Services [planned]
+- `resale-circular` — CASHUP Resale & Circular [planned]
+- `tickets-experiences` — CASHUP Tickets & Experiences [planned]
+- `mobility-transport` — CASHUP Mobility & Transport [planned]
+- `property-real-estate` — CASHUP Property [planned]
+- `garden-outdoor` — CASHUP Garden & Outdoor [planned]
+- `smart-home` — CASHUP Smart Home [planned]
+- `home-energy` — CASHUP Home Energy [planned]
+- `education-courses` — CASHUP Education [planned]
+- `languages` — CASHUP Languages [planned]
+- `business-suite` — CASHUP Business Suite [planned]
+- `business-procurement` — CASHUP Business Procurement [planned]
+- `payments-network` — CASHUP Payments Network [planned]
+- `finance-tools` — CASHUP Finance Tools [planned]
+- `esim-connectivity` — CASHUP eSIM & Connectivity [planned]
+- `motor-sport` — CASHUP Motorsport [planned]
+- `nautical` — CASHUP Nautical [planned]
+- `equestrian` — CASHUP Equestrian [planned]
+- `outdoor-adventure` — CASHUP Outdoor & Adventure [planned]
+- `family-parenting` — CASHUP Family & Parenting [planned]
+- `restaurant-discovery` — CASHUP Restaurants [planned]
+- `food-delivery` — CASHUP Food Delivery [planned]
+- `warranty-repair` — CASHUP Warranty & Repair [planned]
+- `product-passport` — CASHUP Product Passport [planned]
+- `accessibility-commerce` — CASHUP Accessibility Commerce [planned]
+- `creator-commerce` — CASHUP Creator Commerce [planned]
+- `digital-goods` — CASHUP Digital Goods [planned]
+- `advertising-network` — CASHUP Advertising Network [planned]
+- `partner-network` — CASHUP Partner Network [planned]
+- `business-intelligence` — CASHUP Business Intelligence [planned]
+- `ai-agents-market` — CASHUP AI & Agent Tools [planned]
+- `developer-platform` — CASHUP Developer Platform [planned]
+- `security-privacy-center` — CASHUP Security & Privacy Center [planned]
+- `support-center` — CASHUP Support Center [planned]
+- `maps-discovery` — CASHUP Maps & Discovery [planned]
+- `rewards-business` — CASHUP Business Rewards [planned]
+- `security-continuity-desk` — CASHUP Security & Continuity Desk [beta]
+- `international-compliance-readiness` — CASHUP International Compliance Desk [beta]
+- `notice-appeals-desk` — CASHUP Notice & Appeals Desk [beta]
+- `anti-fraud-reward-protection` — CASHUP Anti-Fraud & Reward Protection [beta]
+- `monetization-control-center` — CASHUP Monetization Control Center [beta]
+- `revenue-settlement-reconciliation` — CASHUP Revenue & Settlement Reconciliation [beta]
+- `pricing-unit-economics` — CASHUP Pricing & Unit Economics [beta]
+- `financial-commerce-reconciliation` — CASHUP Financial & Commerce Reconciliation [beta]
+
+### 4.2 Divisioni economiche
+`ecosystem/cost-funding-matrix.json`: **33 divisioni economiche**, con controlli globali e classi di costo. Elenco:
+1. Core platform, accounts & identity
+2. Steps, movement & health integrations
+3. Rewards, wallet & loyalty
+4. Games — main catalogue
+5. Mini-games — separate catalogue
+6. Arcade, tournaments & Competition Network
+7. Market, Seller, Deals & Auctions
+8. Luxury & collectibles
+9. Live, events & experiences
+10. Social, Community & messaging
+11. Creator, Media & publishing
+12. AI, Brain, Labs, Studio, Translate & Agents
+13. Motor, Auto & Motorsports
+14. Fishing & Outdoor
+15. Kids & Family
+16. Sports & Performance
+17. Simulation & education
+18. Travel & Local services
+19. Food & restaurants
+20. Home, living & energy
+21. Jobs & opportunities
+22. Finance & payments
+23. Education & skills
+24. Fragrance & daily-use products
+25. Machines & Mobility World
+26. Electronics & Technology
+27. Electric Motors & Powertrain
+28. Advertising & publisher network
+29. Affiliate & partner commerce
+30. Internationalization & localization
+31. Trust, safety, legal & operations
+32. Universal customization & creator workshop
+33. Maps, discovery & recommendations
+
+### 4.3 Tracciabilità economica
+`ecosystem/module-economic-traceability.json`: 84 mapping, uno per ciascun modulo, verso le 33 divisioni economiche. È copertura documentale di tracciabilità, non prova di implementazione o di ricavi.
+
+### 4.4 Discrepanza aperta da risolvere
+`ecosystem/division-monetization-map.json` contiene **26 divisioni**, mentre la matrice cost/funding e il traceability registry contengono **33**. La mappa da 26 non deve essere trattata come sostituto della matrice da 33. Occorre riallinearla senza perdere le 26 voci e verificare ogni ID/ambito; non dichiarare completata la riconciliazione finché i 33 ID non sono coperti.
+
+## 5. Opportunità e cataloghi commerciali
+Fonti principali:
+- `ecosystem/profit-focused-global-opportunities-2026-12-21.json` + 10 shard: **5.000 ipotesi profit-oriented**, 100 settori, 50 record per settore. Backlog, non prodotti implementati.
+- `ecosystem/opportunity-backlog-2026-12-21.json`: 200 record complementari.
+- `ecosystem/international-opportunity-backlog-2026-12-21.json`: 160 record nella versione consultata.
+- `ecosystem/ad-affiliate-opportunities-500-2026-12-21.json`: 500 idee pubblicitarie/affiliate.
+- `ecosystem/ad-affiliate-detailed-ops-500-2026-12-21.json`: 500 idee operative advertising/affiliate.
+- Portfolio audit del 24/12 riporta inoltre 1.230 idee complementari aggregate da sei registri. Le definizioni e le sovrapposizioni fra registri devono essere riconciliate per evitare doppio conteggio.
+- Totale aritmetico di 7.230 record è stato usato come aggregato documentale di cataloghi diversi; **non** è un numero di prodotti unici verificati. La deduplicazione semantica completa e l'incrocio di tutti i cataloghi non risultano conclusi.
+- I 32 partner candidati/prospect citati nel portfolio non risultano contattati o contrattualizzati; nessun accordo, SDK/API, campagna, postback, payout o ricavo live verificato.
+- Ogni opportunità deve essere validata per compratore, problema, alternative, budget, prezzo, margine, CAC, retention, costi, dati, normativa e proprietà intellettuale. Nessuna candidatura o contatto senza autorizzazione.
+
+## 6. Giochi — riferimento decisionale
+Fonte normativa: `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`; policy tecnica: `games/catalog-policy.json`.
+- Catalogo principale: 25.000.000 giochi distinti e completi come obiettivo.
+- Gate al lancio: almeno 20.000.000 giochi principali completi, giocabili, testati e approvati singolarmente.
+- Mini-giochi: l'utente richiede tutti i mini-giochi completi al lancio, in sezione separata. Il numero 6.500.000 è registrato nei documenti precedenti ma la conferma primaria diretta non è stata recuperata: trattarlo come target numerico provvisorio, non come citazione certa dell'utente.
+- Stato del registro: 20.000 concept principali; 16 prototipi arcade; 0 giochi principali release-verified. Mini: 20.000 concept, 4 prototipi autonomi (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), 0 release-verified.
+- Tassonomia: 345 famiglie, 100 categorie generali redatte, piano di 600 categorie (100 redatte + 500 pianificate), 1.000 record discovery (100 existing, 500 planned, 400 proposed). Le 400 proposte non sono approvate.
+- Un gioco conta soltanto se è implementato, autonomo, giocabile end-to-end, con loop, controlli, contenuti, salvataggi dove pertinenti, asset CASHUP/licenziati, accessibilità, sicurezza/anti-cheat dove pertinenti, QA dispositivo e approvazione release. Varianti procedurali, reskin, seed e concept non contano.
+- Preservare giochi da tavolo/carte/dama/bocce/dadi, arcade, tornei, caccia simulata con cani e squadre, cura/addestramento animali, tiro simulato, tiro con arco, equitazione/Palio/trotto/galoppo/salto/carri/polo, pallanuoto, gare acquatiche/mare, motorsport, pesca e tutte le altre famiglie del catalogo. Esperienze brevi e lunghe; target bambini, ragazzi, adulti e persone con disabilità, con sicurezza/accessibilità.
+
+## 7. Prodotti/verticali da preservare
+- Core/account/profili, STEPS, punti/missioni, Rewards, Wallet, eventi, calendario, Hall of Fame, Mystery Box, mappe e discovery.
+- MARKET, LUXURY, DEALS/DEAL VIP, SELLER, AUCTIONS, LIVE, ARCADE/GAMES, MOTOR, FISHING, KIDS, SPORTS, SIM, SOCIAL, CONNECT, CREATOR, MEDIA, MUSIC, TRAVEL, FOOD, HOME, JOBS.
+- AI/BRAIN/LABS/STUDIO/TRANSLATE/AGENTS, documenti/PDF/Word, image/video creator, music identification/discovery, agent studio.
+- AutoCare AI in AUTO & MOBILITY; LocalPost AI per business/marketing; ReputaAI Hospitality; Fragrance; Pay Network; Everyday essentials; Machines & Mobility World; Electronics & Technology; Electric Motors & Powertrain; advertising/publisher network; affiliate/partner commerce; localization; trust/safety/legal/operations; universal customization; maps/discovery/recommendations.
+- Machines & Mobility World: 326 concept in 16 famiglie più 73 concept motorsport documentati; backlog, non prodotti realizzati. Marchi/modelli/eventi/circuiti reali richiedono diritti.
+- Everyday: strumenti digitali per casa/bollette/risparmio, spesa/dispensa, organizzazione, accessibilità, animali e mobilità. Hardware e prodotti fisici richiedono due diligence su domanda, sicurezza, fornitori, logistica e conformità.
+- Fragrance: discovery/commerce/marketplace e possibile private label futuro, non linea già commercializzata.
+- Pay Network: checkout e provider autorizzati, non custodia fondi né servizio finanziario regolamentato prestato autonomamente da CASHUP.
+
+## 8. Tecnologia e stato effettivo rilevato
+- Repo pubblico `giuseppe85ch-hue/cashup`; branch di lavoro `integration/cashup-main-sync-2026-12-24`; sito noto `https://cashup-859.pages.dev/`.
+- Snapshot corrente branch: 628 oggetti, 588 file, 40 directory, tree API non troncato. Snapshot `main`: 78 oggetti nella verifica corrente. PR #32 open, draft, non merged, base main. Il branch non è produzione.
+- Supabase live audit del 24/12: progetto attivo/healthy, 20 tabelle applicative, RLS su tutte; 16 FORCE RLS, 4 senza FORCE RLS da valutare. 16 migrazioni nella history; iniziali BRAIN 0001–0003 non presenti in history remota (registrate come applicate manualmente). Non eseguire reset/db push/baseline finché divergenza non è risolta.
+- Progress tables `player_game_progress` e `player_content_progress` presenti live, RLS/FORCE RLS, 1 salvataggio gioco e 0 progressi contenuto al momento dell'audit. RPC `cashup_save_game_progress` assente live e migration del branch non applicata: cloud sync non operativo.
+- BRAIN live: 550 record, tutti planned; 263 read_only e 287 approval_required; 0 active/testing. `autonomy_enabled=false`, emergency stop true, max automated spend €0, 0 task e 0 approval. I 550 profili non sono agenti operativi.
+- Web/PWA pubblica; il branch non viene pubblicato automaticamente. Android APK precedentemente installato sul Poco M7 4G ma la build più recente e il test fisico vanno verificati. iOS: bundle CI non equivale a IPA firmato/TestFlight/store review; iscrizione Apple Developer non confermata.
+- Steps: test precedente 20 passi reali → 38 conteggiati (+90%) sul dispositivo; serve nuova prova misurata. Nessun premio prima di accuratezza e antifrode.
+- Pagamenti, cashback, ads, affiliate e payout non risultano attivi. Servono sandbox E2E, HMAC, replay protection, idempotenza, rimborsi, settlement e partner funding prima di denaro reale.
+- Account deletion: test SQL/statici non sostituiscono E2E live con pulizia Storage/relazioni.
+- Privacy/termini: bozze non pubblicabili; mancano dati titolare/contatti/retention/vendor/basi giuridiche/trasferimenti e revisione legale.
+- Costi: nessuna nuova spesa o spesa ricorrente autorizzata nella matrice; costi di servizi esistenti sconosciuti finché non controllati account e fatture.
+
+## 9. CI: fotografia e correzione in corso
+- Sul commit `4dd20b674a17e73e7f69ab7a4f090959fd9bac39`: dependency security SUCCESS; product workspace FAILURE sul gate giochi; cross-platform QUEUED; native validation IN_PROGRESS (expo-check SUCCESS, android-release in progress).
+- Diagnosi dal codice: il gate giochi aveva assunzioni incoerenti rispetto alla policy appena corretta: `hasUpperLimit` forzato a false senza fonte primaria e conteggio dei quattro prototipi mini confuso con i mini-giochi release-ready.
+- Correzioni apportate nei file policy/index e validator/test: `hasUpperLimit=null` finché non c'è decisione primaria; `currentPlayableCount=0` release-verified e `currentPlayablePrototypeCount=4` separato. I test ora esprimono questa distinzione.
+- Ultimo head registrato prima di creare questo documento: `ca21cf5285dd0fab5b02ea0c1ab0e04159a59244`. Nuove run CI automatiche erano in coda/in corso; non sono ancora prova di successo. Rileggere l'esito sul commit finale dopo ogni modifica.
+
+## 10. Decisioni economiche e ricavi
+- Modelli: pubblicità (solo dopo consenso e policy), rewarded ads volontarie, affiliate disclosed con merchant che gestisce fulfillment, offerwall, sponsorizzazioni, missioni/eventi finanziati da partner, paid listings/visibilità, marketplace, abbonamenti/VIP, cosmetici e pacchetti, licensing, B2B/SaaS e prodotti digitali.
+- CASHUP non anticipa cashback o premi; i fondi devono essere realmente finanziati e riconciliati.
+- I ricavi da commissioni sono cash solo dopo incasso e riconciliazione. Lead, preventivi, ordini non pagati e commissioni approvate non sono ricavi.
+- Payment provider integrations devono essere autorizzate e usare contratti/ruoli regolatori corretti; CASHUP non custodisce fondi in proprio.
+
+## 11. Lacune di recupero e verifiche da chiudere
+1. Inventario uno-a-uno di tutti i 588 file, 177 documenti e tutti i record JSON del branch; identificare duplicati, fonti, versioni e dipendenze.
+2. Ricostruzione delle conversazioni storiche: il recupero personale restituisce estratti, non trascrizioni complete di ogni chat; le fonti Library vanno inventariate e collegate.
+3. Riconciliare la matrice economica 33 divisioni con la vecchia mappa monetization 26 divisioni; verificare tutti gli 84 moduli.
+4. Deduplicazione semantica e crosswalk completo dei cataloghi opportunità, conservando tutti gli ID originali.
+5. Concludere CI su head aggiornato e correggere ogni failure, senza dichiarare test non eseguiti.
+6. Verifiche reali su Android/iOS, sensori Steps, account deletion, Supabase live, sandbox pagamenti e sicurezza.
+7. Verificare tutte le divisioni e i prodotti, le specifiche, i contratti dati, i costi e le licenze.
+8. Convalidare IP, privacy, minori, accessibilità, mercati e localizzazioni.
+9. Verificare costi effettivi degli account e servizi, senza abilitare upgrade o spese.
+10. Riesaminare tutte le PR storiche e i file mancanti non integrati, senza chiudere o unire PR automaticamente.
+
+## 12. Criterio di completamento del recupero
+Il recupero documentale è completo solo quando tutte le fonti accessibili sono inventariate, ogni requisito/decisione è collegato a una fonte e a una versione, i conflitti sono risolti o dichiarati, i file sono persistiti nel repository, e un controllo di copertura non lascia aree senza classificazione. Il completamento del recupero non equivale al completamento del software, al rilascio o alla validazione commerciale. La dicitura finale `RECUPERO COMPLETO: È CONCLUSO` si usa soltanto dopo prova di copertura totale delle fonti effettivamente accessibili e riconciliazione di tutte le aree; non si promette accesso a conversazioni o sistemi che non sono recuperabili.
+
+## 13. Fonti canoniche e ordine di lettura
+1. `docs/CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md`
+2. `docs/CASHUP_MASTER_REGISTRY_INDEX_2026-12-15.md`
+3. `docs/CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md`
+4. `docs/CASHUP_CUMULATIVE_ECOSYSTEM_AUDIT_2026-12-24.md`
+5. `docs/CASHUP_FULL_ECOSYSTEM_COMPLETION_PROGRAM_2026-12-24.md`
+6. `docs/CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md`
+7. `docs/CASHUP-EXECUTION-STATUS-2026-12-24.md`
+8. `docs/CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md`
+9. `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`
+10. `ecosystem/modules.json`, `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceability.json`
+11. Cataloghi completi `ecosystem/`, `games/`, `agents/`, `supabase/`, `scripts/`, `plugins/`, `security/` e cartelle verticali.
+
+## 14. Registro aggiornamenti
+- 24/12/2026: nuova fotografia branch 628 oggetti/588 file; 84 moduli e 33 divisioni da matrice economica; discrepanza mappa monetizzazione 26; status CI e failure del gate giochi registrati; semantica policy giochi corretta senza inventare decisioni non confermate.
+- Ogni nuovo aggiornamento deve aggiungere data, commit SHA, file modificati, test e stato; non sovrascrivere le fotografie precedenti.
