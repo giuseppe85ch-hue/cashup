@@ -112,7 +112,8 @@
     "test:service-cost-register": "node scripts/test-service-cost-register.cjs",
     "test:ui-brand-consistency": "node scripts/test-ui-brand-consistency.cjs",
     "test:module-economic-traceability": "node scripts/test-module-economic-traceability.cjs",
-    "test:native-bridge-origin": "node scripts/test-native-bridge-origin.cjs"
+    "test:native-bridge-origin": "node scripts/test-native-bridge-origin.cjs",
+    "test:cloud-progress-isolation": "node scripts/test-cloud-progress-owner-isolation.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
