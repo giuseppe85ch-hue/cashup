@@ -278,3 +278,14 @@ The 19 Nov snapshot confirms historical RLS/FORCE RLS checks, 550 planned BRAIN 
 - Verified dossier size after append: 193,254 characters.
 
 All 68 image objects were reviewed as contact sheets and hashed. The four historical APK binaries are inventoried but not yet audited for signing, embedded commit, permissions, endpoints or runtime; the personal INPS PDF is excluded from CASHUP scope.
+
+
+## Update 24 December 2026 — Forensic Android APK audit (Appendix O)
+
+Appendix O examines all four historical APK binaries. Four names correspond to three unique byte contents; `app-debug.apk` and `cashup-steps-debug.apk` are exact duplicates. All manifests identify `com.cashup.mobile` v1.0.0, minSdk 26/targetSdk 36, and mark the app debuggable, backup-enabled and cleartext-traffic-enabled: these are debug builds, not production release packages.
+The 20 Nov `app-debug(1).apk` includes a 1.27MB React Native bundle containing a WebView to the live CASHUP site and a Health Connect bridge that requests stepCount read permission and queries the cumulative daily sum. This supersedes the earlier 18 Nov instruction snapshot saying Health Connect was not integrated, but does not prove physical-device accuracy or correct operation on the user's phone. The later hardware STEP_COUNTER design is a separate architecture.
+- Dossier commit: `67ed4a430a9daca491b9c940565c8544cf5bdf0f`
+- Dossier content blob SHA: `df0231850c5861c6363abfd4656a5ecaa3a3a491`
+- Verified dossier size after append: 197,696 characters.
+
+APK signature provenance, build-to-commit correspondence, release signing and physical-device health accuracy remain unverified. No APK was rebuilt, signed or published.
