@@ -2,16 +2,16 @@
   "schemaVersion": 3,
   "catalogName": "CASHUP Main Games",
   "mainCatalog": {
-    "targetFullGames": null,
+    "targetFullGames": 2000000,
     "countIncludesMiniGames": false,
     "unit": "distinct complete game products",
     "qualityStandard": "A title counts only after its own implemented gameplay loop, controls, progression, content, original or licensed assets, audio, save state, accessibility, multiplayer/security where applicable, device QA and release approval are complete.",
     "generationPolicy": "Procedural seeds, reskins, difficulty changes, map rotations, rule presets and cosmetic variations never count as separate complete games.",
-    "currentStatus": "approved open-ended main catalog with a 25,000,000 complete-game target; at least 20,000,000 complete and QA-approved main games required at launch; current index is concepts/prototypes, not complete release-ready games",
-    "launchReleasePolicy": "At least 20,000,000 individually completed, playable, tested and quality-approved main games are required before launch; the total catalog target is 25,000,000 complete main games and remains open-ended beyond that. Never represent concepts or generated variants as playable games.",
-    "minimumCompleteGames": 25000000,
+    "currentStatus": "approved target of 2,000,000 distinct complete main games; current index is concepts/prototypes, not complete release-ready games",
+    "launchReleasePolicy": "The target is 2,000,000 individually completed, playable, tested and quality-approved main games. Never represent concepts or generated variants as playable games.",
+    "minimumCompleteGames": 2000000,
     "hasUpperLimit": false,
-    "launchReadyGames": 20000000
+    "launchReadyGames": 2000000
   },
   "miniGames": {
     "separateCatalog": true,
@@ -19,12 +19,12 @@
     "catalogPath": "games/mini-games/catalog.json",
     "sectionTitle": "CASHUP Mini-Games",
     "sectionIsSeparate": true,
-    "targetCount": 6500000,
-    "requiredLaunchReadyCount": 6500000,
+    "targetCount": 20000,
+    "requiredLaunchReadyCount": 20000,
     "currentIndexedConceptCount": 20000,
     "currentPlayableCount": 0,
     "maximum": null,
-    "status": "6,500,000 individually complete, playable, tested and quality-approved mini-games required at launch in a separate catalog; 20,000 concepts indexed today and 0 release-verified playable"
+    "status": "20,000 distinct mini-games targeted in a separate catalog; 20,000 concepts indexed today and 0 release-verified playable"
   },
   "taxonomy": {
     "currentFamilyCount": 345,
