@@ -1304,3 +1304,35 @@ The earliest source files date to 17 Nov 2026. This appendix reads the core firs
 ## M.8 Historical decision and implementation reconciliation
 The 17 Nov source artefacts preserve the initial consumer-product frame: a free-to-use app concept, daily steps, points, stores/offers, rewards, referrals and wallet, with no real payment or reward promise. Later expansions into the multi-vertical global ecosystem are dated additions, not evidence that the original prototype contained those features. Later company formation/operating budgets must be reconciled separately from the original user's no-cost-to-consumer principle; neither should be silently erased.
 The first actual playable game asset found in this Library tranche is `tap-rush.html`. The many later game catalogue records and prototypes must be counted by their own acceptance criteria, not inferred from the presence of this one HTML game.
+
+
+# APPENDIX N — Full visual Library inventory, fourth web revision and 19 Nov technical baseline (24 December 2026)
+
+## N.1 Visual asset inventory and duplicate check
+All 68 image objects in the Library were materialized and reviewed in six contact sheets:
+- 36 JPEG objects, predominantly vertical phone screenshots (709×1536) from early GitHub/Supabase/repository and app workflow sessions.
+- 32 PNG objects, predominantly brand, icon, division, KIDS, Deals, dashboard, ecosystem and presentation concepts (mostly 1254×1254 or 1536×1024; one 1774×887 icon comparison).
+- Exact SHA-256 comparison identified five duplicate pairs: `72104.jpg` / `72104(1).jpg`; `72708.jpg` / `72708(1).jpg`; `72102.jpg` / `72102(1).jpg`; `72111.jpg` / `72111(1).jpg`; `72103.jpg` / `72103(1).jpg`. Thus the 68 image objects represent 63 byte-distinct images. This does not imply 63 different product designs; several PNGs are successive brand treatments or similar layouts.
+- The PNGs establish visual exploration of the CASHUP wordmark, emerald/gold/black/cyan palette, C-arrow globe/coin motifs, Market, Deals, KIDS and multi-division ecosystem grid. They are design proposals/visual references, not proof that all those icons, screens or brand variants were implemented in the app.
+- The screenshots show early GitHub/Supabase work and account/project screens. Screenshots are point-in-time visual evidence only; current repository, provider/database state and CI remain authoritative for present status. One image is a personal administrative-document screenshot; no personal/benefit details are reproduced in this project dossier.
+
+## N.2 Fourth web prototype — 17 Nov 23:11
+Library artefact `index(4).html` (13,398 bytes; actual text 13,303 chars) is a later Italian web demo with Home, STEPS, rewards, shops, referrals, wallet and profile; Supabase email registration/login/logout is wired in the HTML. The page itself explicitly says:
+- account registration/login is available;
+- real steps are not yet counted and health data is not connected;
+- rewards, cashback and payments are inactive;
+- wallet is demonstrative and contains no money or transactions;
+- shops/offers and referrals are future work;
+- profile is stored locally on the device.
+This confirms a real Auth UI integration in that historical HTML snapshot, but no real steps, payments, rewards or commerce.
+
+## N.3 19 Nov technical baseline — historical database and BRAIN security snapshot
+Source `CASHUP_scheda_stato_tecnico_2026-11-19.txt` (3,708 bytes) records project `fzcricigqqpzcujrenkf`, region eu-west-1, Free plan, PostgreSQL 17.12 and `ACTIVE_HEALTHY` at that historical check. It listed RLS and FORCE RLS on the checked application tables and 550 planned agent rows plus 550 agent-spec rows. The BRAIN controls were `autonomy_enabled=false`, `emergency_stop=true`, automated spend limit €0, and human approval required for financial and high-risk actions. The 550 rows were explicitly role/spec records, not active agents; no Edge Function/runtime was installed at that time.
+The same note records no verified TOTP MFA factor then, leaked-password protection unavailable on the Free plan, no automatic backups on that plan, and no full database dump available from the phone-only workflow. These are historical 19 Nov facts, not current-state claims; later security work/MFA status supersedes where independently verified. The note expressly says it is not a full database backup and cannot restore the project.
+
+## N.4 Package metadata and Android source instructions
+The original `package.json` is a 386-byte Expo SDK 54 / React Native 0.81.4 scaffold with `expo start` and `expo run:android` scripts, AsyncStorage and Supabase JS dependencies. It is not a complete lockfile, release configuration or signed app package.
+The duplicated `ISTRUZIONI_CASHUP_ANDROID.txt` files (794 bytes each) are byte-identical. They describe the early Android source as Expo with Supabase login/profile, but explicitly state STEPS, rewards, shops, wallet and payments were demo, Health Connect was not integrated/verified, and no APK had yet been compiled/tested at that historical moment. Later build evidence is separate and must be tied to exact commit/run, not retroactively applied to this 18 Nov snapshot.
+
+## N.5 Scope of this visual tranche
+The 68 image files were visually inspected in contact sheets and hashed for exact duplicates. The 4 historical APK files remain separate binary artefacts with recorded Library names, sizes and upload dates; this appendix does not claim their signing certificates, package IDs, embedded source commit, API endpoints, permissions, SDK provenance, or runtime behaviour have been independently audited. The 98,834-byte INPS PDF is a personal administrative record rather than a CASHUP product artefact and is excluded from project-scope extraction.
