@@ -20,3 +20,33 @@ input,select,textarea{accent-color:var(--cu-green)}
 :focus-visible{outline:2px solid var(--cu-green)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(min-width:900px){main{padding-top:30px}}
+
+/* Shared component polish for all CASHUP product and operations pages */
+:where(.hero,.panel,.stat,.card,.item,.metric,.auth-card,.notice){border-radius:var(--cu-radius);box-shadow:0 7px 22px rgba(0,0,0,.14)}
+:where(.hero,.panel,.stat,.card,.item,.metric,.auth-card){border-color:var(--cu-line)}
+:where(.hero){position:relative;overflow:hidden}
+:where(.hero)::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--cu-green),var(--cu-gold));opacity:.8}
+:where(.panel,.card,.stat,.item){transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+:where(.panel,.card,.item):hover{border-color:rgba(66,232,144,.34);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+:where(h1,h2,h3){text-wrap:balance;letter-spacing:-.018em}
+:where(h1){line-height:1.12}
+:where(p){text-wrap:pretty}
+:where(.tag){border:1px solid rgba(66,232,144,.14);letter-spacing:.025em}
+:where(.notice){border-radius:0 12px 12px 0}
+:where(input,select,textarea){background-color:#0b170f;border-color:#34543e;color:var(--cu-text);min-height:42px}
+:where(input,select,textarea):focus{border-color:var(--cu-green);box-shadow:0 0 0 3px rgba(66,232,144,.12);outline:none}
+:where(button){font-weight:600;letter-spacing:.005em}
+:where(button.primary,.primary){box-shadow:0 5px 16px rgba(66,232,144,.12)}
+:where(button:disabled){filter:saturate(.35);cursor:not-allowed}
+:where(table){font-variant-numeric:tabular-nums}
+:where(th){color:#d8f6e2;font-weight:650}
+:where(td,th){border-color:rgba(66,232,144,.12)}
+:where(footer){opacity:.9}
+@media(max-width:640px){
+  :where(header){gap:12px;align-items:center;flex-wrap:wrap}
+  :where(main){padding-left:14px;padding-right:14px}
+  :where(.hero){padding:18px!important}
+  :where(.stats,.actions,.tabs){gap:8px}
+  :where(.stat){min-width:calc(50% - 8px)}
+  :where(button){min-height:44px}
+}
