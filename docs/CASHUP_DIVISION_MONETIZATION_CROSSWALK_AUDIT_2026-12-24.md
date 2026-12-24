@@ -16,7 +16,7 @@
 - `ecosystem/module-economic-traceability.json`: 84 mapping, uno per ciascun modulo.
 - Verifiche eseguite: nessun ID modulo duplicato nella tracciabilità; nessun modulo del registro senza mapping; nessun mapping verso una divisione economica inesistente; tutti gli 84 riferimenti puntano a uno dei 33 ID economici.
 - Pertanto la tracciabilità **modulo → divisione economica** è completa a livello di registro. Ciò non dimostra che il modulo sia implementato o operativo.
-- Distribuzione dei mapping per divisione economica: 26 delle 33 divisioni hanno almeno un modulo associato; sette divisioni non hanno un modulo assegnato nell'attuale traceability registry. La lista è determinata dai mapping effettivi: division-05, division-06, division-23, division-25, division-27, division-28, division-32. (La division-25 compare nel registro ma non ha un modulo collegato; la mappa monetization ha invece una voce Machines & Mobility World.)
+- Distribuzione dei mapping per divisione economica, ricalcolata direttamente dai 84 mapping: **27 delle 33 divisioni** hanno almeno un modulo associato; **sei** non hanno un modulo assegnato: division-05, division-06, division-23, division-25, division-27, division-32. La division-28 Advertising & publisher network è collegata al modulo advertising-network e NON appartiene alla lista delle divisioni senza modulo. Questa statistica è distinta dalle sei divisioni prive di una categoria diretta nella mappa monetization: sono due crosswalk differenti.
 
 ## 3. Regola di riconciliazione
 Non rinominare, cancellare o fondere le 26 voci della mappa. Non assegnare automaticamente una monetizzazione a una divisione solo perché i nomi sembrano simili. Il crosswalk definitivo deve contenere per ciascuna voce:
@@ -36,3 +36,14 @@ Fino alla revisione, le relazioni non dimostrate restano `unresolved`. Le 26 voc
 - I moduli 84 sono unità funzionali, non divisioni e non voci monetization.
 - Lo stato active/beta/planned non certifica il rilascio commerciale.
 - Nessun modello di monetizzazione abilita automaticamente pagamenti, pubblicità, cashback, affiliate, commissioni o contratti live.
+
+
+## Addendum correzione conteggio divisioni coperte da moduli — 24/12/2026
+
+La precedente versione di questo audit riportava 26 divisioni coperte e 7 senza modulo, includendo erroneamente division-28. Nuovo ricalcolo diretto di `ecosystem/modules.json`, `ecosystem/module-economic-traceability.json` e `ecosystem/cost-funding-matrix.json`:
+- 84 moduli, 84 mapping, 84 module_id unici;
+- 27 divisioni economiche distinte raggiunte da almeno un mapping;
+- 6 divisioni senza modulo: division-05, division-06, division-23, division-25, division-27, division-32;
+- division-28 Advertising & publisher network è mappata al modulo advertising-network.
+
+Non confondere: il crosswalk monetization ha 6 divisioni senza categoria diretta (division-01, 02, 03, 28, 30, 31); il crosswalk moduli ha 6 divisioni senza modulo (division-05, 06, 23, 25, 27, 32). Gli insiemi sono diversi. Le 26 aree monetization restano tutte raggiunte nel crosswalk funzionale registrato, senza implicare copertura economica o implementazione.
