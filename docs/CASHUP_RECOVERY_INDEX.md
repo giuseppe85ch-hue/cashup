@@ -1,0 +1,30 @@
+# CASHUP — indice permanente del recupero
+
+**Registro principale aggiornato:** 24 dicembre 2026  
+**Repository:** `giuseppe85ch-hue/cashup`  
+**Branch di lavoro:** `integration/cashup-main-sync-2026-12-24`  
+**PR:** #32 (open, draft, non merged alla verifica).
+
+## Punto di ingresso obbligatorio
+- **Registro maestro corrente:** [CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md](CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md)
+- **Specifica master dell'ecosistema:** [CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md](CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md)
+- **Dossier approfondito:** [CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md](CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md)
+- **Audit cumulativo:** [CASHUP_CUMULATIVE_ECOSYSTEM_AUDIT_2026-12-24.md](CASHUP_CUMULATIVE_ECOSYSTEM_AUDIT_2026-12-24.md)
+- **Programma di completamento:** [CASHUP_FULL_ECOSYSTEM_COMPLETION_PROGRAM_2026-12-24.md](CASHUP_FULL_ECOSYSTEM_COMPLETION_PROGRAM_2026-12-24.md)
+- **Registro storico e decisioni:** [CASHUP_MASTER_ARCHIVE_RECOVERY_2026-12-24.md](CASHUP_MASTER_ARCHIVE_RECOVERY_2026-12-24.md) e [CASHUP_RECOVERY_2026-12-23_24_MASTER_ADDENDUM.md](CASHUP_RECOVERY_2026-12-23_24_MASTER_ADDENDUM.md)
+- **Giochi — decisioni:** [CASHUP-GAMES-DECISIONS-2026-12-24.md](CASHUP-GAMES-DECISIONS-2026-12-24.md)
+- **Opportunità e portfolio:** [CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md](CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md)
+- **Stato esecuzione:** [CASHUP-EXECUTION-STATUS-2026-12-24.md](CASHUP-EXECUTION-STATUS-2026-12-24.md)
+- **Audit Supabase live:** [CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md](CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md)
+
+## Registri dati canonici
+- Moduli: `ecosystem/modules.json`
+- 33 divisioni economiche: `ecosystem/cost-funding-matrix.json`
+- Collegamento 84 moduli → 33 divisioni: `ecosystem/module-economic-traceability.json`
+- Mappa monetizzazione divisioni (26 voci, da riallineare): `ecosystem/division-monetization-map.json`
+- Catalogo principale giochi e tassonomia: `games/catalog-policy.json`, `games/catalog-index.json`, `games/families.json`
+- Mini-giochi: `games/mini-games/catalog.json` e `games/mini-games/README.md`
+- Opportunità: cartelle e registri sotto `ecosystem/`, con audit nel portfolio.
+
+## Regola di continuità
+Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare branch/head, PR, CI, fonti e stato live. Ogni aggiornamento deve essere salvato con commit e annotato nel registro. Non dichiarare completato un elemento senza evidenza. Le decisioni storiche restano conservate; le nuove decisioni le superano solo quando sono esplicite e datate.
