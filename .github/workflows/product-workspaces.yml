@@ -72,3 +72,5 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
+      - name: Check 25M main game variants and separate mini-game catalogue
+        run: npm run test:game-catalog
