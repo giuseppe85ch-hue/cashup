@@ -99,3 +99,12 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **File persistito:** `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`, con inventario, discrepanze, stato, criteri e ordine accelerato.
 - **Limiti:** i 642 oggetti non sono stati tutti letti individualmente; 192 documenti e file di codice richiedono audit contenutistico sistematico. Tutti i thread di chat non sono disponibili come trascrizione integrale. Nessuna modifica live, merge, deploy produzione, spesa o contatto commerciale.
 - **Stato:** checkpoint documentale salvato e verificato; recupero e completamento complessivo ancora in lavorazione.
+
+
+## 2026-12-24 — CASHUP-20261224-011
+- **Origine:** issue #33 e confronto dei file giochi attivi sul branch.
+- **Tipo:** rettifica provenienza e coerenza di policy.
+- **Decisioni primarie:** catalogo principale oltre 25.000.000; nessun gate numerico principale al lancio recuperato; 20.000 mini-giochi separati. 16 prototipi arcade e 4 mini-game prototypes, nessuno release-verified.
+- **Correzioni:** `games/PLAYABLE_GAMES.md` non deve più riportare il target assistente 6.500.000; `scripts/validate-game-catalog-policy.cjs` non deve più presentare tale target nel messaggio di errore. Policy/index/catalogo mini e altri validator sono stati già riallineati in commit precedenti.
+- **Issue:** commento di provenienza pubblicato in issue #33 (comment ID 8044293905); issue resta open fino a CI e controllo incrociato finale.
+- **Stato:** aggiornamento su branch, non merge né release.
