@@ -92,5 +92,10 @@ vm.runInNewContext(ui, {
 assert.deepEqual(restoredNodes["#merge-board"].children.slice(0,2).map(cell=>cell.textContent), ["4","2"], "reloading must restore the saved board");
 assert.equal(restoredNodes["#merge-score"].textContent, "4", "reloading must restore the saved score");
 assert.match(restoredNodes["#merge-status"].textContent, /Partita ripristinata/, "reloaded game must announce session restoration");
+assert.equal(restoredNodes["#merge-undo"].disabled, false, "reload must preserve the available undo action");
+restoredNodes["#merge-undo"].click();
+assert.deepEqual(restoredNodes["#merge-board"].children.slice(0,2).map(cell=>cell.textContent), ["2","2"], "undo must still restore the prior board after reload");
+assert.equal(restoredNodes["#merge-score"].textContent, "0", "undo after reload must restore the prior score");
+
 
 console.log("CASHUP tile-merging engine and one-step undo tests passed.");
