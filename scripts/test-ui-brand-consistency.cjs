@@ -52,6 +52,18 @@ assert.ok(games.includes("Questi tre prototipi") && games.includes("Sei nuovi pr
 assert.ok(native.includes("Pressable") && native.includes("errorOverlay") && native.includes("Riprova"), "Native connection-error retry screen missing");
 
 
+
+function collectHtml(dir) {
+  return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const relative = path.posix.join(dir, entry.name);
+    if (entry.isDirectory()) return collectHtml(relative);
+    return entry.isFile() && entry.name.endsWith(".html") ? [relative] : [];
+  });
+}
+const allPrimaryHtml = ["index.html", ...["agents", "ecosystem", "games"].flatMap(collectHtml), "privacy.html", "terms.html"];
+const unthemedPages = allPrimaryHtml.filter((file) => !read(file).includes("/assets/cashup-visual-system.css"));
+assert.deepEqual(unthemedPages, [], "Every CASHUP HTML page must load the shared visual system");
+
 const visualCss = read("assets/cashup-visual-system.css");
 const iconSprite = read("assets/cashup-icons.svg");
 assert.ok(visualCss.includes("@media(prefers-reduced-motion:reduce)"), "Reduced-motion accessibility rules missing");
