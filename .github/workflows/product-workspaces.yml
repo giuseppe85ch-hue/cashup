@@ -1,0 +1,40 @@
+name: CASHUP product workspace checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "localpost/**"
+      - "reputai/**"
+      - "autocare/**"
+      - "scripts/test-*-workspace.cjs"
+      - "package.json"
+      - ".github/workflows/product-workspaces.yml"
+  push:
+    branches: ["integration/**"]
+    paths:
+      - "localpost/**"
+      - "reputai/**"
+      - "autocare/**"
+      - "scripts/test-*-workspace.cjs"
+      - "package.json"
+      - ".github/workflows/product-workspaces.yml"
+permissions:
+  contents: read
+concurrency:
+  group: cashup-product-workspaces-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  product-workspaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check LocalPost AI workspace
+        run: npm run test:localpost
+      - name: Check ReputaAI Hospitality workspace
+        run: npm run test:reputaai
+      - name: Check AutoCare AI workspace
+        run: npm run test:autocare
