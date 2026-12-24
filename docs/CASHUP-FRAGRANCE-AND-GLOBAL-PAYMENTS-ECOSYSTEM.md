@@ -158,3 +158,11 @@ Business: net revenue after direct costs, contribution margin, CAC, LTV, payback
 - EU product compliance in e-commerce: https://taxation-customs.ec.europa.eu/customs/eu-customs-union-facts-and-figures/e-commerce-product-compliance-and-safety_en
 
 This document is a product and commercial roadmap. It does not certify suppliers, grant payment permissions, approve contracts, or implement integrations.
+
+
+## 2026-12-24 — CASHUP-20261224-013
+- **Origine:** audit dei contratti provider, financial core, migrazioni commerce e settlement review.
+- **Risultato:** nessun provider selezionato/collegato; payment provider contract solo interface; financial core design-only; nessun checkout/refund/payout live.
+- **Live vs branch:** migrazioni 20–21/12 e seller-settlement-review non risultano live; dashboard ricavi è localStorage/manuale, non banca-verificata.
+- **Vincoli:** nessuna spesa, account provider, contratto, payment, refund, payout o migrazione live eseguita.
+- **File:** `CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md`.
