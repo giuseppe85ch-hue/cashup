@@ -23,3 +23,13 @@ This is one implemented playable mini-game. Procedural catalog entries and desig
 ## Verification boundary
 
 The two mini-games above have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
+
+## Brick Orbit
+
+- File: `brick-orbit.html`
+- Type: original brick-breaker arcade game.
+- Play loop: paddle and ball physics, destructible bricks, multiple levels, increasing speed, three lives, pause/resume and restart.
+- Controls: pointer/touch and keyboard arrows.
+- Persistence: best score stored locally; no account or network dependency.
+- Verification: static checks are wired into `npm run test:game-catalog`; execution in Node or GitHub Actions remains to be confirmed.
+
