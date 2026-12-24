@@ -29,11 +29,11 @@ for (const token of [
   "CASHUP_STEP_PERMISSION",
 ]) assert.ok(bridge.includes(token), `Missing bridge diagnostic field: ${token}`);
 
-assert.match(service, /Sensor\\.TYPE_STEP_COUNTER\\s*->\\s*recordStepCounter\\(sample\\)/);
-assert.match(service, /Sensor\\.TYPE_STEP_DETECTOR\\s*->/);
-assert.match(service, /Sensor\\.TYPE_ACCELEROMETER\\s*->/);
-assert.match(service, /if \\(delta <= maximumPlausibleDelta\\) todayTotal \\+= delta/);
-assert.doesNotMatch(service, /todayTotal\\s*\\+=\\s*preferences\\.getLong\\("detector_events_today"/);
+assert.match(service, /Sensor\.TYPE_STEP_COUNTER\s*->\s*recordStepCounter\(sample\)/);
+assert.match(service, /Sensor\.TYPE_STEP_DETECTOR\s*->/);
+assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
+assert.match(service, /if \(delta <= maximumPlausibleDelta\) todayTotal \+= delta/);
+assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
 console.log("Native step-counter sensor diagnostics and non-double-counting checks passed.");
 
 const app = fs.readFileSync("App.js", "utf8");
