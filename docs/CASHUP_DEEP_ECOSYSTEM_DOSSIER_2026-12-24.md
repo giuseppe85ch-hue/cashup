@@ -1410,3 +1410,52 @@ The game pages/scripts implement local browser gameplay; the catalogue generator
 4. 345 families ≠ 345 individual titles.
 5. 1,000 taxonomy records ≠ 1,000 approved categories; only 100 are existing/authored.
 6. 16 arcade prototypes and four mini-game implementations ≠ production releases or the 20M/6.5M launch gates.
+
+
+# APPENDIX P — Exhaustive JSON audit of main games, mini-games, taxonomy and game-system policies (24 December 2026)
+
+## P.1 Audit method and exact scope
+The GitHub recursive tree for branch `integration/cashup-main-sync-2026-12-24` was fetched with `truncated=false`: 587 repository files, 42 JSON files under `games/`. All 20 primary main-catalog JSON files (including the unindexed `catalog-1000.json`), all 10 mini-game shards plus the mini-game manifest, and 11 taxonomy/policy/catalog files were fetched and parsed. Record-level counts, ID uniqueness, title normalization, categories, status, playability and test status were calculated from the parsed JSON, not copied from the catalogue's summary claims.
+
+## P.2 Main games — 21,000 physical records, not 20,000
+- The 20 fetched game-record files contain 21,000 JSON records: `catalog.json` (2,000), 18 indexed numbered shards (18,000), and an additional `catalog-1000.json` (1,000).
+- All 21,000 records have IDs; all 21,000 IDs are unique. There are zero duplicate-ID groups and zero missing IDs.
+- The normalized-title comparison found 260 duplicate-title groups. Examples include Neon Dash, Neon Bounce, Neon Runner, Neon Breaker, Neon Climber, Pixel Dash/Bounce/Runner/Breaker/Climber and Turbo Dash/Bounce. Thus unique IDs do not mean unique game concepts. The 260 duplicate title groups must be reconciled against the indexed 20,000 canonical records; the unindexed `catalog-1000.json` is a likely source of a second concept batch, but the duplicate groups should be checked semantically before automatic deletion.
+- The raw 21,000 records span 181 category strings, but this is not the authoritative 100-category family taxonomy or the 1,000-record discovery index; records use inconsistent granularity and labels.
+- Every record in the 21,000 parsed set has status `planned`. The 20,000 indexed records carry `playable:false` and `test_status:not_tested`; the extra 1,000 records in `catalog-1000.json` omit the playable/test-status fields. No record in these files is evidence of a complete or release-ready game.
+- The catalogue index (version 11) identifies 20,000 authored concepts, 100 authored categories, 500 planned categories within a 600-category plan, and 400 additional proposed categories. It explicitly sets 25,000,000 main-game concepts as a long-range target and 20,000,000 individually complete, playable, tested and quality-approved games as the launch gate. It records zero complete games and 16 playable prototypes. These are separate measures.
+- The index lists 19 canonical record files and 20,000 concepts; the tree contains the extra `catalog-1000.json`, which is not listed in the index. This is an unresolved catalogue-integrity defect, not permission to increase the official concept count to 21,000.
+
+## P.3 Mini-games — 20,000 distinct concept records, zero playable
+- Ten shards each contain exactly 2,000 records, total 20,000. IDs are complete and unique (20,000 unique IDs, zero missing IDs, zero duplicate-ID groups); normalized titles are also unique in this dataset.
+- All 20,000 records have status `concept` and `playable:false`; none has a test status. They are concepts only, not implemented mini-games.
+- The manifest explicitly says mini-games are a separate section excluded from the main-games target and sets a 20,000 complete mini-game launch target. Its current indexed concept count is 20,000 and current playable count is zero. The ten shards are the detailed source of truth for these concepts; the manifest is not itself a game record file.
+
+## P.4 Taxonomy and historical target reconciliation
+- `games/families.json` contains 345 family records. The authoritative broad taxonomy in `games/catalog-policy.json` distinguishes 100 broad categories of families; these are not the same as the discovery-category index.
+- `games/catalog-index.json` includes 1,000 discovery-category records: 100 `existing_category`, 500 `planned_category`, 400 `proposed_category`. The 400 proposals are not approved or active.
+- `games/catalog-350-categories-plan.json` is explicitly superseded historical material. It preserves the former 600-category / 2,000,000-concept / 1,000-launch-game plan and directs readers to catalog-index.json and catalog-policy.json. Do not revive the old 2M target as current.
+- `games/catalog-expansion-2026-12-21.json` adds 400 proposed discovery categories to the 600 planned categories, for 1,000 total category records. It explicitly says the categories are proposals, not produced games; each title still needs original mechanics/content, rights review, accessibility, safety and individual QA.
+- The 100 family taxonomy, 345 game families, 600-category approved-plan layer, 400 proposed categories, 1,000 discovery records and 25M main-game target are different dimensions. They must not be added together or presented as a completed catalogue.
+
+## P.5 Sector-specific game/product concept catalogues
+- Machines & Mobility: 16 divisions and 326 concepts; founder-approved direction, but every concept in the file is `idea-backlog` / `not-implemented`; the file itself states no games are implemented.
+- Electric Motors & Powertrain: 24 domains and 120 concepts; every concept is `idea-backlog` / `not-implemented`; no games, hardware or industrial systems implemented.
+- Electronics & Technology: 16 areas and 64 concepts; `catalogue-concepts-only`, no games or hardware products implemented.
+- These 510 cross-sector records (326+120+64) are separate from the 21,000 main game records and 20,000 mini-game records. Their game/engineering/product ideas must not be counted as complete games.
+
+## P.6 Competition, monetization and universal customization policies
+- Competition Network is an approved product specification only: no live tournaments or matchmaking activated. It defines 14 participation modes, 25 event formats, 6 competition layers, 43 racing disciplines, fairness and lifecycle controls, and 10 release gates. It requires server-authoritative result validation where possible, published rules and eligibility, age/region checks, identity/consent and event lifecycle controls.
+- Flexible Access & Monetization is a founder-approved cross-ecosystem specification, not a live billing/ads/affiliate system. It defines free, paid, ad-supported, affiliate and partner-funded access; explicit prices/renewals/refunds; no pay-to-win in ranked competition; and release gates for unit economics, commercial terms and compliance. It expressly does not activate payments, subscriptions, ad networks, affiliate tracking, campaigns, contracts, cashback, paid entries or expenditure.
+- Universal Customization, Calibration & Test System is a founder-approved specification, not an implemented universal tool. It defines 8 customization profiles, 18 sector coverage areas, versioned configurations, preview, calibration and test workflows, and 10 release gates.
+- The source policies cover hunting/animal welfare, board/table games, arcade, equestrian sports, precision target sports and aquatic/marine sports; their inclusion in a policy file is a scope and safety rule, not evidence that corresponding games have been built.
+
+## P.7 Canonical counts for the project archive
+Use these values unless a future audited commit supersedes them:
+- Main catalogue index: 20,000 authored concepts; 0 complete games; 16 playable prototypes stated by index (prototype register reconciliation required).
+- Physical main-catalog files: 21,000 records due to one extra unindexed 1,000-record file; 260 normalized duplicate-title groups across the physical set; all records planned.
+- Mini-games: 20,000 concepts; 0 playable.
+- Broad game taxonomy: 100 categories / 345 families.
+- Discovery index: 1,000 category records (100 existing, 500 planned, 400 proposed).
+- Cross-sector Machines & Mobility, Electric Motors, Electronics & Technology: 510 idea-backlog concepts, not implemented.
+No totals across these layers are additive.
