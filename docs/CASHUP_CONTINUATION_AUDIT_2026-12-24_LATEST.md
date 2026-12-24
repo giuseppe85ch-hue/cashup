@@ -54,3 +54,12 @@ Audit read-only precedente: 20 tabelle applicative tutte RLS, 16 FORCE RLS, 4 no
 - Compare main: 2.218 ahead, 2 behind.
 - CI sul nuovo head: product workspace in progress; dependency security queued; native Expo check in progress. Non è stato osservato un cross-platform run completato sul medesimo head. Run precedente `3f4b3f81...`: product e dependency SUCCESS, cross-platform CANCELLED, native ancora in progress al momento dell'ultimo snapshot.
 - Nessun merge, deploy o intervento live.
+
+
+## Poll CI successivo — head documentale `bd1129e7efbfd05068ac58d3e80fc7ce9465cb82`
+Il codice più recente validato è sul commit `312210888624f256128c895488cf54aef8ec18c4`; il successivo commit `bd1129e...` aggiorna solo documentazione/registro.
+- Product workspace checks: SUCCESS.
+- Dependency security verification: SUCCESS.
+- Native app validation: `expo-check` SUCCESS; job `android-release` ancora in progress, con uno step setup-node segnalato cancelled; nessun esito finale o APK/IPA di release confermato.
+- Cross-platform: iOS project/JS bundle CANCELLED; tile undo SUCCESS; account deletion SQL SUCCESS; web/PWA SUCCESS; shared commerce security, trust report, game progress isolation/RPC e commerce orders/returns ancora in progress; financial ledger integration CANCELLED.
+- Il workflow non è completo e non va descritto come CI interamente verde.
