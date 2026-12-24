@@ -35,3 +35,12 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Tipo:** registro provenienza approvazioni e rettifica stato tecnico.
 - **Esito:** create `CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md` e addendum audit asset; distinte le approvazioni specifiche (Profumi, Pay, globalizzazione, AutoCare AI) dal «Procedi» generale e dalle proposte dell'assistente.
 - **Stato Supabase:** 4 Edge Functions risultano live nell'audit 24/12; vecchia scheda 19/11 senza Edge Functions è storica. MFA TOTP account e backup/restore restano non certificati.
+
+
+## 2026-12-24 — CASHUP-20261224-005
+- **Origine:** audit diretto dei JSON nel branch e dei dieci shard per catalogo.
+- **Tipo:** evidenza di struttura e conteggi, non approvazione commerciale.
+- **Risultato:** 33 divisioni economiche; 26 voci monetization; 84 moduli (1 active, 10 beta, 73 planned); 84 mapping modulo→divisione, tutti unici e validi; 7 divisioni senza modulo assegnato: division-05, 06, 23, 25, 27, 28, 32.
+- **Opportunità:** 5.000 + 500 + 500 + 1.230 = 7.230 record-occurrence. Non dichiarare 7.230 opportunità uniche; deduplicazione semantica ancora da svolgere.
+- **File persistito:** `docs/CASHUP_DIVISION_MONETIZATION_CROSSWALK_AUDIT_2026-12-24.md`; dettagli quantitativi aggiunti all'audit portfolio.
+- **Stato:** documented; source records preserved; no partner activation or spend.
