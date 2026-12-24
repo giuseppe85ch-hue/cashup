@@ -1459,3 +1459,46 @@ Use these values unless a future audited commit supersedes them:
 - Discovery index: 1,000 category records (100 existing, 500 planned, 400 proposed).
 - Cross-sector Machines & Mobility, Electric Motors, Electronics & Technology: 510 idea-backlog concepts, not implemented.
 No totals across these layers are additive.
+
+
+# APPENDIX Q — Repository implementation inventory, module readiness contradictions, CI and live Supabase reconciliation (24 December 2026)
+
+## Q.1 Repository snapshot and change-control status
+- The repository `giuseppe85ch-hue/cashup` is public, default branch `main`; audited integration branch is `integration/cashup-main-sync-2026-12-24`.
+- Recursive tree is complete (`truncated=false`): 587 tracked files, grouped as 177 docs, 136 ecosystem JSON/data files, 61 games files, 42 Supabase files, 127 scripts, 5 GitHub workflows, and root/app/assets/config files.
+- PR #32 remains open, draft, unmerged, mergeable, base `main`; 2,038 commits, 538 changed files, 324,314 additions and 1,605 deletions at this snapshot. No merge or deploy was performed.
+- At head `b585c002e9a39df2fae507a8f05e4167de61de4f`, four GitHub Actions workflows were present: product workspace checks (pending), cross-platform checks (queued), dependency security verification (in progress), native app validation (queued). No final CI conclusion is available at this checkpoint; green status must be refreshed against the exact final commit before merge/release.
+
+## Q.2 Module registry — three registries do not agree
+- `ecosystem/modules.json`: 84 modules, readiness 1 active / 10 beta / 73 planned.
+- `ecosystem/module-specifications.json`: 84 module specifications, readiness 1 active / 2 beta / 81 planned.
+- `ecosystem/api-contracts.json`: 84 domain models/contracts, one for each module.
+- `scripts/validate-ecosystem-registry.mjs` validates 84 SQL registry rows (24 + 52 + 8) against `ecosystem/modules.json`, including readiness. It does not reconcile `module-specifications.json` readiness.
+- `scripts/validate-ecosystem-implementation.mjs` checks the 84 module counts, 420 workspaces, 84 API contracts and workspace patterns, but contains stale game-target assertions (see Q.3).
+- Therefore 84 is a consistent count of registered modules/specifications/contracts, but the readiness status is inconsistent: 8 additional control modules are beta in modules.json and SQL registry but planned in module-specifications.json. The 10-vs-2 beta mismatch must be resolved. Neither registry status proves every module has a complete backend or user-facing end-to-end implementation.
+
+## Q.3 Stale validation script contradicts current game policy
+- Authoritative `games/catalog-policy.json` now requires 25,000,000 distinct complete main games overall, at least 20,000,000 complete/playable/tested/quality-approved main games at launch, and a separate 6,500,000 complete mini-game target.
+- `games/catalog-index.json` records 20,000 main concepts, zero complete games, and 16 playable prototypes; the mini-game manifest records 20,000 concepts and zero playable.
+- `scripts/validate-ecosystem-implementation.mjs` still asserts a 2,000,000 main-game target and 20,000 mini-game launch target, contradicting the authoritative policy and current catalogue index. Its assertion of a 25M procedural variant index must not be interpreted as 25M complete games.
+- The CI cross-platform workflow includes this implementation validator and also includes the dedicated 20M/6.5M taxonomy validator. Until the stale validator is updated and the exact workflow result is green, the CI pipeline may fail despite the canonical game validator being correct. Do not silently downgrade the approved 20M/6.5M launch gates to satisfy stale tests.
+
+## Q.4 Canonical main catalogue versus legacy extra shard
+- `scripts/validate-games.mjs` explicitly defines the 19 canonical files in `catalog-index.json`, excludes the extra `games/catalog-1000.json` as a legacy source, and validates 20,000 unique IDs and titles. This explains the 260 normalized duplicate-title groups in Appendix P: they arise in the physical 21,000-record set that includes the unindexed legacy shard; they are not the canonical indexed count.
+- The extra shard is still tracked in the repository and must be retained for provenance until its lineage is understood. Do not include it in current catalogue totals or delete it without a documented source/duplicate comparison.
+- A separate inconsistency remains: `scripts/validate-ecosystem-implementation.mjs` contains old target values, so the two validators do not currently express the same approved product requirements.
+
+## Q.5 Live Supabase state versus branch-only code
+The read-only live audit document `docs/CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md` records the following verified 24 Dec state:
+- 20 live application tables, all RLS enabled; 16 also FORCE RLS, four not FORCE.
+- 16 remote migrations registered; the initial BRAIN migrations 0001–0003 are absent from remote history but historically applied manually. No reset/db push is safe until reconciled.
+- 550 BRAIN agents all planned; 550 specs designed; 263 read_only / 287 approval_required; zero active/testing; autonomy disabled, emergency stop enabled, automated spend ceiling €0, human approval required.
+- Four live Edge Functions only: BRAIN status, optional AI review, dry-run planner, ad reward verification. The 550 agents are not an operational autonomous fleet.
+- One game progress row, zero content progress; `cashup_save_game_progress(...)` and its migration are absent live, although branch code calls it. Cloud game progress is therefore not live.
+- Account deletion is not live; six BRAIN FK constraints with NO ACTION can block Auth deletion pending a retention/anonymization decision. Proposed deletion function/migration are branch-only.
+- No points ledger rows, commissions, ad reward events or mission verification rows. The live points ledger is not a real-money wallet.
+- Security Advisor warnings: leaked password protection off; three SECURITY DEFINER functions executable by authenticated (definitions include auth.uid checks and fixed search_path, still require threat review); 13 informational unused-index warnings. Four tables have RLS but not FORCE RLS. These are findings to resolve/test, not automatic grounds for risky DDL.
+- The branch adds game-progress Postgres tests and CI but the live migration is not applied. No live migration, function deploy, secret read, provider activation or account deletion occurred.
+
+## Q.6 What repository test coverage means — and does not mean
+The branch contains 120 CJS test scripts, 9 MJS test scripts, 2 MJS validators, 11 SQL Postgres test files and 5 workflows. These test local contracts, policy files, mock/local workspaces and selected SQL definitions. They do not prove that all 84 modules are end-to-end complete, that all external providers are connected, that every payment flow has settled real funds, or that all mobile devices/store builds are certified. The package scripts must be run on the exact branch head; the final Actions results must be captured after all jobs finish.
