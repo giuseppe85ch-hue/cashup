@@ -40,7 +40,7 @@ assert.ok(page.includes("fetch('/games/catalog-index.json')"), "arcade browser m
 assert.match(page, /status===\x27proposed_category\x27/, "proposed categories must remain distinct from authored categories");
 assert.ok(page.includes("1.000</b><span>record categoria indicizzati</span>"), "category counter must describe indexed records, not approved categories");
 assert.ok(page.includes('src="/games/arcade-expansion.js"'), "arcade expansion script is not loaded");
-assert.ok(page.includes("Questi tre prototipi sono giocabili subito."), "first arcade section count must match arcade.js");
+assert.ok(page.includes('id="cashup-arcade-lab"') && page.includes("Mini-giochi CASHUP pronti da provare"), "standalone mini-game section must remain mounted and discoverable");
 assert.ok(page.includes("Altri sette giochi CASHUP"), "second expansion heading must report seven games");
 assert.ok(page.includes("Sette prototipi aggiuntivi"), "second expansion description must report seven games");
 assert.ok(arcade.includes("Memory CASHUP") && arcade.includes("Sfida matematica") && arcade.includes("Quiz rapido"), "the first arcade section must contain three games");
