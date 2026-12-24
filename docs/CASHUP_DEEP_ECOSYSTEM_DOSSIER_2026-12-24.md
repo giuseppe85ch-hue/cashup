@@ -1,0 +1,209 @@
+# CASHUP — Dossier approfondito dell'intero ecosistema
+Data: 24 dicembre 2026
+Repository: giuseppe85ch-hue/cashup
+Branch: integration/cashup-main-sync-2026-12-24
+Natura: consolidamento analitico basato su fonti repository e Library. Non è trascrizione integrale di tutte le chat, non è certificazione tecnica e non valida la domanda commerciale.
+
+## 0. Metodo e livelli di evidenza
+Ogni elemento va classificato come: idea/visione; richiesta del fondatore; approvazione; proposta dell'assistente; specifica/catalogo; codice presente; prototipo; test verificato; operativo; rilasciato. Un record in un catalogo non è un prodotto, un prototipo non è un gioco completo, un workflow verde non certifica un altro commit, una bozza email non prova l'invio, un prospect non è un partner e una commissione pending non è un incasso.
+Il perimetro è cumulativo: non eliminare divisioni o idee approvate per ragioni di budget. Le risorse decidono la sequenza e i gate, non cancellano la visione.
+
+## 1. Origine e trasformazione
+### 17 novembre 2026
+I primi file Library sono index(1).html (demo Home, STEPS, rewards, shops/offers, invites, wallet, profile), CASHUP_piano_economico.xlsx (simulazione ipotetica con 10.000 utenti mensili, ricavo medio ipotetico €0,50 per utente/mese, quota premi ipotetica 40% e costi), index(2).html, index(3).html e index(4).html. Le prime demo contenevano valori simulati; non provavano pagamenti, premi o sensori attivi.
+### 18 novembre
+Il prodotto passa da app di movimento a ecosistema: finanza, viaggi, fitness, musica/audio, foto/video, educazione, animali, immobiliare, ristorazione, moda, tecnologia, produttività, servizi locali, mobilità, ambiente e intrattenimento. Vengono esplicitati marketplace, Luxury, Live, Deals, Seller, affiliate e aste. Identità verde smeraldo, verde notte, oro e bianco.
+### 19–23 novembre
+Blueprint con Core, marketplace affiliate e seller distinti, LIVE/aste, LUXURY, DEALS, SELLER, STEPS, wallet, punti, giochi e CONNECT. Wallet con ledger e saldi distinti. Aste con offerte server-authoritative, seller verification e moderazione. Roadmap di nove fasi, 172 righe sostanziali.
+### 9–15 dicembre
+Si espandono ricavi, partner, advertising, affiliate, sponsor, prodotti proprietari, AI, Business OS, opportunità globali, prodotti quotidiani, documenti, musica, immagini, video e cataloghi 56+44.
+### 21–24 dicembre
+Il repository registra 84 moduli, 33 divisioni economiche, 326 concept Machines & Mobility, 30 priorità commerciali, cataloghi opportunity su più shard, programmi di completamento e recupero. Sono dati di inventario/backlog, non 84 servizi live o ricavi.
+
+## 2. Architettura unitaria e Core
+CASHUP è un ecosistema internazionale, non una semplice app contapassi. Un account e un'identità comuni collegano verticali specializzati e prodotti autonomi.
+Servizi trasversali: account/login/recupero/sessioni; profilo e preferenze; lingua/paese/valuta/consensi; wallet/ledger; punti e livelli; missioni, streak e sfide; amici, referral, gruppi e team; notifiche, calendario, eventi, classifiche e Hall of Fame; ricerca/cataloghi/filtri/preferiti; localizzazione facoltativa; pannelli utente/partner/seller/creator/admin; assistenza, reclami e moderazione; antifrode, audit, analytics e attribuzione; accessibilità; AI governata con approvazione umana.
+L'app deve essere utile anche a chi non usa STEPS: commerce, games, contenuti, strumenti, servizi e community hanno valore autonomo.
+
+## 3. Matrice delle 33 divisioni
+Fonte: ecosystem/cost-funding-matrix.json. La matrice indica €0 di nuove spese autorizzate e €0 di spese ricorrenti autorizzate. Costi non quotati e non verificati restano sconosciuti, non zero.
+
+| # | Divisione | Perimetro e ricavi potenziali | Gate essenziale |
+|---:|---|---|---|
+| 01 | Core platform, accounts & identity | PWA/native/web, autenticazione, profili; abilita le altre | Release, sicurezza, privacy, QA dispositivi |
+| 02 | Steps, movement & health | Passi, sensori, engagement; missioni partner e sponsor | Accuratezza fisica, antifrode, accessibilità |
+| 03 | Rewards, wallet & loyalty | Punti, premi, cashback; campagne finanziate | Fondi segregati, ledger, KYC/AML applicabile, payout |
+| 04 | Games main catalogue | Giochi originali; ads, subscription, cosmetici, sponsor, licensing | Titolo giocabile, QA, IP, minori, accessibilità |
+| 05 | Mini-games | Catalogo separato; ads e challenge sponsor | Conteggio separato e QA per titolo |
+| 06 | Arcade, tournaments & competition | Solo/team/club/eventi; sponsor e premium cosmetics | Fairness, anti-cheat, fondi premi, dispute |
+| 07 | Market, Seller, Deals & Auctions | Marketplace, listing, offerte, aste; commissioni e seller tools | Verifica seller, moderazione, checkout, resi, settlement |
+| 08 | Luxury & collectibles | Lusso e annunci verificati; commissioni e premium placement | Autenticità, consumer rights, frodi |
+| 09 | Live, events & experiences | Streaming, eventi, ticket e sponsor | Diritti, moderazione, sicurezza, rimborsi |
+| 10 | Social, Community & messaging | Profili, amici, team, UGC; premium e sponsor | Privacy, moderazione, minori |
+| 11 | Creator, Media & publishing | Creator tools, media, documenti, audio/video | Diritti, consenso, safety, compute economics |
+| 12 | AI, Brain, Labs, Studio, Translate & Agents | AI, agenti, creazione, traduzione; SaaS/licenze | Privacy, model evaluation, human oversight, margine |
+| 13 | Motor, Auto & Motorsports | Veicoli, marketplace, giochi, motorsport | Marchi, safety, dati veicolo, assicurazione |
+| 14 | Fishing & Outdoor | Pesca, outdoor, attrezzature, guide, tornei | Regole locali, sicurezza, specie protette |
+| 15 | Kids & Family | Esperienze e giochi famiglia | Age assurance, privacy minori, parental controls |
+| 16 | Sports & Performance | Sport, training, community, gare | Diritti, claim salute, fairness, safeguarding |
+| 17 | Simulation & education | Simulatori, formazione, skill | Accuratezza, accessibilità, età, IP |
+| 18 | Travel & Local services | Discovery e booking referral | Consumer law, ruolo intermediario, disponibilità |
+| 19 | Food & restaurants | Ristorazione, offerte, delivery referral | Allergeni, sicurezza alimentare, responsabilità |
+| 20 | Home, living & energy | Casa, prodotti, servizi, energia | Claim verificabili, consenso lead |
+| 21 | Jobs & opportunities | Annunci, matching, career services | Diritto lavoro, discriminazione, truffe |
+| 22 | Finance & payments | Opzioni pagamento e utilities | Licenze, AML/KYC, no custody senza approvazione |
+| 23 | Education & skills | Corsi, tutor, learning paths | Diritti, qualifiche, minori |
+| 24 | Fragrance & daily-use products | Profumi, essenziali, discovery | Sicurezza, etichette, normativa cosmetici |
+| 25 | Machines & Mobility World | 16 famiglie di macchine e veicoli | Safety, IP, export/sanzioni |
+| 26 | Electronics & Technology | Device, elettronica, componenti, software | Conformità, garanzie, cybersecurity |
+| 27 | Electric Motors & Powertrain | EV, batterie, motori, ricarica | Sicurezza batterie e standard |
+| 28 | Advertising & publisher network | Ads, publisher tools, misurazione | Consenso, disclosure, invalid traffic, minori |
+| 29 | Affiliate & partner commerce | Affiliate, lead, offerwall, referral | Termini, geo, attribuzione, reversal, pagamento |
+| 30 | Internationalization & localization | Lingue, valute, RTL, adattamento paese | Compliance per singolo paese |
+| 31 | Trust, safety, legal & operations | Moderazione, privacy, sicurezza, supporto | Obbligatorio prima del lancio interessato |
+| 32 | Universal customization & creator workshop | Personalizzazione, calibrazione, sandbox | Safety, interoperabilità, IP, test |
+| 33 | Maps, discovery & recommendations | Negozi vicini, mappe, ricerca | Consenso posizione, ranking trasparente, API caps |
+
+## 4. Registro degli 84 moduli
+Il registro ecosystem/modules.json contiene 84 voci in 22 categorie; stati dichiarati 1 active, 10 beta, 73 planned. Questo non certifica che i moduli siano pubblici o integrati end-to-end.
+Le aree comprendono Core/account; STEPS; rewards/wallet; games/mini-games/tornei; Market/Seller/Deals/Auctions/Luxury/Live; Social/Community/messaging; Creator/Media/publishing; AI/Brain/Labs/Studio/Translate/Agents; Motor/Auto/Motorsports; Fishing/Outdoor; Kids/Family; Sports/Simulation/Education; Travel/Local/Food/Restaurants/Home/Energy/Jobs; Finance/Payments/eSIM; Business Suite/Procurement; Fragrance/Daily Products; Electronics/Technology/Electric Motors/Machines & Mobility; Advertising/Partner Network/BI/Maps; Security & Privacy, Support, Rewards Business, Security Continuity, International Compliance, Notice & Appeals, Anti-Fraud, Monetization Control, Revenue Settlement, Pricing & Unit Economics, Financial & Commerce Reconciliation.
+Il registro originale conserva ID, stato e descrizione di tutte le voci e resta fonte canonica.
+
+## 5. Commerce: non confondere i modelli
+1. Affiliate-first Market: discovery e comparazione da feed/API autorizzati; checkout e spedizione restano al merchant; CASHUP attribuisce conversioni e commissioni.
+2. Marketplace Seller: onboarding, verifica, catalogo, prezzi, stock, ordini, pagamenti, payout, spedizione, resi, rimborsi, dispute, reputazione e dashboard.
+3. Deals/Deal VIP: coupon, sconti, offerte flash, campagne locali/globali e visibilità premium con disclosure.
+4. LIVE commerce: host, dirette, chat moderata, schede prodotto, sponsor e replay.
+5. Aste: offerte server-authoritative, atomiche e idempotenti; timer, anti-sniping, pagamento, cancellazioni e dispute. Le aste fanno parte del perimetro e non vanno omesse.
+6. Luxury: autenticità, verifica seller, tracciabilità e standard premium.
+7. Seller tools: cataloghi, ordini, campagne, coupon, analytics, clienti, commissioni e settlement.
+Nessuno di questi flussi è live per il solo fatto che sia specificato.
+
+## 6. STEPS, punti, premi e wallet
+Funzioni: passi/attività, obiettivi, livelli, missioni, streak, sfide individuali e di gruppo, visite partner con consenso posizione, classifiche ed eventi sponsorizzati. Difetto storico: falsi passi da oscillazioni del braccio sul dispositivo di prova. Separare raw steps, validated steps, punti, rewards pending e redeemable. Nessun premio fino a test fisici ripetibili, antifrode e finanziamento.
+Ledger distinto per punti non monetari, crediti promozionali, cashback pending/confirmed, premi, denaro e rimborsi. No cashback a carico CASHUP; soltanto fondi partner verificati. Non pagare denaro per il mero uso dell'app.
+
+## 7. ARCADE e giochi
+Le fonti conservano target storici differenti: 100/200/600/1.000 giochi al lancio; cataloghi 1,5M/2M/10M/25M e oltre; mini-games separati. La specifica più recente consultata nel master ecosystem indica 25M catalogo, 20M release-ready target e 6,5M mini-games, mentre altre decisioni recenti hanno espresso target diversi. Per il target corrente prevale il file catalog-policy sul commit aggiornato, non un riepilogo storico. Concept, varianti, prototipi, titoli completi, QA e release sono conteggi separati.
+Requisiti: IP originale e sviluppo interno; giochi brevi e profondi; bambini, adolescenti, adulti e persone con disabilità; carte/tavolo/dadi, arcade, puzzle, strategia, simulazione, sport, motori, caccia simulata, cani/addestramento, tiro a volo simulato, arco, equitazione/Palio/trotto/galoppo/polo, pallanuoto, gare acqua/mare, pesca, tornei e team. No pay-to-win nelle competizioni monetarie.
+Machines & Mobility: 326 concept in 16 famiglie, tutti backlog/non implementati; il file conserva i titoli completi e 73 espansioni motorsport. Non sono giochi finiti.
+
+## 8. CONNECT, SOCIAL e CREATOR
+CONNECT include nickname e identità pubblica controllata, privacy, profilo, amici, inviti, gruppi, chat testuale, presenza, matchmaking, lobby, rematch, squadre, tornei e anti-cheat. Voce solo dopo stima costi, moderazione e sicurezza. CONNECT, SOCIAL e CREATOR sono integrati ma mantengono ruoli e permessi distinti. Necessari blocco, segnalazione, ricorso, anti-spam e tutela minori.
+
+## 9. MEDIA, MUSIC ID, STUDIO e Office
+Music ID: riconoscimento da campione, titolo/artista/album/metadati, cronologia e preferiti; fingerprinting e cataloghi autorizzati. Provider candidati non sono integrazioni approvate. Distinguere identificazione dalla riproduzione, che richiede diritti.
+Music Rights Desk: metadati, licenze e attribuzioni. Audio Notes: trascrizione/riassunto/ricerca su registrazioni autorizzate. Audio Studio: pulizia, trascrizione, sottotitoli, doppiaggio, sintesi vocale e voice-over con consenso. Video Studio: creazione, editing, personalizzazione, animazioni, sottotitoli, voice-over, clip social, presentazioni e video aziendali. Image Studio: immagini, illustrazioni, loghi, grafiche, immagini prodotto, ritocco, sfondi e brand kit. Office/Document Studio: PDF, DOCX, XLSX, PPTX, CSV, moduli, OCR, scansione, conversione, firme tramite provider autorizzati, riassunti e traduzione. Media/Publishing: newsletter, podcast, audiolibri, libri digitali, contenuti formativi, fact-checking, sottotitoli e diritti. Translate: testi, documenti e interfacce; distinguere automatico da certificato.
+
+## 10. Machines & Mobility World: 16 famiglie e 326 concept
+Conteggi del catalogo:
+- Automotive & Motorsport 110
+- Aircraft & Aviation 22
+- Helicopter & Rescue 10
+- Marine & Powerboat 23
+- Motorcycles & Two Wheels 24
+- Agriculture & Tractors 16
+- Snow & Ice Machines 16
+- Trucks & Heavy Transport 15
+- Railways & Locomotives 11
+- Construction & Industrial Machines 13
+- Karting & Micromobility 11
+- Offroad & Special Vehicles 11
+- Emergency & Rescue Vehicles 11
+- Robotics & Autonomous Machines 11
+- Space & Exploration Vehicles 11
+- Alternative Flight & Ballooning 11
+I concept coprono restauro, progettazione, tuning, gestione, simulazione, competizione e ingegneria. Espansione aggiuntiva di 73 concept: rally, drag racing a più distanze, motorsport americano, NASCAR-style, CASHUP ELECTRIC e CASHUP DAKAR. Marchi ufficiali e nomi di campionati richiedono diritti; in assenza si usano equivalenti originali. Personalizzazione entro compatibilità, sicurezza e fair play.
+
+## 11. Mappa 360° e prodotti quotidiani
+14 famiglie: AI/agenti/automazione; Create immagini/video/audio/design; Office/documenti/conoscenza; Business OS; Commerce/marketplace/scambi; Learn/lavoro/competenze; Life/casa/servizi quotidiani; Mobility/Motor/Travel; Health/Accessibility; Games/Social/Entertainment; Trust/Security/Privacy; Data/Maps/Intelligence; Developer Platform; Media/Publishing.
+15 ipotesi differenzianti: Intent-to-Outcome; Life Admin Vault; Universal File Rescue; Accessibility Twin; Small Business Autopilot; Skill-to-Work Simulator; Product Passport; Local Capacity Exchange; Universal Meeting Memory; Price & Contract Clarity; Repair Before Replace; Personal Data Portability; Creator-to-Commerce Kit; Offline-First Community; Verified Opportunity Radar.
+Prodotti quotidiani storici: Home Ledger, Utility Watch, Appliance Passport, Home Repair Planner, Shared Household, Pantry & Expiry, Smart Basket, Meal Planner, Food Waste Saver, Household Refill, Daily Desk, Subscription Radar, Returns & Warranty, Package Hub, Errand Optimizer, Personal Vault, Family & Care Organizer, Pet Passport, Accessibility Companion, Senior Simple, Vehicle Wallet, Mobility Cost, Repair Match, Home Hub, Smart Labels, Accessibility Kit.
+Nuove linee includono profumi/fragranze e beni essenziali. Non inventare nomi di brand o fornitori non presenti nelle fonti.
+
+## 12. Le 56 opportunità globali
+Fonte canonica: docs/ADDENDUM_CATALOGHI_56_44_ROADMAP_CONNECT_MEDIA_2026-12-15.md. Sono backlog, non prodotti implementati.
+1 INBOX ZERO; 2 QUOTE TO CASH; 3 MEETING TO ACTION; 4 FORM PILOT; 5 POLICY TRANSLATOR; 6 AGENT CONTROL ROOM; 7 DATA CLEAN ROOM; 8 DOCUMENT DIFF; 9 FAMILY SCAM CHECK; 10 DOMAIN WATCH; 11 PRIVACY DASHBOARD; 12 INCIDENT KIT; 13 SELLER TRUST; 14 CONSENT MANAGER; 15 BACKUP PROOF; 16 SUBSCRIPTION EXIT; 17 FEE FINDER; 18 REPAIR OR REPLACE; 19 SHARED BUY; 20 PRICE ALERT NETWORK; 21 FOOD RESCUE; 22 TOOL LIBRARY; 23 SKILL PROOF; 24 MICRO APPRENTICE; 25 SHIFT SWAP; 26 FREELANCE DESK; 27 RETURN TO WORK; 28 LOCAL EXPERT; 29 JOB MATCH ACCESSIBLE; 30 RETURN DESK; 31 STOCK RESCUE; 32 DELIVERY EXCEPTION; 33 PACK OPTIMIZER; 34 RECALL ALERT; 35 REUSE SUPPLY; 36 CATALOG LOCALIZER; 37 NEIGHBOR HELP; 38 BUILDING DESK; 39 ACCESS MAP; 40 COMMUNITY ASSETS; 41 PUBLIC SERVICE GUIDE; 42 DISASTER CHECK-IN; 43 CREATOR RIGHTS; 44 AUDIO NOTES; 45 KNOWLEDGE CARDS; 46 LANGUAGE EXCHANGE; 47 ACCESS MEDIA; 48 MUSIC RIGHTS DESK; 49 CLINIC ADMIN; 50 CARE HOME OPS; 51 CONSTRUCTION LOG; 52 INSPECTION TRAIL; 53 MARINA DESK; 54 TOUR OPERATOR KIT; 55 VENUE ENERGY; 56 EQUIPMENT RENTAL.
+Modelli: SaaS per utente/sede/dispositivo/volume; licenze; piani famiglia/pro; commissioni; setup, formazione, assistenza e migrazione; API/white-label; hardware solo dopo validazione; consulenza/audit con qualifiche e ambito espliciti. Priorità proposte: Quote to Cash, Return Desk, Agent Control Room, Subscription Exit, Building Desk, Construction Log, Recall Alert, Skill Proof, Food Rescue.
+
+## 13. I 44 prodotti/servizi 2027
+Fonte canonica: stesso addendum. Backlog non implementato.
+1 AI BILLING GUARD; 2 AI PERMISSION VAULT; 3 AI OUTPUT REVIEW; 4 AI TRACE; 5 AI MODEL ROUTER; 6 AI FALLBACK; 7 AI KNOWLEDGE SYNC; 8 AI CONTRACT MONITOR; 9 CASHFLOW RADAR; 10 PAYMENT MATCH; 11 EXPENSE EVIDENCE; 12 CUSTOMER DEPOSIT; 13 LATE PAYMENT DESK; 14 MICRO ERP CONNECT; 15 PROFIT PER JOB; 16 TENDER RADAR; 17 ACCESS REVIEW; 18 VENDOR RISK FILE; 19 PHISHING DRILL; 20 RECOVERY DRILL; 21 DEVICE LIFECYCLE; 22 INCIDENT COMMUNICATOR; 23 DATA RETENTION MAP; 24 SERVICE STATUS PAGE; 25 PRODUCT DATA HUB; 26 MARKETPLACE SYNC; 27 TRADE DOCUMENT KIT; 28 LANDED COST ESTIMATOR; 29 SUPPLIER ONBOARDING; 30 WARRANTY NETWORK; 31 PRODUCT REPAIR PASSPORT; 32 RESELLER PORTAL; 33 BUILDING METER; 34 SOLAR RETURN; 35 LEAK RESPONSE; 36 HOME MAINTENANCE SCORE; 37 WASTE PICKUP; 38 SHARED FACILITY; 39 PLAIN LANGUAGE; 40 FORM ACCESSIBILITY; 41 SKILL PATH BUILDER; 42 CARE VISIT LOG; 43 INTERPRETER DESK; 44 PUBLIC FORM GUIDE.
+Mercati citati: Golfo/UAE, Giappone, Singapore, UE/UK, USA/Canada, Cina e altri mercati asiatici. Priorità proposte: AI Billing Guard, Payment Match, Access Review, Product Data Hub, Warranty Network, Plain Language, Building Meter, Tender Radar.
+
+## 14. Matrice delle 5.000 opportunità
+Audit dei dieci shard: 500 record ciascuno, 5.000 totali, 100 settori e 50 record per settore. Dieci archetipi ripetuti: digital workflow register; customer/supplier portal; controlled process automation; deadline/anomaly monitor; offer/total-cost comparator; verified provider marketplace; quote/order/approval manager; KPI/margin analytics; professional training/certification; software/digital IP licensing.
+Cinque gruppi buyer: microbusiness/professionisti; PMI con team; multi-site/franchise; operatori specializzati/fornitori; associazioni/reti/consorzi.
+Geografie: Italia/UE 1.000; UE/UK 1.000; Golfo/Singapore 1.000; Nord America 1.000; Giappone/Corea/Australia 1.000. Score: 3=1.000, 4=2.500, 5=1.500; priorità high=1.500, medium=3.500. Revenue model: subscription 3.000; lead-fee, commission, premium e licensing 500 ciascuno. Tutti status idea-backlog e readiness not-implemented.
+Questa matrice non rappresenta 5.000 opportunità validate individualmente: ogni settore riusa gli stessi dieci modelli. La validazione richiede 10 colloqui buyer, 5 alternative concorrenti, willingness to pay, CAC, margine lordo, churn e compliance locale.
+
+## 15. Portfolio prioritario di 30 prodotti
+Tutti not-implemented; prioritizzazione dichiarata ipotesi non validata:
+1 Campaign Measurement Studio; 2 Affiliate Operations Hub; 3 Partner Directory & Leads; 4 Creator Commerce Kit; 5 Sponsored Placement Manager; 6 Merchant Feed Optimizer; 7 Incrementality Test Planner; 8 Local Business Growth; 9 Deal & Coupon Attribution; 10 Newsletter Affiliate Desk; 11 B2B RFQ Exchange; 12 Subscription Referral Manager; 13 Post-Purchase Discovery; 14 Publisher Revenue Dashboard; 15 Creator Rights Licensing; 16 Retail Media Campaign Desk; 17 Affiliate Quality Monitor; 18 Global Campaign Localizer; 19 Event Sponsor Exchange; 20 Energy Upgrade Leads; 21 Home Services Marketplace; 22 Travel Experience Affiliates; 23 Food & Hospitality Media; 24 Sports Club Sponsor Manager; 25 Repair & Reuse Referrals; 26 SaaS Affiliate Marketplace; 27 API Partner Exchange; 28 Creative Testing Desk; 29 Consent Preference Manager; 30 Affiliate Settlement Reconciliation.
+Business Engine proposto: partner registry, offerte/campagne, workflow approvazione, attribution, lead/order event ledger, commission/reversal ledger, settlement reconciliation, billing/provider integration, consent/disclosure, fraud/risk, analytics e audit. Click, lead, ordini non pagati, commissioni pending e budget annunciato non sono incassi.
+
+## 16. Altri cataloghi e deduplicazione
+Sei registri complementari: 160 idee/16 categorie; 200/25; 200/20; 250/25; 300/30; 120/12 settori e 32 partner candidati. Totale 1.230 record; 1.229 titoli normalizzati distinti e un duplicato esatto noto (“Promemoria filtri e consumabili”) mantenendo due ID. 500 record advertising/affiliate e 500 detailed-ops sono stati controllati separatamente senza duplicati esatti interni. Deduplicazione semantica e scansione incrociata completa non concluse. 7.230 è il totale documentale aggregato dei cataloghi considerati, non il numero di prodotti unici verificati.
+
+## 17. Roadmap originale in nove fasi
+Fonte docs/SECTOR_DELIVERY_ROADMAP.md, versione 1.0, 23 novembre 2026, 173 righe fisiche/172 sostanziali.
+- Fase 0: stabilità e fondazioni — Android/iOS/web, account, RLS, sessioni, privacy, accessibilità, QA.
+- Fase 1: primo motore commerciale — MARKET affiliate, DEALS, missioni, STEPS validato, wallet/ledger/referral.
+- Fase 2: SELLER, marketplace, community, CLUB, PRICE, CONNECT, SOCIAL, CREATOR.
+- Fase 3: LIVE, streaming, aste, MEDIA, MUSIC, PHOTO/STUDIO.
+- Fase 4: ARCADE e intrattenimento, giochi classici e profondi, progressione, cloud save, multiplayer, QA.
+- Fase 5: verticali specializzate — Motor, Rally, 4x4, Electric, Dakar, NASCAR-style, moto, motocross, enduro, offshore, sailing, sports, sim, fishing.
+- Fase 6: Luxury, Travel, Food, Home, Auto, Jobs, Kids, Education, Pets, Real Estate, Beauty, Tech, Productivity, Local, Mobility, Green, Finance.
+- Fase 7: BRAIN, LABS, TRANSLATE, AGENTS, STUDIO con controllo costi, privacy e approvazione umana.
+- Fase 8: crescita internazionale, lingue, valute, RTL, store e marketing localizzato.
+Gate di operatività: flusso implementato; dati leciti/aggiornati; backend e permessi testati; privacy/sicurezza/moderazione/accessibilità; casi limite; supporto/costi/monetizzazione; partner/licenze dove necessari.
+
+## 18. Economia e monetizzazione
+Canali: advertising, rewarded ads facoltativi, affiliate, offerwall solo con autorizzazione, missioni sponsorizzate, eventi, paid placement merchant, commissioni marketplace, seller tools, subscription/VIP, cosmetici e game packs non pay-to-win, ticket/experience affiliate, travel/eSIM, B2B SaaS, API, licensing, white-label, reseller, consulenza e formazione. Non vendere dati personali. Cashback e premi solo partner-funded e riconciliati. No denaro per mero uso.
+Per ogni divisione distinguere ricavo lordo, commissioni pending/approved/reversed/paid, costi variabili, imposte, rimborsi, frodi, supporto, margine e liquidità.
+
+## 19. Partner, mercati e distribuzione
+Prospect nominati nelle fonti: Awin, Rakuten, Airalo, Ubigi, Saily, Gigago, Roambee, Vynk, Nomad, World Mobile, SimAbove, Horizon eSIM, DMS/Choueiri, Fluct, Dormknight, ShowHeroes, Halo eSIM, NUMU, PlanJapan, JNTO Dubai. Sono prospect/candidati, non accordi attivi o ricavi.
+Mercati: Italia/Europa, UK, USA/Canada, UAE, Arabia Saudita, Kuwait, Qatar, Giappone, Singapore, Cina; ricerca estesa a India, Sud-est asiatico, America Latina e Africa. La Cina è un ingresso separato. Canali: web, Android, iOS, Huawei AppGallery, store regionali, marketplace software, plugin/API e B2B. Serve compliance paese per paese.
+
+## 20. IP e governance
+Sviluppo interno di giochi e software proprietari; proprietà CASHUP di codice, asset, gameplay, design, marchi e know-how originali. Nessun pagamento a studi/sviluppatori esterni per creare giochi. Nessuna spesa, canone, assunzione, account a pagamento, API/SDK a pagamento, campagna, contratto, esclusiva o minimo garantito senza approvazione. Nessun merge main, deploy produzione, migrazione live o attivazione pagamenti/premi/provider senza approvazione specifica.
+Il fondatore vuole controllo e proprietà unica; nessun dipendente come presupposto. Budget indicato per gennaio 2027: €2.000 totali inclusa costituzione, non autorizzazione generica a spenderli. Utili distribuibili dopo costi, imposte e riserve: 30% compenso fondatore, 25% sviluppo, 20% riserva, 15% marketing, 10% innovazione. Possibilità di lasciare/reinvestire utili fino a circa due anni.
+
+## 21. CASHUP BRAIN
+Scelta più recente: 550 profili/ruoli progettati, non agenti runtime attivi. Stato riportato: provider/model null, tool allowlist vuota, autonomia disabilitata, emergency stop attivo, spesa automatica massima €0; approvazione umana per azioni finanziarie/ad alto rischio. Le ambizioni storiche 10.000 e 15 milioni sono obiettivi architetturali, non processi attivi. Prima di attivare: MFA, sandbox, permessi minimi, audit, budget, test avversariali, rollback e autorizzazioni per categoria.
+
+## 22. Stato tecnico e prove
+Sito cashup-859.pages.dev; repository GitHub; Supabase Auth/profiles con RLS, tabelle BRAIN, PWA e TWA in fasi precedenti. Piano Supabase Free. Migrazioni SQL nel branch non equivalgono a migrazioni live. PR #32 risultava draft/non merged nell'ultimo stato verificato precedente. Non dichiarare deploy, CI, app store, pagamenti, ads, premi, affiliate, payout o iOS release senza verifica puntuale di commit/run/ambiente.
+STEPS ha falsi positivi da movimento del braccio; nessun premio finché accuratezza non è provata. Cataloghi e prototipi giochi non equivalgono a titoli completi; nel registro di release più recente, zero titoli certificati al gate. BRAIN non attivo. Wallet e provider non live. AutoCare AI approvato come direzione/prodotto autonomo AUTO & MOBILITY, ma backup cloud certificato, multi-tenant, OBD, dati OEM e AI reale richiedono prove separate.
+
+## 23. Lacune reali da chiudere
+1. Trascrizioni integrali e cronologia messaggio per messaggio di tutte le conversazioni.
+2. Ogni decisione, approvazione e correzione con timestamp, fonte e versione.
+3. Cataloghi giochi/mini-games: ID, categorie, concept, prototipi, build, QA, diritti e stato.
+4. Inventario UI/UX schermata per schermata, icone, animazioni e correzioni.
+5. Profumi: famiglie, prodotti, fornitori, brand, private label, margini, conformità e specifiche.
+6. Prodotti quotidiani e verticali con ID e fonti.
+7. Email partner: messaggio, invio verificato, risposta, stato e prossima azione.
+8. Tutti i JSON e shard con deduplicazione semantica e crosswalk a moduli/divisioni.
+9. Stato tecnico attuale per commit: test, CI, PR, deploy, Supabase live, APK/IPA e store.
+10. Documenti legali, costi provider, mercati e compliance aggiornati.
+11. Decisioni del fondatore successive al 24 dicembre e aggiornamenti target.
+
+## 24. Fonti canoniche
+- docs/CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md
+- docs/ADDENDUM_CATALOGHI_56_44_ROADMAP_CONNECT_MEDIA_2026-12-15.md
+- docs/SECTOR_DELIVERY_ROADMAP.md
+- docs/CASHUP-360-OPPORTUNITY-MAP.md
+- docs/CASHUP_OPPORTUNITY_PORTFOLIO_AUDIT_2026-12-24.md
+- docs/RICOSTRUZIONE_STORICA_DETTAGLIATA_CASHUP_2026-12-15.md
+- docs/REGISTRO_STORICO_DECISIONI_CASHUP_2026-12-15.md
+- docs/REGISTRO_LACUNE_E_RICONCILIAZIONE_CASHUP_2026-12-15.md
+- docs/CASHUP_INCEPTION_SOURCE_RECOVERY_2026-11-17_TO_2026-12-24.md
+- docs/CASHUP_MASTER_RECOVERY_INCEPTION_TO_2026-12-24.md
+- docs/CASHUP_MASTER_ARCHIVE_RECOVERY_2026-12-24.md
+- ecosystem/modules.json, ecosystem/cost-funding-matrix.json e tutti i JSON opportunity
+- games/machines-mobility-catalog.json, games/electric-motors-mobility-catalog.json, games/catalog-policy.json e cataloghi games/mini-games.
+
+## 25. Metodo per completare il recupero
+Ogni elemento deve avere ID stabile, titolo, descrizione originale, data, fonte, autore, approvazione, stato, dipendenze, modello ricavo, costi noti/ignoti, gate, decisioni successive e prova/commit. Non sovrascrivere record precedenti. Se due voci sembrano duplicate, mantenere entrambi gli ID e collegarli come possibili duplicati fino a revisione umana. Nessun totale aggregato va chiamato “prodotti unici” senza deduplicazione documentata.
