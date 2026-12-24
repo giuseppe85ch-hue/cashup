@@ -47,3 +47,12 @@ Per ogni funzione: codice integrato, test pertinenti superati sul commit di rila
 - Aggiunto `scripts/test-module-economic-traceability.cjs` e comando `npm run test:module-economic-traceability`; il workflow multipiattaforma lo esegue per rilevare aree mancanti, duplicazioni o dati non sincronizzati.
 - Questa è una copertura di tracciabilità, non una conferma che 84 aree siano implementate, che i ricavi siano acquisiti o che i costi siano stati quotati. Nessun servizio, spesa o attivazione commerciale viene autorizzato.
 - I commit di questa estensione devono ancora superare il workflow CI sul nuovo head della PR.
+
+
+## Aggiornamento verificato — AutoCare AI pieno-pieno e CI 24/12/2026
+- Commit: `30747c01aff2e18df94f8a143adbd30703b86030`.
+- Corretto il calcolo dei consumi: non usa più il singolo rifornimento precedente come se fosse un pieno completo. L'utente marca esplicitamente il pieno; il calcolo avviene soltanto tra due pieni completati, sommando tutti i rifornimenti intermedi.
+- Aggiunto controllo del chilometraggio non regressivo e isolamento dei registri per veicolo.
+- Test `test:autocare` superato nel workflow `51623189265` sul commit esatto. Questo verifica il motore di calcolo e il contratto statico della pagina; non certifica ancora backup cloud, multi-tenant, OBD-II, dati del costruttore o AI reale.
+- Dati AutoCare restano locali nel browser e l'interfaccia continua a dichiarare esplicitamente l'assenza delle integrazioni esterne.
+- Nessuna migrazione live, spesa, provider, contratto, merge o deploy eseguito.

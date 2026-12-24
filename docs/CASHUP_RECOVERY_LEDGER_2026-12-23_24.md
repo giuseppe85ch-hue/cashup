@@ -118,3 +118,25 @@ Le seguenti decisioni risultano registrate in issue GitHub aperte nel repository
 - **Mandato di completamento accelerato** — issue #36: 15 filoni di lavoro paralleli, scope integrale, matrice 84 moduli, audit dei gap, inventario IP vendibile, consolidamento cataloghi/registri e dashboard read-only. Vincoli economici e di produzione restano invariati.
 
 Questi prodotti sono approvati come direzione e sviluppo, non risultano per ciò solo completi, vendibili, integrati con provider, pubblicati o produttivi. Nessuna spesa, contratto, provider, merge main, deploy o migrazione live è autorizzata da queste issue.
+
+
+## Addendum operativo — 24/12/2026, commit 30747c01
+
+### AutoCare AI — correzione contabilità rifornimenti
+La verifica del codice ha individuato che il prototipo calcolava il consumo usando i litri dell'ultimo singolo rifornimento, anche quando il rifornimento precedente non era un pieno. Questo non rispettava il metodo pieno-pieno previsto nella specifica AutoCare. Correzione committata in `autocare/core.js`, `autocare/index.html` e `scripts/test-autocare-workspace.cjs`:
+- registrazione esplicita di pieno completato / rifornimento parziale;
+- consumo calcolato solo tra due pieni, includendo i litri di tutti i rifornimenti intermedi;
+- chilometraggio non regressivo;
+- separazione dei dati per veicolo;
+- il primo pieno costituisce il riferimento e non produce un consumo fittizio.
+
+Il test della workspace AutoCare è passato nel workflow GitHub Actions `51623189265` sul commit `30747c01aff2e18df94f8a143adbd30703b86030`. Questo non rende il prodotto completo: persistenza locale soltanto, nessun cloud multi-tenant, OBD-II, catalogo ricambi, dati costruttore, officine o AI/provider collegato.
+
+### Verifiche CI sul commit 30747c01
+- Product workspace checks `51623189265`: SUCCESS; include LocalPost, ReputaAI, AutoCare, Auctions, Seller Catalog, Orders & Returns, Customer CRM, Booking e controllo dei target catalogo giochi.
+- Dependency security verification `51623189254`: SUCCESS.
+- Cross-platform checks `51623189296`: in corso al checkpoint; web/PWA e gruppi PostgreSQL sono in esecuzione, iOS ancora queued. Non dichiarare completato finché tutti i job non terminano.
+- Native app validation `51623189251`: in corso; Expo check ancora in esecuzione. Nessun APK aggiornato certificato in questo checkpoint.
+- Il commit precedente `1b841437dc5a4c9bf2caad7283757dfd1d1857f0` non è più l'head della PR; i suoi workflow non certificano il commit nuovo.
+
+Tutti i gate live restano invariati: nessun merge, deploy, migrazione Supabase, pubblicazione store, attivazione pagamenti/premi, spesa o contratto.
