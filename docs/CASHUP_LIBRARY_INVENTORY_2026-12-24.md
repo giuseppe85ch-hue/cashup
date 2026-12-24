@@ -160,3 +160,7 @@ Sono artefatti con nomi debug; il loro possesso o la dimensione non dimostrano f
 | CASHUP_v2_prototipo.zip | application/zip | 4957 | 2026-11-17T14:33:07.702467+00:00 |
 | index.html | text/html | 11460 | 2026-11-17T14:29:13.108197+00:00 |
 | CASHUP_web_prototype.zip | application/zip | 4625 | 2026-11-17T14:29:11.309205+00:00 |
+
+
+## Aggiornamento di copertura Library
+L'audit di prosecuzione `CASHUP_CONTINUATION_AUDIT_2026-12-24_1934.md` distingue 102 elementi totali della Library da 53 artefatti CASHUP rilevanti: 45 identificati da nome e 8 con nomi generici ma contenuto CASHUP. La lista completa dei 102 include anche file personali/amministrativi e immagini JPEG non attribuite; questi restano fuori dal repository CASHUP. Il presente inventario è un elenco metadata, non una certificazione che tutti i 102 contenuti siano stati letti integralmente.
