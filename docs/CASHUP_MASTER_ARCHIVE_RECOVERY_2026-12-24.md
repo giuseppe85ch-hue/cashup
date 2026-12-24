@@ -351,3 +351,11 @@ At PR head `90cc99203f46ef9689a3012651a05d334c57f3d6`, all four GitHub Actions w
 - Dossier commit: `c9790155984b2b833f4e91766465060ee30921de`
 - Dossier content blob SHA: `4e4e64fd8ad2850ba557c186003666186bb71f30`
 - Dossier Appendix T records source boundaries, migration/function inventory, CI results and remaining live verification work.
+
+
+## Update 24 December 2026 — 84-module registry/specification/API crosswalk (Appendix U)
+
+The branch's three canonical ecosystem files were parsed and reconciled: 84 unique module IDs in the registry, 84 specifications, and 84 API domain models; all ID sets match. The registry has 22 categories and readiness 1 active / 10 beta / 73 planned. Specifications contain 420 named workspace definitions and readiness 1 active / 2 beta / 81 planned. Eight governance/business desks have beta-vs-planned readiness discrepancies and specialized HTML paths that differ from their short conceptual specification routes. API domain models are contracts, not proof of 84 deployed APIs. Appendix U records the exact crosswalk and remaining per-module verification gates.
+
+- Dossier commit: `7a7ab7b6910702052991fbde7984f80927bb00b7`
+- Dossier content blob SHA: `b5bd39012aef45eaf2533140d93367f4280dd6ac`
