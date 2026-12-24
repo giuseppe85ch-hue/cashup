@@ -1052,3 +1052,71 @@ These records explicitly prohibit declaring archive completion while their liste
 5. Recover every accessible conversation/library source from 17 Nov through 24 Dec; record unavailable/unindexed sources explicitly rather than claiming universal recovery.
 6. Reconcile all historical decisions and superseded targets in append-only form.
 7. Refresh PR, branch, CI, deployment, Supabase, partner/email and provider status immediately before any completion statement.
+
+
+# APPENDIX I — Historical Library artefacts, early prototypes, Android packages and refreshed live Supabase evidence (24 December 2026)
+
+## I.1 Library inventory
+A recursive Library listing, sorted by original creation time, returned 102 files across the visible Library. File-type inventory: 15 ZIP archives, 7 HTML files, 2 XLSX workbooks, 2 PDFs, 36 JPG files, 3 TXT files, 1 JSON file, 32 PNG files and 4 APK files. The archive list is metadata inventory; not every image was visually inspected and the unrelated INPS PDF is deliberately excluded from CASHUP project scope.
+The relevant source artefacts begin on 17 November 2026 and include the first web prototype, successive web snapshots, mobile scaffolds, backend starter, Android wrappers, Android source, debug APKs, economic workbook, initial start package, global launch package, branding and sector visuals, and the 19 November technical status sheet. Duplicate uploads were identified by byte-level SHA-256 comparison, not filename alone.
+
+## I.2 Duplicate and distinct ZIP evidence
+Fifteen ZIP uploads resolve to nine distinct byte-level archives:
+- `CASHUP_web_prototype.zip` and `CASHUP_web_prototype(1).zip` — exact duplicate SHA-256 `8f6d2c354f6213264b81e4a401e66a8293c1ee868068b4424062daeaf31a6174`.
+- `CASHUP_v2_prototipo.zip` and `CASHUP_v2_prototipo(1).zip` — exact duplicate SHA-256 `6f30a401e5dffeb54c1442ea9df6a14720ff1021783ab6431de21a58c6fdb4f3`.
+- `CASHUP_mobile_v1.zip` and `CASHUP_mobile_v1(1).zip` — exact duplicate SHA-256 `a8d42b980d0788a909266f05be586860f12944f28a94d46aecaaf8881d1877ce`.
+- `CASHUP_backend_starter.zip` and `CASHUP_backend_starter(1).zip` — exact duplicate SHA-256 `395defb59380ce4c78b29310a56fcf7406fb66193813c8ec004aee4ba702762c`.
+- `CASHUP_mobile_supabase_v2.zip` and `CASHUP_mobile_supabase_v2(1).zip` — exact duplicate SHA-256 `7081fa8e4951d8191d377213364d91b04d4288aa2e487ce199d85f9706499581`.
+- `CASHUP_piano_lancio_globale.zip` and `CASHUP_piano_lancio_globale(1).zip` — exact duplicate SHA-256 `72ff8d2bcfda37894244f4ee5425b9989db8085c0f38c17fb47078f0f559c5b2`.
+Distinct archives:
+- `CASHUP_pacchetto_completo_avvio.zip` — SHA-256 `f930738e7c7263c05df685b7a1843db1cc697165a6c686dd3d3b03bdb1752cab`; initial roadmap, product decisions and starter schema.
+- `CASHUP_Android_Source.zip` — SHA-256 `4f94f73bd8d63eff547cf2e6dcb3f93db4f6a6bd583f03bd800ea0f9a4720de7`; Expo Android source and CI build workflow.
+- `CASHUP_Android_Project.zip` — SHA-256 `c1bf308e230b5b47a186483d8abda39825473ee73fcfb79d8cfb18f6eaebae86`; native Android WebView wrapper and debug APK workflow.
+
+## I.3 Chronology and functional boundaries from original web/mobile packages
+1. The first web prototype is a responsive front-end dashboard with Home, STEPS, shops, rewards, referrals, wallet and profile; it explicitly uses demo points and simulated steps. Its README states that login, database, HealthKit/Health Connect, affiliate programmes and real payments were not present.
+2. Web V2 adds the daily 100-point demonstration cap and a demo conversion rule of 1,000 steps = 10 points, while still declaring sensors, authentication, backend, partners, payment and redeemable rewards inactive.
+3. The first mobile V1 is an Expo/React Native front-end with Home, Steps, Shops, Rewards and Profile; steps and points are simulated. Its README says it is source code, not a compiled installable app, and requires native health integration, server-side points, deduplication and anti-tamper controls.
+4. The first Supabase mobile V2 scaffold includes email/password auth, profile read, ledger display and a placeholder steps adapter that always returns `steps: null`. It disables persistent sessions for simplicity and requires SecureStore before release. It explicitly says no real health integration, affiliate partnership, payment or cash reward is active.
+5. The mobile V2 ledger query expects `points_delta` and `reason`, while the accompanying backend starter schema defines `points`, `entry_type` and `description`. The client/schema contract therefore did not match in this early scaffold. The live project later uses `points` and `reason`; this still does not make the old client query correct.
+6. The backend starter SQL is a proposed initial schema, not a live database backup or current migration. It describes server-only financial writes, RLS read policies, paid-only reward budget funding, daily step cap and atomic redemption requirements.
+7. The early global launch pack recommends a Global-ready/country-by-country activation strategy, initially suggesting Italy as a pilot; this is preserved as an early risk-control proposal, not a replacement for the founder's later worldwide ecosystem ambition. It also explicitly says the package is planning, not a published app or active payment/partner system.
+8. The Android Project ZIP is a native WebView wrapper around the then-live website URL; it does not implement native steps, push notifications or offline rewards.
+
+## I.4 Economic workbook audit
+The two uploaded `CASHUP_piano_economico.xlsx` copies are byte-identical (SHA-256 `0426865dee6da623306794a1a8e66fe48d646a732dafb639327c6ed480b06e49`). They contain three sheets: `Simulazione`, `Scenari`, `Assunzioni`.
+The workbook inputs are explicitly hypotheses: 10,000 monthly active users, €0.50 average monthly revenue per user, 40% of revenue reserved as maximum prize budget, €500 operating costs, €300 marketing and €100 other costs. Scenario rows also label assumptions as hypotheses, not actual market data.
+The formula references in the `Simulazione` sheet are offset by one row relative to the labels (e.g. gross revenue formula uses the header row and user count rather than user count × ARPU; later prize/cost/result formulas likewise reference adjacent wrong rows). The workbook therefore must not be used as a valid financial model without formula repair and independent reconciliation. The original workbook is preserved unchanged; this finding is an audit note, not a modification to the file.
+The early global launch model separately mentions an ambitious €25,000 net personal monthly objective, explicitly not guaranteed and not equivalent to revenue. Treat it as a historical aspiration, not a forecast or verified financial target.
+
+## I.5 APK inventory and technical meaning
+Four APK artefacts are present in the Library. `app-debug.apk` and `cashup-steps-debug.apk` are byte-identical (114,830,433 bytes; SHA-256 `6ec0c85afa808abf82782f6b9a769d7a978df531881bb592958153332bd02d99`). `CASHUP-Android-debug.apk` is a distinct 115,749,006-byte debug build (SHA-256 `63666cdb15b04ec3b2d92d6ba6a486635a884d031815e2a1777f32491a9c51d5`). `app-debug(1).apk` is a distinct 117,023,151-byte debug build (SHA-256 `9081fdcbb35b9c3576a9d54d0403a0e5c5bb8bba34ebe0bd3c858f70309afb2c`) and contains `assets/index.android.bundle`.
+The last bundle includes a WebView bridge to `https://cashup-859.pages.dev/`, a Health Connect step-count query and daily notification scheduling/cancellation bridge. This is stronger evidence than the earlier placeholder mobile scaffold that a native bridge was bundled into that particular debug APK. It is not proof of store release, final production certification, iOS parity, end-to-end anti-fraud, or that the current live website consumes the bridge correctly. The APKs remain debug artefacts, not production release evidence.
+
+## I.6 19 November technical-status sheet versus current live project
+The archived `CASHUP_scheda_stato_tecnico_2026-11-19.txt` describes the project at that date as ACTIVE_HEALTHY on Supabase Free, PostgreSQL 17.12, with 550 planned agent profiles/specs, RLS and FORCE RLS on the listed tables, no installed Edge Functions, no registered TOTP MFA factor, autonomy disabled, emergency stop enabled, €0 automated spend and no complete database dump. It explicitly labels the app a prototype and steps/rewards/payments as inactive.
+Those facts are date-specific. A read-only live Supabase audit on 24 December now shows a later state:
+- Project remains ACTIVE_HEALTHY, region `eu-west-1`, PostgreSQL 17.12.
+- 20 public application tables plus private `brain_agent_specs`; 16 public tables have RLS and FORCE RLS, while four have RLS enabled but FORCE RLS disabled: `cashup_ad_reward_events`, `cashup_engagement_daily`, `cashup_mission_verifications`, `cashup_notification_preferences`. The private agent-spec table has RLS + FORCE RLS.
+- 550 BRAIN agents all have status `planned`; 263 have `read_only` permission and 287 `approval_required`. One founder record is active. Current settings: `autonomy_enabled=false`, `emergency_stop=true`, `max_automated_spend_eur=0`, and human approval required for financial and high-risk actions.
+- 16 live database migrations are registered.
+- Four Edge Functions are ACTIVE: `cashup-ad-reward-verify`, `cashup-brain-free-planner`, `cashup-brain-ai-review`, `cashup-brain-status`. This supersedes the 19 Nov statement that no Edge Functions were installed, but does not mean all services are commercially active.
+- The free planner is a dry-run/read-only rules planner requiring authenticated founder access and AAL2 MFA; it reports no database changes, no external calls and €0 spend.
+- The AI review function is consult-only, with no tools or database writes, and contains a Cloudflare model call behind the `CASHUP_BRAIN_AI_ENABLED=true` environment gate. The environment value and provider billing configuration were not read; do not assume the external model is active or inactive.
+- The BRAIN status function is read-only and requires founder/AAL2 access.
+- The ad-reward verification function has `verify_jwt=false` and verifies an HMAC signature before inserting a verified event; a separate authenticated SECURITY DEFINER claim function awards points once. The deployed Edge Function source currently signs a canonical event without a timestamp freshness window. This does not match the later branch documentation that describes a 300-second timestamp check. The deployed function therefore needs code/version reconciliation and a signed provider sandbox replay test before activation. No provider activation is established by its presence.
+- Current Supabase issue report includes leaked-password protection disabled; three authenticated-callable SECURITY DEFINER functions (`cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission`, `cashup_record_app_visit`); and 13 unused-index notices. These are recorded for review, not automatically changed.
+- The three SECURITY DEFINER functions inspected have fixed `search_path` settings and explicit `auth.uid()` ownership checks; the reward/mission functions lock a verified unclaimed row before ledger insert and mark it claimed. Their authenticated execution remains a linter warning requiring intentional access review, not an automatic proof of vulnerability.
+- The visit function caps daily visits at three with a 30-minute spacing rule and explicitly awards zero points for app opens.
+
+## I.7 Supabase audit method and boundaries
+The 24 December refresh used read-only project, table, migration, Edge Function, issue/advisor metadata and SELECT/catalogue queries. No SQL DDL, migration, RLS change, Auth change, Edge Function deployment, secret read, account deletion, data mutation, provider activation or spend was performed. The current refresh does not establish a full backup/restore test or independently verify the user's current MFA factor state; the functions' AAL2 enforcement is source evidence, not proof of factor enrollment for every account.
+
+## I.8 Remaining Library and cross-source checks
+1. Visually classify the 68 image files (36 JPG + 32 PNG) and map each relevant image to branding, UI, product or unrelated content; do not assume filenames establish content.
+2. Compare all seven HTML snapshots by exact content hash and record every functional delta; some are repeated snapshots.
+3. Inspect the remaining TXT/JSON artefacts and verify the four APKs' signing/package metadata and their source/build correspondence where possible.
+4. Preserve duplicate archive uploads as provenance records, but do not count them as separate product versions.
+5. Reconcile all Library snapshots with GitHub commits, the live site and current native build evidence.
+6. Investigate the deployed ad reward HMAC timestamp mismatch, the three SECURITY DEFINER linter warnings and four non-FORCE-RLS tables through reviewed changes and tests; no live changes are authorized by this audit.
+7. Verify current MFA factor enrollment through an authorized Auth-level read path if available; the SQL/table tools used here do not expose that state.
