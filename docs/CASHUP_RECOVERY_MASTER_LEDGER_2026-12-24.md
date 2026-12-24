@@ -283,3 +283,11 @@ Il recupero documentale è completo solo quando tutte le fonti accessibili sono 
 - Creato `docs/CASHUP_CHANGE_CAPTURE_PROTOCOL.md`: procedura append-only per acquisire ogni nuova idea, decisione, requisito, modifica, approvazione, costo, test, blocco e commit. Prima voce: `CASHUP-20261224-001`, richiesta utente di registrazione permanente di ogni passaggio e nuova idea.
 - Personal context recuperato in questa sessione ha confermato ulteriori vincoli storici del 17 e 20 novembre e del 14/20 dicembre; il motorismo comprende MOTOR, Classic, Rally, 4x4, MotoGP, motocross, enduro, offshore e vela, con carriera, tornei, sfide live e auto storiche/moderne; licenze reali da verificare. La Library include anche varianti brand/UI, prototipi, APK debug, guide Android e piani economici; il contenuto completo di tutti i 56 artefatti non è ancora riconciliato.
 - Snapshot branch prima di questi tre file: `9697fe804a668fb8a0431127a1a8678b902edf4c`; ultimo head dopo le tre creazioni da verificare. Nessuna modifica live, merge, deploy o spesa.
+
+
+## Addendum giochi — correzione provenienza quantitativi (24/12/2026)
+
+- Recuperata fonte utente del 21/12/2026 23:34 UTC: «più di 25 milioni» e «25 milioni non lo consideriamo più». La policy attiva è quindi **oltre 25.000.000**, non 25M esatti. Il numero totale definitivo e il tetto non sono specificati.
+- Il gate di 20.000.000 giochi completi al lancio e il target di 6.500.000 mini-giochi erano valori riportati da riepiloghi dell'assistente, non decisioni numeriche primarie recuperate: rimossi come requisiti attivi.
+- Mini-giochi: decisione utente recuperata più recente: 20.000 in sezione separata, fuori dal conteggio principale. Stato repository invariato: 20.000 concept, 4 prototipi, 0 release-verified.
+- Nessuna soglia numerica primaria per i giochi principali completi al lancio recuperata: resta il requisito qualitativo che ogni gioco incluso nel lancio sia completo, testato e approvato.
