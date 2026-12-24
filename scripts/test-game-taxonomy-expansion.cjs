@@ -28,7 +28,7 @@ assert.equal(expansion.categories.length, 400, "expansion must add 400 categorie
 assert.deepEqual(expansion.categories.map(x => x.category_id), Array.from({length:400},(_,i)=>String(601+i).padStart(3,"0")));
 assert.equal(expansion.totalPlannedCategoryCount, 1000);
 assert.equal(index.targets.mainCatalogTotalCompleteGames, null);
-assert.equal(index.targets.mainCatalogMinimumCompleteGames, 25000001);
+assert.equal(index.targets.mainCatalogMinimumCompleteGames, 25000000);
 assert.equal(index.targets.mainCatalogHasUpperLimit, false);
 assert.equal(index.targets.mainCatalogLaunchReadyGames, 20000000);
 assert.equal(index.targets.miniGamesLaunchReady, 6500000);
