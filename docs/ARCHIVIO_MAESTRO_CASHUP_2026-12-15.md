@@ -206,3 +206,8 @@ Se non è stato effettuato un commit, non dichiarare che l'archivio è stato agg
 ## 10. Stato di questo consolidamento
 
 Questo documento è il primo indice maestro ricostruito il 15 dicembre 2026 sul ramo `archive/master-history-2026-12-15`. Contiene il perimetro e le decisioni verificabili recuperate dai documenti del repository, dai frammenti storici e dal contesto disponibile. È un archivio consolidato iniziale, non ancora il recupero integrale parola per parola di tutte le conversazioni.
+
+
+## 8. Aggiornamento master — recupero dall'origine del progetto al 24 dicembre 2026
+
+È stato aggiunto il registro consolidato `docs/CASHUP_MASTER_RECOVERY_INCEPTION_TO_2026-12-24.md`. Copre la storia ricostruita dal 17 novembre 2026, l'intero inventario ecosistema, i vincoli economici/IP, lo stato tecnico, i workstream e la precedenza delle decisioni. Non sostituisce questo archivio né i documenti sorgente: li collega e conserva le discrepanze. La decisione giochi più recente è normalizzata in 25.000.000 giochi principali complessivi, gate di lancio 20.000.000 completi e 6.500.000 mini-giochi separati; `games/catalog-policy.json` è stato aggiornato di conseguenza. Questo è un registro ricostruito dalle fonti disponibili, non una trascrizione integrale di ogni messaggio.
