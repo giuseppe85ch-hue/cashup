@@ -39,3 +39,11 @@ Per ogni funzione: codice integrato, test pertinenti superati sul commit di rila
 - Le modifiche ai workflow sono nel branch e non sono ancora certificate da una run conclusa sul commit finale.
 - Nessun deploy, merge, applicazione di migration sul progetto Supabase live, pagamento, firma iOS o spesa eseguiti.
 - La build iOS automatizzata presente nel workflow genera il progetto e il bundle JavaScript; non equivale a un'app iOS firmata, distribuita o provata su dispositivo.
+
+
+## 24 dicembre 2026 — tracciabilità economica di tutte le aree registrate
+- Creato `ecosystem/module-economic-traceability.json`: tutte le 84 aree presenti in `ecosystem/modules.json` sono collegate una sola volta a una delle 33 divisioni della matrice economica.
+- Per ogni area sono riportati stato del registro, ambito economico, modelli di ricavo ipotizzati, stato dei costi una tantum/ricorrenti, nota sui costi variabili e gate di attivazione, ripresi dalla matrice di riferimento.
+- Aggiunto `scripts/test-module-economic-traceability.cjs` e comando `npm run test:module-economic-traceability`; il workflow multipiattaforma lo esegue per rilevare aree mancanti, duplicazioni o dati non sincronizzati.
+- Questa è una copertura di tracciabilità, non una conferma che 84 aree siano implementate, che i ricavi siano acquisiti o che i costi siano stati quotati. Nessun servizio, spesa o attivazione commerciale viene autorizzato.
+- I commit di questa estensione devono ancora superare il workflow CI sul nuovo head della PR.
