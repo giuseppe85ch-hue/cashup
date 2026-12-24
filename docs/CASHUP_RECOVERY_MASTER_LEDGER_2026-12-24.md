@@ -314,3 +314,7 @@ Creato `docs/CASHUP_EARLY_ASSET_RECONCILIATION_2026-12-24.md`: analizzati i pacc
 
 ## Addendum verifica Supabase live ripetuta (24/12/2026, 19:28 UTC)
 Progetto `fzcricigqqpzcujrenkf` ACTIVE_HEALTHY, PostgreSQL 17.12. Read-only audit: 20 tabelle public/private tutte RLS, 16 FORCE RLS, 4 senza FORCE RLS; 16 migrazioni in history; 4 Edge Functions ACTIVE; 550 agenti tutti planned, 0 task/approval; 1 game progress, 0 content progress, 0 ledger e commissioni. `cashup_save_game_progress` non esiste live; account-delete Edge Function assente; 6 FK BRAIN ON DELETE NO ACTION; Issues API segnala 1 leaked-password warning, 3 SECURITY DEFINER warnings, 13 unused-index info. Dettagli e limiti in `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md`. Nessuna modifica live.
+
+
+## Addendum inventario Library e APK (24/12/2026)
+Inventario paginato completato per i 102 file della Library. 15 ZIP = 9 contenuti unici, 6 duplicati binari; 7 HTML con una coppia identica; 4 APK debug con 3 contenuti unici (app-debug e cashup-steps-debug identici); 32 PNG, 36 JPEG, 2 PDF, 2 XLSX, 3 TXT, 1 JSON. Nove ZIP unici aperti/analizzati. Il mini-game `tap-rush.html` è demo locale e non release-verified. APK non installati/testati in questa tranche. Dettagli, hash e nomi in `CASHUP_LIBRARY_INVENTORY_2026-12-24.md`.
