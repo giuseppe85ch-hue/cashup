@@ -209,3 +209,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Stato reale:** tre desk localStorage, senza backend/Supabase/PSP; aste non vincolanti; catalogo seller non pubblica; Orders & Returns non incassa/rimborsa.
 - **Test:** controlli statici, non e2e transazionali.
 - **File:** `CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-016
+- **Origine:** audit dei sorgenti e test LocalPost/ReputaAI.
+- **Stato:** prodotti approvati come direzione; prototipi template-based/localStorage.
+- **LocalPost:** copy generator statico, draft CRUD locale, export; no LLM, social API, cloud o billing.
+- **ReputaAI:** risposte canned basate su rating, local status only; no LLM, review provider, publishing API, analytics reali o billing.
+- **Test:** controlli deterministici/statici, non e2e SaaS.
+- **File:** `CASHUP_LOCALPOST_REPUTAAI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
