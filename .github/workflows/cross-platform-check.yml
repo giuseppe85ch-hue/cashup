@@ -291,6 +291,28 @@ jobs:
           mkdir -p /tmp/cashup-ios-assets
           npx expo export:embed --platform ios --dev false --entry-file index.js --bundle-output /tmp/cashup-ios.bundle --assets-dest /tmp/cashup-ios-assets
           test -s /tmp/cashup-ios.bundle
+      - name: Compile native iOS app for Simulator (unsigned)
+        run: |
+          set -euo pipefail
+          WORKSPACE="$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)"
+          test -n "$WORKSPACE"
+          xcodebuild -list -json -workspace "$WORKSPACE" > /tmp/cashup-ios-project.json
+          SCHEME="$(node -e "const p=require('/tmp/cashup-ios-project.json').workspace; const a=p.schemes||[]; console.log(a[0]||'')")"
+          test -n "$SCHEME"
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/cashup-ios-derived CODE_SIGNING_ALLOWED=NO build
+      - name: Package iOS Simulator app
+        run: |
+          APP="$(find /tmp/cashup-ios-derived/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$APP"
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent "$APP" artifacts/CASHUP-iOS-Simulator.app.zip
+      - name: Save iOS Simulator app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cashup-ios-simulator-app
+          path: artifacts/CASHUP-iOS-Simulator.app.zip
+          if-no-files-found: error
+          retention-days: 14
 
   account-deletion-migration-test:
     name: PostgreSQL account deletion migration regression
