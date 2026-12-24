@@ -353,3 +353,7 @@ Head `842a53fdf2dff11fa769470c5ab072e0cf759fc3`; tree 647 entries/607 files/40 d
 
 ## Addendum audit contapassi 24/12/2026
 Verificati Kotlin service/bridge, Expo config plugin, App.js, index.html e test statici. Android legge TYPE_STEP_COUNTER; detector/accelerometro sono diagnostici e non correggono il totale. Il filtro `elapsedSeconds*4+30` non risolve la sovrastima +90% (20 reali→38 conteggi). Il totale web è conservato localmente, non sincronizzato né premiato. Foreground service/START_STICKY non garantisce force-stop/reboot/MIUI. Test fisici sul Poco M7 e secondo Android restano aperti; premi sospesi. Dettagli in `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md`.
+
+
+## Stato implementativo verificato — 24/12/2026
+L'audit `CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md` conferma che il contratto provider-neutral è solo un'interfaccia; nessun adapter/SDK/credenziale o provider selezionato; il financial-core contract è `design-contract-not-live`; checkout/refund/payout non sono live. Le migrazioni financial core e commerce del 20–21/12 e la funzione seller settlement review sono nel branch ma non nella migration history/deployment live. Il cruscotto ricavi legge localStorage e dati manuali, non prova incassi bancari. Nessuna spesa, provider, pagamento, refund, payout o migrazione live effettuata.
