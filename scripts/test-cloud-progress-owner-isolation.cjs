@@ -52,3 +52,19 @@ assert.equal(localStorage.getItem("cashup_game_best_reflex"), "20", "account B p
 assert.equal(played.textContent, "2", "played counter must follow the active owner");
 
 console.log("CASHUP local game progress owner isolation: PASS");
+
+
+// Queue ownership must be reset before an auth identity transition is applied.
+const authHandlerStart = source.indexOf("supabase.auth.onAuthStateChange");
+assert.ok(authHandlerStart >= 0, "auth identity handler must exist");
+const authHandler = source.slice(authHandlerStart);
+const identityGuard = authHandler.indexOf("if (currentUserId !== nextUserId)");
+const queueReset = authHandler.indexOf("pendingEvents.length = 0", identityGuard);
+const identityAssignment = authHandler.indexOf("currentUserId = nextUserId");
+assert.ok(identityGuard >= 0 && queueReset > identityGuard, "queued game events must be cleared on account change");
+assert.ok(identityAssignment > queueReset, "queue must be cleared before assigning the new account");
+assert.ok(authHandler.includes('switchLocalProgressOwner(nextUserId || "guest")'), "guest and account snapshots must switch with auth identity");
+assert.ok(source.includes("while (pendingEvents.length && currentUserId === userId)"), "queued writes must stop when the authenticated owner changes");
+assert.ok(source.includes("cashup_save_game_progress"), "cloud progress must use the server-authoritative save RPC");
+
+console.log("CASHUP auth queue ownership guards: PASS");
