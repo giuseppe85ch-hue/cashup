@@ -80,3 +80,11 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Correzione:** divisioni economiche raggiunte da moduli: 27, non 26. Divisioni senza moduli: 6 — division-05, 06, 23, 25, 27, 32. Division-28 ha due mapping.
 - **Distinzione:** sei divisioni senza categoria monetization diretta: division-01, 02, 03, 28, 30, 31. Questo è un insieme distinto dai sei senza moduli.
 - **Stato:** crosswalk corretto; le 33 divisioni e 26 voci monetization originali restano intatte.
+
+
+## 2026-12-24 — CASHUP-20261224-010
+- **Origine:** verifica GitHub/Library/Supabase di prosecuzione alle 19:40 UTC.
+- **Git:** branch head `fb642f4787b1b64486f79f039abb7c7e58abd923`, PR #32 open/draft/non-merged, 602 file e 40 directory, tree non troncato.
+- **CI:** product workspace, dependency security e expo-check in progress; cross-platform pending. Nessuna dichiarazione di CI verde.
+- **Library:** inventario completo metadata 102 file; dettagli binari in `CASHUP_LIBRARY_INVENTORY_2026-12-24.md`; contenuti JPEG e test APK restano parziali.
+- **Stato:** append-only snapshot, nessuna modifica produzione, merge, deploy o spesa.
