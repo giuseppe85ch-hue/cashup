@@ -20,7 +20,7 @@ Le seguenti decisioni sono state recuperate dal contesto delle conversazioni e d
 - 23–24 dicembre: richiesta di recuperare integralmente e cronologicamente tutto CASHUP dall'inizio, senza perdere decisioni, approvazioni, requisiti, correzioni, idee, vincoli e stato dei lavori.
 - 24 dicembre: richiesta di accelerare, procedere su più filoni insieme e completare/verificare tutto ciò che resta, mantenendo l'intero ecosistema e senza ridurre la portata.
 - 24 dicembre: l'utente ha respinto esplicitamente la riduzione del progetto a 84 moduli; gli 84 moduli non sono l'architettura definitiva né il limite dell'ecosistema.
-- 24 dicembre: correzione esplicita del target giochi: almeno 25.000.000 giochi principali, senza limite massimo. I precedenti target da 2.000.000 e i riferimenti precedenti a 20.000/altre quantità non possono prevalere su questa correzione.
+- 24 dicembre, 15:17 UTC: l'utente ha richiesto 25 milioni di giochi, più tutti i mini-giochi, e ha specificato che devono essere già creati e completi entro il tempo indicato. Alle 15:39 UTC ha corretto espressamente il precedente target: «quale 2 milioni? Sono 25 milioni». Il target principale esplicitamente confermato dall'utente è quindi 25.000.000 giochi, non 2.000.000. L'espressione «25.000.000+ senza limite massimo» compare nella ricostruzione dell'assistente, non come citazione diretta dell'utente recuperata: non va attribuita all'utente senza una fonte primaria ulteriore. L'utente ha richiesto «tutti i mini-giochi»; la quantità 6.500.000 è riportata in una precedente risposta dell'assistente ma non è stata ritrovata come citazione diretta dell'utente in questa ricerca. Va mantenuta come dato storico da verificare, non come approvazione primaria certa.
 - La richiesta di giochi completi significa prodotti originali realmente implementati, giocabili, testati e approvati; concept, varianti procedurali, prototipi e record catalogo non contano come giochi completi.
 - CASHUP BRAIN: 550 profili/ruoli progettati, 263 consultivi e 287 soggetti ad approvazione; zero agenti attivi, spesa automatica pari a zero ed emergency stop attivo. I profili non sono agenti operativi.
 - Vincoli di sicurezza e spesa: nessun costo, upgrade, abbonamento, acquisto, assunzione o impegno economico senza approvazione esplicita; nessuna attivazione automatica BRAIN.
@@ -30,11 +30,11 @@ Le seguenti decisioni sono state recuperate dal contesto delle conversazioni e d
 - Il 24 dicembre l'utente ha chiesto di non essere interrotto continuamente con riepiloghi e di proseguire il lavoro in modo continuativo.
 
 ## 3. Correzione del catalogo giochi — conflitto da risolvere nel codice
-I file correnti nel branch contengono ancora il target storico di 2.000.000 giochi principali e 20.000 mini-giochi. Questo è in conflitto con la correzione utente più recente recuperata il 24/12/2026: 25.000.000+ giochi principali, senza limite massimo.
+I file correnti nel branch contengono ancora il target storico di 2.000.000 giochi principali e 20.000 mini-giochi. Questo è in conflitto con la correzione utente più recente recuperata il 24/12/2026: 25.000.000 giochi principali e tutti i mini-giochi.
 Conseguenze:
 - Il valore nei file JSON non rappresenta più la decisione utente aggiornata.
-- Non dichiarare 2.000.000 come target corrente.
-- Non assumere che 20.000 sia il target definitivo dei mini-giochi dopo la correzione più recente; il perimetro/numero dei mini-giochi deve essere ricostruito dalle istruzioni cronologiche più recenti, senza ridurlo per deduzione.
+- Non dichiarare 2.000.000 come target corrente: la richiesta utente esplicita è 25.000.000 giochi principali.
+- La richiesta utente esplicita è «tutti i mini-giochi». La quantità 6.500.000 è apparsa in una ricostruzione dell'assistente, ma la ricerca cronologica disponibile non ha trovato una citazione primaria diretta che la confermi. Il vecchio valore 20.000 nei file è comunque superato e non va presentato come decisione corrente.
 - Aggiornare in modo coordinato policy, index, manifest, validator, documentazione e test solo dopo aver raccolto tutte le istruzioni più recenti sul numero e sulla separazione dei mini-giochi. Non effettuare aggiornamenti parziali che creino altri conflitti.
 - La qualità resta individuale: ogni gioco deve avere gameplay proprio, controlli, progressione, contenuti, asset originali o licenziati, audio, salvataggi, accessibilità, sicurezza/multiplayer ove applicabile e QA su runtime/dispositivi pertinenti.
 
