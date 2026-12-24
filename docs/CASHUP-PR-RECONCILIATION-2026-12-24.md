@@ -17,7 +17,7 @@ This is a non-destructive reconciliation record for the open pull requests revie
 - **PR #7 / #6 — iOS simulator workflow:** the older workflow uses Node 20 and `npm install`, and produces an unsigned simulator build. The current cross-platform workflow validates the iOS project and JavaScript bundle. No obsolete workflow was copied or treated as a signed iOS release.
 - **PR #15 / #5 — wallet and game progress:** branch diffs touch current application files. They require a targeted functional comparison and tests before any cherry-pick or replacement.
 - **PR #13 / #11 / #3 — step-source diagnostics:** changes overlap current app files and need targeted comparison against the native sensor implementation and the measured Poco M7 overcount. No old implementation was overlaid.
-- **PR #10 — international launch/commercial playbook:** retain as source material until its current contents are reconciled with the latest commercial controls and approval rules.
+- **PR #10 — international launch/commercial playbook:** the unique documents and partner-page prototype have now been preserved under `docs/archive/pr10-source/` with an archival warning and README. The historical development register and partner prospect longlist are retained as source snapshots, not current facts. The old `partners.html` remains archived only; it was not placed at the site root or published. No external account, application, outreach, contract, spend or campaign was activated.
 
 ## CI after privacy inventory preservation
 
