@@ -299,3 +299,15 @@ Taxonomy status: 100 existing/authored categories, 500 planned, 400 proposed. Th
 - Dossier commit: `37c4dfa9b77ae63b034306e92d3ecdd9d4a9771b`
 - Dossier content blob SHA: `4a550abbc43eda322a15d7ce1758a1145c34230f`
 - Verified dossier size after append: 204,057 characters.
+
+
+## Update 24 December 2026 — Exhaustive game-catalogue JSON audit (Appendix P)
+
+Appendix P records the parsed audit of all 42 `games/*.json` files in the recursive branch tree. The 20 main-catalog record files contain 21,000 physical records, all with unique IDs and status `planned`; 260 normalized duplicate-title groups exist. One extra 1,000-record file (`catalog-1000.json`) is not referenced by the 20,000-record catalogue index. The official index records 20,000 authored concepts, zero complete games and 16 playable prototypes; the extra file is an unresolved integrity discrepancy, not an authorized count increase.
+The 10 mini-game shards contain exactly 20,000 unique concept records; all are `playable:false`, with zero playable mini-games. The 100-category family taxonomy, 345 families, 1,000 discovery records (100 existing / 500 planned / 400 proposed) and 600-category approved plan are separate layers. Machines & Mobility (326), Electric Motors & Powertrain (120) and Electronics & Technology (64) add 510 sector-specific backlog concepts, not completed games.
+Competition Network, Flexible Access & Monetization, and Universal Customization policies are specifications only; no live tournaments, billing/ads/affiliate activations or universal customization tool are live.
+- Dossier commit: `f95727c71bea2a808ff3d8149fa2b7b979cb901b`
+- Dossier content blob SHA: `8973e66c75ae889c34f6f60514ff734435367047`
+- Verified dossier size after append: 212,017 characters.
+
+The audit is branch-specific. The discrepancy and duplicate titles require canonicalization and semantic review before catalogue cleanup; no records were deleted or altered.
