@@ -86,3 +86,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md`: confronto tra specifica AutoCare approvata e prototipo reale; funzioni presenti, lacune AI/OBD/cloud/marketplace/fleet e roadmap.
 
 - `CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md`: audit Auctions, Seller Catalog e Orders/Returns; preserva le aste e separa desk locali da marketplace live.
+
+- `CASHUP_LOCALPOST_REPUTAAI_IMPLEMENTATION_AUDIT_2026-12-24.md`: confronto LocalPost/ReputaAI tra specifiche approvate e prototipi template-based, con gap AI, backend, provider, pubblicazione e billing.
