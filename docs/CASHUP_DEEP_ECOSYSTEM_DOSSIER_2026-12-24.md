@@ -677,3 +677,248 @@ Each candidate still requires a named buyer, a concrete recurring problem, a mea
 6. Recheck every historical PR finding against live GitHub state before merging, closing or declaring superseded.
 
 No spending, partner application, commercial outreach, SDK/API activation, contract, merge, deployment or live database migration is authorized by these audit documents or this appendix.
+
+
+---
+
+## APPENDIX F — Inception product blueprint, master plan and development-register reconciliation (24 December 2026)
+
+### F1. Primary source documents and exact revisions
+
+| Source | Blob SHA | Size |
+|---|---|---:|
+| `docs/DEVELOPMENT_REGISTER.md` | `ff30d1989fe35e549758016c33ee4d6f23160039` | 29,606 chars / 328 lines |
+| `docs/CASHUP_MASTER_PLAN.md` | `51c03529aa3d81165ba7db53abf32320dc278261` | 25,505 chars / 299 lines |
+| `docs/CASHUP_ECOSYSTEM_BLUEPRINT.md` | `26af3b4a1aed9da6599991da036149a22e960a0e` | 35,789 chars / 528 lines |
+| `docs/CASHUP_OPPORTUNITY_TO_MODULE_CROSSWALK_2026-12-24.md` | `f01aed9f25ec141d7c0e8c3baf41c02ef29c8d24` | 9,408 chars / 116 lines |
+
+All four were fetched from `integration/cashup-main-sync-2026-12-24`. The following synthesis preserves the source wording's intent and the operational distinctions; it is not a claim that every specified module is implemented.
+
+### F2. Original product nucleus and expansion logic
+
+The initial CASHUP web experience is recorded as a compact nucleus:
+- STEPS / movement and activity;
+- rewards;
+- shops and offers;
+- invite friends/referrals;
+- wallet;
+- user profile.
+
+The source explicitly warns that the demo interface does not mean real steps, payments, rewards or cashback are active. This is a foundational product shell, not a fully operational financial/rewards platform.
+
+The vision then expands into an international portfolio of connected applications and services. The architecture is not "one pedometer with extra screens": CASHUP Core provides shared identity, security, preferences and common services, while distinct vertical products retain their own users, workflows, data boundaries, legal roles, revenue logic and acceptance tests.
+
+### F3. CASHUP Core — common platform responsibilities
+
+The Master Plan and Blueprint identify the shared Core responsibilities as:
+1. identity, authentication, account recovery, sessions and security;
+2. profile, public identity, locale, country, currency, preferences and consent;
+3. wallet and immutable/auditable ledger;
+4. distinct value classes: non-monetary points, promotional credits, pending cashback, confirmed cashback, monetary prizes where lawful, payments and refunds;
+5. notifications and transactional communications;
+6. favorites, lists, referral, reputation and levels;
+7. support, complaints, reporting and privacy center;
+8. analytics, attribution, audit log and anti-fraud;
+9. feature flags, regional configuration and content management.
+
+A wallet must not be a client-editable balance. Each value movement needs a reason, source, status, timestamp, idempotency, external reference and auditable record. The source distinguishes user roles (buyer, seller, creator, player, competition participant) and calls for least-privilege permissions. Shared Core does not mean all verticals can mutate every ledger or access all private data.
+
+### F4. Commerce architecture — three separate legal and operational models
+
+**Model A — international affiliate storefront (the low-capital priority).**
+CASHUP provides discovery, search, product taxonomy, comparison, favourites, price alerts and localized product pages. The purchase normally completes at the merchant/marketplace. The merchant handles checkout, payment collection, stock, packaging, shipping, delivery, returns, warranty and customer service under its terms. CASHUP earns a commission only when the affiliate partner attributes and approves the transaction. No CASHUP inventory or fulfilment is assumed.
+
+Product records need stable internal and partner IDs, title/brand/category/attributes, permitted image rights, language, merchant/country, price/currency and timestamp, availability timestamp, shipping conditions where supplied, canonical/deep link, feed quality/sync state and territorial/product restrictions. Sources must be official APIs, approved feeds, affiliate tools or direct agreements. Scraping or copying catalogues/images without permission is not allowed.
+
+**Model B — third-party seller marketplace.**
+This is a distinct product and legal model: seller onboarding and verification, storefront, listings, inventory, price, buyer messaging, orders, approved payment/payout provider, shipping, tracking, returns, refunds, disputes, verified reviews, moderation and seller dashboard. Professional sellers and private individuals must be distinguished. The Blueprint flags possible EU platform obligations, including trader traceability where applicable; the exact role and legal duties must be reviewed before opening listings.
+
+**Model C — integrated checkout/orders.**
+Only where a partner API or approved payment/commerce integration actually permits it. The responsible seller, payment collection, refunds, customer service, consumer obligations and platform role must be defined before activation. It must not be assumed that an embedded checkout automatically removes CASHUP responsibilities.
+
+These models must never be collapsed into one generic "marketplace" label. Their revenue, liability, operational burden and technical requirements differ.
+
+### F5. CASHUP LIVE — streaming, commerce and auctions
+
+The blueprint includes live shopping, ascending auctions, fixed-price purchase, timed offers, product launches, sponsor events, collector presentations and creator/community events.
+
+Auction requirements include a stable auction ID, seller and item, condition, starting price, minimum increment, currency, open/close times, published anti-sniping rules, participant eligibility, state, offer history and winner. Offers must be server-authoritative, timestamped, atomic and idempotent. The mobile device timer cannot be authoritative. Simultaneous bids, latency, reconnects, ties, cancellation, seller default, non-paying winner, fraud and disputes need explicit handling. The rules must explain when an offer becomes binding and when a contract is formed.
+
+Live streaming requirements include verified hosts/sellers, scheduling and reminders, moderated chat/questions, anchored product cards, sponsor/affiliate disclosures, rights-cleared replay/clips, host analytics, minor protection and prohibited-category controls. Revenue candidates include sale commissions, live promotion, sponsorship, ads, seller subscriptions, analytics and events. Streaming/payment providers, moderation, terms and country checks remain dependencies, not existing integrations.
+
+### F6. Product portfolio and vertical boundaries
+
+The primary portfolio in the Master Plan and Blueprint includes:
+- MARKET, LUXURY, DEALS and SELLER;
+- LIVE, ARCADE/GAMES, MEDIA, SOCIAL and CREATOR;
+- MOTOR plus MOTOR CLASSIC, RALLY, 4X4, ELECTRIC, DAKAR, NASCAR, MOTO GP, MOTOCROSS, ENDURO, OFFSHORE and SAILING;
+- SPORTS, SIM, FISHING, KIDS, TRAVEL, FOOD, HOME, AUTO and JOBS;
+- BRAIN, LABS, STUDIO, TRANSLATE and AGENTS;
+- accepted expansion areas: FINANCE, MUSIC, PHOTO, EDUCATION, PETS, REAL ESTATE, BEAUTY, TECH, PRODUCTIVITY, LOCAL, MOBILITY and GREEN.
+
+The source also calls for sector-specific licensing: real vehicle/model/series/event brands require rights; use original/generic alternatives until licensed. Music, audiovisual, creator and digital content require rights and permissions. Regulated finance and real-estate intermediation must use appropriately authorized parties where required. Kids needs age-appropriate design, parental controls and stronger contact protections.
+
+### F7. STEPS and rewards — full dependency chain
+
+The product design distinguishes a real pedometer and supported health integrations (Android Health Connect / Apple HealthKit), daily point caps, partner-funded gift cards/discounts/cashback and sponsored missions. The indicative points scale recorded in the Master Plan is 1,000 steps = 10 points; 3,000 = 30; 5,000 = 50; 8,000 = 80; 10,000+ = 100, with a 100-point daily maximum. This is a design rule, not evidence that the full end-to-end reward system is active.
+
+Required chain: trusted sensor/source -> raw events -> validated steps -> anti-fraud -> points calculation -> server-side ledger -> partner-funded reward inventory -> redemption eligibility -> redemption -> reconciliation. Never equate raw sensor readings, validated steps, points, pending cashback and redeemable monetary value. The Development Register says the end-to-end real step count was still planned, Health Connect/HealthKit bridge in development, real redemption planned, and native notifications in development at the recorded snapshot.
+
+### F8. ARCADE and game-production truth
+
+The Blueprint requires a common game system: player account, progress, levels, goals, missions, local/cloud saves, matchmaking, multiplayer where appropriate, leaderboards, tournaments, seasons/events, rewards, anti-cheat, telemetry/replay, moderation, accessibility, device compatibility, publishing and QA.
+
+The Development Register distinguishes:
+- 20,000 catalog concepts in 19 JSON files;
+- 100 categories populated, with 500 more planned (600 envisioned);
+- 15 arcade prototypes recorded at the snapshot;
+- local prototype save support verified;
+- cloud progress synchronization still in development;
+- internal game factory in development for 345 families, producing design/package scaffolding and gates, not finished games automatically;
+- anti-cheat and cash prizes planned.
+
+The 21 December target update states 25 million complete games in the main catalogue, at least 20 million complete/working/QA-tested for launch, and a separate 6.5 million complete/QA-tested mini-game catalogue. The register explicitly says these are unmet requirements and launch blockers. Concept, design packet, prototype, playable game, QA-complete game and released title are different countable states. No target count should be reported as achieved without per-title build manifests, hashes, versions, rights, test results, accessibility and compatibility evidence.
+
+### F9. CASHUP CONNECT, classic games and tournaments
+
+The approved 22 November CONNECT scope is a shared social/multiplayer layer:
+- public nickname/profile separate from private contact data;
+- friend requests, block/remove/report, revocable expiring invitations and anti-spam;
+- configurable presence and opt-in random matchmaking;
+- server-authoritative queues/lobbies and reconnect;
+- persistent groups/clans, roles, membership and moderation;
+- private/group/lobby text chat;
+- optional voice with mute/push-to-talk and cost/privacy review;
+- games with friends, random or private rooms, teams, rematches, tournaments and verified leaderboards;
+- gradual reuse for travel, music, creator, LIVE, group buying and STEPS where useful.
+
+Minor safeguards, granular privacy, discoverability/contact limits, reporting and moderation are mandatory design requirements. Voice is not to be recorded by default. The proposed order is public profile/privacy, friends/invites, groups/text chat, presence/matchmaking, voice, then tournaments/anti-cheat. All remain planned until implemented and tested.
+
+The classic-games catalogue includes chess, regional/international draughts, backgammon, dominoes, Chinese checkers, mahjong variants, Connect Four, tic-tac-toe, battleship, word/puzzle games, billiards (8/9/10-ball, snooker, carom), Italian card games (Scopa, Briscola, Tressette, Burraco, Scala 40, Ramino), international games (Poker free-play, Bridge, Hearts, Spades, Canasta, Whist, Euchre), solitaire variants and tournaments (single/double elimination, groups, round-robin, Swiss, team leagues). Brand/trade dress and protected game content must not be copied; prize competitions require country/legal/funding approval and must not require cash betting.
+
+### F10. Revenue model and financial discipline in the Master Plan
+
+The source lists several distinct revenue engines: affiliate commissions, seller/marketplace services, LIVE/auction commissions, sponsorship and partner-funded campaigns/missions/events, advertising, referral where activity is genuine and verified, AI tools/automation and professional services, subscriptions/VIP, creator/media commerce and APIs/licensing. For each, the model must distinguish gross revenue, third-party fees, reversals/refunds, fraud, support, acquisition, infrastructure, tax and net profit. Seller GMV is not CASHUP revenue.
+
+The Master Plan preserves two ambitions: an earlier €25,000–€30,000 net monthly reference and a later €300,000 first-month-after-launch ambition. The latter is explicitly described as a target, not a forecast or guarantee. Scenario models must state whether a figure means revenue, contribution margin or net profit and disclose users, conversion, average value, partner count and required volume assumptions.
+
+### F11. Internationalization, distribution and accessibility
+
+The Master Plan requires global-first architecture for language, currency, regional formats, accessibility, support, payments and local offers, while explicitly warning that actual availability depends on laws, licences, payment providers, app stores, partners and support. Launch design can be worldwide; operational availability must be verified country by country.
+
+Platforms include web/PWA, Android and iOS, with store distribution and device/browser compatibility independently tested. A generated iOS project/bundle is not an App Store IPA or store release. Accessibility and performance on mid-range/older Android devices and slow networks are part of acceptance, not optional polish.
+
+### F12. Development Register — point-in-time state reconciliation
+
+The register uses four strict labels: Planned, In development, Verified and Operational. Its core snapshot states:
+
+| Area | Register state at recorded snapshot | Evidence boundary |
+|---|---|---|
+| Public web site | Operational | Cloudflare Pages site exists; each release still needs verification |
+| Supabase email auth/profile/RLS | Verified | User test/profile save recorded; full pre-release audit remains |
+| Home/Steps/Rewards/Wallet/Profile UI | In development | Prototype and demo balances/rewards |
+| Real wallet ledger | Planned | Ledger, reconciliation, provider and controls required |
+| Referral payouts | Planned | Anti-fraud, limits, terms and real payments required |
+| Affiliate shops/offers | Planned | Partner accounts, agreements and verified feeds required |
+| Health Connect/HealthKit bridge | In development | Physical-device permissions/compatibility required |
+| Real end-to-end steps | Planned | Android/iOS device tests not complete in this register |
+| Daily points cap | In development | Backend rules exist; end-to-end/anti-fraud required |
+| Redeemable rewards | Planned | Partner funding, inventory and redemption absent |
+| Native notifications | In development | Physical-device tests required |
+| Main game catalogue | Planned | Concept inventory only; millions of finished games not present |
+| Local game saves | Verified | Prototype persistence only |
+| Cloud game progress | In development | Supabase module exists; RLS/integrity/end-to-end tests needed |
+| Rewarded ad validation | In development | Edge Function exists but provider identifiers/secrets are not configured; endpoint not operational |
+| Ad network / payments / cashback / withdrawals | Planned | Provider, legal, privacy, anti-fraud and end-to-end work required |
+| PWA manifest/service worker | Verified | Packaging checks reported ready |
+| Standalone PWA | In development | Device/browser verification required |
+| Android release APK | Verified by CI at the cited snapshot | Bundle check and emulator install/launch; physical Xiaomi test remains separate |
+| iOS build/test and store publication | Planned | Apple environment, native build, HealthKit, signing and store review required |
+| Full internationalization | Planned | Translation, currency, payment, support and country compliance |
+
+### F13. Historical module-count discrepancy — preserve the timeline
+
+The Development Register's 20 December section reports **76 modules / 22 categories**, with 1 active, 2 beta and 73 planned. A later 24 December portfolio audit reports **84 modules / 22 categories**, with 1 active, 10 beta and 73 planned. These are different dated registry snapshots, not interchangeable totals. The later count should be used for the later snapshot, but the 8 additional beta entries and the source/version change must be reconciled against the exact JSON revisions before presenting a definitive current module inventory.
+
+The 20 December register identifies Account & Profile as Active, CASHUP STEPS and CASHUP Games as Beta, and all other modules Planned. Beta does not mean a complete commercial release. A module advances only with a functioning route/user flow, coherent data/backend/permissions, automated tests and manual evidence; Active/Operational additionally requires QA, security, accessibility, privacy, localization and commercial dependency checks.
+
+### F14. Backend, Supabase and CI — historical evidence is not current certification
+
+The 22 December register records 19 public tables with RLS enabled; three authenticated SECURITY DEFINER RPCs with auth.uid() checks and intended row locking/idempotent ledger behavior; leaked-password protection disabled; 13 unused-index advisor warnings; unique ad-event key on provider/provider_event_id; and no live ad provider secret/configuration. It also records BRAIN external AI disabled for cost control and a deterministic dry-run planner that does not use a generative model or modify the database. A duplicated notification-preference load was corrected in code.
+
+A 20 December snapshot records 19/19 public tables with RLS, no critical Supabase findings at that time, the leaked-password warning, three reviewed RPCs and 550 agent records that are not active autonomous agents. New ecosystem/ad-webhook tests were added in CI but were awaiting a completed run at that snapshot. These are dated claims; they must not be treated as a fresh live audit of 24 December state.
+
+The register also records historical CI runs and differences: early Android build success did not guarantee emulator availability; emulator ADB timeout was an environment failure, not proof of an app crash; Android physical-device verification remained outstanding; Web/PWA and iOS project/bundle checks did not equal an iOS store-ready IPA. On the later December snapshot, Android release build, bundle verification and emulator launch were reported successful, while the physical Xiaomi test still remained separate.
+
+### F15. Approved modules and historical requirement additions
+
+The 22 November approved module set adds:
+- CASHUP CLUB: digital membership card and partner benefits;
+- CASHUP PRICE: comparison and price alerts;
+- CASHUP MISSIONS: cross-sector missions;
+- CASHUP SOCIAL: community and challenges;
+- CASHUP AI ASSISTANT: product/offer search and support, with confirmation for actions;
+- CASHUP VIP: optional premium membership.
+
+All were recorded as Planned and required integration with Core without merging separate value ledgers.
+
+Earlier recovered requirements include international affiliate storefront, third-party seller marketplace, integrated checkout only with partner APIs, LIVE/social commerce, auctions, global social channels, BRAIN coordination, future proprietary AI, LABS/STUDIO/TRANSLATE/AGENTS, expanded ARCADE, multiplaform UX, visual identity, shared services and complete localized catalogues. These are retained in scope; their presence in the register is not proof of implementation.
+
+### F16. Blueprint roadmap — dependency order, not permission to reduce scope
+
+The Blueprint proposes this dependency sequence:
+0. stability and foundations;
+1. first commercial engine (affiliate MARKET);
+2. conversion and retention;
+3. STEPS and rewards;
+4. seller and marketplace;
+5. LIVE;
+6. ARCADE;
+7. vertical applications;
+8. social, creator and media;
+9. AI;
+10. global expansion.
+
+This is an implementation dependency proposal, not a deletion of approved scope or permission to launch an incomplete ecosystem. The user's later launch constraint requires the full approved ecosystem to be complete before public launch; sequencing can organize internal work, but must not be used to silently defer or remove requirements.
+
+### F17. Definition of Done and release gates
+
+The Blueprint's app-level completion criteria include:
+- functional requirement and accountable owner;
+- complete and tested user flows;
+- real, authorized data/content;
+- backend and security tests;
+- privacy and disclosure review;
+- errors, edge cases and accessibility;
+- actual configured/measurable monetization where applicable;
+- compatibility/performance;
+- support and operational procedures;
+- store/legal/country readiness.
+
+Additional per-game evidence includes build manifest, hash, version, rights, automated tests, manual QA, accessibility and compatibility. Catalogue size alone cannot satisfy Definition of Done.
+
+### F18. Source conflicts and corrections preserved
+
+1. Module registry counts changed from 76 to 84 across dated snapshots. Keep both dated records; reconcile exact JSON revisions before calling one canonical.
+2. The 20 November/earlier Master Plan includes 10,000 games/experiences and later aspirational 350 categories / up to 7 million experiences in a historical blueprint passage; the 21 December Development Register later supersedes those game-count targets with 25 million main catalogue, 20 million complete for launch and 6.5 million separate mini-games. Preserve old targets as historical, not current.
+3. Earlier game-family/prototype counts vary across documents. Do not combine 15 prototypes, 4 named sample prototypes, 20,000 concepts, 345 families, category counts or game target counts as if they were the same unit.
+4. Historical Android/iOS CI evidence is commit- and run-specific. Do not treat a successful build or bundle check as a current physical-device/store release.
+5. The register's source timestamps and later append-only sections do not all use monotonically increasing section numbers. Preserve source order and dates; do not infer chronology from heading numbers alone.
+
+### F19. Practical completion ledger extracted from these sources
+
+The following work packages remain independently verifiable:
+- Core: audit every module's real route, API, table, RLS, permissions, audit and end-to-end tests.
+- Wallet: separate ledgers and implement provider-backed reconciliation only after legal/provider approval.
+- MARKET: authorized feed ingestion, freshness, product rights, attribution, conversion and reversal reconciliation.
+- Seller: onboarding, trader verification, listings, orders, payments, payouts, returns and disputes.
+- LIVE/Auctions: server-authoritative bid engine, stream moderation, seller verification, payment and contract rules.
+- STEPS: device-source validation, anti-arm-motion/anti-fraud, daily cap, points ledger and funded redemption.
+- ARCADE: per-title build/test/rights manifest; distinguish concepts, prototypes and finished games.
+- CONNECT: privacy-safe profiles, invitations, groups, chat, moderation, matchmaking, voice cost and child safeguards.
+- Vertical apps: individual buyer/user journey, country rules, rights, support, data and acceptance.
+- AI/BRAIN: tool permissions, audit, model cost, privacy and approval controls; no autonomous financial/legal action.
+- International: language, currency, payment, support, legal and store availability by country.
+- Release: build reproducibility, signing, SBOM/dependency security, store assets, accessibility and actual device tests.
+
+This appendix consolidates historical design and status. It does not activate any service, provider, agent, wallet, payment, reward, commercial account or production deployment.
