@@ -75,3 +75,14 @@ Per ogni area: collegare requisito approvato → specifica → file/codice → t
 
 ## Limiti di autorizzazione
 Questo documento registra l'ordine di completare CASHUP e il permesso di lavorare sul branch/documentazione e sullo sviluppo interno senza spese. Non autorizza merge su `main`, deploy di produzione, migrazioni live, spese, abbonamenti, contatti/accordi vincolanti, attivazione di pagamenti o premi, né attivazione degli agenti BRAIN.
+
+
+## Addendum operativo — 24/12/2026, riconciliazione catalogo e test
+- Riconciliazione del catalogo principale: obiettivo di 25.000.000 giochi principali completi, con requisito minimo di 20.000.000 giochi principali completi e QA-approvati al lancio; ambizione aperta oltre il target. I mini-giochi restano un catalogo separato, escluso dal conteggio principale, con target di 6.500.000 completi e verificati al lancio. Le varianti procedurali non sono giochi completi.
+- Inventario attuale dichiarato nei registri: 20.000 concept principali e 20.000 concept mini-game; zero mini-game release-verified. Il registro elenca 16 prototipi arcade implementati, non certificati come release di produzione.
+- Allineati `games/catalog-policy.json`, `games/catalog-index.json`, `games/catalog-expansion-2026-12-21.json`, `games/FACTORY.md`, `README.md`, `scripts/validate-games.mjs` e `scripts/validate-game-catalog-policy.cjs`. Il validator principale ora confronta i target con la policy autorevole invece di mantenere il vecchio valore obsoleto di 2.000.000.
+- Estesa la pipeline `test:game-catalog` per includere regressioni dell'espansione Arcade, contratto RPC di sincronizzazione progressi e motore Merge-2048.
+- Corretto il test UI/Arcade che richiedeva una descrizione non più presente nella pagina; l'asserzione ora verifica la sezione mini-game effettivamente montata.
+- Evidenza CI: run `51619917521`, job `product-workspaces`, completato SUCCESS sul commit `32e5d76a6b8de5dfa3ad29d89e9038a98c3b8ca6`. Log: validazione catalogo 20.000 concept, varianti deterministiche 25.000.000 e 6.500.000, test Memory Grid, Number Sprint, 16 prototipi arcade, contratto RPC e Merge-2048 superati. Il run è su un commit precedente al solo aggiornamento documentale README `a352b037059bc432c04a308c7cdd9a8978f04604`; non equivale a QA dispositivo o release.
+- Evidenza CI sul commit `a352b037059bc432c04a308c7cdd9a8978f04604`: Cloudflare Pages SUCCESS e product-workspaces SUCCESS; audit ancora in corso al momento della registrazione. Le verifiche native e cross-platform devono essere lette dalle rispettive run e non anticipate.
+- La PR #32 resta una proposta draft e non merged. Il branch `main` è stato verificato e lasciato al commit `6da2bb95e02e9672db23509475d2f611666fe3d2`; nessun merge o deploy di produzione è stato eseguito.
