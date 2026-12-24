@@ -48,7 +48,7 @@ assert.ok(home.includes('fetch("/ecosystem/modules.json")'), "Home preview must 
 assert.ok(!home.includes("\\n"), "Home contains literal escaped newlines");
 assert.ok(!games.includes("\\n"), "Games page contains literal escaped newlines");
 assert.ok(home.includes("Sedici prototipi giocabili"), "Home arcade prototype count is stale");
-assert.ok(games.includes("Questi tre prototipi") && games.includes("Sei nuovi prototipi") && games.includes("Sette prototipi aggiuntivi"), "Arcade section counts need review");
+assert.ok(games.includes("Sei nuovi prototipi originali") && games.includes("Altri sette giochi CASHUP") && games.includes("Mini-giochi CASHUP pronti da provare"), "Arcade section labels/counts need review");
 assert.ok(native.includes("Pressable") && native.includes("errorOverlay") && native.includes("Riprova"), "Native connection-error retry screen missing");
 
 
