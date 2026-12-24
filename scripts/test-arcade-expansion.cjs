@@ -37,7 +37,7 @@ for (const id of ["cashup-arcade-expansion", "reflex-grid", "reflex-status", "re
 assert.ok(page.includes('id="cashup-arcade-expansion"'), "arcade expansion is not mounted");
 assert.ok(!page.includes('id="target"') && !page.includes('id="start"'), "standalone duplicate Reflex game must not be mounted; Reflex exists in the seven-game expansion only");
 assert.ok(page.includes("fetch('/games/catalog-index.json')"), "arcade browser must use the authoritative category index");
-assert.ok(page.includes("status===\'proposed_category\'"), "proposed categories must remain distinct from authored categories");
+assert.match(page, /status===\x27proposed_category\x27/, "proposed categories must remain distinct from authored categories");
 assert.ok(page.includes("1.000</b><span>record categoria indicizzati</span>"), "category counter must describe indexed records, not approved categories");
 assert.ok(page.includes('src="/games/arcade-expansion.js"'), "arcade expansion script is not loaded");
 assert.ok(page.includes("Questi tre prototipi sono giocabili subito."), "first arcade section count must match arcade.js");
@@ -69,7 +69,7 @@ assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUs
 
 assert.match(merge, /const bestKey = "cashup_game_best_merge-2048"/, "merge-2048 must persist a local best score");
 assert.match(merge, /boardEl\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");
-assert.match(merge, /if\(!result\.changed\) return/, "merge-2048 must ignore moves that do not change the board");
+assert.match(merge, /if\s*\(!result\.changed\)\s*return/, "merge-2048 must ignore moves that do not change the board");
 assert.match(mergeEngine, /changed: next\.some\(/, "merge engine must report whether a move changed the board");
 assert.equal(ids.length,16,"expected sixteen unique playable game IDs");
 assert.match(register, /Status: 16 playable arcade prototypes/);
