@@ -132,3 +132,11 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Correzione CI:** aggiornata la label dello step giochi nel workflow product-workspaces ai target attuali (>25M, nessun gate numerico principale, 20K mini separati).
 - **Path:** corretto riferimento al file giochi: nome effettivo `CASHUP-GAMES-DECISIONS-2026-12-24.md` con trattini.
 - **File:** `CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-014
+- **Origine:** parsing e confronto dei registri canonici 84 moduli, specifiche, tracciabilità economica e matrice 33 divisioni.
+- **Esito verificato:** 84 moduli nel registry (1 active, 10 beta, 73 planned); 84 specifiche (1 active, 2 beta, 81 planned); 8 stati discordanti (beta nel registry, planned nelle specifiche).
+- **Crosswalk:** 84 mapping coprono 27/33 divisioni; 6 senza mapping: division-05, 06, 23, 25, 27, 32. Le 26 voci del monetization map sono aree/prodotti e non possono essere assunte come division IDs.
+- **Persistenza:** risultati dettagliati aggiunti a `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`; nessuna modifica runtime o live.
+- **Limite:** verifica strutturale dei registri, non prova di implementazione, test o release dei moduli.
