@@ -110,3 +110,10 @@ La ricognizione non si limita ai giochi e ha ora individuato/aperto le fonti pri
 - Registri: `CASHUP_MASTER_REGISTRY_INDEX_2026-12-15.md`, `REGISTRO_STORICO_DECISIONI_CASHUP_2026-12-15.md`, `REGISTRO_LACUNE_E_RICONCILIAZIONE_CASHUP_2026-12-15.md`.
 
 I cataloghi 56 e 44 sono distinti; altri cataloghi (54, 35, 120, 500, 5.000 e ulteriori shard) si sovrappongono in parte. Non vanno sommati come prodotti unici senza riconciliazione degli ID. Le fonti restano conservate separatamente e devono essere collegate senza cancellare alias o provenienza.
+
+
+## Dossier approfondito dell'intero ecosistema — 24/12/2026
+- Documento cumulativo: [CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md](CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md).
+- Copre origine e cronologia, 33 divisioni, 84 moduli, Core, commerce/aste, STEPS/wallet, games, CONNECT, media, 56+44 cataloghi, 5.000 opportunità, 1.230 cataloghi complementari, portfolio 30 prodotti, 500 operations advertising/affiliate, revenue engine, partner, AutoCare AI, LocalPost AI, ReputaAI, Fragrance/Pay Network, Everyday, Machines & Mobility, audit Supabase, PR/CI e release gates.
+- Versione dossier aggiornata nel branch con commit 13eb7d0f3e2b0369e0d746191f48db27453808d; SHA contenuto 5b95349e016a56ea3fd870a70f264e99238b2e34.
+- Classificazione: dossier di consolidamento basato sulle fonti citate; non trascrizione integrale di tutte le conversazioni e non dichiarazione di ecosistema completato.
