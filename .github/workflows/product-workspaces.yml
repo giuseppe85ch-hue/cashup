@@ -26,6 +26,12 @@ on:
   push:
     branches: ["integration/**"]
     paths:
+      - "scripts/test-booking-appointments-desk.cjs"
+      - "scripts/test-customer-crm-loyalty-desk.cjs"
+      - "scripts/test-orders-returns-desk.cjs"
+      - "ecosystem/booking-appointments-desk.html"
+      - "ecosystem/customer-crm-loyalty-desk.html"
+      - "ecosystem/orders-returns-desk.html"
       - "localpost/**"
       - "reputai/**"
       - "autocare/**"
