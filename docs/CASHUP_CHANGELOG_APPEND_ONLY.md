@@ -115,3 +115,11 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Esito:** inventario creato in `docs/CASHUP_REPOSITORY_INVENTORY_2026-12-24.md`, con percorso, blob SHA e byte per ciascuno dei 605 file esistenti allo snapshot; 40 directory; tree non troncato. Il manifest stesso è stato creato dopo lo snapshot e quindi non compare nella propria lista.
 - **Distribuzione:** docs 195, ecosystem 136, scripts 127, games 61, supabase 42, .github 5 e gli altri file root/componenti; estensioni principali: 199 MD, 131 JSON, 120 CJS, 71 HTML, 28 SQL.
 - **Limite:** manifest dei file e hash, non revisione completa del contenuto di tutti i 605 file.
+
+
+## 2026-12-24 — CASHUP-20261224-013
+- **Origine:** verifica incrociata di `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`, `games/catalog-policy.json`, `games/catalog-index.json` e `games/mini-games/catalog.json`.
+- **Correzione:** rimosse dalle note del catalogo le affermazioni obsolete di 20.000.000 giochi principali completi al lancio e di 20.000 mini-giochi già completi al lancio. Distinti obiettivi utente, concept indicizzati, prototipi e titoli release-verified.
+- **Provenienza:** il file decisioni giochi esiste in `docs/`; il 404 precedente era un percorso incompleto, non un file mancante. Stato rilevato: 20.000 concept main, 16 prototipi arcade, 20.000 concept mini, 4 prototipi mini, zero release-verified per entrambe le categorie.
+- **Repository:** corretti `games/catalog-index.json` e `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`; nessuna modifica a main, Supabase live, produzione, spese o provider.
+- **Limite:** correzione di coerenza documentale/policy; non equivale a completamento dei giochi o del progetto.
