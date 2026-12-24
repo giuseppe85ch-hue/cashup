@@ -311,3 +311,14 @@ Competition Network, Flexible Access & Monetization, and Universal Customization
 - Verified dossier size after append: 212,017 characters.
 
 The audit is branch-specific. The discrepancy and duplicate titles require canonicalization and semantic review before catalogue cleanup; no records were deleted or altered.
+
+
+## Update 24 December 2026 — Repository, module registry, CI and live Supabase reconciliation (Appendix Q)
+
+Appendix Q records the complete recursive repository snapshot (587 files) and the current PR #32 snapshot: open, draft, unmerged, base main, 2,038 commits and 538 changed files. At head `b585c002e9a39df2fae507a8f05e4167de61de4f`, product-workspace CI was pending, cross-platform and native checks queued, dependency security verification in progress; no final workflow result yet.
+A concrete module-readiness mismatch was found: `modules.json` says 1 active / 10 beta / 73 planned, while `module-specifications.json` says 1 active / 2 beta / 81 planned, despite both containing 84 modules and 84 API contracts. The SQL registry matches modules.json, not the specification readiness labels.
+A concrete stale validator was found: `validate-ecosystem-implementation.mjs` still expects a 2M main-game launch target and 20K mini-game launch target, while the authoritative policy requires 20M complete main games at launch and 6.5M complete mini-games separately. The cross-platform CI workflow includes this stale validator; update and rerun before treating CI as release evidence.
+The live Supabase audit remains read-only: 20 application tables (all RLS, 16 FORCE RLS), 16 recorded migrations, 550 BRAIN agents planned/inactive, 4 live Edge Functions, no real-money ledger/commission/ad reward records, missing live game-progress RPC/migration, account deletion blocked by unresolved NO ACTION FKs, and no active cloud progress migration. No live changes were made.
+- Dossier commit: `eb14a032c49b10042b6f50e60333810213c8e467`
+- Dossier content blob SHA: `4d9143d02a24220ad319ac06ff11dac4f4a4c9c8`
+- Verified dossier size after append: 218,829 characters.
