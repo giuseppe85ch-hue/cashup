@@ -60,6 +60,7 @@ assert.ok(visualCss.includes("--cu-green") && visualCss.includes("--cu-gold"), "
 for (const page of [home, games, read("ecosystem/index.html"), readiness]) {
   assert.ok(page.includes("/assets/cashup-visual-system.css"), "Shared visual system is not linked on every primary screen");
 }
+assert.ok(iconSprite.startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'), "External SVG sprite root must remain renderable");
 const symbolIds = [...iconSprite.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]);
 assert.ok(symbolIds.length >= 20, "Original CASHUP icon library is incomplete");
 assert.equal(new Set(symbolIds).size, symbolIds.length, "Duplicate SVG icon identifiers");
