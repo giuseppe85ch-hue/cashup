@@ -18,7 +18,13 @@
 - Pertanto la tracciabilità **modulo → divisione economica** è completa a livello di registro. Ciò non dimostra che il modulo sia implementato o operativo.
 - Distribuzione dei mapping per divisione economica, ricalcolata direttamente dai 84 mapping: **27 delle 33 divisioni** hanno almeno un modulo associato; **sei** non hanno un modulo assegnato: division-05, division-06, division-23, division-25, division-27, division-32. La division-28 Advertising & publisher network è collegata al modulo advertising-network e NON appartiene alla lista delle divisioni senza modulo. Questa statistica è distinta dalle sei divisioni prive di una categoria diretta nella mappa monetization: sono due crosswalk differenti.
 
-## 3. Regola di riconciliazione
+## 3. Ulteriore distinzione: copertura monetization vs copertura moduli
+Il successivo audit di prosecuzione del 24/12/2026 19:34 UTC ha verificato che:
+- 27 divisioni economiche sono raggiunte da almeno un modulo; sei non hanno modulo: division-05, division-06, division-23, division-25, division-27, division-32.
+- Sei divisioni non hanno una categoria monetization diretta nella mappa a 26: division-01, division-02, division-03, division-28, division-30, division-31.
+- I due insiemi sono diversi. La copertura dei moduli non equivale alla copertura monetization. Non usare il conteggio 26/7 della versione precedente di questo audit: era errato e viene superseded da questa rettifica.
+
+## 4. Regola di riconciliazione
 Non rinominare, cancellare o fondere le 26 voci della mappa. Non assegnare automaticamente una monetizzazione a una divisione solo perché i nomi sembrano simili. Il crosswalk definitivo deve contenere per ciascuna voce:
 1. source ID e nome originale;
 2. una o più divisioni economiche collegate;
@@ -30,7 +36,7 @@ Non rinominare, cancellare o fondere le 26 voci della mappa. Non assegnare autom
 
 Fino alla revisione, le relazioni non dimostrate restano `unresolved`. Le 26 voci restano intatte; le 33 divisioni restano intatte. La differenza di sette è un segnale di riconciliazione, non una licenza a inventare sette voci o a rinominare l'ecosistema.
 
-## 4. Decisioni di governance
+## 5. Decisioni di governance
 - La matrice delle 33 divisioni definisce ambito economico e funding/cost controls.
 - La mappa delle 26 voci descrive modelli di monetizzazione per verticali/prodotti.
 - I moduli 84 sono unità funzionali, non divisioni e non voci monetization.
@@ -47,3 +53,7 @@ La precedente versione di questo audit riportava 26 divisioni coperte e 7 senza 
 - division-28 Advertising & publisher network è mappata al modulo advertising-network.
 
 Non confondere: il crosswalk monetization ha 6 divisioni senza categoria diretta (division-01, 02, 03, 28, 30, 31); il crosswalk moduli ha 6 divisioni senza modulo (division-05, 06, 23, 25, 27, 32). Gli insiemi sono diversi. Le 26 aree monetization restano tutte raggiunte nel crosswalk funzionale registrato, senza implicare copertura economica o implementazione.
+
+
+## Correzione conteggio divisioni/moduli — 24/12/2026 19:34 UTC
+Una seconda verifica del traceability JSON ha corretto il conteggio precedente: **27** divisioni economiche sono raggiunte da almeno un modulo e **6** non hanno moduli assegnati: division-05, division-06, division-23, division-25, division-27, division-32. La division-28 ha effettivamente due mapping ed è quindi coperta da moduli. Separatamente, le sei divisioni senza categoria monetization diretta sono division-01, division-02, division-03, division-28, division-30 e division-31. Non confondere i due insiemi. La precedente frase che indicava sette divisioni senza moduli, includendo division-28, è errata e superseded.
