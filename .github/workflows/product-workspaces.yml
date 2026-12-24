@@ -94,7 +94,7 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
-      - name: Check 25M main-game target and 6.5M separate mini-game launch target
+      - name: Check 2M main-game target and 20K separate mini-game target
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
