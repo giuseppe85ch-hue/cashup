@@ -57,3 +57,12 @@ CI sul nuovo head è appena ripartita/ancora in corso: android-release cancelled
 
 ## 7. Criterio di completamento
 Il recupero documentale è completo solo quando tutte le fonti effettivamente accessibili sono inventariate e lette o esplicitamente classificate come non leggibili, ogni requisito è mappato, ogni decisione ha provenienza e stato, ogni conflitto è risolto o esplicitamente marcato, e ogni file/ramo/PR/issue rilevante è riconciliato. Il completamento del software, QA e readiness di lancio è un criterio separato. Non dichiarare conclusione assoluta sulla base di questo checkpoint.
+
+
+## Rettifica provenienza e percorsi — 24/12/2026, verifica successiva
+- Il documento decisionale giochi esiste nel branch al percorso `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`; il precedente 404 era dovuto al tentativo di lettura senza prefisso `docs/`. Il riferimento nell'indice è corretto.
+- Riletta la policy giochi: catalogo principale oltre 25.000.000 giochi completi distinti, nessuna soglia numerica primaria recuperata per il lancio; 20.000 mini-giochi come sezione separata. Il registro decisioni conferma 16 prototipi arcade, 4 prototipi mini-game e zero titoli release-verified per entrambe le categorie.
+- Rilevata una contraddizione residua in `games/catalog-index.json`: le note descrittive riportavano ancora 20.000.000 giochi principali completi al lancio e un target di 20.000 mini-giochi completi al lancio come se fossero conteggi verificati. Le note sono state corrette per distinguere target, contenuti indicizzati e readiness; i campi strutturati di lancio restano null dove non esiste una decisione numerica primaria.
+- Il campo `currentPlayableCount: 0` del catalogo mini è mantenuto distinto da `currentPlayablePrototypeCount: 4`: i quattro prototipi non equivalgono a mini-giochi completi/release-verified.
+- La fotografia precedente di 642 oggetti e 2.137 commit ahead era riferita a un head più vecchio; il compare rinnovato riporta 2.151 ahead e 2 behind. PR #32 resta open/draft/non-merged allo snapshot aggiornato.
+- Limite: questa rettifica non certifica l'intero catalogo, né il completamento software/QA/release.
