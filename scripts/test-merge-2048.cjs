@@ -48,7 +48,7 @@ const document = {
 };
 const stored = new Map();
 const localStorage = { getItem(key) { return stored.has(key) ? stored.get(key) : null; }, setItem(key,value) { stored.set(key,String(value)); } };
-const window = { dispatchEvent() {} };
+const window = { dispatchEvent() {}, CashupMerge2048: game };
 const deterministicMath = Object.create(Math);
 deterministicMath.random = () => 0;
 vm.runInNewContext(ui, {
