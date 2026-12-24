@@ -1,5 +1,7 @@
 # CASHUP
 
+> **Punto di ingresso recupero e continuità:** [`docs/CASHUP_RECOVERY_INDEX.md`](docs/CASHUP_RECOVERY_INDEX.md) → registro maestro [`docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md`](docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md). Consultare questi file prima di modificare o aggiornare CASHUP.
+
 **IL MOVIMENTO PREMIA**
 
 CASHUP is an international-first app and web platform in active development. The public web/PWA build is at https://cashup-859.pages.dev/. The public deployment and the feature branch are separate: changes in this branch are not live until reviewed, merged and deployed.
