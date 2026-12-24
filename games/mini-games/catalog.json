@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "section": "CASHUP Mini-Games",
   "catalogType": "separate-sharded-mini-game-catalog",
-  "targetCount": 20000,
+  "targetCount": 6500000,
   "count": 20000,
   "shardCount": 10,
   "shards": [
@@ -18,9 +18,9 @@
     "games/mini-games/catalog-10.json"
   ],
   "excludedFromMainGamesTarget": true,
-  "completionPolicy": "Target: 20,000 distinct, complete, playable CASHUP mini-games in a separate section, excluded from the 2,000,000 main-games target. The current manifest indexes 20,000 concepts only; no entry counts as a completed mini-game until its own implementation, content, accessibility, localization, IP/license and device/runtime QA evidence passes.",
+  "completionPolicy": "Target: 6,500,000 distinct, complete, playable CASHUP mini-games in a separate section, excluded from the 25,000,000 main-game catalogue and its 20,000,000 launch gate. The current manifest indexes 20,000 concepts only; no entry counts as a completed mini-game until its own implementation, content, accessibility, localization, IP/license and device/runtime QA evidence passes.",
   "status": "concept-catalog; 20,000 indexed concepts; 0 release-verified playable; separate target 20,000 complete mini-games",
   "currentIndexedConceptCount": 20000,
   "currentPlayableCount": 0,
-  "requiredLaunchReadyCount": 20000
+  "requiredLaunchReadyCount": 6500000
 }
