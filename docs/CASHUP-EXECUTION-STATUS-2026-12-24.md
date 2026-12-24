@@ -19,7 +19,7 @@ Visione integrale invariata. Parte societaria, fiscale e previdenziale sospesa s
 | Giochi | Catalogo di concetti e prototipi non equivale a giochi completi. Mantenere obiettivi approvati, separare conteggi per progettato, implementato, testato e pubblicato. |
 | Divisioni | Conservare tutte le divisioni e opportunità; verificare per ciascuna UI, dati, flussi reali, test e operatività, non soltanto schede e documenti. |
 | Partner | Prospect e proposte non equivalgono a contratti, contatti effettuati o ricavi. Nessuna spesa senza approvazione. |
-| Pubblicazione | PR 28 non unita al momento della verifica precedente; verificare stato e commit prima di ogni rilascio. Nessuna pubblicazione autorizzata da questo registro. |
+| Pubblicazione | PR #32 aperta in bozza, non unita; branch integration/cashup-main-sync-2026-12-24, head verificato c45d0d9dfab09f1bed9966fd518f6014af88bddb. Nessuna pubblicazione autorizzata da questo registro. |
 
 ## Criterio di completamento
 Per ogni funzione: codice integrato, test pertinenti superati sul commit di rilascio, dati e servizi reali verificati, prova su piattaforma dove necessaria, documentazione e rollback. Le sole specifiche non sono funzionalità operative. Nessun taglio allo scope; attivazione subordinata alle evidenze e all'approvazione del proprietario.
@@ -56,3 +56,12 @@ Per ogni funzione: codice integrato, test pertinenti superati sul commit di rila
 - Test `test:autocare` superato nel workflow `51623189265` sul commit esatto. Questo verifica il motore di calcolo e il contratto statico della pagina; non certifica ancora backup cloud, multi-tenant, OBD-II, dati del costruttore o AI reale.
 - Dati AutoCare restano locali nel browser e l'interfaccia continua a dichiarare esplicitamente l'assenza delle integrazioni esterne.
 - Nessuna migrazione live, spesa, provider, contratto, merge o deploy eseguito.
+
+
+## Verifica operativa successiva — 24 dicembre 2026
+- Head del branch verificato: c45d0d9dfab09f1bed9966fd518f6014af88bddb; PR #32 resta aperta, draft e non merged.
+- Workflow 51623189265 (product workspace checks) e 51623189254 (dependency security verification): SUCCESS.
+- Workflow 51623189296: web/PWA e controlli PostgreSQL shared commerce, isolamento progressi gioco, trust reports e financial ledger: SUCCESS. Job account deletion migration regression e commerce orders/returns/settlements: CANCELLED; il tentativo di rilancio durante il workflow attivo è stato respinto da GitHub con 403.
+- Workflow 51623189251: expo-check SUCCESS; job Android release ancora in_progress durante l'ultima verifica. Job iOS del workflow 51623189296 ancora in_progress durante l'ultima verifica.
+- Nessun artefatto APK/IPA scaricabile restituito dalle interrogazioni effettuate. Non dichiarare build Android/iOS concluse né distribuibili finché job e artefatti non siano verificati.
+- Questa registrazione non modifica l'applicazione e non equivale a completamento dell'ecosistema; conserva gli esiti e i blocchi effettivamente osservati.
