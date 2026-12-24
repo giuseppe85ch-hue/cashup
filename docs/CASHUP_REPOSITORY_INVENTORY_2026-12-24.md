@@ -659,3 +659,7 @@
 - Il blob SHA identifica il contenuto esatto del file a questo snapshot.
 - Rigenerare questo inventario dopo aggiunte/rimozioni/aggiornamenti strutturali; confrontare i blob SHA per individuare cambiamenti.
 - Un file presente non implica implementazione, test, sicurezza, release o pubblicazione.
+
+
+## Aggiornamento 19:48 UTC
+Tree corrente: 647 entries, 607 file, 40 directory. I 605 file riportati nello snapshot di questo inventario sono una fotografia precedente; il delta dei due nuovi documenti e dell'inventario stesso è elencato in `CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md`.
