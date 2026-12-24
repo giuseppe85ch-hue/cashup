@@ -196,3 +196,17 @@ A live CI audit exposed stale 2M/20K checks against the latest policy (25M compl
 - No merge to main, production deployment, live migration, spend or partner/provider activation.
 
 Historical source registers from 15 Dec still explicitly list unclosed recovery gaps. Appendix H preserves those requirements and does not declare total recovery complete.
+
+
+## Update 24 December 2026 — Historical Library and live Supabase evidence (Appendix I)
+
+A recursive Library inventory found 102 files: 15 ZIPs, 7 HTMLs, 2 XLSX, 2 PDFs, 36 JPGs, 3 TXTs, 1 JSON, 32 PNGs and 4 APKs. Exact SHA-256 comparison identified six duplicate ZIP pairs and one duplicate XLSX pair. The initial prototype, mobile scaffolds, backend starter, Android wrappers, economic workbook, debug APKs and historical 19 Nov technical status were inspected. The early economic workbook has row-offset formula errors and is not a valid financial model without repair. The latest debug APK contains an embedded JS bundle with a native Health Connect and notification bridge, but remains a debug build and not store-release evidence.
+
+A read-only Supabase refresh confirms ACTIVE_HEALTHY, 20 public application tables plus one private BRAIN specs table, 16/20 public tables with FORCE RLS and four RLS-only tables, 16 migrations, four active Edge Functions, 550 planned agents (263 read_only, 287 approval_required), autonomy disabled, emergency stop enabled, zero automated spend and human approval gates. The current issue report flags leaked-password protection disabled, three authenticated-callable SECURITY DEFINER functions and 13 unused indexes. The deployed ad-reward verification function's HMAC canonicalization lacks the timestamp freshness check described by a later branch specification; this mismatch is explicitly recorded for reconciliation before activation.
+
+- Dossier commit: `fcd6d4a690660f21de610ed0d5a14183d84d4b8b`
+- Dossier content blob SHA: `7dc78a87266d1251cdc7dcac420729912c79f39f`
+- Verified dossier size after append: 148,646 characters.
+- Read-only Supabase inspection only: no DDL, migration, RLS/Auth changes, Edge Function deployment, secret read, account deletion, data mutation, provider activation or spend.
+
+Appendix I also records remaining image visual classification, HTML snapshot comparison, APK signing/source correspondence, MFA factor-state verification and deployed ad-reward mismatch review. This is another recovery checkpoint, not a declaration that all historical or technical work is complete.
