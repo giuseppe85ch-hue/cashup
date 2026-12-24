@@ -31,6 +31,19 @@ on:
       - ".github/workflows/cross-platform-check.yml"
 
 jobs:
+  arcade-undo-regression:
+    name: CASHUP tile game undo regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check tile game JavaScript syntax
+        run: node --check games/merge-2048.js
+      - name: Test tile game engine and undo behavior
+        run: node scripts/test-merge-2048.cjs
+
   web-check:
     name: Web and PWA validation
     runs-on: ubuntu-latest
