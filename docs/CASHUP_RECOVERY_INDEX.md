@@ -68,3 +68,5 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 - `CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md`: confronto 84 moduli, 84 specifiche, 420 workspace templates, otto differenze status/readiness, UI workspace e dipendenze/migrazioni cloud non live.
 
 - Riconciliazione main: il deep audit registra i due commit mancanti (aggiunta e successiva rimozione di `games/mini-games/reflex-arena.html`); non sincronizzare automaticamente.
+
+- `CASHUP_CONTINUATION_AUDIT_2026-12-24_1948.md`: checkpoint branch/main, rischio Reflex Arena, CI head, moduli/workspaces e delta repository.
