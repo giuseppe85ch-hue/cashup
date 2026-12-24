@@ -362,3 +362,12 @@ The branch's three canonical ecosystem files were parsed and reconciled: 84 uniq
 
 - Dossier commit: `7a7ab7b6910702052991fbde7984f80927bb00b7`
 - Dossier content blob SHA: `b5bd39012aef45eaf2533140d93367f4280dd6ac`
+
+
+## Provenance correction — quantitative game targets (24/12/2026)
+
+The current direct-user decision recovered from 21 December 2026 23:34 UTC is **more than 25 million** main-catalogue games; the user explicitly said that 25 million is no longer sufficient. Do not interpret the 25,000,000 procedural variant index in `games/procedural-catalog.js` as 25 million distinct complete games. Exact final total and upper ceiling remain unspecified. No direct user-defined numerical main-game launch gate has been recovered; every game actually included in launch scope must be complete, playable, tested and approved.
+
+The separate mini-game section target is **20,000**, excluded from the main total. The previously documented 6,500,000 mini-game target and 20,000,000 main-game launch gate were assistant-generated reconstructions, not primary user decisions; they have been retired from active policy. Current repository evidence remains 20,000 indexed mini-game concepts, four playable prototypes and zero release-verified mini-games.
+
+Historical statements below that report exactly 25M, 20M at launch or 6.5M mini-games are retained as dated prior snapshots and are superseded by this correction. They must not be used as current policy.
