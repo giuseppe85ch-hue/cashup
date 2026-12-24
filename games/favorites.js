@@ -4,7 +4,7 @@
   const roots = {
     "cashup-arcade-lab": ["memory","math","quiz"],
     "cashup-extra-arcade": ["words","sequence","guess","rps","tic","colors"],
-    "cashup-arcade-expansion": ["reflex","path-memory","secret-word","target-sum","higher-lower","number-race"]
+    "cashup-arcade-expansion": ["reflex","path-memory","secret-word","target-sum","higher-lower","number-race","merge-2048"]
   };
   const key = "cashup_arcade_library_v1";
   let state = { favorites: [], recent: [] };
