@@ -61,6 +61,10 @@ jobs:
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
         run: npm run test:arcade-expansion
+      - name: Validate CASHUP tile-merging game and scoring rules
+        run: npm run test:merge-2048
+      - name: Validate Arcade favorites and recent games
+        run: npm run test:arcade-favorites
       - name: Validate expanded full-game taxonomy and separate mini-game cap
         run: node scripts/validate-game-catalog-policy.cjs
       - name: Validate 1,000-category expansion, open-ended main catalogue and separate 6.5M mini-game launch target
