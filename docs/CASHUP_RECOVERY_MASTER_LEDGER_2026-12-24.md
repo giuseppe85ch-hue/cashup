@@ -303,3 +303,10 @@ Creato `docs/CASHUP_EARLY_ASSET_RECONCILIATION_2026-12-24.md`: analizzati i pacc
 - Creato `docs/CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md`: approvazioni utente recuperate per CASHUP PROFUMI, CASHUP PAY ed espansione internazionale (14/12 23:19:40 UTC), AutoCare AI (24/12) e requisito giochi oltre 25M (21/12 23:34 UTC). Il generico «Procedi» del 24/12 autorizza la prosecuzione del lavoro, non ogni divisione o impegno esterno. Aste preservate come requisito da non omettere; non dichiarare marketplace/aste operative.
 - La scheda tecnica del 19/11 diceva nessuna Edge Function e nessun MFA TOTP verificato; l'audit live 24/12 documenta quattro Edge Functions, migrazione MFA AAL2 e stato TOTP non certificato. La scheda vecchia è uno snapshot storico, non lo stato corrente.
 - Audit Supabase 24/12: 20 tabelle RLS, 16 FORCE RLS, 4 non FORCE; 16 migrazioni con divergenza BRAIN iniziale; 4 Edge Functions live, ma webhook ad reward non prova provider/eventi live; nessun evento ads presente. Backup/restore completo verificato non dimostrato.
+
+
+## Addendum riconciliazione divisioni, moduli e opportunità (24/12/2026)
+
+- Verificati 33 record in `cost-funding-matrix.json`, 26 voci in `division-monetization-map.json`, 84 moduli e 84 mapping economici. Tutti gli 84 moduli hanno un mapping unico verso uno dei 33 ID economici; nessun mapping duplicato o ID economico inesistente. Stato moduli: 1 active, 10 beta, 73 planned.
+- La differenza 33 vs 26 è aritmetica; non sono equivalenti per granularità e non condividono chiave. Crosswalk registrato in `CASHUP_DIVISION_MONETIZATION_CROSSWALK_AUDIT_2026-12-24.md`; non sono state modificate le voci sorgente. 7 divisioni economiche non hanno un modulo nel registro: division-05, 06, 23, 25, 27, 28, 32.
+- Verificati conteggi dei cataloghi: 5.000 profit-focused + 500 advertising/affiliate + 500 detailed ops + 1.230 in sei cataloghi complementari = 7.230 record-occurrence aritmetiche. Non equivale a 7.230 opportunità uniche; deduplicazione semantica non conclusa.
