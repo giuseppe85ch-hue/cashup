@@ -6,10 +6,10 @@
   game.className = "gamebox";
   root.append(game);
   const engine = window.CashupMerge2048;
-  game.innerHTML = '<span class="pill">NUOVO PROTOTIPO GIOCABILE</span><h3>🧩 Fondi le tessere</h3><p class="muted">Unisci tessere uguali, pianifica le mosse e raggiungi 2048. Usa frecce, pulsanti o scorri sulla griglia.</p><div class="stats"><div class="stat"><b id="merge-score">0</b><span>Punteggio</span></div><div class="stat"><b id="merge-best">0</b><span>Migliore</span></div></div><div id="merge-board" role="grid" aria-label="Griglia Fondi le tessere" tabindex="0" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:360px;margin:14px auto;touch-action:none"></div><div class="math-controls"><button type="button" data-move="up" class="secondary">↑</button></div><div class="math-controls"><button type="button" data-move="left" class="secondary">←</button><button type="button" data-move="down" class="secondary">↓</button><button type="button" data-move="right" class="secondary">→</button></div><p id="merge-status" class="muted" aria-live="polite">Unisci le tessere fino a 2048.</p><button id="merge-new" type="button">Nuova partita</button>';
+  game.innerHTML = '<span class="pill">NUOVO PROTOTIPO GIOCABILE</span><h3>🧩 Fondi le tessere</h3><p class="muted">Unisci tessere uguali, pianifica le mosse e raggiungi 2048. Usa frecce, pulsanti o scorri sulla griglia.</p><div class="stats"><div class="stat"><b id="merge-score">0</b><span>Punteggio</span></div><div class="stat"><b id="merge-best">0</b><span>Migliore</span></div></div><div id="merge-board" role="grid" aria-label="Griglia Fondi le tessere" tabindex="0" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:360px;margin:14px auto;touch-action:none"></div><div class="math-controls"><button type="button" data-move="up" class="secondary">↑</button></div><div class="math-controls"><button type="button" data-move="left" class="secondary">←</button><button type="button" data-move="down" class="secondary">↓</button><button type="button" data-move="right" class="secondary">→</button></div><p id="merge-status" class="muted" aria-live="polite">Unisci le tessere fino a 2048.</p><div class="math-controls"><button id="merge-undo" type="button" class="secondary" disabled>Annulla ultima mossa</button><button id="merge-new" type="button">Nuova partita</button></div>';
   const $ = id => game.querySelector("#" + id);
   const boardEl = $("merge-board");
-  let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null;
+  let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null, undoState = null;
   const bestKey = "cashup_game_best_merge-2048", playsKey = "cashup_game_plays_merge-2048";
   const best = () => Number(localStorage.getItem(bestKey) || 0);
   function spawn() {
@@ -41,21 +41,21 @@
     });
     $("merge-score").textContent=String(score);
     $("merge-best").textContent=String(Math.max(best(),score));
-    game.querySelectorAll("[data-move]").forEach(b=>b.disabled=ended);
+    game.querySelectorAll("[data-move]").forEach(b=>b.disabled=ended);\n    $("merge-undo").disabled = ended || !undoState;
   }
   function finish(message) { ended=true; $("merge-status").textContent=message+" Punteggio: "+score+"."; record(); render(); }
   function move(direction) {
     if (ended) return;
     const result=engine.move(board,direction);
     if (!result.changed) return;
-    board=result.board; score+=result.score; spawn();
+    undoState = { board: board.slice(), score };\n    board=result.board; score+=result.score; spawn();
     if (board.includes(2048)) { finish("Hai raggiunto 2048!"); return; }
     if (!engine.hasMoves(board)) { finish("Nessuna mossa disponibile."); return; }
     $("merge-status").textContent="Continua: unisci le tessere uguali.";
     render(); boardEl.focus({preventScroll:true});
   }
   function start() {
-    board=Array(16).fill(0); score=0; ended=false; recorded=false;
+    board=Array(16).fill(0); score=0; ended=false; recorded=false; undoState=null;
     spawn(); spawn(); $("merge-status").textContent="Nuova partita: raggiungi 2048.";
     render(); boardEl.focus({preventScroll:true});
   }
@@ -71,6 +71,6 @@
     if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
     move(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
   });
-  $("merge-new").addEventListener("click",start);
+  $("merge-undo").addEventListener("click",()=>{\n    if(ended || !undoState) return;\n    board=undoState.board; score=undoState.score; undoState=null;\n    $("merge-status").textContent="Ultima mossa annullata. Puoi scegliere una nuova direzione.";\n    render(); boardEl.focus({preventScroll:true});\n  });\n  $("merge-new").addEventListener("click",start);
   start();
 })();
