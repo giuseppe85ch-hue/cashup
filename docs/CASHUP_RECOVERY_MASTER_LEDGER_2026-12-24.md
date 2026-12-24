@@ -381,3 +381,7 @@ Branch head documentale `3f4b3f81ceccc61263513754bf9ef67810feb68e`; 614 file, 65
 
 ## Snapshot branch successivo 24/12/2026
 Head `312210888624f256128c895488cf54aef8ec18c4`; 614 file/654 entries; PR #32 open/draft/non-merged, 565 file changed, mergeable unstable; compare main 2.218 ahead/2 behind. CI: product in progress, security queued, native Expo in progress; nessun cross-platform completato sul medesimo head. Nessuna modifica live.
+
+
+## Poll CI job-level aggiornato (24/12/2026)
+Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace SUCCESS e dependency security SUCCESS; expo-check SUCCESS; android-release ancora in progress con step setup-node cancelled; cross-platform con iOS e financial-ledger cancelled, tile undo/account deletion/web SUCCESS e quattro suite DB ancora in progress. Il commit documentale corrente è `bd1129e...`; nessuna release mobile o CI completa confermata.
