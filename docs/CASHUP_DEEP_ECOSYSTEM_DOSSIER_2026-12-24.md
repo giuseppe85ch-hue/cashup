@@ -463,3 +463,137 @@ Fonte execution status: commit 30747c01aff2e18df94f8a143adbd30703b86030; test te
 
 ## C9. Regola di verità operativa
 File GitHub ≠ funzione integrata; prototipo locale ≠ servizio backend; CI green ≠ test fisico; progetto iOS ≠ IPA firmato; tabella presente ≠ flusso funzionante; Edge Function deployed ≠ provider configurato; agent profile ≠ agente attivo; click locale “published” ≠ pubblicazione remota; link affiliate ≠ conversione approvata; commissione pending ≠ denaro incassato; budget sponsor annunciato ≠ fondi ricevuti; concept/variant ≠ gioco completo; specifica ≠ prodotto vendibile.
+
+
+---
+
+## APPENDIX D — Revenue, advertising, affiliate and global opportunity source reconciliation (24 December 2026)
+
+This appendix adds a source-level reconciliation of seven previously catalogued commercial documents. It is an archival consolidation, not evidence that any listed product, partner integration, campaign, customer, or revenue stream is live.
+
+### D1. Sources read from the integration branch
+
+| Source | Blob SHA | Size |
+|---|---|---:|
+| `CASHUP-REVENUE-OPPORTUNITIES-AND-PARTNER-PIPELINE-2026-12-20.md` | `a921277b16ce77d54ffbc3368cb9e5eabf2f7b49` | 11,064 chars / 97 lines |
+| `CASHUP-ADVERTISING-AFFILIATE-EXPANSION-2026-12-20.md` | `52da7b07e5f343f9164c7e769e725a9500c75408` | 22,044 chars / 194 lines |
+| `CASHUP-500-AD-AFFILIATE-EXPANSION-2026-12-21.md` | `3fb4fb2566774e138cad2a37c9d6005b87c48f22` | 4,682 chars / 59 lines |
+| `CASHUP-5000-PROFIT-FOCUSED-GLOBAL-OPPORTUNITIES-2026-12-21.md` | `e8d962c27f7be4a9963e26a06a052c3a2a1a17d9` | 3,186 chars / 34 lines |
+| `CASHUP-NEW-MONETIZATION-120-OPPORTUNITIES-2026-12-21.md` | `c98d8c8168b46f43326b485195927e90060f9e5d` | 7,499 chars / 96 lines |
+| `CASHUP-INTERNATIONAL-ADVERTISING-AFFILIATE-EXPANSION-2026-12-21.md` | `2e03b3a1fa0419edcd2b964e29a363d26daa9af5` | 20,121 chars / 219 lines |
+| `CASHUP-ECOSYSTEM-OPPORTUNITY-EXPANSION-2026-12-21.md` | `7b48d18b44c6b66ef66d5daa70fe0de750cc9c91` | 16,886 chars / 225 lines |
+
+All seven were fetched from branch `integration/cashup-main-sync-2026-12-24`. The two JSON catalog families and their shard files are referenced by the source documents; this appendix does not claim that every individual JSON record has been independently revalidated in this pass.
+
+### D2. Commercial pipeline: named prospects and exact status boundary
+
+The 20 December revenue/pipeline source distinguishes email-confirmed terms from applications, accounts, integrations and revenue:
+
+- **AirOva:** email-described 10% standard commission on paid new/returning customer orders, lower rates on some low-margin plans, possible 12% tier after USD 1,000 referred sales in a calendar month, 30-day attribution, refund cancellation and 30-day hold; no stated joining fee, minimum, exclusivity or prepaid balance. CASHUP asked whether an Italian individual publisher can participate before incorporation and which tax documents/rates apply. No account created.
+- **PlanJapan:** email-described 10% attributed sale commission and dedicated 5% customer code, read-only JSON feed, monthly payout/no minimum, no stated joining fee, minimum or exclusivity. CASHUP asked about settlement currency/method, invoicing, disclosure and app/WebView review. No account created.
+- **Saily:** email-described 15% revenue share for a new referred customer, 30-day attribution, repeat purchases excluded, 40-day payment delay, USD 100 payout minimum, wire/PayPal and invoice required. CASHUP asked about eligibility before incorporation and tax documents. No application submitted.
+- **NUMU:** email-described free publisher registration/listing, 25% NUMU commission on completed approved orders, payout within 72 hours after order approval, with live/deliverable inventory required; app/WebView placement review applies. CASHUP deferred listing until inventory is live. No account created.
+- **Halo eSIM:** email-described 10% first-order commission, 30-day attribution and 5% customer discount; provider declined review until site/app is live and real traffic exists.
+- **JNTO Dubai:** provided destination information/media resources and partner directory; stated current/FY2027 campaigns were already fixed. No campaign partnership was assumed.
+- **Other outreach:** DMS, GameDistribution/Azerion, Everflow, ArabyAds, Mediawrkz and other ad/game/travel prospects were awaiting replies in the source's inbox review. Silence is not acceptance.
+
+The source's own status section records four non-binding partner replies/inquiries on 20 December (Saily, AirOva, PlanJapan, NUMU); zero activated accounts/integrations, zero confirmed paid pilots/customers and zero guaranteed revenue. The document also states no CASHUP product was implemented from that opportunity paper. These are dated source claims and must be refreshed before any later commercial action.
+
+### D3. The 500-opportunity advertising/affiliate catalogue
+
+The 21 December catalogue defines **500 hypotheses**, grouped as 50 product lines with 10 concepts each, stored as ten 50-record shards under `ecosystem/ad-affiliate-opportunities-500-2026-12-21.json`. Its areas include AI-answer sponsorship and agent-readable feeds, zero-click attribution, creator licensing/storefronts, micro-influencers/live shopping, retail and local media, travel, food, gaming, sport, education, B2B/SaaS, regulated finance, energy, home, automotive, beauty, health, agriculture, procurement, publishers, audio/CTV/newsletters, coupons/loyalty, fraud prevention and incrementality measurement.
+
+The seven new strategic lines explicitly called out are: agentic discovery; influence beyond last click; creator-as-commerce infrastructure; commerce media outside retail; B2B/SaaS demand; publisher monetization; and trust/measurement/compliance. Candidate monetization types are SaaS subscriptions, validated commissions net of reversals, consented qualified-lead fees, disclosed sponsorship, API/enterprise licensing and approved campaign setup. Rewards/missions remain partner-funded only.
+
+### D4. The 5,000-opportunity profit-focused catalogue
+
+The 21 December backlog records exactly **5,000 ideas across 100 sectors, 50 per sector**, indexed in `ecosystem/profit-focused-global-opportunities-2026-12-21.json` with ten data shards. The source prioritizes recurring B2B SaaS, licensing CASHUP-owned software/templates/APIs/IP, marketplace commissions only after seller/refund/settlement readiness, consented qualified leads, clearly disclosed sponsored visibility, and premium analytics/training.
+
+Its go/no-go method requires at least ten buyer interviews, five alternatives mapped, a concrete willingness-to-pay signal, a named acquisition route, unit-economics analysis, support/churn assessment and privacy/licensing/country review. The associated regression command `npm run test:profit-focused-opportunities` validates catalogue integrity/status labels only; it is not evidence of demand, compliance, security, profitability or product readiness.
+
+### D5. The 120 monetization opportunities
+
+The 21 December document labels the 120 items as research/backlog, not active integrations or campaigns. Its twelve verticals cover:
+1. commerce media/product comparison;
+2. local services and qualified leads;
+3. travel/mobility;
+4. home/energy/renovation;
+5. recurring B2B SaaS/services;
+6. education/certifications;
+7. administration and non-credit financial services;
+8. creator/publishing/media;
+9. gaming/opt-in offerwalls;
+10. food/beauty/everyday goods;
+11. industry/procurement/logistics;
+12. repair/reuse/refurbished/sustainability.
+
+The preferred revenue mechanisms are recurring B2B commissions, consented qualified leads, labelled sponsored placement, server-validated opt-in offerwalls, commerce media without CASHUP inventory/fulfilment, and rights-cleared licensing/creator revenue share. The document's required checks include publisher eligibility, geography, prohibited categories, cookies/attribution, payout minimums, written terms, refund/fraud deductions, tax and technical cost. Prospect names and program terms in that document are leads/conditions to verify, not provider approvals or active accounts.
+
+### D6. International advertising and affiliate architecture
+
+The international expansion document defines **300 concepts across 30 product lines** (ten concepts per line), including:
+- Commerce Media Network and Affiliate OS;
+- Creator Commerce Grid and Neighbourhood Ads;
+- Travel Revenue Network and Food Media;
+- Play & Sponsor Network and Active Audience Network;
+- Career Growth Partners, B2B Demand Exchange and Software Match;
+- Global Market Launch Ads, Deal Intelligence and Partner Rewards Media;
+- Proof of Impact and Consent-First Marketing;
+- Publisher Revenue OS, Audio Partner Network and Video Commerce Media;
+- Place-Based Media and Event Revenue Network;
+- Auto Partner Network and Home Savings Partners;
+- Financial Choice Directory and Wellbeing Service Directory;
+- Impact Commerce Media, Agent Discovery Exchange, Partner Integrity, Localized Campaign Studio and Partner API Exchange.
+
+Its revenue architecture separates sponsored placements, qualified leads, eligible affiliate commissions after returns, advertiser/publisher SaaS subscriptions, API/enterprise licensing, and partner-funded missions. It requires clear ad/affiliate disclosure, consent and purpose limitation, no personal-data sale, conversion deduplication, refund/chargeback reconciliation, ranking transparency and country-by-country review. The document explicitly marks all 300 records as `idea-backlog` / `not-implemented`; no network, API, tracking pixel, campaign, budget or payment provider is activated by that catalogue.
+
+### D7. Wider ecosystem opportunity expansion: recovered scope
+
+The 21 December ecosystem expansion is not merely an advertising list. It organizes opportunities into twelve domains:
+A. Everyday and recurring purchases;
+B. Market, Deals, Luxury and Resale;
+C. Seller, Business Suite and B2B;
+D. AI, BRAIN and Agents;
+E. Creator, Studio and IP;
+F. Games, Arcade and community/UGC;
+G. Media, music and entertainment;
+H. Travel, Local, Food and Experiences;
+I. Home, Auto, Mobility and Green;
+J. Jobs, Learning and skills;
+K. Kids, Family, Accessibility and Inclusion;
+L. Finance, Payments, Rewards and Trust.
+
+Concrete Everyday ideas include smart replenishment lists, unit-price comparisons, price/availability alerts, warranty/return/maintenance reminders, receipt/warranty capture, shared household lists, pantry/expiry/food-waste planning, gift/wedding/baby lists, subscription renewal/cancellation reminders and essential-products/consumables directories.
+
+Market/Deals/Luxury/Resale includes normalized multi-merchant catalogues, comparison of price/shipping/returns/warranty, localized storefronts, outlet/open-box/refurbished labels, second-hand/trade-in/repair, auctions with server-authoritative offers and anti-shill controls, group purchasing, rentals/sharing and provenance/authentication for luxury goods. Seller/B2B adds verified seller microsites/catalogues, quotes, RFQs and order workflows. The source also covers creator-owned IP licensing, internal game/UGC ecosystem, music/media, local experiences, mobility/green workflows, skills and inclusion, payments/rewards/trust.
+
+The document identifies cross-cutting engines, no-upfront revenue possibilities, dependencies and measurement requirements. These ideas expand the existing CASHUP scope; they do not prove implementation or authorize paid third-party development, external licenses, inventory purchases or fixed costs.
+
+### D8. Consolidated unit-of-count register — do not add unlike catalogues
+
+| Catalogue | Source-defined count | Unit | Operational meaning |
+|---|---:|---|---|
+| Advertising/affiliate expansion | 500 | hypotheses | 50 lines × 10; ten JSON shards |
+| Profit-focused global opportunities | 5,000 | ideas | 100 sectors × 50; ten JSON shards |
+| New monetization opportunities | 120 | opportunities | 12 verticals × 10 |
+| International advertising/affiliate expansion | 300 | concepts | 30 product lines × 10 |
+| Ecosystem opportunity expansion | not expressed as a single total in this source | opportunity families/features | twelve domains plus cross-cutting engines |
+
+These counts describe different datasets and may overlap semantically. They must not be summed and represented as unique products, unique revenue streams, validated opportunities, or implemented features. Deduplication requires stable record IDs and a crosswalk to the module registry.
+
+### D9. Commercial and product gates reinforced by this source set
+
+1. **Legal entity and invoicing gate:** do not accept paid work, customer funds, commissions or issue commercial invoices until the Italian business/tax setup and eligibility are verified.
+2. **Partner-terms gate:** written publisher eligibility, app/web restrictions, disclosure, attribution window, reversals, payout threshold, payment method, tax documents and country coverage must be checked before joining or publishing links.
+3. **Product-demand gate:** buyer interviews and credible willingness-to-pay evidence precede full product build; a concept count or market-size statistic is not proof of demand.
+4. **Technical gate:** event attribution, deduplication, consent, fraud controls, returns/refunds, settlement ledger, exports and support operations must work before revenue is recognized.
+5. **Reward-liability gate:** no user cashback/reward until partner funding is received/secured, campaign terms are clear, and liability/reconciliation is controlled; no CASHUP-funded cashback.
+6. **Advertising-trust gate:** clearly labelled sponsored placements, separation from organic ranking, age/minor safeguards, contextual/consent controls and auditable reporting.
+7. **International gate:** each market independently reviewed for advertising, privacy, consumer, tax, payment, language, age and sector-specific rules.
+8. **Approval boundary:** no paid network/API, fixed fee, minimum guarantee, campaign spend, prepaid balance, exclusivity, external development, contract or production activation without the required explicit approval.
+
+### D10. Reconciliation conclusion
+
+The newly reviewed sources materially broaden the documented commercial opportunity set and add concrete B2B workflow products alongside the advertising/affiliate ecosystem. The most actionable low-capital validation candidates explicitly named in the source material are quote follow-up, digital front desk, CRM rescue, small-hotel desk, field-service workflows, merchant listing/returns/warranty administration and narrow SME AI workflow setup. They remain candidates: the source itself records no paid pilot/customer and no implementation from the opportunity document.
+
+No new contract, partner account, paid campaign, provider integration, customer payment, production deployment or revenue is asserted by this appendix. All original source files and catalogue shards remain the authoritative detail; this appendix is a navigational and reconciliation layer, not a replacement for them.
