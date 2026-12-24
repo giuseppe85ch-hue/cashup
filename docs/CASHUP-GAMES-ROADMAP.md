@@ -6,7 +6,7 @@
 - **Gate di lancio principale:** almeno 20.000.000 di giochi completi, realmente giocabili, testati e approvati singolarmente prima del lancio.
 - **Mini-giochi:** catalogo separato, escluso dal conteggio principale; obiettivo di lancio 6.500.000 mini-giochi completi e testati.
 - **Stato attuale catalogo principale:** 20.000 concept indicizzati; non sono 20.000 giochi completi.
-- **Stato attuale prototipi:** 15 prototipi arcade censiti; non sono certificati come release di produzione.
+- **Stato attuale prototipi:** 16 prototipi giocabili censiti; non sono certificati come release di produzione.
 - **Stato attuale mini-giochi:** 20.000 concept indicizzati e 0 mini-giochi verificati come giocabili.
 - **Tassonomia di famiglia:** 100 categorie ampie che classificano 345 famiglie di gioco.
 - **Indice di scoperta dettagliato:** 1.000 record distinti: 100 categorie esistenti/autoriali, 500 pianificate nel piano approvato da 600 record e 400 proposte aggiuntive non approvate né autoriali.
