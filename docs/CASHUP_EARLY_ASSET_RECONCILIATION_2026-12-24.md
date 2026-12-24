@@ -67,3 +67,8 @@ Aperti e analizzati in questa tranche: piano lancio globale ZIP, mobile v1 ZIP, 
 - Le funzioni SQL `cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission` e `cashup_record_app_visit` esistono; i warning SECURITY DEFINER vanno coperti da test. Il webhook pubblicitario non prova che il provider o le campagne siano attivi.
 - MFA: la scheda 19/11 non vedeva TOTP; l'audit 24/12 elenca una migrazione MFA AAL2 ma non certifica l'effettivo fattore TOTP registrato sull'account. Stato account MFA da verificare live; non inferire.
 - Backup: la scheda 19/11 dichiara che il piano Free non aveva backup automatici e che non era stato prodotto dump completo. Non esiste in questa tranche prova di un backup/restore verificato successivo.
+
+
+## Addendum Library e binari (24/12/2026)
+
+L'inventario paginato completo della Library ha restituito 102 file. Sono presenti 15 ZIP (9 contenuti unici; 6 copie identiche), 7 HTML (una coppia identica), 4 APK debug (3 contenuti unici; `app-debug.apk` e `cashup-steps-debug.apk` identici), 32 PNG, 36 JPEG, 2 PDF, 2 XLSX, 3 TXT e 1 JSON. I 9 contenuti ZIP unici sono stati ispezionati; il pacchetto `CASHUP_Android_Source.zip` contiene solo una schermata/demo Expo e placeholder Steps/rewards/payments, senza Health Connect. `tap-rush.html` è un mini-game locale di 30 secondi con localStorage e senza backend/anti-cheat/premi, quindi non è release-verified. SHA-256 e lista file in `docs/CASHUP_LIBRARY_INVENTORY_2026-12-24.md`. Gli APK restano debug artifacts, non release certificate.
