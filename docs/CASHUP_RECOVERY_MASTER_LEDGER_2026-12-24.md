@@ -274,3 +274,12 @@ Il recupero documentale è completo solo quando tutte le fonti accessibili sono 
 - Sul commit di codice `c352f46a7454780c80cdc2836bed7be8b23b0e1c` sono state avviate nuove run: cross-platform `51651340341`, dependency security `51651340329`, native app `51651340437`; tutte risultavano queued al momento della lettura. Non attribuire loro un esito.
 - Il product workspace checks era SUCCESS sul precedente commit documentale `9b1481ec8616ef810a2d4240c8a01dc4a56e60a2`; non equivale al test del commit c352f46.
 - Ultima verifica branch dopo la correzione: PR #32 open, draft, non merged. Nessun deploy o modifica live.
+
+
+## Addendum — acquisizione Library e protocollo permanente (24/12/2026)
+
+- Consultata la Library ricorsivamente: 102 elementi totali restituiti su due pagine, senza warning e senza cursore residuo. Creato `docs/CASHUP_LIBRARY_SOURCE_INVENTORY_2026-12-24.md` con 56 artefatti CASHUP riconoscibili; esclusi da indice pubblico documenti personali non CASHUP e immagini numeriche non attribuite con certezza. L'indice è solo metadati: i file vanno ancora aperti e classificati uno per uno.
+- Creato `docs/CASHUP_DIVISION_TAXONOMY_CROSSWALK_2026-12-24.md`: chiarisce che le 33 divisioni economiche e le 26 aree monetizzazione sono tassonomie diverse. 9 divisioni non hanno una categoria diretta nella mappa da 26; nessuna viene eliminata o mappata arbitrariamente. I link proposti sono crosswalk strutturali da validare, non nuova decisione economica.
+- Creato `docs/CASHUP_CHANGE_CAPTURE_PROTOCOL.md`: procedura append-only per acquisire ogni nuova idea, decisione, requisito, modifica, approvazione, costo, test, blocco e commit. Prima voce: `CASHUP-20261224-001`, richiesta utente di registrazione permanente di ogni passaggio e nuova idea.
+- Personal context recuperato in questa sessione ha confermato ulteriori vincoli storici del 17 e 20 novembre e del 14/20 dicembre; il motorismo comprende MOTOR, Classic, Rally, 4x4, MotoGP, motocross, enduro, offshore e vela, con carriera, tornei, sfide live e auto storiche/moderne; licenze reali da verificare. La Library include anche varianti brand/UI, prototipi, APK debug, guide Android e piani economici; il contenuto completo di tutti i 56 artefatti non è ancora riconciliato.
+- Snapshot branch prima di questi tre file: `9697fe804a668fb8a0431127a1a8678b902edf4c`; ultimo head dopo le tre creazioni da verificare. Nessuna modifica live, merge, deploy o spesa.
