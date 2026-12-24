@@ -7,11 +7,11 @@
     "unit": "distinct complete game products",
     "qualityStandard": "A title counts only after its own implemented gameplay loop, controls, progression, content, original or licensed assets, audio, save state, accessibility, multiplayer/security where applicable, device QA and release approval are complete.",
     "generationPolicy": "Procedural seeds, reskins, difficulty changes, map rotations, rule presets and cosmetic variations never count as separate complete games.",
-    "currentStatus": "approved open-ended main catalog beyond 25,000,000 distinct complete CASHUP-owned games; at least 20,000,000 complete and QA-approved main games required at launch; current index is concepts/prototypes, not complete release-ready games",
-    "launchReleasePolicy": "At least 20,000,000 individually completed, playable, tested and quality-approved main games are required before launch; the total catalog ambition remains open-ended beyond 25,000,000. Never represent concepts or generated variants as playable games.",
-    "minimumCompleteGames": 25000001,
+    "currentStatus": "approved open-ended main catalog with a minimum of 25,000,000 distinct complete CASHUP-owned games required at launch; the total catalog ambition remains open-ended beyond that threshold; current index is concepts/prototypes, not complete release-ready games",
+    "launchReleasePolicy": "At least 25,000,000 individually completed, playable, tested and quality-approved main games are required before launch; the total catalog ambition remains open-ended. Never represent concepts or generated variants as playable games.",
+    "minimumCompleteGames": 25000000,
     "hasUpperLimit": false,
-    "launchReadyGames": 20000000
+    "launchReadyGames": 25000000
   },
   "miniGames": {
     "separateCatalog": true,
