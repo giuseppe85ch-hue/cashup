@@ -264,3 +264,41 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 | Controllo Expo/Android sul commit `9cb29ec` | In corso all'ultimo controllo | Expo check superato; compilazione APK ed emulatore ancora in esecuzione; run https://github.com/giuseppe85ch-hue/cashup/actions/runs/45039792770 |
 | iOS sul commit `9cb29ec` | In corso all'ultimo controllo | Installazione dipendenze in corso; run https://github.com/giuseppe85ch-hue/cashup/actions/runs/45039792804 |
 
+
+
+## 19. Riconciliazione stato e gate di completamento — 8 dicembre 2026
+
+Questa sezione integra il registro precedente senza cancellare requisiti o decisioni storiche. Gli stati distinguono codice presente, verifiche automatiche e prove reali.
+
+| Area | Stato aggiornato | Gate necessario prima di dichiararla completata |
+|---|---|---|
+| App Android nativa | Build release e avvio su emulatore verificati in un run precedente; installazione e apertura riferite dall'utente sullo Xiaomi | Test fisico di login, navigazione, sessione, notifiche, stabilità e aggiornamento APK; conservare la versione funzionante |
+| CASHUP Steps | Lettura Health Connect eseguita sul dispositivo; conteggio non affidabile: 15 passi dopo movimento del braccio | Diagnosticare campioni per origine e intervallo, verificare duplicati/sovrapposizioni e confrontare con Health Connect; niente soglie arbitrarie o premi finché non validato |
+| Diagnostica Steps PR #11 | Revisione aperta; ramo dedicato molto indietro rispetto a main | Portare solo la diagnostica su un ramo creato dall'attuale main; eseguire CI e verificare compatibilità con notifiche e funzioni esistenti |
+| PR Steps nativa #3 | Revisione aperta e ramo divergente rispetto a main | Confrontare file e conservare solo le modifiche mancanti; nessun merge automatico del ramo divergente |
+| Wallet | Interfaccia dimostrativa; proposta di storico punti in revisione | Testare lettura per utente, RLS, paginazione e coerenza ledger; separare punti demo, punti validati, commissioni, cashback dovuto e denaro; niente pagamenti senza provider e approvazioni |
+| Giochi | Quattro prototipi giocabili e catalogo concettuale documentato | Testare giochi, persistenza cloud, regole server-side e protezione da punteggi manipolati; i concept non sono giochi finiti |
+| CASHUP BRAIN | Planner dry-run e strutture backend presenti; agenti autonomi non operativi | Mantenere arresto di emergenza attivo, autonomia e spesa automatica disattivate; testare permessi e audit prima di ogni attivazione |
+| Ads, affiliazioni e partner | Specifiche e materiali di preparazione presenti; nessuna rete o partnership dichiarata attiva | Selezionare partner, verificare termini e disclosure, configurare callback e test anti-duplicato; non mostrare offerte non autorizzate |
+| Privacy e sicurezza | Inventario dati e controlli precedenti disponibili; restano verifiche prima del lancio | Revisione privacy, retention, consensi, sicurezza delle funzioni privilegiate, protezione password compromesse e test negativi |
+| iOS | Validazioni di progetto/bundle precedenti, non prova su iPhone | Build firmata, test fisico HealthKit e notifiche, asset e dichiarazioni store |
+| Lancio internazionale | Blueprint e strategia documentati | Localizzazione verificata, supporto, fiscalità, pagamenti, privacy e conformità per ogni mercato aperto |
+
+### Sequenza di completamento
+
+1. Stabilizzare la base main e spostare la diagnostica Steps su un ramo aggiornato, senza unire rami divergenti.
+2. Eseguire i controlli CI e correggere soltanto errori riproducibili.
+3. Verificare Steps su dispositivo fisico e documentare fonti, intervalli e conteggi.
+4. Chiudere i test end-to-end di account, profilo, wallet punti e progressi giochi.
+5. Completare l'audit RLS/backend e i controlli di sicurezza senza modifiche privilegiate non autorizzate.
+6. Preparare il primo perimetro commerciale reale con partner e offerte verificati, senza anticipare cashback non finanziato.
+7. Completare test iOS, privacy e requisiti store prima della distribuzione pubblica.
+
+### Regole non derogabili
+
+- Nessuna funzione è Operativa solo perché esiste un file, un prototipo o una build.
+- Nessun ramo molto divergente va unito integralmente senza confronto file per file.
+- Nessun saldo dimostrativo va presentato come denaro o credito riscattabile.
+- Nessuna promessa di vincita, cashback o pagamento prima di copertura finanziaria, antifrode, termini e autorizzazioni.
+- Nessuna spesa, contratto, account commerciale, pubblicazione store o modifica sensibile di sicurezza senza approvazione esplicita.
+- Conservare tutte le sezioni, i giochi, le aste, i moduli e i requisiti storici del progetto.
