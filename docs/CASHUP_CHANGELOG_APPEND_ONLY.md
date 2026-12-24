@@ -191,3 +191,5 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Rischio confermato:** 20 passi reali → 38 conteggi (+90%) sul Poco M7 resta un fallimento fisico non risolto.
 - **Azione:** mantenere premi disattivati; completare test fisici e validazione server-side prima di usare i dati per punti o denaro.
 - **File:** `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md`.
+
+- `CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md`: stato provider, financial core, commerce/settlement migrations, review operator, ricavi locali e gate per attivazione.
