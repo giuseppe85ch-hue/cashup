@@ -36,7 +36,7 @@ assert.ok(home.includes('rel="icon"') && home.includes('rel="apple-touch-icon"')
 
 assert.ok(home.includes("Esplora tutte le " + modules.modules.length + " aree CASHUP"), "Home ecosystem count is stale");
 assert.ok(readiness.includes("Vista unica delle " + modules.modules.length + " aree registrate"), "Readiness count is stale");
-assert.equal((home.match(/data-ecosystem-card/g) || []).length, 20, "Home preview should show 20 representative areas");
+assert.equal((home.match(/<article class="card" data-ecosystem-card/g) || []).length, 20, "Home preview should show 20 representative areas");
 assert.ok(home.includes('data-ecosystem-filter="beta"'), "Home must expose the beta/in-test filter");
 for (const [needle, id] of [["data-search=\"arcade", "games"], ["data-search=\"passi", "steps"], ["data-search=\"profilo", "account"]]) {
   const match = home.match(new RegExp('data-status="(active|beta|planned)" ' + needle));
