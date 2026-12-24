@@ -395,3 +395,71 @@ Confine implementativo esplicito: Commerce Desk è draft locale browser per camp
 
 ## B8. Principio comune per i prodotti autonomi
 Ogni prodotto deve avere: owner e target; problema misurabile; MVP completo e non simulato; specifica funzionale; architettura e threat model; UX/accessibilità; dati e permessi; dipendenze/partner; costi di sviluppo/servizio; unit economics; modello supporto; compliance; test automatici e manuali; release checklist; rollback; analytics e feedback. Il fatto che una specifica sia approvata non autorizza spesa, contratto, account premium, acquisto API, pubblicazione o attivazione provider.
+
+
+# APPENDICE C — Audit tecnico, stato reale, sicurezza e release gates
+Fonti aggiornate al 24 dicembre 2026. Gli audit sono fotografie a commit differenti: non appiattire gli head storici in un solo “stato attuale”. Verificare sempre commit, workflow, ambiente e timestamp.
+
+## C1. Programma di completamento
+Fonte docs/CASHUP_FULL_ECOSYSTEM_COMPLETION_PROGRAM_2026-12-24.md, SHA dc200f05e02d72fe53722df24025c7e4f903ab26, 161 righe. È il programma complessivo, non prova di completamento.
+Filoni paralleli: A fondazioni tecniche/release; B sicurezza/identità/privacy; C Core/profili/CONNECT; D Games/Game Studio; E movimento/ricompense; F Commerce/Market/Seller/Deals/Luxury/LIVE; G pagamenti/wallet; H advertising/affiliate/partner; I software proprietario/licensing; J BRAIN/AI; K Creator/Media/Music/Social; L verticali/mobilità; M accessibilità/inclusione/localizzazione; N legal/fiscale/governance; O crescita/analytics/qualità.
+Priorità immediate: verificare head PR #32 e CI sullo stesso SHA; matrice unica delle 84 componenti con stato/file/test/dipendenze/blocker; audit Auth/account deletion/game progress/step validation/commerce/checkout/payments/ads/affiliate/licensing; inventario IP e prodotti licenziabili; deduplicazione cataloghi senza cancellare la cronologia; dashboard locale read-only; task paralleli con prove. Non autorizza spese, contatti, contratti, merge, deploy, migrazioni live o attivazioni.
+
+## C2. Snapshot repository e PR
+Fonte docs/CASHUP_CUMULATIVE_ECOSYSTEM_AUDIT_2026-12-24.md, SHA 4d3a21f641815a64e0095eedb2fd30445ac843a9. Snapshot su head a875966cdfa3b7989699394e716ee59f937a3cad: 523 file, 31 aree; PR #32 aperta/draft/non merged, mergeable nel momento della verifica, 1.755 commit, 473 file, 318.355 aggiunte e 1.600 cancellazioni. Il diff API superava 300 file: nessun diff unico completo. Workflow associati: security run 51503517702 SUCCESS; cross-platform 51503517797 SUCCESS; native validation 51503517781 in progress, Expo SUCCESS e Android release in corso. Questi esiti valgono solo per quel SHA.
+Una fotografia successiva in docs/CASHUP-EXECUTION-STATUS-2026-12-24.md, SHA 128c3842b1de6911bad8860127e2da32c83129a6, riportava head c45d0d9dfab09f1bed9966fd518f6014af88bddb, PR #32 draft/non merged; workflow 51623189265 e 51623189254 SUCCESS; workflow 51623189296 con diversi test SUCCESS ma due job CANCELLED e rilancio respinto 403; workflow 51623189251 Expo SUCCESS ma Android release in progress. Nessun APK/IPA scaricabile verificato. Non presumere che uno dei due head sia l'head corrente senza query live.
+PR #28 si sovrapponeva in 433/434 percorsi a PR #32; il restante file 120-opportunities era già presente e confrontato. Non unirla separatamente. PR #27 catalogo giochi, #29 master/addenda, #16 audit generale erano in larga parte rappresentate nell'integrazione; riconciliare prima di chiusura/merge.
+
+## C3. Supabase live — audit read-only
+Fonte docs/CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md, SHA 828f571066edabe93dab5778606cf7f7d7cc558f. Progetto verificato allora fzcricigqqpzcujrenkf, ACTIVE_HEALTHY, eu-west-1, PostgreSQL 17.12. Nessuna modifica.
+- 20 tabelle applicative public/private; RLS attivo su tutte; 16 anche FORCE RLS. Quattro solo RLS: cashup_ad_reward_events, cashup_engagement_daily, cashup_mission_verifications, cashup_notification_preferences.
+- 16 migrazioni registrate da 20261119002027 a 20261214142151. Migrazioni iniziali BRAIN 0001–0003 non presenti nella history remota, storicamente applicate manualmente: non usare db push/reset o rieseguire baseline finché la divergenza non è risolta.
+- player_game_progress e player_content_progress live con RLS/FORCE RLS e quattro policy owner-scoped ciascuna; conteggi 1 salvataggio gioco e 0 progressi contenuto. Non riapplicare la vecchia migrazione PR #3.
+- Il branch conteneva games/cloud-progress.js che invoca public.cashup_save_game_progress(...), ma la funzione non esisteva nel DB live al controllo e la migrazione 20261222130000_cashup_atomic_game_progress non risultava applicata. Cloud sync non operativo; fallback locale.
+- BRAIN: 550 record public.brain_agents tutti planned; 263 read_only e 287 approval_required; 0 active, 0 testing. 550 private.brain_agent_specs tutti designed. Autonomy false, emergency stop true, max automated spend €0, human approval per azioni finanziarie/ad alto rischio true; 0 approvals e 0 tasks.
+- Quattro Edge Functions: cashup-brain-status v4 JWT; cashup-brain-ai-review v2 JWT/AAL2/founder con percorso AI opzionale non verificato per flag/secret; cashup-brain-free-planner v3 dry-run; cashup-ad-reward-verify v1 webhook pubblico HMAC-SHA256/idempotenza. Il secret provider non è stato letto e il webhook non è stato invocato.
+- Webhook ads: CORS *, firma senza timestamp/finestra di validità; unique(provider, provider_event_id) blocca duplicati dello stesso ID, ma restano da testare replay, rotazione secret e allowlist. Nessun evento live al controllo.
+- Security Advisor: leaked password protection disattivata (warning); tre funzioni SECURITY DEFINER accessibili ad authenticated (cashup_claim_verified_ad_reward, cashup_claim_verified_mission, cashup_record_app_visit) da mantenere sotto threat review e test; 13 warning informativi per indici non usati. Warning non equivale a certificazione.
+- Account deletion: sei FK NO ACTION verso auth.users possono bloccare cancellazione: brain_approvals.requested_by/decided_by, brain_audit_log.actor_user_id, brain_memory.created_by, brain_settings.updated_by, brain_tasks.created_by. Nessuna Edge Function cashup-account-delete live; funzione/migrazione proposta nel branch non live. Serve policy retention/anonimizzazione, storage/session cleanup e test E2E.
+- Conteggi aggregati: 1 profilo; 5 brain memory; 0 approvals/tasks; 1 player game progress; 0 content progress; 0 points ledger, commissioni, ad reward events e mission verifications.
+Tutto ciò è una fotografia storica del 24/12, non stato live aggiornato oggi. Nessuna informazione personale è inclusa.
+
+## C4. App e distribuzione
+Web/PWA: sito pubblicato in passato; branch GitHub non si pubblica automaticamente. Ogni modifica richiede deploy autorizzato e verifica URL/commit.
+Android: APK precedente installato su Xiaomi Poco M7 4G; non equivale a APK finale dell'ultimo commit. Verificare artefatto e installazione sul device reale.
+iOS: bundle/progetto validati da alcuni workflow, ma IPA firmato, provisioning, dispositivo/TestFlight e App Store release non verificati.
+Huawei/OEM/store regionali: inclusi nella visione; build, supporto e review per ciascuno store richiedono evidenza indipendente.
+Run precedenti 50954819721 (web/PWA/iOS project/JS bundle e test SQL) e 50954819691 (Expo/Android) non certificano commit successivi e non provano pubblicazione o test fisico.
+
+## C5. STEPS e premi — prove fisiche richieste
+Problema storico: oscillazioni del braccio e movimento dispositivo producono passi falsi. Un audit precedente ha misurato 20 passi reali e 38 conteggiati (+90%); altri test storici hanno visto 902 conteggiati contro 970 reali e 984 con movimenti del braccio. Dati non coerenti, da ripetere con protocollo.
+Protocollo: telefono fermo 15 minuti; 100 movimenti controllati del braccio senza camminare; 1.000 passi reali su percorso misurato; ripetere con telefono in tasca/mano/borsa; registrare modello OS/sensore/modalità/raw count/validated count/falsi positivi. Nessun fattore fisso per correggere a tavolino. Separare raw steps, validated steps, punti, pending rewards e redeemable rewards. No premi/cashback finché accuratezza, antifrode, riconciliazione e finanziamento partner non siano dimostrati.
+
+## C6. Giochi — conteggio, prototipi e release
+Fonte docs/CASHUP_PROGRESS_ADDENDUM_2026-12-24.md, SHA 164b34306c27e73384027d13b9e210ee36140e5f:
+- Catalogo principale: 25.000.000 combinazioni deterministiche paginabili, senza materializzare 25M record; ciascuna generated-variant, playable:false. Non sono 25M giochi distinti/completi.
+- Mini-games separati: 6.500.000 configurazioni su 25 famiglie; playable:false, countedAsComplete:false. Manifest: 20.000 concept indicizzati e 0 mini-giochi verificati giocabili al gate.
+- 16 prototipi giocabili censiti nel ramo, non equivalenti a 16 titoli release-ready. Un prototipo Merge-2048 “Fondi le tessere” aveva controlli touch/pulsanti/tastiera, fine partita e punteggio locale.
+- Test determinismo/paginazione/boundary aggiunti ai comandi npm; la fonte dice che Node/CI non furono eseguiti in quella sessione. Non dichiarare quei test superati senza run.
+- Target storici 100, 200, 600, 1.000, 1,5M, 2M, 10M, 25M, 60M vanno conservati con data e stato, non fusi. Conteggio release valido solo per titoli completi con build, hash, licenze, QA, accessibilità, localizzazione e compatibilità.
+Requisiti: IP originale e sviluppo interno; giochi brevi e profondi; single/multiplayer; cloud save solo con backend verificato; no pay-to-win nelle competizioni cash; tutela minori; accessibilità; gameplay, bilanciamento, tutorial, progressione, test e diritti.
+
+## C7. AutoCare AI — prove limitate
+Fonte execution status: commit 30747c01aff2e18df94f8a143adbd30703b86030; test test:autocare superato nel workflow 51623189265 sul commit esatto. Verifica calcolo pieno-pieno, rifornimenti intermedi, odometro non regressivo e isolamento per veicolo. Non certifica cloud backup, multi-tenant, OBD-II, OEM o AI reale. Dati ancora locali browser.
+
+## C8. Gate obbligatori prima del rilascio
+1. Repo: review per aree; head SHA immutabile; CI completa sullo stesso SHA; dipendenze e licenze.
+2. Identity: signup/login/recovery/session expiry/MFA; autorizzazioni owner-scoped; account deletion end-to-end con storage e retention.
+3. Data: backup/restore; migration history reconciled; schema live vs branch; RLS/force RLS; audit.
+4. App: install APK su device reale; test sensori; iOS firmato e device/TestFlight; PWA offline/update; Huawei store.
+5. Commerce: seller verification, listing moderation, checkout sandbox, webhook signed, idempotency, refunds, disputes, settlement.
+6. Rewards: test passi; antifrode; ledger; partner funding; liability reconciliation.
+7. Ads/affiliate: account provider approvati, policy incentivized traffic, consent, attribution, postback, reversals, payout.
+8. Games: ogni titolo identificato, build, asset/rights, tutorial, controls, save, QA, accessibility, localization, safety rating.
+9. AI: provider, data handling, budget, rate limits, human approval, evaluation, logs, emergency stop; 550 agent profiles restano inattivi finché non approvati.
+10. Legal: titolare, privacy/terms, DSA/consumer, tax/VAT, marketplace, payments, minors, country-by-country distribution.
+11. Operations: support, incident response, abuse reports, moderation, backups, service monitoring, cost ceilings e rollback.
+12. Release: approvazione esplicita del fondatore per merge main, deploy, migrazione, store publication, contratti, pagamenti, premi, provider activation o spese.
+
+## C9. Regola di verità operativa
+File GitHub ≠ funzione integrata; prototipo locale ≠ servizio backend; CI green ≠ test fisico; progetto iOS ≠ IPA firmato; tabella presente ≠ flusso funzionante; Edge Function deployed ≠ provider configurato; agent profile ≠ agente attivo; click locale “published” ≠ pubblicazione remota; link affiliate ≠ conversione approvata; commissione pending ≠ denaro incassato; budget sponsor annunciato ≠ fondi ricevuti; concept/variant ≠ gioco completo; specifica ≠ prodotto vendibile.
