@@ -10,6 +10,7 @@
 - La lista comprende hardening BRAIN, MFA AAL2, catalogo 550 agenti, daily steps, `player_progress_saves`, engagement/rewards/notifications e hardening search_path.
 - Le migrazioni iniziali BRAIN 0001–0003 non compaiono nella history remota; il registro storico indica che furono applicate manualmente. Non usare `db push`, reset o migrazioni di baseline finché non è stata risolta la divergenza.
 - Le tabelle `player_game_progress` e `player_content_progress` esistono live, entrambe con RLS/FORCE RLS e quattro policy owner-scoped ciascuna. Conteggio attuale: 1 salvataggio gioco, 0 progressi contenuto. La migrazione storica `player_progress_saves` risulta registrata: non riapplicare il file SQL della vecchia PR #3.
+- Il ramo PR #32 contiene anche `games/cloud-progress.js` e `games/index.html` lo carica; il modulo invoca `public.cashup_save_game_progress(...)`. La funzione NON esiste nel database live al controllo (query su `pg_proc` senza risultati) e la migrazione `20261222130000_cashup_atomic_game_progress` non compare nella migration history live. Quindi la sincronizzazione cloud dei progressi non è ancora operativa: il modulo può mostrare errore di sincronizzazione e mantenere il progresso locale. Non applicare la migrazione live senza approvazione e test.
 
 ## 2. CASHUP BRAIN live
 - `public.brain_agents`: 550 record, tutti `planned`; 263 `read_only`, 287 `approval_required`; 0 `active`, 0 `testing`.
@@ -67,6 +68,8 @@ Altre relazioni hanno CASCADE o SET NULL. Le sei FK sopra possono impedire la ca
 - Player game progress: 1; player content progress: 0.
 - Punti ledger: 0; commissioni: 0; eventi ad reward: 0; verifiche missioni: 0.
 - Non è stata letta né riportata alcuna email, nome, ID utente o contenuto personale.
+
+- Nel ramo PR #32 è stato aggiunto `supabase/tests/game_progress_rpc_postgres_test.sql` e il job CI `game-progress-postgres-test`, che verificano RLS owner-scoped, SECURITY INVOKER, idempotent/atomic best-score merge e validazione input. Esito ancora da attendere sul workflow CI.
 
 ## 8. Azioni necessarie, senza eseguirle automaticamente
 1. Risolvere le FK NO ACTION e la policy di retention/anonymization per account deletion.
