@@ -1176,3 +1176,8 @@ La policy del catalogo impone:
 ## Addendum di provenienza — decisioni giochi (24/12/2026)
 
 La decisione utente recuperata del 21/12/2026 23:34 UTC è: catalogo principale «più di 25 milioni» e «25 milioni non lo consideriamo più». Il requisito è quindi superiore a 25.000.000; non è un target esatto di 25M e non è stata recuperata una soglia numerica per il lancio principale. L'utente ha richiesto 20.000 mini-giochi in una sezione separata, esclusi dal conteggio principale. I valori 20.000.000 di giochi principali al lancio e 6.500.000 mini-giochi provenivano da precedenti riepiloghi dell'assistente e non sono decisioni primarie dell'utente: non devono restare attivi.
+
+
+## Addendum asset storici e provenienza (24/12/2026)
+
+Gli ZIP iniziali e il workbook sono stati aperti e analizzati. Il pacchetto lancio globale proponeva un pilota Italia e un rollout commerciale country-by-country: è una raccomandazione storica del pacchetto, non una decisione dell'utente che sostituisce la visione di ecosistema globale completo. Il workbook economico proponeva 10.000 MAU × 0,50 €/utente/mese, premi 40%, costi ipotetici e scenari; tutti valori illustrativi, non budget/ricavi approvati. Le prime app web/mobile erano demo; il wrapper Android apriva il sito in WebView; il mobile Supabase v2 non leggeva passi reali e usava `persistSession:false`; lo starter wallet client aveva mismatch di campi rispetto allo SQL. Dettagli e limiti in `docs/CASHUP_EARLY_ASSET_RECONCILIATION_2026-12-24.md`.
