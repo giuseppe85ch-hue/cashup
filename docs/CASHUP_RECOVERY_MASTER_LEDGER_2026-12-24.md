@@ -308,7 +308,7 @@ Creato `docs/CASHUP_EARLY_ASSET_RECONCILIATION_2026-12-24.md`: analizzati i pacc
 ## Addendum riconciliazione divisioni, moduli e opportunità (24/12/2026)
 
 - Verificati 33 record in `cost-funding-matrix.json`, 26 voci in `division-monetization-map.json`, 84 moduli e 84 mapping economici. Tutti gli 84 moduli hanno un mapping unico verso uno dei 33 ID economici; nessun mapping duplicato o ID economico inesistente. Stato moduli: 1 active, 10 beta, 73 planned.
-- La differenza 33 vs 26 è aritmetica; non sono equivalenti per granularità e non condividono chiave. Crosswalk registrato in `CASHUP_DIVISION_MONETIZATION_CROSSWALK_AUDIT_2026-12-24.md`; non sono state modificate le voci sorgente. 7 divisioni economiche non hanno un modulo nel registro: division-05, 06, 23, 25, 27, 28, 32.
+- La differenza 33 vs 26 è aritmetica; non sono equivalenti per granularità e non condividono chiave. Crosswalk registrato in `CASHUP_DIVISION_MONETIZATION_CROSSWALK_AUDIT_2026-12-24.md`; non sono state modificate le voci sorgente. 6 divisioni economiche non hanno un modulo nel registro: division-05, 06, 23, 25, 27, 32. Correzione del 24/12: division-28 è collegata al modulo advertising-network. Non confondere queste 6 con le 6 divisioni senza categoria diretta nella mappa monetization (division-01, 02, 03, 28, 30, 31).
 - Verificati conteggi dei cataloghi: 5.000 profit-focused + 500 advertising/affiliate + 500 detailed ops + 1.230 in sei cataloghi complementari = 7.230 record-occurrence aritmetiche. Non equivale a 7.230 opportunità uniche; deduplicazione semantica non conclusa.
 
 
