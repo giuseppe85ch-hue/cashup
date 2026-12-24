@@ -40,7 +40,7 @@ if (index.total_concepts !== total) {
   throw new Error("Catalog index total_concepts mismatch: expected " + total + ", found " + index.total_concepts);
 }
 if (index.target_concepts !== null || index.target_categories !== 600 ||
-    index.planned_categories !== 500 || index.launch_target_complete_games !== 20000000 ||
+    index.planned_categories !== 500 || index.launch_target_complete_games !== 2000000 ||
     index.targets?.totalIndexedCategoryRecords !== 1000) {
   throw new Error("Catalog index contains obsolete targets or incorrect discovery record count");
 }
