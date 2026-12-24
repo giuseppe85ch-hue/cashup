@@ -1,0 +1,17 @@
+const assert = require("node:assert/strict");
+const game = require("../games/merge-2048-engine.js");
+const board = (rows) => rows.flat();
+let r = game.move(board([[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]]),"left");
+assert.deepEqual(r.board.slice(0,4),[4,4,0,0]); assert.equal(r.score,8); assert.equal(r.changed,true);
+r = game.move(board([[2,2,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]),"left");
+assert.deepEqual(r.board.slice(0,4),[4,4,0,0]); assert.equal(r.score,4);
+r = game.move(board([[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0]]),"up");
+assert.deepEqual([r.board[0],r.board[4],r.board[8],r.board[12]],[4,4,0,0]); assert.equal(r.score,8);
+r = game.move(board([[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,2,2,0]]),"right");
+assert.deepEqual(r.board.slice(12,16),[0,0,2,4]); assert.equal(r.score,4);
+const full = board([[2,4,8,16],[32,64,128,256],[512,1024,2,4],[4,8,16,32]]);
+assert.equal(game.hasMoves(full),false);
+assert.equal(game.hasMoves(board([[2,2,4,8],[16,32,64,128],[256,512,1024,2],[4,8,16,32]])),true);
+assert.equal(game.move(full,"left").changed,false);
+assert.throws(()=>game.move([1,2],"left"),TypeError);
+console.log("CASHUP tile-merging engine tests passed.");
