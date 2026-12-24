@@ -28,9 +28,9 @@ Il repository contiene numerosi rami funzionali indipendenti (native Steps, wall
 - `CASHUP_HISTORICAL_PR_RECONCILIATION_2026-12-24.md` — riconciliazione PR storiche, sovrapposizioni e gap specifici.
 - `CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md` — approvazioni esplicite e confini delle autorizzazioni.
 - `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md` — audit read-only dello stato live e dei blocchi.
-- `CASHUP_GAMES_DECISIONS_2026-12-24.md` — registro decisioni giochi.
+- `CASHUP-GAMES-DECISIONS-2026-12-24.md` — registro decisioni giochi (il riferimento con underscore `CASHUP_GAMES_DECISIONS_2026-12-24.md` restituisce 404: è un errore di nome/percorso, non assenza del documento).
 - `CASHUP_LIBRARY_INVENTORY_2026-12-24.md` — inventario dei 102 file della Library e limiti di analisi.
-Un tentativo di lettura del file `CASHUP_GAMES_DECISIONS_2026-12-24.md` ha restituito 404 sul branch letto: il riferimento deve essere verificato/corretto nell'indice, non presunto presente.
+Il riferimento underscore `CASHUP_GAMES_DECISIONS_2026-12-24.md` restituisce 404; il documento effettivamente presente è `CASHUP-GAMES-DECISIONS-2026-12-24.md` (con trattini). L'indice e i link interni devono usare il percorso effettivo.
 
 ## 5. Correzioni e conflitti da mantenere visibili
 ### 5.1 Giochi
@@ -66,3 +66,11 @@ Il recupero documentale è completo solo quando tutte le fonti effettivamente ac
 - Il campo `currentPlayableCount: 0` del catalogo mini è mantenuto distinto da `currentPlayablePrototypeCount: 4`: i quattro prototipi non equivalgono a mini-giochi completi/release-verified.
 - La fotografia precedente di 642 oggetti e 2.137 commit ahead era riferita a un head più vecchio; il compare rinnovato riporta 2.151 ahead e 2 behind. PR #32 resta open/draft/non-merged allo snapshot aggiornato.
 - Limite: questa rettifica non certifica l'intero catalogo, né il completamento software/QA/release.
+
+
+## 8. Specifiche moduli e workspace — tranche successiva
+- Verificati 84 registry entries, 84 specifications e 84 mapping economici. Le specifiche contengono 420 workspace definitions (5 per modulo), non 420 prodotti operativi.
+- Status registry: 1 active, 10 beta, 73 planned. Readiness spec: 1 active, 2 beta, 81 planned. Otto moduli differiscono: registry beta / spec planned (security continuity, international compliance, notice appeals, anti-fraud reward protection, monetization control center, revenue settlement reconciliation, pricing unit economics, financial commerce reconciliation). Non uniformare senza definizione dei due campi.
+- `ecosystem/workspace.html` usa Supabase Auth, prova a leggere `cashup_module_records` e `cashup_module_record_versions`, e ricade su localStorage se cloud tables non disponibili. Le migrazioni branch 20261215030000–20261221100000 creano registry/records/versioning/import, ma l'audit live del 19:28 UTC non le trova in migration history. Cloud sync non va dichiarata live.
+- Label step del workflow product-workspaces aggiornata dai vecchi target 25M/20M/6.5M ai target correnti più di 25M / nessun gate numerico principale / 20K mini separati.
+- Dettagli in `CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md`.
