@@ -12,7 +12,11 @@
     },
     "android": {
       "package": "com.cashup.mobile",
-      "versionCode": 1
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./file_00000000e4d0820ab6aea49d5c5ae3db.png",
+        "backgroundColor": "#08110C"
+      }
     },
     "plugins": [
       [
@@ -27,6 +31,12 @@
       ],
       "expo-notifications",
       "./plugins/withCashupStepCounter"
-    ]
+    ],
+    "icon": "./file_00000000e4d0820ab6aea49d5c5ae3db.png",
+    "splash": {
+      "image": "./file_00000000e4d0820ab6aea49d5c5ae3db.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#08110C"
+    }
   }
 }
