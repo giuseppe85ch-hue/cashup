@@ -17,6 +17,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "index.html"
+      - "assets/**"
+      - "docs/CASHUP-VISUAL-SYSTEM-2026-12-24.md"
       - "manifest.webmanifest"
       - "sw.js"
       - "engagement.js"
