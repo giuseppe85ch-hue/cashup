@@ -41,6 +41,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #step-start:disabled,#step-pause:disabled{opacity:.45;cursor:not-allowed}
 </style>
+<link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-1">
 </head>
 <body>
 <header><div class="logo">CASH<span>UP</span></div><small>IL MOVIMENTO PREMIA</small></header>
@@ -51,13 +52,13 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <div class="balance"><small>IL TUO SALDO</small><div class="amount" data-cashup-value="0">0,00 €</div><small>Saldo dimostrativo · premi non ancora attivi</small></div>
 <h2>Il tuo spazio</h2>
 <div class="grid">
-<div class="card"><div class="emoji">👟</div><h3>CASHUP Steps</h3><p>Su Android legge il sensore hardware dei passi del telefono; su iPhone usa Apple Salute. La verifica anti-frode è ancora in corso.</p></div>
-<div class="card"><div class="emoji">🎮</div><h3>CASHUP GAMES</h3><p>Esplora le 100 categorie attualmente definite e 20.000 concept del catalogo principale. L'obiettivo è 2.000.000 di giochi completi; prova i 16 prototipi arcade, ancora in collaudo.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Entra nei giochi</a></div></div>
-<div class="card"><div class="emoji">🎁</div><h3>Ricompense</h3><p>Scopri il catalogo premi, in preparazione.</p></div>
-<div class="card"><div class="emoji">🏪</div><h3>Negozi</h3><p>Le offerte dei negozi arriveranno in futuro.</p></div>
-<div class="card"><div class="emoji">👥</div><h3>Invita amici</h3><p>La funzione inviti è in preparazione.</p></div>
-<div class="card"><div class="emoji">👛</div><h3>Wallet</h3><p>Qui potrai consultare il tuo saldo.</p></div>
-<div class="card"><div class="emoji">👤</div><h3>Profilo</h3><p>La tua area personale CASHUP.</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#steps"></use></svg></div><h3>CASHUP Steps</h3><p>Su Android legge il sensore hardware dei passi del telefono; su iPhone usa Apple Salute. La verifica anti-frode è ancora in corso.</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#games"></use></svg></div><h3>CASHUP GAMES</h3><p>Esplora le 100 categorie attualmente definite e 20.000 concept del catalogo principale. L'obiettivo è 2.000.000 di giochi completi; prova i 16 prototipi arcade, ancora in collaudo.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Entra nei giochi</a></div></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#gift"></use></svg></div><h3>Ricompense</h3><p>Scopri il catalogo premi, in preparazione.</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#store"></use></svg></div><h3>Negozi</h3><p>Le offerte dei negozi arriveranno in futuro.</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#users"></use></svg></div><h3>Invita amici</h3><p>La funzione inviti è in preparazione.</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#wallet"></use></svg></div><h3>Wallet</h3><p>Qui potrai consultare il tuo saldo.</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#user"></use></svg></div><h3>Profilo</h3><p>La tua area personale CASHUP.</p></div>
 </div>
 <section class="section" id="ecosystem">
 <h2>Esplora l'ecosistema CASHUP</h2>
@@ -72,25 +73,25 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <button class="secondary" type="button" data-ecosystem-filter="planned">In preparazione</button>
 </div>
 <div class="grid" id="ecosystem-grid" aria-live="polite">
-<article class="card" data-ecosystem-card data-status="beta" data-search="arcade giochi game puzzle quiz"><div class="emoji">🎮</div><h3>Arcade & Games</h3><p>Sedici prototipi giocabili disponibili nella versione di lavoro, non ancora certificati per il rilascio.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Apri i giochi</a></div></article>
-<article class="card" data-ecosystem-card data-status="beta" data-search="passi movimento salute fitness"><div class="emoji">👟</div><h3>Steps & Movimento</h3><p>Contapassi in collaudo; i premi collegati restano sospesi.</p></article>
-<article class="card" data-ecosystem-card data-status="active" data-search="profilo account autenticazione"><div class="emoji">👤</div><h3>Account & Profilo</h3><p>Registrazione e accesso email disponibili.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="market negozi marketplace shopping"><div class="emoji">🛍️</div><h3>Market</h3><p>Marketplace e catalogo venditori da integrare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="luxury lusso moda brand"><div class="emoji">💎</div><h3>Luxury</h3><p>Selezione premium e offerte partner in preparazione.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="deals offerte sconti aste"><div class="emoji">🏷️</div><h3>Deals & Aste</h3><p>Offerte, promozioni e formato aste da sviluppare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="seller venditori aziende"><div class="emoji">🏪</div><h3>Seller & Business</h3><p>Area aziende, negozi e gestione inserzioni da integrare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="social amici community chat"><div class="emoji">👥</div><h3>Social & Community</h3><p>Profili sociali, gruppi e interazioni da realizzare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="creator contenuti video live"><div class="emoji">🎬</div><h3>Creator & Live</h3><p>Strumenti per creator, contenuti e dirette in preparazione.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="media musica libri audiolibri"><div class="emoji">🎧</div><h3>Media</h3><p>Musica, libri, video e contenuti digitali da integrare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="travel viaggi hotel voli esim"><div class="emoji">✈️</div><h3>Travel</h3><p>Viaggi, connettività e servizi partner da collegare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="food cibo ristoranti ricette"><div class="emoji">🍽️</div><h3>Food</h3><p>Ristorazione, ricette e offerte locali da sviluppare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="home casa energia arredamento"><div class="emoji">🏡</div><h3>Home</h3><p>Casa, arredo, servizi ed energia in preparazione.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="auto motor veicoli mobilita"><div class="emoji">🚘</div><h3>Auto & Motor</h3><p>Veicoli, accessori, mobilità e servizi da integrare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="fishing pesca nautica"><div class="emoji">🎣</div><h3>Fishing</h3><p>Attrezzatura, community e contenuti dedicati.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="sports sport fitness competizioni"><div class="emoji">🏆</div><h3>Sports</h3><p>Sport, sfide e simulazioni da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="beta" data-search="arcade giochi game puzzle quiz"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#games"></use></svg></div><h3>Arcade & Games</h3><p>Sedici prototipi giocabili disponibili nella versione di lavoro, non ancora certificati per il rilascio.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Apri i giochi</a></div></article>
+<article class="card" data-ecosystem-card data-status="beta" data-search="passi movimento salute fitness"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#steps"></use></svg></div><h3>Steps & Movimento</h3><p>Contapassi in collaudo; i premi collegati restano sospesi.</p></article>
+<article class="card" data-ecosystem-card data-status="active" data-search="profilo account autenticazione"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#user"></use></svg></div><h3>Account & Profilo</h3><p>Registrazione e accesso email disponibili.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="market negozi marketplace shopping"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#store"></use></svg></div><h3>Market</h3><p>Marketplace e catalogo venditori da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="luxury lusso moda brand"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#diamond"></use></svg></div><h3>Luxury</h3><p>Selezione premium e offerte partner in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="deals offerte sconti aste"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#tag"></use></svg></div><h3>Deals & Aste</h3><p>Offerte, promozioni e formato aste da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="seller venditori aziende"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#store"></use></svg></div><h3>Seller & Business</h3><p>Area aziende, negozi e gestione inserzioni da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="social amici community chat"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#users"></use></svg></div><h3>Social & Community</h3><p>Profili sociali, gruppi e interazioni da realizzare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="creator contenuti video live"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#video"></use></svg></div><h3>Creator & Live</h3><p>Strumenti per creator, contenuti e dirette in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="media musica libri audiolibri"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#headphones"></use></svg></div><h3>Media</h3><p>Musica, libri, video e contenuti digitali da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="travel viaggi hotel voli esim"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#plane"></use></svg></div><h3>Travel</h3><p>Viaggi, connettività e servizi partner da collegare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="food cibo ristoranti ricette"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#food"></use></svg></div><h3>Food</h3><p>Ristorazione, ricette e offerte locali da sviluppare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="home casa energia arredamento"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#home"></use></svg></div><h3>Home</h3><p>Casa, arredo, servizi ed energia in preparazione.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="auto motor veicoli mobilita"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#car"></use></svg></div><h3>Auto & Motor</h3><p>Veicoli, accessori, mobilità e servizi da integrare.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="fishing pesca nautica"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#fishing"></use></svg></div><h3>Fishing</h3><p>Attrezzatura, community e contenuti dedicati.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="sports sport fitness competizioni"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#gift"></use></svg></div><h3>Sports</h3><p>Sport, sfide e simulazioni da sviluppare.</p></article>
 <article class="card" data-ecosystem-card data-status="planned" data-search="kids bambini famiglia educativo"><div class="emoji">🧸</div><h3>Kids & Family</h3><p>Esperienze adatte ai minori con protezioni dedicate da progettare.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="jobs lavoro formazione"><div class="emoji">💼</div><h3>Jobs & Learning</h3><p>Competenze, formazione e opportunità professionali.</p></article>
-<article class="card" data-ecosystem-card data-status="planned" data-search="brain ai intelligenza artificiale agenti"><div class="emoji">🧠</div><h3>CASHUP BRAIN & AI</h3><p>Architettura predisposta; agenti autonomi non attivi.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="jobs lavoro formazione"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#briefcase"></use></svg></div><h3>Jobs & Learning</h3><p>Competenze, formazione e opportunità professionali.</p></article>
+<article class="card" data-ecosystem-card data-status="planned" data-search="brain ai intelligenza artificiale agenti"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#brain"></use></svg></div><h3>CASHUP BRAIN & AI</h3><p>Architettura predisposta; agenti autonomi non attivi.</p></article>
 <article class="card" data-ecosystem-card data-status="planned" data-search="translate lingue traduzione valute global"><div class="emoji">🌍</div><h3>Global & Translate</h3><p>Internazionalizzazione, traduzioni e valute da completare.</p></article>
 </div>
 <p class="muted" id="ecosystem-count" aria-live="polite">20 aree in anteprima · 84 aree nel catalogo completo.</p>
@@ -102,7 +103,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <p class="muted">Su Android usa il sensore hardware TYPE_STEP_COUNTER del telefono; su iPhone usa Apple Salute. Il conteggio hardware Android è in fase di collaudo.</p>
 <div class="balance"><small>PASSI DI OGGI</small><div class="amount" id="step-count">0</div><small id="step-date">Conteggio giornaliero · si azzera a mezzanotte</small></div>
 <div class="grid">
-<div class="card"><div class="emoji">🎯</div><h3>Obiettivo</h3><p><strong>10.000</strong> passi al giorno</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#sport"></use></svg></div><h3>Obiettivo</h3><p><strong>10.000</strong> passi al giorno</p></div>
 <div class="card"><div class="emoji">⭐</div><h3>Punti di oggi</h3><p><strong id="step-points">SOSPESI</strong><br>Punti non assegnati finché i passi non sono verificati</p></div>
 </div>
 <div class="actions"><button class="primary" id="step-start" type="button">Attiva il contapassi e leggi i passi</button><button class="secondary" id="step-reset" type="button">Aggiorna passi</button><button class="secondary" id="step-stop" type="button">Ferma contapassi in background</button><button class="secondary" id="step-diagnostics" type="button">Analizza le fonti dei passi</button></div>
@@ -116,7 +117,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <h1>Ricompense 🎁</h1><p class="muted">Il catalogo CASHUP è in preparazione.</p>
 <div class="grid">
 <div class="card"><div class="emoji">🎟️</div><h3>Buoni regalo</h3><p>Disponibilità futura.</p></div>
-<div class="card"><div class="emoji">🛍️</div><h3>Sconti</h3><p>Disponibilità futura.</p></div>
+<div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#store"></use></svg></div><h3>Sconti</h3><p>Disponibilità futura.</p></div>
 <div class="card"><div class="emoji">💶</div><h3>Cashback</h3><p>Funzione non ancora attiva.</p></div>
 </div>
 </section>
