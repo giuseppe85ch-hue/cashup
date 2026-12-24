@@ -289,3 +289,13 @@ The 20 Nov `app-debug(1).apk` includes a 1.27MB React Native bundle containing a
 - Verified dossier size after append: 197,696 characters.
 
 APK signature provenance, build-to-commit correspondence, release signing and physical-device health accuracy remain unverified. No APK was rebuilt, signed or published.
+
+
+## Update 24 December 2026 — Full main/mini game catalogue reconciliation (Appendix P)
+
+Appendix P records the full parse of the 19 canonical main-catalogue shards (20,000 records), the additional unindexed 1,000-record shard (21,000 raw records total), the 10 mini-game shards (20,000 concepts), the 1,000 taxonomy records, 345 family records, 16 arcade prototypes and four separate mini-game implementations.
+The canonical 20,000 main records all have unique IDs but are all `planned`, `playable=false`, `test_status=not_tested`. The unindexed extra 1,000-record shard yields 260 duplicate-title groups against the indexed catalogue; the full raw parse found 450 repeated-description groups. The mini-game records all have unique IDs but are `concept`, `playable=false`, with no per-record test status/category. These are catalogue concepts, not finished products.
+Taxonomy status: 100 existing/authored categories, 500 planned, 400 proposed. The 345 family templates are not games. The 16 arcade and four mini-game local implementations remain prototypes, not production releases.
+- Dossier commit: `37c4dfa9b77ae63b034306e92d3ecdd9d4a9771b`
+- Dossier content blob SHA: `4a550abbc43eda322a15d7ce1758a1145c34230f`
+- Verified dossier size after append: 204,057 characters.
