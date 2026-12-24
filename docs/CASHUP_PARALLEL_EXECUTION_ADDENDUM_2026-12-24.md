@@ -116,3 +116,13 @@ Un elemento passa a “operativa” solo dopo integrazione, sicurezza, accessibi
 
 ### Stato live invariato
 Nessun aggiornamento al database live, nessuna migrazione, nessun deploy Edge Function, nessun deploy Cloudflare, nessun merge, nessuna pubblicazione, nessun provider o agente attivato. La RPC game progress è ancora assente dal live; la cancellazione account resta non deployata; il contapassi resta non validato sul Poco M7.
+
+
+## 10. CI parallelism improvement — commit `d33028b117c5036e50ff4e5535d7e806931b7ec6`
+- La workflow `.github/workflows/native-app-check.yml` aveva `cancel-in-progress: true` nel gruppo di concorrenza per branch. Una nuova esecuzione sullo stesso branch poteva annullare una build nativa ancora in corso.
+- Impostato `cancel-in-progress: false` per lasciare terminare i controlli Android già avviati e non interrompere automaticamente una build lunga quando arriva un altro commit sullo stesso branch.
+- Commit: `d33028b117c5036e50ff4e5535d7e806931b7ec6`.
+- Il run Android sul commit precedente `c4ae59b...` ha completato `expo-check` con SUCCESS, ma il job `android-release` è stato cancellato durante il setup Node prima della build; log: errore esplicito “The operation was canceled.” Non è un errore di compilazione Android e non produce un APK verificato.
+- Dependency security sul commit `c4ae59b...`: SUCCESS.
+- Cross-platform sul medesimo commit: pending al momento dell'ultimo controllo, senza job esposti.
+- Il commit `d33028b...` aggiorna il workflow nativo; l'esito CI associato va ancora verificato. Non dichiarare risolta la build Android finché non termina con SUCCESS e non viene prodotto l'artifact.
