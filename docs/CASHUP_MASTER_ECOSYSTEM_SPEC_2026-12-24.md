@@ -371,3 +371,704 @@ La sequenza ordina il lavoro e protegge il capitale; non elimina o rinvia dalla 
 - Modulo registrato: voce di catalogo, non servizio operativo.
 
 Regola finale di qualità: ogni affermazione sullo stato deve indicare data, ambiente, commit/versione, prova eseguita ed esito. Quando manca una prova, scrivere “da verificare”. Nessuna ambizione viene cancellata, ma nessuna funzione viene dichiarata pronta senza evidenza.
+
+---
+
+# APPENDICE A — INVENTARIO TECNICO PUNTUALE (fonte repository, 24 dicembre 2026)
+
+Questa appendice integra il riepilogo con gli inventari letti direttamente dal ramo `integration/cashup-main-sync-2026-12-24`. È più precisa della descrizione narrativa, ma lo stato è quello dichiarato nei file e non certifica l'operatività commerciale.
+
+## A1. Registro effettivo degli 84 moduli
+
+Fonte: `ecosystem/modules.json`, schemaVersion 1, moduleCount 84. Categorie tecniche registrate: ai, business, commerce, community, core, creator, events, family, finance, games, global, hobbies, learning, media, mobility, movement, productivity, rewards, services, sports, technology, travel. Distribuzione degli stati: beta: 10; active: 1; planned: 73.
+
+steps — CASHUP Steps [movement; beta]: Activity tracking adapter; rewards remain disabled until anti-fraud validation.
+games — CASHUP Games [games; beta]: Playable prototypes and expanding internally-developed catalogue.
+account — Account & Profile [core; active]: Email authentication and personal profile.
+wallet — Wallet [finance; planned]: Wallet interface foundation; no stored value or payouts are enabled.
+rewards — Rewards [rewards; planned]: Partner-funded rewards and verified points, pending compliance and antifraud gates.
+market — Market [commerce; planned]: Marketplace storefront and listing foundation.
+luxury — Luxury [commerce; planned]: Curated premium offers and brand partnerships.
+deals-auctions — Deals & Auctions [commerce; planned]: Deals, sponsored offers and auction workflow foundation.
+seller — Seller & Business [commerce; planned]: Seller stores, business accounts and paid visibility workflows.
+social — Social & Community [community; planned]: Profiles, follows, posts, reporting and moderation foundation.
+creator — Creator Studio [media; planned]: Creator publishing and monetization workflows.
+live — Live [media; planned]: Live event and broadcast integration layer.
+media — Media [media; planned]: Licensed media catalogue and progress tracking foundation.
+travel — Travel [services; planned]: Travel affiliate and service discovery.
+food — Food [services; planned]: Food, recipes, dining and local offers.
+home — Home [services; planned]: Home products, services and partner discovery.
+motor — Auto & Motor [mobility; planned]: Vehicles, mobility products and services.
+fishing — Fishing [hobbies; planned]: Fishing gear, guides, events and community.
+sports — Sports [sports; planned]: Sports challenges, events and simulations.
+kids-family — Kids & Family [family; planned]: Protected family experiences; disabled pending age-safety design.
+jobs-learning — Jobs & Learning [learning; planned]: Learning catalogue and opportunity discovery.
+brain-ai — CASHUP BRAIN & AI [ai; planned]: Governed agent orchestration; agent profiles remain inactive by default.
+global-translate — Global & Translate [global; planned]: Locale, translation, currency and country configuration foundation.
+events — Events & Challenges [community; planned]: Global events, registration and challenge scheduling.
+everyday — CASHUP Everyday [services; planned]: Daily-life hub for shopping, household organization, bills, subscriptions, returns and practical tools.
+fragrance — CASHUP Fragrance [commerce; planned]: Perfumes, niche fragrance, oud, discovery kits, gift sets and authorized seller offers.
+beauty-care — CASHUP Beauty & Care [commerce; planned]: Skincare, haircare, grooming, cosmetics and personal-care discovery with product-safety controls.
+fashion — CASHUP Fashion [commerce; planned]: Clothing, footwear, bags, accessories, sizing, collections and fashion offers.
+watches-jewelry — CASHUP Watches & Jewelry [commerce; planned]: Watches, jewelry, precious accessories and verified premium sellers.
+electronics — CASHUP Electronics [commerce; planned]: Consumer electronics, computers, phones, accessories and price comparison.
+books-knowledge — CASHUP Books & Knowledge [media; planned]: Books, ebooks, encyclopedias, reference works and learning collections.
+music-audio — CASHUP Music & Audio [media; planned]: Music discovery, licensed listening links, audio recognition, podcasts and audio tools.
+video-cinema — CASHUP Video & Cinema [media; planned]: Video, cinema, series, programs, trailers and licensed provider discovery.
+office-studio — CASHUP Office & Document Studio [productivity; planned]: Documents, spreadsheets, presentations, PDF workflows, templates and collaboration tools.
+image-studio — CASHUP Image Studio [creator; planned]: Image creation, editing, asset management and licensed creative resources.
+video-studio — CASHUP Video Studio [creator; planned]: Video editing, publishing preparation, captions, formats and creator workflows.
+music-studio — CASHUP Music Studio [creator; planned]: Original music creation workflows, audio production, rights metadata and creator publishing.
+health-wellness — CASHUP Health & Wellness [services; planned]: Wellness information, activity routines and provider discovery; no diagnosis or unlicensed clinical service.
+fitness-training — CASHUP Fitness & Training [sports; planned]: Training plans, exercise logging, goals, coaching content and activity integrations.
+pets — CASHUP Pets [services; planned]: Pet products, grooming, boarding and veterinary appointment discovery without diagnosis.
+local-services — CASHUP Local Services [services; planned]: Discovery and booking referrals for repairs, cleaning, trades, beauty and other local services.
+resale-circular — CASHUP Resale & Circular [commerce; planned]: Second-hand goods, refurbishment, repair, trade-in and circular commerce.
+tickets-experiences — CASHUP Tickets & Experiences [events; planned]: Sports, entertainment, attractions, local experiences and ticket-provider referrals.
+mobility-transport — CASHUP Mobility & Transport [mobility; planned]: Parking, public transport, charging, rentals and mobility-provider discovery.
+property-real-estate — CASHUP Property [services; planned]: Property discovery, rentals, listings and real-estate service referrals.
+garden-outdoor — CASHUP Garden & Outdoor [services; planned]: Garden, outdoor living, tools, equipment, guides and service discovery.
+smart-home — CASHUP Smart Home [technology; planned]: Smart-home products, compatibility information, setup guides and partner services.
+home-energy — CASHUP Home Energy [services; planned]: Energy-saving products, efficiency information and qualified installer referrals.
+education-courses — CASHUP Education [learning; planned]: Courses, micro-learning, tutoring discovery, credentials and learning progress.
+languages — CASHUP Languages [learning; planned]: Language learning, practice, translation support and localized learning content.
+business-suite — CASHUP Business Suite [business; planned]: Merchant workspace for catalogues, customers, orders, appointments, quotes and analytics.
+business-procurement — CASHUP Business Procurement [business; planned]: Supplier discovery, quote comparison and repeat purchasing workflows for businesses.
+payments-network — CASHUP Payments Network [finance; planned]: Provider-hosted checkout discovery, payment status, merchant reconciliation and payment analytics; no custody by default.
+finance-tools — CASHUP Finance Tools [finance; planned]: Personal and small-business expense organization, budgets and financial document tools; no regulated advice.
+esim-connectivity — CASHUP eSIM & Connectivity [travel; planned]: International connectivity, eSIM plan discovery and authorized provider referrals.
+motor-sport — CASHUP Motorsport [sports; planned]: Motorsport coverage, racing games, calendars, results and community across car and motorcycle disciplines.
+nautical — CASHUP Nautical [sports; planned]: Boating, sailing, offshore, marine equipment, guides and nautical events.
+equestrian — CASHUP Equestrian [sports; planned]: Horse riding, equestrian disciplines, race information, equipment and community.
+outdoor-adventure — CASHUP Outdoor & Adventure [sports; planned]: Hiking, camping, cycling, outdoor equipment, routes and organized experiences.
+family-parenting — CASHUP Family & Parenting [family; planned]: Family organization, age-appropriate content, parent controls and child-safe experiences.
+restaurant-discovery — CASHUP Restaurants [services; planned]: Restaurant discovery, menus, offers and booking/order referrals through approved providers.
+food-delivery — CASHUP Food Delivery [services; planned]: Food-order discovery and partner delivery handoff; fulfilment remains with the contracted provider.
+warranty-repair — CASHUP Warranty & Repair [services; planned]: Warranty records, authorized repair discovery, spare parts and service referrals.
+product-passport — CASHUP Product Passport [business; planned]: Participating-brand product provenance, authenticity, warranty and repair history records.
+accessibility-commerce — CASHUP Accessibility Commerce [commerce; planned]: Accessible shopping filters, plain-language product information and assisted discovery.
+creator-commerce — CASHUP Creator Commerce [commerce; planned]: Creator storefronts, affiliate collections and disclosed commerce attribution.
+digital-goods — CASHUP Digital Goods [commerce; planned]: Licensed digital downloads, templates, ebooks, creative assets and game add-ons.
+advertising-network — CASHUP Advertising Network [business; planned]: Ad inventory, campaign management, sponsored placements and consent-aware measurement.
+partner-network — CASHUP Partner Network [business; planned]: Partner onboarding, verification, offers, affiliate terms and commercial performance records.
+business-intelligence — CASHUP Business Intelligence [business; planned]: Privacy-preserving aggregated merchant insights and campaign reporting.
+ai-agents-market — CASHUP AI & Agent Tools [ai; planned]: AI utilities, governed agent workflows, tool catalogue and human approval controls.
+developer-platform — CASHUP Developer Platform [technology; planned]: Documented APIs, webhooks, sandbox tooling, app integrations and partner developer resources.
+security-privacy-center — CASHUP Security & Privacy Center [core; planned]: Security settings, privacy controls, consent history, data export and account lifecycle workflows.
+support-center — CASHUP Support Center [core; planned]: Help center, support requests, dispute routing, status information and user feedback.
+maps-discovery — CASHUP Maps & Discovery [global; planned]: Opt-in nearby discovery for participating businesses, events and services.
+rewards-business — CASHUP Business Rewards [rewards; planned]: Employer- and merchant-funded loyalty, gift and reward campaigns with funding verification.
+security-continuity-desk — CASHUP Security & Continuity Desk [core; beta]: Local governance register for access reviews, incidents, backup/restore evidence and human approvals; not technical enforcement.
+international-compliance-readiness — CASHUP International Compliance Desk [core; beta]: Preliminary market-by-market compliance readiness register for privacy, marketplaces, AI, advertising, payments, minors and accessibility; not legal advice.
+notice-appeals-desk — CASHUP Notice & Appeals Desk [core; beta]: Local prototype for illegal-content notices, reasoned moderation decisions and human-reviewed complaints; not a live DSA mechanism.
+anti-fraud-reward-protection — CASHUP Anti-Fraud & Reward Protection [rewards; beta]: Local risk-scoring prototype, reward release gates and human-review controls; no live account enforcement or payouts.
+monetization-control-center — CASHUP Monetization Control Center [business; beta]: Local feature-level planning for free, premium, advertising, affiliate and partner monetization; no live billing or ad activation.
+revenue-settlement-reconciliation — CASHUP Revenue & Settlement Reconciliation [business; beta]: Read-only consolidation of local publisher, affiliate and sponsored-campaign records with per-currency separation; no payment or bank verification.
+pricing-unit-economics — CASHUP Pricing & Unit Economics [business; beta]: Local scenario simulator for target pricing, unit contribution, break-even, variable costs and founder profit-allocation planning; no price publication or payments.
+financial-commerce-reconciliation — CASHUP Financial & Commerce Reconciliation [business; beta]: Workspace read-only per la mappa ordini, pagamenti, rimborsi, ledger, funding partner e liquidazioni; evidenzia i collegamenti provider/bancari mancanti, senza transazioni live.
+
+**Interpretazione:** il registro ha 84 voci; solo le voci marcate active/beta hanno quello stato di catalogo. Non significa che siano tutte implementate o pronte al pubblico. La voce `deals-auctions` conferma che le aste fanno parte del perimetro e non devono essere dimenticate.
+
+## A2. Matrice economica completa delle 33 divisioni
+
+Fonte: `ecosystem/cost-funding-matrix.json`, data interna 2026-12-22. Controlli globali: spesa nuova autorizzata 0 EUR; spesa ricorrente autorizzata 0 EUR. I costi non quotati/non verificati non si presumono pari a zero.
+
+### division-01 — Core platform, accounts & identity
+- Perimetro: PWA/native/web, authentication, profiles, account lifecycle
+- Ricavi: none directly; enables all divisions
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: release/security/privacy and device QA
+
+### division-02 — Steps, movement & health integrations
+- Perimetro: step counter, HealthKit/Android sensors, engagement
+- Ricavi: partner-funded missions, sponsorship, ads where lawful
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: physical accuracy, anti-fraud, accessibility, funding
+
+### division-03 — Rewards, wallet & loyalty
+- Perimetro: points, rewards, cashback, redemptions, wallet
+- Ricavi: partner-funded cashback, funded offers, loyalty sponsorship
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: funds segregation, ledger, KYC/AML applicability, payout tests
+
+### division-04 — Games — main catalogue
+- Perimetro: original full games, all genres and audiences; open-ended ambition
+- Ricavi: ads, rewarded ads, subscriptions, cosmetics, sponsorship, licensing
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: each title playable, QA, IP, child safety, accessibility, unit economics
+
+### division-05 — Mini-games — separate catalogue
+- Perimetro: separate mini-game family, excluded from main game count
+- Ricavi: ads, rewarded ads, sponsored challenges
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: separate count and per-title QA
+
+### division-06 — Arcade, tournaments & Competition Network
+- Perimetro: solo/team/club/nation events, asynchronous/live formats
+- Ricavi: sponsors, ads, premium cosmetics; entry-fee model requires legal review
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: fairness, anti-cheat, rules, prize funding, dispute handling
+
+### division-07 — Market, Seller, Deals & Auctions
+- Perimetro: marketplace, seller tools, listings, offers, auctions
+- Ricavi: seller fees, promoted listings, transaction commissions, ads
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: seller verification, listing moderation, checkout, refunds, settlement
+
+### division-08 — Luxury & collectibles
+- Perimetro: luxury goods, verified listings, premium commerce
+- Ricavi: commissions, premium placement, seller services
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: authenticity claims, consumer rights, fraud, insurance scope
+
+### division-09 — Live, events & experiences
+- Perimetro: live streams, events, tickets, sponsor activations
+- Ricavi: sponsorship, ticket commissions, premium visibility
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: rights, moderation, safety, ticket refunds
+
+### division-10 — Social, Community & messaging
+- Perimetro: profiles, friends, teams, community, UGC
+- Ricavi: ads (age/consent compliant), premium features, sponsorship
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: privacy, reporting, moderation, child safety, abuse response
+
+### division-11 — Creator, Media & publishing
+- Perimetro: creator tools, media, documents, audio/video workflows
+- Ricavi: subscriptions, licensing, creator commerce, sponsorship
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: IP rights, consent, content safety, compute unit economics
+
+### division-12 — AI, Brain, Labs, Studio, Translate & Agents
+- Perimetro: AI tools, agents, translation, creation, workflows
+- Ricavi: subscriptions, B2B SaaS, licensing, usage-based services
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: data protection, model evaluation, human oversight, positive margin
+
+### division-13 — Motor, Auto & Motorsports
+- Perimetro: vehicle community, marketplace, games, motorsport
+- Ricavi: sponsorship, affiliate, listings, premium tools
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: trademarks, safety, vehicle data rights, insurance
+
+### division-14 — Fishing & Outdoor
+- Perimetro: fishing, outdoor, equipment, guides, competitions
+- Ricavi: affiliate, sponsored gear, listings, subscriptions
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: local rules, safety, protected species, advertising disclosures
+
+### division-15 — Kids & Family
+- Perimetro: child/family experiences and games
+- Ricavi: contextual sponsorship only where lawful; family subscriptions
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: age assurance, child privacy, parental controls, no behavioural ads
+
+### division-16 — Sports & Performance
+- Perimetro: sports, training, communities, competitions
+- Ricavi: sponsorship, affiliate, premium analytics
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: rights, health claims, fairness, safeguarding
+
+### division-17 — Simulation & education
+- Perimetro: simulators, learning, skill development
+- Ricavi: subscriptions, course/licensing, B2B
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: accuracy, accessibility, age appropriateness, IP
+
+### division-18 — Travel & Local services
+- Perimetro: travel discovery, local listings, booking referrals
+- Ricavi: affiliate commissions, sponsored local placements
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: travel seller/intermediary role, consumer law, availability accuracy
+
+### division-19 — Food & restaurants
+- Perimetro: food discovery, restaurant offers, delivery referrals
+- Ricavi: affiliate/referral, sponsored placements, merchant tools
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: allergen accuracy, food safety, delivery role, refunds
+
+### division-20 — Home, living & energy
+- Perimetro: home products, services, energy comparisons
+- Ricavi: qualified leads, affiliate, sponsored supplier listings
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: claims substantiation, lead consent, regulated advice boundaries
+
+### division-21 — Jobs & opportunities
+- Perimetro: job discovery, employer listings, career services
+- Ricavi: employer listings, sponsored jobs, B2B services
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: employment law, discrimination, scam controls, privacy
+
+### division-22 — Finance & payments
+- Perimetro: payment options, comparisons, financial utilities
+- Ricavi: referral only where permitted, B2B tools
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: regulated activity boundary, licensing, AML/KYC, no custody without approval
+
+### division-23 — Education & skills
+- Perimetro: courses, learning paths, assessments, tutors
+- Ricavi: course commissions, subscriptions, institutional licensing
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: content rights, qualifications claims, child safety
+
+### division-24 — Fragrance & daily-use products
+- Perimetro: perfumes, everyday essentials, product discovery
+- Ricavi: affiliate, seller commission, sponsored discovery
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: product safety, labelling, cosmetics compliance, claims
+
+### division-25 — Machines & Mobility World
+- Perimetro: 16 families: automotive, aviation, marine, rail, robotics, space and more
+- Ricavi: licensing, B2B simulation, sponsorship, premium tools
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: real-world safety, IP, export/sanctions where relevant
+
+### division-26 — Electronics & Technology
+- Perimetro: devices, electronics, components, software and tech catalogue
+- Ricavi: affiliate, marketplace commission, B2B licensing
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: product compliance, warranties, cybersecurity, IP
+
+### division-27 — Electric Motors & Powertrain
+- Perimetro: EV, motors, batteries, charging, powertrain
+- Ricavi: B2B tools, licensing, affiliate, sponsorship
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: battery safety, standards, technical claims, IP
+
+### division-28 — Advertising & publisher network
+- Perimetro: direct ads, publisher tools, campaign measurement, media kit
+- Ricavi: CPM/CPC/CPL/fixed sponsorship, publisher share
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: consent, disclosures, invalid traffic, child safety, proof of delivery
+
+### division-29 — Affiliate & partner commerce
+- Perimetro: affiliate programs, partner leads, offerwalls, referrals
+- Ricavi: commission on approved and paid referrals
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: terms, geo eligibility, attribution, reversal, payment evidence
+
+### division-30 — Internationalization & localization
+- Perimetro: languages, currencies, RTL, country-specific product adaptation
+- Ricavi: enables all revenue streams; localization services/licensing
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: country-by-country legal, tax, consumer and data requirements
+
+### division-31 — Trust, safety, legal & operations
+- Perimetro: moderation, privacy, security, fiscal admin, support, continuity
+- Ricavi: risk reduction; B2B trust/compliance services only if separately validated
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: mandatory before affected launch; no automated legal/tax conclusions
+
+### division-32 — Universal customization & creator workshop
+- Perimetro: customization, calibration, diagnostics, sandbox, version restore across divisions
+- Ricavi: premium tools, creator marketplace commission, licensing
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: safety, interoperability, IP, test evidence
+
+### division-33 — Maps, discovery & recommendations
+- Perimetro: nearby stores, maps, search, personalization and discovery
+- Ricavi: sponsored discovery, affiliate, merchant visibility
+- Costi iniziali: not-quoted-no-approved-spend; ricorrenti: not-audited-not-assumed-free
+- Gate di attivazione: location consent, ranking transparency, API cost caps
+
+## A3. CASHUP Machines & Mobility World — catalogo effettivo
+
+Fonte: `games/machines-mobility-catalog.json`. Stato dichiarato: `approved-product-direction-and-concept-backlog`; implementazione dichiarata: `catalogue-concepts-only-no-games-in-this-file-are-implemented`; divisioni: 16; concept: 326. Il file contiene un backlog di concept, non giochi implementati.
+
+Le 16 divisioni esatte:
+1. **Automotive & Motorsport** (`automotive-motorsport`)
+2. **Aircraft & Aviation** (`aviation-aircraft`)
+3. **Helicopter & Rescue** (`helicopter-rescue`)
+4. **Marine & Powerboat** (`marine-powerboat`)
+5. **Motorcycles & Two Wheels** (`motorcycles-two-wheels`)
+6. **Agriculture & Tractors** (`agriculture-tractors`)
+7. **Snow & Ice Machines** (`snow-ice-machines`)
+8. **Trucks & Heavy Transport** (`trucks-heavy-transport`)
+9. **Railways & Locomotives** (`railways-locomotives`)
+10. **Construction & Industrial Machines** (`construction-industrial`)
+11. **Karting & Micromobility** (`karting-micromobility`)
+12. **Offroad & Special Vehicles** (`offroad-special-vehicles`)
+13. **Emergency & Rescue Vehicles** (`emergency-rescue`)
+14. **Robotics & Autonomous Machines** (`robotics-autonomous`)
+15. **Space & Exploration Vehicles** (`space-exploration`)
+16. **Alternative Flight & Ballooning** (`alternative-flight`)
+
+### Conteggio e titoli dei concept
+Totale concept nel file: 326. Elenco completo riportato qui sotto:
+- Dal Rottame al Bolide
+- Garage dei Miracoli
+- Motore Leggendario
+- Telaio da Campione
+- Trapianto di Cavalli
+- Officina Sotto Pressione
+- City Car Evolution
+- Sleeper Legends
+- Street to Track
+- Turbo Factory
+- Classic Tuning Masters
+- Supercar Evolution
+- Rally Replica Garage
+- Lightweight Challenge
+- Electric Performance Lab
+- Hillclimb Legends
+- Montagna Italiana
+- Historic Hillclimb
+- Prototype Mountain
+- Formula in Salita
+- GT World Rivals
+- Touring Car Masters
+- Endurance Empire
+- Prototype Challenge
+- Formula Career
+- Track Day Unlimited
+- One Make Championship
+- Pit Stop Strategy
+- Circuit Architect
+- Rally Legends Garage
+- Gravel Masters
+- Snow Rally
+- Rallycross Arena
+- Desert Raid
+- Mud Warriors
+- Co-Driver Academy
+- Historic Rally Tour
+- Drift Kings CASHUP
+- Tandem Drift League
+- Gymkhana Masters
+- Slalom Racing
+- Parking Challenge
+- Precision Driver
+- Build Your Supercar
+- Prototype Designer
+- Race Team Manager
+- Motorsport Tycoon
+- Racing Auction House
+- Car Collection Empire
+- Engine Engineer
+- Aerodynamics Lab
+- The Forgotten Barn
+- One Car Ten Races
+- Budget vs Supercar
+- The Impossible Build
+- The Last Garage
+- Legends Reborn
+- Global Garage Exchange
+- CASHUP World Motorsport
+- Aircraft Resurrection
+- Hangar Legends
+- Vintage Flyers
+- Air Racing Championship
+- Sky Acrobatics
+- Airshow Empire
+- Aircraft Engineer
+- Flight Test Academy
+- Cargo Airlines
+- Bush Pilot Adventures
+- Mountain Air Rescue
+- Seaplane Challenge
+- Glider Masters
+- Jet Factory
+- Airport Tycoon
+- Air Fleet Manager
+- Aviation Museum
+- Crosswind Challenge
+- Sky Rally
+- The Last Hangar
+- Helicopter Legends
+- Rescue Pilot
+- Mountain Helicopter
+- Fire Helicopter Team
+- Offshore Helicopter
+- Helicopter Construction
+- Rotor Racing
+- Rescue Fleet Manager
+- Search & Rescue World
+- Vintage Rotor
+- Powerboat Racing
+- Offshore Legends
+- Hydroplane Masters
+- Classic Boat Resurrection
+- Wooden Boat Workshop
+- Yacht Designer
+- Sailing Championship
+- Ocean Explorer
+- Shipyard Empire
+- Cargo Ship Manager
+- Port Tycoon
+- Ferry Empire
+- Fishing Fleet
+- Deep Sea Challenge
+- Jet Ski World
+- Watercraft Tuning
+- Submarine Explorer
+- Ocean Rescue
+- Sailboat Restoration
+- Global Maritime Empire
+- Motorcycle Resurrection
+- Moto Career
+- Superbike Legends
+- Motocross World
+- Enduro Masters
+- Trial Challenge
+- Speedway Legends
+- Drag Bike Racing
+- Hillclimb Moto
+- Cafe Racer Garage
+- Custom Bike Empire
+- Adventure Motorcycle
+- Electric Moto Lab
+- Scooter Evolution
+- Motorcycle Mechanic
+- Vintage Motorcycle Museum
+- Sidecar Racing
+- Quad Racing
+- Supermoto Challenge
+- Two Wheels World
+- Tractor Resurrection
+- Tractor Legends
+- Tractor Pulling Championship
+- Farm Machine Garage
+- Harvest Masters
+- Combine Harvester Simulator
+- Vintage Farm Empire
+- Modern Farm Engineering
+- Tractor Custom Garage
+- Agricultural Transport
+- Forestry Machines
+- Farm Fleet Manager
+- Agricultural Innovation Lab
+- Mud Tractor Challenge
+- World Farming Tycoon
+- Snowmobile Racing
+- Snowmobile Resurrection
+- Ice Rally Legends
+- Ice Speedway
+- Snowcat Simulator
+- Ski Resort Empire
+- Snow Grooming Masters
+- Bobsleigh Engineering
+- Skeleton Challenge
+- Alpine Racing Manager
+- Snow Rescue
+- Ice Boat Racing
+- Winter Truck Challenge
+- Frozen Mountain Explorer
+- Winter Machines World
+- Truck Resurrection
+- Truck Racing Championship
+- Heavy Haul Masters
+- Monster Truck Arena
+- Bus Restoration
+- Coach Empire
+- Logistics World
+- Road Train Simulator
+- Offroad Truck Challenge
+- Electric Truck Lab
+- Fire Truck Heroes
+- Rescue Vehicle Garage
+- Steam Locomotive Resurrection
+- Railway Empire Builder
+- Train Driver Legends
+- High Speed Challenge
+- Freight Train Manager
+- Railway Workshop
+- Vintage Rail Museum
+- Railway Engineering
+- Mountain Railway
+- Metro City Manager
+- Excavator Masters
+- Bulldozer Challenge
+- Crane Operator
+- Mining Empire
+- Giant Machines
+- Construction Fleet
+- Demolition Masters
+- Road Builder
+- Bridge Engineering
+- Industrial Restoration
+- Factory Machine Designer
+- Heavy Equipment Auction
+- Go Kart Legends
+- Mini Moto Circuit
+- Pocket Bike Challenge
+- BMX Freestyle
+- Mountain Bike World
+- Downhill Masters
+- Cross Country Cycling
+- E Bike Engineering
+- Scooter Sport Lab
+- Urban Mobility Manager
+- Buggy Racing World
+- UTV Challenge
+- Rock Crawling Masters
+- Dune Buggy Expedition
+- Amphibious Machines
+- Expedition Vehicle Garage
+- Overland World
+- Extreme Vehicle Challenge
+- Historic Utility Vehicles
+- Special Vehicle Designer
+- Rescue Fleet Tycoon
+- Fire Engine Legends
+- Ambulance Garage
+- Airport Ground Crew
+- Mountain Rescue Machines
+- Coastguard Fleet
+- Disaster Response Logistics
+- Emergency Vehicle Restoration
+- Urban Fire Response
+- Rescue Operations Manager
+- Drone Racing World
+- Robot Arena Engineering
+- Autonomous Mobility Lab
+- Robot Farm
+- Industrial Robot Designer
+- Rescue Drone Mission
+- Warehouse Automation Tycoon
+- Underwater Robotics Lab
+- RoboRally Constructors
+- Future Mobility Challenge
+- Lunar Rover Garage
+- Mars Expedition Fleet
+- Spacecraft Hangar
+- Planetary Rover Challenge
+- Orbital Cargo Manager
+- Space Station Engineer
+- Asteroid Survey Mission
+- Interplanetary Transport Tycoon
+- Deep Space Explorer
+- Machines of the Future
+- Balloon Festival Tycoon
+- Airship Legends
+- Dirigible Restoration
+- Paraglider Challenge
+- Hang Glider World
+- Aerostat Engineering
+- Precision Balloon Rally
+- Vintage Airship Museum
+- Sky Expedition Manager
+- Experimental Flight Lab
+- Rally: Alpine Tarmac Championship
+- Rally: Gravel Stages World Tour
+- Rally: Snow and Ice Masters
+- Rally Raid: Desert Endurance Expedition
+- Rally Raid: Cross-Continent Marathon
+- Rallycross: Mixed-Surface Arena
+- Hillclimb: Mountain Pass Legends
+- Historic Rally Revival
+- Rally Co-Driver and Pace-Note Academy
+- Rally Team Principal and Service Park
+- Drag Racing: Eighth-Mile Showdown
+- Drag Racing: Quarter-Mile Championship
+- Drag Racing: Half-Mile Velocity Trials
+- Drag Racing: One-Mile Supersprint
+- Drag Racing: Multi-Distance Grand Slam
+- American Stock Car Oval Series
+- Short Track Saturday Night
+- Dirt Track Sprint Car World
+- Midget and Modified Dirt Nationals
+- American Road Course Endurance
+- Time Attack and Track Day League
+- Figure-Eight and Stadium Racing
+- Demolition Derby: Fictional Arena League
+- Ice Oval and Snowcross Racing
+- Desert Trophy Truck Challenge
+- Rock Crawling and Technical 4x4 Trials
+- Mud Bog and Tractor Pull Arena
+- American Flat Track Championship
+- Supercross Stadium Tour
+- Enduro and Hard Enduro Expedition
+- Hillclimb Motorcycle Masters
+- Monster Truck Freestyle and Racing League
+- Big Rig Truck Pull Championship
+- Truck Circuit and Endurance Cup
+- Offshore Powerboat Endurance World
+- Hydroplane and Unlimited Boat Racing
+- Sailing Regatta and Ocean Passage Cup
+- Air Race and Precision Navigation Series
+- Glider Cross-Country and Precision Trials
+- Tractor Pull and Agricultural Trials
+- Snowmobile Cross-Country and Oval Series
+- Kart Sprint, Endurance and Relay Cup
+- UTV and Side-by-Side Desert Rally
+- Heavy Equipment Precision Operator Trials
+- Rail Heritage Timekeeping and Precision Challenge
+- Autonomous Robotics Racing Grand Prix
+- Planetary Rover Endurance and Navigation Trials
+- Drone Racing and Precision Flight League
+- Rescue Fleet Teamwork and Timed Response Trials
+- CASHUP NASCAR: Stock Car World Career
+- NASCAR-Style Cup Stock Car Championship
+- NASCAR-Style Xfinity Development Series
+- NASCAR-Style Truck Racing Series
+- NASCAR Short Track and Regional Tour
+- NASCAR Superspeedway Drafting Masters
+- NASCAR Road Course Challenge
+- NASCAR Dirt Track Exhibition Series
+- Stock Car Qualifying and Pole Position
+- Stock Car Pit Crew Strategy Simulator
+- Stock Car Team Owner and Race Operations
+- Stock Car Multi-Race Season Manager
+- Stock Car Legends: Historic Era Career
+- CASHUP ELECTRIC: EV Racing World
+- Electric Performance Garage and Battery Engineering
+- Electric Formula and Prototype Endurance
+- EV Hillclimb and Time Attack League
+- Electric Rally and Rallycross Championship
+- EV Conversion, Restoration and Tuning Lab
+- CASHUP DAKAR: Cross-Country Rally Raid
+- Dakar-Style Navigation and Marathon Rally
+- Desert Bivouac, Service Crew and Logistics
+- Rally Raid Motorbike and Quad Expedition
+- Rally Raid Truck and UTV Challenge
+
+### Espansioni motorsport e programmi nominati
+{
+  "version": 1,
+  "addedConcepts": 73,
+  "focus": [
+    "rally",
+    "american-motorsport",
+    "drag-racing-multi-distance",
+    "cross-division-competition",
+    "NASCAR",
+    "CASHUP-ELECTRIC",
+    "CASHUP-DAKAR",
+    "cross-sector-electric-motors",
+    "electric-rail-and-marine",
+    "electric-aviation-and-drones",
+    "industrial-electric-drives",
+    "electric-agriculture-and-construction"
+  ],
+  "status": "concept-backlog-only"
+}
+{
+  "CASHUP NASCAR": {
+    "scope": "Stock-car oval, superspeedway, short-track, road-course, truck and development-series game family.",
+    "status": "concept-backlog-only",
+    "officialBranding": "Official NASCAR name, series names, logos, teams, drivers, cars, liveries and tracks require formal rights clearance; otherwise use fictional equivalents."
+  },
+  "CASHUP ELECTRIC": {
+    "scope": "A permanent cross-sector electric propulsion and motor-systems family: passenger/commercial EVs, racing, motorcycles, micromobility, off-road, marine, rail traction, aircraft, rotorcraft, drones, agricultural/construction/mining machines, emergency fleets, industrial drives, robotics, warehousing, building systems, underwater and space vehicles; includes batteries, inverters, controls, charging, conversion, restoration, fleet operations and circularity.",
+    "status": "concept-backlog-only",
+    "crossSectorCatalogue": "games/electric-motors-mobility-catalog.json"
+  },
+  "CASHUP DAKAR": {
+    "scope": "Cross-country rally raid for cars, bikes, quads, trucks and UTVs; navigation, bivouacs, endurance, service teams and logistics.",
+    "status": "concept-backlog-only"
+  }
+}
+### Personalizzazione universale
+{
+  "policyRef": "games/universal-customization-calibration-policy.json",
+  "principle": "Every concept supports user-directed customization, calibration, preview and relevant testing within compatibility, safety and fair-play constraints."
+}
+
+**Cronologia:** una ricostruzione conversazionale precedente riportava 253 concept, poi 302; il file oggi presente nel ramo dichiara 326. La fonte prevalente per l'inventario attuale è il JSON di repository, ma i conteggi storici restano registrati e la cronologia dei commit va usata per datare le variazioni. Non presentare 326 concept come 326 giochi finiti.
+
+## A4. Controlli economici da applicare a ogni divisione
+- Ricavi sono modelli possibili, non incassi.
+- Costi iniziali e ricorrenti non quotati restano sconosciuti, non zero.
+- Ogni divisione deve specificare costi variabili, commissioni, imposte, rimborsi, frodi, assistenza e margine netto.
+- Nessun budget spesa o ricorrente è autorizzato nel file di matrice.
+- Ogni attivazione deve superare i gate specifici della divisione.
