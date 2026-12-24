@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs');
+const p='games/mini-games/reflex-arena.html';
+const s=fs.readFileSync(p,'utf8');
+const checks=[
+['documento HTML italiano',/<html lang="it">/.test(s)],
+['dieci round',/round>=10/.test(s)&&/round+'\/10'/.test(s)],
+['bersaglio interattivo',/target\.addEventListener\('click',hit\)/.test(s)],
+['penalità per anticipo',/Troppo presto/.test(s)],
+['record locale',/cashup-reflex-arena-best-v1/.test(s)],
+['supporto tastiera',/document\.addEventListener\('keydown'/.test(s)],
+['layout mobile',/width=device-width,initial-scale=1/.test(s)],
+['stato accessibile',/aria-live="polite"/.test(s)]
+];
+for(const [name,ok] of checks){if(!ok)throw new Error('FAIL: '+name);console.log('PASS '+name);}
+console.log('PASS '+checks.length+' controlli statici');
