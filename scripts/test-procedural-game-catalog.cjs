@@ -6,7 +6,7 @@ assert.ok(FAMILIES.length >= 100);
 const first = gameAt(0);
 assert.equal(first.id, "CUP-00000001");
 assert.deepEqual(first, gameAt(0), "catalogue generation must be deterministic");
-assert.equal(gameAt(24_999_999).id, "CUP-10000000");
+assert.equal(gameAt(24_999_999).id, "CUP-25000000");
 const page = getGamePage({ offset: 100, limit: 25 });
 assert.equal(page.total, 25_000_000);
 assert.equal(page.items.length, 25);
