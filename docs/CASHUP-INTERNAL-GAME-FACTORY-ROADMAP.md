@@ -3,10 +3,10 @@
 ## Decisione vincolante
 CASHUP progetta, programma, realizza, testa e mantiene internamente i propri giochi. Non acquistare produzione di giochi da studi, freelance o creator. Nessun costo, abbonamento, asset pack, servizio cloud o contratto ricorrente viene attivato senza approvazione esplicita del fondatore.
 
-L'obiettivo resta 2.000.000 di schede/progetti distinti nel catalogo e 1.000 giochi completi e collaudati al lancio. Sono traguardi di progetto, non risultati già raggiunti.
+Decisione aggiornata e vincolante al 24 dicembre 2026: catalogo principale di almeno 25.000.000 di giochi CASHUP distinti e completi, senza limite massimo; gate di lancio di almeno 20.000.000 di giochi principali completi, funzionanti, testati e approvati; 6.500.000 mini-giochi completi e collaudati al lancio in una sezione separata, esclusi dal conteggio principale. Questi sono obiettivi approvati, non risultati raggiunti. La precedente cifra di 2.000.000 di schede e 1.000 giochi al lancio è superata e resta soltanto nella cronologia. Fonte normativa: `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md` e `games/catalog-policy.json`.
 
 ## Regole per non confondere quantità e qualità
-- Un gioco conta nel traguardo dei 1.000 solo quando è installabile/eseguibile, giocabile dall'inizio alla fine, salvabile dove previsto, testato e approvato.
+- Un gioco conta nei target di lancio solo quando è installabile/eseguibile, giocabile dall'inizio alla fine, salvabile dove previsto, testato e approvato. Concept, prototipi, scaffold e varianti procedurali non contano.
 - Una variazione di colore, titolo, velocità o parametro non è un gioco distinto.
 - I giochi devono avere meccaniche, obiettivi, livelli, contenuti o modalità sostanzialmente differenti.
 - Ogni gioco deve superare controlli funzionali, accessibilità dichiarata, prestazioni, sicurezza, privacy, compatibilità e diritti sui contenuti.
