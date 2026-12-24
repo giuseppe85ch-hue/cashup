@@ -245,6 +245,8 @@ jobs:
         run: npm run test:ad-webhook
       - name: Test authenticated account deletion security contract
         run: npm run test:account-deletion
+      - name: Test local game progress isolation between accounts
+        run: npm run test:cloud-progress-isolation
       - name: Test native step-counter diagnostics and anti-double-counting
         run: npm run test:native-steps
       - name: Validate ecosystem implementation contracts and workspaces
