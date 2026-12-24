@@ -667,3 +667,7 @@ Tree corrente: 647 entries, 607 file, 40 directory. I 605 file riportati nello s
 
 ## Snapshot corrente 24/12/2026
 Tree ricorsivo non troncato: 653 entries, 613 file, 40 directory. Il conteggio 605 nel presente inventario era una fotografia precedente; la lista aggiornata e il delta di 9 documenti sono in `CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md`.
+
+
+## Snapshot corrente 24/12/2026 — aggiornamento successivo
+Il tree ricorsivo corrente è 654 entries, 614 file e 40 directory, non troncato. Il precedente conteggio 605 era una fotografia storica; il delta completo dei documenti aggiunti è registrato in `CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md`.
