@@ -59,3 +59,11 @@
 
 ## 9. Stato di completamento dell'audit asset
 Aperti e analizzati in questa tranche: piano lancio globale ZIP, mobile v1 ZIP, mobile Supabase v2 ZIP, backend starter ZIP, prototipo V2 ZIP, web prototype ZIP, Android wrapper ZIP, pacchetto avvio ZIP e XLSX economico. Restano da confrontare integralmente le copie/varianti duplicate, gli APK debug, i prototipi HTML singoli, le immagini brand e gli altri file Library con i file del repository. Non dichiarare l'intero archivio storico riconciliato.
+
+
+## 10. Stato Supabase storico e riconciliazione con audit live successivo
+- La scheda tecnica Library del 19/11/2026 registrava Supabase Free, 550 profili agenti pianificati, nessuna Edge Function installata e nessun fattore MFA TOTP verificato in quel momento; segnalava inoltre assenza di backup automatici sul piano Free e impossibilità di produrre un dump completo dal solo telefono.
+- L'audit live del 24/12/2026 è più recente: 20 tabelle applicative, RLS su tutte, 16 anche FORCE RLS, quattro senza FORCE RLS; 16 migrazioni nella history, con divergenza sulle migrazioni BRAIN iniziali; quattro Edge Functions live (BRAIN status, AI review, free planner, ad reward verify). Il webhook ad reward usa HMAC ma secret/provider non verificati e nessun evento live osservato. Non è corretto dire che nessuna Edge Function esista oggi: la nota 19/11 è uno snapshot storico superato.
+- Le funzioni SQL `cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission` e `cashup_record_app_visit` esistono; i warning SECURITY DEFINER vanno coperti da test. Il webhook pubblicitario non prova che il provider o le campagne siano attivi.
+- MFA: la scheda 19/11 non vedeva TOTP; l'audit 24/12 elenca una migrazione MFA AAL2 ma non certifica l'effettivo fattore TOTP registrato sull'account. Stato account MFA da verificare live; non inferire.
+- Backup: la scheda 19/11 dichiara che il piano Free non aveva backup automatici e che non era stato prodotto dump completo. Non esiste in questa tranche prova di un backup/restore verificato successivo.
