@@ -91,4 +91,4 @@ Questo elenco è un backlog di sviluppo, non una dichiarazione che i 20 giochi s
 Prima di scrivere nuovi giochi, eseguire un audit del codice attuale e della pipeline. Il primo intervento deve essere piccolo e verificabile: rendere solido un gioco già presente, aggiungere test automatici e documentare il modello riutilizzabile. Non dichiarare completato un gioco finché la build e i test non lo dimostrano.
 
 ## Stato
-Piano operativo interno. Non dimostra che la fabbrica, i 20 giochi o i 1.000 giochi siano già stati realizzati. Ogni avanzamento va registrato con commit, test e stato effettivo.
+Piano operativo interno. Le quantità dei lotti descritti nelle fasi sono backlog e non risultati realizzati. I target quantitativi vigenti sono esclusivamente quelli riportati nella sezione Decisione vincolante e in `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`. Ogni avanzamento va registrato con commit, test e stato effettivo.
