@@ -183,3 +183,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Persistenza:** index, deep audit, rettifica giochi, addendum ai requisiti storici e changelog append-only sono stati verificati nel branch.
 - **Nota concorrenza:** il branch ha ricevuto aggiornamenti concorrenti durante la sessione; i conteggi ahead e gli head SHA sono fotografie temporali e vanno riletti prima di ogni modifica o release.
 - **Limite:** il lavoro documentale e di audit è ancora in corso; nessuna affermazione di completamento assoluto dell'ecosistema o del software.
+
+
+## 2026-12-24 — CASHUP-20261224-012
+- **Origine:** lettura diretta dei sorgenti Kotlin/React Native/HTML e test statici contapassi.
+- **Risultato:** solo TYPE_STEP_COUNTER alimenta il totale; detector e accelerometro sono diagnostici; filtro delta non elimina falsi passi; il dato web resta locale e non premiato.
+- **Rischio confermato:** 20 passi reali → 38 conteggi (+90%) sul Poco M7 resta un fallimento fisico non risolto.
+- **Azione:** mantenere premi disattivati; completare test fisici e validazione server-side prima di usare i dati per punti o denaro.
+- **File:** `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md`.
