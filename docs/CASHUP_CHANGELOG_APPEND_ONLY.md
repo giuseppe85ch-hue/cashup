@@ -173,3 +173,13 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Governance:** 20 PR aperte; 10 issue aperte restituite dalla ricerca GitHub corrente. Conteggi aggiornati rispetto agli snapshot storici, non congelati come valori permanenti.
 - **CI associata al commit esaminato:** expo-check SUCCESS; product-workspaces SUCCESS; dependency audit SUCCESS; Android release CANCELLED; cross-platform CANCELLED. Il nome step di product-workspaces nella run conserva un'etichetta quantitativa storica, mentre il file workflow attuale è corretto; serve esecuzione nuova sul commit corrente per certificare la correzione.
 - **Stato:** branch non sincronizzato automaticamente, main invariato, nessun deploy o modifica live.
+
+
+## 2026-12-24 — CASHUP-20261224-017 — intestazione ripristinata
+Il blocco immediatamente precedente, aggiunto senza la propria intestazione durante una scrittura concorrente, documenta lo snapshot GitHub: 2.175 commit ahead / 2 behind, PR #32 open/draft/non-merged, 20 PR aperte e 10 issue aperte nella ricerca corrente; CI parziale (expo-check, product-workspaces e dependency audit SUCCESS; Android release e cross-platform CANCELLED). Il workflow product-workspaces nel branch è aggiornato, ma la run mostra ancora l'etichetta storica e va rieseguita sul commit corrente. Questo blocco è una registrazione di verifica, non certificazione di release.
+
+## 2026-12-24 — CASHUP-20261224-018 — snapshot di continuità
+- **Compare aggiornato:** branch integrazione 2.181 commit ahead e 2 commit behind rispetto a main; PR #32 open/draft/non-merged alla verifica.
+- **Persistenza:** index, deep audit, rettifica giochi, addendum ai requisiti storici e changelog append-only sono stati verificati nel branch.
+- **Nota concorrenza:** il branch ha ricevuto aggiornamenti concorrenti durante la sessione; i conteggi ahead e gli head SHA sono fotografie temporali e vanno riletti prima di ogni modifica o release.
+- **Limite:** il lavoro documentale e di audit è ancora in corso; nessuna affermazione di completamento assoluto dell'ecosistema o del software.
