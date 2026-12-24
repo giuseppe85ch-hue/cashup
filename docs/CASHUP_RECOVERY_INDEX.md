@@ -62,3 +62,5 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 
 ## Recupero accelerato — 24/12/2026
 - `CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`: inventario ricorsivo Git, stato rami/PR/issue, fonti master lette, discrepanze e ordine di completamento accelerato.
+
+- `CASHUP_REPOSITORY_INVENTORY_2026-12-24.md`: inventario ricorsivo dei percorsi/blob SHA/byte per 605 file del branch allo snapshot, con conteggi per estensione e cartella.
