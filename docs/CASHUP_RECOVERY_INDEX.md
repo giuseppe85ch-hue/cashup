@@ -48,3 +48,5 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 - Cataloghi opportunità: l'audit portfolio registra 7.230 record-occurrence aritmetiche su più registri; non sono 7.230 opportunità uniche convalidate.
 
 - `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md`: read-only live Supabase verification addendum 19:28 UTC.
+
+- `CASHUP_LIBRARY_INVENTORY_2026-12-24.md`: inventario paginato di tutti i 102 file Library, hash dei duplicati ZIP/HTML/TXT/APK e classificazione dei prototipi storici.
