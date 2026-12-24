@@ -129,3 +129,16 @@ The deep dossier was extended with Appendix D, covering seven source documents o
 - Dossier size after append: 82,422 characters.
 - Appendix D distinguishes idea/concept counts from implemented products, deduplicates unlike catalogue units, records dated partner email terms/status, and preserves legal, technical, reward-liability and founder-approval gates.
 - This remains a branch documentation update only: no merge to main, deployment, paid account, partner integration, contract, campaign, customer payment or live database change.
+
+
+## Update 24 December 2026 — Portfolio integrity and historical PR reconciliation
+
+The deep dossier now includes Appendix E, based on the opportunity-to-module crosswalk, the 24 December opportunity portfolio audit and the historical PR reconciliation.
+
+- Latest dossier commit: `b8875775aefd601953476af4c40accfb7ef2b5f8`
+- Dossier content blob SHA: `47d64704a620f00783115e28e08e2a5b106b590c`
+- Verified dossier size: 89,458 characters.
+- Appendix E preserves the 5,000-record shard verification, 1,230 complementary records / 1,229 normalized titles, the 84-module registry state labels, and missing historical PR paths without treating any as production-ready.
+- The dossier also explicitly rejects describing 7,230 document-level catalogue entries as 7,230 unique implemented products.
+
+Branch documentation only; PR #32 remains unmerged per the latest source audit. No merge, deploy, paid integration, spend, contract or live database change was performed.
