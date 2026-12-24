@@ -10,7 +10,21 @@
   const $ = id => game.querySelector("#" + id);
   const boardEl = $("merge-board");
   let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null, undoState = null;
-  const bestKey = "cashup_game_best_merge-2048", playsKey = "cashup_game_plays_merge-2048";
+  const bestKey = "cashup_game_best_merge-2048", playsKey = "cashup_game_plays_merge-2048", stateKey = "cashup_game_state_merge-2048";
+  function saveState() {
+    try { localStorage.setItem(stateKey, JSON.stringify({board,score,ended,recorded})); } catch (_) { /* storage may be unavailable */ }
+  }
+  function restoreState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(stateKey) || "null");
+      if (!saved || !Array.isArray(saved.board) || saved.board.length !== 16 ||
+          !saved.board.every(v => Number.isInteger(v) && (v === 0 || (v >= 2 && (v & (v - 1)) === 0))) ||
+          !Number.isSafeInteger(saved.score) || saved.score < 0 ||
+          typeof saved.ended !== "boolean" || typeof saved.recorded !== "boolean") return false;
+      board = saved.board.slice(); score = saved.score; ended = saved.ended; recorded = saved.recorded;
+      return true;
+    } catch (_) { return false; }
+  }
   const best = () => Number(localStorage.getItem(bestKey) || 0);
   function spawn() {
     const empty = board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
@@ -43,6 +57,7 @@
     $("merge-best").textContent=String(Math.max(best(),score));
     game.querySelectorAll("[data-move]").forEach(b=>b.disabled=ended);
     $("merge-undo").disabled = ended || !undoState;
+    saveState();
   }
   function finish(message) { ended=true; $("merge-status").textContent=message+" Punteggio: "+score+"."; record(); render(); }
   function move(direction) {
@@ -80,5 +95,10 @@
     render(); boardEl.focus({preventScroll:true});
   });
   $("merge-new").addEventListener("click",start);
-  start();
+  if (restoreState()) {
+    $("merge-status").textContent = ended ? "Partita conclusa. Avvia una nuova partita per ricominciare." : "Partita ripristinata: continua da dove eri rimasto.";
+    render();
+  } else {
+    start();
+  }
 })();
