@@ -1,0 +1,59 @@
+# CASHUP — checkpoint di recupero esteso, inventario fonti e sincronizzazione rami
+**Data:** 24 dicembre 2026  
+**Branch:** `integration/cashup-main-sync-2026-12-24`  
+**Head verificato:** `8efd6155d5faa2ff47fbb5fe486d40ebdf378c63`  
+**PR principale:** #32, open, draft, non merged; head identico al branch.
+
+## 1. Nuova istruzione del fondatore
+Il fondatore richiede di accelerare sensibilmente il recupero e il completamento dell'intero ecosistema; aggiornare ogni area e salvare nel progetto ogni passaggio, nuova idea, decisione e modifica, senza perdere la cronologia. Questa richiesta rinnova la regola di change capture permanente e la priorità di completamento accelerato già registrate. La richiesta non autorizza spese, provider, contratti, contatti commerciali, merge, deploy produzione o modifiche Supabase live.
+
+## 2. Inventario GitHub verificato sul commit
+L'albero ricorsivo GitHub del commit `8efd6155d5faa2ff47fbb5fe486d40ebdf378c63` restituisce **642 oggetti, non troncati**. Conteggi per area: docs 192, ecosystem 136, scripts 127, games 61, supabase 42, oltre a root, security, plugins, autocare, localpost, reputai, agents, governance e asset. Estensioni: 196 Markdown, 131 JSON, 120 CJS, 71 HTML, 28 SQL, 21 JS, 13 TS, 9 MJS, 5 YAML, 3 Kotlin e altri file.
+Il branch `main` al commit `6da2bb95e02e9672db23509475d2f611666fe3d2` contiene 78 oggetti. Compare API: branch integrazione 2.137 commit ahead e 2 commit behind main; il confronto segnala 300 file nel diff sintetico. **Non effettuare sincronizzazione automatica**: i due commit mancanti da main devono essere ispezionati e riconciliati prima di aggiornare il branch. PR #32 punta allo stesso head del branch e resta draft.
+
+## 3. PR e issue: inventario dello stato
+La scansione GitHub ha trovato 20 PR aperte e 26 issue aperte al momento della lettura.
+PR aperte includono #32 integrazione principale, #29 archivio master, #28 commerce/ecosistema, #27 catalogo giochi, #26 e #19 CI/dipendenze, #25 diagnostica pedometro, #18 sicurezza dipendenze, #16 audit progetto/sicurezza, #15 wallet/game progress, #13 diagnosi Steps, #12 release gates, #11 diagnosi Health Connect, #10 lancio internazionale, #8 privacy inventory, #7/#6 iOS simulator, #5 wallet history, #3 Steps nativo e #1 BRAIN.
+Issue aperte includono #40 LocalPost AI, #39/#38 AutoCare AI, #37 ReputaAI, #36 completamento ecosistema, #35 software/licensing, #34 Arcadify, #33 riconciliazione catalogo giochi, #32 integrazione, #31 pedometro Xiaomi, #30 release gates, #29 archivio, #28 commerce, #27 catalogo, #26 CI, #25 hardware pedometer, #19/#18 dipendenze, #16 audit, #15 wallet/progress, #13 Steps diagnostics, #12 release gates, #11 Health Connect, #10 international playbook, #8 privacy, #7/#6 iOS, #5 wallet, #3 native Steps, #1 BRAIN. I conteggi sono snapshot e vanno rinnovati prima di ogni chiusura.
+Il repository contiene numerosi rami funzionali indipendenti (native Steps, wallet/game progress, iOS simulator, dependency security, diagnostics, docs e feature games). La loro esistenza non prova che siano già integrati in PR #32 o in main.
+
+## 4. Documenti principali effettivamente aperti e letti in questa tranche
+- `CASHUP_RECOVERY_INDEX.md` — punto d'ingresso, registri canonici, protocolli di continuità, indici di fonti.
+- `CASHUP_MASTER_RECOVERY_INCEPTION_TO_2026-12-24.md` — cronologia dall'inizio, divisioni, modello economico, proprietà, baseline tecnica, conflitti e fonti primarie; dichiara che non è trascrizione parola per parola delle chat.
+- `CASHUP_MASTER_ARCHIVE_RECOVERY_2026-12-24.md` — archivio cumulativo e appendici A–U, inclusi asset storici, app, backend, cataloghi, CI, Supabase e 84 moduli.
+- `CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md` — 1.184 righe e circa 85 KB, specifica master con 25 verticali principali, divisioni, funzioni, business model, cataloghi e appendici.
+- `CASHUP_DEEP_ECOSYSTEM_DOSSIER_2026-12-24.md` — 1.832 righe e circa 254 KB, dossier approfondito, matrice 33 divisioni, 84 moduli, cataloghi, roadmap, IP, ricavi, CI e limiti.
+- `CASHUP_CUMULATIVE_ECOSYSTEM_AUDIT_2026-12-24.md` — audit cumulativo, 5.000 opportunità, moduli/divisioni, CI, gap e limiti.
+- `CASHUP_FULL_ECOSYSTEM_COMPLETION_PROGRAM_2026-12-24.md` — programma in 15 filoni, criteri di completamento e gate.
+- `CASHUP_HISTORICAL_PR_RECONCILIATION_2026-12-24.md` — riconciliazione PR storiche, sovrapposizioni e gap specifici.
+- `CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md` — approvazioni esplicite e confini delle autorizzazioni.
+- `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md` — audit read-only dello stato live e dei blocchi.
+- `CASHUP_GAMES_DECISIONS_2026-12-24.md` — registro decisioni giochi.
+- `CASHUP_LIBRARY_INVENTORY_2026-12-24.md` — inventario dei 102 file della Library e limiti di analisi.
+Un tentativo di lettura del file `CASHUP_GAMES_DECISIONS_2026-12-24.md` ha restituito 404 sul branch letto: il riferimento deve essere verificato/corretto nell'indice, non presunto presente.
+
+## 5. Correzioni e conflitti da mantenere visibili
+### 5.1 Giochi
+La provenienza primaria registrata nel master recovery: catalogo principale **oltre 25 milioni** (non esiste una soglia di lancio numerica primaria recuperata); **20.000 mini-giochi** separati dal catalogo principale. 20 milioni al lancio e 6,5 milioni mini erano ricostruzioni precedenti dell'assistente, non decisioni primarie dell'utente, e sono ritirati dalla policy attiva. Non contare varianti procedurali, livelli, mappe, skin o seed come giochi completi. Il codice/policy/validator e issue #33 richiedono comunque allineamento e chiusura.
+### 5.2 Moduli e divisioni
+Master e crosswalk riportano 33 divisioni economiche e 84 moduli; un audit del branch segnala 84 ID coerenti tra registry/spec/API, ma readiness diverse: registry 1 active/10 beta/73 planned; specs 1 active/2 beta/81 planned. 420 workspace definitions non equivalgono a 420 prodotti operativi; API domain models sono contratti, non API distribuite. Otto desk hanno discrepanze di stato beta/planned e percorsi HTML da verificare.
+### 5.3 Cataloghi opportunità
+I totali 7.230 sono record-occurrence da registri eterogenei, non opportunità uniche verificate. Deduplicazione semantica e validazione della domanda/mercato non concluse.
+### 5.4 Supabase e sicurezza
+Audit live registrato nel master: progetto ACTIVE_HEALTHY, 16 migrations, 4 Edge Functions attive, 20 tabelle applicative RLS (16 FORCE RLS, 4 senza FORCE), 550 agenti planned e zero attivi/testing/tasks/approvals, 0 ledger e 0 commissioni. Account deletion assente; RPC game progress assente; sei FK BRAIN ON DELETE NO ACTION; warning Auth/SECURITY DEFINER. Nessuna modifica live eseguita.
+### 5.5 App e release
+CI sul nuovo head è appena ripartita/ancora in corso: android-release cancelled, expo-check cancelled, audit/product-workspaces/Cloudflare Pages in progress. Non ereditare i successi di commit precedenti. Nessuna certificazione di release Android fisica, iOS/TestFlight o produzione è dimostrata da questo snapshot.
+
+## 6. Accelerazione — ordine di esecuzione obbligatorio
+1. Ispezionare i due commit mancanti da main e aggiornare la riconciliazione PR/branch senza merge.
+2. Generare matrice dei 84 moduli × 33 divisioni: requisiti, file reali, dipendenze, test, maturità, rischio, costo, stato live e prova.
+3. Leggere tutti i 192 documenti docs e confrontare indice/master/dossier/registri; identificare duplicati, contraddizioni e fonti non indicizzate.
+4. Ispezionare tutti i 136 JSON/registri ecosystem e i 61 file games; generare conteggi riproducibili e test.
+5. Ispezionare i 127 script, 28 SQL, 42 file supabase e 4 funzioni live; mappare ogni migration/function al deployment reale.
+6. Riconciliare le 20 PR aperte, le 26 issue aperte e tutti i rami; nessun cherry-pick o merge cieco.
+7. Eseguire CI completa sullo stesso head stabile; poi QA manuale/dispositivo e release gates.
+8. Consolidare cataloghi opportunità/prodotti con deduplica semantica e validazione commerciale; non dichiarare ricavi o partner acquisiti.
+9. Per ogni tranche, aggiornare changelog append-only, indice, master recovery e issue pertinenti con commit e prove.
+
+## 7. Criterio di completamento
+Il recupero documentale è completo solo quando tutte le fonti effettivamente accessibili sono inventariate e lette o esplicitamente classificate come non leggibili, ogni requisito è mappato, ogni decisione ha provenienza e stato, ogni conflitto è risolto o esplicitamente marcato, e ogni file/ramo/PR/issue rilevante è riconciliato. Il completamento del software, QA e readiness di lancio è un criterio separato. Non dichiarare conclusione assoluta sulla base di questo checkpoint.
