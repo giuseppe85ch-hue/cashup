@@ -267,3 +267,14 @@ A material financial defect was found in the original `CASHUP_piano_economico.xl
 - Verified dossier size after append: 188,406 characters.
 
 The Appendix M Library tranche is a material source recovery step; it does not certify every visual asset, every APK, every later ZIP/workbook or every conversation transcript as individually reviewed. No source was deleted, no SQL was run, no live database was modified, and no APK was offered as a final release.
+
+
+## Update 24 December 2026 — Full visual Library and 19 Nov baseline audit (Appendix N)
+
+Appendix N adds a visual review of all 68 Library image objects (36 JPG, 32 PNG), SHA-256 deduplication (five exact duplicate pairs; 63 byte-distinct images), and a distinction between brand/design proposals and implementation evidence. It also reviews the fourth 17 Nov HTML revision, original Expo package metadata, duplicate Android instruction files and the 19 Nov technical baseline.
+The 19 Nov snapshot confirms historical RLS/FORCE RLS checks, 550 planned BRAIN role/spec rows with autonomy off, emergency stop on, spend ceiling €0 and human approval requirements. It also documents that MFA TOTP was not yet registered then, automatic Free-plan backups were unavailable, and no full database dump existed. Those are historical facts, not present-state claims.
+- Dossier commit: `251a5a59516dafa654f63de7cd9dcba62c156379`
+- Dossier content blob SHA: `d7aa08ff15b20cfb14af389607e61ce776ee91f9`
+- Verified dossier size after append: 193,254 characters.
+
+All 68 image objects were reviewed as contact sheets and hashed. The four historical APK binaries are inventoried but not yet audited for signing, embedded commit, permissions, endpoints or runtime; the personal INPS PDF is excluded from CASHUP scope.
