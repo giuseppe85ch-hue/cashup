@@ -1778,3 +1778,14 @@ Letti e analizzati tutti i dieci shard dell'indice, non solo il riepilogo. Conte
 ```
 
 Il catalogo è un backlog di ipotesi, non un portafoglio di prodotti già implementati o di ricavi. Le categorie e i titoli unici non dimostrano unicità semantica. Per ogni opportunità restano da verificare domanda, concorrenza, costi, compliance e collegamento ai moduli; nessuna attivazione o spesa autorizzata. I blob SHA identificano le fonti effettivamente lette.
+
+
+## Appendice W — Recupero conversazioni storiche: universo motoristico e roadmap iniziale
+
+Fonti: conversazioni CASHUP del 17 e 20 novembre 2026 recuperate tramite ricerca storica. Il 17/11 repository pubblico giuseppe85ch-hue/cashup, commit 7c57868, index(2).html da rinominare index.html e pubblicare via Cloudflare Pages senza alterare il codice: decisione storica, non istruzione di ripetere il deploy.
+
+Il 20/11 richiesta di universo motoristico immediato CASHUP MOTOR, MOTOR CLASSIC, RALLY, 4X4; auto storiche e moderne, restauro e tuning; moto MotoGP, motocross, enduro; offshore e vela. Campionati regionali/nazionali/continentali/mondiali, carriera, tornei, sfide live e amici, circuiti, montagna, strada e rally. Proposta storica di denominazioni MOTOR CLASSIC, RALLY, 4X4, MOTO GP, MOTOCROSS, ENDURO, OFFSHORE, SAILING; eventuali marchi e contenuti di terzi richiedono diritti. Da confrontare con implementazioni effettive: non prova di giochi pronti.
+
+Roadmap storica 26 prodotti (20 specializzati, 5 AI, piattaforma centrale), web/Android/iOS. Non sostituisce la successiva tassonomia di 84 moduli: conservare entrambi i livelli e riconciliare le corrispondenze. Stato del 20/11: web/PWA verificati allora, Android in verifica, iOS in preparazione; accessi, contapassi, giochi, ricompense, wallet e integrazioni da completare. Stato storico non equivalente allo stato attuale.
+
+Decisioni 14/12: prodotti quotidiani utili e profittevoli, ricerca a 360 gradi, espansione globale e prodotti separabili con IP CASHUP; nessun investimento o servizio a pagamento senza approvazione specifica. La ricerca storica è parziale e non certifica l'intero archivio delle conversazioni.
