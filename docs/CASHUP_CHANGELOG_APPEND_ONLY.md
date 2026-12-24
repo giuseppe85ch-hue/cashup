@@ -73,3 +73,10 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Origine:** nuova scansione paginata della Library.
 - **Esito:** 102 elementi totali in Library, 100 nella prima pagina e 2 nella seconda, nessun warning e nessun cursore residuo. Il precedente inventario di 53 artefatti CASHUP resta una classificazione per contenuto/nome, non coincide con i 45 nomi che contengono letteralmente CASHUP/CashUp; gli 8 artefatti CASHUP senza quella stringa devono restare inclusi. Il resto della Library comprende file non CASHUP e non va importato nel progetto.
 - **Stato:** metadata inventory complete for the 102 listed items; file-by-file content review and comparison remain partial.
+
+
+## 2026-12-24 — CASHUP-20261224-008
+- **Origine:** confronto del registro crosswalk con l'audit di prosecuzione 19:34 UTC e ricalcolo dei mapping effettivi.
+- **Correzione:** divisioni economiche raggiunte da moduli: 27, non 26. Divisioni senza moduli: 6 — division-05, 06, 23, 25, 27, 32. Division-28 ha due mapping.
+- **Distinzione:** sei divisioni senza categoria monetization diretta: division-01, 02, 03, 28, 30, 31. Questo è un insieme distinto dai sei senza moduli.
+- **Stato:** crosswalk corretto; le 33 divisioni e 26 voci monetization originali restano intatte.
