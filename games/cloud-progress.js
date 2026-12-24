@@ -15,6 +15,51 @@ function setStatus(message) {
   if (status) status.textContent = message;
 }
 
+const LOCAL_OWNER_KEY = "cashup_game_progress_owner_v1";
+const LOCAL_BACKUP_PREFIX = "cashup_game_progress_backup_v1_";
+const LOCAL_GAME_IDS = [
+  "reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps",
+  "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower",
+  "number-race", "merge-2048"
+];
+const LOCAL_PROGRESS_KEYS = [
+  "cashup_games_played",
+  ...LOCAL_GAME_IDS.flatMap((id) => [
+    "cashup_game_best_" + id,
+    "cashup_game_plays_" + id
+  ])
+];
+
+// Keep guest and signed-in players' local arcade records isolated on shared devices.
+function switchLocalProgressOwner(nextOwner) {
+  const owner = String(nextOwner || "guest");
+  let previousOwner = localStorage.getItem(LOCAL_OWNER_KEY);
+  if (!previousOwner) {
+    previousOwner = "guest";
+    localStorage.setItem(LOCAL_OWNER_KEY, previousOwner);
+  }
+  if (previousOwner === owner) return;
+
+  const snapshot = {};
+  for (const key of LOCAL_PROGRESS_KEYS) snapshot[key] = localStorage.getItem(key);
+  localStorage.setItem(LOCAL_BACKUP_PREFIX + previousOwner, JSON.stringify(snapshot));
+
+  let nextSnapshot = {};
+  try {
+    nextSnapshot = JSON.parse(localStorage.getItem(LOCAL_BACKUP_PREFIX + owner) || "{}") || {};
+  } catch {
+    nextSnapshot = {};
+  }
+  for (const key of LOCAL_PROGRESS_KEYS) {
+    if (typeof nextSnapshot[key] === "string") localStorage.setItem(key, nextSnapshot[key]);
+    else localStorage.removeItem(key);
+  }
+  localStorage.setItem(LOCAL_OWNER_KEY, owner);
+
+  const played = document.getElementById("playedCount");
+  if (played) played.textContent = String(Math.max(0, Math.floor(Number(localStorage.getItem("cashup_games_played")) || 0)));
+}
+
 async function saveProgress(detail, userId) {
   const gameId = String(detail.key || "");
   if (!/^(reflex|memory|math|quiz|words|sequence|guess|rps|tic|colors|path-memory|secret-word|target-sum|higher-lower|number-race|merge-2048)$/.test(gameId) || !userId) return;
@@ -77,7 +122,9 @@ window.addEventListener("cashup:game-played", (event) => {
 });
 
 supabase.auth.onAuthStateChange((event, session) => {
-  currentUserId = session?.user?.id || null;
+  const nextUserId = session?.user?.id || null;
+  switchLocalProgressOwner(nextUserId || "guest");
+  currentUserId = nextUserId;
   sessionReady = true;
 
   if (currentUserId) {
