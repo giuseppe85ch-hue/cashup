@@ -56,6 +56,7 @@ jobs:
         run: npm run test:ui-brand-consistency
       - name: Validate exact trusted origin for native WebView bridge
         run: npm run test:native-bridge-origin
+      # The current game targets are sourced from games/catalog-policy.json and tested against its dependent indexes.
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
       - name: Validate approved Machines & Mobility divisions and concept catalogue
