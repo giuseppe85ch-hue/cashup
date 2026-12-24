@@ -58,7 +58,7 @@ jobs:
     timeout-minutes: 45
     env:
       # CI device tests must exercise the matching PR preview, not the old production page.
-      EXPO_PUBLIC_CASHUP_URL: https://feature-cashup-200k-games-20.cashup-859.pages.dev/
+      EXPO_PUBLIC_CASHUP_URL: https://integration-cashup-main-sync.cashup-859.pages.dev/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
