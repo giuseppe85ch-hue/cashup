@@ -62,10 +62,12 @@ assert.deepEqual(values().slice(0,2), ["2","2"], "new game must start with two t
 moveButtons.find(button=>button.dataset.move==="left").click();
 assert.deepEqual(values().slice(0,2), ["4","2"], "valid move must merge tiles and spawn a new tile");
 assert.equal(nodes["#merge-score"].textContent, "4", "merge score must update");
+assert.equal(stored.get("cashup_game_best_merge-2048"), "4", "best score must persist during active play, before game over");
 assert.equal(nodes["#merge-undo"].disabled, false, "undo must become available after a valid move");
 nodes["#merge-undo"].click();
 assert.deepEqual(values().slice(0,2), ["2","2"], "undo must restore the exact previous board");
 assert.equal(nodes["#merge-score"].textContent, "0", "undo must restore the previous score");
+assert.equal(stored.get("cashup_game_best_merge-2048"), "4", "undo must not erase the recorded best score");
 assert.equal(nodes["#merge-undo"].disabled, true, "undo must be one-use and clear after restoration");
 
 
