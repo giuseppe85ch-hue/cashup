@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
-import { ActivityIndicator, NativeModules, PermissionsAndroid, Platform, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, NativeModules, PermissionsAndroid, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { WebView } from "react-native-webview";
@@ -356,7 +356,15 @@ export default function App() {
           <Text style={styles.loadingText}>CASHUP si sta avviando…</Text>
         </View>
       )}
-      {!!error && <Text style={styles.error}>{error}</Text>}
+      {!!error && (
+        <View style={styles.errorOverlay} accessibilityRole="alert">
+          <Text style={styles.errorTitle}>CASHUP non è raggiungibile</Text>
+          <Text style={styles.errorMessage}>{error}</Text>
+          <Pressable accessibilityRole="button" onPress={() => { setError(""); setLoading(true); webView.current?.reload(); }} style={styles.retryButton}>
+            <Text style={styles.retryButtonText}>Riprova</Text>
+          </Pressable>
+        </View>
+      )}
       <WebView
         ref={webView}
         source={{ uri: CASHUP_URL }}
@@ -369,8 +377,9 @@ export default function App() {
         sharedCookiesEnabled
         thirdPartyCookiesEnabled
         setSupportMultipleWindows={false}
+        onLoad={() => setError("")}
         onLoadEnd={() => setLoading(false)}
-        onError={() => setError("Connessione a CASHUP non disponibile. Controlla Internet e riprova.")}
+        onError={() => { setLoading(false); setError("Connessione a CASHUP non disponibile. Controlla Internet e riprova."); }}
         onHttpError={(event) => {
           if (event.nativeEvent.statusCode >= 500) setError("Il servizio CASHUP è momentaneamente non disponibile.");
         }}
@@ -385,5 +394,9 @@ const styles = StyleSheet.create({
   web: { flex: 1, backgroundColor: "#08110c" },
   loading: { position: "absolute", zIndex: 2, top: "45%", alignSelf: "center", alignItems: "center" },
   loadingText: { color: "#e9fff0", marginTop: 12 },
-  error: { color: "#ffd6d6", padding: 12, backgroundColor: "#401919" }
+  errorOverlay: { position: "absolute", zIndex: 5, left: 20, right: 20, top: "34%", padding: 22, borderRadius: 18, borderWidth: 1, borderColor: "#8a4242", backgroundColor: "#241515", alignItems: "center", elevation: 8 },
+  errorTitle: { color: "#fff0f0", fontSize: 18, fontWeight: "700", textAlign: "center" },
+  errorMessage: { color: "#ffd6d6", marginTop: 10, textAlign: "center", lineHeight: 21 },
+  retryButton: { marginTop: 18, borderRadius: 11, paddingVertical: 12, paddingHorizontal: 24, backgroundColor: "#42e890" },
+  retryButtonText: { color: "#062012", fontWeight: "700" }
 });
