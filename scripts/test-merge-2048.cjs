@@ -49,10 +49,12 @@ const document = {
 const stored = new Map();
 const localStorage = { getItem(key) { return stored.has(key) ? stored.get(key) : null; }, setItem(key,value) { stored.set(key,String(value)); } };
 const window = { dispatchEvent() {} };
+const deterministicMath = Object.create(Math);
+deterministicMath.random = () => 0;
 vm.runInNewContext(ui, {
   document, window, localStorage,
   CustomEvent: class { constructor(type, options) { this.type=type; this.detail=options && options.detail; } },
-  Math: Object.assign({}, Math, { random: () => 0 }), Array, String, Number
+  Math: deterministicMath, Array, String, Number
 });
 const boardNode = nodes["#merge-board"];
 const values = () => boardNode.children.map(cell=>cell.textContent);
