@@ -44,3 +44,12 @@ Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce co
 - **Opportunità:** 5.000 + 500 + 500 + 1.230 = 7.230 record-occurrence. Non dichiarare 7.230 opportunità uniche; deduplicazione semantica ancora da svolgere.
 - **File persistito:** `docs/CASHUP_DIVISION_MONETIZATION_CROSSWALK_AUDIT_2026-12-24.md`; dettagli quantitativi aggiunti all'audit portfolio.
 - **Stato:** documented; source records preserved; no partner activation or spend.
+
+
+## 2026-12-24 — CASHUP-20261224-006
+- **Origine:** verifica read-only ripetuta sul progetto Supabase live alle 19:28 UTC.
+- **Tipo:** evidenza tecnica live.
+- **Risultato:** progetto ACTIVE_HEALTHY PostgreSQL 17.12; 20 tabelle applicative RLS, 16 FORCE RLS e 4 senza FORCE; 16 migrations; 4 Edge Functions ACTIVE; 550 agenti planned, 0 active/testing/task/approval; 1 progress gioco, 0 progressi contenuto, 0 ledger, 0 commissioni.
+- **Bloccanti:** RPC `cashup_save_game_progress` assente live; account-delete function assente; 6 FK BRAIN ON DELETE NO ACTION; warnings Auth/SECURITY DEFINER.
+- **Sicurezza operativa:** nessuna migrazione, DDL, DML, deploy, modifica RLS/Auth o spesa eseguita.
+- **File aggiornati:** `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md` e Master Ledger.
