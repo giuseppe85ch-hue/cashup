@@ -291,3 +291,8 @@ Il recupero documentale è completo solo quando tutte le fonti accessibili sono 
 - Il gate di 20.000.000 giochi completi al lancio e il target di 6.500.000 mini-giochi erano valori riportati da riepiloghi dell'assistente, non decisioni numeriche primarie recuperate: rimossi come requisiti attivi.
 - Mini-giochi: decisione utente recuperata più recente: 20.000 in sezione separata, fuori dal conteggio principale. Stato repository invariato: 20.000 concept, 4 prototipi, 0 release-verified.
 - Nessuna soglia numerica primaria per i giochi principali completi al lancio recuperata: resta il requisito qualitativo che ogni gioco incluso nel lancio sia completo, testato e approvato.
+
+
+## Addendum asset iniziali ispezionati (24/12/2026)
+
+Creato `docs/CASHUP_EARLY_ASSET_RECONCILIATION_2026-12-24.md`: analizzati i pacchetti global launch, Android WebView wrapper, mobile v1/v2, backend starter, web/V2 prototype, pacchetto avvio e workbook economico. Evidenziati come storici/demo i parametri 1.000 passi=10 punti, cap 100 punti/die, budget premi XLSX 40%, obiettivo economico simulato 10k MAU × 0,50 €/utente/mese, e strategia pilota Italia; nessuno di questi è automaticamente una decisione economica vigente o un'autorizzazione. Rilevato mismatch wallet client `points_delta/reason` vs SQL starter `points/entry_type`; vecchi mobile steps adapters restituiscono null/non_connected.
