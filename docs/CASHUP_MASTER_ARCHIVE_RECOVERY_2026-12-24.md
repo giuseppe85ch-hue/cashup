@@ -255,3 +255,15 @@ The review also preserves historical 15 Dec discrepancies: 2M/20K game target an
 - Verified dossier size after append: 177,643 characters.
 
 No live migrations, payment integrations, provider activations, contracts, account upgrades, or production release actions were performed.
+
+
+## Update 24 December 2026 — Original Library artefacts and economic workbook audit (Appendix M)
+
+Appendix M records the recursive Library inventory of 102 objects (15 ZIP, 7 HTML, 2 XLSX, 2 PDF, 36 JPG, 3 TXT, 1 JSON, 32 PNG, 4 APK), and reads the first-generation 17 Nov web prototypes, mobile scaffolds, Android source and WebView wrapper, backend starter SQL, launch packages, and `tap-rush.html`.
+The original web/mobile builds clearly mark steps, points, rewards, wallet and partners as demo/not active; the early Supabase mobile scaffold has no real sensor integration, and the Android WebView package only wraps the live website. `tap-rush.html` is one playable local browser game with local high score, not a released tournament/monetized service.
+A material financial defect was found in the original `CASHUP_piano_economico.xlsx`: five key formula cells in `Simulazione` (B9–B14, six cells) use incorrect row references, making the main simulation invalid for financial decisions. The scenario sheet has internally consistent formula references but still uses hypothetical assumptions. The workbook must be corrected and validated before use.
+- Dossier commit: `440408a5fdea5a0a99a985cc7a1606dcb70a2f9d`
+- Dossier content blob SHA: `55f5ba395fc5400f2c804992432014c091672b87`
+- Verified dossier size after append: 188,406 characters.
+
+The Appendix M Library tranche is a material source recovery step; it does not certify every visual asset, every APK, every later ZIP/workbook or every conversation transcript as individually reviewed. No source was deleted, no SQL was run, no live database was modified, and no APK was offered as a final release.
