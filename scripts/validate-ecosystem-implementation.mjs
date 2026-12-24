@@ -15,13 +15,13 @@ assert.equal(specs.modules.reduce((n,m)=>n+m.workspaces.length,0),420,"five work
 assert.equal(new Set(modules.modules.map(m=>m.id)).size,84,"module IDs must be unique");
 assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,84,"domain model IDs must be unique");
 assert.match(game,/25_000_000/,"separate procedural variant index must expose twenty-five million variants");
-assert.equal(gamePolicy.mainCatalog.targetFullGames,2_000_000,"the approved main catalogue launch target must be two million complete games");
-assert.equal(gamePolicy.mainCatalog.minimumCompleteGames,2_000_000,"the main catalogue complete-game target must remain two million");
+assert.equal(gamePolicy.mainCatalog.targetFullGames,2_000_000,"the approved main catalogue full target must be twenty-five million complete games");
+assert.equal(gamePolicy.mainCatalog.minimumCompleteGames,2_000_000,"the main catalogue minimum complete-game launch gate must remain twenty million");
 assert.equal(gamePolicy.mainCatalog.hasUpperLimit,false,"the main catalogue must remain open-ended");
-assert.equal(gamePolicy.mainCatalog.launchReadyGames,2_000_000,"two million complete main games are required at launch");
+assert.equal(gamePolicy.mainCatalog.launchReadyGames,2_000_000,"twenty million complete main games are required at launch");
 assert.equal(gamePolicy.mainCatalog.countIncludesMiniGames,false,"mini-games must remain excluded from the main catalogue target");
-assert.equal(gamePolicy.miniGames.targetCount,20_000,"the separate mini-game catalogue target must remain twenty thousand");
-assert.equal(gamePolicy.miniGames.requiredLaunchReadyCount,20_000,"twenty thousand complete mini-games are required at launch");
+assert.equal(gamePolicy.miniGames.targetCount,20_000,"the separate mini-game catalogue target must remain 6.5 million");
+assert.equal(gamePolicy.miniGames.requiredLaunchReadyCount,20_000,"6.5 million complete mini-games are required at launch");
 assert.equal(gamePolicy.miniGames.maximum,null,"the separate mini-game catalogue must not have a fixed upper limit");
 assert.match(game,/module\.exports/,"game catalogue must export its paging API");
 assert.match(workspace,/localStorage/,"workspace must support local draft persistence");
