@@ -2,10 +2,11 @@
   "use strict";
   const root = document.getElementById("cashup-arcade-expansion");
   if (!root || !window.CashupMerge2048) return;
-  const game = root.querySelectorAll(".gamebox")[6];
-  if (!game) return;
+  const game = document.createElement("div");
+  game.className = "gamebox";
+  root.append(game);
   const engine = window.CashupMerge2048;
-  game.innerHTML = '<span class="pill">NUOVO PROTOTIPO GIOCABILE</span><h3>🧩 Fondi le tessere</h3><p class="muted">Unisci tessere uguali, pianifica le mosse e raggiungi 2048. Usa frecce, pulsanti o scorri sulla griglia.</p><div class="stats"><div class="stat"><b id="merge-score">0</b><span>Punteggio</span></div><div class="stat"><b id="merge-best">0</b><span>Migliore</span></div></div><div id="merge-board" role="grid" aria-label="Griglia Fondi le tessere" tabindex="0" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:360px;margin:14px auto;touch-action:pan-y"></div><div class="math-controls"><button type="button" data-move="up" class="secondary">↑</button></div><div class="math-controls"><button type="button" data-move="left" class="secondary">←</button><button type="button" data-move="down" class="secondary">↓</button><button type="button" data-move="right" class="secondary">→</button></div><p id="merge-status" class="muted" aria-live="polite">Unisci le tessere fino a 2048.</p><button id="merge-new" type="button">Nuova partita</button>';
+  game.innerHTML = '<span class="pill">NUOVO PROTOTIPO GIOCABILE</span><h3>🧩 Fondi le tessere</h3><p class="muted">Unisci tessere uguali, pianifica le mosse e raggiungi 2048. Usa frecce, pulsanti o scorri sulla griglia.</p><div class="stats"><div class="stat"><b id="merge-score">0</b><span>Punteggio</span></div><div class="stat"><b id="merge-best">0</b><span>Migliore</span></div></div><div id="merge-board" role="grid" aria-label="Griglia Fondi le tessere" tabindex="0" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:360px;margin:14px auto;touch-action:none"></div><div class="math-controls"><button type="button" data-move="up" class="secondary">↑</button></div><div class="math-controls"><button type="button" data-move="left" class="secondary">←</button><button type="button" data-move="down" class="secondary">↓</button><button type="button" data-move="right" class="secondary">→</button></div><p id="merge-status" class="muted" aria-live="polite">Unisci le tessere fino a 2048.</p><button id="merge-new" type="button">Nuova partita</button>';
   const $ = id => game.querySelector("#" + id);
   const boardEl = $("merge-board");
   let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null;
