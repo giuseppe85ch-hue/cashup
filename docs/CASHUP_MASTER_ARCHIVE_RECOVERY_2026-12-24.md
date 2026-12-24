@@ -142,3 +142,17 @@ The deep dossier now includes Appendix E, based on the opportunity-to-module cro
 - The dossier also explicitly rejects describing 7,230 document-level catalogue entries as 7,230 unique implemented products.
 
 Branch documentation only; PR #32 remains unmerged per the latest source audit. No merge, deploy, paid integration, spend, contract or live database change was performed.
+
+
+## Update 24 December 2026 — Inception blueprint and development-register reconciliation
+
+Appendix F was added to the deep dossier after fetching and reviewing the full 328-line Development Register, 299-line Master Plan, 528-line Ecosystem Blueprint and 116-line opportunity/module crosswalk.
+
+- Latest dossier commit: `670714a45fa75b786eaa3710fa93e4f9a2a61f30`
+- Dossier content blob SHA: `a06ea2c90d001fd43640ac407b84b52b142d38dd`
+- Verified size: 113,126 characters.
+- Appendix F reconstructs the original product nucleus, CASHUP Core, three commerce models, LIVE/auctions, vertical portfolio, STEPS/rewards, ARCADE/game truth, CONNECT, revenue, internationalization, development status and Definition of Done.
+- It preserves the dated discrepancy between 76 modules (20 Dec) and 84 modules (later 24 Dec audit), and distinguishes earlier game targets from the 21 Dec updated targets.
+- It records that successful CI/build evidence is not equivalent to physical-device, iOS store or production certification.
+
+Documentation-only branch update. No merge, deploy, paid service, partner activation, spending, contract, wallet/payment/reward activation or live database change.
