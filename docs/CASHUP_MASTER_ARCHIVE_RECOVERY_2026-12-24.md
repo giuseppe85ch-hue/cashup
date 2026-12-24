@@ -5,6 +5,9 @@ Branch di lavoro: integration/cashup-main-sync-2026-12-24
 PR di riferimento: #32
 Stato di questo documento: registro di recupero incrementale; NON certifica il completamento dell'ecosistema.
 
+## Nota di aggiornamento successiva — 24/12/2026
+La sezione giochi è stata riallineata dopo la stesura di questo registro. Consultare come fonti operative correnti `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`, `games/catalog-policy.json`, `games/FACTORY.md`, `games/PLAYABLE_GAMES.md` e `docs/CASHUP_MASTER_ECOSYSTEM_SPEC_2026-12-24.md`. Il target principale utente recuperato è 25.000.000 (correzione esplicita di 2.000.000); il requisito di lancio è almeno 20.000.000 completi e collaudati. L'utente richiede tutti i mini-giochi completi al lancio, ma la cifra 6.500.000 proviene da una ricostruzione precedente dell'assistente e non è stata trovata come conferma primaria diretta: resta provvisoria. Le righe più sotto che riportano 2.000.000 come stato della policy descrivono una fotografia storica precedente e sono superate dagli aggiornamenti successivi.
+
 ## 1. Regola di autorità e conservazione
 Questo registro integra, non cancella né sovrascrive, i documenti e le decisioni precedenti. In caso di conflitto prevale la decisione esplicita dell'utente più recente, mantenendo le versioni precedenti nella cronologia. Ogni voce deve distinguere:
 - decisione esplicita dell'utente;
