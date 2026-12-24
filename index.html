@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#08110c">
 <meta name="cashup-native-steps-bridge" content="v2">
  <link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/file_00000000e4d0820ab6aea49d5c5ae3db.png">
+<link rel="apple-touch-icon" href="/file_00000000e4d0820ab6aea49d5c5ae3db.png">
 <title>CASHUP</title>
 <style>
 :root{--bg:#08110c;--panel:#111f16;--line:#294333;--green:#42e890;--muted:#a4b8aa}
@@ -14,21 +16,21 @@ body{margin:0;background:var(--bg);color:#f4fff7;font-family:Arial,sans-serif}
 header{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--green)}.logo span{color:white}
 header small{color:var(--muted);font-size:11px}
-main{max-width:850px;margin:auto;padding:22px 16px 95px}
+main{max-width:850px;margin:auto;padding:22px 16px calc(115px + env(safe-area-inset-bottom))}
 h1{font-size:27px;margin:8px 0}.muted{color:var(--muted);line-height:1.5;font-size:14px}
 .balance{margin:22px 0;padding:23px;border:1px solid #286b43;border-radius:19px;background:linear-gradient(135deg,#16482d,#0d2115)}
 .balance small{color:#c1dfca}.amount{font-size:38px;font-weight:bold;color:var(--green);margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:16px;min-height:125px}
-.emoji{font-size:27px}.card h3{margin:10px 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.emoji{font-size:27px;width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(66,232,144,.2);border-radius:14px;background:linear-gradient(145deg,#183d27,#102017);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.card h3{margin:10px 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
 .section{margin-top:27px}.page{display:none}.page.active{display:block}
 .notice{padding:14px;border-radius:12px;background:#17271c;color:#bfd3c4;font-size:13px;line-height:1.5}
 button{cursor:pointer}.primary{border:0;border-radius:11px;padding:12px 17px;background:var(--green);color:#062012;font-weight:bold}
 .secondary{border:1px solid #42634b;border-radius:10px;padding:11px;background:#17271c;color:#e6f5e9}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#101a13;border-top:1px solid var(--line);padding:11px 2px}
-nav button{border:0;background:none;color:#a7b9ac;font-size:12px;padding:6px}
-nav button.active{color:var(--green)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:#101a13;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));gap:2px;z-index:20}
+nav button{border:0;background:none;color:#a7b9ac;font-size:12px;padding:7px 5px;min-width:54px;border-radius:10px;line-height:1.35}
+nav button.active{color:var(--green);background:#193323}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 label{display:block;color:#c4d6c9;font-size:13px;margin:12px 0 5px}
 input{width:100%;padding:13px;background:#0b150e;border:1px solid #42634b;border-radius:10px;color:white}
 footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
@@ -69,7 +71,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <button class="secondary" type="button" data-ecosystem-filter="planned">In preparazione</button>
 </div>
 <div class="grid" id="ecosystem-grid" aria-live="polite">
-<article class="card" data-ecosystem-card data-status="active" data-search="arcade giochi game puzzle quiz"><div class="emoji">🎮</div><h3>Arcade & Games</h3><p>Quattordici prototipi giocabili disponibili nella versione di lavoro, non ancora certificati per il rilascio.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Apri i giochi</a></div></article>
+<article class="card" data-ecosystem-card data-status="active" data-search="arcade giochi game puzzle quiz"><div class="emoji">🎮</div><h3>Arcade & Games</h3><p>Sedici prototipi giocabili disponibili nella versione di lavoro, non ancora certificati per il rilascio.</p><div class="actions"><a class="primary" href="/games/" style="display:inline-block;text-decoration:none">Apri i giochi</a></div></article>
 <article class="card" data-ecosystem-card data-status="active" data-search="passi movimento salute fitness"><div class="emoji">👟</div><h3>Steps & Movimento</h3><p>Contapassi in collaudo; i premi collegati restano sospesi.</p></article>
 <article class="card" data-ecosystem-card data-status="active" data-search="profilo account autenticazione"><div class="emoji">👤</div><h3>Account & Profilo</h3><p>Registrazione e accesso email disponibili.</p></article>
 <article class="card" data-ecosystem-card data-status="planned" data-search="market negozi marketplace shopping"><div class="emoji">🛍️</div><h3>Market</h3><p>Marketplace e catalogo venditori da integrare.</p></article>
