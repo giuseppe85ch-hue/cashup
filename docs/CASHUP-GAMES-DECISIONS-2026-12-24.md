@@ -3,14 +3,14 @@ Data di consolidamento: 24 dicembre 2026
 Ambito: requisiti di catalogo, lancio, mini-giochi, tassonomia, proprietà intellettuale e criteri di conteggio.
 
 ## 1. Decisione quantitativa vigente
-- Catalogo principale: almeno **25.000.000** di giochi distinti e completi, con ambizione aperta e senza limite massimo.
+- Catalogo principale: **25.000.000** di giochi distinti e completi. Non attribuire all'utente una regola di crescita illimitata o un tetto massimo che non sia stato confermato direttamente.
 - Gate obbligatorio di lancio: almeno **20.000.000** di giochi principali individualmente completi, funzionanti, testati, collaudati e approvati.
-- Mini-giochi: almeno **6.500.000** mini-giochi individualmente completi e collaudati al lancio, in una sezione autonoma. Non si sommano al catalogo principale.
+- Mini-giochi: l'utente richiede tutti i mini-giochi completi al lancio, in una sezione autonoma, esclusi dal conteggio principale. Il valore numerico **6.500.000** compare nella documentazione/ricostruzione precedente dell'assistente, ma la fonte primaria diretta dell'utente non è stata rintracciata nel recupero: mantenerlo come target operativo provvisorio documentato, non attribuirlo come citazione o approvazione primaria certa.
 - I target sono requisiti approvati, non risultati di produzione già raggiunti.
 
 ## 2. Cronologia e risoluzione dei conflitti
 Le precedenti quantità (100, 200, 600, 1.000 giochi al lancio; cataloghi da 2M, 10M, 60M e altre cifre) restano nella cronologia storica e non sovrascrivono questa decisione.
-Il 24 dicembre 2026 l'utente ha esplicitamente aggiornato il catalogo principale a **25.000.000+**, senza tetto, sostituendo il precedente obiettivo di 2.000.000. La specifica più recente associata fissa 20.000.000 di giochi principali completi al lancio e 6.500.000 mini-giochi completi al lancio, separati. Le vecchie indicazioni di 2.000.000 schede e 1.000 giochi al lancio presenti in documenti precedenti sono obsolete.
+Il 24 dicembre 2026 l'utente ha esplicitamente aggiornato il catalogo principale a **25.000.000**, senza tetto, sostituendo il precedente obiettivo di 2.000.000. La specifica più recente associata fissa 20.000.000 di giochi principali completi al lancio e 6.500.000 mini-giochi completi al lancio, separati. Le vecchie indicazioni di 2.000.000 schede e 1.000 giochi al lancio presenti in documenti precedenti sono obsolete.
 Nessuna quantità proposta o generata dall'assistente prevale su una decisione esplicita più recente dell'utente.
 
 ## 3. Stato effettivo rilevato nel repository
