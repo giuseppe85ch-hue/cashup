@@ -38,3 +38,17 @@ La tassonomia di progetto viene ampliata da 600 a 1.000 categorie pianificate. L
 
 ## 8. Gate di qualità per le nuove categorie
 Ogni nuova famiglia deve indicare pubblico e rating, loop e obiettivi, modalità breve/media/lunga, accessibilità, requisiti di rete/dispositivo, contenuti e diritti, moderazione, salvataggi, sicurezza, monetizzazione conforme e test. I contenuti educativi o professionali non devono presentare simulazioni come consulenza o addestramento certificato.
+
+
+---
+
+## Addendum di supersessione — 24 dicembre 2026
+
+Questo documento conserva una fotografia storica dei requisiti registrati il 21 dicembre, ma la tabella quantitativa della sezione 1 **non è più la policy attiva**. La provenienza è stata ricontrollata contro le decisioni dirette dell'utente e il registro aggiornato `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`:
+
+- Catalogo principale: requisito attivo **oltre 25.000.000 di giochi distinti e completi**; il totale finale esatto e l'eventuale tetto superiore non sono specificati.
+- Giochi principali al lancio: **nessuna soglia numerica primaria recuperata**. Ogni gioco effettivamente incluso nel lancio deve essere completo, funzionante, testato e approvato.
+- Mini-giochi: **20.000** nella sezione separata, esclusi dal totale principale. Il precedente valore 6.500.000 non è una decisione numerica approvata dall'utente.
+- Il precedente gate di 20.000.000 giochi principali al lancio e 6.500.000 mini-giochi resta qui soltanto come dato storico superato; non va usato in policy, validator, dashboard o comunicazioni correnti.
+
+La tabella storica non è stata cancellata per preservare la cronologia. Per lo stato effettivo consultare policy/cataloghi e registro decisioni: concept, prototipi, giochi completi e release-verified sono conteggi distinti.
