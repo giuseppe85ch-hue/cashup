@@ -331,3 +331,12 @@ A correction is also recorded: the repository has 127 files under `scripts/` (12
 - Dossier commit: `9b72a82fbb905b187dcb6dc1898048a44618f7d7`
 - Dossier content blob SHA: `3ea4f0169e5d082d4bf28c4212f55d7b8104f816`
 - Verified dossier size after append: 223,665 characters.
+
+
+## Update 24 December 2026 — Playable game implementation audit (Appendix S)
+
+Appendix S enumerates the 16 implemented main arcade prototypes (3 + 6 + 7) and the four separate standalone mini-game implementations (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit). These have actual gameplay code and are mounted in the game index, but remain prototypes requiring per-game runtime, device, accessibility, localization, save/load, security and regression QA.
+The main game cloud-progress source calls `cashup_save_game_progress`, but the live Supabase audit found that RPC/migration absent; cross-device game progress is therefore not live. Scores are not anti-cheat verified and do not award money or redeemable rewards. The separate mini-game concepts remain 20,000 with zero playable entries in their concept catalogue.
+- Dossier commit: `fda9758a463b80721e7eefddf513ecc034ebe7c0`
+- Dossier content blob SHA: `e7a33b5c773f31f90fb054fe9c9cbd4a986098b2`
+- Verified dossier size after append: 227,369 characters.
