@@ -93,3 +93,16 @@ La policy presente nel branch al controllo (games/catalog-policy.json) dichiara:
 - Verificare il risultato finale della cross-platform CI sullo SHA corrente.
 - Produrre una matrice completa per ogni divisione e modulo con codice reale, test, dipendenze, costi, rischi, owner e stato.
 - Continuare sviluppo e test nel branch, senza main/produzione, spese o attivazioni.
+
+
+## Addendum correttivo — target giochi e allineamento policy (24/12/2026)
+La prima stesura di questo registro riportava 2.000.000 / 20.000 come target perché erano i valori presenti nella policy del branch al momento della prima lettura. Il recupero mirato della decisione utente precedente ha trovato una disposizione più autorevole e successiva rispetto ai vecchi target da 2 milioni: il 21/12/2026 l'utente ha esplicitamente fissato il catalogo principale a 25.000.000 (ambizione open-ended oltre 25 milioni), almeno 20.000.000 di giochi principali completi, funzionanti e collaudati al lancio, e 6.500.000 mini-giochi completi e funzionanti al lancio in una sezione separata. Il 22/12/2026 ha confermato di mantenere l'ultimo obiettivo concordato e allineare documenti e controlli senza eliminare altre ambizioni. Le categorie dettagliate erano state ampliate a 1.000 record: 100 redatte, 500 pianificate nel piano approvato da 600, 400 proposte non approvate.
+Fonte cronologica recuperata: decisione utente 21/12/2026 00:54:18 UTC; conferma 22/12/2026 02:31:26 UTC. Issue GitHub #33 (24/12 04:09 UTC) già segnalava che i valori 2M/20k presenti in una versione del branch erano una regressione da correggere, non la decisione definitiva.
+Correzione effettivamente committata nel branch, senza merge su main o deploy:
+- `games/catalog-policy.json`: ambizione principale open-ended oltre 25.000.000; minimo 25.000.001 per rappresentare il requisito “oltre 25 milioni”; soglia minima lancio 20.000.000; mini-giochi separati 6.500.000.
+- `games/catalog-index.json`: 20.000.000 giochi principali al lancio; 25.000.001 minimo/open-ended; 6.500.000 mini-game al lancio; 1.000 record categoria (100/500/400).
+- `games/mini-games/catalog.json`: 20.000 concept indicizzati, 0 giocabili verificati, target 6.500.000.
+- `scripts/validate-game-catalog-policy.cjs`: asserzioni riallineate ai target approvati.
+- `docs/CASHUP-GAMES-ROADMAP.md`: target e stato riallineati; 16 prototipi riportati come censimento documentale, non release.
+Commit di correzione in sequenza: `ca67a90`, `a909e65`, `ea172ba`, `847944f`, `c0d14ae`, `9b10b1c`. Head branch verificato dopo le correzioni: `9b10b1c605fdfa320fef3167796a03016fc353f2`.
+Verifica contenuti via GitHub: policy principale targetFullGames=null, minimumCompleteGames=25.000.001, launchReadyGames=20.000.000; mini target/launch=6.500.000; indice 1.000 record (100 existing, 500 planned, 400 proposed); mini catalog 20.000 concept e 0 playable. I workflow per il nuovo head non erano ancora comparsi al momento del controllo: nessun test CI è dichiarato superato su questo head.
