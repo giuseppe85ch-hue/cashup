@@ -34,3 +34,8 @@ Prima di ogni nuovo lavoro CASHUP, leggere il registro maestro e verificare bran
 - `CASHUP_DIVISION_TAXONOMY_CROSSWALK_2026-12-24.md`: confronto 33 divisioni economiche ↔ 26 aree di monetizzazione, con lacune esplicite.
 - `CASHUP_LIBRARY_SOURCE_INVENTORY_2026-12-24.md`: indice metadati dei 56 artefatti Library identificati come CASHUP.
 - `CASHUP_CHANGE_CAPTURE_PROTOCOL.md`: regola append-only per ogni futura idea, decisione, passaggio e verifica.
+
+
+## Riconciliazione degli asset storici
+- `CASHUP_EARLY_ASSET_RECONCILIATION_2026-12-24.md`: analisi dei pacchetti ZIP e workbook iniziali, distinguendo demo, scaffold, ipotesi economiche e limiti tecnici.
+- `CASHUP_CHANGELOG_APPEND_ONLY.md`: registro cronologico delle nuove richieste, decisioni, correzioni e prove.
