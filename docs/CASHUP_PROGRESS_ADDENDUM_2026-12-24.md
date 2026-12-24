@@ -46,3 +46,15 @@ Nessun acquisto, spesa, contratto, account partner, attivazione di pagamenti/pre
 - Corretto il workflow `.github/workflows/product-workspaces.yml`: aggiunti i percorsi CRM, Ordini/Resi e Booking ai trigger push del branch `integration/**`, oltre ai test associati. Prima della correzione, questi percorsi non erano tutti inclusi nei trigger push.
 - Verifica via GitHub Contents: file, comandi, percorsi e step workflow presenti. Per il commit `5a5d84c79b7b88f83bad7605eac32cc242d40c47` non risultano workflow run push restituiti al controllo; quindi nessun test CI è dichiarato superato. Tentativo di clone per esecuzione Node locale non riuscito per assenza di risoluzione DNS nel runtime.
 - Nessun merge in `main`, deploy, modifica Supabase, spesa, provider, pagamento, pubblicazione o attivazione commerciale.
+
+
+## Tranche catalogo giochi — target 25 milioni + mini-giochi separati — 24/12/2026
+
+- Esteso `games/procedural-catalog.js` da 10.000.000 a 25.000.000 configurazioni deterministiche consultabili a pagine, senza materializzare 25 milioni di record statici.
+- Ogni elemento è marcato `status: generated-variant` e `playable: false`; la generazione combina famiglie, meccaniche, modalità, temi, difficoltà e regole. Queste varianti NON sono 25 milioni di giochi completi e non aumentano il conteggio dei prodotti distinti approvati.
+- Aggiunto `games/mini-games/procedural-catalog.js`: indice separato di 6.500.000 configurazioni di mini-game, basato su 25 famiglie. Ogni voce è `playable: false` e `countedAsComplete: false`; il catalogo mini resta separato dal totale giochi principali.
+- Aggiunti test di confine, determinismo, paginazione e salvaguardie anti-conteggio: `scripts/test-procedural-game-catalog.cjs` e `scripts/test-mini-game-procedural-catalog.cjs`.
+- Comandi: `npm run test:game-catalog` e `npm run test:mini-game-variants`. Il comando `test:game-catalog` include anche il controllo dei mini-game.
+- Workflow aggiornato per includere sorgenti e test nei trigger push `integration/**` e pull request verso `main`, con step `npm run test:game-catalog`.
+- Il manifest `games/mini-games/catalog.json` mantiene il target approvato di 6.500.000 mini-giochi completi al lancio; i dati correnti del manifest restano 20.000 concept indicizzati e 0 mini-giochi verificati giocabili. La policy principale mantiene separati i concept e le varianti dai giochi completi.
+- Verificati via GitHub Contents: limiti finali, comandi, test, filtri push/PR e step CI presenti. Non è stato possibile eseguire Node/CI nel runtime di questa sessione; nessun test è dichiarato superato. Nessun merge, deploy, spesa o modifica live.
