@@ -160,3 +160,15 @@ La ripartizione degli utili distribuibili dopo costi, imposte e riserve obbligat
 - `ecosystem/ad-affiliate-detailed-ops-500-2026-12-21.json` e relativi dieci shard
 
 **Esito:** questa tranche documenta e verifica la struttura dei cataloghi e i principali limiti di qualità. Non costituisce validazione commerciale né certificazione tecnica dei moduli.
+
+
+## 10. Riconciliazione quantitativa dei cataloghi aggiuntivi (24/12/2026)
+
+Verifica strutturale dei file indice e degli shard nel branch:
+- Catalogo profit-focused: 10 shard × 500 = **5.000 record** (100 categorie, 50 per categoria).
+- Catalogo advertising/affiliate: 10 shard × 50 = **500 record**.
+- Catalogo advertising/affiliate detailed operations: 10 shard × 50 = **500 record**.
+- Cataloghi complementari registrati in file distinti: international ad/affiliate expansion 300; international opportunity backlog 160; international vertical atlas 200; opportunity backlog 200; new opportunity wave 250; new monetization opportunities 120. Totale aritmetico **1.230 record**.
+- Somma aritmetica dei registri: 5.000 + 500 + 500 + 1.230 = **7.230 record-occurrence**.
+
+**Avvertenza fondamentale:** 7.230 non è il numero di opportunità uniche verificate. I registri possono sovrapporsi per tema, buyer, prodotto, workflow, settore o essere varianti dello stesso concetto. La deduplicazione semantica completa non è stata eseguita; i 1.230 sono registri complementari e non una certificazione che ogni record sia distinto. Gli status nei file sono backlog/idea/non-implemented; nessuno di questi conteggi dimostra domanda, partner, ricavi o implementazione. Conservare tutti gli ID originali.
