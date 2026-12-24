@@ -32,12 +32,11 @@
   function render() {
     boardEl.replaceChildren();
     board.forEach((value,index)=>{
-      const cell=document.createElement("button");
-      cell.type="button"; cell.className="memory-card";
-      cell.style.minHeight="58px"; cell.style.fontWeight="800";
+      const cell=document.createElement("div");
+      cell.setAttribute("role","gridcell"); cell.className="memory-card";
+      cell.style.minHeight="58px"; cell.style.fontWeight="800"; cell.style.display="grid"; cell.style.placeItems="center";
       cell.textContent=value?String(value):"";
       cell.setAttribute("aria-label",value?"Casella "+(index+1)+": "+value:"Casella "+(index+1)+": vuota");
-      cell.disabled=true;
       boardEl.append(cell);
     });
     $("merge-score").textContent=String(score);
