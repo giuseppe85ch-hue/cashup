@@ -337,3 +337,7 @@ Creato `docs/CASHUP_REPOSITORY_FILE_INVENTORY_2026-12-24.md` dal Git tree ricors
 
 ## Rettifica issue #33 — coerenza target giochi (24/12/2026)
 Confrontati i file giochi attivi: `games/catalog-policy.json` e `games/catalog-index.json` già riportano oltre 25.000.000 giochi principali completi, nessun gate numerico principale al lancio e 20.000 mini-giochi separati. Rilevata e corretta la residua affermazione obsoleta di 6.500.000 mini-giochi in `games/PLAYABLE_GAMES.md` e nel messaggio di errore di `scripts/validate-game-catalog-policy.cjs`. Stato prototipi: 16 arcade, 4 mini-game; zero release-verified. Issue #33 aggiornata con commento di provenienza (ID 8044293905), resta aperta fino a CI e controllo incrociato finale.
+
+
+## Inventario tecnico completo dei percorsi (snapshot 24/12/2026)
+Creato `docs/CASHUP_REPOSITORY_INVENTORY_2026-12-24.md`: manifest ricorsivo di 605 file con percorso, blob SHA e byte, 40 directory, tree API non troncato. Distribuzione principale: 199 MD, 131 JSON, 120 CJS, 71 HTML, 28 SQL; cartelle: docs 195, ecosystem 136, scripts 127, games 61, supabase 42. Il manifest non è una revisione contenutistica di tutti i file e non certifica funzionalità o test. La propria voce non è inclusa nello snapshot poiché il manifest è stato creato dopo la lettura del tree.
