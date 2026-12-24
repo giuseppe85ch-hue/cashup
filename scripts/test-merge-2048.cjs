@@ -68,4 +68,29 @@ assert.deepEqual(values().slice(0,2), ["2","2"], "undo must restore the exact pr
 assert.equal(nodes["#merge-score"].textContent, "0", "undo must restore the previous score");
 assert.equal(nodes["#merge-undo"].disabled, true, "undo must be one-use and clear after restoration");
 
+
+moveButtons.find(button=>button.dataset.move==="left").click();
+const persisted = JSON.parse(stored.get("cashup_game_state_merge-2048"));
+assert.deepEqual(persisted.board.slice(0,2), [4,2], "valid moves must persist the current board");
+assert.equal(persisted.score, 4, "valid moves must persist the current score");
+const restoredNodes = Object.fromEntries(ids.map(id=>["#"+id,new FakeElement()]));
+const restoredMoves = ["up","left","down","right"].map(direction=>{const b=new FakeElement();b.dataset.move=direction;return b;});
+const restoredGameNode = new FakeElement();
+restoredGameNode.querySelector = selector => restoredNodes[selector] || null;
+restoredGameNode.querySelectorAll = selector => selector === "[data-move]" ? restoredMoves : [];
+let restoredFirst = true;
+const restoredRoot = { append(node) { this.game=node; } };
+const restoredDocument = {
+  getElementById() { return restoredRoot; },
+  createElement() { if (restoredFirst) { restoredFirst=false; return restoredGameNode; } return new FakeElement(); }
+};
+vm.runInNewContext(ui, {
+  document: restoredDocument, window, localStorage,
+  CustomEvent: class { constructor(type, options) { this.type=type; this.detail=options && options.detail; } },
+  Math: deterministicMath, Array, String, Number
+});
+assert.deepEqual(restoredNodes["#merge-board"].children.slice(0,2).map(cell=>cell.textContent), ["4","2"], "reloading must restore the saved board");
+assert.equal(restoredNodes["#merge-score"].textContent, "4", "reloading must restore the saved score");
+assert.match(restoredNodes["#merge-status"].textContent, /Partita ripristinata/, "reloaded game must announce session restoration");
+
 console.log("CASHUP tile-merging engine and one-step undo tests passed.");
