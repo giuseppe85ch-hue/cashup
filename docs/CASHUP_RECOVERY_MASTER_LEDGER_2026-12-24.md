@@ -349,3 +349,7 @@ Confrontati `modules.json`, `module-specifications.json`, traceability, workspac
 
 ## Checkpoint prosecuzione 19:48 UTC (24/12/2026)
 Head `842a53fdf2dff11fa769470c5ab072e0cf759fc3`; tree 647 entries/607 files/40 dirs non troncato; PR #32 open/draft/non-merged, 558 file changed. Compare main: 2.170 ahead/2 behind, 300 files diff; i due commit mancanti rimuovono dal main il file Reflex Arena dopo una correzione newline. Il branch conserva il prototipo e il test statico; non mergeare senza decisione. CI sul head: security e product in progress, native queued, cross-platform pending. Moduli: 84 registry (1 active/10 beta/73 planned), 84 specs (1 active/2 beta/81 planned), 8 discrepanze; 420 workspace definitions, non prodotti. Workspace cloud migrations non presenti live; fallback locale. Audit completo in `CASHUP_CONTINUATION_AUDIT_2026-12-24_1948.md`.
+
+
+## Addendum audit contapassi 24/12/2026
+Verificati Kotlin service/bridge, Expo config plugin, App.js, index.html e test statici. Android legge TYPE_STEP_COUNTER; detector/accelerometro sono diagnostici e non correggono il totale. Il filtro `elapsedSeconds*4+30` non risolve la sovrastima +90% (20 reali→38 conteggi). Il totale web è conservato localmente, non sincronizzato né premiato. Foreground service/START_STICKY non garantisce force-stop/reboot/MIUI. Test fisici sul Poco M7 e secondo Android restano aperti; premi sospesi. Dettagli in `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md`.
