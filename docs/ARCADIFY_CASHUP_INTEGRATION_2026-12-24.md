@@ -23,3 +23,12 @@ La scheda del venditore è fonte di funzionalità dichiarate, non verifica del c
 
 ## Stato
 Requisiti documentati; implementazione e verifica da confrontare con il codice esistente. Non è un portale completo né un'integrazione già pubblicata.
+
+## Aggiornamento implementazione — 24/12/2026
+- Arcade: raccolta locale preferiti/ultimi giochi, cronologia legata agli ID stabili degli eventi di completamento (non al focus DOM), filtro catalogo per soli giocabili o soli concept.
+- Catalogo: i concept restano distinti dai prototipi eseguibili.
+- Sedicesimo prototipo: implementato “Fondi le tessere”, puzzle originale 4×4 con motore puro separato, fusione una sola volta per mossa, controlli tastiera/pulsanti/swipe, punteggio e record locale, evento progressi merge-2048.
+- Cloud progress: ID merge-2048 già presente nell'allowlist client e nella migrazione RPC del branch; test PostgreSQL isolato esteso per verificare l'accettazione dell'ID. La RPC resta assente dal database live finché la migrazione non è autorizzata e applicata.
+- PWA: cache aggiornata a cashup-v9 includendo script Arcade e nuovo motore.
+- Test: aggiunti test:arcade-favorites e test:merge-2048; aggiornati test di espansione e test PostgreSQL; workflow native e cross-platform includono i controlli.
+- Stato: implementazione nel branch PR #32; CI del nuovo head e QA fisico ancora da verificare. Nessun deploy o modifica live.
