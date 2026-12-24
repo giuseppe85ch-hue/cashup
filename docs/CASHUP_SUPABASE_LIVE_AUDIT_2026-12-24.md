@@ -83,3 +83,28 @@ Altre relazioni hanno CASCADE o SET NULL. Le sei FK sopra possono impedire la ca
 
 ## 9. Confini dell'audit
 Sono state eseguite soltanto letture di progetto, schema, migration history, Edge Function source, issue/advisors e query SELECT. Nessuna migrazione, modifica SQL, modifica RLS, modifica Auth, deploy Edge Function, lettura di secret, cancellazione account o spesa è stata eseguita.
+
+
+## Addendum verifica live ripetuta — 24 dicembre 2026, 19:28 UTC
+Questa sezione aggiorna la fotografia precedente con chiamate read-only al progetto Supabase live `fzcricigqqpzcujrenkf`. Nessun DDL, DML, deploy, modifica Auth/RLS, lettura di secret o spesa è stata eseguita.
+
+### Stato e migrazioni
+- Progetto `ACTIVE_HEALTHY`, regione `eu-west-1`, PostgreSQL `17.12.0.000`.
+- Migration history restituisce ancora 16 migrazioni applicate, ultima `20261214142151_harden_cashup_definer_search_paths`. La divergenza storica delle prime migrazioni BRAIN e l'assenza live della migrazione `20261222130000_cashup_atomic_game_progress` restano da risolvere; non fare reset/db push.
+- Quattro Edge Functions risultano ACTIVE: `cashup-ad-reward-verify` v1 (JWT off, HMAC nel codice), `cashup-brain-status` v4, `cashup-brain-ai-review` v2, `cashup-brain-free-planner` v3. Non è presente `cashup-account-delete` nell'elenco.
+
+### RLS e tabelle applicative
+Query read-only su `pg_class` e `pg_policy`: 20 tabelle applicative tra public/private; tutte con RLS attivo; 16 anche con FORCE RLS; quattro senza FORCE RLS: `cashup_ad_reward_events`, `cashup_engagement_daily`, `cashup_mission_verifications`, `cashup_notification_preferences`. Tutte le 20 tabelle hanno almeno una policy.
+
+### BRAIN e dati aggregati
+- 550 `brain_agents`, tutti `planned`; 0 active, 0 testing; 0 approvals, 0 tasks.
+- Progressi giochi: 1; progressi contenuto: 0; punti ledger: 0; commissioni: 0.
+- Le impostazioni storiche documentate restano `autonomy_enabled=false`, emergency stop true e max automated spend €0; non è stata chiesta né eseguita attivazione.
+
+### Funzioni e sicurezza
+- La query a `pg_proc` non trova `public.cashup_save_game_progress`; trova invece tre funzioni SECURITY DEFINER: `cashup_claim_verified_ad_reward(uuid)`, `cashup_claim_verified_mission(text)`, `cashup_record_app_visit()`.
+- Supabase Issues API: nessun finding critical restituito; un warning Leaked Password Protection disattivata; tre warning per le funzioni SECURITY DEFINER eseguibili da authenticated; 13 warning informativi per indici non usati. Warning non equivale a certificazione di sicurezza.
+- Sei foreign key verso `auth.users` restano `ON DELETE NO ACTION`: brain_approvals (requested_by, decided_by), brain_audit_log.actor_user_id, brain_memory.created_by, brain_settings.updated_by, brain_tasks.created_by. L'account deletion continua a essere un blocco reale e non va implementata senza decisione di retention/anonymization.
+
+### Conclusione operativa
+La base dati esiste ed è protetta da RLS, ma non è una piattaforma CASHUP finanziaria o di gioco completamente operativa. La sincronizzazione cloud dei progressi non è attiva; il sistema account deletion non è attivo; gli agenti BRAIN sono solo planned; i flussi premi/commissioni non mostrano eventi/ledger/commissioni. Nessuna modifica live è stata effettuata.
