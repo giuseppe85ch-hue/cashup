@@ -6,6 +6,8 @@ const arcade = fs.readFileSync("games/arcade.js", "utf8");
 const extra = fs.readFileSync("games/extra-arcade.js", "utf8");
 const register = fs.readFileSync("games/PLAYABLE_GAMES.md", "utf8");
 const cloud = fs.readFileSync("games/cloud-progress.js", "utf8");
+const merge = fs.readFileSync("games/merge-2048.js", "utf8");
+const mergeEngine = fs.readFileSync("games/merge-2048-engine.js", "utf8");
 const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race", "merge-2048"];
 for (const id of ids) {
   assert.ok(register.includes("| "+id+" |"), "missing playable register entry: "+id);
@@ -44,7 +46,8 @@ assert.ok(page.includes("Sette prototipi aggiuntivi"), "second expansion descrip
 assert.ok(arcade.includes("Memory CASHUP") && arcade.includes("Sfida matematica") && arcade.includes("Quiz rapido"), "the first arcade section must contain three games");
 assert.equal((extra.match(/NUOVO PROTOTIPO/g)||[]).length,6,"expected six games in the first expansion");
 assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected six legacy games in the second expansion");
-assert.ok(source.includes("Fondi le tessere"), "the seventh merge-2048 game must be mounted in the second expansion");
+assert.ok(merge.includes("Fondi le tessere"), "the seventh merge-2048 game must be mounted in the second expansion");
+assert.ok(page.includes('src="/games/merge-2048-engine.js"') && page.includes('src="/games/merge-2048.js"'), "merge-2048 engine and UI must be loaded after the six legacy expansion games");
 assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflexActive=false;clearInterval\(reflexTimer\)/,"reflex game must finish once and clear its timer");
 assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
 assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\|merge-2048\)\$/,"cloud progress must allow all sixteen playable game IDs");
@@ -64,9 +67,10 @@ assert.match(cloud,/while \(pendingEvents\.length && currentUserId === userId\)/
 assert.match(cloud,/currentUserId !== userId\) \{\s*void flushPending\(currentUserId\)/,"queued events must resume under the new session after an old flush exits");
 
 
-assert.match(source, /bestKey = "cashup_game_best_" \+ key/, "merge-2048 must persist a local best score");
-assert.match(source, /grid\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");
-assert.match(source, /if\s*\(\s*before\s*===\s*board\.join\(","\)\s*\)\s*return/, "merge-2048 must ignore moves that do not change the board");
+assert.match(merge, /const bestKey = "cashup_game_best_merge-2048"/, "merge-2048 must persist a local best score");
+assert.match(merge, /boardEl\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");
+assert.match(merge, /if\(!result\.changed\) return/, "merge-2048 must ignore moves that do not change the board");
+assert.match(mergeEngine, /changed: next\.some\(/, "merge engine must report whether a move changed the board");
 assert.equal(ids.length,16,"expected sixteen unique playable game IDs");
 assert.match(register, /Status: 16 playable arcade prototypes/);
 process.stdout.write("PASS: sixteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
