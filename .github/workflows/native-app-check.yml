@@ -35,6 +35,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm ci
+      # Validates all indexed main-game shards and their authoritative index; concepts are not release-ready games.
       - name: Validate CASHUP Games catalog
         run: node scripts/validate-games.mjs
       - name: Check native step-counter config plugin syntax
