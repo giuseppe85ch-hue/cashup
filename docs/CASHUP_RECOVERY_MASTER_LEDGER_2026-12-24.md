@@ -365,3 +365,7 @@ Issue #39 aperta; prodotto approvato come direzione/IP, ma stato reale: prototip
 
 ## Addendum Auctions & Commerce Desks (24/12/2026)
 Confermata la presenza di Auctions Desk, Seller Catalog & Stock e Orders & Returns. Tutti sono prototipi localStorage senza Supabase/backend/provider; i test associati sono statici. Aste preservate come parte dell'ecosistema, ma offerte non vincolanti e nessun escrow/payment. Catalogo seller non pubblica prodotti; Orders & Returns non incassa né rimborsa. Migrazioni commerce branch-only non live. Dettagli in `CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md`.
+
+
+## Addendum LocalPost AI e ReputaAI (24/12/2026)
+Audit diretto di core/UI/test/spec: LocalPost usa template statici per copy e bozze localStorage; ReputaAI usa risposte predefinite per rating/keyword e localStorage. Entrambi hanno test deterministici, ma nessun modello AI/LLM, backend/multi-tenant, connettore social/review, pubblicazione reale, analytics provider o billing. “Mark as published” in ReputaAI è stato locale. Dettagli e roadmap in `CASHUP_LOCALPOST_REPUTAAI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
