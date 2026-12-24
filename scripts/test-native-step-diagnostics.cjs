@@ -29,11 +29,11 @@ for (const token of [
   "CASHUP_STEP_PERMISSION",
 ]) assert.ok(bridge.includes(token), `Missing bridge diagnostic field: ${token}`);
 
-assert.match(service, /Sensor\.TYPE_STEP_COUNTER\s*->\s*recordStepCounter\(sample\)/);
-assert.match(service, /Sensor\.TYPE_STEP_DETECTOR\s*->/);
-assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
-assert.match(service, /if \(delta <= maximumPlausibleDelta\) todayTotal \+= delta/);
-assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
+assert.match(service, /Sensor\\.TYPE_STEP_COUNTER\\s*->\\s*recordStepCounter\\(sample\\)/);
+assert.match(service, /Sensor\\.TYPE_STEP_DETECTOR\\s*->/);
+assert.match(service, /Sensor\\.TYPE_ACCELEROMETER\\s*->/);
+assert.match(service, /if \\(delta <= maximumPlausibleDelta\\) todayTotal \\+= delta/);
+assert.doesNotMatch(service, /todayTotal\\s*\\+=\\s*preferences\\.getLong\\("detector_events_today"/);
 console.log("Native step-counter sensor diagnostics and non-double-counting checks passed.");
 
 const app = fs.readFileSync("App.js", "utf8");
@@ -54,3 +54,17 @@ for (const token of [
   'Ultimo delta contatore:',
   'Massima accelerazione lineare osservata:'
 ]) assert.ok(page.includes(token), `Missing diagnostics UI field: ${token}`);
+
+// Keep the iOS HealthKit per-source diagnostic path covered too. Sample totals
+// are diagnostic only; the daily aggregate remains the value used for steps.
+for (const token of [
+  'HealthKit.queryQuantitySamples({',
+  'const grouped = new Map()',
+  'const sourceId = sample.sourceId || "origine-sconosciuta"',
+  'current.samples += 1',
+  'current.steps += Math.max(0, Number(sample.value) || 0)',
+  'sendResult(requestId, { sources, sampleCount: (samples || []).length })'
+]) assert.ok(app.includes(token), `Missing iOS HealthKit source diagnostic: ${token}`);
+assert.ok(app.includes('getTodayStepSources: function ()'), 'Native bridge must expose source diagnostics');
+assert.ok(app.includes('message.type === "CASHUP_GET_STEP_SOURCES"'), 'Native message handler must route source diagnostics');
+console.log("iOS HealthKit per-source diagnostics and native bridge routing checks passed.");
