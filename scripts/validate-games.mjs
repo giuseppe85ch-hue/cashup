@@ -39,10 +39,16 @@ const index = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-index
 if (index.total_concepts !== total) {
   throw new Error("Catalog index total_concepts mismatch: expected " + total + ", found " + index.total_concepts);
 }
-if (index.target_concepts !== null || index.target_categories !== 600 ||
-    index.planned_categories !== 500 || index.launch_target_complete_games !== 2000000 ||
-    index.targets?.totalIndexedCategoryRecords !== 1000) {
-  throw new Error("Catalog index contains obsolete targets or incorrect discovery record count");
+const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-policy.json"), "utf8"));
+if (index.target_concepts !== null ||
+    index.target_categories !== policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories ||
+    index.planned_categories !== policy.taxonomy.catalogDiscovery.plannedAdditionalCategories ||
+    index.launch_target_complete_games !== policy.mainCatalog.launchReadyGames ||
+    index.targets?.mainCatalogMinimumCompleteGames !== policy.mainCatalog.minimumCompleteGames ||
+    index.targets?.mainCatalogLaunchReadyGames !== policy.mainCatalog.launchReadyGames ||
+    index.targets?.miniGamesLaunchReady !== policy.miniGames.requiredLaunchReadyCount ||
+    index.targets?.totalIndexedCategoryRecords !== policy.taxonomy.catalogDiscovery.indexedCategoryRecords) {
+  throw new Error("Catalog index targets do not match the authoritative game catalog policy");
 }
 if (!Array.isArray(index.files) || index.files.length !== files.length) {
   throw new Error("Catalog index file list mismatch: expected " + files.length + " files");
@@ -73,7 +79,6 @@ for (const entry of index.files) {
 if (indexedPaths.size !== expectedPaths.size) throw new Error("Catalog index is missing one or more source files");
 if (indexedTotal !== total) throw new Error("Catalog index file counts sum to " + indexedTotal + ", expected " + total);
 const plan = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-350-categories-plan.json"), "utf8"));
-const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-policy.json"), "utf8"));
 if (plan.status !== "historical_superseded_600_category_plan_snapshot") {
   throw new Error("Legacy 600-category plan must remain explicitly historical");
 }
