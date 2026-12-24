@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = process.cwd();
+// The authoritative 20,000-concept catalogue is the 19-file list in games/catalog-index.json.\n// The unindexed catalog-1000.json is retained as a legacy source and is not added to current totals.\nconst root = process.cwd();
 const files = [
   "catalog.json",
   "catalog-2001-3000.json",
