@@ -1171,3 +1171,8 @@ La policy del catalogo impone:
 - veicoli originali/fittizi come impostazione predefinita; marchi, loghi, design protetti, circuiti, eventi e likeness reali richiedono autorizzazioni;
 - ogni gioco deve avere loop di gioco distinto, contenuti, UX, accessibilità, localizzazione, privacy/sicurezza, test automatici, QA su dispositivi, revisione prestazioni e approvazione release;
 - concept, scaffold, variazione procedurale, reskin, rotazione di mappa o preset di difficoltà non valgono come giochi completi.
+
+
+## Addendum di provenienza — decisioni giochi (24/12/2026)
+
+La decisione utente recuperata del 21/12/2026 23:34 UTC è: catalogo principale «più di 25 milioni» e «25 milioni non lo consideriamo più». Il requisito è quindi superiore a 25.000.000; non è un target esatto di 25M e non è stata recuperata una soglia numerica per il lancio principale. L'utente ha richiesto 20.000 mini-giochi in una sezione separata, esclusi dal conteggio principale. I valori 20.000.000 di giochi principali al lancio e 6.500.000 mini-giochi provenivano da precedenti riepiloghi dell'assistente e non sono decisioni primarie dell'utente: non devono restare attivi.
