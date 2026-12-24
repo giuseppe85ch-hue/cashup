@@ -1627,3 +1627,28 @@ At the same head, PR #32 remains open, draft, unmerged, with 538 changed files a
 
 ## T.7 Remaining verification work
 The following remain distinct workstreams: reconcile every branch migration against live migration history and schema; enumerate all policies, grants, triggers, RPCs and FK actions; inspect every Edge Function authorization/role boundary and negative-path test; confirm deployed function versions and secret configuration without exposing secret values; map all 84 modules to specialized UI, server routes, tables, policies, tests and live status; and verify store-distribution/release artifacts on actual target devices.
+
+
+# Appendix U — 84-module registry/specification/API crosswalk (24 December 2026)
+
+## U.1 Exact identity reconciliation
+The current branch files `ecosystem/modules.json`, `ecosystem/module-specifications.json` and `ecosystem/api-contracts.json` were fetched and parsed. Results:
+- Registry: 84 modules, 22 categories; readiness 1 active, 10 beta, 73 planned.
+- Module specifications: 84 entries, 420 named workspace definitions (five per module); readiness 1 active, 2 beta, 81 planned.
+- API contract: 84 domain models, 19 shared endpoints, and named commerce flows for marketplace, auctions, affiliate, ads and rewards.
+- All 84 module IDs are unique in each corresponding list; the three ID sets match exactly. No missing or extra module IDs were found.
+- Each API domain model has a generic shape with module ID, entity name, fields, operations, authorization and audit metadata. This is a declared contract, not proof of a deployed API implementation.
+
+## U.2 Eight readiness discrepancies
+The registry marks eight governance/business desk modules as beta, while their module specifications mark them planned:
+`security-continuity-desk`, `international-compliance-readiness`, `notice-appeals-desk`, `anti-fraud-reward-protection`, `monetization-control-center`, `revenue-settlement-reconciliation`, `pricing-unit-economics`, `financial-commerce-reconciliation`.
+This is a source-of-truth discrepancy between two registries. It must be reconciled deliberately; neither label alone demonstrates production readiness.
+
+## U.3 Eight route discrepancies
+The same eight modules use specialized HTML paths in `modules.json` (for example `/ecosystem/security-continuity-desk.html`) but shorter conceptual routes in their module specifications (for example `/security`). The other 76 module routes align. The specialized paths are the explicit registry paths; the shorter specification routes should be treated as aliases/intent until routing is confirmed. No automatic rewrite is implied by this audit.
+
+## U.4 What the 84-module inventory proves and does not prove
+The 84 IDs are consistently represented across registry, specifications and API domain-model inventory. The 420 workspaces are named workspace definitions, not 420 separately completed applications. The 84 domain models are contract records, not 84 fully implemented server APIs. Readiness counts are planning metadata, not end-to-end certification. The separate UI, business logic, persistence, authorization, moderation, provider integration, localization, accessibility, security, operations and release gates still require module-by-module evidence.
+
+## U.5 Next crosswalk gates
+For each of the 84 modules, map: registry entry; specification; API model and operations; UI route/file; specialized desk mapping; SQL tables and migration; RLS policies/grants; RPC/Edge Functions; tests; live deployment state; provider dependencies; localization/accessibility; monetization; release evidence. Record explicit `not implemented` or `not deployed` where no evidence exists rather than inferring readiness.
