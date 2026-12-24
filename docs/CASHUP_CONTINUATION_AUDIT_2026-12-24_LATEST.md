@@ -38,3 +38,11 @@ Audit read-only precedente: 20 tabelle applicative tutte RLS, 16 FORCE RLS, 4 no
 - Library: 102 elementi inventariati e paginati; 15 ZIP (9 contenuti unici), 7 HTML, 4 APK debug (3 contenuti unici), 32 PNG, 36 JPEG, 2 PDF, 2 XLSX, 3 TXT, 1 JSON.
 - Repository: 613 file nel tree corrente; inventari metadata e changelog append-only aggiornati.
 - Nessun merge, deploy, migrazione live, spesa, provider, contratto o movimento di denaro eseguito.
+
+
+## Aggiornamento CI/branch successivo — head documentale 3f4b3f81
+- Branch head attuale dopo i commit documentali: `3f4b3f81ceccc61263513754bf9ef67810feb68e`; tree 654 entries/614 file/40 dirs, non troncato.
+- PR #32 open, draft, non merged, 565 file changed, mergeable true / mergeable_state unstable.
+- Compare main: 2.212 commit ahead, 2 behind; 300 file diff. I due commit mancanti su branch restano la correzione e la rimozione di Reflex Arena su main.
+- Ultima suite completa avviata sul commit codice `f5e44872685e0a7c2952222443616d68adfef3c3`: dependency security SUCCESS; product workspace SUCCESS; native expo-check SUCCESS ma android-release CANCELLED; cross-platform: 8 job SUCCESS (account deletion SQL, shared commerce security, tile game undo, commerce orders/returns/settlements, financial ledger, game progress owner isolation/RPC, trust report security, web/PWA) e iOS project/JS bundle CANCELLED. Non è un rilascio Android/iOS e non è CI interamente verde.
+- I commit successivi hanno aggiornato documentazione/registro; nessun deploy o merge.
