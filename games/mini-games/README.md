@@ -1,5 +1,19 @@
 # CASHUP Mini-Games
 
+## Current standalone playable register
+
+Four standalone mini-games currently have gameplay implementations: Memory Grid, Reflex Arena, Number Sprint and Brick Orbit. They are not certified production releases; runtime, device, accessibility and regression gates must pass before release.
+
+## Memory Grid
+
+- File: `memory-grid.html`
+- Type: original sequence-memory game on a 5×5 grid.
+- Play loop: observe a growing random sequence, repeat it in order, gain levels and points, three errors end the session.
+- Controls: 25 semantic buttons, touch-friendly input.
+- Persistence: best score stored locally; no account or network dependency.
+- Verification: static source checks are wired into the game catalog test; real-device and runtime QA remain required.
+
+
 ## Reflex Arena
 
 - File: `reflex-arena.html`
