@@ -1,12 +1,12 @@
 # CASHUP — Inventario fonti Library (snapshot 24/12/2026)
-  
+
 ## Metodo e copertura
 - Elenco Library consultato in modo ricorsivo, due pagine da 100 + 2 risultati finali: **102 elementi** restituiti, nessun warning e nessun cursore residuo.
 - Questa lista è un inventario metadati, non prova che tutti i file siano stati aperti e letti.
-- Sono inclusi qui gli artefatti riconducibili al progetto CASHUP; file personali non CASHUP (es. documenti amministrativi) e immagini numeriche non attribuite con certezza al progetto sono esclusi da questo indice pubblico.
+- Sono inclusi gli artefatti CASHUP riconoscibili dal nome e dalla tipologia; documenti personali non CASHUP (inclusi documenti amministrativi) e immagini numeriche non attribuite con certezza al progetto sono esclusi.
 - I nomi duplicati/varianti sono conservati come elementi separati. Non sovrascrivere gli originali.
-  
-## Artefatti CASHUP individuati
+
+## Artefatti CASHUP individuati (53)
 - `index(2)(1).html` — text/html, 7111 byte
 - `CASHUP_piano_lancio_globale(1).zip` — application/zip, 4166 byte
 - `CASHUP_mobile_supabase_v2(1).zip` — application/zip, 7597 byte
@@ -31,9 +31,6 @@
 - `Identità Cashup: Ecosistema Premium Regali.png` — image/png, 2378020 byte
 - `Brand identity CASHUP: ecosistema neon vele con oro.png` — image/png, 1933225 byte
 - `CASHUP: Ecosistema digitale globale.png` — image/png, 1879574 byte
-- `72709.jpg` — image/jpeg, 135774 byte
-- `72708(1).jpg` — image/jpeg, 93789 byte
-- `72708.jpg` — image/jpeg, 93789 byte
 - `CASHUP-Android-debug.apk` — application/octet-stream, 115749006 byte
 - `cashup-steps-debug.apk` — tipo non specificato, 114830433 byte
 - `CASHUP_scheda_stato_tecnico_2026-11-19.txt` — text/plain, 3708 byte
@@ -63,14 +60,14 @@
 - `CASHUP_v2_prototipo.zip` — application/zip, 4957 byte
 - `index.html` — text/html, 11460 byte
 - `CASHUP_web_prototype.zip` — application/zip, 4625 byte
-  
+
 ## Gruppi da esaminare/riconciliare
 - ZIP e sorgenti: piani di lancio, pacchetto completo avvio, backend starter, mobile v1/v2, web prototype, v2 prototype, Android project/source.
-- Prototipi HTML: `index.html`, `index(1).html` … `index(4).html`, `index(2)(1).html`, `tap-rush.html`.
+- Prototipi HTML: `index.html`, varianti numerate, `tap-rush.html`.
 - APK debug: `app-debug.apk`, `app-debug(1).apk`, `CASHUP-Android-debug.apk`, `cashup-steps-debug.apk`. Sono artefatti debug e non prove di release certificata.
 - Documenti economici: `CASHUP_piano_economico.xlsx` e copie/versioni.
 - Brand e UI: loghi, palette, banner, schermate ecosistema, Market, Deals, KIDS e dashboard.
-- Materiali tecnici: `CASHUP_scheda_stato_tecnico_2026-11-19.txt`, guide Android e package.json.
-  
+- Materiali tecnici: scheda stato tecnico, guide Android e package.json.
+
 ## Limite importante
 L'inventario Library non contiene automaticamente l'intero storico conversazionale né i contenuti completi di tutti i file. Ogni ZIP/documento va aperto, comparato con il repository e classificato come originale, duplicato, variante, superato o fonte di decisione. Nessun APK debug va trattato come release.
