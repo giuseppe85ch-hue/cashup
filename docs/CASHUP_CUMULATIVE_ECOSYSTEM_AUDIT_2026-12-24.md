@@ -112,3 +112,14 @@ Ogni filone deve produrre evidenza e criteri di chiusura; non chiudere issue o d
 - Nessun test fisico eseguito dall'audit.
 - Nessuna modifica live, merge, deploy, migrazione o spesa.
 - Il presente documento aggiunge una fotografia cumulativa, non sostituisce la cronologia né il documento maestro.
+
+
+## Addendum 24 dicembre 2026 — snapshot successivo e correzioni
+
+Il registro persistente corrente è `docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md`; indice: `docs/CASHUP_RECOVERY_INDEX.md`. Alla nuova scansione il branch contiene 628 oggetti (588 file, 40 directory; non troncato), mentre `main` ne contiene 78. PR #32 resta aperta, draft e non merged.
+
+La matrice `ecosystem/cost-funding-matrix.json` e il traceability registry riportano 33 divisioni e 84 mapping. `ecosystem/division-monetization-map.json` contiene 26 voci: discrepanza da risolvere, senza eliminare o accorpare le voci.
+
+La correzione della policy giochi ha separato zero mini-giochi release-verified da quattro mini-game prototypes. Il limite massimo del catalogo principale resta non specificato (null), non si attribuisce al fondatore un target illimitato senza fonte primaria. Sul commit `ca21cf5285dd0fab5b02ea0c1ab0e04159a59244`, product workspace e dependency security sono SUCCESS; cross-platform e native erano in corso. Il successivo head `ea892e84df100314b06fd25dedb2916c682da7fa` aveva run CI nuove pending/queued al momento della lettura.
+
+La nuova scansione ha evidenziato anche che i cataloghi opportunità hanno unità di conteggio diverse e sovrapposizioni non completamente deduplicate; il totale aggregato non rappresenta prodotti unici. Nessuna modifica live, merge, deploy o spesa.
