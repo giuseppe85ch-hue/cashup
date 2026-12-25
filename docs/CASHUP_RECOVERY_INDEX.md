@@ -98,3 +98,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Latest CI job-level status: product/security/Expo/web/account deletion/tile undo success; Android release, iOS bundle and financial-ledger cancelled/incomplete; other DB tests pending.
 
 - `CASHUP_PROFIT_AND_MONETIZATION_CROSSWALK_2026-12-25.md`: verifica 5.000 record e proposta di collegamento commerciale, non ancora validata.
+
+
+## 25/12/2026 — division revenue gates
+- `CASHUP_DIVISION_REVENUE_GATES_2026-12-25.md`: estratti 33 modelli economici e gate dalla matrice originale; non equivale a validazione commerciale o attivazione. Nessuna spesa autorizzata.
