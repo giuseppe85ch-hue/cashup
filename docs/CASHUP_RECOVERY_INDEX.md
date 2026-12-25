@@ -110,3 +110,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 25/12/2026 — divisioni trasversali
 - `ecosystem/transversal-commercial-gaps-2026-12-25.json`: conservati scope, modelli economici e gate delle 8 divisioni senza corrispondenza commerciale diretta; non sono nuove approvazioni. Verificati 8 record su GitHub.
+
+
+## 25/12/2026 — controllo strutturale crosswalk
+- `scripts/validate-commercial-crosswalk.mjs`: aggiunto controllo di copertura, unicità, riferimenti bidirezionali e divisioni trasversali. Script salvato; esecuzione CI non verificata. Non certifica la validità commerciale o l'implementazione.
