@@ -140,3 +140,8 @@ La lettura diretta di `supabase_migrations.schema_migrations` restituisce le 16 
 | 20261214142151 | harden_cashup_definer_search_paths |
 
 Le prime 12 sono anche elencate nella scheda tecnica Library del 19/11; le ultime quattro risultano dal catalogo migration live ma non erano riportate in quella scheda. Nessuna delle 16 coppie è presente nella directory migrations del branch.
+
+
+## 14. Archivi Library completi ispezionati
+La revisione si è estesa a tutti i 15 ZIP Library, non soltanto ai tre pacchetti backend/mobile iniziali. Due schemi SQL del 17/11 sono stati recuperati: `CASHUP_backend_starter/schema.sql` e `CASHUP_pacchetto_completo/database/schema_iniziale.sql`. Sono starter schema, non migration baseline live. Gli altri archivi contengono progetti Android/Expo, prototipi e documenti di piano; nessuno contiene le 16 migration SQL applicate al live.
+I requisiti e le decisioni storiche iniziali (MVP, soglie STEPS, country-by-country, obiettivo economico ipotetico 25.000 €/mese) sono conservati come storia, non sostituiscono le decisioni più recenti. Dettaglio: `docs/CASHUP_HISTORICAL_LIBRARY_ARCHIVES_AND_EARLY_DECISIONS_2026-12-25.md`.
