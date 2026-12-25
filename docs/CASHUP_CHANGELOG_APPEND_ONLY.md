@@ -384,3 +384,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Le prime 12 corrispondono alla scheda tecnica Library del 19/11; altre 4 (create_cashup_daily_steps, player_progress_saves, cashup_engagement_rewards_notifications, harden_cashup_definer_search_paths) non erano riportate nella scheda.
 - Confronto con branch: 17 file migration dal 15/12 al 22/12; nessuna delle 16 versioni live è presente nel branch.
 - Tabella completa aggiunta a `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`.
+
+
+## 2026-12-25 — CASHUP-20261225-010 — riconteggio completo categorie giochi
+- Letti e aggregati tutti i 19 shard del catalogo principale: 20.000 record, 20.000 ID univoci.
+- Riconteggio campo category: 171 etichette effettivamente usate; 100 presenti come existing_category, 8 presenti come planned_category, 63 mancanti dall'indice.
+- 37 record categoria con count discordante (29 esistenti: 100 indicati vs 200 reali; 8 pianificati: 0 indicati vs 100 reali).
+- 892 record tassonomici non usati; somma count indice 10.000 vs 20.000 record effettivi.
+- Dettaglio completo salvato in `docs/CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`; audit principale aggiornato.
+- Nessuna correzione automatica della tassonomia: occorre distinguere categorie canoniche, alias e sottocategorie preservando i valori raw.
