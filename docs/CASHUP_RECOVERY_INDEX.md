@@ -102,3 +102,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 25/12/2026 — division revenue gates
 - `CASHUP_DIVISION_REVENUE_GATES_2026-12-25.md`: estratti 33 modelli economici e gate dalla matrice originale; non equivale a validazione commerciale o attivazione. Nessuna spesa autorizzata.
+
+
+## 25/12/2026 — crosswalk commerciale candidato
+- `ecosystem/commercial-crosswalk-candidates-2026-12-25.json`: 26 voci commerciali, 33 divisioni economiche, 84 collegamenti modulo; 8 divisioni senza corrispondenza diretta candidata. Collegamenti da validare per funzione, non nuove approvazioni o attivazioni.
