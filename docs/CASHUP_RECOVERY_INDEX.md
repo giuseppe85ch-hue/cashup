@@ -161,3 +161,13 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Cataloghi specializzati: Machines & Mobility 326, Electronics & Technology 64, Electric Motors & Powertrain 120; concept only.
 - Espansione tassonomica 21/12 (20M launch / 6,5M mini-games) conservata come artefatto storico non normativo rispetto alla decisione successiva.
 - Changelog append-only: evento `CASHUP-20261225-005`.
+
+
+## 25/12/2026 — Supabase live/source reconciliation
+- `CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`: read-only audit of live schema, RLS/FORCE RLS, migration history, Edge Functions, BRAIN settings, advisors, account deletion, game progress and commerce tables.
+- Recuperati nel repository i sorgenti delle tre Edge Functions BRAIN attive live: planner v3, status v4, AI review v2; nessun deploy.
+- Corretto nel branch il parser Bearer dell'account deletion; aggiunta asserzione test. La funzione resta non deployata e sei FK BRAIN live restano NO ACTION.
+- Migrazioni: 16 versioni applicate live non coincidono con le 17 migrazioni presenti nel branch. Recupero della baseline storica necessario prima di ogni migrazione.
+- Live: 19 tabelle public con RLS, 15 con FORCE RLS; 4 Edge Functions attive; 550 agenti BRAIN tutti planned; autonomia disabilitata e spesa massima automatica €0.
+- Webhook rewarded ads live v1 non include il timestamp/replay gate presente nel sorgente repository. Config e test repository riallineati; deploy non eseguito.
+- Changelog append-only: evento `CASHUP-20261225-006`.
