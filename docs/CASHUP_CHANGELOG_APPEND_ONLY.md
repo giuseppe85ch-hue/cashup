@@ -304,3 +304,14 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Library:** inventario 24/12 102 file, 53 artefatti CASHUP; APK debug e prototipi non sono release. La ricerca semantica non sostituisce esame contenutistico di ogni artefatto.
 - **Nuovo audit:** `docs/CASHUP_RECONCILIATION_CATALOGS_MODULES_REPOSITORY_2026-12-25.md`, commit `d6d0b266f5348068c766dbc74ad9ae69eef3f4d6`.
 - Nessun merge, deploy, migrazione live, provider, spesa o contratto.
+
+
+## 2026-12-25 — CASHUP-20261225-004 — riconciliazione registry/specification/CI
+- **Origine:** prosecuzione della richiesta di recupero integrale e audit diretto del branch.
+- **Verifiche:** 84 ID registry e 84 ID specifiche, nessun ID mancante/extra; 420 workspace definitions; 84 API/domain contracts; 1 active, 10 beta, 73 planned nel registry; 1 active, 2 beta, 81 planned nelle specifiche.
+- **Discrepanze confermate:** otto moduli con registry status beta e spec readiness planned; per gli stessi otto moduli differiscono anche le route (desk HTML vs route workspace). ID: security-continuity-desk, international-compliance-readiness, notice-appeals-desk, anti-fraud-reward-protection, monetization-control-center, revenue-settlement-reconciliation, pricing-unit-economics, financial-commerce-reconciliation.
+- **Analisi test:** validator SQL↔registry verifica status/route; validator implementation e readiness non confrontano status/readiness e route fra registry e specifiche. Non è stata applicata una correzione arbitraria: prima serve definire la semantica canonica dei campi.
+- **CI sul head e381e1c:** product workspace SUCCESS; dependency security SUCCESS; native app IN_PROGRESS (expo-check SUCCESS, android-release IN_PROGRESS); cross-platform PENDING. CI complessiva non verde.
+- **Repository:** tree 663 entry, non troncato; PR #32 open/draft/non-merged, 2.253 commit, 574 file modificati. Nomi file PR acquisiti, ma non equivale a revisione di tutte le 574 patch.
+- **Nuovo audit:** `docs/CASHUP_MODULE_REGISTRY_SPEC_RECONCILIATION_2026-12-25.md`, creato sul branch con commit `7f928d216bf0c36ab23a31f28ba56b3a3df72f33`.
+- **Limiti e sicurezza:** nessuna modifica a main, merge, deploy, migrazione Supabase live, spesa, provider o contratto. La revisione Library dei 102 file e la revisione patch per patch della PR restano attività distinte.
