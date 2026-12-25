@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-25",
+  "source": "ecosystem/cost-funding-matrix.json",
+  "purpose": "Preserve transversal divisions absent from direct commercial crosswalk; source models and gates, not new approval.",
+  "rows": [
+    {
+      "id": "division-01",
+      "name": "Core platform, accounts & identity",
+      "scope": "PWA/native/web, authentication, profiles, account lifecycle",
+      "models": "none directly; enables all divisions",
+      "gates": "release/security/privacy and device QA",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "account"
+      ]
+    },
+    {
+      "id": "division-02",
+      "name": "Steps, movement & health integrations",
+      "scope": "step counter, HealthKit/Android sensors, engagement",
+      "models": "partner-funded missions, sponsorship, ads where lawful",
+      "gates": "physical accuracy, anti-fraud, accessibility, funding",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "steps"
+      ]
+    },
+    {
+      "id": "division-03",
+      "name": "Rewards, wallet & loyalty",
+      "scope": "points, rewards, cashback, redemptions, wallet",
+      "models": "partner-funded cashback, funded offers, loyalty sponsorship",
+      "gates": "funds segregation, ledger, KYC/AML applicability, payout tests",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "wallet",
+        "rewards",
+        "rewards-business"
+      ]
+    },
+    {
+      "id": "division-24",
+      "name": "Fragrance & daily-use products",
+      "scope": "perfumes, everyday essentials, product discovery",
+      "models": "affiliate, seller commission, sponsored discovery",
+      "gates": "product safety, labelling, cosmetics compliance, claims",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "fragrance",
+        "beauty-care",
+        "fashion"
+      ]
+    },
+    {
+      "id": "division-28",
+      "name": "Advertising & publisher network",
+      "scope": "direct ads, publisher tools, campaign measurement, media kit",
+      "models": "CPM/CPC/CPL/fixed sponsorship, publisher share",
+      "gates": "consent, disclosures, invalid traffic, child safety, proof of delivery",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "advertising-network",
+        "monetization-control-center"
+      ]
+    },
+    {
+      "id": "division-29",
+      "name": "Affiliate & partner commerce",
+      "scope": "affiliate programs, partner leads, offerwalls, referrals",
+      "models": "commission on approved and paid referrals",
+      "gates": "terms, geo eligibility, attribution, reversal, payment evidence",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "business-procurement",
+        "partner-network"
+      ]
+    },
+    {
+      "id": "division-30",
+      "name": "Internationalization & localization",
+      "scope": "languages, currencies, RTL, country-specific product adaptation",
+      "models": "enables all revenue streams; localization services/licensing",
+      "gates": "country-by-country legal, tax, consumer and data requirements",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "global-translate"
+      ]
+    },
+    {
+      "id": "division-31",
+      "name": "Trust, safety, legal & operations",
+      "scope": "moderation, privacy, security, fiscal admin, support, continuity",
+      "models": "risk reduction; B2B trust/compliance services only if separately validated",
+      "gates": "mandatory before affected launch; no automated legal/tax conclusions",
+      "review": "transversal; no direct commercial entry; do not infer missing approval",
+      "module_ids": [
+        "business-suite",
+        "business-intelligence",
+        "security-privacy-center",
+        "support-center",
+        "security-continuity-desk",
+        "international-compliance-readiness",
+        "notice-appeals-desk",
+        "anti-fraud-reward-protection"
+      ]
+    }
+  ],
+  "commercial_policy": "cashup-division-level-monetization-map",
+  "activation": "none"
+}
