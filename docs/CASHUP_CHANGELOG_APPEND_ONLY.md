@@ -294,3 +294,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Library:** ricerca semantica ha restituito 102 elementi e nessun cursore residuo; evidenziati documenti Android storici, scheda tecnica 19/11, prototipi HTML e tap-rush. Ricerca non equivale a revisione completa file-per-file dei 102 elementi.
 - **Nuovo audit:** `docs/CASHUP_DEEP_RECOVERY_CI_AND_LIBRARY_AUDIT_2026-12-25.md`, commit `ea4346483fa4da15139ba2b6d2e3a0dd9a9ec7d5`.
 - **Stato:** checkpoint verificabile salvato. Nessun merge, deploy, modifica live, spesa o provider attivato. La PR e i workflow devono essere ricontrollati poiché gli stati sono dinamici.
+
+
+## 2026-12-25 — CASHUP-20261225-003 — riconciliazione cataloghi, moduli e repository
+- **Nuova fotografia Git:** tree ricorsivo 662 entry, truncated=false; gli inventari 24/12 con 644/645 entry e 604/605 blob sono storici e vanno rigenerati. PR #32 open/draft/non-merged, 2.250 commit e 573 file al momento della lettura.
+- **CI sul head 99be351:** product workspace SUCCESS; dependency security SUCCESS; expo-check SUCCESS; android-release IN_PROGRESS; cross-platform PENDING. CI complessiva non verde.
+- **Decisioni giochi:** riletto `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`: principale >25M giochi distinti/completi; mini-games 20.000 separati; nessuna soglia primaria recuperata per giochi principali completi obbligatori al lancio. Le cifre storiche non vigenti restano archiviate.
+- **Moduli:** 84 record registry (1 active, 10 beta, 73 planned), 84 specifiche (readiness 1 active, 2 beta, 81 planned), 84 mapping economici. Otto status beta non corrispondono a readiness planned; discrepanza aperta.
+- **Library:** inventario 24/12 102 file, 53 artefatti CASHUP; APK debug e prototipi non sono release. La ricerca semantica non sostituisce esame contenutistico di ogni artefatto.
+- **Nuovo audit:** `docs/CASHUP_RECONCILIATION_CATALOGS_MODULES_REPOSITORY_2026-12-25.md`, commit `d6d0b266f5348068c766dbc74ad9ae69eef3f4d6`.
+- Nessun merge, deploy, migrazione live, provider, spesa o contratto.
