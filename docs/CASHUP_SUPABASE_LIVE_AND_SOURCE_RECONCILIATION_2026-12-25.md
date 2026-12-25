@@ -112,3 +112,7 @@ Quindi **non è stato trovato un backup né il sorgente SQL originale delle 16 m
 
 ## 12. Schema BRAIN privato
 Il progetto live contiene anche `private.brain_agent_specs`: 550 righe, RLS abilitata, chiave `agent_key`, collegata a `public.brain_agents`. I record includono mission, boundaries, acceptance test, input/output contracts, allowed_tools, lifecycle_state, model/provider metadata. Il vincolo `max_spend_eur=0` è imposto a livello tabella; lifecycle default `designed`, con stati ammessi designed/validated/staged/operational/retired. Questo conferma che i 550 agenti sono schede/specification, non runtime attivi.
+
+
+## 13. Snapshot DDL/metadata live recuperato
+Creato `docs/CASHUP_SUPABASE_LIVE_SCHEMA_SNAPSHOT_2026-12-25.json` da query catalog read-only sul progetto live. Include 20 tabelle (19 public + private.brain_agent_specs), colonne/tipi/default/commenti, constraints, indici, flags RLS/FORCE RLS, policies, 9 funzioni e 5 trigger con definizioni e ACL/config dove disponibili. Non contiene righe applicative o dati utente. È una fotografia strutturale utile alla ricostruzione di una baseline; non è il dump dati e non ricrea le 16 migration storiche mancanti.
