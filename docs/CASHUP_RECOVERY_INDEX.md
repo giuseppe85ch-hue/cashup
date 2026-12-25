@@ -118,3 +118,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 25/12/2026 — verifica strutturale crosswalk
 - `CASHUP_CROSSWALK_VALIDATION_2026-12-25.md`: controlli equivalenti eseguiti sui dati del branch, superati; non è esecuzione CI dello script né verifica funzionale dell'intero ecosistema.
+
+
+## Recupero approfondito — 25/12/2026
+- `CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md`: nuova riconciliazione delle fonti master, Library, GitHub/CI e stato prodotto; documenta evidenze, discrepanze e 12 gruppi di attività residue prima della chiusura assoluta. Non è certificazione di completamento.
