@@ -285,3 +285,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Riconciliazioni:** distinzione tra schermate demo e funzionalità live; tra scaffold Expo e TWA/APK; tra scheda Supabase 19/11 e audit live successivo 24/12; tra cataloghi/concept e giochi release-verified; tra record opportunità e partner/ricavi.
 - **Nuovo file:** `docs/CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md`, commit `9306badf19dcc0fcdabb9ed7c49e329797b7a498`.
 - **Stato:** checkpoint documentale salvato; recupero Library/conversazioni/repository e completamento tecnico-funzionale restano aperti. Nessuna spesa, merge, deploy, migrazione live o attivazione provider.
+
+
+## 2026-12-25 — CASHUP-20261225-002 — audit CI, PR e Library
+- **Origine:** prosecuzione richiesta dal fondatore; verifica diretta GitHub/Actions e nuova ricerca semantica Library.
+- **Branch/PR:** head `d262d7397e394470f13e48ffa07abbab88592804`; PR #32 open, draft, non merged, mergeable; 2.247 commit e 572 file modificati. Combined status pending, zero status contexts.
+- **CI pull_request:** dependency security SUCCESS; product workspace checks SUCCESS; native app validation IN_PROGRESS (expo-check SUCCESS; android-release ancora in export JS bundle, build APK/emulator pending); cross-platform checks PENDING. La query push sul medesimo head ha zero run; non confondere gli eventi.
+- **Library:** ricerca semantica ha restituito 102 elementi e nessun cursore residuo; evidenziati documenti Android storici, scheda tecnica 19/11, prototipi HTML e tap-rush. Ricerca non equivale a revisione completa file-per-file dei 102 elementi.
+- **Nuovo audit:** `docs/CASHUP_DEEP_RECOVERY_CI_AND_LIBRARY_AUDIT_2026-12-25.md`, commit `ea4346483fa4da15139ba2b6d2e3a0dd9a9ec7d5`.
+- **Stato:** checkpoint verificabile salvato. Nessun merge, deploy, modifica live, spesa o provider attivato. La PR e i workflow devono essere ricontrollati poiché gli stati sono dinamici.
