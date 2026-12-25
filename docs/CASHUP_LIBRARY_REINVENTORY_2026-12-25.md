@@ -10,12 +10,13 @@ La Library restituisce nuovamente **102 elementi** in una sola risposta completa
 - HTML: 7
 - TXT: 3
 - PDF: 2
-- APK / octet-stream: 2 (più un APK senza MIME dichiarato)
-- XLSX: 1 (più una copia senza MIME dichiarato)
+- APK: 2 con MIME `application/octet-stream` + 2 senza MIME dichiarato = 4
+- XLSX: 1 con MIME dichiarato + 1 senza MIME dichiarato = 2
 - JSON: 1
+- MIME non dichiarato: 3 file complessivi (2 APK + 1 XLSX), già riclassificati per estensione nelle righe precedenti
 - Totale: 102.
 
-Nota: il precedente inventario del 24/12 riporta quattro APK e due XLSX; il listing corrente classifica due APK con MIME esplicito, un APK senza MIME e una quarta voce? L'elenco completo contiene `app-debug(1).apk`, `app-debug.apk`, `CASHUP-Android-debug.apk`, `cashup-steps-debug.apk`: quindi 4 APK totali. Analogamente i due XLSX sono `CASHUP_piano_economico.xlsx` e `CASHUP_piano_economico(1).xlsx`, uno senza MIME dichiarato. Le categorie sono conteggiate per estensione/contenuto riconoscibile, non solo MIME.
+Nota: il listing contiene quattro APK (`app-debug(1).apk`, `app-debug.apk`, `CASHUP-Android-debug.apk`, `cashup-steps-debug.apk`) e due XLSX (`CASHUP_piano_economico.xlsx`, `CASHUP_piano_economico(1).xlsx`). Due APK e un XLSX non hanno MIME dichiarato. Le categorie sono conteggiate per estensione/contenuto riconoscibile, non solo MIME.
 
 ## Pertinenza nominale e cautela
 - 45 file hanno nel nome CASHUP/CashUp.
