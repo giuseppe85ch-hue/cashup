@@ -106,3 +106,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 25/12/2026 — crosswalk commerciale candidato
 - `ecosystem/commercial-crosswalk-candidates-2026-12-25.json`: 26 voci commerciali, 33 divisioni economiche, 84 collegamenti modulo; 8 divisioni senza corrispondenza diretta candidata. Collegamenti da validare per funzione, non nuove approvazioni o attivazioni.
+
+
+## 25/12/2026 — divisioni trasversali
+- `ecosystem/transversal-commercial-gaps-2026-12-25.json`: conservati scope, modelli economici e gate delle 8 divisioni senza corrispondenza commerciale diretta; non sono nuove approvazioni. Verificati 8 record su GitHub.
