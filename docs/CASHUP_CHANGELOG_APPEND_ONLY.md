@@ -326,3 +326,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Sicurezza operativa:** anti-fraud non collegato a Supabase/wallet/pagamenti/Play Integrity/Health Connect; premi restano sospesi fino a verifica server-side, test fisici e fondi partner ricevuti/riconciliati. Nessun dato live o pagamento attivato.
 - **Audit creato:** `docs/CASHUP_EIGHT_GOVERNANCE_DESKS_IMPLEMENTATION_AUDIT_2026-12-25.md`, commit `0cb3144b9f6cca9f5003d6664af1fff31cf45b04`.
 - **Limiti:** nessun codice funzionale o route modificati; nessun merge, deploy, migrazione live, spesa o provider.
+
+
+## 2026-12-25 — CASHUP-20261225-006 — nuova ricognizione completa metadata Library
+- **Fonte:** listing ricorsivo della Library, completato senza warning e senza cursore successivo.
+- **Conteggio:** 102 elementi; 36 JPEG, 32 PNG, 15 ZIP, 7 HTML, 3 TXT, 2 PDF, 4 APK, 2 XLSX, 1 JSON. Tre file non avevano MIME dichiarato (due APK e un XLSX), riclassificati per estensione.
+- **Pertinenza nominale:** 45 file con CASHUP/CashUp nel nome; 57 con nomi generici o non CASHUP. Suffissi variante non equivalgono automaticamente a duplicati binari.
+- **Ricerca semantica:** 93 risultati per query mirate, con ripetizioni tra query; non sono 93 file distinti né una revisione integrale.
+- **Nuovo documento:** `docs/CASHUP_LIBRARY_REINVENTORY_2026-12-25.md`, creato e poi corretto per la classificazione MIME; nessun contenuto Library modificato o eliminato.
+- **Limite:** il conteggio metadata non prova che tutti i 102 file siano stati letti, classificati o verificati binariamente. Restano esclusi dal repository i materiali personali/non pertinenti e non classificati.
