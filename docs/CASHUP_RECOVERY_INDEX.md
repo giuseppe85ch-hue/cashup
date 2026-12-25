@@ -146,3 +146,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_EIGHT_GOVERNANCE_DESKS_IMPLEMENTATION_AUDIT_2026-12-25.md`: verifica statica delle otto pagine registry, otto test, contratti, route e limiti runtime; documenta che le route workspace delle specifiche non sono dimostrate risolvibili e che i desk sono perlopiù locali/read-only.
 - `CASHUP_CHANGELOG_APPEND_ONLY.md`: evento `CASHUP-20261225-005`.
 - Nessun alias/redirect o attivazione live aggiunta; nessun test dichiarato superato per la sola lettura dei file.
+
+
+## 25/12/2026 — ricognizione metadata Library
+- `CASHUP_LIBRARY_REINVENTORY_2026-12-25.md`: listing ricorsivo completo della Library, 102 elementi e classificazione per estensione/MIME; 45 nomi CASHUP/CashUp, 57 elementi con nomi generici/non CASHUP; tre MIME mancanti riclassificati per estensione.
+- `CASHUP_CHANGELOG_APPEND_ONLY.md`: evento `CASHUP-20261225-006`.
+- È una verifica di inventario metadata, non lettura integrale dei 102 file né deduplicazione binaria aggiornata.
