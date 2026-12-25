@@ -114,3 +114,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 25/12/2026 — controllo strutturale crosswalk
 - `scripts/validate-commercial-crosswalk.mjs`: aggiunto controllo di copertura, unicità, riferimenti bidirezionali e divisioni trasversali. Script salvato; esecuzione CI non verificata. Non certifica la validità commerciale o l'implementazione.
+
+
+## 25/12/2026 — verifica strutturale crosswalk
+- `CASHUP_CROSSWALK_VALIDATION_2026-12-25.md`: controlli equivalenti eseguiti sui dati del branch, superati; non è esecuzione CI dello script né verifica funzionale dell'intero ecosistema.
