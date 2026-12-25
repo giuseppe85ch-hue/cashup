@@ -377,3 +377,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Snapshot verificato dal branch: 20 tabelle (19 public + private.brain_agent_specs), colonne/tipi/default/commenti, constraints, indici, flags RLS/FORCE RLS, policies, 9 funzioni e 5 trigger con definizioni/ACL/config disponibili.
 - Nessuna riga applicativa o dato utente incluso; non è un dump dati e non ricostruisce le 16 migration storiche mancanti.
 - Audit Supabase aggiornato con il riferimento snapshot. Nessuna modifica live.
+
+
+## 2026-12-25 — CASHUP-20261225-009 — mappatura completa version/name migration live
+- Recuperato dal catalogo Supabase il mapping esatto di tutte le 16 versioni live ai nomi migration.
+- Le prime 12 corrispondono alla scheda tecnica Library del 19/11; altre 4 (create_cashup_daily_steps, player_progress_saves, cashup_engagement_rewards_notifications, harden_cashup_definer_search_paths) non erano riportate nella scheda.
+- Confronto con branch: 17 file migration dal 15/12 al 22/12; nessuna delle 16 versioni live è presente nel branch.
+- Tabella completa aggiunta a `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`.
