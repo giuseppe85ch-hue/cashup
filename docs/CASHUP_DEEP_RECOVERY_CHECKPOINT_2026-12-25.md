@@ -81,3 +81,56 @@ Preservare aste e Auctions, CASHUP ARCADE e sviluppo giochi interno, CASHUP MOTO
 
 ## 6. Regola di chiusura
 Il recupero documentale, la specifica dell'ecosistema, l'implementazione software, la verifica live e la release sono fasi distinte. La dicitura «È concluso» è consentita soltanto dopo chiusura documentata di tutte le attività pertinenti, con prove e riferimenti verificabili. Questo checkpoint non dichiara completato il recupero globale né il progetto.
+
+
+## 7. Continuazione verificata — 25 dicembre 2026
+
+### 7.1 Nuovi audit e dati recuperati
+- `CASHUP_MODULE_REGISTRY_SPEC_RECONCILIATION_2026-12-25.md`: 84 ID registry/spec allineati; 8 differenze status/readiness e route documentate senza correzioni arbitrarie.
+- `CASHUP_BUSINESS_ENGINE_AND_GAME_CATALOG_DEEP_AUDIT_2026-12-25.md`: 33 divisioni economiche, 26 superfici commerciali, 84 moduli tracciati, 34 link candidati, 8 divisioni trasversali; 7.230 record-occurrence non uniche.
+- `CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`: tutti i 19 shard letti, 20.000 record e 20.000 ID univoci; 171 etichette raw, 63 mancanti dall'indice, 8 planned usate, 37 count discordanti, 892 categorie non usate; conteggio indice 10K vs 20K effettivi.
+- `CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`: fotografia database live, migration drift, Edge Functions, BRAIN, security advisors, account deletion e funzioni assenti.
+- `CASHUP_SUPABASE_LIVE_SCHEMA_SNAPSHOT_2026-12-25.json`: snapshot read-only di 20 tabelle, 9 funzioni e 5 trigger, senza righe utente.
+- `CASHUP_HISTORICAL_LIBRARY_ARCHIVES_AND_EARLY_DECISIONS_2026-12-25.md`: ispezionati tutti i 15 ZIP Library; due SQL starter e documenti storici conservati, nessuna delle 16 migrazioni live recuperata.
+- Changelog append-only aggiornato con eventi CASHUP-20261225-004…011.
+
+### 7.2 Recupero e correzioni sorgenti
+- Ripristinati nel repository i sorgenti esatti delle tre Edge Functions BRAIN live (planner v3, status v4, AI review v2); non erano tracciati. Nessun deploy.
+- Corretto il parser Bearer della funzione account-delete (escape `\\s` letterale → `\s` whitespace) e aggiunta asserzione test.
+- Allineato `supabase/config.toml`: JWT disabilitato solo per webhook HMAC/timestamp e scheduler secret-authenticated; aggiornato test webhook e test reservation-expiry.
+- Corretto il titolo di uno step CI che citava soglie storiche 20M/6,5M non più normative.
+
+### 7.3 Supabase live — fatti e limiti
+- 19 tabelle public con RLS 19/19, FORCE RLS 15/19; una tabella private BRAIN aggiuntiva con 550 specifiche.
+- 4 Edge Functions attive; 550 agenti BRAIN tutti planned; autonomia false, emergency stop true, max spend €0.
+- 16 migrazioni live (19/11–14/12) non coincidono con le 17 migrazioni nel branch (15/12–22/12); nessuna versione coincide. La Library non contiene il SQL originale né un dump completo.
+- Account deletion non deployata e 6 FK BRAIN live con NO ACTION; RPC atomica game progress assente dal live; tabelle commerce/trust/financial non presenti nel live.
+- Webhook rewarded ads live v1 non applica la timestamp/replay window presente nel sorgente repository. Nessun deploy.
+- Nessuna DDL, migration apply, deploy, spesa o provider attivati.
+
+### 7.4 CI verificata dopo la correzione
+- Product workspace checks: SUCCESS sul commit `265eaa3b95cc2f57f726098275c568b64289fc8e`.
+- Dependency security verification: SUCCESS su `265eaa3...` e `5bc90fe2f0d892e87459f49e1745c08a1b29f3d2`.
+- Web/PWA validation sul commit `5bc90fe...`: tutti i 115 step risultano completati con SUCCESS, inclusi test webhook HMAC, account deletion security contract, cataloghi, moduli, commerce, globalizzazione e JavaScript.
+- PostgreSQL tests sullo stesso run: financial ledger, account deletion migration, game progress owner isolation/RPC, trust reports, shared commerce e orders/returns/settlements: SUCCESS.
+- Tile game undo regression: SUCCESS.
+- Un run precedente aveva fallito sul vecchio test che vietava la configurazione JWT=false per il webhook; asserzione aggiornata e il test reservation expiry è passato nel run successivo.
+- Build iOS/native: job cancellato/riavviato in coda; non dichiarare release Android/iOS certificata. CI complessiva non viene dichiarata verde finché tutti i job finali non terminano sullo stesso head.
+
+### 7.5 Stato GitHub al checkpoint
+- Branch: `integration/cashup-main-sync-2026-12-24`.
+- Head: `1555b5bc0a4c4ae8a95a48e87e766832f96c8179`.
+- Tree: 677 entry, non troncato.
+- PR #32: OPEN, DRAFT, NOT MERGED; 2.300 commit, 585 file cambiati.
+- Nessuna modifica a main.
+
+### 7.6 Prossimi lavori concreti
+1. Canonicalizzare le 171 etichette gioco in categorie/alias con mapping verificato, aggiornare i count e aggiungere un test di distribuzione; non rinominare raw data.
+2. Ricostruire una baseline DDL attuale e continuare la ricerca del backup storico; non applicare le 17 migrazioni finché non riconciliate.
+3. Confrontare webhook live v1 e sorgente repository, preparare test di release, chiedere autorizzazione prima di deploy.
+4. Completare account deletion con migrazione e test isolati; nessuna cancellazione reale.
+5. Concludere la verifica CI native/iOS e dispositivo Android/iOS.
+6. Proseguire la revisione patch-per-patch dei 585 file PR e dei 102 artefatti Library, evitando di equiparare inventario a revisione contenutistica.
+7. Proseguire la verifica feature-level dei moduli, prodotti, divisioni, opportunità e release evidence.
+
+Questa continuazione registra lavoro effettivo e prove. Non certifica la chiusura assoluta del recupero o dell'intero prodotto.
