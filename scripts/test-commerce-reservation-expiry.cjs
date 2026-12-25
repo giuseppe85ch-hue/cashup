@@ -8,9 +8,13 @@ for(const token of ['req.method!=="POST"','CASHUP_RESERVATION_CRON_SECRET','secr
  if(!fn.includes(token))throw Error("Missing reservation expiry endpoint control: "+token);
 if(fn.includes("Authorization")||fn.includes("Access-Control-Allow-Origin"))
  throw Error("Scheduler endpoint must not expose browser CORS or accept user JWT as scheduler authorization");
-const configLines=config.split(/\r?\n/), section=configLines.indexOf("[functions.cashup-commerce-expire-reservations]");
-if(section<0||configLines[section+1]?.trim()!=="verify_jwt = false"||configLines.filter(line=>line.trim()==="verify_jwt = false").length!==1)
- throw Error("Only the secret-protected reservation scheduler may disable platform JWT verification");
+const configLines=config.split(/\r?\n/);
+const schedulerSection=configLines.indexOf("[functions.cashup-commerce-expire-reservations]");
+const webhookSection=configLines.indexOf("[functions.cashup-ad-reward-verify]");
+if(schedulerSection<0||configLines[schedulerSection+1]?.trim()!=="verify_jwt = false"||
+   webhookSection<0||configLines[webhookSection+1]?.trim()!=="verify_jwt = false"||
+   configLines.filter(line=>line.trim()==="verify_jwt = false").length!==2)
+ throw Error("Only the HMAC/timestamp-authenticated reward webhook and secret-protected reservation scheduler may disable platform JWT verification");
 for(const token of ["reservation_expires_at<=now()","for update of o skip locked","reservation_released_at=now()","quantity=l.quantity+i.quantity"])
  if(!migration.includes(token))throw Error("Missing atomic reservation release rule: "+token);
 for(const token of ["reservation_expires_at","interval '15 minutes'","cashup_commerce_create_order_from_quote"])
