@@ -63,3 +63,17 @@ Sviluppo giochi e IP CASHUP interni. Nessuna spesa, provider, contatto vincolant
 
 ## 8. Stato
 Audit documentale/strutturale salvato; non certifica giochi completi, prodotti vendibili, opportunità uniche o moduli operativi. Le anomalie elencate restano aperte e richiedono test riproducibili, preservando la storia.
+
+
+### 3.3 Riconteggio reale delle categorie sui 20.000 shard (approfondimento successivo)
+È stato completato un secondo passaggio computazionale su tutti i 19 shard, aggregando il campo `category` di ogni record:
+- 20.000 record; 20.000 ID univoci.
+- 171 etichette di categoria effettivamente usate.
+- 100 etichette corrispondono a record `existing_category` dell'indice.
+- 8 etichette corrispondono a record `planned_category` già presenti nell'indice: Baseball e softball, Rugby, Football americano, Pallanuoto, Scherma, Sci alpino, Palio e tradizioni equestri, Allevamento cavalli.
+- **63 etichette effettivamente usate non esistono nell'indice**; il JSON di audit contiene l'elenco completo.
+- **37 record tassonomici hanno conteggio errato** rispetto ai record: 29 categorie esistenti sono 100 nell'indice ma 200 negli shard; 8 categorie pianificate hanno count 0 nell'indice ma 100 record effettivi.
+- 892 record tassonomici indicizzati non sono usati da alcun record attuale (molti sono pianificati/proposti, non necessariamente errori).
+- Somma count dell'indice = 10.000; somma ricostruita dagli shard = 20.000.
+
+L'evidenza mostra che non basta correggere la somma: occorre decidere se le 171 etichette dei record sono 100 categorie canoniche con alias/sottocategorie, oppure una tassonomia più ampia. Non rinominare né aggregare automaticamente: conservare il valore raw di ogni record, preparare una tabella alias/canonical ID e testarla. Il dettaglio completo è in `docs/CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`.
