@@ -171,3 +171,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Live: 19 tabelle public con RLS, 15 con FORCE RLS; 4 Edge Functions attive; 550 agenti BRAIN tutti planned; autonomia disabilitata e spesa massima automatica €0.
 - Webhook rewarded ads live v1 non include il timestamp/replay gate presente nel sorgente repository. Config e test repository riallineati; deploy non eseguito.
 - Changelog append-only: evento `CASHUP-20261225-006`.
+
+
+## 25/12/2026 — recupero storico migrazioni Supabase
+- La ricerca Library/chat non ha trovato il SQL originale delle 16 migrazioni live né un dump completo.
+- `CASHUP_scheda_stato_tecnico_2026-11-19.txt` è inventario, non backup; `CASHUP_backend_starter.zip` contiene solo schema starter 17/11; gli ZIP mobile contengono client/app, non migration SQL.
+- La baseline DDL attuale può essere esportata come snapshot ripristinabile separato, ma non ricrea la cronologia originale né i dati storici.
+- `private.brain_agent_specs` live: 550 record, RLS attiva, max_spend_eur=0, lifecycle designed.
+- Changelog append-only: evento `CASHUP-20261225-007`.
