@@ -2,9 +2,11 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
 const source = fs.readFileSync("supabase/functions/cashup-ad-reward-verify/index.ts", "utf8");
+const config = fs.readFileSync("supabase/config.toml", "utf8");
 const has = (pattern, message) => assert.match(source, pattern, message);
 
 has(/CASHUP_AD_PROVIDER_SECRET/, "provider HMAC secret must be required");
+assert.match(config, /\[functions\.cashup-ad-reward-verify\][\s\S]*?verify_jwt = false/, "provider webhook must disable end-user JWT verification only because it authenticates with HMAC and timestamp replay protection");
 has(/SUPABASE_SERVICE_ROLE_KEY/, "server-side service role key must be required");
 has(/crypto\.subtle\.importKey[\s\S]*?HMAC[\s\S]*?SHA-256/, "signature must use HMAC-SHA256");
 has(/x-cashup-signature/, "signature must arrive in the dedicated header");
