@@ -128,3 +128,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_DEEP_RECOVERY_CI_AND_LIBRARY_AUDIT_2026-12-25.md`: head branch, PR #32 e workflow pull_request ricontrollati; security/product workspace SUCCESS, expo-check SUCCESS, android-release in progress, cross-platform pending. Ricerca Library semantica su 102 elementi; revisione completa contenuti ancora aperta.
 - Changelog append-only aggiornato con evento `CASHUP-20261225-002`.
 - Snapshot: head `d262d7397e394470f13e48ffa07abbab88592804` alla lettura; PR #32 open/draft/non-merged. Ricontrollare run prima di ulteriori decisioni.
+
+
+## 25/12/2026 — riconciliazione cataloghi, moduli e repository
+- `CASHUP_RECONCILIATION_CATALOGS_MODULES_REPOSITORY_2026-12-25.md`: tree 662 entry; PR #32 573 file; CI product/security/Expo check superati, Android release in corso, cross-platform pending. Target giochi confermato >25M principale e 20.000 mini separati. 84 moduli, con 8 discrepanze registry beta/spec readiness planned.
+- Changelog append-only aggiornato con evento `CASHUP-20261225-003`.
