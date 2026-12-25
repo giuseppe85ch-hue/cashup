@@ -347,3 +347,17 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Conflitto storico:** expansion 21/12 propone 20M giochi launch-ready e 6,5M mini-games; non è normativa rispetto alla policy successiva (nessun launch gate numerico e 20K mini-games separati).
 - **Nuovo audit:** `docs/CASHUP_BUSINESS_ENGINE_AND_GAME_CATALOG_DEEP_AUDIT_2026-12-25.md`, commit `6e03c682a14284cef16494e63570eccf864ed4e0`.
 - **Nessuna spesa, merge main, deploy, migrazione live, attivazione provider o contatto esterno.**
+
+
+## 2026-12-25 — CASHUP-20261225-006 — Supabase live/source reconciliation and source recovery
+- **Live project read-only:** ACTIVE_HEALTHY, PostgreSQL 17.12.0.000, eu-west-1; 19 public tables, RLS 19/19, FORCE RLS 15/19.
+- **Migration drift:** 16 versions applied live (19/11–14/12) versus 17 migration files in branch (15/12–22/12); zero version overlap. Live migration history is not represented in current branch; do not apply branch migrations until baseline reconstruction.
+- **Edge Functions:** 4 live active; three BRAIN functions were not tracked in repo. Recovered exact deployed sources and committed: planner v3 `c90acabd59479cd0b8cc9a07aeff4e6b8c9d430a`, status v4 `aec4f71dfe7293581b19a69b1498714bdb012f26`, AI review v2 `876384698fb7b4c74b3a24030dd3d2491967ea0a`.
+- **Reward webhook drift:** live v1 lacks timestamp/replay window present in repo source. Aligned repo config to `verify_jwt=false` for HMAC webhook and scheduler; added config assertion test. No deploy.
+- **Account deletion:** function not deployed; six BRAIN FK references to Auth users remain NO ACTION live; migration `20261215040000` not applied. Fixed double-escaped Bearer whitespace parser in repo and added source assertion test; no account deletion or deploy.
+- **Game progress / commerce:** atomic game progress RPC absent live; orders, trust reports, financial ledger tables absent live. Reward/mission/app-visit RPCs exist.
+- **BRAIN:** 550 agents all planned; 263 read_only, 287 approval_required; autonomy false, emergency stop true, max automated spend €0, human approvals enabled.
+- **Advisors:** leaked password protection disabled; three authenticated-callable SECURITY DEFINER functions flagged; 13 unused indexes informational. Review documented; no grants/functions altered.
+- **Workflow label:** corrected stale text describing 20M game launch and 6.5M mini-game target.
+- **New audit:** `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`, commit `f68e43c571344a21b581ce263f2faceea3e1f3a8`.
+- **Safety:** no database DDL, migration apply, deploy, paid provider, spend, or production changes.
