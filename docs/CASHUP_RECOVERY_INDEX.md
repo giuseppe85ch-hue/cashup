@@ -192,3 +192,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Prime 12 riportate nella scheda tecnica 19/11; altre 4 recuperate dal catalogo Supabase.
 - Nessuna delle 16 versioni è presente fra i 17 file migration del branch.
 - Changelog append-only: evento `CASHUP-20261225-009`.
+
+
+## 25/12/2026 — riconteggio effettivo categorie catalogo giochi
+- `CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`: aggregazione di tutti i 19 shard, 20.000 record e 20.000 ID univoci.
+- Rilevate 171 etichette raw usate: 100 existing, 8 planned già indicizzate, 63 mancanti; 37 count errati e 892 categorie non usate; somma indice 10K vs 20K effettivi.
+- `CASHUP_BUSINESS_ENGINE_AND_GAME_CATALOG_DEEP_AUDIT_2026-12-25.md` aggiornato con la discrepanza e il percorso di riconciliazione non distruttivo.
+- Changelog append-only: evento `CASHUP-20261225-010`.
