@@ -1,0 +1,645 @@
+{
+  "date": "2026-12-25",
+  "purpose": "Proposed crosswalk; no activation or change to approved policies. Many-to-many links require feature-level review; empty lists are not missing functionality.",
+  "sources": [
+    "ecosystem/division-monetization-map.json",
+    "ecosystem/cost-funding-matrix.json",
+    "ecosystem/module-economic-traceability.json"
+  ],
+  "commercial": [
+    {
+      "commercial_id": "market",
+      "candidate_economic_ids": [
+        "division-07"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "luxury",
+      "candidate_economic_ids": [
+        "division-08"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "live",
+      "candidate_economic_ids": [
+        "division-09"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "deals",
+      "candidate_economic_ids": [
+        "division-07"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "seller",
+      "candidate_economic_ids": [
+        "division-07"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "arcade-games",
+      "candidate_economic_ids": [
+        "division-04",
+        "division-05",
+        "division-06"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "motor",
+      "candidate_economic_ids": [
+        "division-13"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "fishing",
+      "candidate_economic_ids": [
+        "division-14"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "kids",
+      "candidate_economic_ids": [
+        "division-15"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "sports",
+      "candidate_economic_ids": [
+        "division-16"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "sim",
+      "candidate_economic_ids": [
+        "division-17"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "social",
+      "candidate_economic_ids": [
+        "division-10"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "creator",
+      "candidate_economic_ids": [
+        "division-11",
+        "division-32"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "media",
+      "candidate_economic_ids": [
+        "division-11"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "travel",
+      "candidate_economic_ids": [
+        "division-18"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "food",
+      "candidate_economic_ids": [
+        "division-19"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "home",
+      "candidate_economic_ids": [
+        "division-20"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "auto",
+      "candidate_economic_ids": [
+        "division-13",
+        "division-25",
+        "division-27"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "jobs",
+      "candidate_economic_ids": [
+        "division-21"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "ai",
+      "candidate_economic_ids": [
+        "division-12"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "machines-mobility",
+      "candidate_economic_ids": [
+        "division-25"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "electronics-technology",
+      "candidate_economic_ids": [
+        "division-26"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "electric-mobility",
+      "candidate_economic_ids": [
+        "division-27"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "education",
+      "candidate_economic_ids": [
+        "division-23"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "finance",
+      "candidate_economic_ids": [
+        "division-22"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    },
+    {
+      "commercial_id": "community-services",
+      "candidate_economic_ids": [
+        "division-10",
+        "division-18",
+        "division-20",
+        "division-33"
+      ],
+      "status": "candidate_not_function_validated",
+      "source": "ecosystem/division-monetization-map.json"
+    }
+  ],
+  "economic": [
+    {
+      "id": "division-01",
+      "name": "Core platform, accounts & identity",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "account"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-02",
+      "name": "Steps, movement & health integrations",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "steps"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-03",
+      "name": "Rewards, wallet & loyalty",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "wallet",
+        "rewards",
+        "rewards-business"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-04",
+      "name": "Games — main catalogue",
+      "candidate_commercial_ids": [
+        "arcade-games"
+      ],
+      "module_ids": [
+        "games"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-05",
+      "name": "Mini-games — separate catalogue",
+      "candidate_commercial_ids": [
+        "arcade-games"
+      ],
+      "module_ids": [],
+      "status": "review_required"
+    },
+    {
+      "id": "division-06",
+      "name": "Arcade, tournaments & Competition Network",
+      "candidate_commercial_ids": [
+        "arcade-games"
+      ],
+      "module_ids": [],
+      "status": "review_required"
+    },
+    {
+      "id": "division-07",
+      "name": "Market, Seller, Deals & Auctions",
+      "candidate_commercial_ids": [
+        "market",
+        "deals",
+        "seller"
+      ],
+      "module_ids": [
+        "market",
+        "deals-auctions",
+        "seller",
+        "resale-circular",
+        "accessibility-commerce",
+        "digital-goods"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-08",
+      "name": "Luxury & collectibles",
+      "candidate_commercial_ids": [
+        "luxury"
+      ],
+      "module_ids": [
+        "luxury",
+        "watches-jewelry"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-09",
+      "name": "Live, events & experiences",
+      "candidate_commercial_ids": [
+        "live"
+      ],
+      "module_ids": [
+        "live",
+        "events",
+        "tickets-experiences"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-10",
+      "name": "Social, Community & messaging",
+      "candidate_commercial_ids": [
+        "social",
+        "community-services"
+      ],
+      "module_ids": [
+        "social"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-11",
+      "name": "Creator, Media & publishing",
+      "candidate_commercial_ids": [
+        "creator",
+        "media"
+      ],
+      "module_ids": [
+        "creator",
+        "media",
+        "books-knowledge",
+        "music-audio",
+        "video-cinema",
+        "image-studio",
+        "video-studio",
+        "music-studio",
+        "creator-commerce"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-12",
+      "name": "AI, Brain, Labs, Studio, Translate & Agents",
+      "candidate_commercial_ids": [
+        "ai"
+      ],
+      "module_ids": [
+        "brain-ai",
+        "office-studio",
+        "ai-agents-market"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-13",
+      "name": "Motor, Auto & Motorsports",
+      "candidate_commercial_ids": [
+        "motor",
+        "auto"
+      ],
+      "module_ids": [
+        "motor",
+        "mobility-transport",
+        "motor-sport"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-14",
+      "name": "Fishing & Outdoor",
+      "candidate_commercial_ids": [
+        "fishing"
+      ],
+      "module_ids": [
+        "fishing",
+        "nautical",
+        "outdoor-adventure"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-15",
+      "name": "Kids & Family",
+      "candidate_commercial_ids": [
+        "kids"
+      ],
+      "module_ids": [
+        "kids-family",
+        "family-parenting"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-16",
+      "name": "Sports & Performance",
+      "candidate_commercial_ids": [
+        "sports"
+      ],
+      "module_ids": [
+        "sports",
+        "fitness-training",
+        "equestrian"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-17",
+      "name": "Simulation & education",
+      "candidate_commercial_ids": [
+        "sim"
+      ],
+      "module_ids": [
+        "education-courses",
+        "languages"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-18",
+      "name": "Travel & Local services",
+      "candidate_commercial_ids": [
+        "travel",
+        "community-services"
+      ],
+      "module_ids": [
+        "travel",
+        "everyday",
+        "health-wellness",
+        "pets",
+        "local-services",
+        "esim-connectivity"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-19",
+      "name": "Food & restaurants",
+      "candidate_commercial_ids": [
+        "food"
+      ],
+      "module_ids": [
+        "food",
+        "restaurant-discovery",
+        "food-delivery"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-20",
+      "name": "Home, living & energy",
+      "candidate_commercial_ids": [
+        "home",
+        "community-services"
+      ],
+      "module_ids": [
+        "home",
+        "property-real-estate",
+        "garden-outdoor",
+        "smart-home",
+        "home-energy",
+        "warranty-repair"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-21",
+      "name": "Jobs & opportunities",
+      "candidate_commercial_ids": [
+        "jobs"
+      ],
+      "module_ids": [
+        "jobs-learning"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-22",
+      "name": "Finance & payments",
+      "candidate_commercial_ids": [
+        "finance"
+      ],
+      "module_ids": [
+        "payments-network",
+        "finance-tools",
+        "revenue-settlement-reconciliation",
+        "pricing-unit-economics",
+        "financial-commerce-reconciliation"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-23",
+      "name": "Education & skills",
+      "candidate_commercial_ids": [
+        "education"
+      ],
+      "module_ids": [],
+      "status": "review_required"
+    },
+    {
+      "id": "division-24",
+      "name": "Fragrance & daily-use products",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "fragrance",
+        "beauty-care",
+        "fashion"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-25",
+      "name": "Machines & Mobility World",
+      "candidate_commercial_ids": [
+        "auto",
+        "machines-mobility"
+      ],
+      "module_ids": [],
+      "status": "review_required"
+    },
+    {
+      "id": "division-26",
+      "name": "Electronics & Technology",
+      "candidate_commercial_ids": [
+        "electronics-technology"
+      ],
+      "module_ids": [
+        "electronics",
+        "product-passport",
+        "developer-platform"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-27",
+      "name": "Electric Motors & Powertrain",
+      "candidate_commercial_ids": [
+        "auto",
+        "electric-mobility"
+      ],
+      "module_ids": [],
+      "status": "review_required"
+    },
+    {
+      "id": "division-28",
+      "name": "Advertising & publisher network",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "advertising-network",
+        "monetization-control-center"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-29",
+      "name": "Affiliate & partner commerce",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "business-procurement",
+        "partner-network"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-30",
+      "name": "Internationalization & localization",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "global-translate"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-31",
+      "name": "Trust, safety, legal & operations",
+      "candidate_commercial_ids": [],
+      "module_ids": [
+        "business-suite",
+        "business-intelligence",
+        "security-privacy-center",
+        "support-center",
+        "security-continuity-desk",
+        "international-compliance-readiness",
+        "notice-appeals-desk",
+        "anti-fraud-reward-protection"
+      ],
+      "status": "review_required"
+    },
+    {
+      "id": "division-32",
+      "name": "Universal customization & creator workshop",
+      "candidate_commercial_ids": [
+        "creator"
+      ],
+      "module_ids": [],
+      "status": "review_required"
+    },
+    {
+      "id": "division-33",
+      "name": "Maps, discovery & recommendations",
+      "candidate_commercial_ids": [
+        "community-services"
+      ],
+      "module_ids": [
+        "maps-discovery"
+      ],
+      "status": "review_required"
+    }
+  ],
+  "checks": {
+    "commercial_count": 26,
+    "economic_count": 33,
+    "modules": 84,
+    "unmapped_economic": [
+      "division-01",
+      "division-02",
+      "division-03",
+      "division-24",
+      "division-28",
+      "division-29",
+      "division-30",
+      "division-31"
+    ]
+  }
+}
