@@ -361,3 +361,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Workflow label:** corrected stale text describing 20M game launch and 6.5M mini-game target.
 - **New audit:** `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`, commit `f68e43c571344a21b581ce263f2faceea3e1f3a8`.
 - **Safety:** no database DDL, migration apply, deploy, paid provider, spend, or production changes.
+
+
+## 2026-12-25 — CASHUP-20261225-007 — ricerca baseline migrazioni storiche in Library e chat
+- Letto integralmente `CASHUP_scheda_stato_tecnico_2026-11-19.txt`: documento inventario, non backup; contiene 12 nomi migration BRAIN ma non SQL; dichiara che il dump completo non fu creato.
+- Ispezionati gli archivi Library `CASHUP_backend_starter.zip`, `CASHUP_mobile_supabase_v2.zip`, `CASHUP_mobile_v1.zip`: il backend starter contiene schema SQL iniziale del 17/11, gli altri sono sorgenti app/client; nessuno contiene le 16 migrazioni applicate live.
+- Ricerca delle conversazioni recuperabili: nessun SQL, snippet, commit o riferimento file con le 16 definizioni; confermata l'assenza del backup completo nel controllo del 19/11.
+- Ispezionata anche `private.brain_agent_specs`: 550 righe, RLS attiva, `max_spend_eur=0`, lifecycle designed, collegate ai 550 agenti pubblici.
+- Aggiornato `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md` con l'esito negativo della ricerca e la distinzione tra snapshot DDL corrente e cronologia migration originale.
+- Nessun SQL inventato, nessuna migrazione o modifica live.
