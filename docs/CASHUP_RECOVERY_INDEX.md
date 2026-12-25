@@ -205,3 +205,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_HISTORICAL_LIBRARY_ARCHIVES_AND_EARLY_DECISIONS_2026-12-25.md`: inventario e ispezione di tutti i 15 ZIP Library; due SQL starter del 17/11, nessuna migration SQL live.
 - Preservate come storico le prime decisioni STEPS, MVP, premi/affiliate, piano globale country-by-country e ipotesi economica 25.000 €/mese.
 - Changelog append-only: evento `CASHUP-20261225-011`.
+
+
+## 25/12/2026 — checkpoint cumulativo continuazione
+- `CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md` aggiornato con tutti i lavori 004–011, stato live, snapshot, recupero sorgenti, cataloghi, Library e CI.
+- Changelog append-only: evento `CASHUP-20261225-012`.
