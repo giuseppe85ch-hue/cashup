@@ -152,3 +152,12 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_LIBRARY_REINVENTORY_2026-12-25.md`: listing ricorsivo completo della Library, 102 elementi e classificazione per estensione/MIME; 45 nomi CASHUP/CashUp, 57 elementi con nomi generici/non CASHUP; tre MIME mancanti riclassificati per estensione.
 - `CASHUP_CHANGELOG_APPEND_ONLY.md`: evento `CASHUP-20261225-006`.
 - È una verifica di inventario metadata, non lettura integrale dei 102 file né deduplicazione binaria aggiornata.
+
+
+## 25/12/2026 — Business Engine e cataloghi giochi
+- `CASHUP_BUSINESS_ENGINE_AND_GAME_CATALOG_DEEP_AUDIT_2026-12-25.md`: riconcilia 33 divisioni economiche, 26 superfici commerciali, 84 moduli, 34 link candidati e 8 divisioni trasversali; distingue 7.230 record-occurrence da opportunità uniche validate.
+- Verificati tutti i 19 shard del catalogo principale (20.000 concept) e i 10 shard mini-games (20.000 concept); release-verified: zero per entrambi. Documentati 16 prototipi arcade e 4 prototipi mini-game senza considerarli release approvate.
+- Anomalia giochi: somma dei conteggi categoria nell'indice = 10.000, mentre i record dei 19 shard = 20.000. Da rigenerare e testare.
+- Cataloghi specializzati: Machines & Mobility 326, Electronics & Technology 64, Electric Motors & Powertrain 120; concept only.
+- Espansione tassonomica 21/12 (20M launch / 6,5M mini-games) conservata come artefatto storico non normativo rispetto alla decisione successiva.
+- Changelog append-only: evento `CASHUP-20261225-005`.
