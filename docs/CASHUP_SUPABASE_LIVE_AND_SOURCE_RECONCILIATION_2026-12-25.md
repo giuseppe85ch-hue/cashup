@@ -116,3 +116,27 @@ Il progetto live contiene anche `private.brain_agent_specs`: 550 righe, RLS abil
 
 ## 13. Snapshot DDL/metadata live recuperato
 Creato `docs/CASHUP_SUPABASE_LIVE_SCHEMA_SNAPSHOT_2026-12-25.json` da query catalog read-only sul progetto live. Include 20 tabelle (19 public + private.brain_agent_specs), colonne/tipi/default/commenti, constraints, indici, flags RLS/FORCE RLS, policies, 9 funzioni e 5 trigger con definizioni e ACL/config dove disponibili. Non contiene righe applicative o dati utente. È una fotografia strutturale utile alla ricostruzione di una baseline; non è il dump dati e non ricrea le 16 migration storiche mancanti.
+
+
+### 2.1 Nomi migration live confermati
+La lettura diretta di `supabase_migrations.schema_migrations` restituisce le 16 coppie version/name:
+| Version | Name |
+|---|---|
+| 20261119002027 | cashup_brain_least_privilege_hardening |
+| 20261119002108 | cashup_rls_and_foreign_key_performance |
+| 20261119002430 | cashup_brain_require_mfa_aal2 |
+| 20261119002949 | cashup_public_tables_least_privilege |
+| 20261119004219 | cashup_brain_atomic_mutations_audit_integrity |
+| 20261119004450 | cashup_brain_minimal_client_grants_and_audit_triggers |
+| 20261119005006 | cashup_brain_close_direct_write_and_audit_forgery |
+| 20261119005321 | cashup_brain_invoker_task_rpc_column_grants |
+| 20261119005502 | cashup_profile_and_step_write_lockdown |
+| 20261119010607 | cashup_brain_expand_specialist_agent_catalog |
+| 20261119013429 | cashup_brain_agent_specifications_catalog_550 |
+| 20261119013450 | cashup_brain_agent_catalog_metadata_and_default_deny |
+| 20261119033726 | create_cashup_daily_steps |
+| 20261119133641 | player_progress_saves |
+| 20261119144226 | cashup_engagement_rewards_notifications |
+| 20261214142151 | harden_cashup_definer_search_paths |
+
+Le prime 12 sono anche elencate nella scheda tecnica Library del 19/11; le ultime quattro risultano dal catalogo migration live ma non erano riportate in quella scheda. Nessuna delle 16 coppie è presente nella directory migrations del branch.
