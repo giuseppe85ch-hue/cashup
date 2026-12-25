@@ -402,3 +402,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Conservate le decisioni storiche iniziali su CASHUP STEPS (100 punti/giorno), MVP, premi, affiliate, modello economico ipotetico 25.000 €/mese e piano globale country-by-country; non sovrascrivono la visione più recente.
 - Nuovo documento: `docs/CASHUP_HISTORICAL_LIBRARY_ARCHIVES_AND_EARLY_DECISIONS_2026-12-25.md`, commit `f92a5253f794a82a4f7ebad011e78aedb4535805`.
 - Aggiornato audit Supabase con il risultato dell'ispezione archivistica.
+
+
+## 2026-12-25 — CASHUP-20261225-012 — checkpoint cumulativo della continuazione
+- Aggiornato `docs/CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md` append-only con gli audit 004–011, il recupero dei tre sorgenti BRAIN, il fix account-delete, la snapshot Supabase, il riconteggio giochi, l'ispezione ZIP Library e gli esiti CI.
+- Stato GitHub registrato: head `1555b5bc0a4c4ae8a95a48e87e766832f96c8179`, tree 677 entry, PR #32 open/draft/non-merged, 2.300 commit, 585 file.
+- CI: Web/PWA 115 step success e test PostgreSQL principali success sul commit `5bc90fe2f0d892e87459f49e1745c08a1b29f3d2`; iOS/native ancora cancellato/queued; non dichiarata CI complessiva verde.
+- Il checkpoint conserva esplicitamente le attività successive e vieta la dichiarazione di chiusura senza prove.
