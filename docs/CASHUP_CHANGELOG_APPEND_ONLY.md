@@ -393,3 +393,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - 892 record tassonomici non usati; somma count indice 10.000 vs 20.000 record effettivi.
 - Dettaglio completo salvato in `docs/CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`; audit principale aggiornato.
 - Nessuna correzione automatica della tassonomia: occorre distinguere categorie canoniche, alias e sottocategorie preservando i valori raw.
+
+
+## 2026-12-25 — CASHUP-20261225-011 — ispezione completa ZIP Library e decisioni iniziali
+- Elencati e ispezionati tutti i 15 ZIP Library (Android, Expo/mobile, backend starter, prototipi web/v2, pacchetto completo, piano lancio globale e varianti).
+- Recuperati due SQL iniziali del 17/11: `CASHUP_backend_starter/schema.sql` e `CASHUP_pacchetto_completo/database/schema_iniziale.sql`. Sono starter schema, non la baseline live e non le 16 migrazioni applicate.
+- Confermato che nessuno dei 15 ZIP contiene le migration SQL live 19/11–14/12.
+- Conservate le decisioni storiche iniziali su CASHUP STEPS (100 punti/giorno), MVP, premi, affiliate, modello economico ipotetico 25.000 €/mese e piano globale country-by-country; non sovrascrivono la visione più recente.
+- Nuovo documento: `docs/CASHUP_HISTORICAL_LIBRARY_ARCHIVES_AND_EARLY_DECISIONS_2026-12-25.md`, commit `f92a5253f794a82a4f7ebad011e78aedb4535805`.
+- Aggiornato audit Supabase con il risultato dell'ispezione archivistica.
