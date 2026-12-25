@@ -370,3 +370,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Ispezionata anche `private.brain_agent_specs`: 550 righe, RLS attiva, `max_spend_eur=0`, lifecycle designed, collegate ai 550 agenti pubblici.
 - Aggiornato `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md` con l'esito negativo della ricerca e la distinzione tra snapshot DDL corrente e cronologia migration originale.
 - Nessun SQL inventato, nessuna migrazione o modifica live.
+
+
+## 2026-12-25 — CASHUP-20261225-008 — snapshot schema live Supabase
+- Eseguita query read-only dei cataloghi PostgreSQL; salvato `docs/CASHUP_SUPABASE_LIVE_SCHEMA_SNAPSHOT_2026-12-25.json`.
+- Snapshot verificato dal branch: 20 tabelle (19 public + private.brain_agent_specs), colonne/tipi/default/commenti, constraints, indici, flags RLS/FORCE RLS, policies, 9 funzioni e 5 trigger con definizioni/ACL/config disponibili.
+- Nessuna riga applicativa o dato utente incluso; non è un dump dati e non ricostruisce le 16 migration storiche mancanti.
+- Audit Supabase aggiornato con il riferimento snapshot. Nessuna modifica live.
