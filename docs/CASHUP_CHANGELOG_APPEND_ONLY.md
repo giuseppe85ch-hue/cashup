@@ -252,3 +252,7 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Pending:** Android release (setup-node step cancellato), shared commerce security, trust report, game progress isolation/RPC, commerce orders/returns.
 - **Cancelled:** iOS project/JS bundle, financial ledger integration.
 - **Conclusione:** CI non completa; nessuna release Android/iOS certificata.
+
+## 2026-12-25 — recupero e prosecuzione
+- Richiesta utente: recuperare, aggiornare e proseguire tutto CASHUP; conservare ogni idea e passaggio nel progetto. Dichiarare conclusione soltanto dopo verifica integrale.
+- Verificati 10 shard profit, 500 record ciascuno, 5.000 record totali (non prodotti realizzati). Crosswalk preliminare 26 voci commerciali / 33 divisioni economiche in `docs/CASHUP_PROFIT_AND_MONETIZATION_CROSSWALK_2026-12-25.md`; associazioni da validare a livello di funzione. Nessuna nuova spesa o attivazione.
