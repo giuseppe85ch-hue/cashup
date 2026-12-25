@@ -335,3 +335,15 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Ricerca semantica:** 93 risultati per query mirate, con ripetizioni tra query; non sono 93 file distinti né una revisione integrale.
 - **Nuovo documento:** `docs/CASHUP_LIBRARY_REINVENTORY_2026-12-25.md`, creato e poi corretto per la classificazione MIME; nessun contenuto Library modificato o eliminato.
 - **Limite:** il conteggio metadata non prova che tutti i 102 file siano stati letti, classificati o verificati binariamente. Restano esclusi dal repository i materiali personali/non pertinenti e non classificati.
+
+
+## 2026-12-25 — CASHUP-20261225-005 — deep audit Business Engine e cataloghi giochi
+- **Fonti verificate:** crosswalk commercial/economic, cost-funding matrix, module-economic traceability, division monetization map, validator crosswalk, portfolio/crosswalk docs; indice e 19 shard giochi principali; indice e 10 shard mini-games; tre cataloghi specializzati.
+- **Business Engine:** 33 divisioni economiche, 26 superfici commerciali, 84 moduli tracciati; 34 link candidati simmetrici; 8 divisioni trasversali identificate e preservate. Il validator controlla la struttura, non valida domanda/partner/ricavi/funzionalità live.
+- **Opportunità:** 7.230 record-occurrence aritmetici; deduplicazione semantica integrale non certificata, quindi non sono 7.230 opportunità uniche.
+- **Giochi principali:** 19 shard letti, 20.000 record; policy target minimo 25.000.001 giochi completi; 16 prototipi arcade e 0 release-verified. Rilevata discrepanza: i conteggi `count` delle 1.000 categorie sommano 10.000, non 20.000 record.
+- **Mini-games:** 10 shard letti, 20.000 record; 4 prototipi standalone descritti nel README; 0 release-verified.
+- **Cataloghi specializzati:** Machines & Mobility 326; Electronics & Technology 64; Electric Motors & Powertrain 120; totale 510 concept, non implementati.
+- **Conflitto storico:** expansion 21/12 propone 20M giochi launch-ready e 6,5M mini-games; non è normativa rispetto alla policy successiva (nessun launch gate numerico e 20K mini-games separati).
+- **Nuovo audit:** `docs/CASHUP_BUSINESS_ENGINE_AND_GAME_CATALOG_DEEP_AUDIT_2026-12-25.md`, commit `6e03c682a14284cef16494e63570eccf864ed4e0`.
+- **Nessuna spesa, merge main, deploy, migrazione live, attivazione provider o contatto esterno.**
