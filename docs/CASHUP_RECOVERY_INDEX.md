@@ -133,3 +133,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## 25/12/2026 — riconciliazione cataloghi, moduli e repository
 - `CASHUP_RECONCILIATION_CATALOGS_MODULES_REPOSITORY_2026-12-25.md`: tree 662 entry; PR #32 573 file; CI product/security/Expo check superati, Android release in corso, cross-platform pending. Target giochi confermato >25M principale e 20.000 mini separati. 84 moduli, con 8 discrepanze registry beta/spec readiness planned.
 - Changelog append-only aggiornato con evento `CASHUP-20261225-003`.
+
+
+## 25/12/2026 — riconciliazione registry, specifiche e CI
+- `CASHUP_MODULE_REGISTRY_SPEC_RECONCILIATION_2026-12-25.md`: confronto puntuale 84 ID registry ↔ 84 specifiche, 420 workspace definitions e 84 API/domain contracts; elenca le otto differenze status/readiness e route, analizza cosa verificano i validator e documenta il gap CI.
+- `CASHUP_CHANGELOG_APPEND_ONLY.md`: aggiunto evento `CASHUP-20261225-004` con fonti, conteggi, commit e limiti della verifica.
+- Snapshot al controllo: tree 663 entry; PR #32 open/draft/non-merged, 574 file; product/security SUCCESS, native app IN_PROGRESS, cross-platform PENDING.
+- Non sono stati modificati i dati di stato o le route: serve prima una semantica approvata per `status`, `readiness`, `path` e `route`. Non equivale a completamento dell'ecosistema.
