@@ -199,3 +199,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Rilevate 171 etichette raw usate: 100 existing, 8 planned già indicizzate, 63 mancanti; 37 count errati e 892 categorie non usate; somma indice 10K vs 20K effettivi.
 - `CASHUP_BUSINESS_ENGINE_AND_GAME_CATALOG_DEEP_AUDIT_2026-12-25.md` aggiornato con la discrepanza e il percorso di riconciliazione non distruttivo.
 - Changelog append-only: evento `CASHUP-20261225-010`.
+
+
+## 25/12/2026 — recupero completo archivi ZIP Library
+- `CASHUP_HISTORICAL_LIBRARY_ARCHIVES_AND_EARLY_DECISIONS_2026-12-25.md`: inventario e ispezione di tutti i 15 ZIP Library; due SQL starter del 17/11, nessuna migration SQL live.
+- Preservate come storico le prime decisioni STEPS, MVP, premi/affiliate, piano globale country-by-country e ipotesi economica 25.000 €/mese.
+- Changelog append-only: evento `CASHUP-20261225-011`.
