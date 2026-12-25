@@ -98,3 +98,17 @@ Il backend commerce/financial/trust del branch è quindi preparato come sorgente
 
 ## 10. Stato
 Audit live e sorgenti salvati. Tre sorgenti live BRAIN recuperati nel branch. Il database di produzione non è stato modificato. La divergenza della migration history, l'account deletion non deployata, l'RPC game progress assente e il webhook live non aggiornato sono evidenze aperte che impediscono di considerare Supabase completamente riconciliato.
+
+
+## 11. Recupero Library e archivio storico — esito negativo documentato
+Ricerca Library per le versioni live mancanti e per i nomi delle migrazioni:
+- Recuperata e letta `CASHUP_scheda_stato_tecnico_2026-11-19.txt`: inventario tecnico, non backup. Riporta 12 nomi di migrazioni BRAIN, ma non il loro SQL. Dichiara esplicitamente che il dump completo non fu creato e che il backup richiedeva computer/Supabase CLI.
+- Recuperato `CASHUP_backend_starter.zip`: contiene README e `schema.sql` del 17/11, schema iniziale dimostrativo (profiles, affiliate clicks, commissions, reward budget, points ledger, daily steps, redemptions), non le migrazioni effettivamente applicate tra 19/11 e 14/12.
+- `CASHUP_mobile_supabase_v2.zip` e `CASHUP_mobile_v1.zip` contengono app/client files e non le migrazioni storiche.
+- L'inventario Library completo non mostra file SQL autonomi; la ricerca semantica dei nomi/versioni non ha restituito le definizioni SQL mancanti.
+- La ricerca nelle conversazioni recuperabili ha trovato la scheda tecnica del 19/11 e la dichiarazione che il backup completo non era stato eseguito; non ha trovato SQL, snippet, commit o riferimenti di file con le 16 definizioni.
+
+Quindi **non è stato trovato un backup né il sorgente SQL originale delle 16 migrazioni live**. Non ricostruire SQL fingendo che sia l'originale. Il passo corretto è un export schema attuale controllato (DDL, funzioni, trigger, policies, grants, indici, constraints, enum e oggetti private) come baseline di ripristino distinta dalla storia delle migrazioni. L'export non potrà ricreare la cronologia originale né sostituire un backup dati.
+
+## 12. Schema BRAIN privato
+Il progetto live contiene anche `private.brain_agent_specs`: 550 righe, RLS abilitata, chiave `agent_key`, collegata a `public.brain_agents`. I record includono mission, boundaries, acceptance test, input/output contracts, allowed_tools, lifecycle_state, model/provider metadata. Il vincolo `max_spend_eur=0` è imposto a livello tabella; lifecycle default `designed`, con stati ammessi designed/validated/staged/operational/retired. Questo conferma che i 550 agenti sono schede/specification, non runtime attivi.
