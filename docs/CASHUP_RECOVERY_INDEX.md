@@ -140,3 +140,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_CHANGELOG_APPEND_ONLY.md`: aggiunto evento `CASHUP-20261225-004` con fonti, conteggi, commit e limiti della verifica.
 - Snapshot al controllo: tree 663 entry; PR #32 open/draft/non-merged, 574 file; product/security SUCCESS, native app IN_PROGRESS, cross-platform PENDING.
 - Non sono stati modificati i dati di stato o le route: serve prima una semantica approvata per `status`, `readiness`, `path` e `route`. Non equivale a completamento dell'ecosistema.
+
+
+## 25/12/2026 — audit degli otto Governance & Economic Desks
+- `CASHUP_EIGHT_GOVERNANCE_DESKS_IMPLEMENTATION_AUDIT_2026-12-25.md`: verifica statica delle otto pagine registry, otto test, contratti, route e limiti runtime; documenta che le route workspace delle specifiche non sono dimostrate risolvibili e che i desk sono perlopiù locali/read-only.
+- `CASHUP_CHANGELOG_APPEND_ONLY.md`: evento `CASHUP-20261225-005`.
+- Nessun alias/redirect o attivazione live aggiunta; nessun test dichiarato superato per la sola lettura dei file.
