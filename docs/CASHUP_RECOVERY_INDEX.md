@@ -179,3 +179,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - La baseline DDL attuale può essere esportata come snapshot ripristinabile separato, ma non ricrea la cronologia originale né i dati storici.
 - `private.brain_agent_specs` live: 550 record, RLS attiva, max_spend_eur=0, lifecycle designed.
 - Changelog append-only: evento `CASHUP-20261225-007`.
+
+
+## 25/12/2026 — snapshot schema Supabase live
+- `CASHUP_SUPABASE_LIVE_SCHEMA_SNAPSHOT_2026-12-25.json`: snapshot read-only verificato con 20 tabelle, 9 funzioni e 5 trigger, colonne, constraints, indici, RLS/FORCE RLS, policies e ACL/config disponibili. Nessuna riga dati applicativi.
+- Il JSON è baseline strutturale, non backup completo e non sostituisce le 16 migration storiche mancanti.
+- Changelog append-only: evento `CASHUP-20261225-008`.
