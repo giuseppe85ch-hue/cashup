@@ -276,3 +276,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 
 ## 25/12/2026 — verifica strutturale crosswalk
 - `CASHUP_CROSSWALK_VALIDATION_2026-12-25.md`: controlli equivalenti eseguiti sui dati del branch, superati; non è esecuzione CI dello script né verifica funzionale dell'intero ecosistema.
+
+
+## 2026-12-25 — CASHUP-20261225-001 — recupero approfondito e riconciliazione fonti
+- **Origine:** nuova richiesta esplicita del fondatore di recuperare nuovamente l'intero ecosistema, proseguire, accelerare, aggiornare e conservare ogni passaggio, dichiarando conclusione soltanto dopo verifica assoluta.
+- **Fonti rilette:** registro master, master ecosystem spec, recovery index, changelog, crosswalk validation, commercial crosswalk candidates e transversal gaps; ricerca semantica Library su documenti master, scheda Supabase storica, workbook economico, versioni HTML e scaffold Android.
+- **GitHub:** commit `7ff3e38a8a1c1b41fc38e3a5a3fba322c4a9a63b` esistente; nessun workflow push e nessuno status check restituito per quel commit. Elenco file PR #32 acquisito; non equivale a revisione di ogni file.
+- **Riconciliazioni:** distinzione tra schermate demo e funzionalità live; tra scaffold Expo e TWA/APK; tra scheda Supabase 19/11 e audit live successivo 24/12; tra cataloghi/concept e giochi release-verified; tra record opportunità e partner/ricavi.
+- **Nuovo file:** `docs/CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md`, commit `9306badf19dcc0fcdabb9ed7c49e329797b7a498`.
+- **Stato:** checkpoint documentale salvato; recupero Library/conversazioni/repository e completamento tecnico-funzionale restano aperti. Nessuna spesa, merge, deploy, migrazione live o attivazione provider.
