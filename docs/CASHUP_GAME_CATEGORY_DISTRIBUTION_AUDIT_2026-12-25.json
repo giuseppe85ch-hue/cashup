@@ -196,5 +196,385 @@
     "Gestione carriera sportiva": 100,
     "Manageriale motorsport": 100,
     "Missioni CASHUP e sfide globali": 100
+  },
+  "comparison": {
+    "indexCategoryRecords": 1000,
+    "indexCategoryCountSum": 10000,
+    "actualDistinctCategoryLabels": 171,
+    "actualStatusCounts": {
+      "existing": 100,
+      "planned": 8,
+      "missingFromIndex": 63
+    },
+    "actualRecordCount": 20000,
+    "missingFromIndex": [
+      "Azione arcade",
+      "Truck e autobus",
+      "Aerei e aviazione",
+      "Elicotteri e soccorso",
+      "Simulatori agricoli",
+      "Barche e navigazione",
+      "Basket NBA e internazionale",
+      "Basket italiano e campionati minori",
+      "Pallavolo",
+      "Tennis",
+      "Padel e squash",
+      "Golf",
+      "Atletica",
+      "Ciclismo su strada",
+      "Ciclismo su pista",
+      "Giro d'Italia e Tour",
+      "Nuoto",
+      "Ginnastica",
+      "Boxe e arti marziali sportive",
+      "Tiro sportivo",
+      "Sci nordico",
+      "Snowboard",
+      "Pattinaggio e ghiaccio",
+      "Hockey",
+      "Bob e slittino",
+      "Sport olimpici",
+      "Surf e sport acquatici",
+      "Trotto e corse al trotto",
+      "Galoppo e ippica",
+      "Salto ostacoli",
+      "Dressage equestre",
+      "Completo equestre",
+      "Gestione scuderie",
+      "Fattoria e allevamenti",
+      "Animali e natura",
+      "Gestione città",
+      "Costruzione e architettura",
+      "Pizzerie e ristoranti",
+      "Bar e caffetterie",
+      "Hotel e resort",
+      "Parchi e piscine",
+      "Montagne russe e parchi divertimento",
+      "Gestione aeroporti",
+      "Porti e logistica",
+      "Avventura ed esplorazione",
+      "Strategia e tattica",
+      "Guerra storica astratta",
+      "Collezione e crafting",
+      "Giochi da tavolo classici",
+      "Scacchi e dama",
+      "Carte e solitari",
+      "Biliardo e bowling",
+      "Sale giochi e luna park",
+      "Quiz e cultura generale",
+      "Lingue e apprendimento",
+      "Giochi per bambini",
+      "Creatività e disegno",
+      "Musica e composizione",
+      "Multiplayer cooperativo",
+      "Party game",
+      "Gestione carriera sportiva",
+      "Manageriale motorsport",
+      "Missioni CASHUP e sfide globali"
+    ],
+    "plannedCategoryLabelsUsed": [
+      {
+        "name": "Baseball e softball",
+        "id": "125",
+        "count": 100
+      },
+      {
+        "name": "Rugby",
+        "id": "121",
+        "count": 100
+      },
+      {
+        "name": "Football americano",
+        "id": "127",
+        "count": 100
+      },
+      {
+        "name": "Pallanuoto",
+        "id": "129",
+        "count": 100
+      },
+      {
+        "name": "Scherma",
+        "id": "116",
+        "count": 100
+      },
+      {
+        "name": "Sci alpino",
+        "id": "431",
+        "count": 100
+      },
+      {
+        "name": "Palio e tradizioni equestri",
+        "id": "358",
+        "count": 100
+      },
+      {
+        "name": "Allevamento cavalli",
+        "id": "481",
+        "count": 100
+      }
+    ],
+    "categoryCountMismatches": [
+      {
+        "id": "001",
+        "name": "Arcade classici",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "002",
+        "name": "Platform e salti",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "003",
+        "name": "Riflessi e precisione",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "005",
+        "name": "Ritmo e musica",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "006",
+        "name": "Logica e rompicapo",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "007",
+        "name": "Abbinamenti e tessere",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "008",
+        "name": "Parole e linguaggio",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "009",
+        "name": "Numeri e matematica",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "010",
+        "name": "Spazio e forme",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "011",
+        "name": "Corse automobilistiche",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "012",
+        "name": "Moto e due ruote",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "013",
+        "name": "Kart e corse arcade",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "014",
+        "name": "Rally e fuoristrada",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "016",
+        "name": "Calcio",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "019",
+        "name": "Sport estremi",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "022",
+        "name": "Fantasy e magia",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "023",
+        "name": "Mistero e investigazione",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "024",
+        "name": "Fantascienza e spazio",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "025",
+        "name": "Sopravvivenza",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "027",
+        "name": "Regni e civiltà",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "028",
+        "name": "Difesa e torri",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "034",
+        "name": "Imprese e negozi",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "043",
+        "name": "Competizioni online",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "044",
+        "name": "Squadre e leghe",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "045",
+        "name": "Social e community",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "046",
+        "name": "Fitness e movimento",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "054",
+        "name": "Treni e ferrovie",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "067",
+        "name": "Escape room",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "082",
+        "name": "Pesca sportiva",
+        "status": "existing_category",
+        "indexCount": 100,
+        "actual": 200
+      },
+      {
+        "id": "116",
+        "name": "Scherma",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      },
+      {
+        "id": "121",
+        "name": "Rugby",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      },
+      {
+        "id": "125",
+        "name": "Baseball e softball",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      },
+      {
+        "id": "127",
+        "name": "Football americano",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      },
+      {
+        "id": "129",
+        "name": "Pallanuoto",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      },
+      {
+        "id": "358",
+        "name": "Palio e tradizioni equestri",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      },
+      {
+        "id": "431",
+        "name": "Sci alpino",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      },
+      {
+        "id": "481",
+        "name": "Allevamento cavalli",
+        "status": "planned_category",
+        "indexCount": 0,
+        "actual": 100
+      }
+    ],
+    "unusedIndexedCategoryRecords": 892
   }
 }
