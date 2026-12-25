@@ -6,6 +6,7 @@ const has = (pattern, message) => assert.match(source, pattern, message);
 
 has(/req\.method !== "POST"/, "only POST requests may delete accounts");
 has(/Authorization/, "bearer authorization must be required");
+has(/authorization\\.match\\(\\/\\^Bearer\\\\s\\+\\(\\.\\+\\)\\$\\/i\\)/, "bearer token parser must match actual whitespace after Bearer");
 has(/auth\.getUser\(tokenMatch\[1\]\)/, "the bearer token must be verified with Supabase Auth");
 has(/body\.confirm !== true/, "explicit confirmation must be required");
 has(/body\.user_id !== user\.id/, "the requested user must match the authenticated user");
