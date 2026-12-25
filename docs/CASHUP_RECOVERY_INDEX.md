@@ -122,3 +122,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## Recupero approfondito — 25/12/2026
 - `CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md`: nuova riconciliazione delle fonti master, Library, GitHub/CI e stato prodotto; documenta evidenze, discrepanze e 12 gruppi di attività residue prima della chiusura assoluta. Non è certificazione di completamento.
+
+
+## 25/12/2026 — audit CI, PR e Library (prosecuzione)
+- `CASHUP_DEEP_RECOVERY_CI_AND_LIBRARY_AUDIT_2026-12-25.md`: head branch, PR #32 e workflow pull_request ricontrollati; security/product workspace SUCCESS, expo-check SUCCESS, android-release in progress, cross-platform pending. Ricerca Library semantica su 102 elementi; revisione completa contenuti ancora aperta.
+- Changelog append-only aggiornato con evento `CASHUP-20261225-002`.
+- Snapshot: head `d262d7397e394470f13e48ffa07abbab88592804` alla lettura; PR #32 open/draft/non-merged. Ricontrollare run prima di ulteriori decisioni.
