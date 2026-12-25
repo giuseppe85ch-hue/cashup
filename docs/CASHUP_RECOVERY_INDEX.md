@@ -185,3 +185,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_SUPABASE_LIVE_SCHEMA_SNAPSHOT_2026-12-25.json`: snapshot read-only verificato con 20 tabelle, 9 funzioni e 5 trigger, colonne, constraints, indici, RLS/FORCE RLS, policies e ACL/config disponibili. Nessuna riga dati applicativi.
 - Il JSON è baseline strutturale, non backup completo e non sostituisce le 16 migration storiche mancanti.
 - Changelog append-only: evento `CASHUP-20261225-008`.
+
+
+## 25/12/2026 — mappatura migration live
+- Audit Supabase aggiornato con le 16 coppie version/name applicate live.
+- Prime 12 riportate nella scheda tecnica 19/11; altre 4 recuperate dal catalogo Supabase.
+- Nessuna delle 16 versioni è presente fra i 17 file migration del branch.
+- Changelog append-only: evento `CASHUP-20261225-009`.
