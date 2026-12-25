@@ -315,3 +315,14 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Repository:** tree 663 entry, non troncato; PR #32 open/draft/non-merged, 2.253 commit, 574 file modificati. Nomi file PR acquisiti, ma non equivale a revisione di tutte le 574 patch.
 - **Nuovo audit:** `docs/CASHUP_MODULE_REGISTRY_SPEC_RECONCILIATION_2026-12-25.md`, creato sul branch con commit `7f928d216bf0c36ab23a31f28ba56b3a3df72f33`.
 - **Limiti e sicurezza:** nessuna modifica a main, merge, deploy, migrazione Supabase live, spesa, provider o contratto. La revisione Library dei 102 file e la revisione patch per patch della PR restano attività distinte.
+
+
+## 2026-12-25 — CASHUP-20261225-005 — audit statico degli otto Governance & Economic Desks
+- **Origine:** prosecuzione recupero profondo del branch e verifica dei moduli governance/economia.
+- **Perimetro letto:** otto HTML desk, otto script di test, tre contratti JSON, registry, specifiche e tree ricorsivo; elenco file PR #32.
+- **Route:** tutte le otto pagine `/ecosystem/*.html` del registry esistono. Le otto route workspace nelle specifiche non sono dimostrate funzionanti: `/security` e `/monetization` corrispondono solo a directory senza `index.html`; sei route non hanno file/directory corrispondente. Nessun alias/redirect aggiunto.
+- **Funzionalità:** security, notice/appeals, anti-fraud e monetization sono prototipi browser-local; compliance è catalogo statico not-assessed; revenue reconciliation è read-only su registri locali; pricing è simulatore locale; financial-commerce è contratto branch-only/read-only con gap provider-event, journal source integrity e bank evidence ancora blocking.
+- **Test:** otto script presenti. Test statici e alcuni test di logica/calcolo; la lettura del codice non equivale a esecuzione e non prova runtime, sicurezza, multiutente, conformità o integrazioni live.
+- **Sicurezza operativa:** anti-fraud non collegato a Supabase/wallet/pagamenti/Play Integrity/Health Connect; premi restano sospesi fino a verifica server-side, test fisici e fondi partner ricevuti/riconciliati. Nessun dato live o pagamento attivato.
+- **Audit creato:** `docs/CASHUP_EIGHT_GOVERNANCE_DESKS_IMPLEMENTATION_AUDIT_2026-12-25.md`, commit `0cb3144b9f6cca9f5003d6664af1fff31cf45b04`.
+- **Limiti:** nessun codice funzionale o route modificati; nessun merge, deploy, migrazione live, spesa o provider.
