@@ -243,3 +243,12 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Stato effettivo ribadito: 20.000 concept principali, 16 prototipi arcade e 0 giochi principali release-verified; 20.000 concept mini, 4 prototipi e 0 mini-giochi release-verified. Concept/prototipi non contano come prodotti completi.
 - La vecchia soglia 20.000.000 per il lancio e il vecchio target mini-game 6.500.000 sono indicati come superati/non approvati, non come requisiti attuali.
 - Modifica documentale e di coerenza, senza generazione fittizia di giochi, modifiche al runtime, deploy o spese. Branch dedicato: `fix/game-factory-target-policy-2026-12-26`.
+
+
+## Checkpoint 26/12/2026 — verifica parallela dei workspace e CI PR
+- PR #43 (`CI: run LocalPost, ReputaAI and AutoCare checks on integration PRs`) è draft/open/non merged; entrambi i run product-workspaces push 51959893289 e pull_request 51959898491 hanno concluso SUCCESS. Testati LocalPost AI, ReputaAI Hospitality, AutoCare AI e desk Auctions/Seller/Orders/CRM/Booking; risultato riferito ai workspace e test attuali, non a SaaS production o provider reali.
+- PR #41: sul run cross-platform 51959665805 risultano SUCCESS web/PWA, account deletion regression, game progress isolation, financial ledger, trust report, commerce orders/returns/settlements, shared commerce security e tile undo; iOS project/bundle validation è ancora queued al momento del checkpoint.
+- PR #42: sul run 51959828843 web/PWA e validatore policy/tassonomia giochi SUCCESS; account deletion, commerce orders/returns/settlements, shared commerce security, trust report e tile undo SUCCESS; game progress isolation e financial ledger ancora in progress, iOS validation queued.
+- Il primo run PR #42 aveva fallito soltanto per un'asserzione che vietava anche la menzione storica superata di 6.500.000; il test è stato ristretto per preservare la storia append-only e il run successivo ha superato la validazione web e catalogo.
+- PR #32: Android release emulator e iOS Simulator CI risultano SUCCESS dai run precedentemente verificati; i test fisici del contapassi sul Poco M7 restano non eseguiti.
+- Tutte le PR restano draft/open/non merged; nessun deploy, migrazione Supabase live, attivazione provider, spesa o impegno esterno.
