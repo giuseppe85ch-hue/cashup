@@ -460,3 +460,7 @@ Creato `docs/CASHUP_REVENUE_PORTFOLIO_DEDUP_AND_SELLABLE_OFFERS_2026-12-26.md` d
 - Verificato che `App.js`, `index.html`, plugin Expo e i tre sorgenti Kotlin/diagnostici del contapassi sono identici all'head `12cdd589175373f6a7e174816bc84bb7ffe70619` del branch di integrazione.
 - Limite aperto: il precedente test sul POCO M7 4G (20 passi reali → 38 conteggi, +90%) non è stato confutato da una nuova misura quantitativa. CI/emulatore non misura l'accuratezza del sensore fisico. Nessun filtro percentuale inventato.
 - Stato: software build/avvio verificati; accuratezza fisica e continuità MIUI ancora da certificare. Punti, cashback e premi restano sospesi. Nessun merge/deploy o attivazione premi.
+
+
+## Correzione evento contapassi — 26/12/2026
+L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi reali contro 38) derivava da un conteggio manuale errato: il contapassi CASHUP contava correttamente. Revocare quindi l'interpretazione di quel dato come difetto tecnico. La prova recente è confermata positiva dall'utente. Non modificare l'algoritmo per correggere quel falso allarme; nessun ulteriore sviluppo correttivo richiesto sulla base di quel dato.
