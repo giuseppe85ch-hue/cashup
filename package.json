@@ -11,7 +11,7 @@
     "build:android:apk": "eas build --platform android --profile preview",
     "build:android:store": "eas build --platform android --profile production",
     "postinstall": "node scripts/patch-expo-cli-tar-v8.cjs",
-    "test:game-catalog": "node scripts/validate-games.mjs && node scripts/test-procedural-game-catalog.cjs && npm run test:mini-game-variants && npm run test:mini-memory-grid && npm run test:reflex-arena && npm run test:number-sprint && npm run test:brick-orbit && npm run test:word-forge && npm run test:parking-puzzle && npm run test:pocket-petanque && npm run test:arcade-expansion && npm run test:merge-2048 && npm run test:mini-game-hub",
+    "test:game-catalog": "node scripts/validate-games.mjs && node scripts/test-procedural-game-catalog.cjs && npm run test:mini-game-variants && npm run test:mini-memory-grid && npm run test:reflex-arena && npm run test:number-sprint && npm run test:brick-orbit && npm run test:word-forge && npm run test:parking-puzzle && npm run test:pocket-petanque && npm run test:arcade-expansion && npm run test:merge-2048 && npm run test:mini-game-hub && npm run test:circuit-sprint",
     "test:arcade-expansion": "node --check games/arcade-expansion.js && node scripts/test-arcade-expansion.cjs && node scripts/test-game-progress-rpc.cjs",
     "test:arcade-favorites": "node --check games/favorites.js && node scripts/test-arcade-favorites.cjs",
     "test:merge-2048": "node --check games/merge-2048-engine.js && node --check games/merge-2048.js && node scripts/test-merge-2048.cjs",
@@ -133,7 +133,8 @@
     "test:word-forge": "node scripts/test-word-forge.cjs",
     "test:parking-puzzle": "node scripts/test-parking-puzzle.cjs",
     "test:pocket-petanque": "node scripts/test-pocket-petanque.cjs",
-    "test:mini-game-hub": "node scripts/test-mini-game-hub.cjs"
+    "test:mini-game-hub": "node scripts/test-mini-game-hub.cjs",
+    "test:circuit-sprint": "node scripts/test-circuit-sprint.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
