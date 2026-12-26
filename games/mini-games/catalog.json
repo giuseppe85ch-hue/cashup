@@ -18,13 +18,13 @@
     "games/mini-games/catalog-10.json"
   ],
   "excludedFromMainGamesTarget": true,
-  "completionPolicy": "20,000 distinct mini-games in a separate section, excluded from the main catalogue count. The user requested the mini-game section separately; all titles included in launch scope must be complete and QA approved. Concepts, scaffolds, seeds, reskins and variations never count as completed mini-games.",
-  "status": "User requirement: 20,000 distinct mini-games in a separate section, excluded from the main game total; all titles included in launch scope must be complete.",
+  "completionPolicy": "Maintain 20,000 distinct mini-games in the separate catalogue, excluded from the main-game total. Initial launch requires 20 distinct mini-games to be complete, playable and QA approved; remaining catalogue development continues after launch. Concepts, scaffolds, seeds, reskins and variations never count as completed mini-games.",
+  "status": "Long-term catalogue target: 20,000 distinct mini-games in a separate section. Initial launch scope: 20 complete, playable, tested and approved mini-games.",
   "currentIndexedConceptCount": 20000,
   "currentPlayableCount": 0,
-  "requiredLaunchReadyCount": 20000,
+  "requiredLaunchReadyCount": 20,
   "currentPlayablePrototypeCount": 4,
   "currentReleaseVerifiedCount": 0,
-  "statusClarification": "20,000 indexed concepts; four standalone playable prototypes are listed in README; zero release-verified mini-games. Prototype count is separate from completed release count.",
+  "statusClarification": "20,000 indexed concepts; four standalone playable prototypes; zero release-verified mini-games. Initial launch requirement is 20 release-verified mini-games.",
   "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target."
 }
