@@ -230,3 +230,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `scripts/validate-games.mjs` ora confronta la distribuzione per categoria calcolata sui 19 shard (20.000 record) con l'audit strutturale del 25/12; rileva anche etichette raw assenti dalla tassonomia e conteggi tassonomici non coerenti.
 - Nessuna riallocazione automatica delle 171 etichette raw: la riconciliazione semantica resta distinta e deve preservare i dati originali.
 - La CI del branch deve eseguire il nuovo controllo prima di considerare riconciliato l'indice. Zero giochi release-verified; target invariati.
+
+
+## 26/12/2026 — copertura economica 33/33
+- `ecosystem/division-monetization-map.json` conserva i 26 segmenti commerciali originali e aggiunge `economicDivisionCoverage` per tutte le 33 divisioni canoniche della matrice cost/funding.
+- Il validatore ora confronta ID, nome, scope, stato, revenue models, funding path e activation gates con `ecosystem/cost-funding-matrix.json`; la copertura deve essere 33/33.
+- Nessuna equivalenza artificiale tra segmenti commerciali e divisioni economiche; nessuna attivazione monetaria o spesa autorizzata.
