@@ -464,3 +464,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Ultimo head con workflow osservabili `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`: security e product-workspaces SUCCESS; Expo-check SUCCESS, Android release CANCELLED; cross-platform incompleta con job in corso e job finanziario, ordini/resi/settlement e iOS cancellati. Non dichiarare CI completa o release mobile.
 - PR #41/#42/#43 OPEN/DRAFT/non merged e mergeable false allo snapshot aggiornato.
 - Nessun merge/deploy/migrazione live/provider/spesa/contratto/pubblicazione.
+
+
+## 2026-12-26 — CASHUP-20261226-001
+- **Origine:** archivio giochi caricato dall'utente il 26/12/2026 e verifica statica della copia revisionata.
+- **Tipo:** intake asset / evidenza tecnica.
+- **Esito:** inventariati tre prototipi HTML (Atelier Chef Express, Orbital Lab, Studio & Loft) e un hub di 1.500 concept (15 × 100). La copia originale fallisce `node --check` nel catalogo per una stringa spezzata; la copia revisionata supera il controllo sintattico in entrambi gli script.
+- **Limiti verificati:** prototipi e concept non sono giochi release-certified; i dati usano localStorage; non è stato verificato alcun collegamento a profilo, backend, ledger, anti-cheat o cloud sync. Nessun test browser/device.
+- **File di prova:** `docs/CASHUP_GAME_PACKAGE_INTAKE_AUDIT_2026-12-26.md`.
+- **Stato:** static syntax PASS sulla copia revisionata; integrazione runtime e QA ancora aperte. Nessun merge, deploy, migrazione live o spesa.
