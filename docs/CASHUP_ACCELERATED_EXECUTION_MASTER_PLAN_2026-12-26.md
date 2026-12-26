@@ -144,3 +144,15 @@ Un prodotto/modulo è concluso solo se:
 - release evidence e approvazioni registrate.
 
 L'ecosistema è concluso solo quando ogni divisione e prodotto nell'ambito approvato ha uno stato verificato e i gate trasversali sono chiusi. Un documento, un mock, un concept o una CI parzialmente verde non sono prova di completamento.
+
+
+## Addendum operativo — checkpoint repository 26/12/2026
+
+Questo addendum prevale sui numeri/head dello snapshot iniziale nella sezione 2, senza cancellarne la cronologia.
+
+- PR #32: OPEN, DRAFT, NOT MERGED; head verificato dopo le correzioni append-only: `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`; 588 file modificati; 2.324 commit ahead e 2 behind rispetto a `main`; stato compare `diverged`. Nessun merge eseguito.
+- Quattro workflow sul nuovo head sono stati avviati: dependency security verification e product workspace checks IN_PROGRESS; native app validation IN_PROGRESS (job expo-check); cross-platform checks PENDING al momento del controllo. Non dichiarare la CI verde.
+- Il commit di correzione policy giochi `45a7d7c61a20608ea61c004e2f1d3356f8962ce3` ha aggiunto un addendum in `games/FACTORY.md` che ritira le soglie storiche errate 20M main launch e 6,5M mini-games. La fonte attiva resta `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md` e `games/catalog-policy.json`.
+- La documentazione di recovery e il changelog sono stati aggiornati con l'evento `CASHUP-20261226-006`.
+- La ricerca nel repository per i tre titoli del pacchetto HTML (Atelier Chef Express, Orbital Lab, Studio & Loft) e per i due nomi file non ha restituito corrispondenze. Non è stato possibile integrare quei sorgenti HTML nel codice repository in questo passaggio: il pacchetto ZIP deve essere disponibile come file sorgente effettivamente leggibile.
+- Parallelizzazione consentita: audit e test indipendenti, documentazione, UI isolate, catalogo e localizzazione. Serializzare schema/RLS, contratti API, ledger, migration history e release branch. Nessuna attività live, spesa o provider senza autorizzazione.
