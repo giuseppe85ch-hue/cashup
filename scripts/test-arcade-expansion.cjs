@@ -8,7 +8,7 @@ const register = fs.readFileSync("games/PLAYABLE_GAMES.md", "utf8");
 const cloud = fs.readFileSync("games/cloud-progress.js", "utf8");
 const merge = fs.readFileSync("games/merge-2048.js", "utf8");
 const mergeEngine = fs.readFileSync("games/merge-2048-engine.js", "utf8");
-const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race", "merge-2048"];
+const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race", "merge-2048", "circuit-sprint"];
 for (const id of ids) {
   assert.ok(register.includes("| "+id+" |"), "missing playable register entry: "+id);
 }
@@ -71,6 +71,6 @@ assert.match(merge, /const bestKey = "cashup_game_best_merge-2048"/, "merge-2048
 assert.match(merge, /boardEl\.addEventListener\("keydown"/, "merge-2048 must support keyboard arrow controls");
 assert.match(merge, /if\s*\(!result\.changed\)\s*return/, "merge-2048 must ignore moves that do not change the board");
 assert.match(mergeEngine, /changed: next\.some\(/, "merge engine must report whether a move changed the board");
-assert.equal(ids.length,16,"expected sixteen unique playable game IDs");
-assert.match(register, /Status: 16 playable arcade prototypes/);
-process.stdout.write("PASS: sixteen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
+assert.equal(ids.length,17,"expected seventeen unique playable game IDs");
+assert.match(register, /Status: 17 playable arcade prototypes/);
+process.stdout.write("PASS: seventeen unique playable prototypes are registered; page section counts match the mounted game modules.\n");
