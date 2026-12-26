@@ -261,3 +261,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## 26/12/2026 — acquisizione pacchetto giochi
 - `CASHUP_GAME_PACKAGE_INTAKE_AUDIT_2026-12-26.md`: inventario e controllo sintattico dei due HTML ricevuti; distingue tre prototipi e 1.500 concept da giochi completi; documenta persistenza localStorage, assenza di integrazione backend verificata e gate di QA.
 - Evento append-only `CASHUP-20261226-001` registrato in `CASHUP_CHANGELOG_APPEND_ONLY.md`.
+
+
+## 26/12/2026 — revenue engine e nuove opportunità
+- `CASHUP_REVENUE_ENGINE_EXECUTION_PLAN_2026-12-26.md`: piano commerciale con priorità B2B SaaS, licensing/API, affiliate, commerce, sponsorship, games/media e consumer; 10 nuove ipotesi candidate; scorecard, unit economics, roadmap parallela e gate stop/go.
+- Evento `CASHUP-20261226-002` aggiunto al changelog append-only.
+- Le idee sono ipotesi da validare: non rappresentano ricavi, clienti, contratti o mercato verificati.
