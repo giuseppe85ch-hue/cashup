@@ -646,5 +646,377 @@
     "Run sandbox tests, accessibility checks, localization and country-specific compliance review.",
     "Obtain explicit founder approval before any live activation."
   ],
-  "explicitNonActivation": "This mapping is a product and commercial design. It does not activate billing, subscriptions, ad networks, affiliate tracking, campaigns, providers, partner contracts, cashback, paid competitions or spending."
+  "explicitNonActivation": "This mapping is a product and commercial design. It does not activate billing, subscriptions, ad networks, affiliate tracking, campaigns, providers, partner contracts, cashback, paid competitions or spending.",
+  "economicDivisionCoverage": [
+    {
+      "economic_division_id": "division-01",
+      "name": "Core platform, accounts & identity",
+      "scope": "PWA/native/web, authentication, profiles, account lifecycle",
+      "status": "partial-existing-foundation",
+      "revenue_models": "none directly; enables all divisions",
+      "preferred_funding_path": "organic acquisition; revenue reinvestment",
+      "activation_gates": "release/security/privacy and device QA",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-02",
+      "name": "Steps, movement & health integrations",
+      "scope": "step counter, HealthKit/Android sensors, engagement",
+      "status": "prototype-and-unverified",
+      "revenue_models": "partner-funded missions, sponsorship, ads where lawful",
+      "preferred_funding_path": "partner-funded pilots after sensor and antifraud proof",
+      "activation_gates": "physical accuracy, anti-fraud, accessibility, funding",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-03",
+      "name": "Rewards, wallet & loyalty",
+      "scope": "points, rewards, cashback, redemptions, wallet",
+      "status": "design-and-branch-foundation",
+      "revenue_models": "partner-funded cashback, funded offers, loyalty sponsorship",
+      "preferred_funding_path": "signed partner funding and reconciled ledger",
+      "activation_gates": "funds segregation, ledger, KYC/AML applicability, payout tests",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-04",
+      "name": "Games — main catalogue",
+      "scope": "original full games, all genres and audiences; open-ended ambition",
+      "status": "concepts-and-prototypes-not-production-catalogue",
+      "revenue_models": "ads, rewarded ads, subscriptions, cosmetics, sponsorship, licensing",
+      "preferred_funding_path": "organic game pilots and cross-promotion; internal production",
+      "activation_gates": "each title playable, QA, IP, child safety, accessibility, unit economics",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-05",
+      "name": "Mini-games — separate catalogue",
+      "scope": "separate mini-game family, excluded from main game count",
+      "status": "concept-backlog-no-verified-playable-mini-games",
+      "revenue_models": "ads, rewarded ads, sponsored challenges",
+      "preferred_funding_path": "small internal prototypes then evidence-led expansion",
+      "activation_gates": "separate count and per-title QA",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-06",
+      "name": "Arcade, tournaments & Competition Network",
+      "scope": "solo/team/club/nation events, asynchronous/live formats",
+      "status": "policy-and-prototypes",
+      "revenue_models": "sponsors, ads, premium cosmetics; entry-fee model requires legal review",
+      "preferred_funding_path": "sponsor-funded pilots, no cash prizes initially",
+      "activation_gates": "fairness, anti-cheat, rules, prize funding, dispute handling",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-07",
+      "name": "Market, Seller, Deals & Auctions",
+      "scope": "marketplace, seller tools, listings, offers, auctions",
+      "status": "branch-foundation-not-live",
+      "revenue_models": "seller fees, promoted listings, transaction commissions, ads",
+      "preferred_funding_path": "manual seller discovery and non-binding validation",
+      "activation_gates": "seller verification, listing moderation, checkout, refunds, settlement",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-08",
+      "name": "Luxury & collectibles",
+      "scope": "luxury goods, verified listings, premium commerce",
+      "status": "design-and-local-desks",
+      "revenue_models": "commissions, premium placement, seller services",
+      "preferred_funding_path": "partner-led pilot with verified sellers",
+      "activation_gates": "authenticity claims, consumer rights, fraud, insurance scope",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-09",
+      "name": "Live, events & experiences",
+      "scope": "live streams, events, tickets, sponsor activations",
+      "status": "design-and-local-workflows",
+      "revenue_models": "sponsorship, ticket commissions, premium visibility",
+      "preferred_funding_path": "partner-hosted events and organic formats",
+      "activation_gates": "rights, moderation, safety, ticket refunds",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-10",
+      "name": "Social, Community & messaging",
+      "scope": "profiles, friends, teams, community, UGC",
+      "status": "partial-foundation-and-prototypes",
+      "revenue_models": "ads (age/consent compliant), premium features, sponsorship",
+      "preferred_funding_path": "community-led growth",
+      "activation_gates": "privacy, reporting, moderation, child safety, abuse response",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-11",
+      "name": "Creator, Media & publishing",
+      "scope": "creator tools, media, documents, audio/video workflows",
+      "status": "local-prototypes-and-design",
+      "revenue_models": "subscriptions, licensing, creator commerce, sponsorship",
+      "preferred_funding_path": "manual/local tools and creator demand validation",
+      "activation_gates": "IP rights, consent, content safety, compute unit economics",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-12",
+      "name": "AI, Brain, Labs, Studio, Translate & Agents",
+      "scope": "AI tools, agents, translation, creation, workflows",
+      "status": "architecture-and-local-prototypes; 550-agent initial design only",
+      "revenue_models": "subscriptions, B2B SaaS, licensing, usage-based services",
+      "preferred_funding_path": "local no-API prototypes and paid customer discovery",
+      "activation_gates": "data protection, model evaluation, human oversight, positive margin",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-13",
+      "name": "Motor, Auto & Motorsports",
+      "scope": "vehicle community, marketplace, games, motorsport",
+      "status": "design-and-branch-catalogues",
+      "revenue_models": "sponsorship, affiliate, listings, premium tools",
+      "preferred_funding_path": "content and partner validation without rights spend",
+      "activation_gates": "trademarks, safety, vehicle data rights, insurance",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-14",
+      "name": "Fishing & Outdoor",
+      "scope": "fishing, outdoor, equipment, guides, competitions",
+      "status": "design-and-local-desk",
+      "revenue_models": "affiliate, sponsored gear, listings, subscriptions",
+      "preferred_funding_path": "affiliate discovery and expert content tests",
+      "activation_gates": "local rules, safety, protected species, advertising disclosures",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-15",
+      "name": "Kids & Family",
+      "scope": "child/family experiences and games",
+      "status": "design-and-local-prototype",
+      "revenue_models": "contextual sponsorship only where lawful; family subscriptions",
+      "preferred_funding_path": "parent/guardian research without behavioural ads",
+      "activation_gates": "age assurance, child privacy, parental controls, no behavioural ads",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-16",
+      "name": "Sports & Performance",
+      "scope": "sports, training, communities, competitions",
+      "status": "design-and-local-desk",
+      "revenue_models": "sponsorship, affiliate, premium analytics",
+      "preferred_funding_path": "manual content and sponsor discovery",
+      "activation_gates": "rights, health claims, fairness, safeguarding",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-17",
+      "name": "Simulation & education",
+      "scope": "simulators, learning, skill development",
+      "status": "design-and-taxonomy",
+      "revenue_models": "subscriptions, course/licensing, B2B",
+      "preferred_funding_path": "small self-authored learning prototypes",
+      "activation_gates": "accuracy, accessibility, age appropriateness, IP",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-18",
+      "name": "Travel & Local services",
+      "scope": "travel discovery, local listings, booking referrals",
+      "status": "local-desk-and-design",
+      "revenue_models": "affiliate commissions, sponsored local placements",
+      "preferred_funding_path": "no-cost affiliate eligibility and local merchant validation",
+      "activation_gates": "travel seller/intermediary role, consumer law, availability accuracy",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-19",
+      "name": "Food & restaurants",
+      "scope": "food discovery, restaurant offers, delivery referrals",
+      "status": "design-and-local-workflows",
+      "revenue_models": "affiliate/referral, sponsored placements, merchant tools",
+      "preferred_funding_path": "merchant interviews and manual listings",
+      "activation_gates": "allergen accuracy, food safety, delivery role, refunds",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-20",
+      "name": "Home, living & energy",
+      "scope": "home products, services, energy comparisons",
+      "status": "design-and-opportunity-backlog",
+      "revenue_models": "qualified leads, affiliate, sponsored supplier listings",
+      "preferred_funding_path": "B2B lead validation without paid traffic",
+      "activation_gates": "claims substantiation, lead consent, regulated advice boundaries",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-21",
+      "name": "Jobs & opportunities",
+      "scope": "job discovery, employer listings, career services",
+      "status": "local-desk-and-design",
+      "revenue_models": "employer listings, sponsored jobs, B2B services",
+      "preferred_funding_path": "direct employer validation",
+      "activation_gates": "employment law, discrimination, scam controls, privacy",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-22",
+      "name": "Finance & payments",
+      "scope": "payment options, comparisons, financial utilities",
+      "status": "design-and-payment-contracts-only",
+      "revenue_models": "referral only where permitted, B2B tools",
+      "preferred_funding_path": "non-custodial information and partner discovery",
+      "activation_gates": "regulated activity boundary, licensing, AML/KYC, no custody without approval",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-23",
+      "name": "Education & skills",
+      "scope": "courses, learning paths, assessments, tutors",
+      "status": "design-and-content-backlog",
+      "revenue_models": "course commissions, subscriptions, institutional licensing",
+      "preferred_funding_path": "original free sample content and partner interviews",
+      "activation_gates": "content rights, qualifications claims, child safety",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-24",
+      "name": "Fragrance & daily-use products",
+      "scope": "perfumes, everyday essentials, product discovery",
+      "status": "research-and-opportunity-backlog",
+      "revenue_models": "affiliate, seller commission, sponsored discovery",
+      "preferred_funding_path": "affiliate/merchant-funded model; no inventory purchase",
+      "activation_gates": "product safety, labelling, cosmetics compliance, claims",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-25",
+      "name": "Machines & Mobility World",
+      "scope": "16 families: automotive, aviation, marine, rail, robotics, space and more",
+      "status": "326-concept-backlog-not-implemented",
+      "revenue_models": "licensing, B2B simulation, sponsorship, premium tools",
+      "preferred_funding_path": "digital concept prototypes and B2B discovery",
+      "activation_gates": "real-world safety, IP, export/sanctions where relevant",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-26",
+      "name": "Electronics & Technology",
+      "scope": "devices, electronics, components, software and tech catalogue",
+      "status": "64-concept-backlog-not-implemented",
+      "revenue_models": "affiliate, marketplace commission, B2B licensing",
+      "preferred_funding_path": "affiliate-first validation; no stock purchase",
+      "activation_gates": "product compliance, warranties, cybersecurity, IP",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-27",
+      "name": "Electric Motors & Powertrain",
+      "scope": "EV, motors, batteries, charging, powertrain",
+      "status": "120-concept-backlog-not-implemented",
+      "revenue_models": "B2B tools, licensing, affiliate, sponsorship",
+      "preferred_funding_path": "research and simulation concepts",
+      "activation_gates": "battery safety, standards, technical claims, IP",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-28",
+      "name": "Advertising & publisher network",
+      "scope": "direct ads, publisher tools, campaign measurement, media kit",
+      "status": "local-prototypes-and-prospect-backlog",
+      "revenue_models": "CPM/CPC/CPL/fixed sponsorship, publisher share",
+      "preferred_funding_path": "direct manual sales only after audience evidence",
+      "activation_gates": "consent, disclosures, invalid traffic, child safety, proof of delivery",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-29",
+      "name": "Affiliate & partner commerce",
+      "scope": "affiliate programs, partner leads, offerwalls, referrals",
+      "status": "prospect-register-and-local-tools",
+      "revenue_models": "commission on approved and paid referrals",
+      "preferred_funding_path": "manual links only after terms and eligibility verification",
+      "activation_gates": "terms, geo eligibility, attribution, reversal, payment evidence",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-30",
+      "name": "Internationalization & localization",
+      "scope": "languages, currencies, RTL, country-specific product adaptation",
+      "status": "partial-foundation-and-readiness-design",
+      "revenue_models": "enables all revenue streams; localization services/licensing",
+      "preferred_funding_path": "prioritize based on verified demand, not broad paid rollout",
+      "activation_gates": "country-by-country legal, tax, consumer and data requirements",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-31",
+      "name": "Trust, safety, legal & operations",
+      "scope": "moderation, privacy, security, fiscal admin, support, continuity",
+      "status": "branch-workspaces-and-policies",
+      "revenue_models": "risk reduction; B2B trust/compliance services only if separately validated",
+      "preferred_funding_path": "internal controls and required professional advice",
+      "activation_gates": "mandatory before affected launch; no automated legal/tax conclusions",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-32",
+      "name": "Universal customization & creator workshop",
+      "scope": "customization, calibration, diagnostics, sandbox, version restore across divisions",
+      "status": "policy-and-concept",
+      "revenue_models": "premium tools, creator marketplace commission, licensing",
+      "preferred_funding_path": "local design tools and validated creator demand",
+      "activation_gates": "safety, interoperability, IP, test evidence",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    },
+    {
+      "economic_division_id": "division-33",
+      "name": "Maps, discovery & recommendations",
+      "scope": "nearby stores, maps, search, personalization and discovery",
+      "status": "design-and-partial-integration",
+      "revenue_models": "sponsored discovery, affiliate, merchant visibility",
+      "preferred_funding_path": "organic search and manual directory validation",
+      "activation_gates": "location consent, ranking transparency, API cost caps",
+      "source": "ecosystem/cost-funding-matrix.json",
+      "classification_only": true
+    }
+  ],
+  "economicDivisionCoverageSummary": {
+    "source": "ecosystem/cost-funding-matrix.json",
+    "required_count": 33,
+    "mapped_count": 33,
+    "all_canonical_economic_divisions_covered": true,
+    "note": "The original 26 commercial segment records remain unchanged and preserved. This canonical coverage layer maps all 33 economic divisions without treating commercial segments as one-to-one replacements."
+  }
 }
