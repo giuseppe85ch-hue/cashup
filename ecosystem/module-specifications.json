@@ -5177,7 +5177,7 @@
       "displayName": "CASHUP Security & Continuity Desk",
       "domain": "business",
       "route": "/security",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "security-continuity-desk-1",
@@ -5247,7 +5247,7 @@
       "displayName": "CASHUP International Compliance Desk",
       "domain": "business",
       "route": "/compliance",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "international-compliance-readiness-1",
@@ -5317,7 +5317,7 @@
       "displayName": "CASHUP Notice & Appeals Desk",
       "domain": "business",
       "route": "/appeals",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "notice-appeals-desk-1",
@@ -5387,7 +5387,7 @@
       "displayName": "CASHUP Anti-Fraud & Reward Protection",
       "domain": "rewards",
       "route": "/anti-fraud",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "anti-fraud-reward-protection-1",
@@ -5457,7 +5457,7 @@
       "displayName": "CASHUP Monetization Control Center",
       "domain": "finance",
       "route": "/monetization",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "monetization-control-center-1",
@@ -5527,7 +5527,7 @@
       "displayName": "CASHUP Revenue & Settlement Reconciliation",
       "domain": "finance",
       "route": "/reconciliation",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "revenue-settlement-reconciliation-1",
@@ -5597,7 +5597,7 @@
       "displayName": "CASHUP Pricing & Unit Economics",
       "domain": "finance",
       "route": "/unit-economics",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "pricing-unit-economics-1",
@@ -5667,7 +5667,7 @@
       "displayName": "CASHUP Financial & Commerce Reconciliation",
       "domain": "finance",
       "route": "/financial-reconciliation",
-      "readiness": "planned",
+      "readiness": "beta",
       "workspaces": [
         {
           "id": "financial-commerce-reconciliation-1",
