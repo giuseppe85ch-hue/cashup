@@ -424,3 +424,7 @@ Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace 
 - La selezione iniziale privilegia opportunità riutilizzabili con asset e moduli già previsti. È una priorità di discovery, non una promessa di costruzione simultanea.
 - Ogni ipotesi resta non validata finché non esistono evidenze di buyer/domanda, prezzo, costo di erogazione e margine. Non sono attestati ricavi, clienti o contratti.
 - Nessuna spesa, contatto commerciale, contratto, provider, transazione live, merge su main o deploy autorizzato.
+
+
+## 11. Seconda espansione del portafoglio ricavi — 26/12/2026
+L'utente ha approvato l'integrazione di ulteriori idee orientate a ricavi verificabili. Creato `docs/CASHUP_REVENUE_OPPORTUNITY_EXPANSION_II_2026-12-26.md` con 50 nuove ipotesi in cinque famiglie: revenue operations/automazione commerciale; operazioni verticali e gestione asset; finanza operativa e amministrazione non regolamentata; commerce/cataloghi/reti; AI, dati, contenuti e strumenti professionali. Le 50 voci sono candidate per discovery, non prodotti approvati alla realizzazione automatica, non validazioni di mercato e non ricavi. Devono essere deduplicate contro i registri dei moduli/prodotti, poi valutate con buyer, domanda, prezzo, cost-to-serve, margine, CAC, tempo al primo incasso, rischi e gate. Nessuna spesa, contatto, contratto, provider, transazione live, merge main o deploy autorizzato.
