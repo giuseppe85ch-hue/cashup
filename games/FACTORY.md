@@ -66,3 +66,22 @@ The approved CASHUP Machines & Mobility World is indexed in `games/machines-mobi
 Every suitable game and sector must reference `games/universal-customization-calibration-policy.json`. Provide meaningful user control over appearance, components, setup, tuning, controls, accessibility and workflows as applicable; save named variants; preview and compare; run diagnostics, sandbox simulations and relevant test scenarios; undo and restore. Apply sector-specific compatibility and safety rules. Creative modes may permit broad experimentation, while ranked competition must validate declared classes/configurations and remain no-pay-to-win. Physical-world changes are not instructions or authorization to perform hazardous work; qualified installation and jurisdictional compliance remain mandatory.
 
 Each generated game package must declare its customization profile, adjustable parameters, valid ranges/units, compatible components, preview/test environments, persistence/versioning, comparison/rollback behavior, accessibility options and competition restrictions. A cosmetic-only reskin does not satisfy meaningful customization where the product calls for functional configuration.
+
+
+## Append-only correction — 2026-12-26 (supersedes stale targets above)
+
+The quantitative bullets in the original "Approved catalogue targets" section above are retained as historical text only and are **not the active policy**. They conflict with the later direct-user decision record and must not be used for planning, counting, launch gates or release decisions.
+
+The active source of truth is, in order:
+1. `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md` for the recovered direct-user decisions and provenance.
+2. `games/catalog-policy.json` for machine-readable current targets and implementation counts.
+3. `games/catalog-index.json` and `games/PLAYABLE_GAMES.md` for current indexed inventory and prototype evidence.
+
+Active requirements:
+- Main catalogue: **more than 25,000,000 distinct complete games**; the exact final total and upper ceiling are unspecified. Do not state 25,000,000 as the final target and do not invent an uncapped-growth requirement.
+- Main launch: no numeric launch count has been recovered from the user. Every title actually included in launch scope must individually pass the complete-game and QA gates below.
+- Mini-games: **20,000 distinct mini-games** in a separate section, excluded from the main catalogue total. The launch requirement is 20,000 complete and QA-approved mini-games.
+- The 6,500,000 mini-game target and 20,000,000 main-game launch gate in the historical bullets above are retired assistant-generated values, not approved user decisions.
+- Current inventory remains 20,000 main concepts, 16 playable main prototypes, 20,000 mini-game concepts, four playable mini-game prototypes, and zero release-verified games in either catalogue, as recorded in the source-of-truth documents. Never count concepts or prototypes as release-ready games.
+
+This correction is append-only: the earlier wording is preserved for audit history, but the explicit supersession above governs all future work.
