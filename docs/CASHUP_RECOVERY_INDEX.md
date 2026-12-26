@@ -323,3 +323,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_FREE_LAUNCH_GATE_AUDIT_2026-12-26.md`: verifica sola lettura di UI, funzioni Supabase, contatori punti/premi e documenti privacy/termini; distingue evidenze e gate P0 residui.
 - Evento append-only `CASHUP-20261226-021` in `CASHUP_CHANGELOG_APPEND_ONLY.md`.
 - Nessuna modifica live, migrazione, deploy, spesa, provider, merge o pubblicazione.
+
+
+## 26/12/2026 — audit FK cancellazione account
+- `CASHUP_ACCOUNT_DELETION_FK_AUDIT_2026-12-26.md`: foreign key verso auth.users, azioni delete e conteggi aggregati; individua due FK NO ACTION e conferma zero righe collegate nello snapshot.
+- Evento append-only `CASHUP-20261226-022` nel changelog.
