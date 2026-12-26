@@ -457,3 +457,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - PR #32 verificata OPEN/DRAFT/non merged. Quattro workflow sul parent commit erano SUCCESS; la CI del commit appena creato resta da verificare.
 - Ricerca dei tre titoli HTML del pacchetto nel repository senza corrispondenze. Integrazione codice ZIP non eseguita in questo evento.
 - Nessun deploy, migrazione live, attivazione provider, spesa, contratto o pubblicazione.
+
+
+## CASHUP-20261226-007 — 26/12/2026 — aggiornamento stato PR/CI
+- PR #32 head documentale `a9a677b8a958645167cd71e13b1986cd71570b7e`: OPEN/DRAFT/non merged, 588 file, mergeable false; branch 2.324 ahead/2 behind rispetto a main.
+- Ultimo head con workflow osservabili `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`: security e product-workspaces SUCCESS; Expo-check SUCCESS, Android release CANCELLED; cross-platform incompleta con job in corso e job finanziario, ordini/resi/settlement e iOS cancellati. Non dichiarare CI completa o release mobile.
+- PR #41/#42/#43 OPEN/DRAFT/non merged e mergeable false allo snapshot aggiornato.
+- Nessun merge/deploy/migrazione live/provider/spesa/contratto/pubblicazione.
