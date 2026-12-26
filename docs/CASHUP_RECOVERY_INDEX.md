@@ -242,3 +242,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Verificati run e job-level outcome nel registro append-only `CASHUP_CHANGELOG_APPEND_ONLY.md` e nel `CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md` (evento `CASHUP-20261226-005`).
 - PR #41: 9/9 job SUCCESS; PR #42: 10/10 job SUCCESS, inclusa build/validazione iOS Simulator; PR #43: push e pull_request product-workspaces SUCCESS.
 - Tutte e tre le PR restano aperte/draft/non merged. I test non certificano accuratezza fisica del contapassi, giochi completi, provider o servizi SaaS production.
+
+
+## 26/12/2026 — correzione append-only policy CASHUP GAMES
+- Aggiornato `games/FACTORY.md` con addendum esplicito che ritira le soglie storiche errate (20M main launch e 6,5M mini-games) e rimanda alle fonti attive: decision record 24/12, `games/catalog-policy.json`, indice e registro playable.
+- Requisiti attivi riaffermati: oltre 25M giochi principali distinti e completi; nessun gate numerico di lancio principale recuperato; 20.000 mini-giochi distinti separati e QA-ready per il lancio.
+- Commit sul branch di integrazione: `45a7d7c61a20608ea61c004e2f1d3356f8962ce3`. `main` non modificato. La CI del nuovo commit non è ancora verificata.
+- Il pacchetto ZIP con i tre prototipi e il catalogo HTML non è presente nei percorsi indicizzati del repository: integrazione codice dei tre giochi ancora da eseguire dopo recupero dei byte sorgente.
