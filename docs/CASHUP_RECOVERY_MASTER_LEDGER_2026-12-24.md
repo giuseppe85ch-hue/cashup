@@ -396,3 +396,14 @@ Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace 
 - PR #43 `integration/product-workspaces-hardening-2026-12-26`: run push `51959893289` e pull_request `51959898491` entrambi SUCCESS per `product-workspaces`. I test coprono i workspace/prototipi selezionati, non dimostrano AI reale, multi-tenant production, provider connessi o SaaS live.
 - Stato PR: #41, #42 e #43 restano OPEN/DRAFT/NOT MERGED; #42 mergeable true ma mergeable_state unstable allo snapshot. Nessun merge, deploy, migration live, provider activation, spesa o impegno esterno eseguito.
 - Limiti non chiusi: test fisico contapassi sul Poco M7/secondo Android; giochi effettivamente completi e QA-ready (release-verified attuali: 0); provider PAY e monetizzazione live; backend/AI/integrazioni production per i prodotti; legal/IP/fiscalità e store release.
+
+
+## Evento CASHUP-20261226-006 — correzione policy giochi e verifica baseline
+
+- Fonte: verifica diretta GitHub del repository `giuseppe85ch-hue/cashup`, branch `integration/cashup-main-sync-2026-12-24`, PR #32.
+- PR #32 al controllo: OPEN, DRAFT, non merged; head precedente alla correzione `3e2d8311a831a530f3d7d3279d6698d0fab90b7a`; 588 file modificati; mergeable true. Non è stato eseguito alcun merge.
+- Sul commit precedente risultavano quattro workflow PR conclusi SUCCESS: product workspace checks, dependency security verification, native app validation e cross-platform checks. Il combined status non esponeva status entries; tali risultati non sono CI del nuovo commit.
+- Correzione append-only di `games/FACTORY.md`, commit `45a7d7c61a20608ea61c004e2f1d3356f8962ce3`: l'addendum ritira esplicitamente le soglie storiche non approvate (20M giochi principali al lancio e 6,5M mini-giochi) e richiama le fonti attive.
+- Policy attiva: oltre 25M giochi principali distinti e completi; nessun numero di lancio principale recuperato; 20.000 mini-giochi separati, esclusi dal totale principale, tutti completi e QA-ready per il lancio. Stato inventario documentato: 20.000 concept main, 16 prototipi main, 20.000 concept mini, 4 prototipi mini, zero release-verified in entrambe le linee.
+- Ricerca dei nomi `Atelier Chef Express`, `Orbital Lab`, `Studio & Loft`, `pacchetto_unico_3_giochi` e `catalogo_15x100_hub` nel codice indicizzato del repository: nessuna corrispondenza. Il pacchetto ZIP non è stato integrato nel repository in questo passaggio; non inventare file o risultati di test.
+- Nessun deploy, migrazione Supabase, provider, spesa, contratto, pubblicazione o modifica di `main`.
