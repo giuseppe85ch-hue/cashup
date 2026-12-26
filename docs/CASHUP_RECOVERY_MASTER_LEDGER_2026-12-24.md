@@ -464,3 +464,14 @@ Creato `docs/CASHUP_REVENUE_PORTFOLIO_DEDUP_AND_SELLABLE_OFFERS_2026-12-26.md` d
 
 ## Correzione evento contapassi — 26/12/2026
 L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi reali contro 38) derivava da un conteggio manuale errato: il contapassi CASHUP contava correttamente. Revocare quindi l'interpretazione di quel dato come difetto tecnico. La prova recente è confermata positiva dall'utente. Non modificare l'algoritmo per correggere quel falso allarme; nessun ulteriore sviluppo correttivo richiesto sulla base di quel dato.
+
+
+## 2026-12-26 — decisione sprint di lancio entro 30 giorni (CASHUP-20261226-016)
+- Decisione esplicita dell'utente: anticipare la prima release e completare entro un mese solo il perimetro necessario al lancio; non attendere il completamento degli 84 moduli. L'intero ecosistema e tutte le idee approvate restano invariati nella roadmap post-lancio.
+- Target: 26 gennaio 2027, subordinato a test e gate go/no-go. Canale primario web/PWA; Android solo se build, firma, installazione e distribuzione risultano pronte. I tempi di revisione degli store non sono controllabili.
+- P0: account/profilo; CASHUP Steps; punti/missioni; wallet come registro non monetario; sicurezza, privacy, cancellazione account; web/PWA; build Android se inclusa.
+- P1 condizionato: Rewards/cashback soltanto partner-funded e riconciliati; CASHUP PAY in sandbox fino a provider autorizzato e gate legali/tecnici; Marketplace inizialmente catalogo/vetrina, checkout reale soltanto se verificato.
+- GAMES resta fuori dallo sprint e congelato secondo l'ultima decisione dell'utente. Nessun modulo accessorio o prodotto laterale viene aggiunto al perimetro di lancio.
+- Le funzioni non pronte restano disabilitate; non sono ammessi saldi, pagamenti, cashback o premi simulati come reali. Nessuna spesa, contratto, provider attivo, migrazione live, merge main, deploy o transazione senza autorizzazione esplicita.
+- Piano versionato: `docs/CASHUP_LAUNCH_SPRINT_PLAN_2026-12-26.md`. Registro cronologico: evento `CASHUP-20261226-016` in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`.
+- Snapshot tecnico alla decisione: branch head `2792b9fe10162027eae81bbd64cab5ed56abf426`, PR #32 open/draft/non-merged (2.379 commit, 594 file); piano aggiunto nel commit `6e731040de7eb7551de22087f5538b42dae653a7`. CI: security e job PostgreSQL esposti SUCCESS; web/PWA fallisce per asserzione gioco null vs 0; Android release fallisce per HTTP 429 Maven Central su gson 2.9.1; cross-platform queued. Run 51980614010, 51980614034, 51980614025. Ricontrollare prima del go/no-go.
