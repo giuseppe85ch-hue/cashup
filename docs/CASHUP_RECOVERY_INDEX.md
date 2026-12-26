@@ -249,3 +249,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Requisiti attivi riaffermati: oltre 25M giochi principali distinti e completi; nessun gate numerico di lancio principale recuperato; 20.000 mini-giochi distinti separati e QA-ready per il lancio.
 - Commit sul branch di integrazione: `45a7d7c61a20608ea61c004e2f1d3356f8962ce3`. `main` non modificato. La CI del nuovo commit non è ancora verificata.
 - Il pacchetto ZIP con i tre prototipi e il catalogo HTML non è presente nei percorsi indicizzati del repository: integrazione codice dei tre giochi ancora da eseguire dopo recupero dei byte sorgente.
+
+
+## 26/12/2026 — checkpoint CI e riallineamento PR
+- Head PR #32 aggiornato a `a9a677b8a958645167cd71e13b1986cd71570b7e` dopo addendum al piano master; PR ancora OPEN/DRAFT/non merged, 588 file modificati, `mergeable=false` allo snapshot; branch `main` invariato.
+- Ultimo head con workflow osservabili: `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`. Dependency security e product workspace SUCCESS; native Expo-check SUCCESS ma Android release CANCELLED; cross-platform ancora IN_PROGRESS con alcuni job in progress e financial-ledger, orders/returns/settlements e iOS project/bundle CANCELLED. Non è CI completa né release mobile.
+- PR #41, #42 e #43 restano OPEN/DRAFT/non merged e risultano `mergeable=false` contro la base aggiornata. Non effettuare merge automatici; riallineare le basi e verificare conflitti/checks.
+- Il piano accelerato ora include il checkpoint operativo. Restano aperti i test fisici steps, la revisione dei 588 file, le migrazioni Supabase live, PAY/provider, prodotti AI/cloud, legal/IP e i giochi completi QA-ready.
