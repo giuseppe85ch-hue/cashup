@@ -475,3 +475,14 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Le funzioni non pronte restano disabilitate; non sono ammessi saldi, pagamenti, cashback o premi simulati come reali. Nessuna spesa, contratto, provider attivo, migrazione live, merge main, deploy o transazione senza autorizzazione esplicita.
 - Piano versionato: `docs/CASHUP_LAUNCH_SPRINT_PLAN_2026-12-26.md`. Registro cronologico: evento `CASHUP-20261226-016` in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`.
 - Snapshot tecnico alla decisione: branch head `2792b9fe10162027eae81bbd64cab5ed56abf426`, PR #32 open/draft/non-merged (2.379 commit, 594 file); piano aggiunto nel commit `6e731040de7eb7551de22087f5538b42dae653a7`. CI: security e job PostgreSQL esposti SUCCESS; web/PWA fallisce per asserzione gioco null vs 0; Android release fallisce per HTTP 429 Maven Central su gson 2.9.1; cross-platform queued. Run 51980614010, 51980614034, 51980614025. Ricontrollare prima del go/no-go.
+
+
+## 2026-12-26 — audit live Supabase per il lancio (CASHUP-20261226-017)
+- Audit read-only sul progetto `fzcricigqqpzcujrenkf`, ACTIVE_HEALTHY, PostgreSQL 17.12, regione eu-west-1.
+- 16 migrazioni live fino a `20261214142151`; le migrazioni più recenti presenti nel branch non risultano applicate live. Non eseguire migrazioni in produzione senza backup, revisione e autorizzazione esplicita.
+- Le tabelle core osservate hanno RLS attiva. Le policy principali sono owner-scoped; `cashup_daily_steps` permette all'utente di aggiornare il proprio totale, pertanto quel dato non è evidenza anti-frode e non deve da solo assegnare punti o premi.
+- Quattro Edge Functions ACTIVE: `cashup-brain-status`, `cashup-ad-reward-verify`, `cashup-brain-ai-review`, `cashup-brain-free-planner`. La funzione `cashup-account-delete` invocata dalla UI non è presente live: blocco P0 fino a distribuzione autorizzata e test su account usa-e-getta.
+- Nessun provider/checkout/payout live osservato; migrazioni financial core/commerce non presenti nella history live; wallet UI ancora dimostrativo e punti sospesi.
+- Avvisi Supabase: leaked-password protection disabilitata; tre SECURITY DEFINER accessibili ad authenticated da revisionare. Non alterare grants senza verifica dei flussi e test di isolamento.
+- Deliverable: `docs/CASHUP_LAUNCH_READINESS_LIVE_AUDIT_2026-12-26.md`; evento cronologico `CASHUP-20261226-017`. Nessuna modifica live eseguita.
+- Rettifica NATIVE_STEPS: addendum 26/12 in `NATIVE_STEPS.md` chiarisce che il precedente confronto 20→38 era un conteggio manuale errato; la prova recente è positiva secondo l'utente. Restano separati i test force-stop/riavvio/secondo device; niente correzioni arbitrarie al sensore.
