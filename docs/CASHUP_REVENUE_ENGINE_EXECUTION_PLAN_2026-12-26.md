@@ -130,3 +130,7 @@ Questo documento non autorizza spese, acquisti, abbonamenti, contatti, candidatu
 6. Replicare il modello soltanto quando il margine e la qualità sono dimostrati.
 
 **Stato attuale:** nessun ricavo è attestato da questo piano; i candidati sono ipotesi strategiche. L'obiettivo è passare da inventario di idee a prodotti vendibili e poi a incassi riconciliati, senza spendere alla cieca.
+
+
+## 10. Portafoglio esteso approvato per discovery — 26/12/2026
+L'utente ha approvato l'integrazione di ulteriori opportunità commerciali. Il catalogo di 40 nuove ipotesi è registrato in `docs/CASHUP_EXPANDED_REVENUE_OPPORTUNITIES_2026-12-26.md`, in sei famiglie: automazione PMI, verticali professionali, documenti/compliance, commerce/reti, tecnologia/AI e media/formazione/loyalty. Le prime dieci sono priorità di valutazione per riuso degli asset, non un impegno a costruirle tutte in parallelo. Le 10 idee precedenti restano intatte. Ogni opportunità richiede buyer, prova domanda, pricing testabile, cost-to-serve, margine, canale e gate legali/tecnici. Stato: backlog approvato, nessuna validazione commerciale o ricavo dimostrato.
