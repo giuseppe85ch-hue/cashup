@@ -385,3 +385,14 @@ Head `312210888624f256128c895488cf54aef8ec18c4`; 614 file/654 entries; PR #32 op
 
 ## Poll CI job-level aggiornato (24/12/2026)
 Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace SUCCESS e dependency security SUCCESS; expo-check SUCCESS; android-release ancora in progress con step setup-node cancelled; cross-platform con iOS e financial-ledger cancelled, tile undo/account deletion/web SUCCESS e quattro suite DB ancora in progress. Il commit documentale corrente è `bd1129e...`; nessuna release mobile o CI completa confermata.
+
+
+## 26/12/2026 — checkpoint CI verificato PR #41/#42/#43
+
+
+
+- PR #41 `fix/module-readiness-alignment-2026-12-26`: run cross-platform `51959667059` concluso SUCCESS sul commit head `974d74998a381d942e4eb20e97c6a77de5917cc5`; 9 job SUCCESS, inclusi Web/PWA, iOS project/bundle, trust report security, financial ledger, account deletion regression, game progress owner isolation, tile undo, commerce security, orders/returns/settlements. La correzione riguarda metadati/readiness degli 84 moduli, non promuove moduli a runtime attivo.
+- PR #42 `fix/game-factory-target-policy-2026-12-26`: run cross-platform `51960006174` concluso SUCCESS sul head `cb070c3d0c5b4e06259d42deef674b7bd4ab12c4`; 10 job SUCCESS, inclusi Web/PWA, iOS project/bundle, PostgreSQL trust/security, ledger, account deletion, game progress isolation, tile undo, commerce security e ordini/resi/settlement. La policy mantiene >25.000.000 giochi principali completi distinti e 20.000 mini-giochi separati; la CI valida policy/catalogo e contratti, non crea giochi completi.
+- PR #43 `integration/product-workspaces-hardening-2026-12-26`: run push `51959893289` e pull_request `51959898491` entrambi SUCCESS per `product-workspaces`. I test coprono i workspace/prototipi selezionati, non dimostrano AI reale, multi-tenant production, provider connessi o SaaS live.
+- Stato PR: #41, #42 e #43 restano OPEN/DRAFT/NOT MERGED; #42 mergeable true ma mergeable_state unstable allo snapshot. Nessun merge, deploy, migration live, provider activation, spesa o impegno esterno eseguito.
+- Limiti non chiusi: test fisico contapassi sul Poco M7/secondo Android; giochi effettivamente completi e QA-ready (release-verified attuali: 0); provider PAY e monetizzazione live; backend/AI/integrazioni production per i prodotti; legal/IP/fiscalità e store release.
