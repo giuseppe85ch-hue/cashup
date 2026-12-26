@@ -3,6 +3,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const families = JSON.parse(fs.readFileSync(path.join(root, "games/families.json"), "utf8"));
 const policy = JSON.parse(fs.readFileSync(path.join(root, "games/catalog-policy.json"), "utf8"));
+const factoryGuide = fs.readFileSync(path.join(root, "games/FACTORY.md"), "utf8");
 const catalogIndex = JSON.parse(fs.readFileSync(path.join(root, "games/catalog-index.json"), "utf8"));
 const ids = families.families.map((x) => x.id);
 const required = ["board-games","cards","dice-games","bocce","hunting","animal-training","arcade-cabinet"];
@@ -25,6 +26,7 @@ for (const id of ["chess-variants","international-checkers","backgammon-suite","
   if (!ids.includes(id)) failures.push("missing family: " + id);
 }
 if (policy.mainCatalog.targetFullGames !== null || policy.mainCatalog.minimumCompleteGames !== 25000001 || policy.mainCatalog.hasUpperLimit !== null || policy.mainCatalog.launchReadyGames !== null) failures.push("main catalogue must preserve the user requirement of more than 25,000,000 complete games without inventing a numeric launch gate");
+if (!factoryGuide.includes("more than 25,000,000 distinct, complete, original CASHUP-owned games") || !factoryGuide.includes("20,000 distinct mini-games") || !factoryGuide.includes("no numerical minimum launch count has been approved") || factoryGuide.includes("at least 20,000,000 main games") || factoryGuide.includes("approved launch target remains 6,500,000")) failures.push("Game Factory guide must match current founder-approved main/mini targets and must not reintroduce superseded launch thresholds");
 if (policy.miniGames.maximum !== null || policy.miniGames.targetCount !== 20000 || policy.miniGames.requiredLaunchReadyCount !== 20000 || policy.miniGames.currentIndexedConceptCount !== 20000 || policy.miniGames.currentPlayableCount !== 0 || policy.miniGames.currentPlayablePrototypeCount !== 4 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game 20,000 separate launch target/current evidence/separation mismatch");
 if (!policy.aquaticAndMarineSports.disciplines.includes("water-polo")) failures.push("water polo missing");
 if (!policy.aquaticAndMarineSports.disciplines.includes("offshore-sailing")) failures.push("offshore sea sports missing");

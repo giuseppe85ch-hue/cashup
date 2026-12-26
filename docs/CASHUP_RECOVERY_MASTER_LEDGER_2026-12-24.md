@@ -385,3 +385,20 @@ Head `312210888624f256128c895488cf54aef8ec18c4`; 614 file/654 entries; PR #32 op
 
 ## Poll CI job-level aggiornato (24/12/2026)
 Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace SUCCESS e dependency security SUCCESS; expo-check SUCCESS; android-release ancora in progress con step setup-node cancelled; cross-platform con iOS e financial-ledger cancelled, tile undo/account deletion/web SUCCESS e quattro suite DB ancora in progress. Il commit documentale corrente è `bd1129e...`; nessuna release mobile o CI completa confermata.
+
+
+## Checkpoint accelerazione multi-front 26/12/2026 — CI, policy giochi e workflow
+- PR #32: i controlli cross-platform/backend, Android release (build + installazione/avvio emulator) e iOS Simulator (build/package) sono stati verificati SUCCESS sui run 51958135023 e 51958134957. Artefatto APK QA pubblicato; non è un test fisico su Poco M7 e non autorizza il rilascio.
+- PR #41: corregge readiness metadata e validatore 84/84 moduli; il workflow cross-platform è stato aggiornato anche su questo branch per consentire i push `fix/**` e le PR verso il branch di integrazione. Run 51959665805 avviato; al momento di questo checkpoint alcuni job sono ancora in corso.
+- PR #42: riallinea `games/FACTORY.md` ai target correnti e aggiunge un test di regressione che confronta la guida con la policy. Il primo run 51959608433 ha correttamente segnalato un test troppo restrittivo: il riferimento storico a 6.500.000 è conservato come valore superato, come richiesto dalla regola append-only. L'asserzione è stata corretta per vietare solo la vecchia regola operativa; run di verifica successivo 51959741244 in corso.
+- Il workflow `.github/workflows/cross-platform-check.yml` ora include push `fix/**` e pull request verso `integration/cashup-main-sync-2026-12-24`, oltre a `main`, per ridurre le modifiche prive di CI.
+- PR #41 e #42 restano draft/open/non merged; nessun deploy, migrazione Supabase live, provider attivato o spesa. La documentazione corretta non certifica giochi completi: inventario corrente 0 release-verified main e 0 release-verified mini.
+
+
+## Checkpoint 26/12/2026 — verifica parallela dei workspace e CI PR
+- PR #43 (`CI: run LocalPost, ReputaAI and AutoCare checks on integration PRs`) è draft/open/non merged; entrambi i run product-workspaces push 51959893289 e pull_request 51959898491 hanno concluso SUCCESS. Testati LocalPost AI, ReputaAI Hospitality, AutoCare AI e desk Auctions/Seller/Orders/CRM/Booking; risultato riferito ai workspace e test attuali, non a SaaS production o provider reali.
+- PR #41: sul run cross-platform 51959665805 risultano SUCCESS web/PWA, account deletion regression, game progress isolation, financial ledger, trust report, commerce orders/returns/settlements, shared commerce security e tile undo; iOS project/bundle validation è ancora queued al momento del checkpoint.
+- PR #42: sul run 51959828843 web/PWA e validatore policy/tassonomia giochi SUCCESS; account deletion, commerce orders/returns/settlements, shared commerce security, trust report e tile undo SUCCESS; game progress isolation e financial ledger ancora in progress, iOS validation queued.
+- Il primo run PR #42 aveva fallito soltanto per un'asserzione che vietava anche la menzione storica superata di 6.500.000; il test è stato ristretto per preservare la storia append-only e il run successivo ha superato la validazione web e catalogo.
+- PR #32: Android release emulator e iOS Simulator CI risultano SUCCESS dai run precedentemente verificati; i test fisici del contapassi sul Poco M7 restano non eseguiti.
+- Tutte le PR restano draft/open/non merged; nessun deploy, migrazione Supabase live, attivazione provider, spesa o impegno esterno.
