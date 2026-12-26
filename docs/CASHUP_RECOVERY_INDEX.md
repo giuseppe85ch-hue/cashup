@@ -210,3 +210,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## 25/12/2026 — checkpoint cumulativo continuazione
 - `CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md` aggiornato con tutti i lavori 004–011, stato live, snapshot, recupero sorgenti, cataloghi, Library e CI.
 - Changelog append-only: evento `CASHUP-20261225-012`.
+
+
+## 26/12/2026 — benchmark Arcadify per CASHUP ARCADE
+- Creato `CASHUP_ARCADIFY_BENCHMARK_AND_INTEGRATION_PLAN_2026-12-26.md`: analisi funzionale della scheda Arcadify/Codester, mappa delle capacità candidate, principi proprietari CASHUP, vincoli provider/licenze, piano per fasi e criteri di accettazione.
+- Arcadify registrato come benchmark approvato dall'utente; non acquistato, non installato e non integrato. Nessuna spesa, contratto o attivazione provider autorizzata.
+- I 24K+ titoli sono importabili tramite network esterni e non inclusi nel pacchetto. Il benchmark non modifica i target CASHUP (>25M giochi principali distinti e completi; 20.000 mini-giochi separati) né consente di conteggiare giochi esterni come IP CASHUP.
+- Changelog append-only: evento `CASHUP-20261226-001`.
