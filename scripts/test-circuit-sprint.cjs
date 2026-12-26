@@ -3,6 +3,8 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const s=fs.readFileSync('games/main-games/circuit-sprint.html','utf8');
+const hub=fs.readFileSync('games/index.html','utf8');
+assert.ok(hub.includes('/games/main-games/circuit-sprint.html'),'main-game hub link missing');
 for(const [name,pattern] of Object.entries({
  'three original circuits':/forest:.*desert:.*coast:/s,
  'three-lap race':/lap>=3/,
