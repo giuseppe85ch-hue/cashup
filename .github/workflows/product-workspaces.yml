@@ -25,6 +25,7 @@ on:
       - "games/mini-games/procedural-catalog.js"
       - "scripts/test-procedural-game-catalog.cjs"
       - "scripts/test-mini-game-procedural-catalog.cjs"
+      - "games/mini-games/memory-grid.html"
       - "games/mini-games/reflex-arena.html"
       - "scripts/test-reflex-arena.cjs"
       - "games/mini-games/number-sprint.html"
@@ -94,7 +95,7 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
-      - name: Validate CASHUP Games launch scope: 3 main games, 20 initial mini-games, 20K long-term mini-game catalogue
+      - name: Validate CASHUP Games launch scope: four existing mini-games only; 20K long-term catalogue preserved
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
