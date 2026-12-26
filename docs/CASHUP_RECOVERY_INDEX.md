@@ -236,3 +236,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `ecosystem/division-monetization-map.json` conserva i 26 segmenti commerciali originali e aggiunge `economicDivisionCoverage` per tutte le 33 divisioni canoniche della matrice cost/funding.
 - Il validatore ora confronta ID, nome, scope, stato, revenue models, funding path e activation gates con `ecosystem/cost-funding-matrix.json`; la copertura deve essere 33/33.
 - Nessuna equivalenza artificiale tra segmenti commerciali e divisioni economiche; nessuna attivazione monetaria o spesa autorizzata.
+
+
+## 26/12/2026 — riallineamento della Game Factory ai target catalogo approvati
+- Corretta `games/FACTORY.md`, che conservava numeri superati e in conflitto con `games/catalog-policy.json`: giochi principali **oltre 25.000.000** (minimo 25.000.001), nessun tetto massimo definito; mini-giochi **20.000** separati; nessun gate numerico minimo di lancio approvato.
+- Stato effettivo ribadito: 20.000 concept principali, 16 prototipi arcade e 0 giochi principali release-verified; 20.000 concept mini, 4 prototipi e 0 mini-giochi release-verified. Concept/prototipi non contano come prodotti completi.
+- La vecchia soglia 20.000.000 per il lancio e il vecchio target mini-game 6.500.000 sono indicati come superati/non approvati, non come requisiti attuali.
+- Modifica documentale e di coerenza, senza generazione fittizia di giochi, modifiche al runtime, deploy o spese. Branch dedicato: `fix/game-factory-target-policy-2026-12-26`.
