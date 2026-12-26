@@ -486,3 +486,11 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Avvisi Supabase: leaked-password protection disabilitata; tre SECURITY DEFINER accessibili ad authenticated da revisionare. Non alterare grants senza verifica dei flussi e test di isolamento.
 - Deliverable: `docs/CASHUP_LAUNCH_READINESS_LIVE_AUDIT_2026-12-26.md`; evento cronologico `CASHUP-20261226-017`. Nessuna modifica live eseguita.
 - Rettifica NATIVE_STEPS: addendum 26/12 in `NATIVE_STEPS.md` chiarisce che il precedente confronto 20→38 era un conteggio manuale errato; la prova recente è positiva secondo l'utente. Restano separati i test force-stop/riavvio/secondo device; niente correzioni arbitrarie al sensore.
+
+
+## 26 dicembre 2026 — checkpoint CI launch-core accelerato
+- Commit osservato: `2c5302f984cc762d461897e17994ce76ddc7dc85`, PR #32 open/draft/non-merged.
+- Workflow launch-core readiness SUCCESS; dependency security SUCCESS; contratto account/Steps/Web/PWA/security PASS, nessuna vulnerabilità npm segnalata nella run.
+- Cross-platform: i job PostgreSQL principali (account deletion migration, commerce security, orders/returns/settlements, trust reports, financial ledger, game-progress isolation, tile undo) SUCCESS; Web/PWA fallisce solo nel test taxonomy games per mismatch atteso `null` vs valore effettivo `0` in `mainLaunchReadyGames`. Non correggere alterando GAMES, congelato fuori sprint.
+- Native app: Expo-check SUCCESS; Android release e iOS validation ancora IN_PROGRESS allo snapshot.
+- Azione: registrato checkpoint append-only in `CASHUP_CHANGELOG_APPEND_ONLY.md` evento CASHUP-20261226-018. Nessuna modifica produzione, migrazione live, merge o deploy.
