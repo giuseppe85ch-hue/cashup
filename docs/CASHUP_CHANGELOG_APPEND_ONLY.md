@@ -505,3 +505,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 ## 2026-12-26 — CASHUP-20261226-010 — rettifica conteggio backlog opportunità
 - Correzione aritmetica append-only dell'evento `CASHUP-20261226-009`: i due portafogli espansi contengono 40 + 50 = 90 voci; aggiungendo le 10 idee iniziali del Revenue Engine, il totale catalogato è **100 ipotesi**, non 110.
 - La rettifica riguarda esclusivamente il conteggio aggregato. I registri originali restano intatti; il totale non rappresenta opportunità deduplicate, domanda validata, prodotti realizzati o ricavi.
+
+
+## 2026-12-26 — CASHUP-20261226-011 — deduplicazione e prime offerte commerciali
+- **Fonti verificate:** registry 84 moduli, crosswalk 84→33 divisioni, matrice economica, audit LocalPost/ReputaAI, AutoCare e PAY.
+- **Deliverable:** `docs/CASHUP_REVENUE_PORTFOLIO_DEDUP_AND_SELLABLE_OFFERS_2026-12-26.md`.
+- **Risultato:** 100 ipotesi raggruppate in 11 linee di offerta candidate, con moduli riutilizzabili, stato reale, demo minima, gate e ordine di validazione.
+- **Priorità operativa:** ReputaAI, LocalPost, AutoCare, Document Operations, Licensing Hub; poi Seller/Local Growth/Fleet/Business Control/Partner Campaign/Creator.
+- **Limite:** ranking tecnico basato su riuso e dipendenze, non su evidenza di domanda o previsione ricavi. Nessuna idea cancellata.
+- **Sicurezza:** nessuna spesa, contatto, contratto, provider, transazione, migrazione live, deploy o merge main autorizzato.
