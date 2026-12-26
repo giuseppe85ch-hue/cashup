@@ -609,3 +609,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Deliverable:** `docs/CASHUP_FREE_LAUNCH_GATE_AUDIT_2026-12-26.md`.
 - **Gate P0:** test runtime account deletion, revisione Auth/SECURITY DEFINER, privacy/termini definitivi, QA Steps fisico/background, AAB firmata e test Play, verifica del pacchetto contro funzioni commerciali non abilitate.
 - **Vincoli:** nessuna migrazione/deploy/configurazione live, pagamento, payout, cashback, provider, spesa, contratto, merge main, invio in review o pubblicazione.
+
+
+## 2026-12-26 — CASHUP-20261226-022 — verifica FK account deletion
+- **Tipo:** sola lettura su schema e conteggi aggregati Supabase; nessuna modifica DB.
+- Rilevate due FK `NO ACTION` verso `auth.users` in `public.affiliate_clicks.user_id` e `public.commissions.user_id`; in presenza di righe collegate possono bloccare la cancellazione Auth.
+- Conteggi snapshot: zero righe con user_id non nullo in entrambe le tabelle. Non risultano quindi blocchi da queste due tabelle nello snapshot, ma il rischio futuro resta.
+- Altre tabelle core user-linked ispezionate usano CASCADE; alcune tabelle BRAIN usano SET NULL/azioni di conservazione.
+- Creato `docs/CASHUP_ACCOUNT_DELETION_FK_AUDIT_2026-12-26.md`.
+- Nessuna modifica FK, cancellazione dati, migrazione o test su account reale. Il runtime test con account usa-e-getta resta obbligatorio.
