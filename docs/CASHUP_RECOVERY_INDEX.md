@@ -317,3 +317,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Amazon Appstore Android mobile escluso perché il servizio è cessato il 20/08/2025.
 - CI snapshot: Expo-check SUCCESS, Android release ancora IN_PROGRESS alla verifica; nessuna pubblicazione o invio store.
 - Evento append-only `CASHUP-20261226-020` registrato nel changelog e nel master ledger.
+
+
+## 26/12/2026 — audit perimetro gratuito e gate Play Store
+- `CASHUP_FREE_LAUNCH_GATE_AUDIT_2026-12-26.md`: verifica sola lettura di UI, funzioni Supabase, contatori punti/premi e documenti privacy/termini; distingue evidenze e gate P0 residui.
+- Evento append-only `CASHUP-20261226-021` in `CASHUP_CHANGELOG_APPEND_ONLY.md`.
+- Nessuna modifica live, migrazione, deploy, spesa, provider, merge o pubblicazione.
