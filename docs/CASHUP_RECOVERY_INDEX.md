@@ -289,3 +289,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Baseline verificata: 16 prototipi main, 4 prototipi mini, zero release-verified; nessun prototipo viene contato come pronto.
 - Indice, catalogo mini-game e validator sono stati riallineati alla policy 3/20. La nuova CI PR non è ancora verificata.
 - Evento append-only: CASHUP-20261226-012 nel changelog e nel master ledger.
+
+
+## 26/12/2026 — QA contapassi CASHUP
+- `CASHUP_STEP_COUNTER_QA_STATUS_2026-12-26.md`: codice nativo ricontrollato; build APK e avvio su emulatore CI SUCCESS sul commit `4deeafdee648589f52601cee0caa11ca637adc33`; i file step sono identici all'head corrente `12cdd589175373f6a7e174816bc84bb7ffe70619`.
+- L'utente riferisce una prova recente molto positiva, ma senza valori quantitativi. Resta da riconciliare il test storico POCO M7 4G: 20 passi reali / 38 conteggi. Nessun moltiplicatore arbitrario; punti e premi sospesi fino a misura fisica ripetibile.
+- Evento append-only `CASHUP-20261226-014`.
