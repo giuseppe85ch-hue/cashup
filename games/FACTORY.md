@@ -4,14 +4,14 @@ This factory supports CASHUP-owned game development. It does not purchase third-
 
 ## Approved catalogue targets
 
-- Main catalogue target: 25,000,000 individually distinct, complete CASHUP-owned games. Do not attribute an uncapped-growth rule to the founder without a direct source.
-- Launch gate: at least 20,000,000 main games must be individually implemented, playable, tested and quality-approved before launch; the 25,000,000 complete-game target remains in force.
-- Mini-games: All mini-games complete and tested in a separate section, never included in the main-game count; 6,500,000 remains the documented provisional numerical planning target pending direct primary-source confirmation.
+- Main catalogue requirement: **more than 25,000,000 distinct, complete, original CASHUP-owned games** (minimum 25,000,001). No fixed upper ceiling or exact final total was specified. Procedural seeds, reskins, difficulty changes, map rotations and cosmetic variants never count as separate games.
+- Launch gate: no numerical minimum launch count has been approved. Every title included in the actual launch scope must be individually implemented, playable, tested, quality-approved and release-authorized. The overall main-catalogue requirement remains greater than 25,000,000 complete games.
+- Mini-games: **20,000 distinct mini-games**, in a separate section and excluded from the main-game total. All 20,000 must be complete, playable, tested and approved for the mini-game launch scope. The previously recorded 6,500,000 figure was not an approved user target and is superseded.
 - Current family taxonomy: 345 game families across 100 broad classification categories.
 - Detailed discovery taxonomy: 1,000 indexed records, comprising 100 authored categories, 500 categories in the approved 600-category expansion plan, and 400 additional proposals. The 400 proposals are not approved or authored categories.
-- Current main catalogue: 20,000 design concepts, not completed games.
-- Current playable register: 16 arcade prototypes, not certified production releases (per `games/PLAYABLE_GAMES.md`); release-verified main games: 0.
-- Current mini-game catalogue: 20,000 concepts; current standalone playable implementation count is 4 (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), not certified production releases; release-verified mini-games: 0. The approved launch target remains 6,500,000 complete mini-games.
+- Current main catalogue: 20,000 indexed design concepts, not completed games.
+- Current playable register: 16 arcade playable prototypes, not certified production releases (per `games/PLAYABLE_GAMES.md`); release-verified main games: 0.
+- Current mini-game catalogue: 20,000 indexed concepts; 4 standalone playable prototypes (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit); 0 release-verified mini-games. Concepts and prototypes do not satisfy the 20,000 complete-mini-game requirement.
 
 ## Taxonomy layers
 
