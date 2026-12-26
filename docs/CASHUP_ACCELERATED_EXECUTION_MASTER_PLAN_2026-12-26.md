@@ -156,3 +156,11 @@ Questo addendum prevale sui numeri/head dello snapshot iniziale nella sezione 2,
 - La documentazione di recovery e il changelog sono stati aggiornati con l'evento `CASHUP-20261226-006`.
 - La ricerca nel repository per i tre titoli del pacchetto HTML (Atelier Chef Express, Orbital Lab, Studio & Loft) e per i due nomi file non ha restituito corrispondenze. Non è stato possibile integrare quei sorgenti HTML nel codice repository in questo passaggio: il pacchetto ZIP deve essere disponibile come file sorgente effettivamente leggibile.
 - Parallelizzazione consentita: audit e test indipendenti, documentazione, UI isolate, catalogo e localizzazione. Serializzare schema/RLS, contratti API, ledger, migration history e release branch. Nessuna attività live, spesa o provider senza autorizzazione.
+
+
+## Addendum successivo — esito CI parziale e riallineamento PR (26/12/2026)
+
+- Il head documentale PR #32 è ora `a9a677b8a958645167cd71e13b1986cd71570b7e`; il head di codice con workflow rilevati è `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`.
+- Sul head di codice: security e product-workspaces SUCCESS; Expo-check SUCCESS; Android release CANCELLED; cross-platform non conclusa, con alcuni job in corso e test finanziario, ordini/resi/settlement e iOS project/bundle cancellati. La CI completa non è verde.
+- PR #32 e PR #41/#42/#43 risultano OPEN/DRAFT/non merged e `mergeable=false` allo snapshot. Prima di ogni merge occorre riallineare le basi e verificare conflitti/checks sullo stesso head.
+- Questo stato sostituisce il precedente “in progress” generico dell'addendum operativo; non costituisce release o approvazione al merge.
