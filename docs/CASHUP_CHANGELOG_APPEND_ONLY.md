@@ -538,3 +538,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - I file step del commit buildato risultano identici a quelli dell'head corrente `12cdd589175373f6a7e174816bc84bb7ffe70619`.
 - Feedback utente sulla prova recente: molto positivo, ma senza conteggi misurati. Rimane il precedente dato POCO M7 20→38 (+90%), quindi accuratezza fisica non ancora certificata. Non applicati fattori correttivi arbitrari.
 - Punti/premi restano sospesi fino alla prova fisica ripetibile; nessun merge o deploy.
+
+
+## 2026-12-26 — CASHUP-20261226-015 — rettifica evidenza contapassi
+- L'utente chiarisce che il precedente confronto POCO M7 4G (20 passi dichiarati contro 38 registrati) derivava da un conteggio manuale errato; il contapassi CASHUP stava contando correttamente.
+- Il dato 20→38 viene riclassificato come confronto non valido, non come anomalia tecnica. La prova più recente è confermata positiva dall'utente.
+- Nessuna correzione algoritmica va introdotta sulla base del vecchio dato. La documentazione QA è rettificata; la build Android/CI già verificata resta invariata.
