@@ -248,3 +248,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Implementazioni autonome Word Forge, Parking Puzzle e Pocket Pétanque; registro prototipi e QA boundary in `games/mini-games/playable-register.json` e `docs/CASHUP_GAME_WAVE_01_2026-12-26.md`.
 - Inventario prototipi standalone: 7; release-verified: 0. Target mini-games 20.000, separato dal target main >25M.
 - Test statici aggiunti a `npm run test:game-catalog`; esito CI/runtime in attesa.
+
+
+## 26/12/2026 — allineamento test mini-games
+- Workflow cross-platform aggiornato per branch feat/** e PR verso integration; i test dei tre nuovi giochi compilano anche il JavaScript inline.
+- Validator e registro prototipi aggiornati a 7 implementazioni; 0 release-verified. Dettagli append-only nell'evento CASHUP-20261226-007.
