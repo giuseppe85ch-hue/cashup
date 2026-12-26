@@ -426,3 +426,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Stato CI rilevato sul commit `7f99c2029810244f5759b4cc508c17c14ec9be1f`: Web/PWA, Expo, product workspaces, Cloudflare Pages e test PostgreSQL principali SUCCESS; Android release e iOS project/bundle IN_PROGRESS. Esito finale non ancora disponibile.
 - PR #32 OPEN/DRAFT/NOT MERGED; 587 file cambiati, 334.123 additions, 1.605 deletions. Nessun merge o deploy eseguito.
 - Il piano distingue implementazione, test, build, store readiness e live release. Nessuna spesa, contratto, account o provider autorizzato.
+
+
+## 2026-12-26 — CASHUP-20261226-003 — validator per la distribuzione reale delle categorie giochi
+- Esteso `scripts/validate-games.mjs`, già eseguito dalla CI Web/PWA e dal test `test:game-catalog`, per confrontare i 19 shard e 20.000 record con `docs/CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`.
+- Il controllo ora verifica conteggi per etichetta, 20.000 record/ID univoci, 171 etichette raw, etichette mancanti dall'indice tassonomico e discrepanze tra conteggi indice e uso reale. Le etichette originali non vengono rinominate o riallocate automaticamente.
+- Correzione di qualità/controllo, non completamento dei giochi: i 20.000 record restano concept; zero giochi release-verified. I target restano oltre 25.000.000 giochi principali completi e 20.000 mini-giochi distinti separati.
+- Nessun deploy, merge, spesa o modifica live. La verifica automatica del nuovo controllo è demandata alla CI avviata dal commit.
