@@ -448,3 +448,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - PR #43 `integration/product-workspaces-hardening-2026-12-26`: run push `51959893289` e pull_request `51959898491` entrambi SUCCESS per `product-workspaces`. I test coprono i workspace/prototipi selezionati, non dimostrano AI reale, multi-tenant production, provider connessi o SaaS live.
 - Stato PR: #41, #42 e #43 restano OPEN/DRAFT/NOT MERGED; #42 mergeable true ma mergeable_state unstable allo snapshot. Nessun merge, deploy, migration live, provider activation, spesa o impegno esterno eseguito.
 - Limiti non chiusi: test fisico contapassi sul Poco M7/secondo Android; giochi effettivamente completi e QA-ready (release-verified attuali: 0); provider PAY e monetizzazione live; backend/AI/integrazioni production per i prodotti; legal/IP/fiscalità e store release.
+
+
+## 2026-12-26 — CASHUP-20261226-006 — prima ondata mini-giochi giocabili
+- Branch `feat/cashup-mini-games-wave-01-2026-12-26`; aggiunti Word Forge, Parking Puzzle e Pocket Pétanque come implementazioni HTML5 autonome con loop, controlli, punteggio/progressione, record locale e interfaccia responsive/accessibile di base.
+- Il registro dei prototipi standalone passa da 4 a 7; release-verified resta 0. Aggiunto `games/mini-games/playable-register.json` per separare prototipi e titoli approvati.
+- Aggiornati README mini-games, FACTORY, catalog policy e catalog metadata; mantenuti 20.000 concept separati e target 20.000 mini-giochi completi. Allineato il vecchio indice deterministico non-playable da 6,5M a 20.000; varianti non contano come giochi completi.
+- Aggiunti test statici per i tre nuovi giochi e collegati a `npm run test:game-catalog`. Esecuzione CI/runtime non ancora verificata al momento della registrazione.
+- Il target principale resta >25.000.000 giochi completi distinti. Nessun gioco main viene dichiarato completato in questo checkpoint.
+- Nessun merge, deploy, modifica DB live, spesa, licenza o attivazione provider.
+- Documento wave: `docs/CASHUP_GAME_WAVE_01_2026-12-26.md`.
