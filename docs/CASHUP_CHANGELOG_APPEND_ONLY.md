@@ -586,3 +586,14 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Verifica:** Supabase restituisce la funzione ACTIVE e il codice distribuito. Il test statico `test:account-deletion` era PASS nel launch-core CI; **il test runtime su account usa-e-getta non è ancora stato eseguito**. Non è stato eliminato alcun account reale.
 - **CI:** launch-core readiness e dependency security SUCCESS sul commit; Android release ancora IN_PROGRESS nello snapshot; cross-platform e product-workspaces push risultavano FAILURE, cause non ancora diagnosticate. PR #32 resta draft/non-merged.
 - **Blocchi ancora aperti:** leaked-password protection disabilitata; tre warning SECURITY DEFINER da verificare senza revocare grants alla cieca; migrazioni core non ancora riconciliate/applicate in produzione; passi/punti e wallet/pagamenti reali non certificati. Nessun pagamento reale, payout, cashback, migrazione DB, merge o pubblicazione eseguiti.
+
+
+## 2026-12-26 — CASHUP-20261226-020 — audit distribuzione multi-store e OEM
+- **Origine:** richiesta esplicita dell'utente di estendere la presenza CASHUP a Huawei, Motorola e tutti i principali canali compatibili.
+- **Deliverable:** `docs/CASHUP_MULTI_STORE_OEM_DISTRIBUTION_PLAN_2026-12-26.md`, con matrice Google Play, Huawei AppGallery, Samsung Galaxy Store, Xiaomi GetApps, OPPO/vivo/Honor, mercati regionali, Apple App Store e Web/PWA.
+- **Chiarimento piattaforme:** Motorola è un target di compatibilità Android, non uno store separato. Amazon Appstore per smartphone Android è stato dismesso il 20/08/2025 e viene escluso dal piano di nuovi rilasci mobili.
+- **Audit codice:** `app.json` definisce Expo app CASHUP, package Android e bundle iOS `com.cashup.mobile`; `eas.json` ha profilo production Android App Bundle (AAB), mentre il workflow nativo controllato costruisce/verifica APK e avvio su emulatore Pixel 2. Il workflow non contiene build iOS/TestFlight né test OEM Huawei/Samsung/Motorola. `android-apk-matrix.yml` copre ABI APK ma non prova un AAB store firmato.
+- **CI snapshot:** run native `51983518132`: Expo-check SUCCESS, Android release IN_PROGRESS al momento della lettura; launch-core `51983518103` SUCCESS; dependency security `51983518118` SUCCESS. Stato temporale, da aggiornare a completamento job.
+- **Gap:** AAB firmato e test Play; test Huawei senza GMS e universal/split APK; device QA OEM; pipeline iOS archive/IPA/TestFlight; publisher accounts, schede localizzate, privacy/compliance e review store.
+- **Amazon:** fonte ufficiale Amazon conferma cessazione dell'Appstore Android mobile dal 20/08/2025; Fire TV/Vega è percorso distinto e non viene contato come store Android smartphone.
+- **Limiti:** nessun account publisher creato, nessuna spesa/SDK/contratto, nessun invio in review o pubblicazione eseguita.
