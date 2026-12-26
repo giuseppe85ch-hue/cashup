@@ -253,3 +253,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## 26/12/2026 — allineamento test mini-games
 - Workflow cross-platform aggiornato per branch feat/** e PR verso integration; i test dei tre nuovi giochi compilano anche il JavaScript inline.
 - Validator e registro prototipi aggiornati a 7 implementazioni; 0 release-verified. Dettagli append-only nell'evento CASHUP-20261226-007.
+
+
+## 26/12/2026 — collegamenti hub mini-games
+- La PR #44 aggiunge all'hub `games/index.html` i link ai tre titoli Wave 01. Nessun deploy live.
