@@ -40,8 +40,11 @@ For each prototype: open the games page on mobile and desktop; start, complete, 
 The mini-game section is separate from the main-game catalogue and never contributes to the main-game count.
 
 - Indexed mini-game concepts: 20,000 (concepts only).
-- Standalone playable implementations: 4 — Memory Grid, Reflex Arena, Number Sprint and Brick Orbit (see `games/mini-games/README.md`).
+- Standalone playable implementations: 7 — Memory Grid, Reflex Arena, Number Sprint, Brick Orbit, Word Forge, Parking Puzzle and Pocket Pétanque (see `games/mini-games/README.md`).
 - Release-verified mini-games: 0 in the current repository snapshot.
 - User-approved separate mini-game target: 20,000 distinct mini-games, excluded from the main-game total. Every mini-game included in launch scope must be complete, playable, tested and approved. No 6,500,000 target is approved; that number came from an assistant-generated summary and is retired.
 
 The four implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
+
+
+Wave 01 implementations: `games/mini-games/word-forge.html`, `parking-puzzle.html` and `pocket-petanque.html`. Their static gameplay checks are wired into `npm run test:game-catalog`; browser runtime/device QA and release approval remain pending. The separate mini-game prototype inventory is 7, with 0 release-verified titles.
