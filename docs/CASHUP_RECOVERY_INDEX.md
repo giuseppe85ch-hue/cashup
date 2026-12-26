@@ -256,3 +256,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Ultimo head con workflow osservabili: `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`. Dependency security e product workspace SUCCESS; native Expo-check SUCCESS ma Android release CANCELLED; cross-platform ancora IN_PROGRESS con alcuni job in progress e financial-ledger, orders/returns/settlements e iOS project/bundle CANCELLED. Non è CI completa né release mobile.
 - PR #41, #42 e #43 restano OPEN/DRAFT/non merged e risultano `mergeable=false` contro la base aggiornata. Non effettuare merge automatici; riallineare le basi e verificare conflitti/checks.
 - Il piano accelerato ora include il checkpoint operativo. Restano aperti i test fisici steps, la revisione dei 588 file, le migrazioni Supabase live, PAY/provider, prodotti AI/cloud, legal/IP e i giochi completi QA-ready.
+
+
+## 26/12/2026 — acquisizione pacchetto giochi
+- `CASHUP_GAME_PACKAGE_INTAKE_AUDIT_2026-12-26.md`: inventario e controllo sintattico dei due HTML ricevuti; distingue tre prototipi e 1.500 concept da giochi completi; documenta persistenza localStorage, assenza di integrazione backend verificata e gate di QA.
+- Evento append-only `CASHUP-20261226-001` registrato in `CASHUP_CHANGELOG_APPEND_ONLY.md`.
