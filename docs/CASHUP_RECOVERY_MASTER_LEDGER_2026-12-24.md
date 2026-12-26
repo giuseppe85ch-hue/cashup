@@ -516,3 +516,14 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Gap di rilascio: AAB firmato e Play internal/closed test; Huawei senza GMS; QA su dispositivi Huawei/Samsung/Motorola/Xiaomi/OPPO-vivo; pipeline iOS archive/IPA/TestFlight; account publisher, metadata/localizzazioni, privacy e conformità.
 - Nessun account developer registrato, spesa, contratto, SDK OEM, invio in review o pubblicazione è stato effettuato.
 - Fonti ufficiali e requisiti puntuali sono riportati nel documento dedicato; evento cronologico corrispondente in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`.
+
+
+## 2026-12-26 — CASHUP-20261226-021 — audit perimetro gratuito e gate di lancio
+- Audit read-only documentato in `docs/CASHUP_FREE_LAUNCH_GATE_AUDIT_2026-12-26.md`.
+- UI home: saldo dimostrativo; punti Steps sospesi; Rewards e cashback non attivi; Wallet senza denaro/transazioni; GAMES fuori dal percorso iniziale e conservato in roadmap.
+- Supabase: `cashup-account-delete` ACTIVE v1 con JWT obbligatorio; test runtime su account usa-e-getta ancora pendente. `cashup-ad-reward-verify` ACTIVE v1 con callback provider firmato HMAC e JWT disabilitato per il webhook.
+- Conteggi live rilevati: zero record in `cashup_ad_reward_events`, `cashup_mission_verifications`, `points_ledger`.
+- Tre funzioni SECURITY DEFINER eseguibili da authenticated: definizioni esaminate e ownership check presente; warning ACL ancora aperti e da chiudere con test. Leaked-password protection disabilitata; nessuna modifica Auth eseguita.
+- Privacy e termini restano bozze incomplete, non pubblicabili come documenti definitivi finché non vengono completati con dati reali e verificati.
+- Gate P0: account deletion runtime/foreign-key; Auth e ACL; privacy/termini; QA Steps fisico e background; AAB firmata e test Play; controllo finale delle funzioni commerciali nel pacchetto.
+- Nessuna modifica a produzione, migrazione, deploy, pagamento, provider, spesa, contratto, merge main o pubblicazione.
