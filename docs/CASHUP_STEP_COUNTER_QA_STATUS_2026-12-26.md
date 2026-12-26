@@ -41,3 +41,7 @@ I punti, cashback, denaro e premi basati sui passi restano sospesi finché accur
 
 ## Stato
 **Build e test software/avvio emulatore: superati. Accuratezza fisica sul POCO M7: non ancora certificata.** Nessun merge, deploy o attivazione premi eseguiti.
+
+
+## Correzione del 26/12/2026 — chiarimento dell'utente
+L'utente conferma che nella prova sul POCO M7 4G i passi CASHUP erano corretti: era il conteggio manuale dell'utente a essere sbagliato. Il precedente confronto annotato come 20 passi reali / 38 conteggi NON costituisce quindi un'anomalia tecnica confermata e non va usato come evidenza di sovracontaggio. La prova più recente dell'utente è stata giudicata corretta. Restano valide le evidenze CI/build Android riportate sopra. Non è richiesta una correzione algoritmica sulla base del vecchio confronto. La verifica su dispositivo reale è considerata positiva secondo la conferma dell'utente, pur senza un log numerico indipendente.
