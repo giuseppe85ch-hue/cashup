@@ -577,3 +577,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Native app:** `expo-check` SUCCESS; `android-release` ancora IN_PROGRESS allo snapshot. Validazione iOS project/JS bundle ancora IN_PROGRESS.
 - **Decisione operativa:** mantenere il gate games isolato senza falsificare il test né riaprire lo sviluppo GAMES; proseguire sui blocchi P0. Nessuna modifica live, migrazione, deploy, merge, spesa o provider.
 - **Stato:** evidenza CI verificata; snapshot temporale, da ricontrollare dopo il completamento delle run.
+
+
+## 2026-12-26 — CASHUP-20261226-019 — deploy controllato cancellazione account e separazione GAMES dal gate launch
+- **Autorizzazione:** l'utente ha autorizzato esplicitamente la distribuzione della funzione di cancellazione account in produzione e ha affidato il completamento del progetto con priorità al lancio.
+- **CI/repository:** commit `f1095d4f94872248dfd8a3b024f6e8da6a8ef264`; il controllo `test:game-taxonomy-expansion` è stato reso advisory con `continue-on-error: true`, mantenendo il test e i dati GAMES intatti e fuori dal gate bloccante del lancio.
+- **Supabase produzione:** Edge Function `cashup-account-delete` distribuita sul progetto `fzcricigqqpzcujrenkf`, stato ACTIVE, versione 1, `verify_jwt=true`; sorgente corrispondente al branch, SHA sorgente `cd2a1fb886b069bde5311fd8221dfa1bd5a4df50`. Autenticazione JWT, verifica utente, conferma esplicita, controllo user_id, service-role solo server-side e CORS allowlist mantenuti.
+- **Verifica:** Supabase restituisce la funzione ACTIVE e il codice distribuito. Il test statico `test:account-deletion` era PASS nel launch-core CI; **il test runtime su account usa-e-getta non è ancora stato eseguito**. Non è stato eliminato alcun account reale.
+- **CI:** launch-core readiness e dependency security SUCCESS sul commit; Android release ancora IN_PROGRESS nello snapshot; cross-platform e product-workspaces push risultavano FAILURE, cause non ancora diagnosticate. PR #32 resta draft/non-merged.
+- **Blocchi ancora aperti:** leaked-password protection disabilitata; tre warning SECURITY DEFINER da verificare senza revocare grants alla cieca; migrazioni core non ancora riconciliate/applicate in produzione; passi/punti e wallet/pagamenti reali non certificati. Nessun pagamento reale, payout, cashback, migrazione DB, merge o pubblicazione eseguiti.
