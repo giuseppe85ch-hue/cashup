@@ -2,7 +2,7 @@
 
 ## Current standalone playable register
 
-Four standalone mini-games currently have gameplay implementations: Memory Grid, Reflex Arena, Number Sprint and Brick Orbit. They are not certified production releases; runtime, device, accessibility and regression gates must pass before release.
+Seven standalone mini-games currently have gameplay implementations: Memory Grid, Reflex Arena, Number Sprint, Brick Orbit, Word Forge, Parking Puzzle and Pocket Pétanque. They are not certified production releases; runtime, device, accessibility and regression gates must pass before release.
 
 ## Memory Grid
 
@@ -36,7 +36,7 @@ This is one implemented playable mini-game. Procedural catalog entries and desig
 
 ## Verification boundary
 
-The two mini-games above have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
+The listed prototypes have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
 
 ## Brick Orbit
 
@@ -47,3 +47,22 @@ The two mini-games above have implemented standalone gameplay. Do not mark them 
 - Persistence: best score stored locally; no account or network dependency.
 - Verification: static checks are wired into `npm run test:game-catalog`; execution in Node or GitHub Actions remains to be confirmed.
 
+
+
+## Wave 01 — new playable prototypes (26/12/2026)
+
+### Word Forge
+- File: `word-forge.html`; Italian word-unscramble time attack, 90 seconds, progressive vocabulary, three-error limit, optional hint with score cost, persistent local best.
+- Controls: keyboard input, touch-friendly form, live status announcements.
+- Verification: `npm run test:word-forge` static gameplay checks; browser/device QA remains pending.
+
+### Parking Puzzle
+- File: `parking-puzzle.html`; original 6×6 traffic-sliding puzzle with three authored levels, collision/bounds checks, selected vehicle, keyboard and touch controls, move counter and local progress record.
+- Verification: `npm run test:parking-puzzle` static gameplay checks; solvability, browser/device and accessibility QA remain pending.
+
+### Pocket Pétanque
+- File: `pocket-petanque.html`; original precision-sport simulation with draggable throws, three balls per turn, three turns, distance-based scoring and local record.
+- Controls: pointer/touch drag; live status and responsive canvas.
+- Verification: `npm run test:pocket-petanque` static gameplay checks; physics tuning and browser/device QA remain pending.
+
+These three titles raise the standalone playable-prototype inventory from four to seven. They are original first-wave implementations, not release-approved games. No prototype is counted as a complete release until browser runtime, device, accessibility, localization, save/recovery, regression and release review gates pass.

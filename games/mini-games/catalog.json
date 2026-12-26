@@ -23,8 +23,8 @@
   "currentIndexedConceptCount": 20000,
   "currentPlayableCount": 0,
   "requiredLaunchReadyCount": 20000,
-  "currentPlayablePrototypeCount": 4,
+  "currentPlayablePrototypeCount": 7,
   "currentReleaseVerifiedCount": 0,
-  "statusClarification": "20,000 indexed concepts; four standalone playable prototypes are listed in README; zero release-verified mini-games. Prototype count is separate from completed release count.",
+  "statusClarification": "20,000 indexed concepts; seven standalone playable prototypes are listed in README; zero release-verified mini-games. Prototype count is separate from completed release count.",
   "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target."
 }

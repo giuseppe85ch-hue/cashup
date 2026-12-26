@@ -25,7 +25,7 @@ for (const id of ["chess-variants","international-checkers","backgammon-suite","
   if (!ids.includes(id)) failures.push("missing family: " + id);
 }
 if (policy.mainCatalog.targetFullGames !== null || policy.mainCatalog.minimumCompleteGames !== 25000001 || policy.mainCatalog.hasUpperLimit !== null || policy.mainCatalog.launchReadyGames !== null) failures.push("main catalogue must preserve the user requirement of more than 25,000,000 complete games without inventing a numeric launch gate");
-if (policy.miniGames.maximum !== null || policy.miniGames.targetCount !== 20000 || policy.miniGames.requiredLaunchReadyCount !== 20000 || policy.miniGames.currentIndexedConceptCount !== 20000 || policy.miniGames.currentPlayableCount !== 0 || policy.miniGames.currentPlayablePrototypeCount !== 4 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game 20,000 separate launch target/current evidence/separation mismatch");
+if (policy.miniGames.maximum !== null || policy.miniGames.targetCount !== 20000 || policy.miniGames.requiredLaunchReadyCount !== 20000 || policy.miniGames.currentIndexedConceptCount !== 20000 || policy.miniGames.currentPlayableCount !== 0 || policy.miniGames.currentPlayablePrototypeCount !== 7 || !policy.miniGames.excludedFromMainGamesTarget) failures.push("mini-game 20,000 separate launch target/current evidence/separation mismatch");
 if (!policy.aquaticAndMarineSports.disciplines.includes("water-polo")) failures.push("water polo missing");
 if (!policy.aquaticAndMarineSports.disciplines.includes("offshore-sailing")) failures.push("offshore sea sports missing");
 if (policy.taxonomy.currentFamilyCount !== families.count) failures.push("taxonomy family count mismatch");
