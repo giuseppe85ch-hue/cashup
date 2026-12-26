@@ -32,11 +32,11 @@ const FAMILIES=[
 ];
 const THEMES=["garden","space","underwater","city","castle","forest","desert","island","snow","carnival","museum","farm","harbor","mountain","neon","ancient","future","jungle","arctic","festival"];
 const DIFFICULTIES=["easy","normal","hard","expert"];
-const TOTAL_MINI_VARIANTS=6_500_000;
+const TOTAL_MINI_VARIANTS=20_000;
 function hash32(v){let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function pick(a,seed,salt){return a[hash32(seed+":"+salt)%a.length];}
 function miniGameAt(index){
- if(!Number.isSafeInteger(index)||index<0||index>=TOTAL_MINI_VARIANTS)throw new RangeError("Mini-game index must be between 0 and 6,499,999.");
+ if(!Number.isSafeInteger(index)||index<0||index>=TOTAL_MINI_VARIANTS)throw new RangeError("Mini-game index must be between 0 and 19,999.");
  const id="CUM-"+String(index+1).padStart(7,"0"),family=FAMILIES[index%FAMILIES.length],seed=id+":"+family.id;
  return{id,title:"Mini "+pick(THEMES,seed,"theme")+" "+family.id+" "+(index+1),familyId:family.id,mechanic:pick(family.mechanics,seed,"mechanic"),theme:pick(THEMES,seed,"scene"),difficulty:pick(DIFFICULTIES,seed,"difficulty"),input:family.input,status:"generated-design-variant",playable:false,countedAsComplete:false,releaseGates:["unique-gameplay-loop","original-assets","accessibility","localization","device-qa","release-approval"]};
 }
