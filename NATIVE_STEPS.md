@@ -98,3 +98,7 @@ Questi sono target interni di QA, non risultati già ottenuti:
 
 ## Audit codice 24/12/2026
 L'audit `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md` ha verificato che solo `TYPE_STEP_COUNTER` alimenta il totale; detector e accelerometro sono diagnostici e non filtrano i falsi passi. Il filtro `elapsedSeconds*4+30` scarta solo delta molto grandi e può accettare 38 passi in 20 secondi (soglia 110), quindi non risolve il +90% misurato sul Poco M7. Il totale web è locale e non sincronizzato/premiato. Test fisici restano obbligatori; non applicare correzioni percentuali arbitrarie.
+
+
+## QA contapassi — 26/12/2026
+La build Android QA sul commit `4deeafdee648589f52601cee0caa11ca637adc33` ha superato prebuild, bundle JS embedded, compilazione APK, installazione e avvio su emulatore CI. I file nativi e bridge step sono identici all'head del branch `12cdd589175373f6a7e174816bc84bb7ffe70619`. L'utente riferisce che la prova più recente era andata molto bene, ma non ha indicato conteggi; resta agli atti il precedente test sul POCO M7 4G di 20 passi reali contro 38 conteggi. La build non certifica l'accuratezza fisica: niente fattori correttivi arbitrari e niente premi finché una prova quantitativa ripetibile non risolve la discrepanza.
