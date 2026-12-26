@@ -102,3 +102,10 @@ L'audit `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md` ha verificato che solo `T
 
 ## QA contapassi — 26/12/2026
 La build Android QA sul commit `4deeafdee648589f52601cee0caa11ca637adc33` ha superato prebuild, bundle JS embedded, compilazione APK, installazione e avvio su emulatore CI. I file nativi e bridge step sono identici all'head del branch `12cdd589175373f6a7e174816bc84bb7ffe70619`. L'utente riferisce che la prova più recente era andata molto bene, ma non ha indicato conteggi; resta agli atti il precedente test sul POCO M7 4G di 20 passi reali contro 38 conteggi. La build non certifica l'accuratezza fisica: niente fattori correttivi arbitrari e niente premi finché una prova quantitativa ripetibile non risolve la discrepanza.
+
+
+## Addendum di rettifica — 26/12/2026
+
+La precedente annotazione sul confronto POCO M7 4G (20 passi dichiarati contro 38 registrati) è superata: l'utente ha chiarito che il conteggio manuale era errato e che il contapassi CASHUP stava contando correttamente. La prova recente sul dispositivo è stata confermata positiva dall'utente. Non applicare fattori correttivi o modifiche algoritmiche basate sul confronto invalidato.
+
+Restano da verificare separatamente le condizioni di continuità specifiche Android/Xiaomi (force-stop, riavvio, ottimizzazione batteria e secondo dispositivo). La conferma positiva sul conteggio non certifica automaticamente tutte queste condizioni. I punti e i premi restano sospesi finché la verifica server-side/anti-frode non è completa.
