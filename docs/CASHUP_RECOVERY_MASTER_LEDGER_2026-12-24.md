@@ -416,3 +416,11 @@ Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace 
 - Sul head `5d676008...`: dependency security SUCCESS; product workspace SUCCESS; native app validation con `expo-check` SUCCESS e `android-release` CANCELLED; cross-platform ancora IN_PROGRESS, con tile undo SUCCESS, financial-ledger CANCELLED, orders/returns/settlements CANCELLED, iOS project/bundle CANCELLED e vari test PostgreSQL/Web ancora IN_PROGRESS. Nessuna CI completa verde e nessun APK/AAB release verificato.
 - PR #41 (`974d749...`), #42 (`cb070c3...`) e #43 (`b68bf57...`) OPEN/DRAFT/non merged e `mergeable=false` allo snapshot contro la base corrente; richiedono riallineamento/revisione, non merge automatico.
 - Nessun deploy, migrazione Supabase, pagamento, provider, spesa, contratto o pubblicazione eseguiti.
+
+
+## Evento CASHUP-20261226-008 — ampliamento portafoglio opportunità commerciali
+- L'utente ha approvato l'integrazione di molte altre idee orientate a ricavi reali nel portafoglio CASHUP.
+- Creato `docs/CASHUP_EXPANDED_REVENUE_OPPORTUNITIES_2026-12-26.md`: 40 nuove ipotesi in sei famiglie; con le 10 candidate già presenti nel Revenue Engine Plan, il backlog documentato esplicito arriva a 50 proposte.
+- La selezione iniziale privilegia opportunità riutilizzabili con asset e moduli già previsti. È una priorità di discovery, non una promessa di costruzione simultanea.
+- Ogni ipotesi resta non validata finché non esistono evidenze di buyer/domanda, prezzo, costo di erogazione e margine. Non sono attestati ricavi, clienti o contratti.
+- Nessuna spesa, contatto commerciale, contratto, provider, transazione live, merge su main o deploy autorizzato.
