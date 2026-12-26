@@ -274,3 +274,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - L'utente ha approvato l'integrazione strategica e il proseguimento della discovery. L'approvazione non autorizza spese, contatti, contratti, provider, transazioni o deploy.
 - Priorità di discovery iniziale basata sul riuso di asset esistenti; tutte le idee restano ipotesi da validare, non ricavi o prodotti live.
 - Evento append-only `CASHUP-20261226-008` registrato nel changelog e nel master ledger.
+
+
+## 26/12/2026 — seconda espansione opportunità di ricavo
+- `CASHUP_REVENUE_OPPORTUNITY_EXPANSION_II_2026-12-26.md`: ulteriori 50 ipotesi in cinque famiglie (revenue operations, verticali/asset, amministrazione, commerce, AI/dati/contenuti). Backlog di discovery, da deduplicare e validare; non sono prodotti o ricavi dimostrati.
