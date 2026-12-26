@@ -567,3 +567,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Avvisi security:** leaked password protection disabilitata; tre funzioni SECURITY DEFINER accessibili ad authenticated da revisionare (claim verified ad, claim verified mission, record app visit). Non modificare grants alla cieca; verificare ownership e necessità.
 - **Deliverable:** `docs/CASHUP_LAUNCH_READINESS_LIVE_AUDIT_2026-12-26.md`.
 - **Governance:** nessuna migrazione, configurazione, Edge Function, pagamento, provider, merge o deploy è stato modificato.
+
+
+## 2026-12-26 — CASHUP-20261226-018 — verifica CI accelerazione launch-core
+- **Origine:** workflow GitHub Actions sul commit PR head `2c5302f984cc762d461897e17994ce76ddc7dc85`, run `51981757794`, `51981757829`, `51981757824`, `51981757868`.
+- **Launch-core readiness:** SUCCESS; job account/Steps/Web/PWA/security contracts completato con successo. Nel log: `npm ci` senza vulnerabilità rilevate, test bridge nativo e diagnostica Steps PASS, contratto cancellazione account PASS, coerenza UI PASS.
+- **Dependency security:** SUCCESS.
+- **Cross-platform:** job PostgreSQL account deletion migration, shared commerce security, orders/returns/settlements, trust reports, financial ledger, game-progress owner isolation e tile undo SUCCESS. Web/PWA validation FAILED esclusivamente nel test `scripts/test-game-taxonomy-expansion.cjs`: il test si aspetta `null`, il registry restituisce `0` per `mainLaunchReadyGames`. La suite catalogo segnala anche 63 label mancanti nella tassonomia discovery e 37 usage-count mismatch. CASHUP GAMES resta fuori dallo sprint e congelato: nessuna modifica al catalogo o ai giochi effettuata.
+- **Native app:** `expo-check` SUCCESS; `android-release` ancora IN_PROGRESS allo snapshot. Validazione iOS project/JS bundle ancora IN_PROGRESS.
+- **Decisione operativa:** mantenere il gate games isolato senza falsificare il test né riaprire lo sviluppo GAMES; proseguire sui blocchi P0. Nessuna modifica live, migrazione, deploy, merge, spesa o provider.
+- **Stato:** evidenza CI verificata; snapshot temporale, da ricontrollare dopo il completamento delle run.
