@@ -407,3 +407,12 @@ Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace 
 - Policy attiva: oltre 25M giochi principali distinti e completi; nessun numero di lancio principale recuperato; 20.000 mini-giochi separati, esclusi dal totale principale, tutti completi e QA-ready per il lancio. Stato inventario documentato: 20.000 concept main, 16 prototipi main, 20.000 concept mini, 4 prototipi mini, zero release-verified in entrambe le linee.
 - Ricerca dei nomi `Atelier Chef Express`, `Orbital Lab`, `Studio & Loft`, `pacchetto_unico_3_giochi` e `catalogo_15x100_hub` nel codice indicizzato del repository: nessuna corrispondenza. Il pacchetto ZIP non è stato integrato nel repository in questo passaggio; non inventare file o risultati di test.
 - Nessun deploy, migrazione Supabase, provider, spesa, contratto, pubblicazione o modifica di `main`.
+
+
+## Evento CASHUP-20261226-007 — stato PR e CI dopo aggiornamento documentale
+
+- Head corrente PR #32: `a9a677b8a958645167cd71e13b1986cd71570b7e`; PR OPEN/DRAFT/non merged, 588 file modificati, `mergeable=false`; compare branch `integration/cashup-main-sync-2026-12-24` vs `main`: 2.324 commit ahead, 2 behind, status `diverged`.
+- Il commit documentale `a9a677b...` aggiorna il piano master. I workflow rilevati erano associati al precedente head codice `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`; non attribuire tali esiti al commit documentale più recente.
+- Sul head `5d676008...`: dependency security SUCCESS; product workspace SUCCESS; native app validation con `expo-check` SUCCESS e `android-release` CANCELLED; cross-platform ancora IN_PROGRESS, con tile undo SUCCESS, financial-ledger CANCELLED, orders/returns/settlements CANCELLED, iOS project/bundle CANCELLED e vari test PostgreSQL/Web ancora IN_PROGRESS. Nessuna CI completa verde e nessun APK/AAB release verificato.
+- PR #41 (`974d749...`), #42 (`cb070c3...`) e #43 (`b68bf57...`) OPEN/DRAFT/non merged e `mergeable=false` allo snapshot contro la base corrente; richiedono riallineamento/revisione, non merge automatico.
+- Nessun deploy, migrazione Supabase, pagamento, provider, spesa, contratto o pubblicazione eseguiti.
