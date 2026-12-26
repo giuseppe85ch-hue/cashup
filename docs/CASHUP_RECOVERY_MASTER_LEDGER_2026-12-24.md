@@ -443,3 +443,11 @@ Creato `docs/CASHUP_REVENUE_PORTFOLIO_DEDUP_AND_SELLABLE_OFFERS_2026-12-26.md` d
 - **CI:** la run PR precedente aveva fallito sui controlli di coerenza dei vecchi valori. Le correzioni sono state committate, ma non è ancora disponibile una nuova run PR con esito verificabile; la run push del workflow ha restituito failure senza job esposti, quindi non viene considerata prova di test.
 - **Repository:** branch integration/cashup-main-sync-2026-12-24; ultimo head verificato al momento della registrazione 733b30cb55f19d12ee2f854450b730d14f7bf7af; PR #32 OPEN/DRAFT/non merged, mergeable true allo snapshot. Nessun merge, deploy, pubblicazione o attivazione provider.
 - **Prossima fase:** selezionare i 3 giochi principali sulla base di gameplay reale e completezza; implementare i 16 mini-game mancanti riutilizzando i 4 prototipi senza contarli come pronti; introdurre manifest di release, smoke test mobile, QA accessibilità/localizzazione e progressi persistenti; lavorare in parallelo sulle altre divisioni CASHUP.
+
+
+## Evento CASHUP-20261226-013 — mini-giochi iniziali rifiniti e perimetro congelato
+- Decisione utente del 26/12/2026: per il lancio usare soltanto i quattro mini-giochi già esistenti; dopo la rifinitura non sviluppare altri giochi e concentrare il lavoro sul resto dell'ecosistema.
+- Giochi: Memory Grid, Reflex Arena, Number Sprint, Brick Orbit.
+- Codice aggiornato sul branch di integrazione: fallback storage locale in tre giochi; replay e input tastiera corretti in Reflex Arena.
+- La policy `games/mini-games/catalog.json` è stata aggiornata da 20 a 4 come gate iniziale. Il target storico di lungo periodo resta preservato e non costituisce un'attività corrente.
+- Stato: implementazione rifinita, ma non ancora certificata. Servono esiti effettivi di test automatici, runtime, device, accessibilità e regressione. PR #32 non merged; nessun deploy o pubblicazione.
