@@ -440,3 +440,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunto il livello canonico `economicDivisionCoverage` con 33/33 divisioni, derivato dalla matrice `ecosystem/cost-funding-matrix.json`; ogni voce conserva scope, stato, modelli di ricavo, percorso di finanziamento e gate di attivazione.
 - Esteso `scripts/validate-ecosystem-implementation.mjs` per controllare copertura completa, unicità degli ID e coerenza di tutti i campi con la matrice economica sorgente.
 - La mappatura è classificazione e governance, non prova di prodotto operativo, ricavo, partner, campagna o provider attivo. Nessuna spesa, merge, deploy o attivazione esterna.
+
+
+## 2026-12-26 — CASHUP-20261226-005 — allineamento readiness dei moduli
+- Allineate a `beta` le readiness delle otto specifiche che corrispondevano già a moduli `beta` nel registro canonico; nessuna promozione ad `active`.
+- Il validatore ora impone 84/84 ID univoci e corrispondenza tra stato canonico e readiness della specifica.
+- La modifica corregge metadati e controllo automatico, non attiva servizi o integra provider. La CI del branch dedicato deve confermare il risultato.
+- Branch: `fix/module-readiness-alignment-2026-12-26`; base `4deeafdee648589f52601cee0caa11ca637adc33`; commit docs index `a3ef6ed27d076f22db38dde438101adb8968a478`.
+- Nessun deploy, merge, migrazione live, spesa o attivazione esterna.
