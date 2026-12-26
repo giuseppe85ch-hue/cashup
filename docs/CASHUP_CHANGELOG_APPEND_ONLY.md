@@ -544,3 +544,15 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - L'utente chiarisce che il precedente confronto POCO M7 4G (20 passi dichiarati contro 38 registrati) derivava da un conteggio manuale errato; il contapassi CASHUP stava contando correttamente.
 - Il dato 20→38 viene riclassificato come confronto non valido, non come anomalia tecnica. La prova più recente è confermata positiva dall'utente.
 - Nessuna correzione algoritmica va introdotta sulla base del vecchio dato. La documentazione QA è rettificata; la build Android/CI già verificata resta invariata.
+
+
+## 2026-12-26 — CASHUP-20261226-016 — sprint di lancio entro 30 giorni
+- **Decisione utente:** anticipare il lancio e completare entro un mese soltanto ciò che è indispensabile alla prima release; l'intero ecosistema resta intatto e viene sviluppato progressivamente dopo il lancio.
+- **Obiettivo temporale:** target di pubblicazione entro il 26/01/2027, subordinato ai gate go/no-go e alle approvazioni esterne; canale primario web/PWA, Android se build/firma/distribuzione sono pronte. Nessuna garanzia di tempi di revisione degli store.
+- **Perimetro P0:** account/profilo, CASHUP Steps, punti/missioni, wallet come registro non monetario, sicurezza/privacy/cancellazione account, web/PWA e build Android verificata se inclusa.
+- **Perimetro condizionato P1:** Rewards e cashback solo partner-funded e riconciliati; CASHUP PAY in sandbox fino ad autorizzazione del provider e gate legali/tecnici; Marketplace inizialmente vetrina/offerte, ordini reali solo con checkout e compliance verificati.
+- **Esclusioni esplicite sprint:** nessun completamento degli 84 moduli, nessuna espansione giochi (filone GAMES congelato), nessuna nuova divisione laterale. Le funzionalità non pronte restano disabilitate e non simulate.
+- **Deliverable:** `docs/CASHUP_LAUNCH_SPRINT_PLAN_2026-12-26.md`, con calendario 26/12–26/01, criteri di accettazione, gate go/no-go e snapshot CI.
+- **Baseline verificata:** branch head prima del piano `2792b9fe10162027eae81bbd64cab5ed56abf426`; PR #32 OPEN/DRAFT/non merged, 2.379 commit e 594 file modificati. Commit del piano `6e731040de7eb7551de22087f5538b42dae653a7`.
+- **CI sul baseline:** dependency security SUCCESS; job PostgreSQL esposti SUCCESS; web/PWA FAILURE in `scripts/test-game-taxonomy-expansion.cjs` (atteso `null`, ottenuto `0` per mainLaunchReadyGames); Android release FAILURE per HTTP 429 Maven Central su gson 2.9.1 dopo bundle JS riuscito; cross-platform QUEUED. Run 51980614010, 51980614034, 51980614025.
+- **Vincoli:** nessuna spesa, contratto, provider attivo, migrazione live, merge su main, deploy, pagamento reale, payout o cashback senza autorizzazione esplicita. Il target temporale non equivale a certificazione o promessa di approvazione store.
