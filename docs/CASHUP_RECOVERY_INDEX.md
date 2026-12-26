@@ -224,3 +224,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Snapshot PR #32 sul head `7f99c2029810244f5759b4cc508c17c14ec9be1f`: 587 file modificati; CI con Web/PWA, Expo, workspace e test PostgreSQL principali SUCCESS; build Android e validazione iOS ancora IN_PROGRESS al momento della verifica.
 - Conservati i blocchi di sicurezza: nessun merge/deploy/migrazione live/provider/spesa/contratto senza gate e approvazioni.
 - Changelog append-only: evento `CASHUP-20261226-002`.
+
+
+## 26/12/2026 — controllo automatico distribuzione categorie giochi
+- `scripts/validate-games.mjs` ora confronta la distribuzione per categoria calcolata sui 19 shard (20.000 record) con l'audit strutturale del 25/12; rileva anche etichette raw assenti dalla tassonomia e conteggi tassonomici non coerenti.
+- Nessuna riallocazione automatica delle 171 etichette raw: la riconciliazione semantica resta distinta e deve preservare i dati originali.
+- La CI del branch deve eseguire il nuovo controllo prima di considerare riconciliato l'indice. Zero giochi release-verified; target invariati.
