@@ -491,3 +491,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Contenuto:** 40 nuove ipotesi in sei famiglie: automazione PMI; verticali professionali; documenti/compliance; commerce e reti; tecnologia/AI; media, formazione e loyalty. Sommate alle 10 opportunità del piano Revenue Engine, il backlog esplicito documentato contiene 50 proposte candidate.
 - **Metodo:** validare buyer, problema, domanda, prezzo, cost-to-serve, margine, acquisizione, dipendenze e rischi prima dello sviluppo prioritario.
 - **Stato:** integrazione strategica approvata; nessun cliente, vendita, contratto, incasso o ricavo verificato. Nessuna spesa, contatto, provider, transazione live, merge main o deploy autorizzato.
+
+
+## 2026-12-26 — CASHUP-20261226-009 — seconda espansione del portafoglio ricavi
+- **Origine:** approvazione dell'utente a integrare ulteriori idee CASHUP che possano generare ricavi reali.
+- **Deliverable:** `docs/CASHUP_REVENUE_OPPORTUNITY_EXPANSION_II_2026-12-26.md`.
+- **Contenuto:** 50 nuove ipotesi in cinque famiglie: revenue operations e automazione commerciale; operazioni verticali e gestione asset; amministrazione/finanza operativa; commerce e reti; AI/dati/contenuti.
+- **Totale backlog esplicitamente catalogato:** 100 ipotesi candidate nei due portafogli espansi + 10 idee iniziali del Revenue Engine = 110 proposte documentate. Il conteggio è di voci catalogate, non di opportunità uniche dopo deduplicazione, prodotti implementati o ricavi.
+- **Metodo:** deduplicazione con moduli/prodotti CASHUP e validazione di buyer, domanda, prezzo, costo di erogazione, margine, acquisizione, incasso e rischi.
+- **Stato:** registrazione strategica; nessuna validazione commerciale, vendita, cliente, contratto o incasso dimostrato. Nessuna spesa, contatto, provider, transazione live, merge main o deploy autorizzato.
