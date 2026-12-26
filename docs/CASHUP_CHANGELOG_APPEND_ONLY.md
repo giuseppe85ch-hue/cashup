@@ -440,3 +440,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunto il livello canonico `economicDivisionCoverage` con 33/33 divisioni, derivato dalla matrice `ecosystem/cost-funding-matrix.json`; ogni voce conserva scope, stato, modelli di ricavo, percorso di finanziamento e gate di attivazione.
 - Esteso `scripts/validate-ecosystem-implementation.mjs` per controllare copertura completa, unicità degli ID e coerenza di tutti i campi con la matrice economica sorgente.
 - La mappatura è classificazione e governance, non prova di prodotto operativo, ricavo, partner, campagna o provider attivo. Nessuna spesa, merge, deploy o attivazione esterna.
+
+
+## 26/12/2026 — riallineamento della Game Factory ai target catalogo approvati
+- Corretta `games/FACTORY.md`, che conservava numeri superati e in conflitto con `games/catalog-policy.json`: giochi principali **oltre 25.000.000** (minimo 25.000.001), nessun tetto massimo definito; mini-giochi **20.000** separati; nessun gate numerico minimo di lancio approvato.
+- Stato effettivo ribadito: 20.000 concept principali, 16 prototipi arcade e 0 giochi principali release-verified; 20.000 concept mini, 4 prototipi e 0 mini-giochi release-verified. Concept/prototipi non contano come prodotti completi.
+- La vecchia soglia 20.000.000 per il lancio e il vecchio target mini-game 6.500.000 sono indicati come superati/non approvati, non come requisiti attuali.
+- Modifica documentale e di coerenza, senza generazione fittizia di giochi, modifiche al runtime, deploy o spese. Branch dedicato: `fix/game-factory-target-policy-2026-12-26`.
