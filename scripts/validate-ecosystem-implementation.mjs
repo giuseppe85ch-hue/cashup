@@ -5,6 +5,8 @@ const specs=JSON.parse(fs.readFileSync("ecosystem/module-specifications.json","u
 const api=JSON.parse(fs.readFileSync("ecosystem/api-contracts.json","utf8"));
 const game=fs.readFileSync("games/procedural-catalog.js","utf8");
 const gamePolicy=JSON.parse(fs.readFileSync("games/catalog-policy.json","utf8"));
+const divisionMonetization=JSON.parse(fs.readFileSync("ecosystem/division-monetization-map.json","utf8"));
+const costFunding=JSON.parse(fs.readFileSync("ecosystem/cost-funding-matrix.json","utf8"));
 const workspace=fs.readFileSync("ecosystem/workspace.html","utf8");
 const index=fs.readFileSync("ecosystem/index.html","utf8");
 const recordsMigration=fs.readFileSync("supabase/migrations/20261215060000_cashup_unified_module_records.sql","utf8");
@@ -14,6 +16,22 @@ assert.equal(api.domainModels.length,84,"every module must have an API data cont
 assert.equal(specs.modules.reduce((n,m)=>n+m.workspaces.length,0),420,"five workspaces per module");
 assert.equal(new Set(modules.modules.map(m=>m.id)).size,84,"module IDs must be unique");
 assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,84,"domain model IDs must be unique");
+assert.equal(divisionMonetization.divisions.length,26,"preserve the original 26 commercial segment records");
+assert.equal(costFunding.divisions.length,33,"the economic cost/funding matrix must preserve all 33 divisions");
+assert.equal(divisionMonetization.economicDivisionCoverage.length,33,"monetization coverage must map all 33 canonical economic divisions");
+assert.equal(new Set(divisionMonetization.economicDivisionCoverage.map(d=>d.economic_division_id)).size,33,"canonical economic division mappings must be unique");
+for (const economicDivision of costFunding.divisions) {
+  const coverage=divisionMonetization.economicDivisionCoverage.find(d=>d.economic_division_id===economicDivision.id);
+  assert.ok(coverage,"missing monetization coverage for "+economicDivision.id);
+  assert.equal(coverage.name,economicDivision.name,"economic division name mismatch for "+economicDivision.id);
+  assert.equal(coverage.scope,economicDivision.scope,"economic division scope mismatch for "+economicDivision.id);
+  assert.equal(coverage.status,economicDivision.status,"economic division status mismatch for "+economicDivision.id);
+  assert.equal(coverage.revenue_models,economicDivision.revenue_models,"economic division revenue model mismatch for "+economicDivision.id);
+  assert.equal(coverage.preferred_funding_path,economicDivision.preferred_funding_path,"economic division funding path mismatch for "+economicDivision.id);
+  assert.equal(coverage.activation_gates,economicDivision.activation_gates,"economic division activation gates mismatch for "+economicDivision.id);
+}
+assert.equal(divisionMonetization.economicDivisionCoverageSummary.required_count,33,"coverage summary required count must remain 33");
+assert.equal(divisionMonetization.economicDivisionCoverageSummary.mapped_count,33,"coverage summary mapped count must remain 33");
 assert.match(game,/25_000_000/,"procedural variant index is separate from completed distinct game products");
 assert.equal(gamePolicy.mainCatalog.targetFullGames,null,"no exact total of complete main games is set");
 assert.equal(gamePolicy.mainCatalog.minimumCompleteGames,25_000_001,"the user requirement is more than twenty-five million distinct complete main games");
@@ -34,4 +52,4 @@ assert.match(recordsMigration,/enable row level security/i,"module records must 
 assert.match(recordsMigration,/owner_user_id=auth\.uid\(\)/,"module record policies must enforce owner identity");
 assert.match(workspace,/exportRecords/,"workspace must support data export");
 assert.match(index,/workspace\.html\?module=/,"module directory must link to the interactive workspace");
-console.log("PASS: 84 modules, 420 workspaces, 84 domain contracts, owner-scoped workspace, RLS migration, more than 25M distinct complete main-game catalogue requirement, no numeric main-game launch gate, separate 20K mini-game section, and a distinct procedural-variant index.");
+console.log("PASS: 84 modules, 420 workspaces, 84 domain contracts, owner-scoped workspace, RLS migration, 26 preserved commercial segments, 33/33 canonical economic division monetization mappings, more than 25M distinct complete main-game catalogue requirement, no numeric main-game launch gate, separate 20K mini-game section, and a distinct procedural-variant index.");
