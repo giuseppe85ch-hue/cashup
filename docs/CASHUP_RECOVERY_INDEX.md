@@ -295,3 +295,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_STEP_COUNTER_QA_STATUS_2026-12-26.md`: codice nativo ricontrollato; build APK e avvio su emulatore CI SUCCESS sul commit `4deeafdee648589f52601cee0caa11ca637adc33`; i file step sono identici all'head corrente `12cdd589175373f6a7e174816bc84bb7ffe70619`.
 - L'utente riferisce una prova recente molto positiva, ma senza valori quantitativi. Resta da riconciliare il test storico POCO M7 4G: 20 passi reali / 38 conteggi. Nessun moltiplicatore arbitrario; punti e premi sospesi fino a misura fisica ripetibile.
 - Evento append-only `CASHUP-20261226-014`.
+
+
+## 26/12/2026 — sprint di lancio entro 30 giorni
+- Decisione e calendario: `CASHUP_LAUNCH_SPRINT_PLAN_2026-12-26.md`.
+- Evento append-only: `CASHUP-20261226-016` nel `CASHUP_CHANGELOG_APPEND_ONLY.md` e addendum nel registro maestro.
+- Target: 26/01/2027; P0 limitato a account, Steps, punti/missioni, wallet non monetario, sicurezza/privacy e web/PWA; Android subordinato a build/distribuzione. PAY, Rewards e Marketplace soggetti ai gate esplicitati nel piano.
+- CASHUP GAMES fuori dallo sprint e congelato; l'intero ecosistema rimane nella roadmap post-lancio.
+- Nessun merge, deploy, migrazione live, provider, pagamento, spesa o contratto senza autorizzazione esplicita.
