@@ -473,3 +473,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Limiti verificati:** prototipi e concept non sono giochi release-certified; i dati usano localStorage; non è stato verificato alcun collegamento a profilo, backend, ledger, anti-cheat o cloud sync. Nessun test browser/device.
 - **File di prova:** `docs/CASHUP_GAME_PACKAGE_INTAKE_AUDIT_2026-12-26.md`.
 - **Stato:** static syntax PASS sulla copia revisionata; integrazione runtime e QA ancora aperte. Nessun merge, deploy, migrazione live o spesa.
+
+
+## 2026-12-26 — CASHUP-20261226-002
+- **Origine:** richiesta del fondatore di completare l'ecosistema e aumentare la capacità di generare ricavi reali e diversificati.
+- **Tipo:** strategia commerciale / prioritizzazione / discovery.
+- **Deliverable:** `docs/CASHUP_REVENUE_ENGINE_EXECUTION_PLAN_2026-12-26.md`.
+- **Priorità di validazione:** B2B SaaS verticali e strumenti professionali; Software/Licensing/API; affiliate/referral B2B; seller/commerce; sponsorship; Games/Media; consumer ecosystem come abilitatore.
+- **Nuove ipotesi candidate:** Local Growth Desk, Review-to-Revenue, Fleet & Workshop Desk, Seller Copilot, Partner Campaign Desk, Licensing Hub, Document Operations, Training & Simulation Studio, Local Deals Network, API Metering & Reseller.
+- **Controlli:** unit economics basati su misure/preventivi; ricavi distinti da commissioni promesse e incassi; nessuna spesa, contatto, contratto, provider, transazione live, merge main o deploy autorizzati.
+- **Stato:** piano registrato; nessuna vendita/entrata/validazione di mercato dichiarata.
