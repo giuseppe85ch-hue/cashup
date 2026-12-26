@@ -448,3 +448,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - PR #43 `integration/product-workspaces-hardening-2026-12-26`: run push `51959893289` e pull_request `51959898491` entrambi SUCCESS per `product-workspaces`. I test coprono i workspace/prototipi selezionati, non dimostrano AI reale, multi-tenant production, provider connessi o SaaS live.
 - Stato PR: #41, #42 e #43 restano OPEN/DRAFT/NOT MERGED; #42 mergeable true ma mergeable_state unstable allo snapshot. Nessun merge, deploy, migration live, provider activation, spesa o impegno esterno eseguito.
 - Limiti non chiusi: test fisico contapassi sul Poco M7/secondo Android; giochi effettivamente completi e QA-ready (release-verified attuali: 0); provider PAY e monetizzazione live; backend/AI/integrazioni production per i prodotti; legal/IP/fiscalità e store release.
+
+
+## CASHUP-20261226-006 — 26/12/2026 — correzione policy giochi e baseline PR
+- Corretto `games/FACTORY.md` con addendum append-only che prevale sulle soglie storiche errate 20M main al lancio e 6,5M mini-games.
+- Fonti attive riaffermate: oltre 25M giochi main distinti e completi; nessun numero di lancio main inventato; 20.000 mini-games separati e QA-ready per il lancio.
+- Commit: `45a7d7c61a20608ea61c004e2f1d3356f8962ce3` sul branch `integration/cashup-main-sync-2026-12-24`; `main` invariato.
+- PR #32 verificata OPEN/DRAFT/non merged. Quattro workflow sul parent commit erano SUCCESS; la CI del commit appena creato resta da verificare.
+- Ricerca dei tre titoli HTML del pacchetto nel repository senza corrispondenze. Integrazione codice ZIP non eseguita in questo evento.
+- Nessun deploy, migrazione live, attivazione provider, spesa, contratto o pubblicazione.
