@@ -35,13 +35,13 @@ let round=0,score=0,times=[],state='idle',shownAt=0,timer=0;
 const bestKey='cashup-reflex-arena-best-v1';
 $('best').textContent=localStorage.getItem(bestKey)||'0';
 function render(){ $('round').textContent=round+'/10';$('score').textContent=score;$('average').textContent=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' ms':'—';}
-function finish(){state='done';target.style.display='none';const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);$('message').textContent='Partita completata! '+score+' punti · reazione media '+avg+' ms.';const old=Number(localStorage.getItem(bestKey)||0);if(score>old){localStorage.setItem(bestKey,String(score));$('best').textContent=score;$('message').textContent+=' Nuovo record!';}$('start').textContent='Gioca ancora';}
+function finish(){clearTimeout(timer);state='done';target.style.display='none';$('start').disabled=false;$('start').textContent='Gioca ancora';const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);$('message').textContent='Partita completata! '+score+' punti · reazione media '+avg+' ms.';const old=Number(localStorage.getItem(bestKey)||0);if(score>old){localStorage.setItem(bestKey,String(score));$('best').textContent=score;$('message').textContent+=' Nuovo record!';}$('start').textContent='Gioca ancora';}
 function next(){if(round>=10){finish();return;}state='waiting';target.style.display='none';$('message').textContent='Round '+(round+1)+': preparati…';timer=setTimeout(()=>{if(state!=='waiting')return;state='ready';const maxX=Math.max(0,arena.clientWidth-76),maxY=Math.max(0,arena.clientHeight-76);target.style.left=Math.floor(Math.random()*maxX)+'px';target.style.top=Math.floor(Math.random()*maxY)+'px';target.style.display='block';shownAt=performance.now();$('message').textContent='ORA!';},700+Math.random()*1800);}
 function hit(){if(state==='ready'){const ms=Math.round(performance.now()-shownAt);times.push(ms);round++;score+=Math.max(10,Math.round(1000-ms/3));state='hit';target.style.display='none';render();$('message').textContent='Preso in '+ms+' ms. '+(round<10?'Prossimo round…':'');setTimeout(next,650);}else if(state==='waiting'){clearTimeout(timer);state='early';$('message').textContent='Troppo presto! Penalità: -100 punti.';score=Math.max(0,score-100);render();setTimeout(()=>{if(state==='early')next();},800);}}
 target.addEventListener('click',hit);
 arena.addEventListener('click',e=>{if(e.target===arena&&state==='waiting')hit();});
-$('start').addEventListener('click',()=>{clearTimeout(timer);round=0;score=0;times=[];state='idle';render();$('start').textContent='Partita in corso…';$('start').disabled=true;next();const poll=setInterval(()=>{if(state==='done'){clearInterval(poll);$('start').disabled=false;}},100);});
-document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&state==='ready'){e.preventDefault();hit();}});
+$('start').addEventListener('click',()=>{clearTimeout(timer);round=0;score=0;times=[];state='idle';render();$('start').textContent='Partita in corso…';$('start').disabled=true;next();});
+document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&(state==='ready'||state==='waiting')){e.preventDefault();hit();}});
 render();
 })();
 </script></body></html>
