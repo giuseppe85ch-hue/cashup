@@ -409,3 +409,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Stato GitHub registrato: head `1555b5bc0a4c4ae8a95a48e87e766832f96c8179`, tree 677 entry, PR #32 open/draft/non-merged, 2.300 commit, 585 file.
 - CI: Web/PWA 115 step success e test PostgreSQL principali success sul commit `5bc90fe2f0d892e87459f49e1745c08a1b29f3d2`; iOS/native ancora cancellato/queued; non dichiarata CI complessiva verde.
 - Il checkpoint conserva esplicitamente le attività successive e vieta la dichiarazione di chiusura senza prove.
+
+
+## 2026-12-26 — CASHUP-20261226-001 — registrazione benchmark Arcadify
+- Su indicazione esplicita dell'utente, Arcadify (Codester item 74380) viene registrato come benchmark funzionale per CASHUP ARCADE/GAMES.
+- Creato `docs/CASHUP_ARCADIFY_BENCHMARK_AND_INTEGRATION_PLAN_2026-12-26.md` con feature map (catalogo/discovery, player, gamification, community, raccomandazioni, moderation/admin, advertising/affiliate, SEO/internazionalizzazione), miglioramenti CASHUP, piano per fasi e criteri di accettazione.
+- Fonte: https://www.codester.com/items/74380/arcadify-laravel-html5-game-portal. La scheda dichiara 24K+ giochi importabili da sei network; i giochi non sono inclusi nel pacchetto. Prezzo visto nella verifica del 26/12/2026: 21 USD Regular License; il precedente ricordo di 15 USD è conservato come prezzo storico/non corrente.
+- Vincoli: benchmark e analisi approvati; nessun acquisto, spesa, contratto, account o attivazione provider autorizzati. Nessun codice/asset/contenuto Arcadify da copiare senza diritti. Nessuna integrazione o deploy dichiarati completati.
+- La registrazione non altera target CASHUP: >25.000.000 giochi principali distinti e completi e 20.000 mini-giochi separati; titoli esterni non contano come IP originale CASHUP.
+- Documento e indice recovery aggiornati nel branch `integration/cashup-main-sync-2026-12-24`.
