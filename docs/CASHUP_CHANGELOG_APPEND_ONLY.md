@@ -556,3 +556,14 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Baseline verificata:** branch head prima del piano `2792b9fe10162027eae81bbd64cab5ed56abf426`; PR #32 OPEN/DRAFT/non merged, 2.379 commit e 594 file modificati. Commit del piano `6e731040de7eb7551de22087f5538b42dae653a7`.
 - **CI sul baseline:** dependency security SUCCESS; job PostgreSQL esposti SUCCESS; web/PWA FAILURE in `scripts/test-game-taxonomy-expansion.cjs` (atteso `null`, ottenuto `0` per mainLaunchReadyGames); Android release FAILURE per HTTP 429 Maven Central su gson 2.9.1 dopo bundle JS riuscito; cross-platform QUEUED. Run 51980614010, 51980614034, 51980614025.
 - **Vincoli:** nessuna spesa, contratto, provider attivo, migrazione live, merge su main, deploy, pagamento reale, payout o cashback senza autorizzazione esplicita. Il target temporale non equivale a certificazione o promessa di approvazione store.
+
+
+## 2026-12-26 — CASHUP-20261226-017 — audit live Supabase per la release
+- **Tipo:** sola lettura; nessuna modifica a produzione.
+- **Progetto:** `fzcricigqqpzcujrenkf`, ACTIVE_HEALTHY, PostgreSQL 17.12, regione eu-west-1.
+- **Database:** 16 migrazioni live fino a `20261214142151`; le migrazioni successive branch-only non risultano applicate. Le tabelle core osservate hanno RLS attiva; policy owner-scoped per profili, passi, missioni, premi e ledger punti. `cashup_daily_steps` consente update del proprietario, quindi i totali client non sono prova anti-frode.
+- **Edge Functions:** quattro ACTIVE (brain-status, ad-reward-verify, brain-ai-review, brain-free-planner); `cashup-account-delete` non è live nonostante la UI la invochi. È un blocco P0 fino a deploy autorizzato e test su account usa-e-getta.
+- **PAY/Wallet:** nessun provider o checkout live osservato; migrazioni financial core/commerce non presenti nella history live; wallet UI dichiaratamente dimostrativo; punti sospesi.
+- **Avvisi security:** leaked password protection disabilitata; tre funzioni SECURITY DEFINER accessibili ad authenticated da revisionare (claim verified ad, claim verified mission, record app visit). Non modificare grants alla cieca; verificare ownership e necessità.
+- **Deliverable:** `docs/CASHUP_LAUNCH_READINESS_LIVE_AUDIT_2026-12-26.md`.
+- **Governance:** nessuna migrazione, configurazione, Edge Function, pagamento, provider, merge o deploy è stato modificato.
