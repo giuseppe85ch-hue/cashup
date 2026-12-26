@@ -267,3 +267,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_REVENUE_ENGINE_EXECUTION_PLAN_2026-12-26.md`: piano commerciale con priorità B2B SaaS, licensing/API, affiliate, commerce, sponsorship, games/media e consumer; 10 nuove ipotesi candidate; scorecard, unit economics, roadmap parallela e gate stop/go.
 - Evento `CASHUP-20261226-002` aggiunto al changelog append-only.
 - Le idee sono ipotesi da validare: non rappresentano ricavi, clienti, contratti o mercato verificati.
+
+
+## 26/12/2026 — ampliamento portafoglio ricavi CASHUP
+- Creato `CASHUP_EXPANDED_REVENUE_OPPORTUNITIES_2026-12-26.md` con 40 nuove opportunità candidate in sei famiglie, oltre alle 10 già elencate nel Revenue Engine Plan.
+- L'utente ha approvato l'integrazione strategica e il proseguimento della discovery. L'approvazione non autorizza spese, contatti, contratti, provider, transazioni o deploy.
+- Priorità di discovery iniziale basata sul riuso di asset esistenti; tutte le idee restano ipotesi da validare, non ricavi o prodotti live.
+- Evento append-only `CASHUP-20261226-008` registrato nel changelog e nel master ledger.
