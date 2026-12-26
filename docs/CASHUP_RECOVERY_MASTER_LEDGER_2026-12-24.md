@@ -504,3 +504,15 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Launch-core readiness e dependency security SUCCESS sul commit `f1095d4f94872248dfd8a3b024f6e8da6a8ef264`; Android release IN_PROGRESS allo snapshot. Cross-platform e product-workspaces push FAILURE, cause da diagnosticare. PR #32 resta draft/non-merged.
 - P0 residui: leaked-password protection disabilitata; warning SECURITY DEFINER da revisionare; riconciliazione migrazioni live/branch; percorso server-side antifrode passi/punti; wallet non monetario e pagamenti reali non attivi. Nessuna migrazione DB, transazione reale, payout, cashback, merge o pubblicazione eseguiti.
 - Riferimento cronologico append-only: evento `CASHUP-20261226-019` in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`.
+
+
+## 26 dicembre 2026 — CASHUP-20261226-020 — audit distribuzione multi-store/OEM
+- Richiesta utente: estendere la distribuzione a Huawei, Motorola e tutti i principali canali compatibili; non limitarsi a Google Play e App Store.
+- Creato `docs/CASHUP_MULTI_STORE_OEM_DISTRIBUTION_PLAN_2026-12-26.md` con canali, prerequisiti, pipeline e gap P0/P1.
+- Evidenza repo: `app.json` configura Expo, Android package e iOS bundle `com.cashup.mobile`; `eas.json` configura APK preview e AAB production. `.github/workflows/native-app-check.yml` controlla Expo e genera APK release, verifica bundle e avvio su emulatore Pixel 2; non include iOS IPA/TestFlight né test OEM reali. `.github/workflows/android-apk-matrix.yml` copre ABI APK, ma non costituisce prova di AAB firmato per store.
+- Canali: Google Play per Android mainstream (inclusi normalmente dispositivi Motorola); Huawei AppGallery con test GMS-free e compatibilità AAB/universal/split; Samsung Galaxy Store; Xiaomi GetApps; OPPO/vivo/Honor e store regionali previa verifica publisher e paesi; Apple App Store; Web/PWA.
+- Amazon Appstore Android mobile escluso perché ufficialmente dismesso il 20 agosto 2025; eventuali percorsi Fire TV/Vega sono distinti.
+- CI al momento dello snapshot: native run `51983518132` Expo-check SUCCESS, Android release IN_PROGRESS; launch-core `51983518103` SUCCESS; dependency security `51983518118` SUCCESS. Non è stato dichiarato il completamento della build.
+- Gap di rilascio: AAB firmato e Play internal/closed test; Huawei senza GMS; QA su dispositivi Huawei/Samsung/Motorola/Xiaomi/OPPO-vivo; pipeline iOS archive/IPA/TestFlight; account publisher, metadata/localizzazioni, privacy e conformità.
+- Nessun account developer registrato, spesa, contratto, SDK OEM, invio in review o pubblicazione è stato effettuato.
+- Fonti ufficiali e requisiti puntuali sono riportati nel documento dedicato; evento cronologico corrispondente in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`.
