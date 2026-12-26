@@ -426,3 +426,11 @@ Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace 
 - Inseriti nel portale games/index.html i collegamenti diretti a Word Forge, Parking Puzzle e Pocket Pétanque nella sezione mini-games.
 - I tre titoli sono ora raggiungibili dall'hub web CASHUP GAMES sul branch della PR #44; questo non equivale a deploy o disponibilità sul sito live.
 - CI cross-platform del branch ancora in attesa/pendente al checkpoint; il precedente run ha individuato e corretto il caricamento mancante del visual system condiviso. Verificare il nuovo run prima di considerare superati i test.
+
+
+## 2026-12-26 — CASHUP-20261226-009 — prima ondata main-game CASHUP
+- Aggiunto Circuit Sprint in games/main-games/circuit-sprint.html: rally arcade top-down originale, tre circuiti, tre giri contro rivale AI, accelerazione/frenata/sterzata/nitro, penalità fuori pista, controlli tastiera e touch, pausa/ripresa e record locale.
+- Collegato Circuit Sprint all'hub games/index.html; aggiunti test di contratto e sintassi script inline in scripts/test-circuit-sprint.cjs e npm run test:circuit-sprint.
+- Inventario main-game prototipi aggiornato da 16 a 17; release-verified main games resta 0. Target invariato: oltre 25.000.000 giochi principali completi distinti. Mini-games restano 20.000 separati.
+- Stato: prototipo giocabile implementato; runtime browser/device, fisica, bilanciamento AI, accessibilità, localizzazione, save/recovery e release QA non ancora verificati.
+- Documento: docs/CASHUP_MAIN_GAME_WAVE_01_2026-12-26.md. Nessun merge/deploy o modifica live.
