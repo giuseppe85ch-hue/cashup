@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "targetCount": 20000,
+  "excludedFromMainGamesTarget": true,
+  "indexedConcepts": 20000,
+  "standalonePlayablePrototypes": [
+    "memory-grid",
+    "reflex-arena",
+    "number-sprint",
+    "brick-orbit",
+    "word-forge",
+    "parking-puzzle",
+    "pocket-petanque"
+  ],
+  "releaseVerifiedCount": 0,
+  "qaStatus": "prototype-static-checks-pending-runtime-and-device-qa",
+  "countingRule": "A playable prototype is not a complete or release-verified mini-game. Count only individually implemented, content-complete, accessible, localized, tested and approved products."
+}

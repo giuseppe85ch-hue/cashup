@@ -7,9 +7,9 @@ concurrency:
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "feat/**", "fix/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "integration/cashup-main-sync-2026-12-24"]
     paths:
       - "App.js"
       - "app.json"
@@ -71,10 +71,12 @@ jobs:
         run: npm run test:universal-customization
       - name: Validate flexible free, paid, advertising and affiliate monetization policy
         run: npm run test:flexible-monetization
-      - name: Test ten-million game variant catalogue (not full-game count)
+      - name: Validate non-playable design variants and all registered mini-game prototypes
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
         run: npm run test:arcade-expansion
+      - name: Verify CASHUP GAMES hub and Circuit Sprint main-game prototype
+        run: npm run test:mini-game-hub && npm run test:circuit-sprint
       - name: Validate CASHUP tile-merging game and scoring rules
         run: npm run test:merge-2048
       - name: Validate Arcade favorites and recent games

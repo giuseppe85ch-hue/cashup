@@ -36,7 +36,7 @@ assert.equal(mini.targetCount, 20000);
 assert.equal(mini.requiredLaunchReadyCount, 20000);
 assert.equal(mini.currentIndexedConceptCount, 20000);
 assert.equal(mini.currentPlayableCount, 0);
-assert.equal(mini.currentPlayablePrototypeCount, 4, "standalone prototypes must be counted separately from release-ready mini-games");
+assert.equal(mini.currentPlayablePrototypeCount, 7, "standalone prototypes must be counted separately from release-ready mini-games");
 assert.equal(mini.count, 20000, "current concept count must not be inflated to target");
 assert.equal(mini.excludedFromMainGamesTarget, true);
 console.log("PASS: 100 family categories; 1,000 discovery records (100 authored, 500 planned, 400 proposed); more than 25M main-game portfolio requirement, no numeric launch gate, and separate 20,000 mini-game target; current playable count remains evidence-based.");

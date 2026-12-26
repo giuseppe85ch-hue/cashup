@@ -13,9 +13,9 @@
     "hasUpperLimit": null,
     "launchReadyGames": null,
     "currentIndexedConceptCount": 20000,
-    "currentPlayablePrototypeCount": 16,
+    "currentPlayablePrototypeCount": 17,
     "currentReleaseVerifiedCount": 0,
-    "statusClarification": "Current repository snapshot: 20,000 indexed concepts, 16 arcade playable prototypes, zero release-verified main games. These are implementation inventory counts, not launch-ready products.",
+    "statusClarification": "Current repository snapshot: 20,000 indexed concepts, 17 playable main-game prototypes, zero release-verified main games. These are implementation inventory counts, not launch-ready products.",
     "growthCeilingStatus": "No fixed upper ceiling or exact final total recovered. User's wording is more than 25,000,000; do not convert this to exactly 25,000,000 or claim unlimited growth.",
     "minimumCompleteGamesMeaning": "More than 25,000,000 distinct complete main-catalogue games; fixed exact total and upper ceiling not specified.",
     "launchGate": "No numerical launch count from the user has been recovered. Every title included in the launch scope must be complete, playable, tested and approved; concepts and prototypes do not count."
@@ -34,9 +34,9 @@
     "status": "User requirement: 20,000 distinct mini-games in a separate section, excluded from the main game total; all titles included in launch scope must be complete.",
     "completionPolicy": "20,000 distinct mini-games in a separate section, excluded from the main catalogue count. The user requested the mini-game section separately; all titles included in launch scope must be complete and QA approved. Concepts, scaffolds, seeds, reskins and variations never count as completed mini-games.",
     "currentReleaseVerifiedCount": 0,
-    "statusClarification": "20,000 indexed concepts; four standalone playable prototypes; zero release-verified mini-games.",
+    "statusClarification": "20,000 indexed concepts; seven standalone playable prototypes; zero release-verified mini-games. Prototype count is separate from completed release count.",
     "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target.",
-    "currentPlayablePrototypeCount": 4
+    "currentPlayablePrototypeCount": 7
   },
   "taxonomy": {
     "currentFamilyCount": 345,

@@ -1,6 +1,6 @@
 # CASHUP GAMES — playable prototype register
 
-Status: 16 playable arcade prototypes are implemented and mounted in the feature branch (3 + 6 + 7). This register does not count catalog concepts as games and does not declare prototypes production-ready.
+Status: 17 playable arcade prototypes are implemented and mounted in the feature branch; mini-games are tracked separately. This register does not count catalog concepts as games and does not declare prototypes production-ready.
 
 | ID | Game | Implementation | Required QA before production |
 |---|---|---|---|
@@ -20,13 +20,15 @@ Status: 16 playable arcade prototypes are implemented and mounted in the feature
 | higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
 | number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |
 | merge-2048 | Fondi le tessere | 4×4 tile-merging puzzle with keyboard and touch controls | one merge per move, no-op handling, win/terminal state, score persistence, restart, keyboard focus |
+| circuit-sprint | Circuit Sprint | top-down rally race, three laps, three circuits, AI rival, acceleration/braking/steering/nitro | physics tuning, lap timing, AI fairness, off-track recovery, keyboard/touch, accessibility, device QA, save/resume, performance |
 
 ## Shared behavior
 
 - Scores and best scores are stored locally; signed-in progress is merged with the user's existing row by games/cloud-progress.js under the existing RLS model. Cross-device best-score merging is atomic through the cashup_save_game_progress database RPC. The play-count field retains the greatest client-reported cumulative count; it is not an authoritative cross-device sum. The RPC checks auth.uid(), validates the game allowlist and numeric bounds, runs as SECURITY INVOKER, and preserves the existing RLS rules. Failed online writes remain queued for retry on a later game event or auth refresh.
 - Scores are not anti-cheat verified and do not award cash, cashback, or redeemable points.
 - The six games in the first expansion use stable IDs: words, sequence, guess, rps, tic, colors.
-- The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.\n- The seventh game in the second expansion uses stable ID: merge-2048.
+- The six games in the second expansion use stable IDs: reflex, path-memory, secret-word, target-sum, higher-lower, number-race.
+- The seventh game in the second expansion uses stable ID: merge-2048.
 - The catalog remains 20,000 concepts, not 20,000 executable builds.
 - A game may be counted as launch-ready only after production UX, accessibility, localization, device testing, save/load, security review and regression QA.
 
@@ -40,8 +42,20 @@ For each prototype: open the games page on mobile and desktop; start, complete, 
 The mini-game section is separate from the main-game catalogue and never contributes to the main-game count.
 
 - Indexed mini-game concepts: 20,000 (concepts only).
-- Standalone playable implementations: 4 — Memory Grid, Reflex Arena, Number Sprint and Brick Orbit (see `games/mini-games/README.md`).
+- Standalone playable implementations: 7 — Memory Grid, Reflex Arena, Number Sprint, Brick Orbit, Word Forge, Parking Puzzle and Pocket Pétanque (see `games/mini-games/README.md`).
 - Release-verified mini-games: 0 in the current repository snapshot.
 - User-approved separate mini-game target: 20,000 distinct mini-games, excluded from the main-game total. Every mini-game included in launch scope must be complete, playable, tested and approved. No 6,500,000 target is approved; that number came from an assistant-generated summary and is retired.
 
-The four implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
+The seven implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
+
+
+Wave 01 implementations: `games/mini-games/word-forge.html`, `parking-puzzle.html` and `pocket-petanque.html`. Their static gameplay checks are wired into `npm run test:game-catalog`; browser runtime/device QA and release approval remain pending. The separate mini-game prototype inventory is 7, with 0 release-verified titles.
+
+
+## Main-game Wave 01 — Circuit Sprint
+
+- File: `games/main-games/circuit-sprint.html`.
+- Original arcade rally loop: three circuits, three-lap race against an AI rival, acceleration, braking, steering, nitro charges, off-road speed penalty, pause/resume and local best-time persistence.
+- Controls: keyboard arrows/WASD/space and touch buttons.
+- Test: `npm run test:circuit-sprint`, included in `npm run test:game-catalog`.
+- Status: playable main-game prototype; browser/device QA, physics tuning, accessibility and release approval pending. It is not counted as release-verified.

@@ -242,3 +242,22 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Verificati run e job-level outcome nel registro append-only `CASHUP_CHANGELOG_APPEND_ONLY.md` e nel `CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md` (evento `CASHUP-20261226-005`).
 - PR #41: 9/9 job SUCCESS; PR #42: 10/10 job SUCCESS, inclusa build/validazione iOS Simulator; PR #43: push e pull_request product-workspaces SUCCESS.
 - Tutte e tre le PR restano aperte/draft/non merged. I test non certificano accuratezza fisica del contapassi, giochi completi, provider o servizi SaaS production.
+
+
+## 26/12/2026 — mini-games Wave 01
+- Implementazioni autonome Word Forge, Parking Puzzle e Pocket Pétanque; registro prototipi e QA boundary in `games/mini-games/playable-register.json` e `docs/CASHUP_GAME_WAVE_01_2026-12-26.md`.
+- Inventario prototipi standalone: 7; release-verified: 0. Target mini-games 20.000, separato dal target main >25M.
+- Test statici aggiunti a `npm run test:game-catalog`; esito CI/runtime in attesa.
+
+
+## 26/12/2026 — allineamento test mini-games
+- Workflow cross-platform aggiornato per branch feat/** e PR verso integration; i test dei tre nuovi giochi compilano anche il JavaScript inline.
+- Validator e registro prototipi aggiornati a 7 implementazioni; 0 release-verified. Dettagli append-only nell'evento CASHUP-20261226-007.
+
+
+## 26/12/2026 — collegamenti hub mini-games
+- La PR #44 aggiunge all'hub `games/index.html` i link ai tre titoli Wave 01. Nessun deploy live.
+
+
+## 26/12/2026 — main-game Wave 01
+- Circuit Sprint, primo nuovo prototipo main-game, collegato all'hub. Dettagli in `docs/CASHUP_MAIN_GAME_WAVE_01_2026-12-26.md` e evento `CASHUP-20261226-009`.
