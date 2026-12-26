@@ -418,3 +418,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Vincoli: benchmark e analisi approvati; nessun acquisto, spesa, contratto, account o attivazione provider autorizzati. Nessun codice/asset/contenuto Arcadify da copiare senza diritti. Nessuna integrazione o deploy dichiarati completati.
 - La registrazione non altera target CASHUP: >25.000.000 giochi principali distinti e completi e 20.000 mini-giochi separati; titoli esterni non contano come IP originale CASHUP.
 - Documento e indice recovery aggiornati nel branch `integration/cashup-main-sync-2026-12-24`.
+
+
+## 2026-12-26 — CASHUP-20261226-002 — piano accelerato di completamento dell'ecosistema
+- Registrato il piano master `docs/CASHUP_ACCELERATED_EXECUTION_MASTER_PLAN_2026-12-26.md` con workstream separati: release engineering/PR, Supabase/backend/security, STEPS/antifrode, Games/Arcade, PAY/ledger/commerce, monetizzazione, prodotti/divisioni, internazionalizzazione, legal/IP/fiscalità e QA/operations.
+- Strategia: parallelizzare attività indipendenti; serializzare schema DB, auth/RLS, contratti condivisi, ledger e release. Nessun gate di sicurezza o qualità viene saltato per accelerare.
+- Stato CI rilevato sul commit `7f99c2029810244f5759b4cc508c17c14ec9be1f`: Web/PWA, Expo, product workspaces, Cloudflare Pages e test PostgreSQL principali SUCCESS; Android release e iOS project/bundle IN_PROGRESS. Esito finale non ancora disponibile.
+- PR #32 OPEN/DRAFT/NOT MERGED; 587 file cambiati, 334.123 additions, 1.605 deletions. Nessun merge o deploy eseguito.
+- Il piano distingue implementazione, test, build, store readiness e live release. Nessuna spesa, contratto, account o provider autorizzato.
