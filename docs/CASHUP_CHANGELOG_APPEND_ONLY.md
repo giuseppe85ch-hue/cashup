@@ -466,3 +466,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunta compilazione sintattica degli script inline HTML con vm.Script nei test statici dei tre giochi nuovi.
 - Corretto il workflow .github/workflows/cross-platform-check.yml: push su feat/** e fix/**, pull request verso il branch integration. La PR #44 aveva inizialmente ricevuto solo il check Cloudflare; la suite cross-platform è stata avviata dal commit successivo.
 - Nessun claim di test superato finché i job non terminano SUCCESS. Nessun merge o deploy eseguito.
+
+
+## 2026-12-26 — CASHUP-20261226-008 — pubblicazione dei link mini-games nel portale GAMES
+- Inseriti nel portale games/index.html i collegamenti diretti a Word Forge, Parking Puzzle e Pocket Pétanque nella sezione mini-games.
+- I tre titoli sono ora raggiungibili dall'hub web CASHUP GAMES sul branch della PR #44; questo non equivale a deploy o disponibilità sul sito live.
+- CI cross-platform del branch ancora in attesa/pendente al checkpoint; il precedente run ha individuato e corretto il caricamento mancante del visual system condiviso. Verificare il nuovo run prima di considerare superati i test.
