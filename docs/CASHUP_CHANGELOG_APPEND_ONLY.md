@@ -530,3 +530,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Repository:** modifiche sul branch `integration/cashup-main-sync-2026-12-24`; head al momento della registrazione `4b0f288a7a1b88a89dbe5805671147308f442f81`; PR #32 resta OPEN/DRAFT/non merged. Nessun merge, deploy o pubblicazione.
 - **Gate:** modificata la policy mini-games per sostituire il precedente gate di 20 con 4 giochi selezionati. I quattro restano prototipi fino a esecuzione dei test automatici, runtime, dispositivi reali, accessibilità e regressione. CI non ancora verificata al momento di questa registrazione.
 - **Limite:** non si dichiara completata la certificazione di lancio. La decisione congela ulteriore espansione giochi, non elimina la visione di lungo periodo del catalogo.
+
+
+## 2026-12-26 — CASHUP-20261226-014 — verifica contapassi
+- Audit dei sorgenti e bridge nativo completato; `TYPE_STEP_COUNTER` è la sola fonte del totale, detector e accelerometro restano diagnostici.
+- CI native app validation sul commit `4deeafdee648589f52601cee0caa11ca637adc33`: Expo check e test nativi SUCCESS; APK compilato, bundle verificato, installato e avviato su emulatore Android. Artifact ID `17916795046`, 29.438.798 byte.
+- I file step del commit buildato risultano identici a quelli dell'head corrente `12cdd589175373f6a7e174816bc84bb7ffe70619`.
+- Feedback utente sulla prova recente: molto positivo, ma senza conteggi misurati. Rimane il precedente dato POCO M7 20→38 (+90%), quindi accuratezza fisica non ancora certificata. Non applicati fattori correttivi arbitrari.
+- Punti/premi restano sospesi fino alla prova fisica ripetibile; nessun merge o deploy.
