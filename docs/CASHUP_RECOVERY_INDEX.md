@@ -257,3 +257,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 26/12/2026 — collegamenti hub mini-games
 - La PR #44 aggiunge all'hub `games/index.html` i link ai tre titoli Wave 01. Nessun deploy live.
+
+
+## 26/12/2026 — main-game Wave 01
+- Circuit Sprint, primo nuovo prototipo main-game, collegato all'hub. Dettagli in `docs/CASHUP_MAIN_GAME_WAVE_01_2026-12-26.md` e evento `CASHUP-20261226-009`.
