@@ -328,3 +328,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## 26/12/2026 — audit FK cancellazione account
 - `CASHUP_ACCOUNT_DELETION_FK_AUDIT_2026-12-26.md`: foreign key verso auth.users, azioni delete e conteggi aggregati; individua due FK NO ACTION e conferma zero righe collegate nello snapshot.
 - Evento append-only `CASHUP-20261226-022` nel changelog.
+
+
+## 26/12/2026 — audit webhook rewarded ads live/branch
+- `CASHUP_AD_REWARD_WEBHOOK_LIVE_DIFF_AUDIT_2026-12-26.md`: confronto del webhook HMAC live con la versione branch; evidenzia l'assenza del timestamp anti-replay nel live e il gate presente nel branch.
+- Evento append-only `CASHUP-20261226-023` nel changelog.
