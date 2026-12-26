@@ -17,13 +17,13 @@
 const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d');
 const W=720,H=480, paddle={x:310,y:445,w:100,h:12}, ball={x:360,y:425,r:8,vx:3,vy:-4};
 let bricks=[],score=0,lives=3,level=1,running=false,paused=false,raf=0,started=false;
-const key='cashup_brick_orbit_best_v1';let best=Number(localStorage.getItem(key)||0);$('best').textContent=best;
+const key='cashup_brick_orbit_best_v1';function readBest(){try{return Math.max(0,Number(localStorage.getItem(key))||0)}catch{return 0}}function saveBest(v){try{localStorage.setItem(key,String(v))}catch{}}let best=readBest();$('best').textContent=best;
 function makeBricks(){bricks=[];const rows=Math.min(4+level,8),cols=10,bw=58,bh=18,gap=10,left=35,top=45;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)bricks.push({x:left+c*(bw+gap),y:top+r*(bh+gap),w:bw,h:bh,hp:1+(r%3===0&&level>1?1:0),alive:true});}
 function stats(){$('score').textContent=score;$('lives').textContent=lives;$('level').textContent=level;$('best').textContent=best;}
 function status(s){$('status').textContent=s;}
 function resetBall(){ball.x=paddle.x+paddle.w/2;ball.y=paddle.y-15;ball.vx=(Math.random()<.5?-1:1)*(2.5+level*.25);ball.vy=-(3.5+level*.3);}
 function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#10251a';ctx.fillRect(0,0,W,H);for(const b of bricks){if(!b.alive)continue;ctx.fillStyle=b.hp>1?'#e7b84f':'#48d98a';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#d8ffe3';ctx.strokeRect(b.x,b.y,b.w,b.h)}ctx.fillStyle='#f1fff5';ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fillStyle='#ffdc78';ctx.fill();}
-function end(message){running=false;paused=false;cancelAnimationFrame(raf);$('pause').disabled=true;$('pause').textContent='Pausa';$('start').disabled=false;if(score>best){best=score;localStorage.setItem(key,String(best));stats()}status(message+' Punteggio: '+score+'.');draw();}
+function end(message){running=false;paused=false;cancelAnimationFrame(raf);$('pause').disabled=true;$('pause').textContent='Pausa';$('start').disabled=false;if(score>best){best=score;saveBest(best);stats()}status(message+' Punteggio: '+score+'.');draw();}
 function frame(){if(!running||paused)return;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<ball.r||ball.x>W-ball.r)ball.vx*=-1;if(ball.y<ball.r)ball.vy*=-1;
 if(ball.vy>0&&ball.y+ball.r>=paddle.y&&ball.y-ball.r<=paddle.y+paddle.h&&ball.x>=paddle.x&&ball.x<=paddle.x+paddle.w){const hit=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);ball.vx=hit*5;ball.vy=-Math.max(3.5,Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy));}
 for(const b of bricks){if(!b.alive)continue;if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){b.hp--;if(b.hp<=0){b.alive=false;score+=10}else score+=3;ball.vy*=-1;break;}}
