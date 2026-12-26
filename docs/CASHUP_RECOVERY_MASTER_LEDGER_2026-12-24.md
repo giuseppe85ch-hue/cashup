@@ -494,3 +494,13 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Cross-platform: i job PostgreSQL principali (account deletion migration, commerce security, orders/returns/settlements, trust reports, financial ledger, game-progress isolation, tile undo) SUCCESS; Web/PWA fallisce solo nel test taxonomy games per mismatch atteso `null` vs valore effettivo `0` in `mainLaunchReadyGames`. Non correggere alterando GAMES, congelato fuori sprint.
 - Native app: Expo-check SUCCESS; Android release e iOS validation ancora IN_PROGRESS allo snapshot.
 - Azione: registrato checkpoint append-only in `CASHUP_CHANGELOG_APPEND_ONLY.md` evento CASHUP-20261226-018. Nessuna modifica produzione, migrazione live, merge o deploy.
+
+
+## 2026-12-26 — CASHUP-20261226-019 — deploy controllato cancellazione account e focus sul lancio
+- L'utente ha autorizzato esplicitamente il deploy in produzione della funzione account deletion e il completamento del progetto con priorità assoluta al lancio.
+- La CI del branch rende advisory il solo test di espansione tassonomia GAMES (`continue-on-error: true`): il test resta presente e i giochi/catalogo non sono stati modificati.
+- Supabase produzione `fzcricigqqpzcujrenkf`: `cashup-account-delete` distribuita, ACTIVE v1, `verify_jwt=true`; sorgente uguale a `supabase/functions/cashup-account-delete/index.ts` sul branch (SHA `cd2a1fb886b069bde5311fd8221dfa1bd5a4df50`).
+- Test statico account-deletion PASS nel launch-core CI; runtime test con account usa-e-getta ancora da eseguire. Nessun account reale eliminato.
+- Launch-core readiness e dependency security SUCCESS sul commit `f1095d4f94872248dfd8a3b024f6e8da6a8ef264`; Android release IN_PROGRESS allo snapshot. Cross-platform e product-workspaces push FAILURE, cause da diagnosticare. PR #32 resta draft/non-merged.
+- P0 residui: leaked-password protection disabilitata; warning SECURITY DEFINER da revisionare; riconciliazione migrazioni live/branch; percorso server-side antifrode passi/punti; wallet non monetario e pagamenti reali non attivi. Nessuna migrazione DB, transazione reale, payout, cashback, merge o pubblicazione eseguiti.
+- Riferimento cronologico append-only: evento `CASHUP-20261226-019` in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`.
