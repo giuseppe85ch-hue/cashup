@@ -47,3 +47,8 @@ The two mini-games above have implemented standalone gameplay. Do not mark them 
 - Persistence: best score stored locally; no account or network dependency.
 - Verification: static checks are wired into `npm run test:game-catalog`; execution in Node or GitHub Actions remains to be confirmed.
 
+
+
+## Initial release scope — user decision 2026-12-26
+
+The initial CASHUP release is limited to these four existing standalone mini-games: **Memory Grid, Reflex Arena, Number Sprint and Brick Orbit**. No additional games, variants or catalogue expansion are in scope until the rest of the CASHUP ecosystem is completed. This supersedes the previous 20-mini-game launch gate without deleting the long-term 20,000-entry catalogue ambition. The four games remain prototypes until automated tests, browser runtime checks, real-device checks, accessibility review and regression QA are recorded as passed. The repository changes improve local-storage resilience and keyboard/input handling; they do not by themselves certify release readiness.
