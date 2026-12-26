@@ -278,3 +278,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 26/12/2026 — seconda espansione opportunità di ricavo
 - `CASHUP_REVENUE_OPPORTUNITY_EXPANSION_II_2026-12-26.md`: ulteriori 50 ipotesi in cinque famiglie (revenue operations, verticali/asset, amministrazione, commerce, AI/dati/contenuti). Backlog di discovery, da deduplicare e validare; non sono prodotti o ricavi dimostrati.
+
+
+## 26/12/2026 — deduplicazione portafoglio e prime offerte
+- `CASHUP_REVENUE_PORTFOLIO_DEDUP_AND_SELLABLE_OFFERS_2026-12-26.md`: crosswalk dei 100 spunti con 84 moduli/33 divisioni; 11 linee di offerta candidate e ordine di hardening/validazione. I prodotti LocalPost, ReputaAI e AutoCare restano prototipi locali secondo gli audit; nessuna vendita o ricavo dimostrato.
