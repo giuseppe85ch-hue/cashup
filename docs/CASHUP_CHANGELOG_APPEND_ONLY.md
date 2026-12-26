@@ -433,3 +433,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Il controllo ora verifica conteggi per etichetta, 20.000 record/ID univoci, 171 etichette raw, etichette mancanti dall'indice tassonomico e discrepanze tra conteggi indice e uso reale. Le etichette originali non vengono rinominate o riallocate automaticamente.
 - Correzione di qualità/controllo, non completamento dei giochi: i 20.000 record restano concept; zero giochi release-verified. I target restano oltre 25.000.000 giochi principali completi e 20.000 mini-giochi distinti separati.
 - Nessun deploy, merge, spesa o modifica live. La verifica automatica del nuovo controllo è demandata alla CI avviata dal commit.
+
+
+## 2026-12-26 — CASHUP-20261226-004 — copertura monetizzazione delle 33 divisioni economiche
+- Preservati integralmente i 26 segmenti commerciali preesistenti in `ecosystem/division-monetization-map.json`.
+- Aggiunto il livello canonico `economicDivisionCoverage` con 33/33 divisioni, derivato dalla matrice `ecosystem/cost-funding-matrix.json`; ogni voce conserva scope, stato, modelli di ricavo, percorso di finanziamento e gate di attivazione.
+- Esteso `scripts/validate-ecosystem-implementation.mjs` per controllare copertura completa, unicità degli ID e coerenza di tutti i campi con la matrice economica sorgente.
+- La mappatura è classificazione e governance, non prova di prodotto operativo, ricavo, partner, campagna o provider attivo. Nessuna spesa, merge, deploy o attivazione esterna.
