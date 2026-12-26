@@ -483,3 +483,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Nuove ipotesi candidate:** Local Growth Desk, Review-to-Revenue, Fleet & Workshop Desk, Seller Copilot, Partner Campaign Desk, Licensing Hub, Document Operations, Training & Simulation Studio, Local Deals Network, API Metering & Reseller.
 - **Controlli:** unit economics basati su misure/preventivi; ricavi distinti da commissioni promesse e incassi; nessuna spesa, contatto, contratto, provider, transazione live, merge main o deploy autorizzati.
 - **Stato:** piano registrato; nessuna vendita/entrata/validazione di mercato dichiarata.
+
+
+## 2026-12-26 — CASHUP-20261226-008 — espansione approvata delle opportunità di ricavo
+- **Origine:** approvazione dell'utente a integrare ulteriori idee CASHUP orientate a ricavi reali.
+- **Deliverable:** `docs/CASHUP_EXPANDED_REVENUE_OPPORTUNITIES_2026-12-26.md`.
+- **Contenuto:** 40 nuove ipotesi in sei famiglie: automazione PMI; verticali professionali; documenti/compliance; commerce e reti; tecnologia/AI; media, formazione e loyalty. Sommate alle 10 opportunità del piano Revenue Engine, il backlog esplicito documentato contiene 50 proposte candidate.
+- **Metodo:** validare buyer, problema, domanda, prezzo, cost-to-serve, margine, acquisizione, dipendenze e rischi prima dello sviluppo prioritario.
+- **Stato:** integrazione strategica approvata; nessun cliente, vendita, contratto, incasso o ricavo verificato. Nessuna spesa, contatto, provider, transazione live, merge main o deploy autorizzato.
