@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08110c">
+<title>CASHUP · Seller Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#08110c;--panel:#111f16;--line:#294333;--green:#42e890;--muted:#a4b8aa;--gold:#e7c56a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4fff7;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--green)}
+header{padding:16px max(16px,calc((100vw - 1050px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+main{max-width:1050px;margin:auto;padding:22px 16px 70px}.hero{padding:22px;border:1px solid #286b43;border-radius:18px;background:linear-gradient(130deg,#16482d,#0d2115)}
+h1{font-size:clamp(27px,5vw,40px);margin:8px 0}.muted{color:var(--muted)}.notice{padding:13px;border-left:3px solid var(--gold);background:#1a1b12;color:#d9d3b6;margin:16px 0}
+.panel,.item,.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.stats,.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.stat strong{display:block;color:var(--green);font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.field{display:grid;gap:5px;margin:12px 0}label{color:#c4d6c9;font-size:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #42634b;background:#0b150e;color:white;border-radius:10px;font:inherit}textarea{min-height:80px}
+button{border:1px solid #42634b;background:#17271c;color:#e6f5e9;border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}button.primary{background:var(--green);color:#062012;border-color:var(--green)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.check input{width:auto;margin-top:5px}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#203b29;color:#baf6ce;font-size:11px}
+.hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}footer{margin-top:35px;color:var(--muted);font-size:12px}
+</style><link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-2">
+</head>
+<body>
+<header><b style="color:var(--green);letter-spacing:2px">CASHUP</b><a href="/ecosystem/">← Ecosistema</a></header>
+<main>
+<section class="hero"><span class="tag">SELLER · ONBOARDING DESK</span><h1>Area venditori CASHUP</h1>
+<p class="muted">Prepara il profilo del venditore, i dati commerciali e la documentazione da sottoporre a verifica. Le informazioni restano in questo browser e non vengono inviate né pubblicate.</p>
+<div class="stats"><div class="stat"><strong id="profileState">Non creato</strong>profilo locale</div><div class="stat"><strong id="checkCount">0/6</strong>controlli preparati</div><div class="stat"><strong id="docsCount">0</strong>riferimenti documentali</div></div></section>
+<div class="notice"><b>Verifica non attiva:</b> compilare questa scheda non verifica identità, impresa, titolarità effettiva, coordinate di pagamento o idoneità ai payout. Non caricare documenti d'identità, IBAN, password o dati sensibili. La verifica reale richiede un processo server-side sicuro, basi giuridiche, conservazione definita e approvazione CASHUP.</div>
+<nav class="actions"><button data-tab="profile" class="primary" aria-selected="true">Profilo</button><button data-tab="checks" aria-selected="false">Checklist</button><button data-tab="archive" aria-selected="false">Archivio locale</button></nav>
+<section id="profile" class="panel">
+<h2>Profilo commerciale</h2>
+<div class="grid">
+<div class="field"><label for="sellerName">Nome negozio / attività *</label><input id="sellerName" maxlength="120" autocomplete="organization" required></div>
+<div class="field"><label for="sellerKind">Tipo venditore</label><select id="sellerKind"><option value="company">Impresa</option><option value="professional">Professionista</option><option value="individual">Privato</option><option value="partner">Partner</option></select></div>
+<div class="field"><label for="country">Paese di attività</label><input id="country" maxlength="80" value="Italia" autocomplete="country-name"></div>
+<div class="field"><label for="vatRef">Riferimento fiscale (facoltativo, non verificato)</label><input id="vatRef" maxlength="40" placeholder="Non inserire documenti o credenziali"></div>
+<div class="field"><label for="email">Email commerciale</label><input id="email" type="email" maxlength="254" autocomplete="email"></div>
+<div class="field"><label for="website">Sito web</label><input id="website" type="url" maxlength="300" placeholder="https://"></div>
+</div>
+<div class="field"><label for="description">Descrizione attività e prodotti</label><textarea id="description" maxlength="2000"></textarea></div>
+<div class="field"><label for="contactPreference">Preferenza di contatto</label><select id="contactPreference"><option value="email">Email</option><option value="platform">Messaggistica CASHUP (quando disponibile)</option><option value="none">Nessun contatto per ora</option></select></div>
+<div class="actions"><button class="primary" id="save">Salva profilo locale</button><button id="clear">Pulisci</button><button id="export">Esporta scheda JSON</button><button id="import">Ripristina backup JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p id="message" class="muted" aria-live="polite"></p>
+</section>
+<section id="checks" class="panel hidden"><h2>Checklist di preparazione</h2><p class="muted">Spunta solo ciò che hai già predisposto. Le spunte non costituiscono verifica o approvazione.</p>
+<div id="checklist">
+<label class="check"><input type="checkbox" value="legal_identity"> Informazioni legali del venditore raccolte in modo sicuro</label>
+<label class="check"><input type="checkbox" value="business_status"> Stato dell'attività e registrazioni da verificare</label>
+<label class="check"><input type="checkbox" value="beneficial_owner"> Titolare effettivo e soggetti autorizzati da verificare</label>
+<label class="check"><input type="checkbox" value="catalogue_rights"> Diritti sui prodotti, marchi, immagini e descrizioni controllati</label>
+<label class="check"><input type="checkbox" value="policies"> Prezzi, consegna, resi, garanzie e assistenza predisposti</label>
+<label class="check"><input type="checkbox" value="payout_review"> Idoneità ai pagamenti da sottoporre a provider e verifica CASHUP</label>
+</div>
+<div class="field"><label for="docRefs">Riferimenti interni ai documenti (mai caricare i documenti qui)</label><textarea id="docRefs" maxlength="1000" placeholder="Es. pratica KYC nel sistema sicuro autorizzato: riferimento interno ABC-001"></textarea></div>
+<button class="primary" id="saveChecks">Salva checklist locale</button><p id="checkMessage" class="muted" aria-live="polite"></p>
+</section>
+<section id="archive" class="panel hidden"><div class="row"><h2>Stato della scheda</h2><span class="tag">Solo locale</span></div><div id="summary" class="item muted">Nessun profilo salvato.</div><p class="muted">Nessun profilo viene trasmesso a CASHUP o a terzi. L'archivio può essere esportato o cancellato da questo dispositivo.</p><button id="delete" class="primary">Elimina dati locali</button></section>
+<footer>CASHUP · IL MOVIMENTO PREMIA · Seller Desk preparatorio, non un servizio KYC o un portale venditori operativo.</footer>
+</main>
+<script>
+const KEY="cashup_seller_desk_v1";const $=s=>document.querySelector(s);let state={profile:null,checks:[],docRefs:""};
+function read(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object")state={...state,...x}}catch{}}
+function write(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function render(){const p=state.profile;$("#profileState").textContent=p?"Bozza salvata":"Non creato";$("#checkCount").textContent=state.checks.length+"/6";$("#docsCount").textContent=state.docRefs.trim()?state.docRefs.split(/\n+/).filter(Boolean).length:0;$("#summary").textContent=p?(p.sellerName+" · "+p.sellerKind+" · "+p.country+" · Stato: bozza locale, verifica non eseguita."):"Nessun profilo salvato.";document.querySelectorAll('#checklist input').forEach(x=>x.checked=state.checks.includes(x.value));$("#docRefs").value=state.docRefs}
+function collect(){return {sellerName:$("#sellerName").value.trim(),sellerKind:$("#sellerKind").value,country:$("#country").value.trim(),vatRef:$("#vatRef").value.trim(),email:$("#email").value.trim(),website:$("#website").value.trim(),description:$("#description").value.trim(),contactPreference:$("#contactPreference").value}}
+function exportData(){const blob=new Blob([JSON.stringify({product:"CASHUP Seller Desk",schemaVersion:1,exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="cashup-seller-desk.json";a.click();URL.revokeObjectURL(url)}
+$("#save").addEventListener("click",()=>{const p=collect();if(!p.sellerName){$("#message").textContent="Inserisci il nome dell'attività.";return}if(p.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)){$("#message").textContent="Controlla l'indirizzo email.";return}if(p.website){try{const u=new URL(p.website);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{$("#message").textContent="Inserisci un sito web valido (https://).";return}}state.profile=p;write();$("#message").textContent="Profilo salvato solo in questo browser. Non verificato e non pubblicato."});
+$("#saveChecks").addEventListener("click",()=>{state.checks=[...document.querySelectorAll("#checklist input:checked")].map(x=>x.value);state.docRefs=$("#docRefs").value.trim();write();$("#checkMessage").textContent="Checklist salvata localmente. Nessuna verifica è stata eseguita."});
+$("#clear").addEventListener("click",()=>{if(!confirm("Pulire i campi del modulo?"))return;document.querySelectorAll("#profile input,#profile textarea").forEach(x=>x.value="");$("#country").value="Italia";$("#sellerKind").value="company";$("#contactPreference").value="email";$("#message").textContent="Campi puliti; la scheda salvata non è stata modificata."});
+$("#export").addEventListener("click",exportData);
+$("#import").addEventListener("click",()=>$("#importFile").click());
+$("#importFile").addEventListener("change",async e=>{const file=e.target.files?.[0];e.target.value="";if(!file)return;if(file.size>512*1024){$("#message").textContent="Backup troppo grande: limite 512 KB.";return}try{const parsed=JSON.parse(await file.text()),incoming=parsed?.state,allowed=["legal_identity","business_status","beneficial_owner","catalogue_rights","policies","payout_review"];if(parsed?.product!=="CASHUP Seller Desk"||parsed?.schemaVersion!==1||!incoming||typeof incoming!=="object"||Array.isArray(incoming)||!(incoming.profile===null||(incoming.profile&&typeof incoming.profile==="object"&&!Array.isArray(incoming.profile)))||!Array.isArray(incoming.checks)||incoming.checks.some(x=>!allowed.includes(x))||typeof incoming.docRefs!=="string")throw new Error("Formato backup non riconosciuto o dati non validi.");const next={profile:incoming.profile,checks:[...new Set(incoming.checks)],docRefs:incoming.docRefs};if(!confirm("Ripristinare la scheda venditore da questo backup? I dati locali attuali saranno sostituiti."))return;const previous=state;state=next;try{localStorage.setItem(KEY,JSON.stringify(state));render();$("#message").textContent="Backup venditore ripristinato in questo browser. Profilo ancora non verificato."}catch(err){state=previous;render();throw new Error("Spazio locale insufficiente: dati precedenti ripristinati.")}}catch(err){$("#message").textContent="Importazione non riuscita: "+(err.message||"file non valido")}});$("#delete").addEventListener("click",()=>{if(!confirm("Eliminare il profilo e la checklist salvati su questo browser?"))return;localStorage.removeItem(KEY);state={profile:null,checks:[],docRefs:""};render()});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>{x.setAttribute("aria-selected",String(x===b));x.classList.toggle("primary",x===b)});["profile","checks","archive"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="archive")render()}));
+read();render();
+</script>  <script src="../globalization.js" defer></script>
+</body></html>

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "product": "CASHUP",
+  "status": "template-not-live",
+  "lastReviewedAt": null,
+  "definitions": {
+    "lifecycleStates": [
+      "discovery",
+      "concept",
+      "prototype",
+      "validation",
+      "pilot",
+      "live",
+      "maintenance",
+      "sunset"
+    ],
+    "userMetrics": [
+      "reach",
+      "store_listing_visitors",
+      "installs",
+      "registered_accounts",
+      "activated_users",
+      "DAU",
+      "WAU",
+      "MAU",
+      "retained_D1",
+      "retained_D7",
+      "retained_D30",
+      "retained_D90",
+      "multi_service_users",
+      "paying_users"
+    ],
+    "evidenceClasses": [
+      "verified",
+      "estimated",
+      "assumption",
+      "qualitative"
+    ]
+  },
+  "rules": {
+    "noGuaranteedAudience": true,
+    "downloadsAreNotActiveUsers": true,
+    "conceptsAreNotPlayableGames": true,
+    "requireEvidenceForLiveStatus": true,
+    "noSpendWithoutFounderApproval": true,
+    "noPersonalOrSensitiveDataInThisRegister": true
+  },
+  "products": [],
+  "experiments": [],
+  "monthlyReviews": [],
+  "notes": "Empty operational template. Do not enter personal/sensitive data. This file does not create analytics, telemetry, user research, campaigns, product status, or spending authority."
+}

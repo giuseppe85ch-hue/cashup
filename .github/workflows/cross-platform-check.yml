@@ -1,7 +1,13 @@
 name: CASHUP cross-platform checks
+
+concurrency:
+  group: cashup-cross-platform-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
   pull_request:
     branches: [main]
     paths:
@@ -9,16 +15,35 @@ on:
       - "app.json"
       - "index.js"
       - "package.json"
+      - "package-lock.json"
       - "index.html"
+      - "assets/**"
+      - "docs/CASHUP-VISUAL-SYSTEM-2026-12-24.md"
       - "manifest.webmanifest"
       - "sw.js"
       - "engagement.js"
       - "globalization.js"
       - "games/**"
+      - "ecosystem/**"
+      - "agents/**"
       - "scripts/**"
+      - "supabase/**"
       - ".github/workflows/cross-platform-check.yml"
 
 jobs:
+  arcade-undo-regression:
+    name: CASHUP tile game undo regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check tile game JavaScript syntax
+        run: node --check games/merge-2048.js
+      - name: Test tile game engine and undo behavior
+        run: node scripts/test-merge-2048.cjs
+
   web-check:
     name: Web and PWA validation
     runs-on: ubuntu-latest
@@ -26,15 +51,240 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+      - name: Validate CASHUP UI, screens and brand assets
+        run: npm run test:ui-brand-consistency
+      - name: Validate exact trusted origin for native WebView bridge
+        run: npm run test:native-bridge-origin
+      # The current game targets are sourced from games/catalog-policy.json and tested against its dependent indexes.
       - name: Validate game catalog
         run: node scripts/validate-games.mjs
+      - name: Validate approved Machines & Mobility divisions and concept catalogue
+        run: npm run test:machines-mobility
+      - name: Validate universal cross-game competition modes and fairness policy
+        run: npm run test:competition-network
+      - name: Validate CASHUP Electronics & Technology concept catalogue
+        run: npm run test:electronics-technology
+      - name: Validate cross-sector electric motors and powertrain catalogue
+        run: npm run test:electric-motors
+      - name: Validate universal customization, calibration and test policy
+        run: npm run test:universal-customization
+      - name: Validate flexible free, paid, advertising and affiliate monetization policy
+        run: npm run test:flexible-monetization
+      - name: Test ten-million game variant catalogue (not full-game count)
+        run: npm run test:game-catalog
+      - name: Validate new playable arcade prototypes
+        run: npm run test:arcade-expansion
+      - name: Validate CASHUP tile-merging game and scoring rules
+        run: npm run test:merge-2048
+      - name: Validate Arcade favorites and recent games
+        run: npm run test:arcade-favorites
+      - name: Validate expanded full-game taxonomy and separate mini-game cap
+        run: node scripts/validate-game-catalog-policy.cjs
+      # CASHUP GAMES is frozen outside the launch sprint. Keep this regression visible, but do not let deferred game taxonomy work block the core release.
+      - name: Advisory (deferred GAMES): validate discovery taxonomy and mini-game cap
+        continue-on-error: true
+        run: npm run test:game-taxonomy-expansion
+      - name: Validate product excellence register and governance safeguards
+        run: npm run test:product-excellence-register
+      - name: Test internal game package factory
+        run: npm run test:game-factory
+      - name: Validate 200 new ecosystem opportunity ideas
+        run: npm run test:opportunity-backlog
+      - name: Validate 160 international revenue opportunities
+        run: npm run test:international-opportunities
+      - name: Validate 250 new ecosystem opportunities across 25 domains
+        run: npm run test:new-opportunity-wave
+      - name: Validate 400 global sector opportunities across 40 domains
+        run: npm run test:global-sector-expansion
+      - name: Validate 5,000 profit-focused global opportunities across 100 sectors
+        run: npm run test:profit-focused-opportunities
+      - name: Validate 200 frontier ecosystem opportunities
+        run: npm run test:frontier-expansion
+      - name: Validate 300 international advertising and affiliate concepts
+        run: npm run test:international-ad-affiliate-expansion
+      - name: Validate 500 additional global advertising and affiliate opportunities
+        run: npm run test:ad-affiliate-500
+      - name: Validate 500 detailed advertising and affiliate operating opportunities
+        run: npm run test:ad-affiliate-detailed
+      - name: Validate prioritized advertising and affiliate commercial portfolio
+        run: npm run test:ad-affiliate-portfolio
+      - name: Validate Campaign Measurement Studio local prototype
+        run: npm run test:campaign-measurement-studio
+      - name: Validate Affiliate Operations Hub local prototype
+        run: npm run test:affiliate-operations-hub
+      - name: Validate Sponsored Placement Manager local prototype
+        run: npm run test:sponsored-placement-manager
+      - name: Validate Merchant Feed Optimizer local prototype
+        run: npm run test:merchant-feed-optimizer
+      - name: Validate Publisher Revenue Dashboard local prototype
+        run: npm run test:publisher-revenue-dashboard
+      - name: Validate Partner Sales Pipeline local prototype
+        run: npm run test:partner-sales-pipeline
+      - name: Validate Creator Rights & Revenue Studio local prototype
+        run: npm run test:creator-rights-revenue
+      - name: Validate Business Operations Center local read-only dashboard
+        run: npm run test:business-operations-center
+      - name: Validate Business Operations shared data contract
+        run: npm run test:business-operations-contract
+      - name: Validate Business Operations cloud import security contract
+        run: npm run test:business-operations-cloud-import
+      - name: Validate international vertical opportunity atlas
+        run: npm run test:international-vertical-atlas
+      - name: Validate 120 new global monetization opportunities
+        run: npm run test:new-monetization-opportunities
+      - name: Validate direct advertising sales playbook and ratecard
+        run: npm run test:direct-advertising-ratecard
+      - name: Validate local advertising revenue estimator
+        run: npm run test:advertising-revenue-estimator
+      - name: Validate ranked affiliate prospect register
+        run: npm run test:affiliate-prospect-priorities
+      - name: Validate direct brand sponsorship prospect register
+        run: npm run test:direct-brand-sponsorship-prospects
+      - name: Validate direct sponsorship sales pipeline
+        run: npm run test:direct-sponsorship-sales-pipeline
+      - name: Validate interactive local sponsorship pipeline
+        run: npm run test:direct-sponsorship-sales-pipeline-ui
+      - name: Validate evidence-gated sponsor media kit builder
+        run: npm run test:media-kit-builder
+      - name: Validate commercial agreements, commissions and refunds desk
+        run: npm run test:commercial-controls-desk
+      - name: Validate fiscal administration and cashflow control desk
+        run: npm run test:fiscal-admin-control-desk
+      - name: Validate operations, vendors, IP and asset control desk
+        run: npm run test:operations-asset-control-desk
+      - name: Validate security and continuity governance desk
+        run: npm run test:security-continuity-desk
+      - name: Validate international compliance readiness register
+        run: npm run test:international-compliance-readiness
+      - name: Validate anti-fraud and reward protection controls
+        run: npm run test:anti-fraud-reward-protection
+      - name: Validate complete ecosystem module registry
+        run: node scripts/validate-ecosystem-registry.mjs
+      - name: Test ecosystem catalog consistency
+        run: npm run test:ecosystem
+      - name: Test ecosystem hub routing and specialist desks
+        run: npm run test:ecosystem-hub
+      - name: Test private cross-module ecosystem search
+        run: npm run test:ecosystem-search
+      - name: Test shared cross-module content service
+        run: npm run test:content-service
+      - name: Test shared content contract and activation gates
+        run: npm run test:shared-content-contract
+      - name: Test content governance and moderator authorization boundaries
+        run: npm run test:content-governance
+      - name: Test cross-module archive backup and restore
+        run: npm run test:content-archive
+      - name: Test CASHUP Commerce and Business Desk
+        run: npm run test:commerce-desk
+      - name: Test CASHUP Seller Desk
+        run: npm run test:seller-desk
+      - name: Test CASHUP Merchant Studio
+        run: npm run test:merchant-studio
+      - name: Test CASHUP Commerce Control Center
+        run: npm run test:commerce-control-center
+      - name: Test CASHUP Deals Desk
+        run: npm run test:deals-desk
+      - name: Test shared Market, Seller, Luxury, Deals and Auctions contract
+        run: npm run test:shared-commerce-contract
+      - name: Test shared commerce database foundation and security
+        run: npm run test:shared-commerce-core
+      - name: Test role-gated commerce review Edge Function
+        run: npm run test:commerce-review-edge
+      - name: Test commerce orders, returns, fulfilment and settlements
+        run: npm run test:commerce-orders
+      - name: Test persistent cart and configurable checkout tax/shipping quotes
+        run: npm run test:commerce-cart-quotes
+      - name: Test secure automatic expiry of unpaid stock reservations
+        run: npm run test:commerce-reservation-expiry
+      - name: Test provider-neutral payment adapter and release gates
+        run: npm run test:payment-provider-contract
+      - name: Test CASHUP globalization and currency display
+        run: npm run test:globalization
+      - name: Test account notification preference sync
+        run: npm run test:notification-preferences
+      - name: Test CASHUP Everyday Studio
+        run: npm run test:everyday-studio
+      - name: Test CASHUP Creator and Office Studio
+        run: npm run test:creator-office-studio
+      - name: Test CASHUP Operations Control Center
+        run: npm run test:operations-control
+      - name: Test CASHUP Partner and Revenue Desk
+        run: npm run test:partner-revenue
+      - name: Test CASHUP Support and Trust Desk
+        run: npm run test:support-trust
+      - name: Test authenticated trust report intake
+        run: npm run test:trust-reports
+      - name: Test DSA notice and appeals workflow desk
+        run: npm run test:notice-appeals-desk
+      - name: Test CASHUP Travel and Local Desk
+        run: npm run test:travel-local
+      - name: Test CASHUP Motor and Mobility Desk
+        run: npm run test:motor-mobility
+      - name: Test CASHUP Jobs and Opportunities Desk
+        run: npm run test:jobs-opportunities
+      - name: Test CASHUP Social and Community Desk
+        run: npm run test:social-community
+      - name: Test CASHUP Sports and Performance Desk
+        run: npm run test:sports-performance
+      - name: Test CASHUP Fishing and Outdoor Desk
+        run: npm run test:fishing-outdoor
+      - name: Test CASHUP Kids and Family Desk
+        run: npm run test:kids-family
+      - name: Test CASHUP Live and Events Desk
+        run: npm run test:live-events
+      - name: Test CASHUP Luxury Desk
+        run: npm run test:luxury
+      - name: Test CASHUP AI and Agents Studio
+        run: npm run test:ai-agents
+      - name: Test division-level free paid advertising affiliate and partner mapping
+        run: npm run test:division-monetization-map
+      - name: Test local CASHUP monetization control center
+        run: npm run test:monetization-control-center
+      - name: Test consolidated revenue and settlement reconciliation
+        run: npm run test:revenue-reconciliation
+      - name: Test pricing and unit economics calculations
+        run: npm run test:pricing-unit-economics
+      - name: Validate financial and commerce reconciliation contract and release gates
+        run: npm run test:financial-commerce-reconciliation
+      - name: Validate founder-approved capital protection and self-funding policy
+        run: npm run test:capital-protection-policy
+      - name: Validate full ecosystem cost and funding matrix without reducing scope
+        run: npm run test:cost-funding-matrix
+      - name: Validate every ecosystem module maps to economic cost and revenue controls
+        run: npm run test:module-economic-traceability
+      - name: Validate current services and public billing reference register
+        run: npm run test:service-cost-register
+      - name: Test central CASHUP ecosystem readiness dashboard
+        run: npm run test:ecosystem-readiness
+      - name: Test CASHUP financial core contract
+        run: npm run test:financial-core-contract
+      - name: Test CASHUP financial core schema foundation
+        run: npm run test:financial-core-schema
+      - name: Test signed ad reward webhook security
+        run: npm run test:ad-webhook
+      - name: Test authenticated account deletion security contract
+        run: npm run test:account-deletion
+      - name: Test local game progress isolation between accounts
+        run: npm run test:cloud-progress-isolation
+      - name: Test native step-counter diagnostics and anti-double-counting
+        run: npm run test:native-steps
+      - name: Validate ecosystem implementation contracts and workspaces
+        run: node scripts/validate-ecosystem-implementation.mjs
+      - name: Validate CASHUP BRAIN agent governance
+        run: node scripts/validate-agent-governance.mjs
+      - name: Parse inline scripts in ecosystem pages
+        run: node scripts/validate-inline-html-scripts.mjs
       - name: Check web JavaScript syntax
         run: |
           node --check sw.js
           node --check engagement.js
           node --check globalization.js
           node --check games/arcade.js
+          node --check games/extra-arcade.js
+          node --check games/arcade-expansion.js
+          node --check scripts/new-game-package.mjs
+          node --check games/catalog-browser.js
           node --input-type=module --check < games/cloud-progress.js
       - name: Verify deployed CASHUP website and manifest
         run: |
@@ -49,15 +299,234 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Check Expo dependencies
         run: npx expo install --check
       - name: Generate iOS native project
-        run: npx expo prebuild --platform ios --non-interactive
+        run: CI=1 npx expo prebuild --platform ios --non-interactive
       - name: Bundle JavaScript for iOS
         run: |
           mkdir -p /tmp/cashup-ios-assets
           npx expo export:embed --platform ios --dev false --entry-file index.js --bundle-output /tmp/cashup-ios.bundle --assets-dest /tmp/cashup-ios-assets
           test -s /tmp/cashup-ios.bundle
+      - name: Compile native iOS app for Simulator (unsigned)
+        run: |
+          set -euo pipefail
+          WORKSPACE="$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)"
+          test -n "$WORKSPACE"
+          xcodebuild -list -json -workspace "$WORKSPACE" > /tmp/cashup-ios-project.json
+          SCHEME="$(node -e "const p=require('/tmp/cashup-ios-project.json').workspace; const a=p.schemes||[]; console.log(a[0]||'')")"
+          test -n "$SCHEME"
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/cashup-ios-derived CODE_SIGNING_ALLOWED=NO build
+      - name: Package iOS Simulator app
+        run: |
+          APP="$(find /tmp/cashup-ios-derived/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$APP"
+          mkdir -p artifacts
+          ditto -c -k --sequesterRsrc --keepParent "$APP" artifacts/CASHUP-iOS-Simulator.app.zip
+      - name: Save iOS Simulator app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cashup-ios-simulator-app
+          path: artifacts/CASHUP-iOS-Simulator.app.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  account-deletion-migration-test:
+    name: PostgreSQL account deletion migration regression
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply migration and verify preserved history
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql --host localhost --username postgres --dbname postgres --set ON_ERROR_STOP=1 --file supabase/tests/auth_account_deletion_history_test.sql
+      - name: Verify unified module records RLS and lifecycle
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_module_records_test
+          psql --host localhost --username postgres --dbname cashup_module_records_test --set ON_ERROR_STOP=1 --file supabase/tests/unified_module_records_rls_test.sql
+      - name: Verify content version history and moderator-only publication
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_content_governance_test
+          psql --host localhost --username postgres --dbname cashup_content_governance_test --set ON_ERROR_STOP=1 --file supabase/tests/content_governance_test.sql
+      - name: Verify owner-scoped Business Operations cloud import
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_business_operations_import_test
+          psql --host localhost --username postgres --dbname cashup_business_operations_import_test --set ON_ERROR_STOP=1 --file supabase/tests/business_operations_cloud_import_test.sql
+      - name: Verify explicit local-to-cloud content import
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_local_content_import_test
+          psql --host localhost --username postgres --dbname cashup_local_content_import_test --set ON_ERROR_STOP=1 --file supabase/tests/local_content_import_test.sql
+      - name: Verify reward RPC grants and security boundaries
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_reward_rpc_test
+          psql --host localhost --username postgres --dbname cashup_reward_rpc_test --set ON_ERROR_STOP=1 --file supabase/tests/reward_rpc_security_test.sql
+
+  shared-commerce-postgres-test:
+    name: PostgreSQL shared commerce security tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply shared commerce migration and verify RLS, funding and auctions
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_shared_commerce_test
+          psql --host localhost --username postgres --dbname cashup_shared_commerce_test --set ON_ERROR_STOP=1 --file supabase/tests/shared_commerce_core_postgres_test.sql
+
+  commerce-orders-postgres-test:
+    name: PostgreSQL commerce orders returns and settlements tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply financial, commerce and order migrations and verify workflows
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_commerce_orders_test
+          psql --host localhost --username postgres --dbname cashup_commerce_orders_test --set ON_ERROR_STOP=1 --file supabase/tests/commerce_orders_returns_settlements_test.sql
+
+  game-progress-postgres-test:
+    name: PostgreSQL game progress owner isolation and RPC tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Verify game progress RPC ownership, RLS and atomic merge
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_game_progress_test
+          psql --host localhost --username postgres --dbname cashup_game_progress_test --set ON_ERROR_STOP=1 --file supabase/tests/game_progress_rpc_postgres_test.sql
+
+  financial-core-postgres-test:
+    name: PostgreSQL financial ledger integration tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply financial migration and verify ledger invariants
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_financial_test
+          psql --host localhost --username postgres --dbname cashup_financial_test --set ON_ERROR_STOP=1 --file supabase/tests/financial_core_postgres_test.sql
+
+  trust-reports-postgres-test:
+    name: PostgreSQL trust report security tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply trust report migration and verify access controls
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb --host localhost --username postgres cashup_trust_reports_test
+          psql --host localhost --username postgres --dbname cashup_trust_reports_test --set ON_ERROR_STOP=1 --file supabase/tests/trust_reports_security_test.sql

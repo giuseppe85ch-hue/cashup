@@ -1,0 +1,2578 @@
+{
+  "tables": [
+    {
+      "table": "brain_agent_specs",
+      "schema": "private",
+      "columns": [
+        {
+          "name": "agent_key",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "department",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "mission",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "boundaries",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "acceptance_test",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "input_contract",
+          "type": "jsonb",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "output_contract",
+          "type": "jsonb",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "allowed_tools",
+          "type": "jsonb",
+          "comment": null,
+          "default": "'[]'::jsonb",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "max_spend_eur",
+          "type": "numeric(12,2)",
+          "comment": null,
+          "default": "0",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "lifecycle_state",
+          "type": "text",
+          "comment": null,
+          "default": "'designed'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "model_provider",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "model_id",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "comment": null,
+          "default": "1",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_agent_specs_pkey ON private.brain_agent_specs USING btree (agent_key)"
+      ],
+      "policies": [
+        {
+          "name": "brain_agent_specs_deny_all",
+          "roles": [
+            "anon",
+            "authenticated",
+            "service_role"
+          ],
+          "using": "false",
+          "command": "ALL",
+          "with_check": "false"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_agent_specs_acceptance_test_check",
+          "type": "c",
+          "definition": "CHECK (char_length(acceptance_test) >= 30 AND char_length(acceptance_test) <= 2000)"
+        },
+        {
+          "name": "brain_agent_specs_agent_key_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (agent_key) REFERENCES brain_agents(agent_key) ON DELETE CASCADE"
+        },
+        {
+          "name": "brain_agent_specs_allowed_tools_check",
+          "type": "c",
+          "definition": "CHECK (jsonb_typeof(allowed_tools) = 'array'::text)"
+        },
+        {
+          "name": "brain_agent_specs_boundaries_check",
+          "type": "c",
+          "definition": "CHECK (char_length(boundaries) >= 30 AND char_length(boundaries) <= 2000)"
+        },
+        {
+          "name": "brain_agent_specs_lifecycle_state_check",
+          "type": "c",
+          "definition": "CHECK (lifecycle_state = ANY (ARRAY['designed'::text, 'validated'::text, 'staged'::text, 'operational'::text, 'retired'::text]))"
+        },
+        {
+          "name": "brain_agent_specs_max_spend_eur_check",
+          "type": "c",
+          "definition": "CHECK (max_spend_eur = 0::numeric)"
+        },
+        {
+          "name": "brain_agent_specs_mission_check",
+          "type": "c",
+          "definition": "CHECK (char_length(mission) >= 30 AND char_length(mission) <= 2000)"
+        },
+        {
+          "name": "brain_agent_specs_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (agent_key)"
+        },
+        {
+          "name": "brain_agent_specs_version_check",
+          "type": "c",
+          "definition": "CHECK (version > 0)"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "affiliate_clicks",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "merchant_code",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "click_ref",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX affiliate_clicks_click_ref_key ON public.affiliate_clicks USING btree (click_ref)",
+        "CREATE UNIQUE INDEX affiliate_clicks_pkey ON public.affiliate_clicks USING btree (id)",
+        "CREATE INDEX idx_affiliate_clicks_user_id ON public.affiliate_clicks USING btree (user_id)"
+      ],
+      "policies": [
+        {
+          "name": "clicks_read_own",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "affiliate_clicks_click_ref_key",
+          "type": "u",
+          "definition": "UNIQUE (click_ref)"
+        },
+        {
+          "name": "affiliate_clicks_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "affiliate_clicks_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "brain_agents",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "agent_key",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "comment": null,
+          "default": "''::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "comment": null,
+          "default": "'planned'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "permission_level",
+          "type": "text",
+          "comment": null,
+          "default": "'read_only'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_agents_agent_key_key ON public.brain_agents USING btree (agent_key)",
+        "CREATE UNIQUE INDEX brain_agents_pkey ON public.brain_agents USING btree (id)"
+      ],
+      "policies": [
+        {
+          "name": "brain_agents_founder_all",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "( SELECT private.brain_is_founder() AS brain_is_founder)",
+          "command": "ALL",
+          "with_check": "( SELECT private.brain_is_founder() AS brain_is_founder)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_agents_agent_key_key",
+          "type": "u",
+          "definition": "UNIQUE (agent_key)"
+        },
+        {
+          "name": "brain_agents_permission_level_check",
+          "type": "c",
+          "definition": "CHECK (permission_level = ANY (ARRAY['read_only'::text, 'limited'::text, 'approval_required'::text]))"
+        },
+        {
+          "name": "brain_agents_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "brain_agents_status_check",
+          "type": "c",
+          "definition": "CHECK (status = ANY (ARRAY['planned'::text, 'disabled'::text, 'testing'::text, 'active'::text, 'paused'::text]))"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "brain_approvals",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "action_type",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "risk_level",
+          "type": "text",
+          "comment": null,
+          "default": "'high'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "comment": null,
+          "default": "'pending'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "requested_by",
+          "type": "uuid",
+          "comment": null,
+          "default": "auth.uid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "decided_by",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "decision_note",
+          "type": "text",
+          "comment": null,
+          "default": "''::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "decided_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_approvals_pkey ON public.brain_approvals USING btree (id)",
+        "CREATE INDEX idx_brain_approvals_decided_by ON public.brain_approvals USING btree (decided_by)",
+        "CREATE INDEX idx_brain_approvals_requested_by ON public.brain_approvals USING btree (requested_by)"
+      ],
+      "policies": [
+        {
+          "name": "brain_approvals_founder_read",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "( SELECT private.brain_is_founder() AS brain_is_founder)",
+          "command": "SELECT",
+          "with_check": null
+        },
+        {
+          "name": "brain_approvals_founder_update",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "( SELECT private.brain_is_founder() AS brain_is_founder)",
+          "command": "UPDATE",
+          "with_check": "( SELECT private.brain_is_founder() AS brain_is_founder)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_approvals_decided_by_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (decided_by) REFERENCES auth.users(id)"
+        },
+        {
+          "name": "brain_approvals_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "brain_approvals_requested_by_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id)"
+        },
+        {
+          "name": "brain_approvals_risk_level_check",
+          "type": "c",
+          "definition": "CHECK (risk_level = ANY (ARRAY['medium'::text, 'high'::text, 'critical'::text]))"
+        },
+        {
+          "name": "brain_approvals_status_check",
+          "type": "c",
+          "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'executed'::text, 'expired'::text]))"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "brain_audit_log",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "comment": null,
+          "default": null,
+          "identity": "a",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "actor_type",
+          "type": "text",
+          "comment": null,
+          "default": "'founder'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "object_type",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "object_id",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "outcome",
+          "type": "text",
+          "comment": null,
+          "default": "'recorded'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "details",
+          "type": "jsonb",
+          "comment": null,
+          "default": "'{}'::jsonb",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_audit_log_pkey ON public.brain_audit_log USING btree (id)",
+        "CREATE INDEX idx_brain_audit_log_actor_user_id ON public.brain_audit_log USING btree (actor_user_id)"
+      ],
+      "policies": [
+        {
+          "name": "brain_audit_log_founder_read",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "( SELECT private.brain_is_founder() AS brain_is_founder)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_audit_log_actor_type_check",
+          "type": "c",
+          "definition": "CHECK (actor_type = ANY (ARRAY['founder'::text, 'agent'::text, 'system'::text]))"
+        },
+        {
+          "name": "brain_audit_log_actor_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (actor_user_id) REFERENCES auth.users(id)"
+        },
+        {
+          "name": "brain_audit_log_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "brain_founders",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "comment": null,
+          "default": "true",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_founders_pkey ON public.brain_founders USING btree (user_id)"
+      ],
+      "policies": [
+        {
+          "name": "brain_founders_read_self",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "((user_id = ( SELECT auth.uid() AS uid)) AND (active = true))",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_founders_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (user_id)"
+        },
+        {
+          "name": "brain_founders_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "brain_memory",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "comment": null,
+          "default": "'founder'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "comment": null,
+          "default": "auth.uid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_memory_pkey ON public.brain_memory USING btree (id)",
+        "CREATE INDEX idx_brain_memory_created_by ON public.brain_memory USING btree (created_by)"
+      ],
+      "policies": [
+        {
+          "name": "brain_memory_founder_all",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "( SELECT private.brain_is_founder() AS brain_is_founder)",
+          "command": "ALL",
+          "with_check": "( SELECT private.brain_is_founder() AS brain_is_founder)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_memory_created_by_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)"
+        },
+        {
+          "name": "brain_memory_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "brain_settings",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "setting_key",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "setting_value",
+          "type": "jsonb",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "comment": null,
+          "default": "''::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_settings_pkey ON public.brain_settings USING btree (setting_key)",
+        "CREATE INDEX idx_brain_settings_updated_by ON public.brain_settings USING btree (updated_by)"
+      ],
+      "policies": [
+        {
+          "name": "brain_settings_founder_all",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "( SELECT private.brain_is_founder() AS brain_is_founder)",
+          "command": "ALL",
+          "with_check": "( SELECT private.brain_is_founder() AS brain_is_founder)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_settings_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (setting_key)"
+        },
+        {
+          "name": "brain_settings_updated_by_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "brain_tasks",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "comment": null,
+          "default": "''::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "comment": null,
+          "default": "'pending'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "priority",
+          "type": "text",
+          "comment": null,
+          "default": "'normal'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "sector",
+          "type": "text",
+          "comment": null,
+          "default": "'core'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "due_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "comment": null,
+          "default": "auth.uid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX brain_tasks_pkey ON public.brain_tasks USING btree (id)",
+        "CREATE INDEX idx_brain_tasks_created_by ON public.brain_tasks USING btree (created_by)"
+      ],
+      "policies": [
+        {
+          "name": "brain_tasks_founder_insert",
+          "roles": [
+            "authenticated"
+          ],
+          "using": null,
+          "command": "INSERT",
+          "with_check": "(( SELECT private.brain_is_founder() AS brain_is_founder) AND (created_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (sector = 'core'::text))"
+        },
+        {
+          "name": "brain_tasks_founder_read",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "( SELECT private.brain_is_founder() AS brain_is_founder)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "brain_tasks_created_by_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)"
+        },
+        {
+          "name": "brain_tasks_description_length_check",
+          "type": "c",
+          "definition": "CHECK (char_length(description) <= 1000)"
+        },
+        {
+          "name": "brain_tasks_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "brain_tasks_priority_check",
+          "type": "c",
+          "definition": "CHECK (priority = ANY (ARRAY['low'::text, 'normal'::text, 'high'::text, 'urgent'::text]))"
+        },
+        {
+          "name": "brain_tasks_status_check",
+          "type": "c",
+          "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'in_progress'::text, 'blocked'::text, 'done'::text, 'cancelled'::text]))"
+        },
+        {
+          "name": "brain_tasks_title_length_check",
+          "type": "c",
+          "definition": "CHECK (char_length(btrim(title)) >= 1 AND char_length(btrim(title)) <= 120)"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "cashup_ad_reward_events",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "provider_event_id",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "placement",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "reward_points",
+          "type": "integer",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "comment": null,
+          "default": "'pending'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "verified_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "claimed_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX cashup_ad_reward_events_pkey ON public.cashup_ad_reward_events USING btree (id)",
+        "CREATE UNIQUE INDEX cashup_ad_reward_events_provider_provider_event_id_key ON public.cashup_ad_reward_events USING btree (provider, provider_event_id)",
+        "CREATE INDEX idx_cashup_ad_reward_events_user_id ON public.cashup_ad_reward_events USING btree (user_id)"
+      ],
+      "policies": [
+        {
+          "name": "Users read own ad reward events",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "cashup_ad_reward_events_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "cashup_ad_reward_events_provider_provider_event_id_key",
+          "type": "u",
+          "definition": "UNIQUE (provider, provider_event_id)"
+        },
+        {
+          "name": "cashup_ad_reward_events_reward_points_check",
+          "type": "c",
+          "definition": "CHECK (reward_points >= 1 AND reward_points <= 100)"
+        },
+        {
+          "name": "cashup_ad_reward_events_status_check",
+          "type": "c",
+          "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text]))"
+        },
+        {
+          "name": "cashup_ad_reward_events_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "cashup_daily_steps",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "step_date",
+          "type": "date",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "steps",
+          "type": "integer",
+          "comment": null,
+          "default": "0",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX cashup_daily_steps_pkey ON public.cashup_daily_steps USING btree (user_id, step_date)"
+      ],
+      "policies": [
+        {
+          "name": "Users can insert own daily steps",
+          "roles": [
+            "authenticated"
+          ],
+          "using": null,
+          "command": "INSERT",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        },
+        {
+          "name": "Users can read own daily steps",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        },
+        {
+          "name": "Users can update own daily steps",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "UPDATE",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "cashup_daily_steps_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (user_id, step_date)"
+        },
+        {
+          "name": "cashup_daily_steps_steps_check",
+          "type": "c",
+          "definition": "CHECK (steps >= 0 AND steps <= 200000)"
+        },
+        {
+          "name": "cashup_daily_steps_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "cashup_engagement_daily",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "activity_date",
+          "type": "date",
+          "comment": null,
+          "default": "((now() AT TIME ZONE 'utc'::text))::date",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "visits_count",
+          "type": "integer",
+          "comment": null,
+          "default": "0",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "last_visit_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX cashup_engagement_daily_pkey ON public.cashup_engagement_daily USING btree (user_id, activity_date)"
+      ],
+      "policies": [
+        {
+          "name": "Users read own engagement",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "cashup_engagement_daily_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (user_id, activity_date)"
+        },
+        {
+          "name": "cashup_engagement_daily_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "cashup_engagement_daily_visits_count_check",
+          "type": "c",
+          "definition": "CHECK (visits_count >= 0 AND visits_count <= 3)"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "cashup_mission_verifications",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "activity_date",
+          "type": "date",
+          "comment": null,
+          "default": "((now() AT TIME ZONE 'utc'::text))::date",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "mission_key",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "points",
+          "type": "integer",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "comment": null,
+          "default": "'pending'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "evidence",
+          "type": "jsonb",
+          "comment": null,
+          "default": "'{}'::jsonb",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "verified_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "claimed_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX cashup_mission_verifications_pkey ON public.cashup_mission_verifications USING btree (id)",
+        "CREATE UNIQUE INDEX cashup_mission_verifications_user_id_activity_date_mission__key ON public.cashup_mission_verifications USING btree (user_id, activity_date, mission_key)"
+      ],
+      "policies": [
+        {
+          "name": "Users read own mission verifications",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "cashup_mission_verifications_evidence_check",
+          "type": "c",
+          "definition": "CHECK (jsonb_typeof(evidence) = 'object'::text AND octet_length(evidence::text) <= 8192)"
+        },
+        {
+          "name": "cashup_mission_verifications_mission_key_check",
+          "type": "c",
+          "definition": "CHECK (mission_key ~ '^[a-z0-9_-]{2,80}$'::text)"
+        },
+        {
+          "name": "cashup_mission_verifications_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "cashup_mission_verifications_points_check",
+          "type": "c",
+          "definition": "CHECK (points >= 1 AND points <= 100)"
+        },
+        {
+          "name": "cashup_mission_verifications_source_check",
+          "type": "c",
+          "definition": "CHECK (source = ANY (ARRAY['steps'::text, 'game'::text, 'affiliate'::text, 'sponsor'::text, 'system'::text]))"
+        },
+        {
+          "name": "cashup_mission_verifications_status_check",
+          "type": "c",
+          "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text]))"
+        },
+        {
+          "name": "cashup_mission_verifications_user_id_activity_date_mission__key",
+          "type": "u",
+          "definition": "UNIQUE (user_id, activity_date, mission_key)"
+        },
+        {
+          "name": "cashup_mission_verifications_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "cashup_notification_preferences",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "comment": null,
+          "default": "false",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "daily_count",
+          "type": "smallint",
+          "comment": null,
+          "default": "2",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "local_times",
+          "type": "text[]",
+          "comment": null,
+          "default": "ARRAY['12:00'::text, '18:00'::text]",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "timezone",
+          "type": "text",
+          "comment": null,
+          "default": "'UTC'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX cashup_notification_preferences_pkey ON public.cashup_notification_preferences USING btree (user_id)"
+      ],
+      "policies": [
+        {
+          "name": "Users insert own notification preferences",
+          "roles": [
+            "authenticated"
+          ],
+          "using": null,
+          "command": "INSERT",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        },
+        {
+          "name": "Users read own notification preferences",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        },
+        {
+          "name": "Users update own notification preferences",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "UPDATE",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "name": "cashup_notification_preferences_daily_count_check",
+          "type": "c",
+          "definition": "CHECK (daily_count >= 0 AND daily_count <= 3)"
+        },
+        {
+          "name": "cashup_notification_preferences_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (user_id)"
+        },
+        {
+          "name": "cashup_notification_preferences_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "cashup_notification_times_valid",
+          "type": "c",
+          "definition": "CHECK (cardinality(local_times) <= 3 AND local_times <@ ARRAY['00:00'::text, '00:15'::text, '00:30'::text, '00:45'::text, '01:00'::text, '01:15'::text, '01:30'::text, '01:45'::text, '02:00'::text, '02:15'::text, '02:30'::text, '02:45'::text, '03:00'::text, '03:15'::text, '03:30'::text, '03:45'::text, '04:00'::text, '04:15'::text, '04:30'::text, '04:45'::text, '05:00'::text, '05:15'::text, '05:30'::text, '05:45'::text, '06:00'::text, '06:15'::text, '06:30'::text, '06:45'::text, '07:00'::text, '07:15'::text, '07:30'::text, '07:45'::text, '08:00'::text, '08:15'::text, '08:30'::text, '08:45'::text, '09:00'::text, '09:15'::text, '09:30'::text, '09:45'::text, '10:00'::text, '10:15'::text, '10:30'::text, '10:45'::text, '11:00'::text, '11:15'::text, '11:30'::text, '11:45'::text, '12:00'::text, '12:15'::text, '12:30'::text, '12:45'::text, '13:00'::text, '13:15'::text, '13:30'::text, '13:45'::text, '14:00'::text, '14:15'::text, '14:30'::text, '14:45'::text, '15:00'::text, '15:15'::text, '15:30'::text, '15:45'::text, '16:00'::text, '16:15'::text, '16:30'::text, '16:45'::text, '17:00'::text, '17:15'::text, '17:30'::text, '17:45'::text, '18:00'::text, '18:15'::text, '18:30'::text, '18:45'::text, '19:00'::text, '19:15'::text, '19:30'::text, '19:45'::text, '20:00'::text, '20:15'::text, '20:30'::text, '20:45'::text, '21:00'::text, '21:15'::text, '21:30'::text, '21:45'::text, '22:00'::text, '22:15'::text, '22:30'::text, '22:45'::text, '23:00'::text, '23:15'::text, '23:30'::text, '23:45'::text])"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "commissions",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "click_ref",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "amount",
+          "type": "numeric(12,2)",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "currency",
+          "type": "character(3)",
+          "comment": null,
+          "default": "'EUR'::bpchar",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "comment": null,
+          "default": "'pending'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX commissions_pkey ON public.commissions USING btree (id)",
+        "CREATE INDEX idx_commissions_click_ref ON public.commissions USING btree (click_ref)",
+        "CREATE INDEX idx_commissions_user_id ON public.commissions USING btree (user_id)"
+      ],
+      "policies": [
+        {
+          "name": "commissions_read_own",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "commissions_amount_check",
+          "type": "c",
+          "definition": "CHECK (amount >= 0::numeric)"
+        },
+        {
+          "name": "commissions_click_ref_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (click_ref) REFERENCES affiliate_clicks(click_ref)"
+        },
+        {
+          "name": "commissions_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "commissions_status_check",
+          "type": "c",
+          "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'paid'::text]))"
+        },
+        {
+          "name": "commissions_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "daily_steps",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "activity_date",
+          "type": "date",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "steps",
+          "type": "integer",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "comment": null,
+          "default": "'pending'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX daily_steps_pkey ON public.daily_steps USING btree (id)",
+        "CREATE UNIQUE INDEX daily_steps_user_id_activity_date_source_key ON public.daily_steps USING btree (user_id, activity_date, source)",
+        "CREATE INDEX idx_steps_user_date ON public.daily_steps USING btree (user_id, activity_date)"
+      ],
+      "policies": [
+        {
+          "name": "steps_read_own",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "daily_steps_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "daily_steps_source_check",
+          "type": "c",
+          "definition": "CHECK (source = ANY (ARRAY['healthkit'::text, 'health_connect'::text, 'demo'::text]))"
+        },
+        {
+          "name": "daily_steps_status_check",
+          "type": "c",
+          "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text]))"
+        },
+        {
+          "name": "daily_steps_steps_check",
+          "type": "c",
+          "definition": "CHECK (steps >= 0)"
+        },
+        {
+          "name": "daily_steps_user_id_activity_date_source_key",
+          "type": "u",
+          "definition": "UNIQUE (user_id, activity_date, source)"
+        },
+        {
+          "name": "daily_steps_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "player_content_progress",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "content_type",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "progress_percent",
+          "type": "numeric(5,2)",
+          "comment": null,
+          "default": "0",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "position_data",
+          "type": "jsonb",
+          "comment": null,
+          "default": "'{}'::jsonb",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "completed",
+          "type": "boolean",
+          "comment": null,
+          "default": "false",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX player_content_progress_pkey ON public.player_content_progress USING btree (user_id, content_id, content_type)",
+        "CREATE INDEX player_content_progress_user_updated_idx ON public.player_content_progress USING btree (user_id, updated_at DESC)"
+      ],
+      "policies": [
+        {
+          "name": "Players delete own content progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "DELETE",
+          "with_check": null
+        },
+        {
+          "name": "Players insert own content progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": null,
+          "command": "INSERT",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        },
+        {
+          "name": "Players read own content progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        },
+        {
+          "name": "Players update own content progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "UPDATE",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "player_content_progress_content_id_check",
+          "type": "c",
+          "definition": "CHECK (char_length(content_id) >= 1 AND char_length(content_id) <= 160)"
+        },
+        {
+          "name": "player_content_progress_content_type_check",
+          "type": "c",
+          "definition": "CHECK (content_type = ANY (ARRAY['book'::text, 'audiobook'::text, 'video'::text, 'course'::text, 'recipe'::text, 'music'::text]))"
+        },
+        {
+          "name": "player_content_progress_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (user_id, content_id, content_type)"
+        },
+        {
+          "name": "player_content_progress_position_data_check",
+          "type": "c",
+          "definition": "CHECK (jsonb_typeof(position_data) = 'object'::text AND octet_length(position_data::text) <= 16384)"
+        },
+        {
+          "name": "player_content_progress_progress_percent_check",
+          "type": "c",
+          "definition": "CHECK (progress_percent >= 0::numeric AND progress_percent <= 100::numeric)"
+        },
+        {
+          "name": "player_content_progress_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "player_game_progress",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "game_id",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "save_slot",
+          "type": "smallint",
+          "comment": null,
+          "default": "1",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "progress",
+          "type": "jsonb",
+          "comment": null,
+          "default": "'{}'::jsonb",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "level",
+          "type": "integer",
+          "comment": null,
+          "default": "0",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "score",
+          "type": "bigint",
+          "comment": null,
+          "default": "0",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "play_time_seconds",
+          "type": "bigint",
+          "comment": null,
+          "default": "0",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX player_game_progress_pkey ON public.player_game_progress USING btree (user_id, game_id, save_slot)",
+        "CREATE INDEX player_game_progress_user_updated_idx ON public.player_game_progress USING btree (user_id, updated_at DESC)"
+      ],
+      "policies": [
+        {
+          "name": "Players delete own game progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "DELETE",
+          "with_check": null
+        },
+        {
+          "name": "Players insert own game progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": null,
+          "command": "INSERT",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        },
+        {
+          "name": "Players read own game progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        },
+        {
+          "name": "Players update own game progress",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "UPDATE",
+          "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "player_game_progress_game_id_check",
+          "type": "c",
+          "definition": "CHECK (game_id ~ '^[a-z0-9][a-z0-9._-]{1,79}$'::text)"
+        },
+        {
+          "name": "player_game_progress_level_check",
+          "type": "c",
+          "definition": "CHECK (level >= 0)"
+        },
+        {
+          "name": "player_game_progress_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (user_id, game_id, save_slot)"
+        },
+        {
+          "name": "player_game_progress_play_time_seconds_check",
+          "type": "c",
+          "definition": "CHECK (play_time_seconds >= 0)"
+        },
+        {
+          "name": "player_game_progress_progress_check",
+          "type": "c",
+          "definition": "CHECK (jsonb_typeof(progress) = 'object'::text AND octet_length(progress::text) <= 65536)"
+        },
+        {
+          "name": "player_game_progress_save_slot_check",
+          "type": "c",
+          "definition": "CHECK (save_slot >= 1 AND save_slot <= 10)"
+        },
+        {
+          "name": "player_game_progress_score_check",
+          "type": "c",
+          "definition": "CHECK (score >= 0)"
+        },
+        {
+          "name": "player_game_progress_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "points_ledger",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": "gen_random_uuid()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "points",
+          "type": "integer",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "reference_id",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_ledger_user ON public.points_ledger USING btree (user_id)",
+        "CREATE UNIQUE INDEX points_ledger_pkey ON public.points_ledger USING btree (id)"
+      ],
+      "policies": [
+        {
+          "name": "ledger_read_own",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = user_id)",
+          "command": "SELECT",
+          "with_check": null
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "points_ledger_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "points_ledger_points_check",
+          "type": "c",
+          "definition": "CHECK (points <> 0)"
+        },
+        {
+          "name": "points_ledger_reason_check",
+          "type": "c",
+          "definition": "CHECK (reason = ANY (ARRAY['steps_reward'::text, 'mission_reward'::text, 'ad_reward'::text, 'admin_adjustment'::text, 'reward_redemption'::text, 'reversal'::text]))"
+        },
+        {
+          "name": "points_ledger_user_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ],
+      "rls_enabled": true
+    },
+    {
+      "table": "profiles",
+      "schema": "public",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "comment": null,
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "comment": null,
+          "default": "now()",
+          "identity": "",
+          "not_null": true,
+          "generated": ""
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+      ],
+      "policies": [
+        {
+          "name": "profile_insert_own",
+          "roles": [
+            "authenticated"
+          ],
+          "using": null,
+          "command": "INSERT",
+          "with_check": "(( SELECT auth.uid() AS uid) = id)"
+        },
+        {
+          "name": "profile_read_own",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = id)",
+          "command": "SELECT",
+          "with_check": null
+        },
+        {
+          "name": "profile_update_own",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "(( SELECT auth.uid() AS uid) = id)",
+          "command": "UPDATE",
+          "with_check": "(( SELECT auth.uid() AS uid) = id)"
+        }
+      ],
+      "force_rls": true,
+      "constraints": [
+        {
+          "name": "profiles_display_name_valid_check",
+          "type": "c",
+          "definition": "CHECK (display_name IS NULL OR btrim(display_name) <> ''::text AND char_length(display_name) <= 80)"
+        },
+        {
+          "name": "profiles_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "profiles_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)"
+        }
+      ],
+      "rls_enabled": true
+    }
+  ],
+  "triggers": [
+    {
+      "name": "brain_agents_set_updated_at",
+      "table": "brain_agents",
+      "schema": "public",
+      "definition": "CREATE TRIGGER brain_agents_set_updated_at BEFORE UPDATE ON brain_agents FOR EACH ROW EXECUTE FUNCTION private.brain_set_updated_at()"
+    },
+    {
+      "name": "brain_approvals_audit_status_change",
+      "table": "brain_approvals",
+      "schema": "public",
+      "definition": "CREATE TRIGGER brain_approvals_audit_status_change BEFORE UPDATE OF status ON brain_approvals FOR EACH ROW EXECUTE FUNCTION private.brain_audit_approval_status_change()"
+    },
+    {
+      "name": "brain_settings_set_updated_at",
+      "table": "brain_settings",
+      "schema": "public",
+      "definition": "CREATE TRIGGER brain_settings_set_updated_at BEFORE UPDATE ON brain_settings FOR EACH ROW EXECUTE FUNCTION private.brain_set_updated_at()"
+    },
+    {
+      "name": "brain_tasks_audit_insert",
+      "table": "brain_tasks",
+      "schema": "public",
+      "definition": "CREATE TRIGGER brain_tasks_audit_insert AFTER INSERT ON brain_tasks FOR EACH ROW EXECUTE FUNCTION private.brain_audit_task_insert()"
+    },
+    {
+      "name": "brain_tasks_set_updated_at",
+      "table": "brain_tasks",
+      "schema": "public",
+      "definition": "CREATE TRIGGER brain_tasks_set_updated_at BEFORE UPDATE ON brain_tasks FOR EACH ROW EXECUTE FUNCTION private.brain_set_updated_at()"
+    }
+  ],
+  "functions": [
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "brain_audit_approval_status_change",
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "schema": "private",
+      "definition": "CREATE OR REPLACE FUNCTION private.brain_audit_approval_status_change()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_actor uuid;\nbegin\n if new.status is distinct from old.status then\n  v_actor := (select auth.uid());\n  if v_actor is null or not (select private.brain_is_founder()) then\n   raise exception using errcode='42501',message='Decisione riservata al fondatore con MFA.';\n  end if;\n  if old.status <> 'pending' or new.status not in ('approved','rejected') then\n   raise exception using errcode='22023',message='Transizione approvazione non consentita: serve un flusso dedicato.';\n  end if;\n  new.decided_by := v_actor;\n  new.decided_at := pg_catalog.now();\n  insert into public.brain_audit_log(actor_user_id,actor_type,action,object_type,object_id,outcome,details)\n  values(v_actor,'founder','approval_'||new.status,'brain_approval',new.id::text,'recorded',pg_catalog.jsonb_build_object('decision',new.status));\n end if;\n return new;\nend;\n$function$\n",
+      "identity_args": "",
+      "security_definer": true
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "brain_audit_task_insert",
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "schema": "private",
+      "definition": "CREATE OR REPLACE FUNCTION private.brain_audit_task_insert()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_actor uuid;\nbegin\n v_actor := (select auth.uid());\n if v_actor is null or not (select private.brain_is_founder()) then\n  raise exception using errcode='42501',message='Operazione riservata al fondatore con MFA.';\n end if;\n insert into public.brain_audit_log(actor_user_id,actor_type,action,object_type,object_id,outcome,details)\n values(v_actor,'founder','task_created','brain_task',new.id::text,'recorded',pg_catalog.jsonb_build_object('title',new.title));\n return new;\nend;\n$function$\n",
+      "identity_args": "",
+      "security_definer": true
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "brain_is_founder",
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "schema": "private",
+      "definition": "CREATE OR REPLACE FUNCTION private.brain_is_founder()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select exists (\n    select 1\n    from public.brain_founders f\n    where f.user_id = (select auth.uid())\n      and f.active = true\n      and (select auth.jwt() ->> 'aal') = 'aal2'\n  );\n$function$\n",
+      "identity_args": "",
+      "security_definer": true
+    },
+    {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "name": "brain_set_updated_at",
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "schema": "private",
+      "definition": "CREATE OR REPLACE FUNCTION private.brain_set_updated_at()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nbegin\n  new.updated_at := pg_catalog.now();\n  return new;\nend;\n$function$\n",
+      "identity_args": "",
+      "security_definer": false
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "brain_create_task",
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.brain_create_task(p_title text, p_description text DEFAULT ''::text, p_priority text DEFAULT 'normal'::text)\n RETURNS uuid\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare v_id uuid; v_title text; v_description text;\nbegin\n if (select auth.uid()) is null or not (select private.brain_is_founder()) then\n  raise exception using errcode='42501',message='Creazione attività riservata al fondatore con MFA.';\n end if;\n v_title:=pg_catalog.btrim(coalesce(p_title,''));\n v_description:=coalesce(p_description,'');\n if v_title='' or pg_catalog.char_length(v_title)>120 then\n  raise exception using errcode='22023',message='Titolo non valido: usa da 1 a 120 caratteri.';\n end if;\n if pg_catalog.char_length(v_description)>1000 then\n  raise exception using errcode='22023',message='Descrizione troppo lunga: massimo 1000 caratteri.';\n end if;\n if p_priority is null or p_priority not in ('low','normal','high','urgent') then\n  raise exception using errcode='22023',message='Priorità non valida.';\n end if;\n insert into public.brain_tasks(title,description,priority) values(v_title,v_description,p_priority) returning id into v_id;\n return v_id;\nend;\n$function$\n",
+      "identity_args": "p_title text, p_description text, p_priority text",
+      "security_definer": false
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "brain_decide_approval",
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.brain_decide_approval(p_approval_id uuid, p_decision text)\n RETURNS uuid\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare\n  v_id uuid;\nbegin\n  if p_approval_id is null or p_decision is null\n     or p_decision not in ('approved', 'rejected') then\n    raise exception using errcode = '22023', message = 'Richiesta o decisione non valida.';\n  end if;\n\n  update public.brain_approvals\n     set status = p_decision\n   where id = p_approval_id\n     and status = 'pending'\n  returning id into v_id;\n\n  return v_id;\nend;\n$function$\n",
+      "identity_args": "p_approval_id uuid, p_decision text",
+      "security_definer": false
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "cashup_claim_verified_ad_reward",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, auth, pg_temp"
+      ],
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.cashup_claim_verified_ad_reward(p_event_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'auth', 'pg_temp'\nAS $function$\ndeclare v_user uuid := auth.uid(); v_row public.cashup_ad_reward_events%rowtype;\nbegin\n  if v_user is null then raise exception 'Authentication required'; end if;\n  select * into v_row from public.cashup_ad_reward_events\n    where id=p_event_id and user_id=v_user and status='verified' and claimed_at is null\n    for update;\n  if not found then raise exception 'Ad view not verified or reward already claimed'; end if;\n  insert into public.points_ledger(user_id,points,reason,reference_id)\n    values(v_user,v_row.reward_points,'ad_reward',v_row.id::text);\n  update public.cashup_ad_reward_events set claimed_at=now() where id=v_row.id;\n  return jsonb_build_object('success',true,'points_awarded',v_row.reward_points);\nend;\n$function$\n",
+      "identity_args": "p_event_id uuid",
+      "security_definer": true
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "cashup_claim_verified_mission",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, auth, pg_temp"
+      ],
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.cashup_claim_verified_mission(p_mission_key text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'auth', 'pg_temp'\nAS $function$\ndeclare v_user uuid := auth.uid(); v_row public.cashup_mission_verifications%rowtype;\nbegin\n  if v_user is null then raise exception 'Authentication required'; end if;\n  select * into v_row from public.cashup_mission_verifications\n    where user_id=v_user and activity_date=(now() at time zone 'utc')::date\n      and mission_key=p_mission_key and status='verified' and claimed_at is null\n    for update;\n  if not found then raise exception 'Mission not verified or already claimed'; end if;\n  insert into public.points_ledger(user_id,points,reason,reference_id)\n    values(v_user,v_row.points,'mission_reward',v_row.id::text);\n  update public.cashup_mission_verifications set claimed_at=now() where id=v_row.id;\n  return jsonb_build_object('success',true,'points_awarded',v_row.points);\nend;\n$function$\n",
+      "identity_args": "p_mission_key text",
+      "security_definer": true
+    },
+    {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "name": "cashup_record_app_visit",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, auth, pg_temp"
+      ],
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.cashup_record_app_visit()\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'auth', 'pg_temp'\nAS $function$\ndeclare\n  v_user uuid := auth.uid();\n  v_date date := (now() at time zone 'utc')::date;\n  v_row public.cashup_engagement_daily%rowtype;\n  v_new boolean := false;\nbegin\n  if v_user is null then raise exception 'Authentication required'; end if;\n  insert into public.cashup_engagement_daily(user_id,activity_date,visits_count,last_visit_at)\n  values(v_user,v_date,1,now())\n  on conflict (user_id,activity_date) do nothing;\n  if found then\n    v_new := true;\n  else\n    select * into v_row from public.cashup_engagement_daily\n      where user_id=v_user and activity_date=v_date for update;\n    if v_row.last_visit_at is null or now()-v_row.last_visit_at >= interval '30 minutes' then\n      update public.cashup_engagement_daily\n      set visits_count=least(3,visits_count+1),last_visit_at=now(),updated_at=now()\n      where user_id=v_user and activity_date=v_date returning * into v_row;\n      v_new := true;\n    end if;\n  end if;\n  select * into v_row from public.cashup_engagement_daily\n    where user_id=v_user and activity_date=v_date;\n  return jsonb_build_object('visits_today',v_row.visits_count,'daily_visit_cap',3,\n    'counted_this_open',v_new,'points_awarded',0,'message','App opens alone do not generate points.');\nend;\n$function$\n",
+      "identity_args": "",
+      "security_definer": true
+    }
+  ],
+  "captured_at": "2026-12-25T00:28:59.641888+00:00",
+  "snapshot_type": "read-only schema metadata; no table rows or user data",
+  "postgres_version": "PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit"
+}

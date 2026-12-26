@@ -1,0 +1,101 @@
+name: CASHUP product workspace checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "localpost/**"
+      - "reputai/**"
+      - "autocare/**"
+      - "ecosystem/auctions-desk.html"
+      - "ecosystem/seller-catalog-desk.html"
+      - "ecosystem/orders-returns-desk.html"
+      - "ecosystem/customer-crm-loyalty-desk.html"
+      - "ecosystem/booking-appointments-desk.html"
+      - "scripts/test-booking-appointments-desk.cjs"
+      - "scripts/test-customer-crm-loyalty-desk.cjs"
+      - "scripts/test-booking-appointments-desk.cjs"
+      - "scripts/test-orders-returns-desk.cjs"
+      - "scripts/test-customer-crm-loyalty-desk.cjs"
+      - "scripts/test-seller-catalog-desk.cjs"
+      - "scripts/test-orders-returns-desk.cjs"
+      - "scripts/test-auctions-desk.cjs"
+      - "scripts/test-*-workspace.cjs"
+      - "scripts/test-seller-catalog-desk.cjs"
+      - "games/procedural-catalog.js"
+      - "games/mini-games/procedural-catalog.js"
+      - "scripts/test-procedural-game-catalog.cjs"
+      - "scripts/test-mini-game-procedural-catalog.cjs"
+      - "games/mini-games/memory-grid.html"
+      - "games/mini-games/reflex-arena.html"
+      - "scripts/test-reflex-arena.cjs"
+      - "games/mini-games/number-sprint.html"
+      - "scripts/test-number-sprint.cjs"
+      - "games/mini-games/brick-orbit.html"
+      - "scripts/test-brick-orbit.cjs"
+      - "package.json"
+      - ".github/workflows/product-workspaces.yml"
+  push:
+    branches: ["integration/**"]
+    paths:
+      - "scripts/test-booking-appointments-desk.cjs"
+      - "scripts/test-customer-crm-loyalty-desk.cjs"
+      - "scripts/test-orders-returns-desk.cjs"
+      - "ecosystem/booking-appointments-desk.html"
+      - "ecosystem/customer-crm-loyalty-desk.html"
+      - "ecosystem/orders-returns-desk.html"
+      - "localpost/**"
+      - "reputai/**"
+      - "autocare/**"
+      - "ecosystem/auctions-desk.html"
+      - "ecosystem/seller-catalog-desk.html"
+      - "scripts/test-auctions-desk.cjs"
+      - "scripts/test-seller-catalog-desk.cjs"
+      - "scripts/test-*-workspace.cjs"
+      - "games/procedural-catalog.js"
+      - "games/mini-games/procedural-catalog.js"
+      - "scripts/test-procedural-game-catalog.cjs"
+      - "scripts/test-mini-game-procedural-catalog.cjs"
+      - "games/mini-games/reflex-arena.html"
+      - "scripts/test-reflex-arena.cjs"
+      - "games/mini-games/number-sprint.html"
+      - "scripts/test-number-sprint.cjs"
+      - "games/mini-games/brick-orbit.html"
+      - "scripts/test-brick-orbit.cjs"
+      - "games/mini-games/memory-grid.html"
+      - "scripts/test-memory-grid-mini-game.cjs"
+      - "package.json"
+      - ".github/workflows/product-workspaces.yml"
+permissions:
+  contents: read
+concurrency:
+  group: cashup-product-workspaces-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  product-workspaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check LocalPost AI workspace
+        run: npm run test:localpost
+      - name: Check ReputaAI Hospitality workspace
+        run: npm run test:reputaai
+      - name: Check AutoCare AI workspace
+        run: npm run test:autocare
+      - name: Check CASHUP Auctions Desk
+        run: npm run test:auctions
+      - name: Check CASHUP Seller Catalog
+        run: npm run test:seller-catalog
+      - name: Check CASHUP Orders & Returns
+        run: npm run test:orders-returns
+      - name: Check CASHUP Customer CRM
+        run: npm run test:customer-crm
+      - name: Check CASHUP Booking Desk
+        run: npm run test:booking
+      - name: Validate CASHUP Games launch scope: four existing mini-games only; 20K long-term catalogue preserved
+        run: |
+          npm run test:game-catalog
+          node scripts/validate-game-catalog-policy.cjs

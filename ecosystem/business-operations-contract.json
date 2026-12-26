@@ -1,0 +1,310 @@
+{
+  "product": "CASHUP Business Operations",
+  "schemaVersion": 1,
+  "status": "design-contract-not-live",
+  "purpose": "Canonical integration contract for commercial modules. It defines identity, ownership, references, event semantics and reporting boundaries before any cloud synchronization is enabled.",
+  "ownership": {
+    "businessOwner": "CASHUP founder-controlled entity",
+    "ipOwner": "CASHUP or rights holder as proven by separate legal evidence",
+    "defaultAccess": "local-browser-owner",
+    "teamAccess": "disabled-until-explicit-role-model",
+    "externalPartnerAccess": "no-direct-workspace-access"
+  },
+  "storage": {
+    "current": "separate-browser-localStorage-archives",
+    "dashboard": "read-only-local-snapshot",
+    "target": "authenticated-cloud-records-with-row-level-security",
+    "cloudActivation": "requires reviewed migration, backup, staging tests, RLS verification and explicit approval",
+    "offlineBehavior": "local drafts remain available; no silent sync or overwrite"
+  },
+  "identity": {
+    "primaryRecordId": "UUID or existing stable source record ID",
+    "sourceModule": "required stable module key",
+    "sourceRecordId": "required original ID",
+    "externalReference": "optional partner-side reference; never primary key",
+    "idempotency": "unique on source_module + source_record_id + event_type + idempotency_key"
+  },
+  "modules": [
+    {
+      "key": "merchant",
+      "name": "Merchant Studio",
+      "storageKey": "cashup_merchant_studio_v1",
+      "collections": [
+        "products",
+        "leads",
+        "quotes",
+        "campaigns"
+      ],
+      "canonicalEntities": [
+        "catalog_item",
+        "sales_lead",
+        "quote",
+        "marketing_plan"
+      ]
+    },
+    {
+      "key": "seller",
+      "name": "Seller Desk",
+      "storageKey": "cashup_seller_desk_v1",
+      "collections": [
+        "profile",
+        "checks",
+        "docRefs"
+      ],
+      "canonicalEntities": [
+        "seller_profile",
+        "seller_readiness_check"
+      ]
+    },
+    {
+      "key": "deals",
+      "name": "Deals Desk",
+      "storageKey": "cashup_deals_desk_v1",
+      "collections": [
+        "deals"
+      ],
+      "canonicalEntities": [
+        "deal"
+      ]
+    },
+    {
+      "key": "commerce",
+      "name": "Commerce Desk",
+      "storageKey": "cashup_commerce_desk_v1",
+      "collections": [
+        "records"
+      ],
+      "canonicalEntities": [
+        "listing_draft",
+        "store_draft",
+        "auction_draft",
+        "offer_draft",
+        "service_draft"
+      ]
+    },
+    {
+      "key": "affiliate",
+      "name": "Affiliate Operations Hub",
+      "storageKey": "cashup_affiliate_operations_v1",
+      "collections": [
+        "partners",
+        "programs",
+        "conversions"
+      ],
+      "canonicalEntities": [
+        "affiliate_partner",
+        "affiliate_program",
+        "affiliate_conversion_report"
+      ]
+    },
+    {
+      "key": "sponsored",
+      "name": "Sponsored Placement Manager",
+      "storageKey": "cashup_sponsored_placements_v1",
+      "collections": [
+        "records"
+      ],
+      "canonicalEntities": [
+        "sponsored_campaign_draft"
+      ]
+    },
+    {
+      "key": "publisher",
+      "name": "Publisher Revenue Dashboard",
+      "storageKey": "cashup_publisher_revenue_v1",
+      "collections": [
+        "records"
+      ],
+      "canonicalEntities": [
+        "publisher_revenue_report"
+      ]
+    },
+    {
+      "key": "feed",
+      "name": "Merchant Feed Optimizer",
+      "storageKey": "cashup_merchant_feed_optimizer_v1",
+      "collections": [
+        "records"
+      ],
+      "canonicalEntities": [
+        "catalog_feed_item"
+      ]
+    },
+    {
+      "key": "measurement",
+      "name": "Campaign Measurement Studio",
+      "storageKey": "cashup_campaign_measurement_v1",
+      "collections": [
+        "records"
+      ],
+      "canonicalEntities": [
+        "campaign_measurement_report"
+      ]
+    },
+    {
+      "key": "pipeline",
+      "name": "Partner Sales Pipeline",
+      "storageKey": "cashup_partner_sales_pipeline_v1",
+      "collections": [
+        "partners",
+        "opportunities"
+      ],
+      "canonicalEntities": [
+        "business_partner",
+        "sales_opportunity"
+      ]
+    },
+    {
+      "key": "ip",
+      "name": "Creator Rights & Revenue Studio",
+      "storageKey": "cashup_creator_rights_revenue_v1",
+      "collections": [
+        "assets",
+        "licenses",
+        "revenues"
+      ],
+      "canonicalEntities": [
+        "ip_asset",
+        "ip_license_draft",
+        "royalty_report"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "business_partner",
+      "to": "sales_opportunity",
+      "via": "partner_id",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "business_partner",
+      "to": "affiliate_partner",
+      "via": "reviewed_business_identity",
+      "cardinality": "one-to-zero-or-one-after-manual-match"
+    },
+    {
+      "from": "affiliate_partner",
+      "to": "affiliate_program",
+      "via": "partner_id",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "affiliate_program",
+      "to": "affiliate_conversion_report",
+      "via": "program_id",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "catalog_item",
+      "to": "catalog_feed_item",
+      "via": "source_item_id",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "seller_profile",
+      "to": "listing_draft",
+      "via": "seller_id",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "listing_draft",
+      "to": "deal",
+      "via": "listing_id",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "sponsored_campaign_draft",
+      "to": "campaign_measurement_report",
+      "via": "campaign_reference",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "ip_asset",
+      "to": "ip_license_draft",
+      "via": "asset_id",
+      "cardinality": "one-to-many"
+    },
+    {
+      "from": "ip_license_draft",
+      "to": "royalty_report",
+      "via": "license_id",
+      "cardinality": "one-to-many"
+    }
+  ],
+  "invariants": [
+    "Never merge records solely by display name, email or website; use stable IDs and an explicit manual match.",
+    "Never infer legal ownership, KYC/KYB, partner approval, conversion attribution or proof of payment from a local record.",
+    "Amounts are integer minor units in cloud financial records; local decimal values require explicit currency-aware conversion before migration.",
+    "Never add or compare amounts across different currencies without an approved FX source and timestamp.",
+    "Affiliate commissions are partner-funded and calculated from the approved affiliate program terms; no CASHUP-funded cashback.",
+    "Publisher revenue counts as documented only when its source record status is documented or manually reconciled; manual reconciliation is not bank confirmation.",
+    "Won sales opportunities remain pipeline history and are not recognized revenue without an order or documented settlement record.",
+    "Sponsored budgets and declared spend are planning/reporting values, not ad delivery or verified invoices.",
+    "IP title, assignments and licenses are internal declarations until reviewed against signed evidence by authorized personnel.",
+    "All cloud writes require authenticated owner scope, server-side validation, RLS, idempotency and audit history.",
+    "No auto-publish, external tracking, email, payment, payout, contract signature or third-party access is enabled by this contract."
+  ],
+  "events": [
+    "record.created",
+    "record.updated",
+    "record.archived",
+    "partner.matched",
+    "license.review_requested",
+    "campaign.reported",
+    "affiliate.conversion_reported",
+    "publisher.revenue_reported",
+    "moderation.decision_recorded"
+  ],
+  "targetApi": [
+    {
+      "method": "GET",
+      "path": "/api/v1/business-operations/overview",
+      "auth": "authenticated-owner",
+      "purpose": "Read aggregated counts and currency-separated metrics"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/business-operations/records",
+      "auth": "authenticated-owner",
+      "purpose": "List owner-scoped canonical records with pagination"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/business-operations/import-preview",
+      "auth": "authenticated-owner",
+      "purpose": "Validate local archives and return duplicates, conflicts and invalid rows without writing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/business-operations/import",
+      "auth": "authenticated-owner",
+      "purpose": "Import explicitly approved private drafts idempotently"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/business-operations/records/{id}/review",
+      "auth": "authorized-owner-review",
+      "purpose": "Record approval/rejection decision with audit event"
+    }
+  ],
+  "reporting": {
+    "currencyPolicy": "separate totals by ISO currency; no implicit FX",
+    "pipeline": "open opportunities weighted by probability; won/lost excluded",
+    "affiliate": "approved and settlement-recorded conversions only; derive commission from linked program rate",
+    "publisher": "documented and reconciled statuses only; net = gross - costs",
+    "sponsored": "show budget and declared spend separately",
+    "ip": "royalty estimates and reports remain separate from received funds"
+  },
+  "activationGates": [
+    "Review and approve contract",
+    "Create backup and test restore",
+    "Implement reviewed schema migration and RLS",
+    "Test with at least two isolated authenticated users",
+    "Verify owner isolation and audit events",
+    "Run migration/import preview on staging",
+    "Explicitly approve cloud import",
+    "Verify Android/browser behavior and offline recovery",
+    "Keep payment and advertising providers disabled until separately approved"
+  ]
+}

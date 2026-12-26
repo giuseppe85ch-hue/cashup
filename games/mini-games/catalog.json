@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 3,
+  "section": "CASHUP Mini-Games",
+  "catalogType": "separate-sharded-mini-game-catalog",
+  "targetCount": 20000,
+  "count": 20000,
+  "shardCount": 10,
+  "shards": [
+    "games/mini-games/catalog-01.json",
+    "games/mini-games/catalog-02.json",
+    "games/mini-games/catalog-03.json",
+    "games/mini-games/catalog-04.json",
+    "games/mini-games/catalog-05.json",
+    "games/mini-games/catalog-06.json",
+    "games/mini-games/catalog-07.json",
+    "games/mini-games/catalog-08.json",
+    "games/mini-games/catalog-09.json",
+    "games/mini-games/catalog-10.json"
+  ],
+  "excludedFromMainGamesTarget": true,
+  "completionPolicy": "Long-term catalogue target remains 20,000 distinct mini-games, separately counted. User decision dated 2026-12-26 supersedes the former 20-game launch gate: the initial release is limited to the four existing standalone mini-games (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit). No additional mini-game development is planned now. Release approval still requires automated, runtime, device, accessibility and regression QA.",
+  "status": "Initial release scope: four existing standalone mini-games only; further game development paused. Long-term catalogue target preserved at 20,000.",
+  "currentIndexedConceptCount": 20000,
+  "currentPlayableCount": 0,
+  "requiredLaunchReadyCount": 4,
+  "currentPlayablePrototypeCount": 4,
+  "currentReleaseVerifiedCount": 0,
+  "statusClarification": "Four implemented standalone playable prototypes selected for initial release; zero release-verified until the required QA gates pass. No fifth game is in scope.",
+  "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target."
+}

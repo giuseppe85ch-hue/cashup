@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "status": "commercial-media-kit-template-not-publishable-until-evidence-complete",
+  "brand": {
+    "name": "CASHUP",
+    "tagline": "IL MOVIMENTO PREMIA",
+    "description": "Ecosistema digitale in sviluppo con esperienze, giochi, contenuti, community e opportunità commerciali.",
+    "publicWebsite": "https://cashup-859.pages.dev/"
+  },
+  "publisherProfile": {
+    "legalEntityName": null,
+    "legalForm": null,
+    "registeredAddress": null,
+    "vatOrTaxId": null,
+    "contractSigner": null,
+    "invoiceIssuer": null,
+    "bankDetails": null,
+    "contractingStatus": "not-yet-verified"
+  },
+  "audience": {
+    "monthlyActiveUsers": null,
+    "dailyActiveUsers": null,
+    "monthlySessions": null,
+    "monthlyPageViews": null,
+    "monthlyImpressions": null,
+    "averageEngagementTimeSeconds": null,
+    "retentionD7": null,
+    "retentionD30": null,
+    "topCountries": [],
+    "ageBands": [],
+    "platformSplit": {
+      "web": null,
+      "android": null,
+      "ios": null
+    },
+    "measurementPeriod": null,
+    "analyticsSource": null,
+    "verificationEvidence": null
+  },
+  "inventory": {
+    "livePlacements": [],
+    "plannedFormats": [
+      "sponsored tile",
+      "category sponsorship",
+      "sponsored editorial content",
+      "newsletter sponsorship",
+      "opt-in sponsored mission",
+      "consented lead generation",
+      "affiliate commerce",
+      "B2B supplier showcase"
+    ],
+    "note": "Planned formats are not proof of currently available, measurable inventory."
+  },
+  "commercialControls": {
+    "minimumCampaignPrice": null,
+    "productionCost": null,
+    "deliveryCost": null,
+    "measurementCost": null,
+    "riskReserve": null,
+    "targetContributionMargin": null,
+    "currency": "EUR",
+    "taxTreatment": "To be confirmed by accountant/legal adviser before issuing offers."
+  },
+  "compliance": {
+    "adDisclosure": "Clearly identify advertising, sponsorship and affiliate links.",
+    "privacy": "No advertiser access to user personal data by default; any data processing or lead transfer requires specific legal review, contract and valid notice/consent.",
+    "minors": "Age-appropriate advertising and restrictions; no behavioural targeting of children.",
+    "claims": "No unsupported performance, environmental, health, financial or audience claims.",
+    "rewards": "Any reward in a sponsored mission must be funded by the partner and secured before launch."
+  },
+  "evidenceRequired": [
+    "Legal entity and signing authority verified",
+    "Current audience metrics exported from production analytics",
+    "Country and age breakdown checked for privacy and sample size",
+    "Live ad placements tested on supported devices",
+    "Ad disclosures and privacy notices reviewed",
+    "Campaign tracking and attribution validated with test events",
+    "Rate and direct costs approved",
+    "Contract, cancellation, refund and dispute terms reviewed"
+  ],
+  "notices": [
+    "This is a preparation template, not a public media kit or commercial offer.",
+    "Empty fields must remain empty until supported by evidence.",
+    "Never estimate or invent audience, reach, engagement, conversion, revenue or user demographics.",
+    "Do not publish rate card prices before costs, taxes and deliverables are validated."
+  ]
+}

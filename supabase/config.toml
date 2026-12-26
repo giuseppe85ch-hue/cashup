@@ -1,0 +1,8 @@
+# Provider callbacks use their own high-entropy HMAC authentication and replay window.
+# The reservation scheduler uses its own high-entropy secret header.
+# These are the only functions that disable Supabase end-user JWT verification.
+[functions.cashup-ad-reward-verify]
+verify_jwt = false
+
+[functions.cashup-commerce-expire-reservations]
+verify_jwt = false

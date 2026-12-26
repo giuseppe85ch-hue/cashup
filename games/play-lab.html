@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b16"><title>CASHUP Arcade — Play Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#071b16;--panel:#102820;--gold:#e4c36a;--mint:#75e0bd;--muted:#a9c2b8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071b16,#102b23);color:#f4f8f5;font:16px system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px 60px}header{padding:18px 0 24px}h1{margin:0;color:var(--gold);font-size:clamp(2rem,7vw,3.4rem)}header p,.muted{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button{border:1px solid #426457;background:#18392e;color:white;border-radius:12px;padding:11px 15px;font:inherit;cursor:pointer}button[aria-pressed=true],button.primary{background:var(--gold);color:#17231d;border-color:var(--gold);font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:var(--panel);border:1px solid #315548;border-radius:18px;padding:20px;margin-top:12px;min-height:290px}.panel h2{margin-top:0}.status{color:var(--mint);font-weight:700;min-height:1.5em}.choices{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.choices button{min-width:58px}.tiles{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:9px;max-width:430px}.tile{aspect-ratio:1;font-size:1.5rem;padding:0}.tile.revealed{background:#e4c36a;color:#14251e}.field{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}input{min-width:0;max-width:240px;padding:12px;border-radius:10px;border:1px solid #58776a;background:#081a14;color:white;font:inherit}.score{color:var(--gold);font-weight:700}
+</style><link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-2">
+</head>
+<body><main>
+<header><div class="muted">IL MOVIMENTO PREMIA</div><h1>CASHUP ARCADE</h1><p>Play Lab — primi giochi autonomi e realmente interattivi, senza acquisti o premi in denaro.</p></header>
+<nav aria-label="Seleziona gioco">
+<button data-game="sequence" aria-pressed="true">Sequenza</button><button data-game="memory" aria-pressed="false">Memoria</button><button data-game="math" aria-pressed="false">Calcolo rapido</button>
+</nav>
+<section class="panel" id="game" aria-live="polite"></section>
+<p class="muted">Questa è una prima selezione giocabile. Non rappresenta ancora dieci milioni di giochi completi: il catalogo generativo e i giochi effettivamente sviluppati sono conteggi distinti.</p>
+</main>
+<script>
+(function(){
+"use strict";
+const root=document.getElementById("game"),tabs=[...document.querySelectorAll("[data-game]")];
+let game="sequence",score=0,round=0,answer=0,deck=[],opened=[],locked=false;
+const el=(tag,attrs={},txt="")=>{const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt)n.textContent=txt;return n};
+function base(title,description){root.replaceChildren();root.append(el("h2",{},title),el("p",{class:"muted"},description),el("p",{class:"score",id:"score"},"Punteggio: "+score));}
+function status(s){const n=document.getElementById("status");if(n)n.textContent=s}
+function update(){const n=document.getElementById("score");if(n)n.textContent="Punteggio: "+score}
+function startSequence(){game="sequence";base("Sequenza logica","Osserva la sequenza e scegli il numero successivo.");const a=2+Math.floor(Math.random()*8),d=2+Math.floor(Math.random()*5);answer=a+3*d;const seq=[a,a+d,a+2*d];root.append(el("h3",{},seq.join("  ·  ")+"  ·  ?"));const choices=[answer,answer+1,answer-2,answer+3].sort(()=>Math.random()-.5),box=el("div",{class:"choices"});choices.forEach(v=>{const b=el("button",{},String(v));b.onclick=()=>{if(v===answer){score+=10;status("Corretto! +10 punti.");}else status("Non è corretto. La risposta era "+answer+".");update();nextButton();};box.append(b)});root.append(box,el("p",{class:"status",id:"status"}),el("div",{class:"field",id:"next"}));}
+function startMemory(){game="memory";base("Memoria","Trova tutte le coppie. Ogni coppia vale 5 punti.");const symbols=["◆","●","★","▲","♥","☀","♣","■"];deck=[...symbols,...symbols].sort(()=>Math.random()-.5);opened=[];locked=false;const grid=el("div",{class:"tiles"});deck.forEach((v,i)=>{const b=el("button",{class:"tile","aria-label":"Carta coperta"},"?");b.onclick=()=>flip(i,b);grid.append(b)});root.append(grid,el("p",{class:"status",id:"status"}));}
+function flip(i,b){if(locked||opened.some(x=>x.i===i)||b.classList.contains("matched"))return;b.textContent=deck[i];b.classList.add("revealed");opened.push({i,b});if(opened.length===2){locked=true;if(deck[opened[0].i]===deck[opened[1].i]){opened.forEach(x=>{x.b.classList.add("matched");x.b.disabled=true});score+=5;opened=[];locked=false;status("Coppia trovata!");update();if([...root.querySelectorAll(".tile")].every(x=>x.disabled))status("Completato! Punteggio totale: "+score);}else{const pair=opened;setTimeout(()=>{pair.forEach(x=>{x.b.textContent="?";x.b.classList.remove("revealed")});opened=[];locked=false;status("Riprova.");},650);}}}
+function startMath(){game="math";base("Calcolo rapido","Risolvi 5 operazioni. Ogni risposta corretta vale 10 punti.");round=0;mathRound();}
+function mathRound(){if(round>=5){root.append(el("h3",{},"Sfida completata!"));root.append(el("p",{class:"status"},"Punteggio totale: "+score));return;}const x=2+Math.floor(Math.random()*18),y=2+Math.floor(Math.random()*12),op=Math.random()<.5?"+":"×";answer=op==="+"?x+y:x*y;base("Calcolo rapido","Domanda "+(round+1)+" di 5");root.append(el("h3",{},x+" "+op+" "+y+" = ?"));const field=el("div",{class:"field"}),input=el("input",{type:"number",inputmode:"numeric",placeholder:"La tua risposta","aria-label":"La tua risposta"}),b=el("button",{class:"primary"},"Conferma");b.onclick=()=>{if(input.value==="")return;if(Number(input.value)===answer){score+=10;status("Esatto! +10 punti.");}else status("Risposta corretta: "+answer);round++;update();const next=el("button",{class:"primary"},"Continua");next.onclick=mathRound;field.replaceChildren(next)};field.append(input,b);root.append(field,el("p",{class:"status",id:"status"}));input.focus();}
+function nextButton(){const n=document.getElementById("next"),b=el("button",{class:"primary"},"Nuova sequenza");b.onclick=startSequence;n.append(b)}
+function launch(g){tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.game===g)));if(g==="sequence")startSequence();if(g==="memory")startMemory();if(g==="math")startMath();}
+tabs.forEach(t=>t.addEventListener("click",()=>launch(t.dataset.game)));launch("sequence");
+})();
+</script></body></html>

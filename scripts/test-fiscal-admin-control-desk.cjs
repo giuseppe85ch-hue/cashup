@@ -1,0 +1,12 @@
+const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'../ecosystem/fiscal-admin-control-desk.html'),'utf8');
+const contract=JSON.parse(fs.readFileSync(path.join(__dirname,'../ecosystem/fiscal-admin-control-contract.json'),'utf8'));
+const doc=fs.readFileSync(path.join(__dirname,'../docs/CASHUP-FISCAL-ADMINISTRATION-AND-CASHFLOW-CONTROL-2026-12-22.md'),'utf8');
+assert.equal(contract.status,'local-design-contract-not-live');assert.equal(contract.schema_version,1);
+assert.deepEqual(contract.entities.allocation_plan.percentages,{founder_compensation:30,development_reinvestment:25,company_reserve:20,marketing_acquisition:15,innovation_technology:10});
+assert.ok(contract.invariants.some(x=>x.includes('Never aggregate different currencies.')));
+assert.ok(contract.invariants.some(x=>x.includes('No automatic VAT')));
+for(const token of ['localStorage','cashup.fiscal-admin.v1','documents','items','due','Esporta JSON','Importa JSON','Scadenziario manuale','Piano di ripartizione interna'])assert.ok(html.includes(token),'missing '+token);
+for(const forbidden of ['fetch(','XMLHttpRequest','sendBeacon','supabase.from(','stripe.','SDI API'])assert.ok(!html.includes(forbidden),'unexpected integration '+forbidden);
+for(const heading of ['Registro documenti','Scadenziario','Costi e ricavi','Cassa e liquidità','Risultato e ripartizione interna','Chiusura mensile'])assert.ok(doc.includes(heading),'missing doc section '+heading);
+console.log('CASHUP fiscal admin control desk static regression checks passed.');

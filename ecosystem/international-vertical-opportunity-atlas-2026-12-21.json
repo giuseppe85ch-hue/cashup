@@ -1,0 +1,3130 @@
+{
+  "title": "CASHUP International Vertical Opportunity Atlas",
+  "version": "2026-12-21",
+  "status": "research_backlog_not_implemented",
+  "total_ideas": 200,
+  "sector_count": 25,
+  "methodology": "Nuove opportunità verticali e complementari rispetto ai cataloghi CASHUP già presenti. Punteggi preliminari di priorità strategica, non stime di ricavi né garanzie di redditività.",
+  "ideas": [
+    {
+      "id": "GLO-001",
+      "sector": "Energy transition & electrification",
+      "idea": "Preventivo comparativo per impianti fotovoltaici residenziali",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-002",
+      "sector": "Energy transition & electrification",
+      "idea": "Preventivo batterie domestiche e sistemi backup",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-003",
+      "sector": "Energy transition & electrification",
+      "idea": "Richiesta preventivo pompe di calore",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-004",
+      "sector": "Energy transition & electrification",
+      "idea": "Marketplace installatori colonnine EV",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-005",
+      "sector": "Energy transition & electrification",
+      "idea": "Comparatore wallbox domestiche e smart charging",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-006",
+      "sector": "Energy transition & electrification",
+      "idea": "Audit consumi energetici per PMI",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-007",
+      "sector": "Energy transition & electrification",
+      "idea": "Richiesta preventivo isolamento e finestre efficienti",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-008",
+      "sector": "Energy transition & electrification",
+      "idea": "Marketplace manutenzione impianti solari",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead generation + affiliate CPA + sponsored installer listings",
+      "commercial_logic": "Installazioni costose, alto valore ordine; validare copertura geografica, autorizzazioni e qualità lead.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-009",
+      "sector": "Water, climate & resilience",
+      "idea": "Preventivi per filtrazione acqua domestica",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-010",
+      "sector": "Water, climate & resilience",
+      "idea": "Marketplace manutenzione cisterne e serbatoi",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-011",
+      "sector": "Water, climate & resilience",
+      "idea": "Installatori irrigazione intelligente",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-012",
+      "sector": "Water, climate & resilience",
+      "idea": "Sensori perdite e monitoraggio acqua",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-013",
+      "sector": "Water, climate & resilience",
+      "idea": "Soluzioni antiallagamento per abitazioni",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-014",
+      "sector": "Water, climate & resilience",
+      "idea": "Ombreggiamento e raffrescamento passivo",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-015",
+      "sector": "Water, climate & resilience",
+      "idea": "Manutenzione piscine e sistemi di ricircolo",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-016",
+      "sector": "Water, climate & resilience",
+      "idea": "Consulenza efficienza idrica per hotel",
+      "target_regions": [
+        "GCC",
+        "Australia",
+        "US",
+        "Sud Europa",
+        "Sud-est asiatico"
+      ],
+      "cashup_revenue_model": "Lead qualificati + directory premium + sponsorizzazioni",
+      "commercial_logic": "Problemi locali e urgenze possono generare domanda ad alto intento; verificare stagionalità e responsabilità.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-017",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Comparatore backup cloud per microimprese",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-018",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Marketplace formazione anti-phishing per dipendenti",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-019",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Directory consulenti GDPR e privacy",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-020",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Comparatore password manager per team",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-021",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Marketplace audit sicurezza siti e-commerce",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-022",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Software gestione accessi e identità per PMI",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-023",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Servizi di monitoraggio domini e brand abuse",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-024",
+      "sector": "Cybersecurity & digital trust for SMEs",
+      "idea": "Pacchetti formazione sicurezza per studi professionali",
+      "target_regions": [
+        "Global",
+        "EU",
+        "UK",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + lead B2B + contenuti sponsorizzati",
+      "commercial_logic": "Abbonamenti ricorrenti e valore B2B; evitare promesse di sicurezza assoluta e verificare certificazioni.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-025",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "Software preventivi e fatture per artigiani",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-026",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "CRM per installatori e manutentori",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-027",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "Gestione turni per ristoranti e retail",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-028",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "Software prenotazioni per centri sportivi",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-029",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "Gestione inventario per piccoli negozi",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-030",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "Automazione appuntamenti per saloni e cliniche non sanitarie",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-031",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "Software gestione flotte e consegne locali",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-032",
+      "sector": "SME automation & vertical SaaS",
+      "idea": "Gestione documenti e firme per microimprese",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS referral recurring + fee per demo qualificata",
+      "commercial_logic": "Ricavi ricorrenti potenziali; selezionare prodotti con trial, retention e supporto multilingue.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-033",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Comparatore spedizioni internazionali per PMI",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-034",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Software preventivo dazi e landed cost",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-035",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Marketplace operatori fulfillment multi-paese",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-036",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Servizi gestione resi internazionali",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-037",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Software traduzione e localizzazione cataloghi",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-038",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Marketplace imballaggi per export",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-039",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Software documenti export e packing list",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-040",
+      "sector": "Cross-border trade & logistics",
+      "idea": "Directory consulenti doganali per corridoio commerciale",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Japan",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "Lead B2B + SaaS referral + servizi di spedizione affiliati",
+      "commercial_logic": "Complessità transfrontaliera elevata; chiarire responsabilità doganali, resi e IVA.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-041",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Ricerca ricambi industriali fuori produzione",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-042",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Marketplace componenti pneumatici e idraulici",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-043",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Richiesta preventivo motori e riduttori",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-044",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Directory fornitori sensori e automazione",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-045",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Comparatore utensili professionali",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-046",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Marketplace manutenzione macchinari",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-047",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Richiesta preventivo stampa 3D industriale",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-048",
+      "sector": "Industrial procurement & spare parts",
+      "idea": "Catalogo materiali tecnici certificati",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "Korea",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Richieste preventivo B2B + listing premium + lead fee",
+      "commercial_logic": "Ordini potenzialmente elevati ma ciclo di vendita lungo; serve verifica tecnica dei fornitori.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-049",
+      "sector": "Professional learning & certification",
+      "idea": "Percorsi certificazione cloud e DevOps",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-050",
+      "sector": "Professional learning & certification",
+      "idea": "Formazione cybersecurity per PMI",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-051",
+      "sector": "Professional learning & certification",
+      "idea": "Corsi professionali energia e installazione EV",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-052",
+      "sector": "Professional learning & certification",
+      "idea": "Certificazioni project management",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-053",
+      "sector": "Professional learning & certification",
+      "idea": "Formazione hospitality e revenue management",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-054",
+      "sector": "Professional learning & certification",
+      "idea": "Corsi export, dogane e commercio internazionale",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-055",
+      "sector": "Professional learning & certification",
+      "idea": "Formazione AI per ruoli aziendali",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-056",
+      "sector": "Professional learning & certification",
+      "idea": "Corsi lingua per professionisti e trasferimenti",
+      "target_regions": [
+        "Global",
+        "India",
+        "GCC",
+        "EU",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate commission + sponsorizzazione corsi + lead B2B",
+      "commercial_logic": "Alta scalabilità digitale; verificare accreditamento, riconoscimento e qualità.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-057",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Comparatore ausili per accessibilità domestica",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-058",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Marketplace rampe e montascale con installazione",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-059",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Prodotti smart home per autonomia quotidiana",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-060",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Directory trasporti accessibili",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-061",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Marketplace ausili ergonomici per lavoro",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-062",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Comparatore dispositivi di comunicazione accessibile",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-063",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Servizi di adattamento bagno e cucina",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-064",
+      "sector": "Accessibility & inclusive living",
+      "idea": "Directory attività turistiche accessibili",
+      "target_regions": [
+        "EU",
+        "US",
+        "Canada",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead installatori + directory servizi",
+      "commercial_logic": "Domanda specifica e valore sociale; descrizioni accessibili, recensioni verificate e nessuna promessa medica.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-065",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Directory assistenza domiciliare verificata",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-066",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Marketplace consegna pasti per anziani",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-067",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Servizi di accompagnamento e trasporto",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-068",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Installazione sensori domestici non invasivi",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-069",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Servizi manutenzione casa per persone fragili",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-070",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Comparatore dispositivi di chiamata d'emergenza",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-071",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Servizi di supporto digitale a domicilio",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-072",
+      "sector": "Ageing-in-place & home support",
+      "idea": "Directory attività sociali e ricreative inclusive",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead servizi locali + marketplace prodotti + annunci premium",
+      "commercial_logic": "Settore sensibile: controlli fornitori, tutela utenti e trasparenza dei prezzi sono fondamentali.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-073",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Software gestione pulizie e turnover",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-074",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Marketplace lavanderia per strutture ricettive",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-075",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Gestione check-in e accessi smart",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-076",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Directory manutentori per affitti brevi",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-077",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Comparatore software channel manager",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-078",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Servizi fotografia e staging immobiliare",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-079",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Marketplace kit benvenuto e forniture host",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-080",
+      "sector": "Property operations & short-stay hosts",
+      "idea": "Software gestione consumi e manutenzione immobili",
+      "target_regions": [
+        "EU",
+        "Mediterranean",
+        "GCC",
+        "US"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead manutentori + sponsored listing",
+      "commercial_logic": "Ricavi ripetuti da host e property manager; verificare normative locali e stagionalità.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-081",
+      "sector": "Premium travel micro-niches",
+      "idea": "Esperienze astronomiche e dark-sky tourism",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-082",
+      "sector": "Premium travel micro-niches",
+      "idea": "Tour enogastronomici con operatori locali",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-083",
+      "sector": "Premium travel micro-niches",
+      "idea": "Vacanze accessibili con filtri verificati",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-084",
+      "sector": "Premium travel micro-niches",
+      "idea": "Itinerari diving e snorkeling certificati",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-085",
+      "sector": "Premium travel micro-niches",
+      "idea": "Charter e noleggio barche con operatori autorizzati",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-086",
+      "sector": "Premium travel micro-niches",
+      "idea": "Ritiri sportivi e training camp",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-087",
+      "sector": "Premium travel micro-niches",
+      "idea": "Viaggi per eventi e fiere professionali",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-088",
+      "sector": "Premium travel micro-niches",
+      "idea": "Pacchetti per viaggiatori senior e accompagnatori",
+      "target_regions": [
+        "Global",
+        "Japan",
+        "GCC",
+        "Europe"
+      ],
+      "cashup_revenue_model": "Affiliate booking + lead tour operator + contenuti sponsorizzati",
+      "commercial_logic": "Valore prenotazione e cross-sell; commissioni solo su soggiorni/servizi completati.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-089",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Marketplace forniture monouso professionali sostenibili",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-090",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Comparatore sistemi POS e pagamenti per ristoranti",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-091",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Software prenotazioni e gestione tavoli",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-092",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Marketplace manutenzione cucine professionali",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-093",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Fornitori ingredienti specializzati per hotel",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-094",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Software controllo sprechi alimentari",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-095",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Marketplace attrezzature bar e caffetterie",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-096",
+      "sector": "Foodservice & hospitality B2B",
+      "idea": "Directory consulenti menu engineering e food cost",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "APAC",
+        "US"
+      ],
+      "cashup_revenue_model": "Lead supplier + SaaS referral + sponsored catalogue",
+      "commercial_logic": "Ordini ricorrenti B2B; margini e logistica variano molto per paese.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-097",
+      "sector": "Agritech & precision farming",
+      "idea": "Comparatore sensori umidità suolo",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-098",
+      "sector": "Agritech & precision farming",
+      "idea": "Marketplace irrigazione di precisione",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-099",
+      "sector": "Agritech & precision farming",
+      "idea": "Droni agricoli tramite operatori autorizzati",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-100",
+      "sector": "Agritech & precision farming",
+      "idea": "Software gestione aziende agricole",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-101",
+      "sector": "Agritech & precision farming",
+      "idea": "Marketplace ricambi macchine agricole",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-102",
+      "sector": "Agritech & precision farming",
+      "idea": "Servizi analisi satellitare delle colture",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-103",
+      "sector": "Agritech & precision farming",
+      "idea": "Comparatore serre e sistemi idroponici",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-104",
+      "sector": "Agritech & precision farming",
+      "idea": "Directory manutentori e tecnici agronomi",
+      "target_regions": [
+        "EU",
+        "India",
+        "Brazil",
+        "Australia",
+        "Africa"
+      ],
+      "cashup_revenue_model": "Lead equipment + affiliate hardware + SaaS recurring",
+      "commercial_logic": "Mercato verticale con valore elevato, ma dipende da colture, clima e assistenza sul territorio.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-105",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Marketplace manutenzione barche e motori marini",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-106",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Comparatore assicurazioni nautiche tramite intermediari autorizzati",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-107",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Directory ormeggi e servizi portuali",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-108",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Noleggio attrezzature pesca sportiva",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-109",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Marketplace elettronica e sicurezza nautica",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-110",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Prenotazione corsi nautici certificati",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-111",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Servizi rimessaggio e invernaggio barche",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-112",
+      "sector": "Maritime, boating & fishing services",
+      "idea": "Charter pesca con operatori autorizzati",
+      "target_regions": [
+        "Mediterranean",
+        "Nordics",
+        "US",
+        "Japan",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead charter + affiliate gear + directory premium",
+      "commercial_logic": "Nicchia internazionale con ticket elevati; licenze, sicurezza e stagionalità da controllare.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-113",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Software gestione flotte per PMI",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-114",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Marketplace manutenzione flotte commerciali",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-115",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Comparatore telematica e tracciamento veicoli",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-116",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Gestione ricarica EV per flotte",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-117",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Marketplace pneumatici e ricambi flotte",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-118",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Software gestione consegne ultimo miglio",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-119",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Directory conversione flotte a elettrico",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-120",
+      "sector": "Mobility, fleet & EV operations",
+      "idea": "Comparatore leasing operativo per veicoli aziendali",
+      "target_regions": [
+        "EU",
+        "US",
+        "China",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead B2B + affiliate equipment",
+      "commercial_logic": "Clienti aziendali e contratti ripetuti; integrare solo partner e dati affidabili.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-121",
+      "sector": "Home renovation & building performance",
+      "idea": "Preventivi isolamento acustico",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-122",
+      "sector": "Home renovation & building performance",
+      "idea": "Marketplace infissi e schermature solari",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-123",
+      "sector": "Home renovation & building performance",
+      "idea": "Comparatore sistemi domotici e smart home",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-124",
+      "sector": "Home renovation & building performance",
+      "idea": "Preventivi tetti e impermeabilizzazione",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-125",
+      "sector": "Home renovation & building performance",
+      "idea": "Marketplace ristrutturazione bagno accessibile",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-126",
+      "sector": "Home renovation & building performance",
+      "idea": "Servizi diagnosi energetica edificio",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-127",
+      "sector": "Home renovation & building performance",
+      "idea": "Comparatore pavimenti tecnici e resilienti",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-128",
+      "sector": "Home renovation & building performance",
+      "idea": "Directory installatori ventilazione e qualità aria",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "GCC",
+        "Australia"
+      ],
+      "cashup_revenue_model": "Lead qualificati + affiliate prodotti + listing professionisti",
+      "commercial_logic": "Alto valore progetto; evitare lead non verificati e preventivi ingannevoli.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-129",
+      "sector": "Circular economy & recommerce",
+      "idea": "Marketplace ricondizionamento attrezzature professionali",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-130",
+      "sector": "Circular economy & recommerce",
+      "idea": "Comparatore elettronica ricondizionata certificata",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-131",
+      "sector": "Circular economy & recommerce",
+      "idea": "Marketplace arredi ufficio usati verificati",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-132",
+      "sector": "Circular economy & recommerce",
+      "idea": "Ritiro e rivendita attrezzature hotel",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-133",
+      "sector": "Circular economy & recommerce",
+      "idea": "Marketplace ricambi auto rigenerati",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-134",
+      "sector": "Circular economy & recommerce",
+      "idea": "Directory riparatori elettrodomestici",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-135",
+      "sector": "Circular economy & recommerce",
+      "idea": "Programmi trade-in per device e accessori",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-136",
+      "sector": "Circular economy & recommerce",
+      "idea": "Marketplace abiti tecnici outdoor usati",
+      "target_regions": [
+        "EU",
+        "Japan",
+        "US",
+        "Korea"
+      ],
+      "cashup_revenue_model": "Commissione marketplace + listing premium + servizi verifica",
+      "commercial_logic": "Possibili ricavi da transazioni e servizi; autenticità, resi e garanzie sono cruciali.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-137",
+      "sector": "Pet services & premium animal care",
+      "idea": "Directory pensioni per animali verificate",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-138",
+      "sector": "Pet services & premium animal care",
+      "idea": "Marketplace pet sitting con controlli identità",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-139",
+      "sector": "Pet services & premium animal care",
+      "idea": "Comparatore alimenti specializzati con claim verificati",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-140",
+      "sector": "Pet services & premium animal care",
+      "idea": "Prenotazione toelettatura e grooming",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-141",
+      "sector": "Pet services & premium animal care",
+      "idea": "Marketplace trasporto animali autorizzato",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-142",
+      "sector": "Pet services & premium animal care",
+      "idea": "Directory educatori cinofili qualificati",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-143",
+      "sector": "Pet services & premium animal care",
+      "idea": "Prodotti smart per monitoraggio animali",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-144",
+      "sector": "Pet services & premium animal care",
+      "idea": "Servizi vacanze pet-friendly",
+      "target_regions": [
+        "EU",
+        "US",
+        "Japan",
+        "GCC"
+      ],
+      "cashup_revenue_model": "Affiliate prodotti + lead locali + abbonamenti servizi",
+      "commercial_logic": "Domanda ricorrente e community; controllare benessere animale e qualifiche professionali.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-145",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Comparatore apparecchiature estetiche professionali",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-146",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Marketplace forniture per saloni",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-147",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Software prenotazioni e gestione saloni",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-148",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Directory corsi professionali beauty",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-149",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Comparatore dispositivi hair styling premium",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-150",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Marketplace arredi e attrezzature spa",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-151",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Programmi fedeltà white-label per saloni",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-152",
+      "sector": "Beauty devices & professional wellness",
+      "idea": "Servizi marketing locale per centri estetici",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "Korea",
+        "Japan",
+        "US"
+      ],
+      "cashup_revenue_model": "Affiliate hardware + lead professionisti + sponsored content",
+      "commercial_logic": "Prodotti premium e forte contenuto visuale; conformità cosmetica e dispositivi da verificare.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-153",
+      "sector": "Creator, media & localization tools",
+      "idea": "Comparatore software sottotitoli multilingua",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-154",
+      "sector": "Creator, media & localization tools",
+      "idea": "Marketplace doppiaggio e voice-over autorizzato",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-155",
+      "sector": "Creator, media & localization tools",
+      "idea": "Servizi localizzazione app e videogiochi",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-156",
+      "sector": "Creator, media & localization tools",
+      "idea": "Software gestione licenze contenuti",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-157",
+      "sector": "Creator, media & localization tools",
+      "idea": "Marketplace editing video short-form",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-158",
+      "sector": "Creator, media & localization tools",
+      "idea": "Comparatore piattaforme newsletter e community",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-159",
+      "sector": "Creator, media & localization tools",
+      "idea": "Tool per catalogare e monetizzare asset digitali",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-160",
+      "sector": "Creator, media & localization tools",
+      "idea": "Marketplace traduttori tecnici e revisori madrelingua",
+      "target_regions": [
+        "Global",
+        "India",
+        "Japan",
+        "Korea",
+        "EU"
+      ],
+      "cashup_revenue_model": "SaaS recurring affiliate + marketplace servizi + sponsor",
+      "commercial_logic": "Ricavi ricorrenti e domanda globale; attenzione a copyright, licenze e privacy.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-161",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Directory fiere industriali per settore",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-162",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Marketplace stand e allestimenti fieristici",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-163",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Comparatore servizi interpretariato eventi",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-164",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Prenotazione transfer per congressi",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-165",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Marketplace badge e check-in eventi",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-166",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Directory location per eventi aziendali",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-167",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Lead generation sponsor e espositori",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-168",
+      "sector": "Events, exhibitions & business travel",
+      "idea": "Pacchetti hotel e trasporto per fiere",
+      "target_regions": [
+        "Global",
+        "GCC",
+        "EU",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Ticket affiliate + lead sponsor + listing espositori",
+      "commercial_logic": "Ricavi B2B e sponsorizzazioni; commissioni su biglietti e servizi realmente venduti.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-169",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Comparatore filtri acqua e cartucce compatibili",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-170",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Marketplace consumabili per stampanti e uffici",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-171",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Abbonamenti prodotti pulizia professionale",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-172",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Marketplace ricambi e filtri climatizzazione",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-173",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Comparatore batterie e accessori domestici",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-174",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Forniture igiene per strutture ricettive",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-175",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Marketplace prodotti manutenzione giardino",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-176",
+      "sector": "Specialty retail & daily-use replenishment",
+      "idea": "Bundle risparmio per consumabili di uso frequente",
+      "target_regions": [
+        "Global",
+        "EU",
+        "GCC",
+        "APAC"
+      ],
+      "cashup_revenue_model": "Affiliate commerce + subscription referral + sponsored placement",
+      "commercial_logic": "Riordino ricorrente e bundle; logistica e resi a carico del venditore.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-177",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Comparatore software contabilità multi-valuta",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-178",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Software gestione spese e note spese",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-179",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Marketplace consulenti fatturazione elettronica",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-180",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Tool riconciliazione pagamenti per e-commerce",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-181",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Software gestione abbonamenti e rinnovi",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-182",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Directory consulenti fiscalità internazionale per PMI",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-183",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Software tesoreria e previsione flussi di cassa",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-184",
+      "sector": "B2B finance operations (non-credit)",
+      "idea": "Tool gestione documenti per procurement",
+      "target_regions": [
+        "EU",
+        "UK",
+        "US",
+        "Singapore",
+        "GCC"
+      ],
+      "cashup_revenue_model": "SaaS referral + lead consulenza + sponsor",
+      "commercial_logic": "Concentrarsi su software e servizi amministrativi, non intermediazione finanziaria o credito.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-185",
+      "sector": "Smart buildings & facility management",
+      "idea": "Software manutenzione programmata edifici",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-186",
+      "sector": "Smart buildings & facility management",
+      "idea": "Marketplace sensori occupazione e ambienti",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-187",
+      "sector": "Smart buildings & facility management",
+      "idea": "Comparatore controllo accessi per edifici",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-188",
+      "sector": "Smart buildings & facility management",
+      "idea": "Gestione pulizie per grandi strutture",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-189",
+      "sector": "Smart buildings & facility management",
+      "idea": "Software manutenzione ascensori e impianti",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-190",
+      "sector": "Smart buildings & facility management",
+      "idea": "Marketplace monitoraggio HVAC",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-191",
+      "sector": "Smart buildings & facility management",
+      "idea": "Directory facility manager e manutentori certificati",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-192",
+      "sector": "Smart buildings & facility management",
+      "idea": "Piattaforma richieste intervento per condomini",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "Singapore"
+      ],
+      "cashup_revenue_model": "SaaS recurring + lead installatori + sponsored directory",
+      "commercial_logic": "Contratti di manutenzione e risparmio operativo; verificare compatibilità e sicurezza.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-193",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Software prenotazione per strutture autorizzate",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-194",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Gestione promemoria appuntamenti non clinici",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-195",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Marketplace formazione privacy per studi",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 5,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-196",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Software gestione documenti e consensi",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-197",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Directory servizi di interpretariato per pazienti",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-198",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Servizi trasporto non urgente tramite operatori autorizzati",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 4,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-199",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Software gestione code e accoglienza",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    },
+    {
+      "id": "GLO-200",
+      "sector": "Telehealth administration & non-clinical patient services",
+      "idea": "Marketplace forniture non cliniche per strutture",
+      "target_regions": [
+        "EU",
+        "GCC",
+        "US",
+        "APAC"
+      ],
+      "cashup_revenue_model": "SaaS B2B lead + directory autorizzata + training affiliate",
+      "commercial_logic": "Escludere diagnosi e promesse cliniche; dati sanitari richiedono protezioni e regole specifiche.",
+      "priority_score": 3,
+      "validation": "Da validare con 3-5 partner, commissione scritta, requisiti geografici, conversioni e payout prima dell'integrazione."
+    }
+  ]
+}

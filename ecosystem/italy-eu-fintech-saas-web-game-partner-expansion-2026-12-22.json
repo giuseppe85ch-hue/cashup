@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-no-contact-or-application",
+  "title": "CASHUP Partner Expansion — Italy/EU Fintech, SaaS and Web Game Distribution",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "FIN-NEW-001",
+      "name": "Raisin Italia",
+      "sector": "Depositi e prodotti bancari",
+      "model": [
+        "Affiliate via Impact"
+      ],
+      "publicTerms": "Programma ufficiale italiano tramite Impact.com; commissioni e condizioni visibili nel portale dopo accesso. Pagamenti mensili dichiarati.",
+      "url": "https://www.raisin.com/it-it/affiliate/",
+      "fit": "Possibile comparazione finanziaria solo con contenuti informativi accurati e approvazione legale.",
+      "eligibility": "Publisher approvato; verificare se CASHUP è ammesso e quali promozioni sono autorizzate in Italia.",
+      "priority": "conditional-regulated",
+      "guaranteedIncome": false,
+      "nextStep": "Verificare requisiti publisher, prodotti ammessi, compensi, informative e regole italiane sulla promozione di prodotti finanziari."
+    },
+    {
+      "id": "FIN-NEW-002",
+      "name": "wamo",
+      "sector": "Conti business e servizi finanziari PMI",
+      "model": [
+        "Business referral partner"
+      ],
+      "publicTerms": "Fino a €270 per impresa attivata in base al piano; pagamento mensile distribuito su tre mesi, con condizioni di attività e transazioni.",
+      "url": "https://wamo.io/it/partner-program",
+      "fit": "Potenziale per CASHUP Seller, Jobs, Market e community imprenditoriale.",
+      "eligibility": "Programma rivolto a partner che introducono imprese idonee nello SEE; onboarding e approvazione richiesti.",
+      "priority": "high-if-B2B",
+      "guaranteedIncome": false,
+      "nextStep": "Confermare entità contraente, Italia, definizione di cliente attivo, requisiti transazionali, storni e pagamento."
+    },
+    {
+      "id": "FIN-NEW-003",
+      "name": "Narvi Payments",
+      "sector": "Business accounts e pagamenti cross-border",
+      "model": [
+        "Affiliate",
+        "Referral partner"
+      ],
+      "publicTerms": "Il sito pubblicizza il 20% di commissione ricorrente sui ricavi generati da clienti segnalati; le categorie cliente e l'ammissibilità sono limitate.",
+      "url": "https://narvi.com/about/affiliates",
+      "fit": "Potenziale B2B per merchant e società con attività internazionali.",
+      "eligibility": "Target dichiarato: PMI UE/internazionali, fintech, marketplace e imprese cross-border; soggetti non conformi o servizi non autorizzati esclusi.",
+      "priority": "conditional-compliance",
+      "guaranteedIncome": false,
+      "nextStep": "Ottenere termini completi, definizione di ricavo, durata, licenze/territori, payout e regole per segnalazioni."
+    },
+    {
+      "id": "FIN-NEW-004",
+      "name": "Genome",
+      "sector": "Pagamenti SEPA e servizi finanziari",
+      "model": [
+        "Affiliate referral"
+      ],
+      "publicTerms": "Pubblicizza il 20% del profitto lordo generato dai servizi idonei del referral per sei mesi; pagamenti mensili in EUR nel wallet Genome.",
+      "url": "https://genome.eu/referral-page/",
+      "fit": "Possibile referral di imprese e utenti interessati a servizi di pagamento, previa compliance.",
+      "eligibility": "Dichiara ammissibilità di individui e imprese, ma richiede wallet attivo e accettazione dei termini affiliate.",
+      "priority": "conditional-regulated",
+      "guaranteedIncome": false,
+      "nextStep": "Verificare disponibilità per residenti/entità italiane, requisiti wallet, commissioni idonee, limiti promozionali e possibilità di payout a impresa."
+    },
+    {
+      "id": "FIN-NEW-005",
+      "name": "Qonto",
+      "sector": "Conti business e gestione finanziaria PMI",
+      "model": [
+        "Affiliate",
+        "Referral"
+      ],
+      "publicTerms": "Il programma dichiara commissione per registrazione online completata e bonus per account attivato; importi soggetti a performance e non pubblicati nella pagina consultata.",
+      "url": "https://qonto.com/en/affiliate",
+      "fit": "Adatto potenzialmente a merchant, seller e professionisti CASHUP.",
+      "eligibility": "Candidatura e approvazione; compensi e condizioni da ottenere dal team affiliate.",
+      "priority": "medium-high-if-B2B",
+      "guaranteedIncome": false,
+      "nextStep": "Richiedere tariffario per Italia, trigger di pagamento, storni, cookie/deep link e requisiti publisher."
+    },
+    {
+      "id": "FIN-NEW-006",
+      "name": "Finom",
+      "sector": "Servizi finanziari e conto business",
+      "model": [
+        "Partner referral"
+      ],
+      "publicTerms": "La pagina italiana presenta un programma partner per segnalare clienti business con supporto dedicato e materiali localizzati; importi non pubblicati.",
+      "url": "https://finom.co/en-it/partnership/",
+      "fit": "Potenziale per CASHUP Seller, Market e servizi a professionisti.",
+      "eligibility": "Partner onboarding e criteri cliente da verificare; nessun importo garantito pubblicamente.",
+      "priority": "medium-high-if-B2B",
+      "guaranteedIncome": false,
+      "nextStep": "Richiedere condizioni scritte per Italia, compenso, requisiti, durata, attribuzione e pagamento."
+    },
+    {
+      "id": "FIN-NEW-007",
+      "name": "MONEI",
+      "sector": "Payment gateway e pagamenti e-commerce",
+      "model": [
+        "Affiliate"
+      ],
+      "publicTerms": "Commissioni basate sui ricavi generati dai merchant segnalati; il programma usa dashboard affiliate, ma la percentuale non è pubblicata nella pagina consultata.",
+      "url": "https://monei.com/affiliate-program/",
+      "fit": "Possibile referral B2B per seller e merchant CASHUP.",
+      "eligibility": "Approvazione affiliate e merchant idonei; verificare paesi e tipi di attività ammessi.",
+      "priority": "medium-high-if-B2B",
+      "guaranteedIncome": false,
+      "nextStep": "Chiedere aliquota, base di calcolo, durata, storni, payout e compatibilità con referral di merchant italiani."
+    },
+    {
+      "id": "SAAS-NEW-001",
+      "name": "BusinessinCloud",
+      "sector": "SaaS per coaching, consulenza e formazione",
+      "model": [
+        "Affiliate"
+      ],
+      "publicTerms": "Pagina italiana pubblicizza commissione del 25% sui piani mensili/semestrali/annuali e ricorrenza per i primi 12 mesi; programma gratuito da candidare.",
+      "url": "https://www.businessincloud.co/it/affiliate-program",
+      "fit": "Possibile CASHUP Creator, Education, Jobs e Seller per professionisti e formatori.",
+      "eligibility": "Programma rivolto a influencer, consulenti, formatori, marketer e agenzie; approvazione e termini contrattuali da verificare.",
+      "priority": "medium-high",
+      "guaranteedIncome": false,
+      "nextStep": "Verificare se una piattaforma generalista come CASHUP è accettata, definizione ricorrenza, IVA, payout e requisiti promozionali."
+    },
+    {
+      "id": "SAAS-NEW-002",
+      "name": "Propuls",
+      "sector": "SaaS per freelance e professionisti",
+      "model": [
+        "Affiliate partner"
+      ],
+      "publicTerms": "Programma gratuito pubblicizza 25% ricorrente sulle sottoscrizioni idonee per 12 mesi, attribuzione 60 giorni e soglia payout €50.",
+      "url": "https://getpropuls.com/partenaires?lang=en",
+      "fit": "Possibile servizio per utenti professionali e microimprese CASHUP.",
+      "eligibility": "Candidatura revisionata manualmente; verificare copertura Italia e requisiti publisher.",
+      "priority": "medium",
+      "guaranteedIncome": false,
+      "nextStep": "Verificare mercato italiano, piano commissionale, storni, metodi payout e regole di promozione."
+    },
+    {
+      "id": "CLOUD-NEW-001",
+      "name": "UpCloud",
+      "sector": "Cloud infrastructure",
+      "model": [
+        "Affiliate referral"
+      ],
+      "publicTerms": "Pubblicizza €10 al trial, ulteriori €20 al primo pagamento e €100 al raggiungimento di €150 di spesa cliente entro sei mesi; massimo pubblicizzato €130 per cliente.",
+      "url": "https://upcloud.com/affiliate-program/",
+      "fit": "Possibile per CASHUP AI/Brain/Studio e pubblico developer, senza obbligo di migrare CASHUP.",
+      "eligibility": "Programma con candidatura manuale; pubblico developer/tecnico e uso reale del servizio sono il fit indicato.",
+      "priority": "medium-high",
+      "guaranteedIncome": false,
+      "nextStep": "Confermare Italia, durata attribuzione, payout, soglie, clausole e assenza di spese/consumo minimo per il publisher."
+    },
+    {
+      "id": "GAME-NEW-003",
+      "name": "Poki",
+      "sector": "Distribuzione e monetizzazione web games",
+      "model": [
+        "Game publishing",
+        "Advertising revenue share"
+      ],
+      "publicTerms": "La documentazione dichiara 100% del ricavo per utenti portati direttamente dal developer e split 50/50 per utenti acquisiti tramite Poki; richiede esclusività sul web aperto, mentre Steam, app store e console restano disponibili.",
+      "url": "https://developers.poki.com/guide/working-with-poki",
+      "fit": "Canale potenziale per giochi CASHUP originali selezionati, non per l'intero catalogo.",
+      "eligibility": "Curatela, QA, SDK e approvazione; l'esclusiva web va valutata titolo per titolo.",
+      "priority": "high-but-title-specific",
+      "guaranteedIncome": false,
+      "nextStep": "Prima di ogni invio, valutare l'impatto dell'esclusiva web su CASHUP; ottenere accordo completo su ads, analytics, diritti, payout e durata."
+    },
+    {
+      "id": "GAME-NEW-004",
+      "name": "CrazyGames",
+      "sector": "Distribuzione web games e ad monetization",
+      "model": [
+        "Game publishing",
+        "Ad revenue share",
+        "In-game purchases for selected titles"
+      ],
+      "publicTerms": "La piattaforma dichiara revenue share pubblicitario tramite SDK, pagamenti mensili con soglia minima €100 e ricavi variabili in base a engagement e domanda pubblicitaria; i titoli devono rispettare requisiti di originalità e integrazione.",
+      "url": "https://docs.crazygames.com/faq/",
+      "fit": "Potenziale canale aggiuntivo per giochi CASHUP HTML5, senza assumere ricavi o accettazione.",
+      "eligibility": "Selezione, SDK, originalità, assenza di ad esterni e conformità ai termini; IAP solo per titoli selezionati.",
+      "priority": "high-title-specific",
+      "guaranteedIncome": false,
+      "nextStep": "Valutare portabilità tecnica, SDK, privacy, ads, minimi e diritti; non integrare fino a verifica del contratto e approvazione."
+    },
+    {
+      "id": "GAME-NEW-005",
+      "name": "Spielcade Developer Studio",
+      "sector": "Distribuzione web games",
+      "model": [
+        "Game publishing",
+        "Ad revenue share"
+      ],
+      "publicTerms": "Il sito pubblicizza fino al 70% di ricavi pubblicitari, nessuna esclusiva e mantenimento IP; audience e termini economici sono dichiarazioni del provider da verificare indipendentemente.",
+      "url": "https://spielcade.com/developers",
+      "fit": "Solo canale esplorativo per giochi web originali dopo due diligence.",
+      "eligibility": "Affidabilità, entità legale, inventario pubblicitario, payout, privacy, SDK e termini non ancora verificati.",
+      "priority": "due-diligence-only",
+      "guaranteedIncome": false,
+      "nextStep": "Non inviare giochi né integrare SDK prima di verificare società, traffico, contratti, payout, reporting e trattamento dati."
+    }
+  ],
+  "hardStops": [
+    "Tutti i compensi pubblicizzati sono condizioni promozionali da verificare; non sono entrate certe, minimi garantiti o impegni verso CASHUP.",
+    "Per servizi finanziari: verificare ruolo del publisher, regole italiane ed europee di pubblicità finanziaria, disclosure, requisiti del partner e restrizioni di targeting. Nessuna consulenza finanziaria o promessa di rendimento.",
+    "Non creare account, wallet, candidature o contatti senza autorizzazione esplicita; non inviare giochi o dati utenti senza approvazione.",
+    "Per distribuzione giochi, valutare esclusiva, SDK, ad network, privacy, revenue definition, resi, payout, diritti, territori e possibilità di pubblicazione multi-store.",
+    "Non trasferire IP CASHUP, non concedere esclusiva generale e non usare SDK o provider con costi non autorizzati.",
+    "Commissioni variabili, soglie payout e pagamenti subordinati a conversioni non sono minimi garantiti."
+  ],
+  "activity": {
+    "contacted": 0,
+    "applications": 0,
+    "proposals": 0,
+    "contracts": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

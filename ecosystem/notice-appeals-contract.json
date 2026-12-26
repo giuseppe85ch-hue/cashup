@@ -1,0 +1,59 @@
+{
+  "schema": "cashup-notice-appeals-contract",
+  "version": 1,
+  "status": "local-prototype-not-operational",
+  "storage": {
+    "mode": "browser-local-storage",
+    "key": "cashup_notice_appeals_v1",
+    "backupSchema": "cashup-notice-appeals",
+    "maxImportBytes": 2097152,
+    "maxRecords": 5000,
+    "duplicatePolicy": "skip-existing-id",
+    "overwriteExisting": false
+  },
+  "caseTypes": [
+    "notice",
+    "appeal",
+    "review"
+  ],
+  "states": [
+    "received",
+    "triage",
+    "investigation",
+    "awaiting",
+    "decided",
+    "appealed",
+    "review",
+    "closed"
+  ],
+  "outcomes": [
+    "pending",
+    "action",
+    "no-action",
+    "reversed",
+    "upheld",
+    "withdrawn"
+  ],
+  "requiredHumanReviewForAppeal": true,
+  "privacy": {
+    "noSensitiveEvidenceInLocalDesk": true,
+    "noPersonalDataInPrototype": true,
+    "externalEvidenceReferenceOnly": true
+  },
+  "dsa": {
+    "article16NoticeAction": "applicability-and-role-review-required",
+    "article17StatementOfReasons": "applicability-and-role-review-required",
+    "article20InternalComplaints": "applicability-and-size-exemption-review-required",
+    "sixMonthComplaintRetention": "apply-when-article20-requires-it-and-reconcile-with-data-protection-retention"
+  },
+  "exclusions": [
+    "No public/user-facing intake",
+    "No email or notifications",
+    "No moderation or takedown action",
+    "No automated decisions",
+    "No identity verification",
+    "No evidence file storage",
+    "No DSA compliance certification",
+    "No cloud sync or production deployment"
+  ]
+}

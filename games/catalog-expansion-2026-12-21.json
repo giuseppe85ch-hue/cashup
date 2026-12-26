@@ -1,0 +1,2825 @@
+{
+  "project": "CASHUP",
+  "version": 1,
+  "updatedOn": "2026-12-21",
+  "status": "proposed-taxonomy-expansion-not-implemented-games",
+  "baseCategoryCount": 600,
+  "additionalCategoryCount": 400,
+  "totalPlannedCategoryCount": 1000,
+  "mainCatalogTarget": {
+    "completeGames": 25000000,
+    "minimumLaunchReady": 20000000
+  },
+  "miniGamesTarget": {
+    "separateSection": true,
+    "launchReady": 6500000
+  },
+  "categories": [
+    {
+      "category_id": "601",
+      "name": "Sport motoristici — Formula",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "602",
+      "name": "Sport motoristici — Endurance",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "603",
+      "name": "Sport motoristici — Rally raid",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "604",
+      "name": "Sport motoristici — Drift",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "605",
+      "name": "Sport motoristici — Hill climb",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "606",
+      "name": "Sport motoristici — Autocross",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "607",
+      "name": "Sport motoristici — Rallycross",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "608",
+      "name": "Sport motoristici — Stock car",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "609",
+      "name": "Sport motoristici — Turismo",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "610",
+      "name": "Sport motoristici — GT",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "611",
+      "name": "Sport motoristici — Kart endurance",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "612",
+      "name": "Sport motoristici — Motocross",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "613",
+      "name": "Sport motoristici — Supercross",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "614",
+      "name": "Sport motoristici — Trial",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "615",
+      "name": "Sport motoristici — Enduro",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "616",
+      "name": "Sport motoristici — Speedway",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "617",
+      "name": "Sport motoristici — Sidecar",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "618",
+      "name": "Sport motoristici — Truck racing",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "619",
+      "name": "Sport motoristici — Drag racing",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "620",
+      "name": "Sport motoristici — Gestione box",
+      "domain": "Sport motoristici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "621",
+      "name": "Sport di squadra — Pallamano",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "622",
+      "name": "Sport di squadra — Rugby union",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "623",
+      "name": "Sport di squadra — Rugby league",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "624",
+      "name": "Sport di squadra — Hockey prato",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "625",
+      "name": "Sport di squadra — Hockey ghiaccio",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "626",
+      "name": "Sport di squadra — Lacrosse",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "627",
+      "name": "Sport di squadra — Cricket",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "628",
+      "name": "Sport di squadra — Softball",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "629",
+      "name": "Sport di squadra — Football americano",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "630",
+      "name": "Sport di squadra — Futsal",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "631",
+      "name": "Sport di squadra — Beach soccer",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "632",
+      "name": "Sport di squadra — Beach volley",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "633",
+      "name": "Sport di squadra — Netball",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "634",
+      "name": "Sport di squadra — Basket 3x3",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "635",
+      "name": "Sport di squadra — Tamburello",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "636",
+      "name": "Sport di squadra — Palla basca",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "637",
+      "name": "Sport di squadra — Sepak takraw",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "638",
+      "name": "Sport di squadra — Calcio storico",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "639",
+      "name": "Sport di squadra — Ultimate frisbee",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "640",
+      "name": "Sport di squadra — Dodgeball",
+      "domain": "Sport di squadra",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "641",
+      "name": "Sport individuali — Badminton",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "642",
+      "name": "Sport individuali — Squash",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "643",
+      "name": "Sport individuali — Padel",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "644",
+      "name": "Sport individuali — Pickleball",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "645",
+      "name": "Sport individuali — Tennis tavolo",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "646",
+      "name": "Sport individuali — Bocce raffa",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "647",
+      "name": "Sport individuali — Bowling",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "648",
+      "name": "Sport individuali — Curling",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "649",
+      "name": "Sport individuali — Freccette",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "650",
+      "name": "Sport individuali — Carambola",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "651",
+      "name": "Sport individuali — Snooker",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "652",
+      "name": "Sport individuali — Pattinaggio artistico",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "653",
+      "name": "Sport individuali — Pattinaggio velocità",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "654",
+      "name": "Sport individuali — Ginnastica artistica",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "655",
+      "name": "Sport individuali — Ginnastica ritmica",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "656",
+      "name": "Sport individuali — Trampolino",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "657",
+      "name": "Sport individuali — Scherma fioretto",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "658",
+      "name": "Sport individuali — Scherma spada",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "659",
+      "name": "Sport individuali — Scherma sciabola",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "660",
+      "name": "Sport individuali — Pentathlon",
+      "domain": "Sport individuali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "661",
+      "name": "Atletica e outdoor — Sprint",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "662",
+      "name": "Atletica e outdoor — Mezzofondo",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "663",
+      "name": "Atletica e outdoor — Maratona",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "664",
+      "name": "Atletica e outdoor — Marcia",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "665",
+      "name": "Atletica e outdoor — Salto in alto",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "666",
+      "name": "Atletica e outdoor — Salto in lungo",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "667",
+      "name": "Atletica e outdoor — Salto triplo",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "668",
+      "name": "Atletica e outdoor — Salto con asta",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "669",
+      "name": "Atletica e outdoor — Lancio del peso",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "670",
+      "name": "Atletica e outdoor — Lancio del disco",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "671",
+      "name": "Atletica e outdoor — Lancio martello",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "672",
+      "name": "Atletica e outdoor — Giavellotto",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "673",
+      "name": "Atletica e outdoor — Trail running",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "674",
+      "name": "Atletica e outdoor — Orienteering",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "675",
+      "name": "Atletica e outdoor — Nordic walking",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "676",
+      "name": "Atletica e outdoor — Arrampicata",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "677",
+      "name": "Atletica e outdoor — Bouldering",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "678",
+      "name": "Atletica e outdoor — Speleologia",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "679",
+      "name": "Atletica e outdoor — Trekking alpino",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "680",
+      "name": "Atletica e outdoor — Corsa ostacoli",
+      "domain": "Atletica e outdoor",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "681",
+      "name": "Sport acquatici — Nuoto stile libero",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "682",
+      "name": "Sport acquatici — Nuoto dorso",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "683",
+      "name": "Sport acquatici — Nuoto rana",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "684",
+      "name": "Sport acquatici — Nuoto farfalla",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "685",
+      "name": "Sport acquatici — Nuoto sincronizzato",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "686",
+      "name": "Sport acquatici — Tuffi",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "687",
+      "name": "Sport acquatici — Pallanuoto",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "688",
+      "name": "Sport acquatici — Acque libere",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "689",
+      "name": "Sport acquatici — Canottaggio",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "690",
+      "name": "Sport acquatici — Voga",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "691",
+      "name": "Sport acquatici — Canoa polo",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "692",
+      "name": "Sport acquatici — SUP",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "693",
+      "name": "Sport acquatici — Windsurf",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "694",
+      "name": "Sport acquatici — Kitesurf",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "695",
+      "name": "Sport acquatici — Wakesurf",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "696",
+      "name": "Sport acquatici — Apnea sportiva",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "697",
+      "name": "Sport acquatici — Regate oceaniche",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "698",
+      "name": "Sport acquatici — Motonautica offshore",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "699",
+      "name": "Sport acquatici — Navigazione costiera",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "700",
+      "name": "Sport acquatici — Salvataggio sportivo",
+      "domain": "Sport acquatici",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "701",
+      "name": "Sport invernali — Sci alpino",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "702",
+      "name": "Sport invernali — Sci fondo",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "703",
+      "name": "Sport invernali — Biathlon",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "704",
+      "name": "Sport invernali — Combinata nordica",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "705",
+      "name": "Sport invernali — Salto con sci",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "706",
+      "name": "Sport invernali — Snowboard cross",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "707",
+      "name": "Sport invernali — Halfpipe",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "708",
+      "name": "Sport invernali — Freestyle ski",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "709",
+      "name": "Sport invernali — Bob",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "710",
+      "name": "Sport invernali — Skeleton",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "711",
+      "name": "Sport invernali — Slittino",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "712",
+      "name": "Sport invernali — Hockey pond",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "713",
+      "name": "Sport invernali — Short track",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "714",
+      "name": "Sport invernali — Pattinaggio velocità",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "715",
+      "name": "Sport invernali — Ciaspolate",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "716",
+      "name": "Sport invernali — Scialpinismo",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "717",
+      "name": "Sport invernali — Ice climbing",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "718",
+      "name": "Sport invernali — Snowpark",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "719",
+      "name": "Sport invernali — Resort sciistico",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "720",
+      "name": "Sport invernali — Soccorso alpino simulato",
+      "domain": "Sport invernali",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "721",
+      "name": "Equitazione — Pony games",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "722",
+      "name": "Equitazione — Horseball",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "723",
+      "name": "Equitazione — Endurance equestre",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "724",
+      "name": "Equitazione — Completo",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "725",
+      "name": "Equitazione — Attacchi",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "726",
+      "name": "Equitazione — Volteggio",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "727",
+      "name": "Equitazione — Reining",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "728",
+      "name": "Equitazione — Cutting",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "729",
+      "name": "Equitazione — Barrel racing",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "730",
+      "name": "Equitazione — Polo",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "731",
+      "name": "Equitazione — Gestione maneggio",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "732",
+      "name": "Equitazione — Cura puledri",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "733",
+      "name": "Equitazione — Alimentazione equina",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "734",
+      "name": "Equitazione — Addestramento",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "735",
+      "name": "Equitazione — Cross country",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "736",
+      "name": "Equitazione — Palio storico",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "737",
+      "name": "Equitazione — Carrozze",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "738",
+      "name": "Equitazione — Turismo equestre",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "739",
+      "name": "Equitazione — Dressage",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "740",
+      "name": "Equitazione — Salto ostacoli",
+      "domain": "Equitazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "741",
+      "name": "Animali e fauna — Agility dog",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "742",
+      "name": "Animali e fauna — Obedience",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "743",
+      "name": "Animali e fauna — Disc dog",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "744",
+      "name": "Animali e fauna — Mantrailing",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "745",
+      "name": "Animali e fauna — Sheepdog trial",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "746",
+      "name": "Animali e fauna — Dog trekking",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "747",
+      "name": "Animali e fauna — Cani soccorso",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "748",
+      "name": "Animali e fauna — Cani guida simulazione",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "749",
+      "name": "Animali e fauna — Toelettatura",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "750",
+      "name": "Animali e fauna — Educazione felina",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "751",
+      "name": "Animali e fauna — Acquario marino",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "752",
+      "name": "Animali e fauna — Acquario dolce",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "753",
+      "name": "Animali e fauna — Terrari",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "754",
+      "name": "Animali e fauna — Avicoltura",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "755",
+      "name": "Animali e fauna — Colombi viaggiatori",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "756",
+      "name": "Animali e fauna — Falconeria educativa",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "757",
+      "name": "Animali e fauna — Apicoltura",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "758",
+      "name": "Animali e fauna — Allevamento sostenibile",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "759",
+      "name": "Animali e fauna — Recupero fauna",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "760",
+      "name": "Animali e fauna — Fototrappole",
+      "domain": "Animali e fauna",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "761",
+      "name": "Agricoltura e filiere — Viticoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "762",
+      "name": "Agricoltura e filiere — Olivicoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "763",
+      "name": "Agricoltura e filiere — Frutticoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "764",
+      "name": "Agricoltura e filiere — Ortofrutta",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "765",
+      "name": "Agricoltura e filiere — Cerealicoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "766",
+      "name": "Agricoltura e filiere — Risicoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "767",
+      "name": "Agricoltura e filiere — Floricoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "768",
+      "name": "Agricoltura e filiere — Vivaismo",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "769",
+      "name": "Agricoltura e filiere — Serre idroponiche",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "770",
+      "name": "Agricoltura e filiere — Permacultura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "771",
+      "name": "Agricoltura e filiere — Agroforestazione",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "772",
+      "name": "Agricoltura e filiere — Allevamento bovino",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "773",
+      "name": "Agricoltura e filiere — Allevamento caprino",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "774",
+      "name": "Agricoltura e filiere — Avicoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "775",
+      "name": "Agricoltura e filiere — Acquacoltura",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "776",
+      "name": "Agricoltura e filiere — Pesca sostenibile",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "777",
+      "name": "Agricoltura e filiere — Caseificio",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "778",
+      "name": "Agricoltura e filiere — Frantoio",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "779",
+      "name": "Agricoltura e filiere — Cantina",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "780",
+      "name": "Agricoltura e filiere — Logistica alimentare",
+      "domain": "Agricoltura e filiere",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "781",
+      "name": "Cucina e alimentazione — Panificazione",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "782",
+      "name": "Cucina e alimentazione — Pizza",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "783",
+      "name": "Cucina e alimentazione — Pasta fresca",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "784",
+      "name": "Cucina e alimentazione — Pasta ripiena",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "785",
+      "name": "Cucina e alimentazione — Pasticceria mignon",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "786",
+      "name": "Cucina e alimentazione — Cioccolateria",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "787",
+      "name": "Cucina e alimentazione — Gelateria",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "788",
+      "name": "Cucina e alimentazione — Cucina mediterranea",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "789",
+      "name": "Cucina e alimentazione — Cucina asiatica",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "790",
+      "name": "Cucina e alimentazione — Cucina mediorientale",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "791",
+      "name": "Cucina e alimentazione — Cucina africana",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "792",
+      "name": "Cucina e alimentazione — Cucina latinoamericana",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "793",
+      "name": "Cucina e alimentazione — Cucina fusion",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "794",
+      "name": "Cucina e alimentazione — Fermentazione",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "795",
+      "name": "Cucina e alimentazione — Caffetteria",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "796",
+      "name": "Cucina e alimentazione — Tea education",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "797",
+      "name": "Cucina e alimentazione — Food truck",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "798",
+      "name": "Cucina e alimentazione — Catering",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "799",
+      "name": "Cucina e alimentazione — Gestione dispensa",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "800",
+      "name": "Cucina e alimentazione — Anti-spreco",
+      "domain": "Cucina e alimentazione",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "801",
+      "name": "Arte e artigianato — Ceramica",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "802",
+      "name": "Arte e artigianato — Vetro",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "803",
+      "name": "Arte e artigianato — Falegnameria",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "804",
+      "name": "Arte e artigianato — Intaglio legno",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "805",
+      "name": "Arte e artigianato — Restauro mobili",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "806",
+      "name": "Arte e artigianato — Lavorazione pelle",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "807",
+      "name": "Arte e artigianato — Sartoria",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "808",
+      "name": "Arte e artigianato — Maglieria",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "809",
+      "name": "Arte e artigianato — Ricamo",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "810",
+      "name": "Arte e artigianato — Tessitura",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "811",
+      "name": "Arte e artigianato — Oreficeria",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "812",
+      "name": "Arte e artigianato — Pietre preziose",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "813",
+      "name": "Arte e artigianato — Calligrafia",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "814",
+      "name": "Arte e artigianato — Origami",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "815",
+      "name": "Arte e artigianato — Papercraft",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "816",
+      "name": "Arte e artigianato — Modellismo ferroviario",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "817",
+      "name": "Arte e artigianato — Miniature",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "818",
+      "name": "Arte e artigianato — Scultura",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "819",
+      "name": "Arte e artigianato — Pittura digitale",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "820",
+      "name": "Arte e artigianato — Restauro opere",
+      "domain": "Arte e artigianato",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "821",
+      "name": "Casa e design — Architettura sostenibile",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "822",
+      "name": "Casa e design — Interior residenziale",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "823",
+      "name": "Casa e design — Interior commerciale",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "824",
+      "name": "Casa e design — Design cucine",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "825",
+      "name": "Casa e design — Design bagni",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "826",
+      "name": "Casa e design — Illuminotecnica",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "827",
+      "name": "Casa e design — Domotica",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "828",
+      "name": "Casa e design — Smart home",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "829",
+      "name": "Casa e design — Efficienza energetica",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "830",
+      "name": "Casa e design — Fotovoltaico",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "831",
+      "name": "Casa e design — Pompe di calore",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "832",
+      "name": "Casa e design — Condominio",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "833",
+      "name": "Casa e design — Manutenzione casa",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "834",
+      "name": "Casa e design — Idraulica educativa",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "835",
+      "name": "Casa e design — Elettricità educativa",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "836",
+      "name": "Casa e design — Design giardini",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "837",
+      "name": "Casa e design — Paesaggistica urbana",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "838",
+      "name": "Casa e design — Arredo ufficio",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "839",
+      "name": "Casa e design — Home staging",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "840",
+      "name": "Casa e design — Organizzazione spazi",
+      "domain": "Casa e design",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "841",
+      "name": "Trasporti e logistica — Autobus",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "842",
+      "name": "Trasporti e logistica — Tram",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "843",
+      "name": "Trasporti e logistica — Metropolitana",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "844",
+      "name": "Trasporti e logistica — Alta velocità",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "845",
+      "name": "Trasporti e logistica — Treni merci",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "846",
+      "name": "Trasporti e logistica — Ferrovie storiche",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "847",
+      "name": "Trasporti e logistica — Scalo ferroviario",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "848",
+      "name": "Trasporti e logistica — Intermodalità",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "849",
+      "name": "Trasporti e logistica — Porti commerciali",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "850",
+      "name": "Trasporti e logistica — Container",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "851",
+      "name": "Trasporti e logistica — Ultimo miglio",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "852",
+      "name": "Trasporti e logistica — Magazzini automatici",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "853",
+      "name": "Trasporti e logistica — Corrieri",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "854",
+      "name": "Trasporti e logistica — Gestione flotte",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "855",
+      "name": "Trasporti e logistica — Trasporto refrigerato",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "856",
+      "name": "Trasporti e logistica — Taxi",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "857",
+      "name": "Trasporti e logistica — Car sharing",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "858",
+      "name": "Trasporti e logistica — Bike sharing",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "859",
+      "name": "Trasporti e logistica — Mobilità accessibile",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "860",
+      "name": "Trasporti e logistica — Traffico urbano",
+      "domain": "Trasporti e logistica",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "861",
+      "name": "Aviazione e spazio — Volo a vela",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "862",
+      "name": "Aviazione e spazio — Aerei antincendio",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "863",
+      "name": "Aviazione e spazio — Elicotteri civili",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "864",
+      "name": "Aviazione e spazio — Manutenzione velivoli educativa",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "865",
+      "name": "Aviazione e spazio — Cabina piloti simulata",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "866",
+      "name": "Aviazione e spazio — Gestione equipaggi",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "867",
+      "name": "Aviazione e spazio — Operazioni aeroportuali",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "868",
+      "name": "Aviazione e spazio — Cargo aereo",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "869",
+      "name": "Aviazione e spazio — Droni agricoli",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "870",
+      "name": "Aviazione e spazio — Droni cinematografici",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "871",
+      "name": "Aviazione e spazio — Robotica spaziale",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "872",
+      "name": "Aviazione e spazio — Rover planetari",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "873",
+      "name": "Aviazione e spazio — Missioni lunari",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "874",
+      "name": "Aviazione e spazio — Osservatori",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "875",
+      "name": "Aviazione e spazio — Satelliti meteo",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "876",
+      "name": "Aviazione e spazio — Reti satellitari",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "877",
+      "name": "Aviazione e spazio — Mission control",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "878",
+      "name": "Aviazione e spazio — Asteroidi",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "879",
+      "name": "Aviazione e spazio — Stazioni orbitali",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "880",
+      "name": "Aviazione e spazio — Esplorazione spaziale",
+      "domain": "Aviazione e spazio",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "881",
+      "name": "Scienza e tecnologia — Fisica quantistica educativa",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "882",
+      "name": "Scienza e tecnologia — Elettronica digitale",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "883",
+      "name": "Scienza e tecnologia — Microcontrollori",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "884",
+      "name": "Scienza e tecnologia — Circuiti logici",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "885",
+      "name": "Scienza e tecnologia — Stampa 3D",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "886",
+      "name": "Scienza e tecnologia — Fabbricazione digitale",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "887",
+      "name": "Scienza e tecnologia — Robotica industriale",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "888",
+      "name": "Scienza e tecnologia — Robotica domestica",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "889",
+      "name": "Scienza e tecnologia — AI etica",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "890",
+      "name": "Scienza e tecnologia — Machine learning",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "891",
+      "name": "Scienza e tecnologia — Visione artificiale",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "892",
+      "name": "Scienza e tecnologia — Cybersecurity difensiva",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "893",
+      "name": "Scienza e tecnologia — Crittografia educativa",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "894",
+      "name": "Scienza e tecnologia — Reti",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "895",
+      "name": "Scienza e tecnologia — Cloud computing",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "896",
+      "name": "Scienza e tecnologia — Basi dati",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "897",
+      "name": "Scienza e tecnologia — Programmazione visuale",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "898",
+      "name": "Scienza e tecnologia — Sviluppo videogiochi",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "899",
+      "name": "Scienza e tecnologia — Sistemi embedded",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "900",
+      "name": "Scienza e tecnologia — Internet of Things",
+      "domain": "Scienza e tecnologia",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "901",
+      "name": "Business e professioni — Contabilità simulata",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "902",
+      "name": "Business e professioni — Paghe educative",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "903",
+      "name": "Business e professioni — Inventario",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "904",
+      "name": "Business e professioni — Pianificazione finanziaria simulata",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "905",
+      "name": "Business e professioni — Imprenditoria sociale",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "906",
+      "name": "Business e professioni — E-commerce",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "907",
+      "name": "Business e professioni — Customer care",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "908",
+      "name": "Business e professioni — Project management",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "909",
+      "name": "Business e professioni — Event management",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "910",
+      "name": "Business e professioni — Hotel management",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "911",
+      "name": "Business e professioni — Turismo sostenibile",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "912",
+      "name": "Business e professioni — Gestione musei",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "913",
+      "name": "Business e professioni — Biblioteconomia",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "914",
+      "name": "Business e professioni — Farmacia simulata non clinica",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "915",
+      "name": "Business e professioni — Ottica educativa",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "916",
+      "name": "Business e professioni — Logistica sanitaria non clinica",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "917",
+      "name": "Business e professioni — Gestione palestra",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "918",
+      "name": "Business e professioni — Coworking",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "919",
+      "name": "Business e professioni — Lavanderia",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "920",
+      "name": "Business e professioni — Officina",
+      "domain": "Business e professioni",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "921",
+      "name": "Educazione e lingue — Italiano L2",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "922",
+      "name": "Educazione e lingue — Inglese conversazione",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "923",
+      "name": "Educazione e lingue — Francese",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "924",
+      "name": "Educazione e lingue — Spagnolo",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "925",
+      "name": "Educazione e lingue — Tedesco",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "926",
+      "name": "Educazione e lingue — Giapponese",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "927",
+      "name": "Educazione e lingue — Cinese mandarino",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "928",
+      "name": "Educazione e lingue — Arabo",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "929",
+      "name": "Educazione e lingue — Coreano",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "930",
+      "name": "Educazione e lingue — Lingue dei segni introduttive",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "931",
+      "name": "Educazione e lingue — Fonologia",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "932",
+      "name": "Educazione e lingue — Etimologia",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "933",
+      "name": "Educazione e lingue — Grammatica adattiva",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "934",
+      "name": "Educazione e lingue — Scrittura creativa",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "935",
+      "name": "Educazione e lingue — Comprensione testo",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "936",
+      "name": "Educazione e lingue — Educazione finanziaria",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "937",
+      "name": "Educazione e lingue — Educazione civica",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "938",
+      "name": "Educazione e lingue — Competenze digitali",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "939",
+      "name": "Educazione e lingue — Orientamento lavoro",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "940",
+      "name": "Educazione e lingue — Metodo studio",
+      "domain": "Educazione e lingue",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "941",
+      "name": "Musica e spettacolo — Pianoforte",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "942",
+      "name": "Musica e spettacolo — Chitarra",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "943",
+      "name": "Musica e spettacolo — Basso",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "944",
+      "name": "Musica e spettacolo — Batteria",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "945",
+      "name": "Musica e spettacolo — Violino",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "946",
+      "name": "Musica e spettacolo — Violoncello",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "947",
+      "name": "Musica e spettacolo — Fiati",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "948",
+      "name": "Musica e spettacolo — Percussioni",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "949",
+      "name": "Musica e spettacolo — Canto",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "950",
+      "name": "Musica e spettacolo — Coro",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "951",
+      "name": "Musica e spettacolo — Composizione",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "952",
+      "name": "Musica e spettacolo — Arrangiamento",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "953",
+      "name": "Musica e spettacolo — Produzione musicale",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "954",
+      "name": "Musica e spettacolo — Sound design",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "955",
+      "name": "Musica e spettacolo — DJ mixing",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "956",
+      "name": "Musica e spettacolo — Danza classica",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "957",
+      "name": "Musica e spettacolo — Danza moderna",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "958",
+      "name": "Musica e spettacolo — Hip hop",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "959",
+      "name": "Musica e spettacolo — Teatro",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "960",
+      "name": "Musica e spettacolo — Improvvisazione",
+      "domain": "Musica e spettacolo",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "961",
+      "name": "Viaggi e culture — Patrimoni UNESCO",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "962",
+      "name": "Viaggi e culture — Borghi italiani",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "963",
+      "name": "Viaggi e culture — Cammini storici",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "964",
+      "name": "Viaggi e culture — Vie romane",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "965",
+      "name": "Viaggi e culture — Archeologia mediterranea",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "966",
+      "name": "Viaggi e culture — Antico Egitto",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "967",
+      "name": "Viaggi e culture — Grecia classica",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "968",
+      "name": "Viaggi e culture — Roma antica",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "969",
+      "name": "Viaggi e culture — Mesopotamia",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "970",
+      "name": "Viaggi e culture — Via della seta",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "971",
+      "name": "Viaggi e culture — Giappone tradizionale",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "972",
+      "name": "Viaggi e culture — Cina imperiale",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "973",
+      "name": "Viaggi e culture — Culture del Golfo",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "974",
+      "name": "Viaggi e culture — Africa occidentale",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "975",
+      "name": "Viaggi e culture — Civiltà andine",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "976",
+      "name": "Viaggi e culture — Polinesia",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "977",
+      "name": "Viaggi e culture — Artico",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "978",
+      "name": "Viaggi e culture — Antartide",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "979",
+      "name": "Viaggi e culture — Geografia geopolitica educativa",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "980",
+      "name": "Viaggi e culture — Turismo accessibile",
+      "domain": "Viaggi e culture",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "981",
+      "name": "Accessibilità e nuovi formati — Audio-first",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "982",
+      "name": "Accessibilità e nuovi formati — Senza timer",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "983",
+      "name": "Accessibilità e nuovi formati — Un pulsante",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "984",
+      "name": "Accessibilità e nuovi formati — Comandi vocali offline",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "985",
+      "name": "Accessibilità e nuovi formati — Navigazione a scansione",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "986",
+      "name": "Accessibilità e nuovi formati — Supporto switch",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "987",
+      "name": "Accessibilità e nuovi formati — Lettura facilitata",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "988",
+      "name": "Accessibilità e nuovi formati — Comunicazione aumentativa simulata",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "989",
+      "name": "Accessibilità e nuovi formati — Memoria quotidiana",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "990",
+      "name": "Accessibilità e nuovi formati — Attenzione",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "991",
+      "name": "Accessibilità e nuovi formati — Rilassamento",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "992",
+      "name": "Accessibilità e nuovi formati — Respirazione non clinica",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "993",
+      "name": "Accessibilità e nuovi formati — Orientamento spaziale",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "994",
+      "name": "Accessibilità e nuovi formati — Coordinazione adattiva",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "995",
+      "name": "Accessibilità e nuovi formati — Puzzle alto contrasto",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "996",
+      "name": "Accessibilità e nuovi formati — Sottotitoli interattivi",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "997",
+      "name": "Accessibilità e nuovi formati — Giochi lingua dei segni",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "998",
+      "name": "Accessibilità e nuovi formati — Cooperazione asimmetrica",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "999",
+      "name": "Accessibilità e nuovi formati — Ritmo personalizzato",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    },
+    {
+      "category_id": "1000",
+      "name": "Accessibilità e nuovi formati — Intergenerazionali",
+      "domain": "Accessibilità e nuovi formati",
+      "status": "proposed_category",
+      "launchGate": "design-and-qa-required"
+    }
+  ],
+  "notes": [
+    "Categorie proposte, non giochi prodotti o pronti.",
+    "Reskin, duplicati, prompt e schede non contano come giochi completi.",
+    "Ogni titolo richiede meccaniche e contenuti distinti, licenze, accessibilità, sicurezza e QA individuale.",
+    "Attività con animali, caccia e sport motoristici devono essere trattate in contesti simulati e responsabili."
+  ]
+}

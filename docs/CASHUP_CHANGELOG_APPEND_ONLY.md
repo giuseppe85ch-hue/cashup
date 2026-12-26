@@ -1,0 +1,629 @@
+# CASHUP — registro append-only dei passaggi e delle decisioni
+Non modificare le voci precedenti. Ogni aggiornamento aggiunge una nuova voce con fonti, stato e commit.
+
+## 2026-12-24 — CASHUP-20261224-001
+- **Origine:** richiesta esplicita dell'utente in conversazione.
+- **Testo fedele:** l'utente chiede di salvare e aggiornare sempre ogni passaggio e ogni nuova idea nel progetto ed ecosistema CASHUP, mantenendo tutto disponibile e senza perdere nulla.
+- **Tipo:** vincolo operativo / richiesta di conservazione.
+- **Stato:** captured; protocollo implementato in `docs/CASHUP_CHANGE_CAPTURE_PROTOCOL.md`.
+- **Esito persistito:** indice Library, crosswalk tassonomico, protocollo append-only e registro master creati/aggiornati.
+
+## 2026-12-24 — CASHUP-20261224-002
+- **Origine:** recupero di conversazione storica del 21/12/2026, 23:34 UTC.
+- **Testo fedele:** catalogo giochi principale «più di 25 milioni»; «25 milioni non lo consideriamo più».
+- **Tipo:** decisione quantitativa utente.
+- **Stato:** approved_current.
+- **Effetto:** target principale superiore a 25.000.000; totale esatto e tetto superiore non specificati; nessuna soglia numerica primaria per giochi principali al lancio recuperata.
+- **Rettifica:** i valori 20.000.000 di giochi principali al lancio e 6.500.000 mini-giochi erano riepiloghi dell'assistente, non decisioni numeriche dell'utente; ritirati dalla policy attiva.
+
+## 2026-12-24 — CASHUP-20261224-003
+- **Origine:** memoria di conversazioni recenti e registro progetto.
+- **Testo fedele:** 20.000 mini-giochi in una sezione separata, non conteggiati nel catalogo principale.
+- **Tipo:** requisito quantitativo utente.
+- **Stato:** approved_current.
+- **Effetto:** 20.000 mini-giochi richiesti; tutti quelli inclusi nel lancio devono essere completi e QA approvati. Stato attuale: 20.000 concept, 4 prototipi, 0 release-verified.
+
+## 2026-12-24 — CASHUP-20261224-004
+- **Origine:** audit dei pacchetti Library.
+- **Tipo:** evidenza tecnica / riconciliazione asset.
+- **Stato:** documented_partial.
+- **Esito:** letti pacchetti iniziali web, Android WebView, Expo mobile v1/v2, backend starter, piano lancio globale e workbook economico; identificati mismatch wallet/schema, Steps non collegato nei vecchi scaffold, modello XLSX con premi ipotetici al 40% non approvato e differenze fra demo e stato live.
+
+
+## 2026-12-24 — CASHUP-20261224-005
+- **Origine:** recupero conversazioni storiche e confronto con audit Supabase live.
+- **Tipo:** registro provenienza approvazioni e rettifica stato tecnico.
+- **Esito:** create `CASHUP_FOUNDER_APPROVAL_PROVENANCE_2026-12-24.md` e addendum audit asset; distinte le approvazioni specifiche (Profumi, Pay, globalizzazione, AutoCare AI) dal «Procedi» generale e dalle proposte dell'assistente.
+- **Stato Supabase:** 4 Edge Functions risultano live nell'audit 24/12; vecchia scheda 19/11 senza Edge Functions è storica. MFA TOTP account e backup/restore restano non certificati.
+
+
+## 2026-12-24 — CASHUP-20261224-005
+- **Origine:** audit diretto dei JSON nel branch e dei dieci shard per catalogo.
+- **Tipo:** evidenza di struttura e conteggi, non approvazione commerciale.
+- **Risultato:** 33 divisioni economiche; 26 voci monetization; 84 moduli (1 active, 10 beta, 73 planned); 84 mapping modulo→divisione, tutti unici e validi; 7 divisioni senza modulo assegnato: division-05, 06, 23, 25, 27, 28, 32.
+- **Opportunità:** 5.000 + 500 + 500 + 1.230 = 7.230 record-occurrence. Non dichiarare 7.230 opportunità uniche; deduplicazione semantica ancora da svolgere.
+- **File persistito:** `docs/CASHUP_DIVISION_MONETIZATION_CROSSWALK_AUDIT_2026-12-24.md`; dettagli quantitativi aggiunti all'audit portfolio.
+- **Stato:** documented; source records preserved; no partner activation or spend.
+
+
+## 2026-12-24 — CASHUP-20261224-006
+- **Origine:** verifica read-only ripetuta sul progetto Supabase live alle 19:28 UTC.
+- **Tipo:** evidenza tecnica live.
+- **Risultato:** progetto ACTIVE_HEALTHY PostgreSQL 17.12; 20 tabelle applicative RLS, 16 FORCE RLS e 4 senza FORCE; 16 migrations; 4 Edge Functions ACTIVE; 550 agenti planned, 0 active/testing/task/approval; 1 progress gioco, 0 progressi contenuto, 0 ledger, 0 commissioni.
+- **Bloccanti:** RPC `cashup_save_game_progress` assente live; account-delete function assente; 6 FK BRAIN ON DELETE NO ACTION; warnings Auth/SECURITY DEFINER.
+- **Sicurezza operativa:** nessuna migrazione, DDL, DML, deploy, modifica RLS/Auth o spesa eseguita.
+- **File aggiornati:** `CASHUP_SUPABASE_LIVE_AUDIT_2026-12-24.md` e Master Ledger.
+
+
+## 2026-12-24 — CASHUP-20261224-007
+- **Origine:** ricalcolo diretto dei registri JSON del branch e verifica dei dieci shard opportunità.
+- **Tipo:** correzione audit / evidenza strutturale.
+- **Esito divisioni:** 84 moduli, 84 mapping unici; 27 divisioni con almeno un modulo, 6 senza modulo (division-05, 06, 23, 25, 27, 32). Corretto il precedente errore che includeva division-28, già mappata ad advertising-network.
+- **Distinzione:** sei divisioni senza modulo non sono le stesse sei divisioni senza categoria monetization diretta (division-01, 02, 03, 28, 30, 31).
+- **Esito opportunità:** 5.000 profit opportunities = 5.000 ID e titoli unici nei 10 shard, 100 settori, 50 per settore; 500 ad/affiliate opportunities = 500 ID e titoli unici; 500 detailed-ops = 500 ID e titoli unici. Tutti i 6.000 record sono backlog/not-implemented.
+- **Stato:** verificato sui file del branch; non equivale a validazione di mercato o implementazione.
+
+## 2026-12-24 — CASHUP-20261224-008
+- **Origine:** stato GitHub Actions sul commit `a3032f9e370814f508a8acc13fddd5d816d19d59`.
+- **Tipo:** evidenza CI.
+- **Esito:** product workspace SUCCESS; dependency security SUCCESS; native app validation non completa perché android-release è CANCELLED (expo-check SUCCESS); cross-platform: tile undo, Web/PWA, shared commerce security, orders/returns/settlements, account deletion migration regression, financial ledger, game progress owner isolation/RPC e trust report risultano SUCCESS nei job visibili; iOS project/JS bundle validation risulta CANCELLED. Non dichiarare l'intero workflow verde.
+- **Stato:** run 51653508586, 51653508424, 51653508440, 51653508523; verifica parziale, non release certification.
+
+## 2026-12-24 — CASHUP-20261224-009
+- **Origine:** nuova scansione paginata della Library.
+- **Esito:** 102 elementi totali in Library, 100 nella prima pagina e 2 nella seconda, nessun warning e nessun cursore residuo. Il precedente inventario di 53 artefatti CASHUP resta una classificazione per contenuto/nome, non coincide con i 45 nomi che contengono letteralmente CASHUP/CashUp; gli 8 artefatti CASHUP senza quella stringa devono restare inclusi. Il resto della Library comprende file non CASHUP e non va importato nel progetto.
+- **Stato:** metadata inventory complete for the 102 listed items; file-by-file content review and comparison remain partial.
+
+
+## 2026-12-24 — CASHUP-20261224-008
+- **Origine:** confronto del registro crosswalk con l'audit di prosecuzione 19:34 UTC e ricalcolo dei mapping effettivi.
+- **Correzione:** divisioni economiche raggiunte da moduli: 27, non 26. Divisioni senza moduli: 6 — division-05, 06, 23, 25, 27, 32. Division-28 ha due mapping.
+- **Distinzione:** sei divisioni senza categoria monetization diretta: division-01, 02, 03, 28, 30, 31. Questo è un insieme distinto dai sei senza moduli.
+- **Stato:** crosswalk corretto; le 33 divisioni e 26 voci monetization originali restano intatte.
+
+
+## 2026-12-24 — CASHUP-20261224-010
+- **Origine:** verifica GitHub/Library/Supabase di prosecuzione alle 19:40 UTC.
+- **Git:** branch head `fb642f4787b1b64486f79f039abb7c7e58abd923`, PR #32 open/draft/non-merged, 602 file e 40 directory, tree non troncato.
+- **CI:** product workspace, dependency security e expo-check in progress; cross-platform pending. Nessuna dichiarazione di CI verde.
+- **Library:** inventario completo metadata 102 file; dettagli binari in `CASHUP_LIBRARY_INVENTORY_2026-12-24.md`; contenuti JPEG e test APK restano parziali.
+- **Stato:** append-only snapshot, nessuna modifica produzione, merge, deploy o spesa.
+
+
+## 2026-12-24 — CASHUP-20261224-011
+- **Origine:** nuova richiesta del fondatore di accelerare il recupero integrale, aggiornare tutto e conservare ogni passaggio nel progetto.
+- **Verifica GitHub:** branch integrazione/PR #32 allineati a head `8efd6155d5faa2ff47fbb5fe486d40ebdf378c63`; PR #32 open, draft, non merged. Albero ricorsivo 642 oggetti, non troncato; `main` 78 oggetti. Compare: branch 2.137 commit ahead e 2 commit behind main; sincronizzazione da riconciliare, non automatizzare.
+- **Inventario:** 192 documenti docs, 136 file ecosystem, 127 script, 61 file games e 42 file supabase. 20 PR aperte e 26 issue aperte nello snapshot.
+- **Fonti lette in questa tranche:** recovery index, master recovery inception-to-date, master archive recovery, master ecosystem spec, deep ecosystem dossier, cumulative audit, completion program, historical PR reconciliation, founder approval provenance e Supabase live audit. Il file `CASHUP_GAMES_DECISIONS_2026-12-24.md` ha restituito 404 e va corretto/verificato nell'indice.
+- **CI sul head:** android-release ed expo-check cancellati; audit, product-workspaces e Cloudflare Pages in corso. Non equivale a CI completa né release.
+- **File persistito:** `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`, con inventario, discrepanze, stato, criteri e ordine accelerato.
+- **Limiti:** i 642 oggetti non sono stati tutti letti individualmente; 192 documenti e file di codice richiedono audit contenutistico sistematico. Tutti i thread di chat non sono disponibili come trascrizione integrale. Nessuna modifica live, merge, deploy produzione, spesa o contatto commerciale.
+- **Stato:** checkpoint documentale salvato e verificato; recupero e completamento complessivo ancora in lavorazione.
+
+
+## 2026-12-24 — CASHUP-20261224-011
+- **Origine:** issue #33 e confronto dei file giochi attivi sul branch.
+- **Tipo:** rettifica provenienza e coerenza di policy.
+- **Decisioni primarie:** catalogo principale oltre 25.000.000; nessun gate numerico principale al lancio recuperato; 20.000 mini-giochi separati. 16 prototipi arcade e 4 mini-game prototypes, nessuno release-verified.
+- **Correzioni:** `games/PLAYABLE_GAMES.md` non deve più riportare il target assistente 6.500.000; `scripts/validate-game-catalog-policy.cjs` non deve più presentare tale target nel messaggio di errore. Policy/index/catalogo mini e altri validator sono stati già riallineati in commit precedenti.
+- **Issue:** commento di provenienza pubblicato in issue #33 (comment ID 8044293905); issue resta open fino a CI e controllo incrociato finale.
+- **Stato:** aggiornamento su branch, non merge né release.
+
+
+## 2026-12-24 — CASHUP-20261224-012
+- **Origine:** snapshot ricorsivo Git tree del branch dopo le correzioni giochi.
+- **Esito:** inventario creato in `docs/CASHUP_REPOSITORY_INVENTORY_2026-12-24.md`, con percorso, blob SHA e byte per ciascuno dei 605 file esistenti allo snapshot; 40 directory; tree non troncato. Il manifest stesso è stato creato dopo lo snapshot e quindi non compare nella propria lista.
+- **Distribuzione:** docs 195, ecosystem 136, scripts 127, games 61, supabase 42, .github 5 e gli altri file root/componenti; estensioni principali: 199 MD, 131 JSON, 120 CJS, 71 HTML, 28 SQL.
+- **Limite:** manifest dei file e hash, non revisione completa del contenuto di tutti i 605 file.
+
+
+## 2026-12-24 — CASHUP-20261224-013
+- **Origine:** verifica incrociata di `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`, `games/catalog-policy.json`, `games/catalog-index.json` e `games/mini-games/catalog.json`.
+- **Correzione:** rimosse dalle note del catalogo le affermazioni obsolete di 20.000.000 giochi principali completi al lancio e di 20.000 mini-giochi già completi al lancio. Distinti obiettivi utente, concept indicizzati, prototipi e titoli release-verified.
+- **Provenienza:** il file decisioni giochi esiste in `docs/`; il 404 precedente era un percorso incompleto, non un file mancante. Stato rilevato: 20.000 concept main, 16 prototipi arcade, 20.000 concept mini, 4 prototipi mini, zero release-verified per entrambe le categorie.
+- **Repository:** corretti `games/catalog-index.json` e `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`; nessuna modifica a main, Supabase live, produzione, spese o provider.
+- **Limite:** correzione di coerenza documentale/policy; non equivale a completamento dei giochi o del progetto.
+
+
+## 2026-12-24 — CASHUP-20261224-010
+- **Origine:** confronto diretto di registry, specifications, workspace UI e migration SQL nel branch.
+- **Risultato:** 84 moduli, 84 specs, 420 workspace definitions, 84 mapping economici; 8 differenze registry status vs spec readiness.
+- **Stato cloud:** UI tenta `cashup_module_records` e `cashup_module_record_versions`; branch migrations creano le tabelle ma non risultano applicate live secondo l'audit 19:28 UTC. Fallback localStorage previsto.
+- **Correzione CI:** aggiornata la label dello step giochi nel workflow product-workspaces ai target attuali (>25M, nessun gate numerico principale, 20K mini separati).
+- **Path:** corretto riferimento al file giochi: nome effettivo `CASHUP-GAMES-DECISIONS-2026-12-24.md` con trattini.
+- **File:** `CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-014
+- **Origine:** parsing e confronto dei registri canonici 84 moduli, specifiche, tracciabilità economica e matrice 33 divisioni.
+- **Esito verificato:** 84 moduli nel registry (1 active, 10 beta, 73 planned); 84 specifiche (1 active, 2 beta, 81 planned); 8 stati discordanti (beta nel registry, planned nelle specifiche).
+- **Crosswalk:** 84 mapping coprono 27/33 divisioni; 6 senza mapping: division-05, 06, 23, 25, 27, 32. Le 26 voci del monetization map sono aree/prodotti e non possono essere assunte come division IDs.
+- **Persistenza:** risultati dettagliati aggiunti a `docs/CASHUP_RECOVERY_ACCELERATION_DEEP_AUDIT_2026-12-24.md`; nessuna modifica runtime o live.
+- **Limite:** verifica strutturale dei registri, non prova di implementazione, test o release dei moduli.
+
+
+## 2026-12-24 — CASHUP-20261224-016
+- **Origine:** ispezione puntuale dei due commit mancanti da `main` nel compare Git.
+- **Commit:** `75e366361ec6b5096a90b1508717102fadbd5a16` aggiunge `games/mini-games/reflex-arena.html`; `6da2bb95e02e9672db23509475d2f611666fe3d2` elimina lo stesso file come “unintended branch-only”.
+- **Effetto verificato:** il file esiste nel branch integrazione e non esiste in main; il delta netto è una cancellazione. Il branch ha 2.158 commit ahead e 2 behind nello snapshot.
+- **Decisione operativa:** nessuna sincronizzazione automatica, cherry-pick o merge; Reflex Arena è un prototipo nel catalogo mini branch e va revisionato nel diff prima di qualunque integrazione.
+- **Persistenza:** analisi aggiunta al deep audit. Nessuna modifica a main o produzione.
+
+
+## 2026-12-24 — CASHUP-20261224-011
+- **Origine:** verifica branch/main, CI, module specs e inventory al 19:48 UTC.
+- **Branch:** head `842a53fdf2dff11fa769470c5ab072e0cf759fc3`; tree 607 file; PR #32 open/draft/non-merged.
+- **Divergenza:** 2.170 commit ahead e 2 behind; i due commit mancanti su main includono la rimozione di Reflex Arena. Il branch conserva il prototipo e il test statico; merge non autorizzato.
+- **CI:** product/dependency in progress sul head; native queued; cross-platform pending.
+- **Moduli:** 84 registry, 84 specs, 8 readiness discrepancies; 420 workspace definitions. Migrazioni workspace non live.
+- **Inventario:** delta 604→607 file registrato nel file inventory.
+- **File:** `CASHUP_CONTINUATION_AUDIT_2026-12-24_1948.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-015
+- **Origine:** confronto dei requisiti storici di lancio giochi con il registro decisioni corrente; audit README, NATIVE_STEPS, account deletion gate, Supabase live audit e CI.
+- **Correzione storica:** aggiunto addendum di supersessione a `docs/CASHUP-LAUNCH-COMPLETENESS-REQUIREMENTS-2026-12-21.md`: i vecchi valori 20M giochi principali al lancio e 6,5M mini-giochi sono mantenuti solo come storia, non come target attivi.
+- **Prove operative:** Android Steps ha un test fisico documentato di 20 passi reali conteggiati come 38 (+90%), quindi accuratezza non superata. Android release e cross-platform CI osservate CANCELLED; expo-check, product-workspaces e dependency audit SUCCESS nella run osservata, ma non certificano la nuova versione workflow né il rilascio.
+- **Supabase:** account deletion e cloud game progress non risultano attivi live; 20 tabelle RLS, 16 FORCE, 4 non-FORCE; 16 migrations; 4 Edge Functions attive; 0 ledger e 0 commissioni nello snapshot.
+- **Persistenza:** deep audit aggiornato con prove e gate; nessuna modifica live, merge, deploy, spesa o provider.
+
+
+- **Origine:** snapshot aggiornato del compare Git e verifica dei registri canonici.
+- **GitHub:** branch integrazione 2.175 commit ahead e 2 commit behind rispetto a main; PR #32 ancora open/draft/non-merged. La divergenza dei due commit main è stata ispezionata: aggiunta e successiva rimozione di Reflex Arena.
+- **Governance:** 20 PR aperte; 10 issue aperte restituite dalla ricerca GitHub corrente. Conteggi aggiornati rispetto agli snapshot storici, non congelati come valori permanenti.
+- **CI associata al commit esaminato:** expo-check SUCCESS; product-workspaces SUCCESS; dependency audit SUCCESS; Android release CANCELLED; cross-platform CANCELLED. Il nome step di product-workspaces nella run conserva un'etichetta quantitativa storica, mentre il file workflow attuale è corretto; serve esecuzione nuova sul commit corrente per certificare la correzione.
+- **Stato:** branch non sincronizzato automaticamente, main invariato, nessun deploy o modifica live.
+
+
+## 2026-12-24 — CASHUP-20261224-017 — intestazione ripristinata
+Il blocco immediatamente precedente, aggiunto senza la propria intestazione durante una scrittura concorrente, documenta lo snapshot GitHub: 2.175 commit ahead / 2 behind, PR #32 open/draft/non-merged, 20 PR aperte e 10 issue aperte nella ricerca corrente; CI parziale (expo-check, product-workspaces e dependency audit SUCCESS; Android release e cross-platform CANCELLED). Il workflow product-workspaces nel branch è aggiornato, ma la run mostra ancora l'etichetta storica e va rieseguita sul commit corrente. Questo blocco è una registrazione di verifica, non certificazione di release.
+
+## 2026-12-24 — CASHUP-20261224-018 — snapshot di continuità
+- **Compare aggiornato:** branch integrazione 2.181 commit ahead e 2 commit behind rispetto a main; PR #32 open/draft/non-merged alla verifica.
+- **Persistenza:** index, deep audit, rettifica giochi, addendum ai requisiti storici e changelog append-only sono stati verificati nel branch.
+- **Nota concorrenza:** il branch ha ricevuto aggiornamenti concorrenti durante la sessione; i conteggi ahead e gli head SHA sono fotografie temporali e vanno riletti prima di ogni modifica o release.
+- **Limite:** il lavoro documentale e di audit è ancora in corso; nessuna affermazione di completamento assoluto dell'ecosistema o del software.
+
+
+## 2026-12-24 — CASHUP-20261224-012
+- **Origine:** lettura diretta dei sorgenti Kotlin/React Native/HTML e test statici contapassi.
+- **Risultato:** solo TYPE_STEP_COUNTER alimenta il totale; detector e accelerometro sono diagnostici; filtro delta non elimina falsi passi; il dato web resta locale e non premiato.
+- **Rischio confermato:** 20 passi reali → 38 conteggi (+90%) sul Poco M7 resta un fallimento fisico non risolto.
+- **Azione:** mantenere premi disattivati; completare test fisici e validazione server-side prima di usare i dati per punti o denaro.
+- **File:** `CASHUP_STEP_COUNTER_CODE_AUDIT_2026-12-24.md`.
+
+- `CASHUP_PAY_IMPLEMENTATION_AUDIT_2026-12-24.md`: stato provider, financial core, commerce/settlement migrations, review operator, ricavi locali e gate per attivazione.
+
+
+## 2026-12-24 — CASHUP-20261224-014
+- **Origine:** audit diretto di `autocare/core.js`, `autocare/index.html`, test e issue #39.
+- **Approvazione:** AutoCare AI è approvato come prodotto/IP CASHUP; non autorizza spese o integrazioni esterne.
+- **Stato reale:** prototipo locale garage/fuel/reminders/export; test di consumo e isolamento vehicleId. AI, OBD-II, cloud, sync, marketplace, officine, fleet e notifiche automatiche assenti.
+- **Rischio:** localStorage non cifrato; non presentare come prodotto AI o servizio commerciale operativo.
+- **File:** `CASHUP_AUTOCARE_AI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-015
+- **Origine:** lettura delle pagine Auctions Desk, Seller Catalog, Orders & Returns e test statici.
+- **Decisione preservata:** Auctions resta nel perimetro CASHUP; nessuna omissione o cancellazione.
+- **Stato reale:** tre desk localStorage, senza backend/Supabase/PSP; aste non vincolanti; catalogo seller non pubblica; Orders & Returns non incassa/rimborsa.
+- **Test:** controlli statici, non e2e transazionali.
+- **File:** `CASHUP_AUCTIONS_AND_COMMERCE_DESK_AUDIT_2026-12-24.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-016
+- **Origine:** audit dei sorgenti e test LocalPost/ReputaAI.
+- **Stato:** prodotti approvati come direzione; prototipi template-based/localStorage.
+- **LocalPost:** copy generator statico, draft CRUD locale, export; no LLM, social API, cloud o billing.
+- **ReputaAI:** risposte canned basate su rating, local status only; no LLM, review provider, publishing API, analytics reali o billing.
+- **Test:** controlli deterministici/statici, non e2e SaaS.
+- **File:** `CASHUP_LOCALPOST_REPUTAAI_IMPLEMENTATION_AUDIT_2026-12-24.md`.
+
+
+## 2026-12-24 — CASHUP-20261224-017
+- **Origine:** verifica integrata GitHub tree, PR #32, CI, branch comparison, Supabase live audit e audit verticali.
+- **Snapshot:** head `f5e44872685e0a7c2952222443616d68adfef3c3`, 613 file/653 entries, PR open/draft/non-merged; 2.205 ahead/2 behind; CI non completata sul medesimo head.
+- **Verticali verificati:** Steps, Pay, AutoCare, Auctions/Seller/Orders, LocalPost/ReputaAI e Fragrance.
+- **Inventario:** delta repository 604→613 path aggiunto; Library 102 file inventariati.
+- **File:** `CASHUP_CONTINUATION_AUDIT_2026-12-24_LATEST.md`.
+- **Vincoli:** nessun merge, deploy, migrazione live, spesa, provider, contratto o movimento di denaro.
+
+
+## 2026-12-24 — CASHUP-20261224-018
+- **Origine:** verifica job-level CI e branch head successiva all'audit integrato.
+- **Snapshot:** head `3f4b3f81ceccc61263513754bf9ef67810feb68e`; 614 file/654 entries; PR #32 open/draft/non-merged, 565 file changed; branch 2.212 ahead/2 behind.
+- **CI sul codice `f5e4487...`:** product workspace SUCCESS; dependency security SUCCESS; Expo check SUCCESS; 8 cross-platform jobs SUCCESS; Android release e iOS project/bundle CANCELLED.
+- **Interpretazione:** controlli automatici significativi superati, ma nessun APK/IPA di release certificato e nessuna release mobile completa.
+- **File aggiornati:** repository inventory, latest audit, master ledger e changelog.
+
+
+## 2026-12-24 — CASHUP-20261224-019
+- **Origine:** polling finale GitHub dopo gli aggiornamenti documentali.
+- **Head:** `312210888624f256128c895488cf54aef8ec18c4`; tree 614 file/654 entries.
+- **PR #32:** open/draft/non-merged, 565 files changed, mergeable_state unstable.
+- **Divergenza:** 2.218 ahead/2 behind.
+- **CI:** product in progress, security queued, native Expo in progress; nessun cross-platform completo sullo stesso head.
+- **Nessuna azione live:** merge, deploy, migration, spend o provider activation.
+
+
+## 2026-12-24 — CASHUP-20261224-020
+- **Origine:** lettura job-level dei run CI sul commit codice `312210888624f256128c895488cf54aef8ec18c4`.
+- **Success:** product workspace, dependency security, Expo check, tile undo, account deletion SQL, web/PWA.
+- **Pending:** Android release (setup-node step cancellato), shared commerce security, trust report, game progress isolation/RPC, commerce orders/returns.
+- **Cancelled:** iOS project/JS bundle, financial ledger integration.
+- **Conclusione:** CI non completa; nessuna release Android/iOS certificata.
+
+## 2026-12-25 — recupero e prosecuzione
+- Richiesta utente: recuperare, aggiornare e proseguire tutto CASHUP; conservare ogni idea e passaggio nel progetto. Dichiarare conclusione soltanto dopo verifica integrale.
+- Verificati 10 shard profit, 500 record ciascuno, 5.000 record totali (non prodotti realizzati). Crosswalk preliminare 26 voci commerciali / 33 divisioni economiche in `docs/CASHUP_PROFIT_AND_MONETIZATION_CROSSWALK_2026-12-25.md`; associazioni da validare a livello di funzione. Nessuna nuova spesa o attivazione.
+
+
+## 25/12/2026 — division revenue gates
+- `CASHUP_DIVISION_REVENUE_GATES_2026-12-25.md`: estratti 33 modelli economici e gate dalla matrice originale; non equivale a validazione commerciale o attivazione. Nessuna spesa autorizzata.
+
+
+## 25/12/2026 — crosswalk commerciale candidato
+- `ecosystem/commercial-crosswalk-candidates-2026-12-25.json`: 26 voci commerciali, 33 divisioni economiche, 84 collegamenti modulo; 8 divisioni senza corrispondenza diretta candidata. Collegamenti da validare per funzione, non nuove approvazioni o attivazioni.
+
+
+## 25/12/2026 — divisioni trasversali
+- `ecosystem/transversal-commercial-gaps-2026-12-25.json`: conservati scope, modelli economici e gate delle 8 divisioni senza corrispondenza commerciale diretta; non sono nuove approvazioni. Verificati 8 record su GitHub.
+
+
+## 25/12/2026 — controllo strutturale crosswalk
+- `scripts/validate-commercial-crosswalk.mjs`: aggiunto controllo di copertura, unicità, riferimenti bidirezionali e divisioni trasversali. Script salvato; esecuzione CI non verificata. Non certifica la validità commerciale o l'implementazione.
+
+
+## 25/12/2026 — verifica strutturale crosswalk
+- `CASHUP_CROSSWALK_VALIDATION_2026-12-25.md`: controlli equivalenti eseguiti sui dati del branch, superati; non è esecuzione CI dello script né verifica funzionale dell'intero ecosistema.
+
+
+## 2026-12-25 — CASHUP-20261225-001 — recupero approfondito e riconciliazione fonti
+- **Origine:** nuova richiesta esplicita del fondatore di recuperare nuovamente l'intero ecosistema, proseguire, accelerare, aggiornare e conservare ogni passaggio, dichiarando conclusione soltanto dopo verifica assoluta.
+- **Fonti rilette:** registro master, master ecosystem spec, recovery index, changelog, crosswalk validation, commercial crosswalk candidates e transversal gaps; ricerca semantica Library su documenti master, scheda Supabase storica, workbook economico, versioni HTML e scaffold Android.
+- **GitHub:** commit `7ff3e38a8a1c1b41fc38e3a5a3fba322c4a9a63b` esistente; nessun workflow push e nessuno status check restituito per quel commit. Elenco file PR #32 acquisito; non equivale a revisione di ogni file.
+- **Riconciliazioni:** distinzione tra schermate demo e funzionalità live; tra scaffold Expo e TWA/APK; tra scheda Supabase 19/11 e audit live successivo 24/12; tra cataloghi/concept e giochi release-verified; tra record opportunità e partner/ricavi.
+- **Nuovo file:** `docs/CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md`, commit `9306badf19dcc0fcdabb9ed7c49e329797b7a498`.
+- **Stato:** checkpoint documentale salvato; recupero Library/conversazioni/repository e completamento tecnico-funzionale restano aperti. Nessuna spesa, merge, deploy, migrazione live o attivazione provider.
+
+
+## 2026-12-25 — CASHUP-20261225-002 — audit CI, PR e Library
+- **Origine:** prosecuzione richiesta dal fondatore; verifica diretta GitHub/Actions e nuova ricerca semantica Library.
+- **Branch/PR:** head `d262d7397e394470f13e48ffa07abbab88592804`; PR #32 open, draft, non merged, mergeable; 2.247 commit e 572 file modificati. Combined status pending, zero status contexts.
+- **CI pull_request:** dependency security SUCCESS; product workspace checks SUCCESS; native app validation IN_PROGRESS (expo-check SUCCESS; android-release ancora in export JS bundle, build APK/emulator pending); cross-platform checks PENDING. La query push sul medesimo head ha zero run; non confondere gli eventi.
+- **Library:** ricerca semantica ha restituito 102 elementi e nessun cursore residuo; evidenziati documenti Android storici, scheda tecnica 19/11, prototipi HTML e tap-rush. Ricerca non equivale a revisione completa file-per-file dei 102 elementi.
+- **Nuovo audit:** `docs/CASHUP_DEEP_RECOVERY_CI_AND_LIBRARY_AUDIT_2026-12-25.md`, commit `ea4346483fa4da15139ba2b6d2e3a0dd9a9ec7d5`.
+- **Stato:** checkpoint verificabile salvato. Nessun merge, deploy, modifica live, spesa o provider attivato. La PR e i workflow devono essere ricontrollati poiché gli stati sono dinamici.
+
+
+## 2026-12-25 — CASHUP-20261225-003 — riconciliazione cataloghi, moduli e repository
+- **Nuova fotografia Git:** tree ricorsivo 662 entry, truncated=false; gli inventari 24/12 con 644/645 entry e 604/605 blob sono storici e vanno rigenerati. PR #32 open/draft/non-merged, 2.250 commit e 573 file al momento della lettura.
+- **CI sul head 99be351:** product workspace SUCCESS; dependency security SUCCESS; expo-check SUCCESS; android-release IN_PROGRESS; cross-platform PENDING. CI complessiva non verde.
+- **Decisioni giochi:** riletto `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`: principale >25M giochi distinti/completi; mini-games 20.000 separati; nessuna soglia primaria recuperata per giochi principali completi obbligatori al lancio. Le cifre storiche non vigenti restano archiviate.
+- **Moduli:** 84 record registry (1 active, 10 beta, 73 planned), 84 specifiche (readiness 1 active, 2 beta, 81 planned), 84 mapping economici. Otto status beta non corrispondono a readiness planned; discrepanza aperta.
+- **Library:** inventario 24/12 102 file, 53 artefatti CASHUP; APK debug e prototipi non sono release. La ricerca semantica non sostituisce esame contenutistico di ogni artefatto.
+- **Nuovo audit:** `docs/CASHUP_RECONCILIATION_CATALOGS_MODULES_REPOSITORY_2026-12-25.md`, commit `d6d0b266f5348068c766dbc74ad9ae69eef3f4d6`.
+- Nessun merge, deploy, migrazione live, provider, spesa o contratto.
+
+
+## 2026-12-25 — CASHUP-20261225-004 — riconciliazione registry/specification/CI
+- **Origine:** prosecuzione della richiesta di recupero integrale e audit diretto del branch.
+- **Verifiche:** 84 ID registry e 84 ID specifiche, nessun ID mancante/extra; 420 workspace definitions; 84 API/domain contracts; 1 active, 10 beta, 73 planned nel registry; 1 active, 2 beta, 81 planned nelle specifiche.
+- **Discrepanze confermate:** otto moduli con registry status beta e spec readiness planned; per gli stessi otto moduli differiscono anche le route (desk HTML vs route workspace). ID: security-continuity-desk, international-compliance-readiness, notice-appeals-desk, anti-fraud-reward-protection, monetization-control-center, revenue-settlement-reconciliation, pricing-unit-economics, financial-commerce-reconciliation.
+- **Analisi test:** validator SQL↔registry verifica status/route; validator implementation e readiness non confrontano status/readiness e route fra registry e specifiche. Non è stata applicata una correzione arbitraria: prima serve definire la semantica canonica dei campi.
+- **CI sul head e381e1c:** product workspace SUCCESS; dependency security SUCCESS; native app IN_PROGRESS (expo-check SUCCESS, android-release IN_PROGRESS); cross-platform PENDING. CI complessiva non verde.
+- **Repository:** tree 663 entry, non troncato; PR #32 open/draft/non-merged, 2.253 commit, 574 file modificati. Nomi file PR acquisiti, ma non equivale a revisione di tutte le 574 patch.
+- **Nuovo audit:** `docs/CASHUP_MODULE_REGISTRY_SPEC_RECONCILIATION_2026-12-25.md`, creato sul branch con commit `7f928d216bf0c36ab23a31f28ba56b3a3df72f33`.
+- **Limiti e sicurezza:** nessuna modifica a main, merge, deploy, migrazione Supabase live, spesa, provider o contratto. La revisione Library dei 102 file e la revisione patch per patch della PR restano attività distinte.
+
+
+## 2026-12-25 — CASHUP-20261225-005 — audit statico degli otto Governance & Economic Desks
+- **Origine:** prosecuzione recupero profondo del branch e verifica dei moduli governance/economia.
+- **Perimetro letto:** otto HTML desk, otto script di test, tre contratti JSON, registry, specifiche e tree ricorsivo; elenco file PR #32.
+- **Route:** tutte le otto pagine `/ecosystem/*.html` del registry esistono. Le otto route workspace nelle specifiche non sono dimostrate funzionanti: `/security` e `/monetization` corrispondono solo a directory senza `index.html`; sei route non hanno file/directory corrispondente. Nessun alias/redirect aggiunto.
+- **Funzionalità:** security, notice/appeals, anti-fraud e monetization sono prototipi browser-local; compliance è catalogo statico not-assessed; revenue reconciliation è read-only su registri locali; pricing è simulatore locale; financial-commerce è contratto branch-only/read-only con gap provider-event, journal source integrity e bank evidence ancora blocking.
+- **Test:** otto script presenti. Test statici e alcuni test di logica/calcolo; la lettura del codice non equivale a esecuzione e non prova runtime, sicurezza, multiutente, conformità o integrazioni live.
+- **Sicurezza operativa:** anti-fraud non collegato a Supabase/wallet/pagamenti/Play Integrity/Health Connect; premi restano sospesi fino a verifica server-side, test fisici e fondi partner ricevuti/riconciliati. Nessun dato live o pagamento attivato.
+- **Audit creato:** `docs/CASHUP_EIGHT_GOVERNANCE_DESKS_IMPLEMENTATION_AUDIT_2026-12-25.md`, commit `0cb3144b9f6cca9f5003d6664af1fff31cf45b04`.
+- **Limiti:** nessun codice funzionale o route modificati; nessun merge, deploy, migrazione live, spesa o provider.
+
+
+## 2026-12-25 — CASHUP-20261225-006 — nuova ricognizione completa metadata Library
+- **Fonte:** listing ricorsivo della Library, completato senza warning e senza cursore successivo.
+- **Conteggio:** 102 elementi; 36 JPEG, 32 PNG, 15 ZIP, 7 HTML, 3 TXT, 2 PDF, 4 APK, 2 XLSX, 1 JSON. Tre file non avevano MIME dichiarato (due APK e un XLSX), riclassificati per estensione.
+- **Pertinenza nominale:** 45 file con CASHUP/CashUp nel nome; 57 con nomi generici o non CASHUP. Suffissi variante non equivalgono automaticamente a duplicati binari.
+- **Ricerca semantica:** 93 risultati per query mirate, con ripetizioni tra query; non sono 93 file distinti né una revisione integrale.
+- **Nuovo documento:** `docs/CASHUP_LIBRARY_REINVENTORY_2026-12-25.md`, creato e poi corretto per la classificazione MIME; nessun contenuto Library modificato o eliminato.
+- **Limite:** il conteggio metadata non prova che tutti i 102 file siano stati letti, classificati o verificati binariamente. Restano esclusi dal repository i materiali personali/non pertinenti e non classificati.
+
+
+## 2026-12-25 — CASHUP-20261225-005 — deep audit Business Engine e cataloghi giochi
+- **Fonti verificate:** crosswalk commercial/economic, cost-funding matrix, module-economic traceability, division monetization map, validator crosswalk, portfolio/crosswalk docs; indice e 19 shard giochi principali; indice e 10 shard mini-games; tre cataloghi specializzati.
+- **Business Engine:** 33 divisioni economiche, 26 superfici commerciali, 84 moduli tracciati; 34 link candidati simmetrici; 8 divisioni trasversali identificate e preservate. Il validator controlla la struttura, non valida domanda/partner/ricavi/funzionalità live.
+- **Opportunità:** 7.230 record-occurrence aritmetici; deduplicazione semantica integrale non certificata, quindi non sono 7.230 opportunità uniche.
+- **Giochi principali:** 19 shard letti, 20.000 record; policy target minimo 25.000.001 giochi completi; 16 prototipi arcade e 0 release-verified. Rilevata discrepanza: i conteggi `count` delle 1.000 categorie sommano 10.000, non 20.000 record.
+- **Mini-games:** 10 shard letti, 20.000 record; 4 prototipi standalone descritti nel README; 0 release-verified.
+- **Cataloghi specializzati:** Machines & Mobility 326; Electronics & Technology 64; Electric Motors & Powertrain 120; totale 510 concept, non implementati.
+- **Conflitto storico:** expansion 21/12 propone 20M giochi launch-ready e 6,5M mini-games; non è normativa rispetto alla policy successiva (nessun launch gate numerico e 20K mini-games separati).
+- **Nuovo audit:** `docs/CASHUP_BUSINESS_ENGINE_AND_GAME_CATALOG_DEEP_AUDIT_2026-12-25.md`, commit `6e03c682a14284cef16494e63570eccf864ed4e0`.
+- **Nessuna spesa, merge main, deploy, migrazione live, attivazione provider o contatto esterno.**
+
+
+## 2026-12-25 — CASHUP-20261225-006 — Supabase live/source reconciliation and source recovery
+- **Live project read-only:** ACTIVE_HEALTHY, PostgreSQL 17.12.0.000, eu-west-1; 19 public tables, RLS 19/19, FORCE RLS 15/19.
+- **Migration drift:** 16 versions applied live (19/11–14/12) versus 17 migration files in branch (15/12–22/12); zero version overlap. Live migration history is not represented in current branch; do not apply branch migrations until baseline reconstruction.
+- **Edge Functions:** 4 live active; three BRAIN functions were not tracked in repo. Recovered exact deployed sources and committed: planner v3 `c90acabd59479cd0b8cc9a07aeff4e6b8c9d430a`, status v4 `aec4f71dfe7293581b19a69b1498714bdb012f26`, AI review v2 `876384698fb7b4c74b3a24030dd3d2491967ea0a`.
+- **Reward webhook drift:** live v1 lacks timestamp/replay window present in repo source. Aligned repo config to `verify_jwt=false` for HMAC webhook and scheduler; added config assertion test. No deploy.
+- **Account deletion:** function not deployed; six BRAIN FK references to Auth users remain NO ACTION live; migration `20261215040000` not applied. Fixed double-escaped Bearer whitespace parser in repo and added source assertion test; no account deletion or deploy.
+- **Game progress / commerce:** atomic game progress RPC absent live; orders, trust reports, financial ledger tables absent live. Reward/mission/app-visit RPCs exist.
+- **BRAIN:** 550 agents all planned; 263 read_only, 287 approval_required; autonomy false, emergency stop true, max automated spend €0, human approvals enabled.
+- **Advisors:** leaked password protection disabled; three authenticated-callable SECURITY DEFINER functions flagged; 13 unused indexes informational. Review documented; no grants/functions altered.
+- **Workflow label:** corrected stale text describing 20M game launch and 6.5M mini-game target.
+- **New audit:** `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`, commit `f68e43c571344a21b581ce263f2faceea3e1f3a8`.
+- **Safety:** no database DDL, migration apply, deploy, paid provider, spend, or production changes.
+
+
+## 2026-12-25 — CASHUP-20261225-007 — ricerca baseline migrazioni storiche in Library e chat
+- Letto integralmente `CASHUP_scheda_stato_tecnico_2026-11-19.txt`: documento inventario, non backup; contiene 12 nomi migration BRAIN ma non SQL; dichiara che il dump completo non fu creato.
+- Ispezionati gli archivi Library `CASHUP_backend_starter.zip`, `CASHUP_mobile_supabase_v2.zip`, `CASHUP_mobile_v1.zip`: il backend starter contiene schema SQL iniziale del 17/11, gli altri sono sorgenti app/client; nessuno contiene le 16 migrazioni applicate live.
+- Ricerca delle conversazioni recuperabili: nessun SQL, snippet, commit o riferimento file con le 16 definizioni; confermata l'assenza del backup completo nel controllo del 19/11.
+- Ispezionata anche `private.brain_agent_specs`: 550 righe, RLS attiva, `max_spend_eur=0`, lifecycle designed, collegate ai 550 agenti pubblici.
+- Aggiornato `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md` con l'esito negativo della ricerca e la distinzione tra snapshot DDL corrente e cronologia migration originale.
+- Nessun SQL inventato, nessuna migrazione o modifica live.
+
+
+## 2026-12-25 — CASHUP-20261225-008 — snapshot schema live Supabase
+- Eseguita query read-only dei cataloghi PostgreSQL; salvato `docs/CASHUP_SUPABASE_LIVE_SCHEMA_SNAPSHOT_2026-12-25.json`.
+- Snapshot verificato dal branch: 20 tabelle (19 public + private.brain_agent_specs), colonne/tipi/default/commenti, constraints, indici, flags RLS/FORCE RLS, policies, 9 funzioni e 5 trigger con definizioni/ACL/config disponibili.
+- Nessuna riga applicativa o dato utente incluso; non è un dump dati e non ricostruisce le 16 migration storiche mancanti.
+- Audit Supabase aggiornato con il riferimento snapshot. Nessuna modifica live.
+
+
+## 2026-12-25 — CASHUP-20261225-009 — mappatura completa version/name migration live
+- Recuperato dal catalogo Supabase il mapping esatto di tutte le 16 versioni live ai nomi migration.
+- Le prime 12 corrispondono alla scheda tecnica Library del 19/11; altre 4 (create_cashup_daily_steps, player_progress_saves, cashup_engagement_rewards_notifications, harden_cashup_definer_search_paths) non erano riportate nella scheda.
+- Confronto con branch: 17 file migration dal 15/12 al 22/12; nessuna delle 16 versioni live è presente nel branch.
+- Tabella completa aggiunta a `docs/CASHUP_SUPABASE_LIVE_AND_SOURCE_RECONCILIATION_2026-12-25.md`.
+
+
+## 2026-12-25 — CASHUP-20261225-010 — riconteggio completo categorie giochi
+- Letti e aggregati tutti i 19 shard del catalogo principale: 20.000 record, 20.000 ID univoci.
+- Riconteggio campo category: 171 etichette effettivamente usate; 100 presenti come existing_category, 8 presenti come planned_category, 63 mancanti dall'indice.
+- 37 record categoria con count discordante (29 esistenti: 100 indicati vs 200 reali; 8 pianificati: 0 indicati vs 100 reali).
+- 892 record tassonomici non usati; somma count indice 10.000 vs 20.000 record effettivi.
+- Dettaglio completo salvato in `docs/CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`; audit principale aggiornato.
+- Nessuna correzione automatica della tassonomia: occorre distinguere categorie canoniche, alias e sottocategorie preservando i valori raw.
+
+
+## 2026-12-25 — CASHUP-20261225-011 — ispezione completa ZIP Library e decisioni iniziali
+- Elencati e ispezionati tutti i 15 ZIP Library (Android, Expo/mobile, backend starter, prototipi web/v2, pacchetto completo, piano lancio globale e varianti).
+- Recuperati due SQL iniziali del 17/11: `CASHUP_backend_starter/schema.sql` e `CASHUP_pacchetto_completo/database/schema_iniziale.sql`. Sono starter schema, non la baseline live e non le 16 migrazioni applicate.
+- Confermato che nessuno dei 15 ZIP contiene le migration SQL live 19/11–14/12.
+- Conservate le decisioni storiche iniziali su CASHUP STEPS (100 punti/giorno), MVP, premi, affiliate, modello economico ipotetico 25.000 €/mese e piano globale country-by-country; non sovrascrivono la visione più recente.
+- Nuovo documento: `docs/CASHUP_HISTORICAL_LIBRARY_ARCHIVES_AND_EARLY_DECISIONS_2026-12-25.md`, commit `f92a5253f794a82a4f7ebad011e78aedb4535805`.
+- Aggiornato audit Supabase con il risultato dell'ispezione archivistica.
+
+
+## 2026-12-25 — CASHUP-20261225-012 — checkpoint cumulativo della continuazione
+- Aggiornato `docs/CASHUP_DEEP_RECOVERY_CHECKPOINT_2026-12-25.md` append-only con gli audit 004–011, il recupero dei tre sorgenti BRAIN, il fix account-delete, la snapshot Supabase, il riconteggio giochi, l'ispezione ZIP Library e gli esiti CI.
+- Stato GitHub registrato: head `1555b5bc0a4c4ae8a95a48e87e766832f96c8179`, tree 677 entry, PR #32 open/draft/non-merged, 2.300 commit, 585 file.
+- CI: Web/PWA 115 step success e test PostgreSQL principali success sul commit `5bc90fe2f0d892e87459f49e1745c08a1b29f3d2`; iOS/native ancora cancellato/queued; non dichiarata CI complessiva verde.
+- Il checkpoint conserva esplicitamente le attività successive e vieta la dichiarazione di chiusura senza prove.
+
+
+## 2026-12-26 — CASHUP-20261226-001 — registrazione benchmark Arcadify
+- Su indicazione esplicita dell'utente, Arcadify (Codester item 74380) viene registrato come benchmark funzionale per CASHUP ARCADE/GAMES.
+- Creato `docs/CASHUP_ARCADIFY_BENCHMARK_AND_INTEGRATION_PLAN_2026-12-26.md` con feature map (catalogo/discovery, player, gamification, community, raccomandazioni, moderation/admin, advertising/affiliate, SEO/internazionalizzazione), miglioramenti CASHUP, piano per fasi e criteri di accettazione.
+- Fonte: https://www.codester.com/items/74380/arcadify-laravel-html5-game-portal. La scheda dichiara 24K+ giochi importabili da sei network; i giochi non sono inclusi nel pacchetto. Prezzo visto nella verifica del 26/12/2026: 21 USD Regular License; il precedente ricordo di 15 USD è conservato come prezzo storico/non corrente.
+- Vincoli: benchmark e analisi approvati; nessun acquisto, spesa, contratto, account o attivazione provider autorizzati. Nessun codice/asset/contenuto Arcadify da copiare senza diritti. Nessuna integrazione o deploy dichiarati completati.
+- La registrazione non altera target CASHUP: >25.000.000 giochi principali distinti e completi e 20.000 mini-giochi separati; titoli esterni non contano come IP originale CASHUP.
+- Documento e indice recovery aggiornati nel branch `integration/cashup-main-sync-2026-12-24`.
+
+
+## 2026-12-26 — CASHUP-20261226-002 — piano accelerato di completamento dell'ecosistema
+- Registrato il piano master `docs/CASHUP_ACCELERATED_EXECUTION_MASTER_PLAN_2026-12-26.md` con workstream separati: release engineering/PR, Supabase/backend/security, STEPS/antifrode, Games/Arcade, PAY/ledger/commerce, monetizzazione, prodotti/divisioni, internazionalizzazione, legal/IP/fiscalità e QA/operations.
+- Strategia: parallelizzare attività indipendenti; serializzare schema DB, auth/RLS, contratti condivisi, ledger e release. Nessun gate di sicurezza o qualità viene saltato per accelerare.
+- Stato CI rilevato sul commit `7f99c2029810244f5759b4cc508c17c14ec9be1f`: Web/PWA, Expo, product workspaces, Cloudflare Pages e test PostgreSQL principali SUCCESS; Android release e iOS project/bundle IN_PROGRESS. Esito finale non ancora disponibile.
+- PR #32 OPEN/DRAFT/NOT MERGED; 587 file cambiati, 334.123 additions, 1.605 deletions. Nessun merge o deploy eseguito.
+- Il piano distingue implementazione, test, build, store readiness e live release. Nessuna spesa, contratto, account o provider autorizzato.
+
+
+## 2026-12-26 — CASHUP-20261226-003 — validator per la distribuzione reale delle categorie giochi
+- Esteso `scripts/validate-games.mjs`, già eseguito dalla CI Web/PWA e dal test `test:game-catalog`, per confrontare i 19 shard e 20.000 record con `docs/CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json`.
+- Il controllo ora verifica conteggi per etichetta, 20.000 record/ID univoci, 171 etichette raw, etichette mancanti dall'indice tassonomico e discrepanze tra conteggi indice e uso reale. Le etichette originali non vengono rinominate o riallocate automaticamente.
+- Correzione di qualità/controllo, non completamento dei giochi: i 20.000 record restano concept; zero giochi release-verified. I target restano oltre 25.000.000 giochi principali completi e 20.000 mini-giochi distinti separati.
+- Nessun deploy, merge, spesa o modifica live. La verifica automatica del nuovo controllo è demandata alla CI avviata dal commit.
+
+
+## 2026-12-26 — CASHUP-20261226-004 — copertura monetizzazione delle 33 divisioni economiche
+- Preservati integralmente i 26 segmenti commerciali preesistenti in `ecosystem/division-monetization-map.json`.
+- Aggiunto il livello canonico `economicDivisionCoverage` con 33/33 divisioni, derivato dalla matrice `ecosystem/cost-funding-matrix.json`; ogni voce conserva scope, stato, modelli di ricavo, percorso di finanziamento e gate di attivazione.
+- Esteso `scripts/validate-ecosystem-implementation.mjs` per controllare copertura completa, unicità degli ID e coerenza di tutti i campi con la matrice economica sorgente.
+- La mappatura è classificazione e governance, non prova di prodotto operativo, ricavo, partner, campagna o provider attivo. Nessuna spesa, merge, deploy o attivazione esterna.
+
+
+## 2026-12-26 — CASHUP-20261226-005 — checkpoint CI verificato PR #41/#42/#43
+- PR #41 `fix/module-readiness-alignment-2026-12-26`: run cross-platform `51959667059` concluso SUCCESS sul commit head `974d74998a381d942e4eb20e97c6a77de5917cc5`; 9 job SUCCESS, inclusi Web/PWA, iOS project/bundle, trust report security, financial ledger, account deletion regression, game progress owner isolation, tile undo, commerce security, orders/returns/settlements. La correzione riguarda metadati/readiness degli 84 moduli, non promuove moduli a runtime attivo.
+- PR #42 `fix/game-factory-target-policy-2026-12-26`: run cross-platform `51960006174` concluso SUCCESS sul head `cb070c3d0c5b4e06259d42deef674b7bd4ab12c4`; 10 job SUCCESS, inclusi Web/PWA, iOS project/bundle, PostgreSQL trust/security, ledger, account deletion, game progress isolation, tile undo, commerce security e ordini/resi/settlement. La policy mantiene >25.000.000 giochi principali completi distinti e 20.000 mini-giochi separati; la CI valida policy/catalogo e contratti, non crea giochi completi.
+- PR #43 `integration/product-workspaces-hardening-2026-12-26`: run push `51959893289` e pull_request `51959898491` entrambi SUCCESS per `product-workspaces`. I test coprono i workspace/prototipi selezionati, non dimostrano AI reale, multi-tenant production, provider connessi o SaaS live.
+- Stato PR: #41, #42 e #43 restano OPEN/DRAFT/NOT MERGED; #42 mergeable true ma mergeable_state unstable allo snapshot. Nessun merge, deploy, migration live, provider activation, spesa o impegno esterno eseguito.
+- Limiti non chiusi: test fisico contapassi sul Poco M7/secondo Android; giochi effettivamente completi e QA-ready (release-verified attuali: 0); provider PAY e monetizzazione live; backend/AI/integrazioni production per i prodotti; legal/IP/fiscalità e store release.
+
+
+## CASHUP-20261226-006 — 26/12/2026 — correzione policy giochi e baseline PR
+- Corretto `games/FACTORY.md` con addendum append-only che prevale sulle soglie storiche errate 20M main al lancio e 6,5M mini-games.
+- Fonti attive riaffermate: oltre 25M giochi main distinti e completi; nessun numero di lancio main inventato; 20.000 mini-games separati e QA-ready per il lancio.
+- Commit: `45a7d7c61a20608ea61c004e2f1d3356f8962ce3` sul branch `integration/cashup-main-sync-2026-12-24`; `main` invariato.
+- PR #32 verificata OPEN/DRAFT/non merged. Quattro workflow sul parent commit erano SUCCESS; la CI del commit appena creato resta da verificare.
+- Ricerca dei tre titoli HTML del pacchetto nel repository senza corrispondenze. Integrazione codice ZIP non eseguita in questo evento.
+- Nessun deploy, migrazione live, attivazione provider, spesa, contratto o pubblicazione.
+
+
+## CASHUP-20261226-007 — 26/12/2026 — aggiornamento stato PR/CI
+- PR #32 head documentale `a9a677b8a958645167cd71e13b1986cd71570b7e`: OPEN/DRAFT/non merged, 588 file, mergeable false; branch 2.324 ahead/2 behind rispetto a main.
+- Ultimo head con workflow osservabili `5d6760083aa7f57e96ddeb0aecb74c2d62a6e81f`: security e product-workspaces SUCCESS; Expo-check SUCCESS, Android release CANCELLED; cross-platform incompleta con job in corso e job finanziario, ordini/resi/settlement e iOS cancellati. Non dichiarare CI completa o release mobile.
+- PR #41/#42/#43 OPEN/DRAFT/non merged e mergeable false allo snapshot aggiornato.
+- Nessun merge/deploy/migrazione live/provider/spesa/contratto/pubblicazione.
+
+
+## 2026-12-26 — CASHUP-20261226-001
+- **Origine:** archivio giochi caricato dall'utente il 26/12/2026 e verifica statica della copia revisionata.
+- **Tipo:** intake asset / evidenza tecnica.
+- **Esito:** inventariati tre prototipi HTML (Atelier Chef Express, Orbital Lab, Studio & Loft) e un hub di 1.500 concept (15 × 100). La copia originale fallisce `node --check` nel catalogo per una stringa spezzata; la copia revisionata supera il controllo sintattico in entrambi gli script.
+- **Limiti verificati:** prototipi e concept non sono giochi release-certified; i dati usano localStorage; non è stato verificato alcun collegamento a profilo, backend, ledger, anti-cheat o cloud sync. Nessun test browser/device.
+- **File di prova:** `docs/CASHUP_GAME_PACKAGE_INTAKE_AUDIT_2026-12-26.md`.
+- **Stato:** static syntax PASS sulla copia revisionata; integrazione runtime e QA ancora aperte. Nessun merge, deploy, migrazione live o spesa.
+
+
+## 2026-12-26 — CASHUP-20261226-002
+- **Origine:** richiesta del fondatore di completare l'ecosistema e aumentare la capacità di generare ricavi reali e diversificati.
+- **Tipo:** strategia commerciale / prioritizzazione / discovery.
+- **Deliverable:** `docs/CASHUP_REVENUE_ENGINE_EXECUTION_PLAN_2026-12-26.md`.
+- **Priorità di validazione:** B2B SaaS verticali e strumenti professionali; Software/Licensing/API; affiliate/referral B2B; seller/commerce; sponsorship; Games/Media; consumer ecosystem come abilitatore.
+- **Nuove ipotesi candidate:** Local Growth Desk, Review-to-Revenue, Fleet & Workshop Desk, Seller Copilot, Partner Campaign Desk, Licensing Hub, Document Operations, Training & Simulation Studio, Local Deals Network, API Metering & Reseller.
+- **Controlli:** unit economics basati su misure/preventivi; ricavi distinti da commissioni promesse e incassi; nessuna spesa, contatto, contratto, provider, transazione live, merge main o deploy autorizzati.
+- **Stato:** piano registrato; nessuna vendita/entrata/validazione di mercato dichiarata.
+
+
+## 2026-12-26 — CASHUP-20261226-008 — espansione approvata delle opportunità di ricavo
+- **Origine:** approvazione dell'utente a integrare ulteriori idee CASHUP orientate a ricavi reali.
+- **Deliverable:** `docs/CASHUP_EXPANDED_REVENUE_OPPORTUNITIES_2026-12-26.md`.
+- **Contenuto:** 40 nuove ipotesi in sei famiglie: automazione PMI; verticali professionali; documenti/compliance; commerce e reti; tecnologia/AI; media, formazione e loyalty. Sommate alle 10 opportunità del piano Revenue Engine, il backlog esplicito documentato contiene 50 proposte candidate.
+- **Metodo:** validare buyer, problema, domanda, prezzo, cost-to-serve, margine, acquisizione, dipendenze e rischi prima dello sviluppo prioritario.
+- **Stato:** integrazione strategica approvata; nessun cliente, vendita, contratto, incasso o ricavo verificato. Nessuna spesa, contatto, provider, transazione live, merge main o deploy autorizzato.
+
+
+## 2026-12-26 — CASHUP-20261226-009 — seconda espansione del portafoglio ricavi
+- **Origine:** approvazione dell'utente a integrare ulteriori idee CASHUP che possano generare ricavi reali.
+- **Deliverable:** `docs/CASHUP_REVENUE_OPPORTUNITY_EXPANSION_II_2026-12-26.md`.
+- **Contenuto:** 50 nuove ipotesi in cinque famiglie: revenue operations e automazione commerciale; operazioni verticali e gestione asset; amministrazione/finanza operativa; commerce e reti; AI/dati/contenuti.
+- **Totale backlog esplicitamente catalogato:** 100 ipotesi candidate nei due portafogli espansi + 10 idee iniziali del Revenue Engine = 110 proposte documentate. Il conteggio è di voci catalogate, non di opportunità uniche dopo deduplicazione, prodotti implementati o ricavi.
+- **Metodo:** deduplicazione con moduli/prodotti CASHUP e validazione di buyer, domanda, prezzo, costo di erogazione, margine, acquisizione, incasso e rischi.
+- **Stato:** registrazione strategica; nessuna validazione commerciale, vendita, cliente, contratto o incasso dimostrato. Nessuna spesa, contatto, provider, transazione live, merge main o deploy autorizzato.
+
+
+## 2026-12-26 — CASHUP-20261226-010 — rettifica conteggio backlog opportunità
+- Correzione aritmetica append-only dell'evento `CASHUP-20261226-009`: i due portafogli espansi contengono 40 + 50 = 90 voci; aggiungendo le 10 idee iniziali del Revenue Engine, il totale catalogato è **100 ipotesi**, non 110.
+- La rettifica riguarda esclusivamente il conteggio aggregato. I registri originali restano intatti; il totale non rappresenta opportunità deduplicate, domanda validata, prodotti realizzati o ricavi.
+
+
+## 2026-12-26 — CASHUP-20261226-011 — deduplicazione e prime offerte commerciali
+- **Fonti verificate:** registry 84 moduli, crosswalk 84→33 divisioni, matrice economica, audit LocalPost/ReputaAI, AutoCare e PAY.
+- **Deliverable:** `docs/CASHUP_REVENUE_PORTFOLIO_DEDUP_AND_SELLABLE_OFFERS_2026-12-26.md`.
+- **Risultato:** 100 ipotesi raggruppate in 11 linee di offerta candidate, con moduli riutilizzabili, stato reale, demo minima, gate e ordine di validazione.
+- **Priorità operativa:** ReputaAI, LocalPost, AutoCare, Document Operations, Licensing Hub; poi Seller/Local Growth/Fleet/Business Control/Partner Campaign/Creator.
+- **Limite:** ranking tecnico basato su riuso e dipendenze, non su evidenza di domanda o previsione ricavi. Nessuna idea cancellata.
+- **Sicurezza:** nessuna spesa, contatto, contratto, provider, transazione, migrazione live, deploy o merge main autorizzato.
+
+## 2026-12-26 — CASHUP-20261226-012 — allineamento tecnico del lancio progressivo GAMES
+- **Decisione utente:** prima release con 3 giochi principali completi e 20 mini-giochi completi; il catalogo di lungo periodo resta intatto (oltre 25.000.000 giochi principali e 20.000 mini-giochi separati).
+- **Baseline verificata:** 16 prototipi principali, 4 prototipi mini-game, zero giochi release-verified in entrambe le linee. Quindi 16 mini-giochi ulteriori da implementare e QA; 3 giochi principali da selezionare/completare e QA. I prototipi non sono conteggiati come release-ready.
+- **Correzioni tecniche committate sul branch:** indice games/catalog-index.json aggiornato a 3/20; games/mini-games/catalog.json mantiene 20.000 come target di catalogo e registra 20 come gate iniziale; scripts/validate-game-catalog-policy.cjs allineato alla policy; etichetta del workflow product-workspaces aggiornata. La policy canonica games/catalog-policy.json già riportava 3/20.
+- **CI:** la run PR precedente aveva fallito sui controlli di coerenza dei vecchi valori. Le correzioni sono state committate, ma non è ancora disponibile una nuova run PR con esito verificabile; la run push del workflow ha restituito failure senza job esposti, quindi non viene considerata prova di test.
+- **Repository:** branch integration/cashup-main-sync-2026-12-24; ultimo head verificato al momento della registrazione 733b30cb55f19d12ee2f854450b730d14f7bf7af; PR #32 OPEN/DRAFT/non merged, mergeable true allo snapshot. Nessun merge, deploy, pubblicazione o attivazione provider.
+- **Prossima fase:** selezionare i 3 giochi principali sulla base di gameplay reale e completezza; implementare i 16 mini-game mancanti riutilizzando i 4 prototipi senza contarli come pronti; introdurre manifest di release, smoke test mobile, QA accessibilità/localizzazione e progressi persistenti; lavorare in parallelo sulle altre divisioni CASHUP.
+
+
+## 2026-12-26 — CASHUP-20261226-013 — rifinitura dei quattro mini-giochi e congelamento perimetro lancio
+- **Decisione utente:** completare e rifinire esclusivamente i quattro mini-giochi esistenti (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit); dopo questa attività non dedicare altro sviluppo ai giochi e concentrare le risorse sul resto dell'ecosistema CASHUP. Nessun altro gioco richiesto per il lancio.
+- **Modifiche codice:** introdotti fallback sicuri per lettura/scrittura dei record locali in Memory Grid, Number Sprint e Brick Orbit; Reflex Arena ora abilita direttamente il pulsante di replay al termine, cancella il timer pendente e applica il controllo da tastiera anche al tap anticipato.
+- **Repository:** modifiche sul branch `integration/cashup-main-sync-2026-12-24`; head al momento della registrazione `4b0f288a7a1b88a89dbe5805671147308f442f81`; PR #32 resta OPEN/DRAFT/non merged. Nessun merge, deploy o pubblicazione.
+- **Gate:** modificata la policy mini-games per sostituire il precedente gate di 20 con 4 giochi selezionati. I quattro restano prototipi fino a esecuzione dei test automatici, runtime, dispositivi reali, accessibilità e regressione. CI non ancora verificata al momento di questa registrazione.
+- **Limite:** non si dichiara completata la certificazione di lancio. La decisione congela ulteriore espansione giochi, non elimina la visione di lungo periodo del catalogo.
+
+
+## 2026-12-26 — CASHUP-20261226-014 — verifica contapassi
+- Audit dei sorgenti e bridge nativo completato; `TYPE_STEP_COUNTER` è la sola fonte del totale, detector e accelerometro restano diagnostici.
+- CI native app validation sul commit `4deeafdee648589f52601cee0caa11ca637adc33`: Expo check e test nativi SUCCESS; APK compilato, bundle verificato, installato e avviato su emulatore Android. Artifact ID `17916795046`, 29.438.798 byte.
+- I file step del commit buildato risultano identici a quelli dell'head corrente `12cdd589175373f6a7e174816bc84bb7ffe70619`.
+- Feedback utente sulla prova recente: molto positivo, ma senza conteggi misurati. Rimane il precedente dato POCO M7 20→38 (+90%), quindi accuratezza fisica non ancora certificata. Non applicati fattori correttivi arbitrari.
+- Punti/premi restano sospesi fino alla prova fisica ripetibile; nessun merge o deploy.
+
+
+## 2026-12-26 — CASHUP-20261226-015 — rettifica evidenza contapassi
+- L'utente chiarisce che il precedente confronto POCO M7 4G (20 passi dichiarati contro 38 registrati) derivava da un conteggio manuale errato; il contapassi CASHUP stava contando correttamente.
+- Il dato 20→38 viene riclassificato come confronto non valido, non come anomalia tecnica. La prova più recente è confermata positiva dall'utente.
+- Nessuna correzione algoritmica va introdotta sulla base del vecchio dato. La documentazione QA è rettificata; la build Android/CI già verificata resta invariata.
+
+
+## 2026-12-26 — CASHUP-20261226-016 — sprint di lancio entro 30 giorni
+- **Decisione utente:** anticipare il lancio e completare entro un mese soltanto ciò che è indispensabile alla prima release; l'intero ecosistema resta intatto e viene sviluppato progressivamente dopo il lancio.
+- **Obiettivo temporale:** target di pubblicazione entro il 26/01/2027, subordinato ai gate go/no-go e alle approvazioni esterne; canale primario web/PWA, Android se build/firma/distribuzione sono pronte. Nessuna garanzia di tempi di revisione degli store.
+- **Perimetro P0:** account/profilo, CASHUP Steps, punti/missioni, wallet come registro non monetario, sicurezza/privacy/cancellazione account, web/PWA e build Android verificata se inclusa.
+- **Perimetro condizionato P1:** Rewards e cashback solo partner-funded e riconciliati; CASHUP PAY in sandbox fino ad autorizzazione del provider e gate legali/tecnici; Marketplace inizialmente vetrina/offerte, ordini reali solo con checkout e compliance verificati.
+- **Esclusioni esplicite sprint:** nessun completamento degli 84 moduli, nessuna espansione giochi (filone GAMES congelato), nessuna nuova divisione laterale. Le funzionalità non pronte restano disabilitate e non simulate.
+- **Deliverable:** `docs/CASHUP_LAUNCH_SPRINT_PLAN_2026-12-26.md`, con calendario 26/12–26/01, criteri di accettazione, gate go/no-go e snapshot CI.
+- **Baseline verificata:** branch head prima del piano `2792b9fe10162027eae81bbd64cab5ed56abf426`; PR #32 OPEN/DRAFT/non merged, 2.379 commit e 594 file modificati. Commit del piano `6e731040de7eb7551de22087f5538b42dae653a7`.
+- **CI sul baseline:** dependency security SUCCESS; job PostgreSQL esposti SUCCESS; web/PWA FAILURE in `scripts/test-game-taxonomy-expansion.cjs` (atteso `null`, ottenuto `0` per mainLaunchReadyGames); Android release FAILURE per HTTP 429 Maven Central su gson 2.9.1 dopo bundle JS riuscito; cross-platform QUEUED. Run 51980614010, 51980614034, 51980614025.
+- **Vincoli:** nessuna spesa, contratto, provider attivo, migrazione live, merge su main, deploy, pagamento reale, payout o cashback senza autorizzazione esplicita. Il target temporale non equivale a certificazione o promessa di approvazione store.
+
+
+## 2026-12-26 — CASHUP-20261226-017 — audit live Supabase per la release
+- **Tipo:** sola lettura; nessuna modifica a produzione.
+- **Progetto:** `fzcricigqqpzcujrenkf`, ACTIVE_HEALTHY, PostgreSQL 17.12, regione eu-west-1.
+- **Database:** 16 migrazioni live fino a `20261214142151`; le migrazioni successive branch-only non risultano applicate. Le tabelle core osservate hanno RLS attiva; policy owner-scoped per profili, passi, missioni, premi e ledger punti. `cashup_daily_steps` consente update del proprietario, quindi i totali client non sono prova anti-frode.
+- **Edge Functions:** quattro ACTIVE (brain-status, ad-reward-verify, brain-ai-review, brain-free-planner); `cashup-account-delete` non è live nonostante la UI la invochi. È un blocco P0 fino a deploy autorizzato e test su account usa-e-getta.
+- **PAY/Wallet:** nessun provider o checkout live osservato; migrazioni financial core/commerce non presenti nella history live; wallet UI dichiaratamente dimostrativo; punti sospesi.
+- **Avvisi security:** leaked password protection disabilitata; tre funzioni SECURITY DEFINER accessibili ad authenticated da revisionare (claim verified ad, claim verified mission, record app visit). Non modificare grants alla cieca; verificare ownership e necessità.
+- **Deliverable:** `docs/CASHUP_LAUNCH_READINESS_LIVE_AUDIT_2026-12-26.md`.
+- **Governance:** nessuna migrazione, configurazione, Edge Function, pagamento, provider, merge o deploy è stato modificato.
+
+
+## 2026-12-26 — CASHUP-20261226-018 — verifica CI accelerazione launch-core
+- **Origine:** workflow GitHub Actions sul commit PR head `2c5302f984cc762d461897e17994ce76ddc7dc85`, run `51981757794`, `51981757829`, `51981757824`, `51981757868`.
+- **Launch-core readiness:** SUCCESS; job account/Steps/Web/PWA/security contracts completato con successo. Nel log: `npm ci` senza vulnerabilità rilevate, test bridge nativo e diagnostica Steps PASS, contratto cancellazione account PASS, coerenza UI PASS.
+- **Dependency security:** SUCCESS.
+- **Cross-platform:** job PostgreSQL account deletion migration, shared commerce security, orders/returns/settlements, trust reports, financial ledger, game-progress owner isolation e tile undo SUCCESS. Web/PWA validation FAILED esclusivamente nel test `scripts/test-game-taxonomy-expansion.cjs`: il test si aspetta `null`, il registry restituisce `0` per `mainLaunchReadyGames`. La suite catalogo segnala anche 63 label mancanti nella tassonomia discovery e 37 usage-count mismatch. CASHUP GAMES resta fuori dallo sprint e congelato: nessuna modifica al catalogo o ai giochi effettuata.
+- **Native app:** `expo-check` SUCCESS; `android-release` ancora IN_PROGRESS allo snapshot. Validazione iOS project/JS bundle ancora IN_PROGRESS.
+- **Decisione operativa:** mantenere il gate games isolato senza falsificare il test né riaprire lo sviluppo GAMES; proseguire sui blocchi P0. Nessuna modifica live, migrazione, deploy, merge, spesa o provider.
+- **Stato:** evidenza CI verificata; snapshot temporale, da ricontrollare dopo il completamento delle run.
+
+
+## 2026-12-26 — CASHUP-20261226-019 — deploy controllato cancellazione account e separazione GAMES dal gate launch
+- **Autorizzazione:** l'utente ha autorizzato esplicitamente la distribuzione della funzione di cancellazione account in produzione e ha affidato il completamento del progetto con priorità al lancio.
+- **CI/repository:** commit `f1095d4f94872248dfd8a3b024f6e8da6a8ef264`; il controllo `test:game-taxonomy-expansion` è stato reso advisory con `continue-on-error: true`, mantenendo il test e i dati GAMES intatti e fuori dal gate bloccante del lancio.
+- **Supabase produzione:** Edge Function `cashup-account-delete` distribuita sul progetto `fzcricigqqpzcujrenkf`, stato ACTIVE, versione 1, `verify_jwt=true`; sorgente corrispondente al branch, SHA sorgente `cd2a1fb886b069bde5311fd8221dfa1bd5a4df50`. Autenticazione JWT, verifica utente, conferma esplicita, controllo user_id, service-role solo server-side e CORS allowlist mantenuti.
+- **Verifica:** Supabase restituisce la funzione ACTIVE e il codice distribuito. Il test statico `test:account-deletion` era PASS nel launch-core CI; **il test runtime su account usa-e-getta non è ancora stato eseguito**. Non è stato eliminato alcun account reale.
+- **CI:** launch-core readiness e dependency security SUCCESS sul commit; Android release ancora IN_PROGRESS nello snapshot; cross-platform e product-workspaces push risultavano FAILURE, cause non ancora diagnosticate. PR #32 resta draft/non-merged.
+- **Blocchi ancora aperti:** leaked-password protection disabilitata; tre warning SECURITY DEFINER da verificare senza revocare grants alla cieca; migrazioni core non ancora riconciliate/applicate in produzione; passi/punti e wallet/pagamenti reali non certificati. Nessun pagamento reale, payout, cashback, migrazione DB, merge o pubblicazione eseguiti.
+
+
+## 2026-12-26 — CASHUP-20261226-020 — audit distribuzione multi-store e OEM
+- **Origine:** richiesta esplicita dell'utente di estendere la presenza CASHUP a Huawei, Motorola e tutti i principali canali compatibili.
+- **Deliverable:** `docs/CASHUP_MULTI_STORE_OEM_DISTRIBUTION_PLAN_2026-12-26.md`, con matrice Google Play, Huawei AppGallery, Samsung Galaxy Store, Xiaomi GetApps, OPPO/vivo/Honor, mercati regionali, Apple App Store e Web/PWA.
+- **Chiarimento piattaforme:** Motorola è un target di compatibilità Android, non uno store separato. Amazon Appstore per smartphone Android è stato dismesso il 20/08/2025 e viene escluso dal piano di nuovi rilasci mobili.
+- **Audit codice:** `app.json` definisce Expo app CASHUP, package Android e bundle iOS `com.cashup.mobile`; `eas.json` ha profilo production Android App Bundle (AAB), mentre il workflow nativo controllato costruisce/verifica APK e avvio su emulatore Pixel 2. Il workflow non contiene build iOS/TestFlight né test OEM Huawei/Samsung/Motorola. `android-apk-matrix.yml` copre ABI APK ma non prova un AAB store firmato.
+- **CI snapshot:** run native `51983518132`: Expo-check SUCCESS, Android release IN_PROGRESS al momento della lettura; launch-core `51983518103` SUCCESS; dependency security `51983518118` SUCCESS. Stato temporale, da aggiornare a completamento job.
+- **Gap:** AAB firmato e test Play; test Huawei senza GMS e universal/split APK; device QA OEM; pipeline iOS archive/IPA/TestFlight; publisher accounts, schede localizzate, privacy/compliance e review store.
+- **Amazon:** fonte ufficiale Amazon conferma cessazione dell'Appstore Android mobile dal 20/08/2025; Fire TV/Vega è percorso distinto e non viene contato come store Android smartphone.
+- **Limiti:** nessun account publisher creato, nessuna spesa/SDK/contratto, nessun invio in review o pubblicazione eseguita.
+
+
+## 2026-12-26 — CASHUP-20261226-021 — audit perimetro gratuito e verifica Supabase
+- **Tipo:** audit repository + Supabase in sola lettura; nessuna modifica a produzione.
+- **Repository:** la home mantiene saldo dimostrativo, punti Steps sospesi, Rewards future, cashback non attivo e Wallet senza denaro/transazioni. La scheda GAMES è fuori dal percorso iniziale e resta nella roadmap.
+- **Supabase:** `cashup-account-delete` ACTIVE v1, verify_jwt=true; test runtime con account usa-e-getta ancora da eseguire. `cashup-ad-reward-verify` ACTIVE v1, verify_jwt=false, callback firmato HMAC lato provider.
+- **Dati:** snapshot delle tabelle `cashup_ad_reward_events`, `cashup_mission_verifications` e `points_ledger`: zero righe in ciascuna al momento del controllo.
+- **Security:** tre funzioni SECURITY DEFINER sono eseguibili da authenticated. Le definizioni controllano auth.uid(); le funzioni di claim richiedono record verificati non ancora reclamati e usano lock di riga; la funzione app visit assegna zero punti. I warning restano aperti fino a revisione ACL/test. Leaked-password protection resta disabilitata e non è stata modificata.
+- **Privacy/termini:** entrambi i documenti sono bozze con campi titolare/contatti e altri contenuti da completare e sottoporre a verifica; non sono pronti per la pubblicazione.
+- **Deliverable:** `docs/CASHUP_FREE_LAUNCH_GATE_AUDIT_2026-12-26.md`.
+- **Gate P0:** test runtime account deletion, revisione Auth/SECURITY DEFINER, privacy/termini definitivi, QA Steps fisico/background, AAB firmata e test Play, verifica del pacchetto contro funzioni commerciali non abilitate.
+- **Vincoli:** nessuna migrazione/deploy/configurazione live, pagamento, payout, cashback, provider, spesa, contratto, merge main, invio in review o pubblicazione.
+
+
+## 2026-12-26 — CASHUP-20261226-022 — verifica FK account deletion
+- **Tipo:** sola lettura su schema e conteggi aggregati Supabase; nessuna modifica DB.
+- Rilevate due FK `NO ACTION` verso `auth.users` in `public.affiliate_clicks.user_id` e `public.commissions.user_id`; in presenza di righe collegate possono bloccare la cancellazione Auth.
+- Conteggi snapshot: zero righe con user_id non nullo in entrambe le tabelle. Non risultano quindi blocchi da queste due tabelle nello snapshot, ma il rischio futuro resta.
+- Altre tabelle core user-linked ispezionate usano CASCADE; alcune tabelle BRAIN usano SET NULL/azioni di conservazione.
+- Creato `docs/CASHUP_ACCOUNT_DELETION_FK_AUDIT_2026-12-26.md`.
+- Nessuna modifica FK, cancellazione dati, migrazione o test su account reale. Il runtime test con account usa-e-getta resta obbligatorio.
+
+
+## 2026-12-26 — CASHUP-20261226-023 — differenziale webhook rewarded ads live/branch
+- **Tipo:** confronto read-only, nessun deploy o accesso/modifica ai secrets.
+- Edge Function live `cashup-ad-reward-verify` ACTIVE v1, verify_jwt=false: il codice live usa HMAC ma non verifica timestamp firmato/finestra temporale anti-replay.
+- Sorgente branch `supabase/functions/cashup-ad-reward-verify/index.ts` SHA `63f7390d947504810582b275094405d9b666ebb1`: richiede timestamp firmato, finestra 300 secondi, payload massimo 16 KB e risposte DB 500 distinte.
+- Il branch è più restrittivo; la funzione live non è stata aggiornata. Ads e punti da rewarded ads restano fuori dal primo rilascio gratuito.
+- Deliverable: `docs/CASHUP_AD_REWARD_WEBHOOK_LIVE_DIFF_AUDIT_2026-12-26.md`.
+- Nessun provider, secret, deploy, transazione o modifica live. Futuro deploy solo dopo test e autorizzazione esplicita.

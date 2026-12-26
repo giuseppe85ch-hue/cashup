@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-no-contact-or-application",
+  "title": "CASHUP additional direct sponsorship prospects — logistics and semiconductor esports",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "SPONSOR-NEW-005",
+      "name": "DHL Group",
+      "sector": "Global logistics, sports, fashion, culture and motorsport",
+      "type": "Direct strategic sponsorship prospect",
+      "fit": "Potential alignment with CASHUP Games, Motors, Machines & Mobility, Travel, Live and international competitions; DHL documents esports and motorsport partnerships and fan-facing activations.",
+      "source": "Official brand partnerships page documents DHL and ESL FACEIT Group collaboration, esports/mobile game activations and motorsport/event logistics.",
+      "url": "https://group.dhl.com/en/about-us/the-group/brand-partnerships.html",
+      "status": "researched-not-contacted",
+      "terms": "No public CASHUP sponsorship price or minimum guarantee. Logistics support may be in-kind and must not be recorded as cash revenue.",
+      "next": "Explore a cash sponsorship or paid activation separately from any logistics/in-kind offer; require written scope, territory, rights, cash amount and payment schedule."
+    },
+    {
+      "id": "SPONSOR-NEW-006",
+      "name": "Advantest",
+      "sector": "Semiconductor test technology and esports",
+      "type": "Direct sponsorship prospect",
+      "fit": "Potential alignment with CASHUP Games, Arcade, esports, Electronics & Technology and Singapore/APAC events.",
+      "source": "Official sponsorship page documents Counter-Strike 2 Major Singapore 2026 partnership with PGL.",
+      "url": "https://www.advantest.com/en/about/sponsorship/",
+      "status": "researched-not-contacted",
+      "terms": "No public rate card or CASHUP-specific application acceptance. Sponsorship of a major event does not imply a general open sponsorship budget.",
+      "next": "Identify regional sponsorship intake and determine whether CASHUP can offer measurable APAC esports inventory after launch."
+    }
+  ],
+  "activity": {
+    "contacted": 0,
+    "applications": 0,
+    "proposals": 0,
+    "contracts": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

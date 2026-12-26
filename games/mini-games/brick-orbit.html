@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07170f"><title>CASHUP · Brick Orbit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#07170f;color:#f2fff6;font:16px system-ui;display:grid;place-items:center;padding:16px}main{width:min(760px,100%);background:#10251a;border:1px solid #315c40;border-radius:22px;padding:20px}h1{margin:0;color:#9cf0b7;font-size:clamp(2rem,7vw,3rem)}p{color:#bfd5c5;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.stats div{background:#07170f;border-radius:12px;padding:10px;text-align:center}.stats b{display:block;color:#ffdb78;font-size:1.35rem}canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#06120b;border:1px solid #356448;border-radius:14px;touch-action:none} .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:11px;padding:12px 16px;background:#9cf0b7;color:#07170f;font-weight:800;font-size:1rem}button.secondary{background:#1b3827;color:#eaffef;border:1px solid #477456}button:focus-visible{outline:3px solid #ffdb78;outline-offset:3px}#status{min-height:2.5em;font-weight:650}small{color:#9db7a5}
+</style>  <link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-1">
+</head><body><main>
+<p><strong>CASHUP ARCADE · GIOCO ORIGINALE</strong></p><h1>Brick Orbit</h1>
+<p>Rompi tutti i mattoni, raccogli punti e supera livelli sempre più veloci. Muovi la racchetta con mouse, dito o frecce della tastiera.</p>
+<div class="stats"><div>LIVELLO<b id="level">1</b></div><div>PUNTI<b id="score">0</b></div><div>VITE<b id="lives">3</b></div><div>RECORD<b id="best">0</b></div></div>
+<canvas id="board" width="720" height="480" aria-label="Campo di gioco Brick Orbit"></canvas>
+<p id="status" role="status" aria-live="polite">Premi Inizia per lanciare la pallina.</p>
+<div class="actions"><button id="start">Inizia partita</button><button id="pause" class="secondary" disabled>Pausa</button><button id="reset" class="secondary">Ricomincia</button></div>
+<p><small>Gioco offline, senza acquisti o account. Il record resta salvato su questo dispositivo.</small></p>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d');
+const W=720,H=480, paddle={x:310,y:445,w:100,h:12}, ball={x:360,y:425,r:8,vx:3,vy:-4};
+let bricks=[],score=0,lives=3,level=1,running=false,paused=false,raf=0,started=false;
+const key='cashup_brick_orbit_best_v1';function readBest(){try{return Math.max(0,Number(localStorage.getItem(key))||0)}catch{return 0}}function saveBest(v){try{localStorage.setItem(key,String(v))}catch{}}let best=readBest();$('best').textContent=best;
+function makeBricks(){bricks=[];const rows=Math.min(4+level,8),cols=10,bw=58,bh=18,gap=10,left=35,top=45;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)bricks.push({x:left+c*(bw+gap),y:top+r*(bh+gap),w:bw,h:bh,hp:1+(r%3===0&&level>1?1:0),alive:true});}
+function stats(){$('score').textContent=score;$('lives').textContent=lives;$('level').textContent=level;$('best').textContent=best;}
+function status(s){$('status').textContent=s;}
+function resetBall(){ball.x=paddle.x+paddle.w/2;ball.y=paddle.y-15;ball.vx=(Math.random()<.5?-1:1)*(2.5+level*.25);ball.vy=-(3.5+level*.3);}
+function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#10251a';ctx.fillRect(0,0,W,H);for(const b of bricks){if(!b.alive)continue;ctx.fillStyle=b.hp>1?'#e7b84f':'#48d98a';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#d8ffe3';ctx.strokeRect(b.x,b.y,b.w,b.h)}ctx.fillStyle='#f1fff5';ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fillStyle='#ffdc78';ctx.fill();}
+function end(message){running=false;paused=false;cancelAnimationFrame(raf);$('pause').disabled=true;$('pause').textContent='Pausa';$('start').disabled=false;if(score>best){best=score;saveBest(best);stats()}status(message+' Punteggio: '+score+'.');draw();}
+function frame(){if(!running||paused)return;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<ball.r||ball.x>W-ball.r)ball.vx*=-1;if(ball.y<ball.r)ball.vy*=-1;
+if(ball.vy>0&&ball.y+ball.r>=paddle.y&&ball.y-ball.r<=paddle.y+paddle.h&&ball.x>=paddle.x&&ball.x<=paddle.x+paddle.w){const hit=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);ball.vx=hit*5;ball.vy=-Math.max(3.5,Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy));}
+for(const b of bricks){if(!b.alive)continue;if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){b.hp--;if(b.hp<=0){b.alive=false;score+=10}else score+=3;ball.vy*=-1;break;}}
+if(ball.y>H+ball.r){lives--;stats();if(lives<=0){end('Partita terminata.');return}resetBall();status('Hai perso una vita. Continua!');}
+if(bricks.every(b=>!b.alive)){level++;makeBricks();resetBall();status('Livello '+level+'! La velocità aumenta.');stats();}
+draw();raf=requestAnimationFrame(frame);}
+function start(){cancelAnimationFrame(raf);score=0;lives=3;level=1;paddle.x=(W-paddle.w)/2;makeBricks();resetBall();running=true;paused=false;started=true;$('start').disabled=true;$('pause').disabled=false;$('pause').textContent='Pausa';status('Partita in corso: distruggi i mattoni!');stats();draw();raf=requestAnimationFrame(frame);}
+function move(clientX){const r=canvas.getBoundingClientRect();paddle.x=Math.max(0,Math.min(W-paddle.w,(clientX-r.left)*W/r.width-paddle.w/2));if(!running)draw();}
+canvas.addEventListener('pointermove',e=>move(e.clientX));canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture?.(e.pointerId);move(e.clientX);});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();paddle.x=Math.max(0,Math.min(W-paddle.w,paddle.x+(e.key==='ArrowLeft'?-34:34)));if(!running||paused)draw();}});
+$('start').addEventListener('click',start);$('reset').addEventListener('click',start);
+$('pause').addEventListener('click',()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'Riprendi':'Pausa';if(paused){cancelAnimationFrame(raf);status('In pausa. Premi Riprendi per continuare.')}else{status('Partita ripresa!');raf=requestAnimationFrame(frame)}});
+makeBricks();resetBall();draw();stats();
+})();
+</script></body></html>

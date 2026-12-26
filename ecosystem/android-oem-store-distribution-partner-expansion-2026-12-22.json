@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-no-submission",
+  "title": "CASHUP Android OEM App Store Distribution Partner Expansion",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "DIST-NEW-001",
+      "name": "Samsung Galaxy Store",
+      "sector": "Android app and game distribution",
+      "model": [
+        "App distribution",
+        "Paid apps and IAP",
+        "Subscriptions"
+      ],
+      "publicTerms": "Samsung states no sign-up or annual publishing fee. Standard developer share is 80% of net sales proceeds for paid apps/games and in-app items, and 85% for subscriptions, after applicable tax, refunds, payment and other deductions.",
+      "url": "https://developer.samsung.com/galaxy-store/faq.html",
+      "fit": "Important additional Android channel for CASHUP app and original games, subject to commercial seller verification and device/market eligibility.",
+      "eligibility": "Seller Portal registration and commercial seller status required to sell or distribute apps; country and bank/tax data must match.",
+      "priority": "high-platform-distribution",
+      "guaranteedIncome": false,
+      "nextStep": "Prepare a compliance and store-readiness checklist; verify Italy seller status, supported payment methods, payout threshold, settlement cycle and current terms before submission."
+    },
+    {
+      "id": "DIST-NEW-002",
+      "name": "Huawei AppGallery",
+      "sector": "Android app and game distribution",
+      "model": [
+        "App distribution",
+        "Paid apps",
+        "In-app purchases"
+      ],
+      "publicTerms": "Huawei's published standard paid-app terms show category-dependent commission; the retrieved paid-app agreement lists 30% for gaming and most categories outside education, with education at 20% for non-mainland markets. Separate historic incentive tables are dated and must not be assumed current.",
+      "url": "https://terms-drcn.platform.dbankcloud.cn/agreementservice/developer/getAgreementTemplate?agrType=1005&country=ove&language=en_us&version=2022012603",
+      "fit": "Strategic alternative Android distribution for CASHUP, particularly where Huawei AppGallery has meaningful regional presence.",
+      "eligibility": "Developer identity verification, AppGallery Connect, merchant service, bank and tax information; payment and territory availability must be confirmed.",
+      "priority": "high-platform-distribution",
+      "guaranteedIncome": false,
+      "nextStep": "Confirm current country-specific fee schedule, eligibility for Italian developer, merchant setup, tax documentation, settlement currency and supported IAP."
+    },
+    {
+      "id": "DIST-NEW-003",
+      "name": "Xiaomi GetApps / Mi Developer",
+      "sector": "Android app and game distribution",
+      "model": [
+        "App distribution",
+        "IAP",
+        "Subscription",
+        "Ad monetization"
+      ],
+      "publicTerms": "Xiaomi developer portal supports app submission, review, distribution, IAP and ad monetization. Published GetApps agreement states 70% developer share for general transactions and 80% for subscriptions, with monthly sales statements and settlement in USD or RMB; verify latest regional contract.",
+      "url": "https://global.developer.mi.com/",
+      "fit": "Relevant to CASHUP Android distribution and Xiaomi device reach; complements existing Android APK strategy.",
+      "eligibility": "Developer account, app submission and manual/automated review; IAP requires SDK and payment settlement setup.",
+      "priority": "high-platform-distribution",
+      "guaranteedIncome": false,
+      "nextStep": "Verify Italy/global territory support, exact current agreement, tax/bank requirements, IAP SDK obligations, settlement minimums and whether ad monetization is available in target markets."
+    }
+  ],
+  "classification": "These are distribution platforms, not sponsors paying CASHUP in advance. Revenue occurs only if approved apps/games generate eligible sales or in-app purchases.",
+  "hardStops": [
+    "Do not treat revenue-share percentages as guaranteed revenue; no sales or downloads are promised.",
+    "No developer account creation, seller registration, app submission, SDK integration, store exclusivity or publication without founder approval.",
+    "Verify current country-specific terms, tax, settlement thresholds, supported payment rails, refunds and deductions before relying on any net revenue share.",
+    "Do not upload user data or enable purchases until privacy, security, payment, consumer-law and tax reviews pass.",
+    "Maintain CASHUP IP ownership and use only original or properly licensed content."
+  ],
+  "activity": {
+    "accountsCreated": 0,
+    "submissions": 0,
+    "approvedApps": 0,
+    "contracts": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}
