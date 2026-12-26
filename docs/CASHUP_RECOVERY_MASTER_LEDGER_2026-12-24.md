@@ -534,3 +534,10 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Due FK `NO ACTION` verso `auth.users`: `public.affiliate_clicks.user_id` e `public.commissions.user_id`; possono bloccare la cancellazione se esistono righe riferite all'utente.
 - Conteggi live snapshot: zero righe con user_id valorizzato in entrambe le tabelle. Il rischio strutturale futuro resta da gestire tramite policy di retention/anonymization, non con una modifica automatica.
 - Nessuna modifica schema, FK, dati o migrazione. Runtime deletion test su account usa-e-getta ancora pendente.
+
+
+## 2026-12-26 — CASHUP-20261226-023 — audit differenziale webhook rewarded ads
+- Confronto read-only in `docs/CASHUP_AD_REWARD_WEBHOOK_LIVE_DIFF_AUDIT_2026-12-26.md`.
+- Webhook live `cashup-ad-reward-verify` ACTIVE v1 usa HMAC ma non include timestamp firmato/finestra anti-replay; il sorgente branch SHA `63f7390d947504810582b275094405d9b666ebb1` richiede timestamp firmato con finestra 300 secondi e payload massimo 16 KB.
+- Il codice live non è stato aggiornato. Ads e punti da rewarded ads restano disattivati/fuori dal primo rilascio gratuito; nessun provider o secret è stato modificato.
+- Ogni futuro deploy richiede test anti-replay e autorizzazione esplicita.
