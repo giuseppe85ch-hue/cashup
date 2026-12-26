@@ -15,6 +15,13 @@ assert.equal(specs.modules.length,84,"every module must have a workflow specific
 assert.equal(api.domainModels.length,84,"every module must have an API data contract");
 assert.equal(specs.modules.reduce((n,m)=>n+m.workspaces.length,0),420,"five workspaces per module");
 assert.equal(new Set(modules.modules.map(m=>m.id)).size,84,"module IDs must be unique");
+assert.equal(new Set(specs.modules.map(m=>m.moduleId)).size,84,"module specification IDs must be unique");
+const specificationByModuleId=new Map(specs.modules.map(m=>[m.moduleId,m]));
+for (const module of modules.modules) {
+  const specification=specificationByModuleId.get(module.id);
+  assert.ok(specification,"missing specification for module "+module.id);
+  assert.equal(specification.readiness,module.status,"module readiness/status mismatch for "+module.id);
+}
 assert.equal(new Set(api.domainModels.map(m=>m.moduleId)).size,84,"domain model IDs must be unique");
 assert.equal(divisionMonetization.divisions.length,26,"preserve the original 26 commercial segment records");
 assert.equal(costFunding.divisions.length,33,"the economic cost/funding matrix must preserve all 33 divisions");

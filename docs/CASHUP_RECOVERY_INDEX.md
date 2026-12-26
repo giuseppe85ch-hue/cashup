@@ -236,3 +236,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `ecosystem/division-monetization-map.json` conserva i 26 segmenti commerciali originali e aggiunge `economicDivisionCoverage` per tutte le 33 divisioni canoniche della matrice cost/funding.
 - Il validatore ora confronta ID, nome, scope, stato, revenue models, funding path e activation gates con `ecosystem/cost-funding-matrix.json`; la copertura deve essere 33/33.
 - Nessuna equivalenza artificiale tra segmenti commerciali e divisioni economiche; nessuna attivazione monetaria o spesa autorizzata.
+
+
+## 26/12/2026 — allineamento stato delle specifiche degli 84 moduli
+- Riconciliato `ecosystem/module-specifications.json` con `ecosystem/modules.json`: gli 8 desk già classificati `beta` nel registro non risultavano aggiornati nella specifica (`planned`). Le otto readiness sono state portate a `beta`, senza promuovere moduli a `active`.
+- Esteso `scripts/validate-ecosystem-implementation.mjs` per verificare unicità degli 84 ID delle specifiche, copertura 84/84 e corrispondenza esatta `readiness`/`status` per ogni modulo.
+- Correzione di coerenza documentale/metadati: non rende i desk servizi live e non modifica i gate di produzione. La verifica automatica completa è demandata alla CI del branch dedicato.
+- Branch: `fix/module-readiness-alignment-2026-12-26`; base: `4deeafdee648589f52601cee0caa11ca637adc33`.
+- Nessun deploy, merge, migrazione live, provider o spesa.
