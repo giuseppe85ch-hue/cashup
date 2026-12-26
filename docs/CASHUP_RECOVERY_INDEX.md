@@ -303,3 +303,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Target: 26/01/2027; P0 limitato a account, Steps, punti/missioni, wallet non monetario, sicurezza/privacy e web/PWA; Android subordinato a build/distribuzione. PAY, Rewards e Marketplace soggetti ai gate esplicitati nel piano.
 - CASHUP GAMES fuori dallo sprint e congelato; l'intero ecosistema rimane nella roadmap post-lancio.
 - Nessun merge, deploy, migrazione live, provider, pagamento, spesa o contratto senza autorizzazione esplicita.
+
+
+## 26/12/2026 — audit live di prontezza al lancio
+- `CASHUP_LAUNCH_READINESS_LIVE_AUDIT_2026-12-26.md`: audit read-only Supabase; 16 migrazioni live, 4 Edge Functions attive, cancellazione account non ancora distribuita, PAY/checkout non live, leaked-password protection disabilitata e avvisi SECURITY DEFINER da revisionare.
+- Evento append-only `CASHUP-20261226-017` nel changelog e addendum nel registro maestro.
+- `NATIVE_STEPS.md` include la rettifica del 26/12: il confronto manuale 20→38 era errato; la prova recente è positiva secondo l'utente, mentre force-stop/riavvio/secondo dispositivo restano test distinti.
