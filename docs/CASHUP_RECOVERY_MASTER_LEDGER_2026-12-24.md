@@ -451,3 +451,12 @@ Creato `docs/CASHUP_REVENUE_PORTFOLIO_DEDUP_AND_SELLABLE_OFFERS_2026-12-26.md` d
 - Codice aggiornato sul branch di integrazione: fallback storage locale in tre giochi; replay e input tastiera corretti in Reflex Arena.
 - La policy `games/mini-games/catalog.json` è stata aggiornata da 20 a 4 come gate iniziale. Il target storico di lungo periodo resta preservato e non costituisce un'attività corrente.
 - Stato: implementazione rifinita, ma non ancora certificata. Servono esiti effettivi di test automatici, runtime, device, accessibilità e regressione. PR #32 non merged; nessun deploy o pubblicazione.
+
+
+## Evento CASHUP-20261226-014 — verifica build e contapassi
+- Il 26/12 l'utente ha chiesto di verificare e completare il contapassi e riferisce che la prova più recente era andata molto bene; non sono stati forniti numeri del test.
+- Audit dei sorgenti Android e bridge: solo `TYPE_STEP_COUNTER` alimenta il totale; detector/accelerometro sono diagnostici e non sommati.
+- CI sul commit `4deeafdee648589f52601cee0caa11ca637adc33`: workflow native app validation SUCCESS; expo-check e `test:native-steps` SUCCESS; build APK, bundle incorporato, installazione/avvio emulatore SUCCESS. Artifact `cashup-android-release`, 29.438.798 byte, ID `17916795046`.
+- Verificato che `App.js`, `index.html`, plugin Expo e i tre sorgenti Kotlin/diagnostici del contapassi sono identici all'head `12cdd589175373f6a7e174816bc84bb7ffe70619` del branch di integrazione.
+- Limite aperto: il precedente test sul POCO M7 4G (20 passi reali → 38 conteggi, +90%) non è stato confutato da una nuova misura quantitativa. CI/emulatore non misura l'accuratezza del sensore fisico. Nessun filtro percentuale inventato.
+- Stato: software build/avvio verificati; accuratezza fisica e continuità MIUI ancora da certificare. Punti, cashback e premi restano sospesi. Nessun merge/deploy o attivazione premi.
