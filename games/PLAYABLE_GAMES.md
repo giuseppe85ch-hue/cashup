@@ -1,6 +1,6 @@
 # CASHUP GAMES — playable prototype register
 
-Status: 16 playable arcade prototypes are implemented and mounted in the feature branch (3 + 6 + 7). This register does not count catalog concepts as games and does not declare prototypes production-ready.
+Status: 17 playable main-game prototypes are implemented and mounted in the feature branch; mini-games are tracked separately. This register does not count catalog concepts as games and does not declare prototypes production-ready.
 
 | ID | Game | Implementation | Required QA before production |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Status: 16 playable arcade prototypes are implemented and mounted in the feature
 | target-sum | Somma bersaglio | choose two cells matching a target sum | distinct selections, duplicate values, round transitions, delayed-transition cancellation on restart, terminal state |
 | higher-lower | Più alto o più basso | predict next random number direction | ties, round boundaries, state preservation, restart |
 | number-race | Corsa numerica | solve ten timed integer arithmetic questions | input validation, deadline, restart, duplicate submission, terminal state |
-| merge-2048 | Fondi le tessere | 4×4 tile-merging puzzle with keyboard and touch controls | one merge per move, no-op handling, win/terminal state, score persistence, restart, keyboard focus |
+| merge-2048 | Fondi le tessere | 4×4 tile-merging puzzle with keyboard and touch controls | one merge per move, no-op handling, win/terminal state, score persistence, restart, keyboard focus |\n| circuit-sprint | Circuit Sprint | top-down rally race, three laps, three circuits, AI rival, acceleration/braking/steering/nitro | physics tuning, lap timing, AI fairness, off-track recovery, keyboard/touch, accessibility, device QA, save/resume, performance |
 
 ## Shared behavior
 
@@ -48,3 +48,12 @@ The four implementations are prototypes/playable builds, not production-approved
 
 
 Wave 01 implementations: `games/mini-games/word-forge.html`, `parking-puzzle.html` and `pocket-petanque.html`. Their static gameplay checks are wired into `npm run test:game-catalog`; browser runtime/device QA and release approval remain pending. The separate mini-game prototype inventory is 7, with 0 release-verified titles.
+
+
+## Main-game Wave 01 — Circuit Sprint
+
+- File: `games/main-games/circuit-sprint.html`.
+- Original arcade rally loop: three circuits, three-lap race against an AI rival, acceleration, braking, steering, nitro charges, off-road speed penalty, pause/resume and local best-time persistence.
+- Controls: keyboard arrows/WASD/space and touch buttons.
+- Test: `npm run test:circuit-sprint`, included in `npm run test:game-catalog`.
+- Status: playable main-game prototype; browser/device QA, physics tuning, accessibility and release approval pending. It is not counted as release-verified.
