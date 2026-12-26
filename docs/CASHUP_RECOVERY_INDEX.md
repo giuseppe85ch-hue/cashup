@@ -309,3 +309,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_LAUNCH_READINESS_LIVE_AUDIT_2026-12-26.md`: audit read-only Supabase; 16 migrazioni live, 4 Edge Functions attive, cancellazione account non ancora distribuita, PAY/checkout non live, leaked-password protection disabilitata e avvisi SECURITY DEFINER da revisionare.
 - Evento append-only `CASHUP-20261226-017` nel changelog e addendum nel registro maestro.
 - `NATIVE_STEPS.md` include la rettifica del 26/12: il confronto manuale 20→38 era errato; la prova recente è positiva secondo l'utente, mentre force-stop/riavvio/secondo dispositivo restano test distinti.
+
+
+## 26/12/2026 — distribuzione multi-store e compatibilità OEM
+- `CASHUP_MULTI_STORE_OEM_DISTRIBUTION_PLAN_2026-12-26.md`: piano operativo per Google Play, Huawei AppGallery, Samsung Galaxy Store, Xiaomi GetApps, OPPO/vivo/Honor e mercati regionali; include Motorola come compatibilità Android (non store separato), Apple App Store e Web/PWA.
+- Audit repository: Expo config identifica package/bundle ID `com.cashup.mobile`; EAS production configura AAB ma CI nativa corrente verifica APK ed emulatore Pixel 2. Nessun job iOS build/TestFlight o test OEM dedicato nel workflow controllato.
+- Amazon Appstore Android mobile escluso perché il servizio è cessato il 20/08/2025.
+- CI snapshot: Expo-check SUCCESS, Android release ancora IN_PROGRESS alla verifica; nessuna pubblicazione o invio store.
+- Evento append-only `CASHUP-20261226-020` registrato nel changelog e nel master ledger.
