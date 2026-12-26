@@ -75,6 +75,8 @@ jobs:
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
         run: npm run test:arcade-expansion
+      - name: Verify CASHUP GAMES hub and Circuit Sprint main-game prototype
+        run: npm run test:mini-game-hub && npm run test:circuit-sprint
       - name: Validate CASHUP tile-merging game and scoring rules
         run: npm run test:merge-2048
       - name: Validate Arcade favorites and recent games
