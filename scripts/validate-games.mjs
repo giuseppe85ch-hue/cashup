@@ -19,6 +19,7 @@ const files = [
 const ids = new Set();
 const titles = new Set();
 let total = 0;
+const categoryCounts = new Map();
 for (const file of files) {
   const fullPath = path.join(root, "games", file);
   const data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
@@ -33,6 +34,7 @@ for (const file of files) {
     const title = String(game.title).trim().toLocaleLowerCase("it");
     if (titles.has(title)) throw new Error("Duplicate game title: " + game.title);
     titles.add(title);
+    categoryCounts.set(String(game.category), (categoryCounts.get(String(game.category)) || 0) + 1);
     total++;
   }
 }
@@ -40,6 +42,29 @@ if (total !== 20000) throw new Error("Expected 20000 catalog concepts, found " +
 const index = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-index.json"), "utf8"));
 if (index.total_concepts !== total) {
   throw new Error("Catalog index total_concepts mismatch: expected " + total + ", found " + index.total_concepts);
+}
+const categoryAudit = JSON.parse(fs.readFileSync(path.join(root, "docs", "CASHUP_GAME_CATEGORY_DISTRIBUTION_AUDIT_2026-12-25.json"), "utf8"));
+const normalizedCategoryCounts = Object.fromEntries([...categoryCounts.entries()].sort((a, b) => a[0].localeCompare(b[0], "it")));
+const normalizedAuditCounts = Object.fromEntries(Object.entries(categoryAudit.categoryCounts).sort((a, b) => a[0].localeCompare(b[0], "it")));
+if (categoryAudit.recordCount !== total ||
+    categoryAudit.uniqueIdCount !== ids.size ||
+    categoryAudit.comparison?.actualRecordCount !== total ||
+    categoryAudit.comparison?.actualDistinctCategoryLabels !== categoryCounts.size ||
+    JSON.stringify(normalizedCategoryCounts) !== JSON.stringify(normalizedAuditCounts)) {
+  throw new Error("Source-derived game category distribution audit is stale or inconsistent with the 19 catalogue shards");
+}
+const missingCategoryLabels = [...categoryCounts.keys()].filter((name) => !index.categories.some((category) => category.name === name)).sort((a, b) => a.localeCompare(b, "it"));
+const auditedMissingLabels = [...(categoryAudit.comparison?.missingFromIndex || [])].sort((a, b) => a.localeCompare(b, "it"));
+if (JSON.stringify(missingCategoryLabels) !== JSON.stringify(auditedMissingLabels)) {
+  throw new Error("Game category labels missing from the discovery index differ from the audited source data");
+}
+const categoryCountMismatches = index.categories.flatMap((category) => {
+  const actual = categoryCounts.get(category.name) || 0;
+  return actual !== category.count ? [{ id: String(category.category_id), name: category.name, status: category.status, indexCount: category.count, actual }] : [];
+}).sort((a, b) => a.id.localeCompare(b.id));
+const auditedMismatches = [...(categoryAudit.comparison?.categoryCountMismatches || [])].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+if (JSON.stringify(categoryCountMismatches) !== JSON.stringify(auditedMismatches)) {
+  throw new Error("Game category count mismatches differ from the audited source data");
 }
 const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-policy.json"), "utf8"));
 if (index.target_concepts !== null ||
@@ -127,4 +152,4 @@ if (index.targets?.totalIndexedCategoryRecords !== 1000 ||
     index.targets?.additionalProposedCategories !== 400) {
   throw new Error("Discovery index summary does not match category records");
 }
-console.log("CASHUP GAMES catalog OK:", total, "unique concepts; 100 family categories; 1,000 discovery records (100 authored, 500 planned, 400 proposed); historical 600-category plan excluded from current targets.");
+console.log("CASHUP GAMES catalog OK:", total, "unique concepts;", categoryCounts.size, "source category labels;", missingCategoryLabels.length, "labels missing from discovery taxonomy;", categoryCountMismatches.length, "taxonomy usage-count mismatches; source audit matches all 19 shards.");
