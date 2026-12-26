@@ -597,3 +597,15 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Gap:** AAB firmato e test Play; test Huawei senza GMS e universal/split APK; device QA OEM; pipeline iOS archive/IPA/TestFlight; publisher accounts, schede localizzate, privacy/compliance e review store.
 - **Amazon:** fonte ufficiale Amazon conferma cessazione dell'Appstore Android mobile dal 20/08/2025; Fire TV/Vega è percorso distinto e non viene contato come store Android smartphone.
 - **Limiti:** nessun account publisher creato, nessuna spesa/SDK/contratto, nessun invio in review o pubblicazione eseguita.
+
+
+## 2026-12-26 — CASHUP-20261226-021 — audit perimetro gratuito e verifica Supabase
+- **Tipo:** audit repository + Supabase in sola lettura; nessuna modifica a produzione.
+- **Repository:** la home mantiene saldo dimostrativo, punti Steps sospesi, Rewards future, cashback non attivo e Wallet senza denaro/transazioni. La scheda GAMES è fuori dal percorso iniziale e resta nella roadmap.
+- **Supabase:** `cashup-account-delete` ACTIVE v1, verify_jwt=true; test runtime con account usa-e-getta ancora da eseguire. `cashup-ad-reward-verify` ACTIVE v1, verify_jwt=false, callback firmato HMAC lato provider.
+- **Dati:** snapshot delle tabelle `cashup_ad_reward_events`, `cashup_mission_verifications` e `points_ledger`: zero righe in ciascuna al momento del controllo.
+- **Security:** tre funzioni SECURITY DEFINER sono eseguibili da authenticated. Le definizioni controllano auth.uid(); le funzioni di claim richiedono record verificati non ancora reclamati e usano lock di riga; la funzione app visit assegna zero punti. I warning restano aperti fino a revisione ACL/test. Leaked-password protection resta disabilitata e non è stata modificata.
+- **Privacy/termini:** entrambi i documenti sono bozze con campi titolare/contatti e altri contenuti da completare e sottoporre a verifica; non sono pronti per la pubblicazione.
+- **Deliverable:** `docs/CASHUP_FREE_LAUNCH_GATE_AUDIT_2026-12-26.md`.
+- **Gate P0:** test runtime account deletion, revisione Auth/SECURITY DEFINER, privacy/termini definitivi, QA Steps fisico/background, AAB firmata e test Play, verifica del pacchetto contro funzioni commerciali non abilitate.
+- **Vincoli:** nessuna migrazione/deploy/configurazione live, pagamento, payout, cashback, provider, spesa, contratto, merge main, invio in review o pubblicazione.
