@@ -500,3 +500,8 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Totale backlog esplicitamente catalogato:** 100 ipotesi candidate nei due portafogli espansi + 10 idee iniziali del Revenue Engine = 110 proposte documentate. Il conteggio è di voci catalogate, non di opportunità uniche dopo deduplicazione, prodotti implementati o ricavi.
 - **Metodo:** deduplicazione con moduli/prodotti CASHUP e validazione di buyer, domanda, prezzo, costo di erogazione, margine, acquisizione, incasso e rischi.
 - **Stato:** registrazione strategica; nessuna validazione commerciale, vendita, cliente, contratto o incasso dimostrato. Nessuna spesa, contatto, provider, transazione live, merge main o deploy autorizzato.
+
+
+## 2026-12-26 — CASHUP-20261226-010 — rettifica conteggio backlog opportunità
+- Correzione aritmetica append-only dell'evento `CASHUP-20261226-009`: i due portafogli espansi contengono 40 + 50 = 90 voci; aggiungendo le 10 idee iniziali del Revenue Engine, il totale catalogato è **100 ipotesi**, non 110.
+- La rettifica riguarda esclusivamente il conteggio aggregato. I registri originali restano intatti; il totale non rappresenta opportunità deduplicate, domanda validata, prodotti realizzati o ricavi.
