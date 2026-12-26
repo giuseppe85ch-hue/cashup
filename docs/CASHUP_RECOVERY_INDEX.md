@@ -217,3 +217,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Arcadify registrato come benchmark approvato dall'utente; non acquistato, non installato e non integrato. Nessuna spesa, contratto o attivazione provider autorizzata.
 - I 24K+ titoli sono importabili tramite network esterni e non inclusi nel pacchetto. Il benchmark non modifica i target CASHUP (>25M giochi principali distinti e completi; 20.000 mini-giochi separati) né consente di conteggiare giochi esterni come IP CASHUP.
 - Changelog append-only: evento `CASHUP-20261226-001`.
+
+
+## 26/12/2026 — piano master accelerato di completamento ecosistema
+- Creato `CASHUP_ACCELERATED_EXECUTION_MASTER_PLAN_2026-12-26.md` con 10 workstream paralleli, dipendenze, priorità P0/P1, criteri di uscita, gate e definizione verificabile di completamento.
+- Snapshot PR #32 sul head `7f99c2029810244f5759b4cc508c17c14ec9be1f`: 587 file modificati; CI con Web/PWA, Expo, workspace e test PostgreSQL principali SUCCESS; build Android e validazione iOS ancora IN_PROGRESS al momento della verifica.
+- Conservati i blocchi di sicurezza: nessun merge/deploy/migrazione live/provider/spesa/contratto senza gate e approvazioni.
+- Changelog append-only: evento `CASHUP-20261226-002`.
