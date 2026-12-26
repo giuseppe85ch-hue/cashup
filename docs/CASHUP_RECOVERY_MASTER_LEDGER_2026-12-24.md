@@ -409,3 +409,14 @@ Sul commit codice `312210888624f256128c895488cf54aef8ec18c4`: product workspace 
 - Il target principale resta >25.000.000 giochi completi distinti. Nessun gioco main viene dichiarato completato in questo checkpoint.
 - Nessun merge, deploy, modifica DB live, spesa, licenza o attivazione provider.
 - Documento wave: `docs/CASHUP_GAME_WAVE_01_2026-12-26.md`.
+
+
+## 26/12/2026 — allineamento test e trigger CI mini-games
+
+
+## 2026-12-26 — CASHUP-20261226-007 — allineamento test e trigger CI mini-games
+- Aggiornati i validator scripts/validate-game-catalog-policy.cjs e scripts/test-game-taxonomy-expansion.cjs per il nuovo inventario di 7 prototipi, mantenendo 0 mini-giochi release-verified e 20.000 concept separati.
+- Aggiornati games/PLAYABLE_GAMES.md e il riepilogo README da 4 a 7 prototipi.
+- Aggiunta compilazione sintattica degli script inline HTML con vm.Script nei test statici dei tre giochi nuovi.
+- Corretto il workflow .github/workflows/cross-platform-check.yml: push su feat/** e fix/**, pull request verso il branch integration. La PR #44 aveva inizialmente ricevuto solo il check Cloudflare; la suite cross-platform è stata avviata dal commit successivo.
+- Nessun claim di test superato finché i job non terminano SUCCESS. Nessun merge o deploy eseguito.
