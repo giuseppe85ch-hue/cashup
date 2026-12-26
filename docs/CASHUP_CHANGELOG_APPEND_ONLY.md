@@ -618,3 +618,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Altre tabelle core user-linked ispezionate usano CASCADE; alcune tabelle BRAIN usano SET NULL/azioni di conservazione.
 - Creato `docs/CASHUP_ACCOUNT_DELETION_FK_AUDIT_2026-12-26.md`.
 - Nessuna modifica FK, cancellazione dati, migrazione o test su account reale. Il runtime test con account usa-e-getta resta obbligatorio.
+
+
+## 2026-12-26 — CASHUP-20261226-023 — differenziale webhook rewarded ads live/branch
+- **Tipo:** confronto read-only, nessun deploy o accesso/modifica ai secrets.
+- Edge Function live `cashup-ad-reward-verify` ACTIVE v1, verify_jwt=false: il codice live usa HMAC ma non verifica timestamp firmato/finestra temporale anti-replay.
+- Sorgente branch `supabase/functions/cashup-ad-reward-verify/index.ts` SHA `63f7390d947504810582b275094405d9b666ebb1`: richiede timestamp firmato, finestra 300 secondi, payload massimo 16 KB e risposte DB 500 distinte.
+- Il branch è più restrittivo; la funzione live non è stata aggiornata. Ads e punti da rewarded ads restano fuori dal primo rilascio gratuito.
+- Deliverable: `docs/CASHUP_AD_REWARD_WEBHOOK_LIVE_DIFF_AUDIT_2026-12-26.md`.
+- Nessun provider, secret, deploy, transazione o modifica live. Futuro deploy solo dopo test e autorizzazione esplicita.
