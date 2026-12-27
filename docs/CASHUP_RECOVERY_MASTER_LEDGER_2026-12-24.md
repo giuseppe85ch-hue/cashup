@@ -665,3 +665,12 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Le prime due esecuzioni della suite verticale hanno rilevato mismatch nelle asserzioni del test (entità HTML `&amp;` e frase di disclosure), non errori del catalogo. I controlli sono stati corretti e mantenuti espliciti.
 - CI finale: run `52115568950`, job `vertical-suite` completato con `success`; step `Validate five-sector suite and universal foundations` completato con `success`.
 - La CI commerciale preesistente sul commit della prima integrazione è risultata `success`; le workflow generiche `product-workspaces` e `cross-platform-check` restano `failure` nello snapshot consultato, senza attribuzione della causa ai nuovi artefatti.
+
+
+## Addendum 27/12/2026 — Business Operations / Hospitality (prima implementazione)
+- **Decisione di prosecuzione:** productizzare i cinque verticali riutilizzando una base comune; primo verticalizzato Hospitality.
+- **Nuova base:** `shared/business-record-store.js`, schema locale versionato e isolato per namespace + businessId; collezioni canoniche: contacts, resources, appointments, workOrders, quotes, documents. L'adapter non abilita cloud, utenti o ruoli.
+- **Workspace Hospitality:** `hospitality/index.html` e `hospitality/core.js`: ospiti/clienti, camere/tavoli/unità, prenotazioni con validazione date e conteggio notti, housekeeping/attività, eliminazione record ed export JSON.
+- **Verifiche automatizzabili:** `scripts/test-business-record-store.cjs`, script npm `test:business-record-store`, workflow `.github/workflows/business-operations-checks.yml`.
+- **Stato:** implementazione locale iniziale; test automatici da eseguire in CI. Non sono presenti cloud sync, account multi-tenant server-side, ruoli, API, channel manager, POS, messaggistica, pagamenti, billing o pubblicazione. Il namespace locale non sostituisce l'isolamento server-side/RLS.
+- **Vincoli invariati:** nessun deploy, merge su main, spesa o attivazione di servizi.
