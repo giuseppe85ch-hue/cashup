@@ -139,6 +139,7 @@
     "test:revenue-rights-licensing": "node scripts/test-revenue-rights-licensing.cjs",
     "test:unified-product-commercial-catalog": "node scripts/test-unified-product-commercial-catalog.cjs",
     "test:commercial-offer-blueprints": "node scripts/test-commercial-offer-blueprints.cjs",
+    "test:business-record-store": "node --check shared/business-record-store.js && node --check hospitality/core.js && node scripts/test-business-record-store.cjs",
     "test:vertical-business-suite": "node --check scripts/test-vertical-business-suite-catalog.cjs && node scripts/test-vertical-business-suite-catalog.cjs && node --check scripts/test-vertical-business-suite-hub.cjs && node scripts/test-vertical-business-suite-hub.cjs"
   },
   "dependencies": {
