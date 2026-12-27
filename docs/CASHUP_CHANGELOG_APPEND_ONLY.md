@@ -824,3 +824,8 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Tre SECURITY DEFINER RPC con EXECUTE authenticated soltanto (non anon/PUBLIC), con auth.uid e scope utente; advisor WARN registrato per revisione. Password leak protection disabilitata WARN; 13 unused indexes INFO; health senza lints.
 - Creati JSON baseline, piano migrazioni e test statico; workflow CI estesa.
 - Nessuna modifica DB/Auth/Realtime o costo. PR #46 draft/non merged.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-010 — Final baseline CI verification
+- CI finale sul commit corrente `2dd569b7`: push run `52136015814` SUCCESS e pull_request run `52136020101` SUCCESS. Job logs confermano il completamento positivo dei test Motorsport World, driving engine, social contract e Supabase live baseline.
+- Nessuna migration o modifica live; PR #46 draft/non merged.
