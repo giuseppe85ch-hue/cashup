@@ -785,3 +785,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Discrepanza da risolvere:** games/cloud-progress.js invoca cashup_save_game_progress, routine non presente nell'inventario live public.
 - **Artefatto:** docs/CASHUP-MOTORSPORT-ONLINE-BACKEND-READINESS-2026-12-27.md, architettura proposta e gate di sicurezza/costo.
 - **Stato:** audit e design only; nessuna migrazione o policy applicata, nessun servizio esterno/paid server attivato. Multiplayer reale non disponibile.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-005 — Supabase branch cost gate
+- Preventivo per un branch Supabase: USD 0.01344/ora (circa USD 0.32256/giorno; USD 9.6768/30 giorni se sempre attivo).
+- Nessun branch creato e nessun costo avviato; richiesta di approvazione esplicita necessaria prima della creazione.
+- Prosecuzione su repository GitHub e CI senza attivare infrastruttura aggiuntiva a pagamento.
