@@ -14,7 +14,7 @@ assert.equal(drift.repository_migrations.find(x=>x.version==="20261215040000").s
 assert.equal(drift.repository_migrations.find(x=>x.version==="20261222130000").status,"not_present_live");
 assert.equal(drift.governance.some(x=>/no DDL/i.test(x)),true);
 assert.equal(hardening.status,"design_only_not_deployed");
-assert.ok(hardening.core_invariants.some(x=>/only the recipient/.test(x)));
+assert.ok(hardening.core_invariants.some(x=>/recipient of a pending request can accept/.test(x)));
 assert.ok(hardening.core_invariants.some(x=>/either direction/.test(x)));
 assert.ok(hardening.social_follows_policy_design.insert.includes("status='pending'"));
 assert.ok(hardening.social_follows_policy_design.update.includes("Never grant generic table UPDATE"));
