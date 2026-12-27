@@ -1,7 +1,7 @@
 name: CASHUP product workspace checks
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "integration/**"]
     paths:
       - "localpost/**"
       - "reputai/**"
@@ -36,7 +36,7 @@ on:
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
-    branches: ["integration/**"]
+    branches: ["integration/**", "feature/**"]
     paths:
       - "scripts/test-booking-appointments-desk.cjs"
       - "scripts/test-customer-crm-loyalty-desk.cjs"
