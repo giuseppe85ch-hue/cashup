@@ -88,7 +88,7 @@ Until that service exists, online features must remain disabled or clearly marke
 
 ## 5. Cost and rollout controls
 
-- No new Supabase project or development branch was created. Supabase development branches can incur hourly compute costs and require a separate cost check/approval.
+- Supabase quoted a development-branch cost of USD 0.01344/hour for this organization (about USD 0.32256/day or USD 9.6768 per 30 days if left running continuously). The branch was NOT created; no recurring charge was initiated. A branch requires explicit cost approval before creation.
 - No migrations, policies, Edge Functions, buckets, Realtime settings or production data were changed.
 - No external authoritative game server, hosting, monitoring or paid service has been selected or activated.
 - Prefer an initial low-cost asynchronous challenge/ghost phase before live real-time multiplayer, but only label a result ranked after server-side validation.
