@@ -7,6 +7,14 @@ on:
       - 'games/motorsport/**'
       - 'supabase/contracts/**'
       - 'docs/CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27.json'
+      - 'docs/CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27.json'
+      - 'docs/CASHUP-SUPABASE-MIGRATION-OBJECT-DRIFT-2026-12-27.md'
+      - 'supabase/contracts/cashup-social-hardening-v2.json'
+      - 'scripts/test-supabase-migration-drift.cjs'
+      - 'docs/CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27.json'
+      - 'docs/CASHUP-SUPABASE-MIGRATION-OBJECT-DRIFT-2026-12-27.md'
+      - 'supabase/contracts/cashup-social-hardening-v2.json'
+      - 'scripts/test-supabase-migration-drift.cjs'
       - 'docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md'
       - 'games/index.html'
       - 'scripts/test-motorsport-*.cjs'
@@ -45,4 +53,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate Motorsport World
-        run: npm run test:motorsport-world && npm run test:motorsport-social-contract && npm run test:supabase-live-baseline
+        run: npm run test:motorsport-world && npm run test:motorsport-social-contract && npm run test:supabase-live-baseline && npm run test:supabase-migration-drift
