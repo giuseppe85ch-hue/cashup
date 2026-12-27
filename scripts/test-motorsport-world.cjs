@@ -16,11 +16,11 @@ for (const id of ["cars", "upgrades", "startRace", "shift", "online"]) {
 assert.match(html, /CASHUP Motorsport World/);
 assert.match(html, /MODULO PIANIFICATO/);
 assert.match(html, /non sono ancora collegate a sessioni online/i);
-assert.match(html, /href=".\\/circuit.html"/, "Motorsport World must link Circuit Sprint");
-assert.match(hub, /href="\\/games\\/motorsport\\/"/, "CASHUP GAMES hub must link Motorsport World");
+assert.match(html, /href="\.\/circuit.html"/, "Motorsport World must link Circuit Sprint");
+assert.match(hub, /href="\/games\/motorsport\/"/, "CASHUP GAMES hub must link Motorsport World");
 assert.match(hub, /Circuit Sprint/, "CASHUP GAMES hub must describe the second race mode");
-assert.match(circuitHtml, /driving-engine\\.js/, "Circuit Sprint must load the shared driving engine");
-assert.match(circuitHtml, /circuit\\.js/, "Circuit Sprint must load its gameplay controller");
+assert.match(circuitHtml, /driving-engine\.js/, "Circuit Sprint must load the shared driving engine");
+assert.match(circuitHtml, /circuit\.js/, "Circuit Sprint must load its gameplay controller");
 assert.match(circuitHtml, /data-control/, "Circuit Sprint must expose touch controls");
 new vm.Script(circuitScript, { filename: "games/motorsport/circuit.js" });
 const vehicleEntries = script.match(/\["(?:Veloce|Aster|Nami|Bravura|Rocca|Velaris|Aureon|Nyx|Eon|Terra|Vortex|Apex|Kairo)[^"]*",/g) || [];
