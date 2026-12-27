@@ -679,3 +679,14 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Run `52116229936` (`CASHUP business operations checks`) ha eseguito il job e fallito sul controllo date di `hospitality/core.js`: le regex contenevano backslash duplicati, quindi `YYYY-MM-DD` non veniva riconosciuto.
 - Correzione applicata a `shared/business-record-store.js` e `hospitality/core.js`, commit `6638271c0979044a7b811b2877c316a5da428e6e` e `04ff58adebd269f5207b5db431d3969c4d0e86fa`.
 - Verifica successiva: non è stato restituito un nuovo run CI associato ai commit corretti; test resta **in attesa di riesecuzione**. Non dichiarare test superato.
+
+
+## Addendum 27/12/2026 — CASHUP Motorsport World, phase B driving foundation
+- **Origine:** prosecuzione esplicita richiesta dall'utente nella conversazione del 27/12/2026, dopo l'approvazione della direzione prodotto e della prima PR Motorsport World.
+- **Branch di lavoro:** feature/cashup-motorsport-world-foundation-2026-12-27; PR #46 verso integration/cashup-main-sync-2026-12-24, draft e non merged al checkpoint.
+- **Riuso e perimetro:** mantenuti il garage e il Drag Lab esistenti; aggiunta una seconda esperienza distinta senza modificare i target dei cataloghi giochi e senza alterare la roadmap generale CASHUP.
+- **Nuovi artefatti:** games/motorsport/driving-engine.js, games/motorsport/circuit.html, games/motorsport/circuit.js, scripts/test-motorsport-driving-engine.cjs, workflow .github/workflows/motorsport-world-checks.yml. Aggiornati games/motorsport/index.html, README, registro giochi, package.json e specifica prodotto.
+- **Funzioni implementate:** circuito top-down a tre giri, avversario bot locale, accelerazione/frenata/sterzata, rilevamento fuori pista e rallentamento, pausa/ripresa/reset, controlli tastiera WASD/frecce e touch press-and-hold, cronometro e miglior giro locale.
+- **Test:** script Node per sintassi, contratto UI, 24 voci veicolo, accelerazione, frenata, avanzamento bot, limiti pista e fine gara; workflow dedicata avviata. Al checkpoint il job Motorsport syntax and driving-engine tests risultava in_progress; non dichiarare PASS finché la run non è conclusa.
+- **Limiti:** non è fisica di produzione; il bot non è multiplayer; i record restano locali; non sono implementati server-authoritative results, matchmaking, lobby, amici, club, chat, tornei, moderazione o sincronizzazione cloud. Nessun premio monetario/cashback.
+- **Governance:** nessuna spesa, servizio a pagamento, licenza, contratto, merge su main o deploy production autorizzato/eseguito. L'eventuale preview automatica del branch non equivale a pubblicazione production.
