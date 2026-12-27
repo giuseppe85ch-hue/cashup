@@ -250,3 +250,13 @@ Following the user's explicit continuation request, the first two local driving 
 - **Automated checks:** npm run test:motorsport-world, isolated in .github/workflows/motorsport-world-checks.yml.
 
 This advances the first playable driving slice but does not complete phase B. Vehicle tuning is not yet a full component-level calibration system, vehicle visuals are placeholders, and production physics, replay/Ghost, further disciplines, cloud save and all real online/community functions remain open. The local rival is explicitly a bot; no online player, server result or verified leaderboard is claimed.
+
+
+## Implementation update — 27 December 2026, catalogue expansion
+
+- Garage catalogue expanded from 24 to **61 fictional CASHUP vehicle entries**; the UI count, README and automated structure test are aligned to 61.
+- Added distinct catalog families for drift, rallycross, rally raid, formula, endurance, oval, hill climb, kart, motorcycle, motocross, enduro, truck racing, tractor pull, construction machinery, offshore, sailing and snowmobile, alongside the existing street, classic, GT, super, electric, rally, 4x4 and drag families.
+- Search and category filters expose the expanded families. Test assertions verify the exact 61-entry count and presence of the new disciplines; JavaScript parse checks were run against the inline garage script, driving engine, circuit controller and test scripts in the current repository snapshot.
+- Scope limitation: these are catalog records and UI filters, not 61 completed vehicles with unique physics, 3D assets, career modes or discipline-specific runtimes. Boat/sailing, motorcycle, heavy vehicle and construction categories must not be sent through the car-only race model until dedicated controls and physics exist.
+- CI on the latest feature head still reports cross-platform workflow failure without exposed job records; no CI PASS is claimed from static parsing. Native app validation was queued at the last query. Motorsport checks had a prior success on the preceding head; rerun evidence on this expanded head is still required.
+- No multiplayer, matchmaking, clubs, chat, real players, server-authoritative results or online rewards are represented as active. No production deploy, merge, live Supabase change or paid service activation.
