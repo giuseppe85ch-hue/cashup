@@ -799,3 +799,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Run push 52135054967 SUCCESS e run pull_request 52135061106 SUCCESS sul commit applicativo a22b53f9.
 - Cloudflare Pages branch preview deploy successful sul commit 89213b5; non è deploy production. Browser QA manuale e device QA restano aperti.
 - PR #46 resta draft/non merged; nessun costo di branch Supabase avviato.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-007 — Social & Club contract v1
+- **Artefatti:** `supabase/contracts/motorsport-social-v1.json`, `docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md`, `scripts/test-motorsport-social-contract.cjs`.
+- **Copertura:** profili racing, blocchi, amicizie, club, membri e inviti; privacy e RLS; lifecycle e deployment gates.
+- **Verifica automatica:** nuovo comando `test:motorsport-social-contract`, incluso nella workflow `CASHUP Motorsport World checks`; esito da acquisire.
+- **Limiti:** è un contratto di progettazione, non schema live. Nessuna migration, policy, RPC, Edge Function, Realtime o chat attivata.
+- **Sicurezza/costi:** nessun branch Supabase, costo, contratto o servizio esterno attivato. PR #46 resta draft/non merged.
