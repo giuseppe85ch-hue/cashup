@@ -755,3 +755,12 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 ## Addendum 27/12/2026 — CI baseline finale
 - CI finale sul commit corrente `2dd569b7`: push run `52136015814` SUCCESS e pull_request run `52136020101` SUCCESS. Job logs confermano il completamento positivo dei test Motorsport World, driving engine, social contract e Supabase live baseline.
 PR #46 resta aperta, draft e non merged; nessuna modifica a produzione.
+
+
+## Addendum 27/12/2026 — object drift e social RLS hardening v2
+- Il migration inventory Supabase non espone i corpi SQL delle 16 migrazioni live; il report non inventa la cronologia originale e si limita al confronto oggetto per oggetto.
+- `20261215070000_cashup_reward_claims`: tre funzioni live e tabelle dipendenti presenti; definizioni normalizzate e grants corrispondono alla logica repository, ma migration version non registrata. Classificata `objects_present_history_missing`.
+- `20261215040000_cashup_auth_account_deletion_history`: non applicata; sei FK ispezionate restano NO ACTION; tre colonne attribuzione restano NOT NULL, quindi la cancellazione account non segue il comportamento SET NULL previsto.
+- `20261215030000` social/registry foundation non presente; seed e registry bloccati. `20261215060000` module records assente. `20261222130000` game save RPC assente anche se `player_game_progress` esiste. Finanza, trust, commerce, content governance e import RPC assenti o bloccati.
+- Nuovo hardening design: nessun UPDATE generico su follows; INSERT solo pending self; acceptance solo destinatario; endpoint immutabili; blocco direzionale con effetto reciproco; ruoli club e inviti via operazioni atomiche trusted; chat/Realtime restano disattivati.
+- Static contract test aggiunto alla CI; non sostituisce test d'integrazione PostgreSQL/RLS. Nessuna modifica live, nessun branch/costo, nessun merge/deploy.
