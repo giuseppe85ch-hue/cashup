@@ -416,3 +416,13 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ### Verifica CI — baseline Supabase, 27/12/2026
 - CI finale sul commit corrente `2dd569b7`: push run `52136015814` SUCCESS e pull_request run `52136020101` SUCCESS. Job logs confermano il completamento positivo dei test Motorsport World, driving engine, social contract e Supabase live baseline.
+
+
+## 27/12/2026 — audit object-level migrazioni e hardening social v2
+- `docs/CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27.json` + `docs/CASHUP-SUPABASE-MIGRATION-OBJECT-DRIFT-2026-12-27.md`: confronto dei 17 file migration repository con gli oggetti live, non solo con migration history.
+- Evidenza nuova: le tre RPC `cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission`, `cashup_record_app_visit` e le dipendenze esistono live; definizioni normalizzate/grants corrispondono alla migration repository `20261215070000`, ma la versione non compare nella history live. Non riapplicare alla cieca.
+- `20261215040000` non risulta applicata: sei FK verso auth.users ancora NO ACTION; `brain_approvals.requested_by`, `brain_memory.created_by`, `brain_tasks.created_by` ancora NOT NULL, in contrasto con la migrazione che prevede SET NULL.
+- Le restanti migrazioni successive sono assenti o bloccate da prerequisiti mancanti; `player_game_progress` esiste ma la RPC `cashup_save_game_progress` è assente.
+- `supabase/contracts/cashup-social-hardening-v2.json`: modello policy ristretto per follow requests, accept solo destinatario, blocchi reciproci, profili/feed/report, club, inviti e matrice RLS di 14+ test.
+- Aggiunto `npm run test:supabase-migration-drift` e integrato nel workflow Motorsport. Test statico del contratto, non test RLS PostgreSQL.
+- Nessuna DDL, migrazione, grant, policy, Auth, Realtime o dato live modificato; nessun branch/costo; PR #46 draft/non merged.
