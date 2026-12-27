@@ -627,3 +627,8 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Il branch è più restrittivo; la funzione live non è stata aggiornata. Ads e punti da rewarded ads restano fuori dal primo rilascio gratuito.
 - Deliverable: `docs/CASHUP_AD_REWARD_WEBHOOK_LIVE_DIFF_AUDIT_2026-12-26.md`.
 - Nessun provider, secret, deploy, transazione o modifica live. Futuro deploy solo dopo test e autorizzazione esplicita.
+
+
+## CASHUP-20261227-003 — primo riuso implementato
+- Creato shared/business-name.js e collegato ai core e alle pagine ReputaAI e LocalPost. Dettagli in docs/CASHUP_REUSE_IMPLEMENTATION_2026-12-27.md.
+- Test e verifica CI ancora da confermare; nessuna modifica live, spesa o merge. Ecosistema non completato.
