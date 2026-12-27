@@ -700,3 +700,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Riutilizzo verificato:** tariffario pubblicitario (8 pacchetti), pricing/unit economics, monetization control center, partner revenue desk, revenue settlement reconciliation, operations asset/IP/license register e financial core contract già presenti nel branch.
 - **Stato:** design_contract_added; test_authored_not_executed; no live billing/ad serving/license enforcement; no external spend, contact, signature, deployment or main merge.
 - **Regola economica:** nessuna proprietà intellettuale si considera ceduta con la licenza d'uso; le eccezioni ai diritti standard richiedono approvazione separata e verifica contrattuale. Nessun ricavo stimato è dichiarato incassato.
+
+
+## 2026-12-27 — CASHUP-20261227-002 — Unified commercial catalog (84 modules)
+- **Richiesta/origine:** prosecuzione della decisione dell'utente di far pagare l'utilizzo dei programmi CASHUP mantenendo i diritti e ricevendo canoni, commissioni, royalties e ricavi pubblicitari.
+- **Artefatti:** `ecosystem/unified-product-commercial-catalog.json`; `scripts/test-unified-product-commercial-catalog.cjs`; script npm `test:unified-product-commercial-catalog`.
+- **Copertura:** 84/84 moduli dal registry, 84/84 mapping economici, riferimento alle 26 aree del catalogo monetizzazione.
+- **Controlli:** offerte in draft, prezzi unset, diritti non verificati, nessuna attivazione automatica; zero configurazioni di prezzo o percentuali inventate.
+- **Verifica:** test authored, not executed locally in this step; CI to be checked after file updates.
+- **Stato:** commercial_catalog_added; no live billing, ad serving, license enforcement, customer contact, spending, contract signature, deploy or main merge.
