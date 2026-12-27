@@ -787,3 +787,7 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 - CI: Motorsport PASS su push/PR; cross-platform FAILURE (run 52138415801); product-workspaces FAILURE (run 52138414440); native app expo-check PASS e android-release IN_PROGRESS (run 52138417354). Il connettore non ha esposto job/step detail per i due fallimenti: non attribuire cause senza log.
 - Restano non operativi/non certificati i pagamenti, wallet monetario, payout, cashback, social/club/realtime e i quattro mini-game per la release. Baseline Supabase read-only e migration drift restano validi; nessuna modifica live.
 - Report completo: `docs/CASHUP_ECOSYSTEM_AUDIT_2026-12-27.md`. Audit parziale verificato, non certificazione totale.
+
+
+## Addendum 27/12/2026 — QA wording mini-games
+- Corretto `games/mini-games/README.md`: le note di verifica non dichiarano più che i test non siano stati eseguiti; lo stato è demandato al workflow CI sul commit preciso. Nessuna promozione dei prototipi a release-ready.
