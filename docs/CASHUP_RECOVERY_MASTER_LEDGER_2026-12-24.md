@@ -791,3 +791,12 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 
 ## Addendum 27/12/2026 — QA wording mini-games
 - Corretto `games/mini-games/README.md`: le note di verifica non dichiarano più che i test non siano stati eseguiti; lo stato è demandato al workflow CI sul commit preciso. Nessuna promozione dei prototipi a release-ready.
+
+
+## Addendum 27/12/2026 — CI trigger reconciliation and verification
+- Verificato head PR #46: `3ea285a4f7281f54cf865aa6556d1d4ab098f401`, branch feature/cashup-motorsport-world-foundation-2026-12-27, base integration/cashup-main-sync-2026-12-24; PR open/draft/non-merged, mergeable=true al controllo.
+- Rilevata una lacuna concreta nei trigger: i workflow cross-platform e product-workspaces limitavano i pull_request alla base `main`, mentre PR #46 è diretta alla branch `integration/**`; product-workspaces limitava inoltre i push alle sole branch `integration/**`, escludendo `feature/**`.
+- Correzione branch-only: entrambi i workflow ora includono `integration/**` nei target pull_request; product-workspaces include anche `feature/**` nei push. Nessuna modifica alle suite o ai gate di test.
+- Le run push appena generate sul nuovo head per cross-platform (52139648002) e product-workspaces (52139646589) risultano FAILURE; l'API GitHub restituisce zero job per entrambe, quindi la causa tecnica del fallimento non è ancora visibile e non viene ipotizzata. I workflow non sono dichiarati verdi.
+- Nuova run PR Motorsport 52139649388 in corso; al checkpoint, job PostgreSQL isolato IN_PROGRESS e job Motorsport queued. Attendere entrambi prima di attribuire PASS al nuovo head.
+- Nessun merge, deploy production, modifica Supabase live, spesa o attivazione provider.
