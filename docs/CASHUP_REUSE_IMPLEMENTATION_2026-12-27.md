@@ -13,4 +13,8 @@ Stato: modifica sul branch di integrazione, non deployata. Test non eseguiti in 
 - Creato `shared/html-escape.js` e integrato in ReputaAI, LocalPost e AutoCare: le tre interfacce delegano ora l'escape HTML alla stessa funzione, preservando i nomi wrapper locali.
 - Aggiunto `scripts/test-shared-html-escape.cjs` e comando `npm run test:shared-html-escape`; step CI dedicato e asserzioni di integrazione nelle tre suite workspace.
 - Verifica statica dei file e dei collegamenti completata; **esecuzione dei test non confermata** perché le run Actions precedenti non espongono job/log nel connettore. Nessun risultato runtime dichiarato.
+- Creato `shared/business-profile.js`, modello configurabile comune ai workspace: settore libero (non limitato a un elenco chiuso), sottosettore, dimensione da autonomo a gruppo/enterprise, modello B2B/B2C/ibrido/pubblico/non profit, sedi, reparti, canali, segmenti clienti, prodotti abilitati e campi personalizzati.
+- Caricato il modello nei workspace ReputaAI, LocalPost e AutoCare; aggiunto test unitario, comando npm, step CI e asserzioni nelle tre suite per verificare il caricamento.
+- **Limite esplicito:** questa è la base dati/configurazione condivisa; i moduli sono caricati ma le schermate di onboarding, i controlli per piano/dimensione e l'adattamento completo delle funzioni a ogni settore devono ancora essere implementati e verificati. Non dichiarare ancora le app universali o pronte per ogni azienda.
+- Verifica statica dei collegamenti effettuata; esecuzione dei test runtime non confermata.
 - Nessun deploy, merge, spesa o attivazione commerciale. L'intero ecosistema rimane da completare e validare.
