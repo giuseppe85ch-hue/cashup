@@ -81,6 +81,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check shared business-name helper
+        run: npm run test:shared-business-name
       - name: Check LocalPost AI workspace
         run: npm run test:localpost
       - name: Check ReputaAI Hospitality workspace
