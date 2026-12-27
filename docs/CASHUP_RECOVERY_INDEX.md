@@ -366,3 +366,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Il prototipo Gemini non viene importato come codice production: localStorage isolato, output non escapato, segreti Wi-Fi in chiaro e formule manutenzione hard-coded sono esclusi dalla base sicura.
 
 - Hub `ecosystem/vertical-business-suite.html`: accesso alle cinque aree; collega solo i prototipi esistenti ReputaAI Business, LocalPost AI e AutoCare AI; Craft, Beauty e Property sono marcati in productizzazione. Nessuna funzione cloud o commerciale viene dichiarata attiva.
+
+- Hub e suite verticale: test `npm run test:vertical-business-suite` superato nella CI dedicata run `52115568950` (job `vertical-suite`, success). Due esecuzioni precedenti avevano evidenziato esclusivamente asserzioni del test sull'HTML; normalizzazione `&amp;` e testo di disclosure sono stati corretti e la successiva CI è verde.
