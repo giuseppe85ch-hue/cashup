@@ -563,3 +563,11 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Aggiunto shared/** ai path filter push e pull_request del workflow product-workspaces.yml.
 - Audit dei run precedenti: due workflow FAILURE, ma i job/log non sono stati restituiti dal connettore; causa non determinata. Test dei workspace non eseguiti localmente.
 - Dettagli: docs/CASHUP_REUSE_CI_FOLLOWUP_2026-12-27.md. Nessun deploy o merge.
+
+
+## 2026-12-27 — riuso condiviso e correzione trigger CI
+- **Origine:** verifica diretta del branch e dei workflow GitHub Actions.
+- **Modifica:** `.github/workflows/product-workspaces.yml` ora include `shared/**` nei filtri sia `pull_request` sia `push` su `integration/**`; rimosso il duplicato nel filtro pull request.
+- **Contesto:** il commit `6da2bb95e02e9672db23509475d2f611666fe3d2` ha riportato `CASHUP native app validation` SUCCESS (incluso Android build + emulator launch) e Web/PWA SUCCESS; il workflow cross-platform risulta FAILURE con job iOS CANCELLED, non con errore di test applicativo dimostrato.
+- **Limite:** al controllo del commit `e1d3f302aa208c7cedf76131f2da830fa5ad38de` non risultavano ancora workflow push associati. Le suite ReputaAI/LocalPost/AutoCare non sono quindi certificate da questa modifica.
+- **Stato:** filtro aggiornato; attesa CI e test workspace; nessun deploy, merge o attivazione live.
