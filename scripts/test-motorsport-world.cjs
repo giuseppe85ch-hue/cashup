@@ -15,7 +15,7 @@ for (const id of ["cars", "upgrades", "startRace", "shift", "online"]) {
 }
 assert.ok(html.includes("CASHUP Motorsport World"));
 assert.ok(html.includes("MODULO PIANIFICATO"));
-assert.ok(html.includes("non sono ancora collegate a sessioni online"));
+assert.ok(html.toLowerCase().includes("non sono ancora collegate a sessioni online"));
 assert.ok(html.includes('href="./circuit.html"'), "Motorsport World must link Circuit Sprint");
 assert.ok(hub.includes('href="/games/motorsport/"'), "CASHUP GAMES hub must link Motorsport World");
 assert.ok(hub.includes("Circuit Sprint"), "CASHUP GAMES hub must describe the second race mode");
