@@ -238,3 +238,15 @@ Un modulo è completato soltanto quando:
 
 ---
 **Registro append-only:** questa specifica registra la nuova direzione approvata il 27 dicembre 2026. Non sovrascrive le decisioni storiche; chiarisce che lo sviluppo di CASHUP MOTORSPORT WORLD è ora autorizzato come iniziativa di prodotto, pur mantenendo i gate di qualità, pubblicazione e spesa.
+
+
+## Implementation update — 27 December 2026, phase B
+
+Following the user's explicit continuation request, the first two local driving experiences are now present on the feature branch:
+
+- **Drag Lab:** the existing local gear-timing exercise; no online opponent.
+- **Circuit Sprint:** separate three-lap top-down circuit prototype with a local bot rival, keyboard and touch controls, acceleration/braking/steering, off-track slowdown, pause/reset and local best-lap storage.
+- **Shared driving engine:** games/motorsport/driving-engine.js, with deterministic state-update functions and Node checks.
+- **Automated checks:** npm run test:motorsport-world, isolated in .github/workflows/motorsport-world-checks.yml.
+
+This advances the first playable driving slice but does not complete phase B. Vehicle tuning is not yet a full component-level calibration system, vehicle visuals are placeholders, and production physics, replay/Ghost, further disciplines, cloud save and all real online/community functions remain open. The local rival is explicitly a bot; no online player, server result or verified leaderboard is claimed.
