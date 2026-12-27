@@ -677,3 +677,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Copertura form:** settore libero, dimensione da autonomo a gruppo/enterprise, modello operativo, paese, valuta, sedi, reparti e descrizione.
 - **Isolamento:** chiavi storage distinte per prodotto; dati ancora locali al browser.
 - **Stato:** implementato nel branch; test runtime e CI non confermati; non è ancora una piattaforma multi-tenant cloud né una prova di copertura funzionale universale.
+
+
+## 2026-12-27 — CASHUP-20261227-005
+- **Origine:** requisito utente di rendere le app utilizzabili da aziende di ogni settore e dimensione; richiesta di accelerare il completamento dell'ecosistema.
+- **Intervento:** LocalPost passa da elenco chiuso a settore libero; suggerimenti facoltativi; generazione con fallback neutro per settori non predefiniti e hashtag derivato dal settore; test workspace aggiornato.
+- **Stato:** codice integrato nel branch; test runtime e CI non confermati. Nessuna pubblicazione o attivazione esterna.
