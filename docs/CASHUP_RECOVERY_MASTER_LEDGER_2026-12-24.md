@@ -697,3 +697,15 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Il job Motorsport syntax and driving-engine tests ha completato con successo checkout, setup Node e npm run test:motorsport-world, inclusi syntax check, contratto UI/garage e test del motore di guida (accelerazione, frenata, avanzamento bot, limiti pista e fine gara).
 - La run 52134623227 è associata al commit ce222743; il successivo commit c7e0a936 aggiorna solo il changelog. Nessuna modifica applicativa è stata introdotta dopo il commit validato.
 - Questa evidenza certifica i controlli automatizzati della logica e della struttura, non una prova browser, fisica di produzione, QA accessibilità, localizzazione o test su dispositivi reali. PR #46 resta draft/non merged.
+
+
+## Addendum 27/12/2026 — audit read-only del backend online Motorsport
+- **Origine:** prosecuzione richiesta dall'utente; analisi necessaria prima di implementare matchmaking, profili pubblici, club, chat e gare online reali.
+- **Progetto Supabase live:** stato ACTIVE_HEALTHY, regione eu-west-1, PostgreSQL 17.12.0.000. Audit eseguito in sola lettura; nessuna modifica al database.
+- **Tabelle rilevanti:** public.profiles, public.player_game_progress e public.player_content_progress, tutte con RLS e policy owner-only. Non risultano tabelle pubbliche per amicizie, blocchi, club, lobby, chat, sessioni gara o risultati competitivi.
+- **Discrepanza:** il codice games/cloud-progress.js chiama cashup_save_game_progress, ma la funzione non compare nell'inventario live delle routine public. La sincronizzazione arcade non deve essere considerata operativa finché non si riconciliano migrazioni repository e schema live.
+- **Realtime:** realtime.messages ha RLS abilitata ma la query live non ha trovato policy applicative. Non è pronto per canali privati di gioco; vietate policy generiche che consentano a ogni utente autenticato di leggere/scrivere ogni topic.
+- **Security findings preesistenti:** leaked-password protection disabilitata; tre funzioni SECURITY DEFINER pubbliche eseguibili da authenticated. Sono registrate come audit findings separati, non modificate in questo lavoro.
+- **Architettura:** Supabase per identità, dati, membership, lobby, presenza e messaggi a bassa frequenza; server autorevole separato per simulazione/risultati live. Nessun punteggio o premio competitivo deve dipendere dal client.
+- **Artefatto:** docs/CASHUP-MOTORSPORT-ONLINE-BACKEND-READINESS-2026-12-27.md con schema proposto per profili motore, blocchi/amicizie, club, lobby, sessioni, risultati, competizioni e moderazione.
+- **Gate economico/sicurezza:** nessun branch Supabase, migration, policy, Edge Function, server esterno o servizio a pagamento creato/attivato. Nessuna modifica live, spesa o deploy production.
