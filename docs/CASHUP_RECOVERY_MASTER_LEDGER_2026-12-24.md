@@ -764,3 +764,9 @@ PR #46 resta aperta, draft e non merged; nessuna modifica a produzione.
 - `20261215030000` social/registry foundation non presente; seed e registry bloccati. `20261215060000` module records assente. `20261222130000` game save RPC assente anche se `player_game_progress` esiste. Finanza, trust, commerce, content governance e import RPC assenti o bloccati.
 - Nuovo hardening design: nessun UPDATE generico su follows; INSERT solo pending self; acceptance solo destinatario; endpoint immutabili; blocco direzionale con effetto reciproco; ruoli club e inviti via operazioni atomiche trusted; chat/Realtime restano disattivati.
 - Static contract test aggiunto alla CI; non sostituisce test d'integrazione PostgreSQL/RLS. Nessuna modifica live, nessun branch/costo, nessun merge/deploy.
+
+
+## Addendum 27/12/2026 — CI object drift e hardening v2
+- CI finale sul commit `6337101f`: push run `52137759340` SUCCESS e pull_request run `52137762319` SUCCESS. Il job ha eseguito con esito positivo i test Motorsport World/driving engine, social contract, Supabase live baseline e migration object-drift/social hardening.
+- Un primo run aveva rilevato una sola asserzione del test con testo non allineato al contratto; corretto il test (nessuna modifica al modello di sicurezza) e verificato il rerun verde su entrambi gli eventi.
+PR #46 resta draft/open/non-merged; nessuna modifica al database live.
