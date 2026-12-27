@@ -5,6 +5,7 @@ on:
     paths:
       - "localpost/**"
       - "reputai/**"
+      - "shared/**"
       - "autocare/**"
       - "ecosystem/auctions-desk.html"
       - "ecosystem/seller-catalog-desk.html"
