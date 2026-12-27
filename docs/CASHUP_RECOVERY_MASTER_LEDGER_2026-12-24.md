@@ -644,3 +644,11 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Implementazione:** aggiunto `.github/workflows/revenue-commercial-checks.yml`, limitato ai tre test `test:revenue-rights-licensing`, `test:unified-product-commercial-catalog` e `test:commercial-offer-blueprints`.
 - **Motivazione:** le workflow preesistenti `product-workspaces` e `cross-platform-check` coprono molte aree non correlate; entrambe risultano fallite nell'ultima verifica, ma l'endpoint di consultazione job ha restituito liste vuote e non è stato possibile attribuire i fallimenti ai nuovi artefatti. La workflow dedicata rende isolabile la verifica commerciale.
 - **Stato:** workflow aggiunto al branch; esecuzione CI dedicata da verificare. Nessuna modifica alle workflow esistenti, nessun deploy o merge.
+
+
+## Addendum 27/12/2026 — CASHUP vertical business suite (cinque pacchetti)
+- **Origine:** approvazione utente del prototipo «Suite 5 Settori» generato da Gemini e della proposta di recuperare le funzioni utili integrandole nell'ecosistema CASHUP.
+- **Analisi di riuso:** il repository contiene già profilo e onboarding aziendale condivisi, Business Operations Center/contract, ReputaAI Business, LocalPost AI, AutoCare AI e moduli registrati per business, travel, food, motor, beauty, local services e property. Evitata la creazione di un secondo CRM/centro operativo.
+- **Implementazione:** creato `ecosystem/vertical-business-suite-catalog.json` con cinque pacchetti verticali (Hospitality; Auto & Mobility; Craft & Construction; Beauty & Wellness; Property & Rentals), capacità comuni e specifiche, riferimenti ai workspace/moduli esistenti, stato di productization, gate diritti e commerciale. Creato test `scripts/test-vertical-business-suite-catalog.cjs`, script npm e workflow CI dedicata.
+- **Sicurezza e correttezza:** il prototipo HTML non è copiato direttamente nel prodotto: evita output HTML non escapato, credenziali Wi-Fi in chiaro, storage locale assunto come cloud, preventivi non salvati e intervalli manutenzione hard-coded. Nessun prezzo inventato; nessun servizio dichiarato pronto se non verificato.
+- **Stato:** catalogo e test aggiunti al branch; CI dedicata da verificare. Nessuna migrazione, sincronizzazione cloud, fatturazione, pagamento, pubblicazione, deploy, contatto commerciale o merge su main.
