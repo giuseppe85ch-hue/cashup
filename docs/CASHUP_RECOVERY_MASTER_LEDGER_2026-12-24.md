@@ -608,3 +608,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Generazione contenuti: template dedicati mantenuti per i settori esistenti; fallback descrittivo per settori arbitrari; hashtag del settore derivato dall'input con normalizzazione Unicode.
 - Test workspace esteso con caso «ricerca oceanografica» e controllo markup.
 - Stato: implementazione nel branch; esito test runtime e CI non ancora disponibile. La generazione resta basata su template locali, non su AI collegata.
+
+
+## Addendum 27/12/2026 — ReputaAI Business multi-settore
+- Interfaccia e onboarding estesi da Hospitality a Business, con settore libero e nome azienda precompilato dal profilo locale.
+- Il generatore resta template-based; il settore è contesto testuale, non integrazione AI o recensioni esterne.
+- Suite `test:reputai-business` aggiunta; nessuna prova di esecuzione CI ancora acquisita. Nessun deploy, billing o provider attivato.
