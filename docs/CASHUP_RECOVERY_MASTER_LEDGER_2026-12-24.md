@@ -541,3 +541,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Webhook live `cashup-ad-reward-verify` ACTIVE v1 usa HMAC ma non include timestamp firmato/finestra anti-replay; il sorgente branch SHA `63f7390d947504810582b275094405d9b666ebb1` richiede timestamp firmato con finestra 300 secondi e payload massimo 16 KB.
 - Il codice live non è stato aggiornato. Ads e punti da rewarded ads restano disattivati/fuori dal primo rilascio gratuito; nessun provider o secret è stato modificato.
 - Ogni futuro deploy richiede test anti-replay e autorizzazione esplicita.
+
+
+## 2026-12-27 — CASHUP-20261227-001 — modello costi B2B
+- Richiesta utente: procedere al completamento dell'ecosistema, contenendo i costi senza ridurne il perimetro.
+- Creato `docs/CASHUP_COST_MODEL_B2B_2026-12-27.md`: ipotesi economiche, costi da misurare e sequenza operativa. Non è un preventivo né un prodotto completato.
+- Nessuna spesa, modifica produzione, contatto commerciale o pubblicazione. Restano da verificare costi reali, implementazione e test.
