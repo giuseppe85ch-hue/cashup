@@ -36,7 +36,7 @@ This is one implemented playable mini-game. Procedural catalog entries and desig
 
 ## Verification boundary
 
-The two mini-games above have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
+The four mini-games listed above have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
 
 ## Brick Orbit
 
