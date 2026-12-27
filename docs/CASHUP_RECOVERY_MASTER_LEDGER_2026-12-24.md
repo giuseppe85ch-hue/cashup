@@ -601,3 +601,10 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Le tre app usano chiavi localStorage separate (`cashup.reputa.business-profile.v1`, `cashup.localpost.business-profile.v1`, `cashup.autocare.business-profile.v1`); nessuna condivisione automatica di dati tra prodotti.
 - Registrato il comando `test:shared-business-onboarding` e aggiunto il relativo step a `.github/workflows/product-workspaces.yml`.
 - Stato: codice integrato nel branch; verifica statica di presenza script/container/mount eseguita tramite lettura GitHub; test Node e CI non eseguiti/confermati in questo passaggio. Le workspace restano prototipi locali, non SaaS multi-tenant pronto alla vendita.
+
+
+## Addendum 27/12/2026 — LocalPost settore aperto
+- Modificato LocalPost: settore non più limitato a sei opzioni; campo testo libero con suggerimenti facoltativi per attività comuni.
+- Generazione contenuti: template dedicati mantenuti per i settori esistenti; fallback descrittivo per settori arbitrari; hashtag del settore derivato dall'input con normalizzazione Unicode.
+- Test workspace esteso con caso «ricerca oceanografica» e controllo markup.
+- Stato: implementazione nel branch; esito test runtime e CI non ancora disponibile. La generazione resta basata su template locali, non su AI collegata.
