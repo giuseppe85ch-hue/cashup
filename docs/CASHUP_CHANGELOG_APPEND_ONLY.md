@@ -816,3 +816,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Corretto il contratto Motorsport per riutilizzare i domini social esistenti, evitando tabelle duplicate; solo club, membership e inviti sono specifici Motorsport.
 - Test statico CI: push 52135465998 SUCCESS, PR 52135465654 SUCCESS. Non è un test RLS live.
 - Nessuna migration, policy o RPC applicata; nessuna spesa/branch Supabase.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-009 — Supabase live baseline snapshot
+- Acquisito snapshot read-only: 16 migrazioni live, 17 repository, zero match; 19 tabelle public con RLS, zero senza; 33 policy public, zero Realtime policy.
+- Social/club tables non esistono nel database live.
+- Tre SECURITY DEFINER RPC con EXECUTE authenticated soltanto (non anon/PUBLIC), con auth.uid e scope utente; advisor WARN registrato per revisione. Password leak protection disabilitata WARN; 13 unused indexes INFO; health senza lints.
+- Creati JSON baseline, piano migrazioni e test statico; workflow CI estesa.
+- Nessuna modifica DB/Auth/Realtime o costo. PR #46 draft/non merged.
