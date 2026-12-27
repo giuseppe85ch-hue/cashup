@@ -377,3 +377,13 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Limiti: dati locali browser; niente ruoli, multiutente, sincronizzazione, channel manager, POS, invio messaggi o pagamenti. Non è certificazione GDPR/compliance né prodotto SaaS pronto.
 
 - **Nota verifica 27/12/2026:** la prima esecuzione CI `CASHUP business operations checks` (run `52116229936`) ha rilevato un errore nelle regex data con backslash duplicati; correzione applicata in `shared/business-record-store.js` e `hospitality/core.js` (commit `6638271c0979044a7b811b2877c316a5da428e6e`, `04ff58adebd269f5207b5db431d3969c4d0e86fa`). Il rerun sul nuovo head non è ancora comparso; esito positivo non dichiarato.
+
+
+## 27/12/2026 — CASHUP Motorsport World continuation
+- Product specification and implementation status: `docs/CASHUP-MOTORSPORT-WORLD-PRODUCT-SPEC-2026-12-27.md`.
+- Read-only live Supabase audit and staged online architecture: `docs/CASHUP-MOTORSPORT-ONLINE-BACKEND-READINESS-2026-12-27.md`.
+- Append-only project history: `docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md` and `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` (entries MOTOR-002 through MOTOR-006).
+- Branch: `feature/cashup-motorsport-world-foundation-2026-12-27`; PR #46 toward `integration/cashup-main-sync-2026-12-24`, open/draft/non-merged at this checkpoint.
+- Dedicated CI final PASS: push run 52135054967 and PR run 52135061106 on application commit `a22b53f9`. Later commits update documentation only.
+- Cloudflare branch preview deploy successful at `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; this is not production. Manual browser and physical-device QA remain open.
+- Scope now includes 24 fictional garage vehicles, Drag Lab and Circuit Sprint. Real multiplayer/social/backend remains unimplemented; see online readiness audit. Supabase dev branch quote USD 0.01344/hour; no branch created and no cost started.
