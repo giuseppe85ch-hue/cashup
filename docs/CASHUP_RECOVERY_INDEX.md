@@ -431,3 +431,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ### Verifica CI — object drift e social hardening v2, 27/12/2026
 - CI finale sul commit `6337101f`: push run `52137759340` SUCCESS e pull_request run `52137762319` SUCCESS. Il job ha eseguito con esito positivo i test Motorsport World/driving engine, social contract, Supabase live baseline e migration object-drift/social hardening.
 - Un primo run aveva rilevato una sola asserzione del test con testo non allineato al contratto; corretto il test (nessuna modifica al modello di sicurezza) e verificato il rerun verde su entrambi gli eventi.
+
+
+### 27/12/2026 — integrazione test PostgreSQL isolati in CI
+- Esteso `.github/workflows/motorsport-world-checks.yml` con job PostgreSQL 17 temporaneo e tre database isolati separati.
+- Eseguiti con PASS `supabase/tests/auth_account_deletion_history_test.sql`, `supabase/tests/reward_rpc_security_test.sql`, `supabase/tests/game_progress_rpc_postgres_test.sql`.
+- Eseguiti con PASS anche il job Motorsport/contratti Supabase. Push run `52138266014` e PR run `52138269606`, commit `be933eba`.
+- I test PostgreSQL usano un servizio CI effimero; nessuna connessione o modifica al progetto Supabase live. Nessun branch Supabase o costo persistente creato.

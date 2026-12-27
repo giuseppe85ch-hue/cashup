@@ -843,3 +843,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - CI finale sul commit `6337101f`: push run `52137759340` SUCCESS e pull_request run `52137762319` SUCCESS. Il job ha eseguito con esito positivo i test Motorsport World/driving engine, social contract, Supabase live baseline e migration object-drift/social hardening.
 - Un primo run aveva rilevato una sola asserzione del test con testo non allineato al contratto; corretto il test (nessuna modifica al modello di sicurezza) e verificato il rerun verde su entrambi gli eventi.
 - Nessuna DDL/migration applicata; nessun costo avviato; PR #46 draft/non-merged.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-013 — PostgreSQL isolated integration suite
+- Job CI PostgreSQL 17 temporaneo aggiunto al workflow Motorsport.
+- PASS: auth account deletion history, reward RPC security, atomic game progress RPC.
+- PASS anche suite Motorsport e contratti Supabase su push run `52138266014` e PR run `52138269606`, commit `be933eba`.
+- Nessuna modifica al database live; nessun costo persistente; PR #46 draft/non-merged.

@@ -770,3 +770,11 @@ PR #46 resta aperta, draft e non merged; nessuna modifica a produzione.
 - CI finale sul commit `6337101f`: push run `52137759340` SUCCESS e pull_request run `52137762319` SUCCESS. Il job ha eseguito con esito positivo i test Motorsport World/driving engine, social contract, Supabase live baseline e migration object-drift/social hardening.
 - Un primo run aveva rilevato una sola asserzione del test con testo non allineato al contratto; corretto il test (nessuna modifica al modello di sicurezza) e verificato il rerun verde su entrambi gli eventi.
 PR #46 resta draft/open/non-merged; nessuna modifica al database live.
+
+
+## Addendum 27/12/2026 — PostgreSQL regression suite in CI
+- Il workflow `motorsport-world-checks.yml` ora avvia PostgreSQL 17 come service container effimero, installa il client e crea database indipendenti per ciascun test SQL.
+- PASS su push `52138266014` e pull_request `52138269606`, commit `be933eba9bb35e10cfb7ae607f3c968baff2d8ec`.
+- Test passati: Auth deletion-history (record storici preservati, attribution FK SET NULL), reward RPC security (SECURITY DEFINER intenzionale, search_path fisso, auth.uid e grants authenticated-only), game progress RPC (SECURITY INVOKER, owner isolation, merge atomico, allowlist e input invalidi).
+- Suite Node Motorsport/social/Supabase contracts PASS in entrambi i run.
+- PostgreSQL gira soltanto nel runner GitHub Actions; nessuna DDL/migrazione o modifica di dati, grants, Auth o Realtime sul progetto Supabase live. Nessun branch o costo persistente.
