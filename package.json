@@ -139,7 +139,7 @@
     "test:revenue-rights-licensing": "node scripts/test-revenue-rights-licensing.cjs",
     "test:unified-product-commercial-catalog": "node scripts/test-unified-product-commercial-catalog.cjs",
     "test:commercial-offer-blueprints": "node scripts/test-commercial-offer-blueprints.cjs",
-    "test:vertical-business-suite": "node scripts/test-vertical-business-suite-catalog.cjs"
+    "test:vertical-business-suite": "node --check scripts/test-vertical-business-suite-catalog.cjs && node scripts/test-vertical-business-suite-catalog.cjs && node scripts/test-vertical-business-suite-hub.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
