@@ -39,3 +39,9 @@ Le funzioni condivise restano limitate a utilità senza stato: normalizzazione d
 - `localpost/core.js`: generazione contenuti accetta un settore libero; i settori predefiniti mantengono i modelli specifici, gli altri producono un testo generico non settorialmente vincolato e hashtag derivati dal settore.
 - `localpost/index.html`: sostituito il menu chiuso con campo libero e suggerimenti non vincolanti.
 - `scripts/test-localpost-workspace.cjs`: aggiunti controlli sul settore personalizzato e sul campo aperto.
+
+
+## ReputaAI multi-settore — 27/12/2026
+- UI rinominata ReputaAI Business; il profilo organizzativo locale precompila il nome attività e fornisce il settore libero al generatore di risposta.
+- `reputai/core.js` mantiene il modello di risposta esistente e aggiunge il settore come contesto esplicito; non è AI generativa e non importa/pubblica recensioni.
+- Test statico/comportamentale dedicato aggiunto; esecuzione CI non ancora verificata.
