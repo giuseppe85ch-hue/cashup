@@ -18,6 +18,15 @@ on:
     branches:
       - integration/cashup-main-sync-2026-12-24
     paths:
+      - 'docs/CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27.json'
+      - 'docs/CASHUP-SUPABASE-MIGRATION-RECONCILIATION-2026-12-27.md'
+      - 'docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md'
+      - 'docs/CASHUP_RECOVERY_INDEX.md'
+      - 'docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md'
+      - 'docs/CASHUP_CHANGELOG_APPEND_ONLY.md'
+      - 'supabase/contracts/**'
+      - 'scripts/test-motorsport-social-contract.cjs'
+      - 'scripts/test-supabase-live-baseline.cjs'
       - 'games/motorsport/**'
       - 'games/index.html'
       - 'scripts/test-motorsport-*.cjs'
