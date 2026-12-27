@@ -17,12 +17,13 @@ const LocalPostCore = (() => {
   function generate({business, sector, city, tone, offer, goal}) {
     const name=businessNameHelper.normalize(business), place=String(city||"").trim();
     if(!name) throw new Error("Inserisci il nome dell'attività.");
-    const base=sectors[sector]||sectors.altro;
+    const sectorLabel=String(sector||"attività").trim();
+    const base=sectors[sectorLabel.toLowerCase()]||("Presentiamo "+sectorLabel+": scopri le attività, i servizi e le soluzioni disponibili. Contattaci per informazioni dettagliate.");
     const voice=tones[tone]||tones.professionale;
     const objective=goal==="prenotazioni"?" Scrivici per informazioni o per prenotare.":goal==="visite"?" Ti aspettiamo in sede.":" Seguici per scoprire le prossime novità.";
     const promotion=String(offer||"").trim();
     const text=[name+(place?" · "+place:""),base,voice,promotion?("In evidenza: "+promotion+"."):"",objective].filter(Boolean).join("\n\n");
-    const tags=["#"+name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,""),"#attivitalocale","#qualita",sector==="ristorante"?"#food":sector==="officina"?"#automotive":sector==="hotel"?"#hospitality":"#negozio"];
+    const tags=["#"+name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,""),"#attivitalocale","#qualita",sectorLabel.toLowerCase()==="ristorante"?"#food":sectorLabel.toLowerCase()==="officina"?"#automotive":sectorLabel.toLowerCase()==="hotel"?"#hospitality":"#"+sectorLabel.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,"").toLowerCase()];
     return {text,hashtags:[...new Set(tags)].join(" "),visual:"Foto originale dell'attività o del servizio, con luce naturale e senza loghi o persone non autorizzate."};
   }
   function normalizeDraft(d) {
