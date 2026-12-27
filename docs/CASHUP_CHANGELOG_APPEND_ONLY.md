@@ -874,3 +874,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Le run push appena generate sul nuovo head per cross-platform (52139648002) e product-workspaces (52139646589) risultano FAILURE; l'API GitHub restituisce zero job per entrambe, quindi la causa tecnica del fallimento non è ancora visibile e non viene ipotizzata. I workflow non sono dichiarati verdi.
 - Nuova run PR Motorsport 52139649388 in corso; al checkpoint, job PostgreSQL isolato IN_PROGRESS e job Motorsport queued. Attendere entrambi prima di attribuire PASS al nuovo head.
 - Nessun merge, deploy production, modifica Supabase live, spesa o attivazione provider.
+
+
+## Addendum 27/12/2026 — CASHUP Motorsport catalogue expansion
+- Implementato nel garage Motorsport il catalogo UI con 61 veicoli fittizi originali, rispetto ai 24 precedenti; aggiornati contatore, README e test strutturale.
+- Nuove discipline nel catalogo/filtro: drift, rallycross, rally raid, formula, endurance, oval, hill climb, kart, motorcycle, motocross, enduro, truck racing, tractor pull, construction, offshore, sailing e snowmobile.
+- Verifica statica del branch: 61 record rilevati dal parser di controllo e 61 attesi; categorie nuove presenti nei filtri; parsing JavaScript OK per inline garage script, driving engine, circuit controller e due script di test.
+- La verifica statica non sostituisce l'esecuzione CI o QA su dispositivi. Le categorie sono catalogo, non runtime dedicati: non instradare barche/vela, moto o mezzi pesanti nella fisica auto senza modelli di guida dedicati.
+- Workflow Motorsport run 52143046951: job motoring test e PostgreSQL isolato IN_PROGRESS al checkpoint. Cross-platform run 52143045136 e product-workspaces 52143043965 risultano FAILURE con zero job esposti; cause non determinate. Nessun PASS CI dichiarato per l'espansione.
+- Nessun multiplayer reale, matchmaking, social, club, chat, server results o online rewards attivati. Nessuna modifica Supabase live, merge o deploy produzione.
