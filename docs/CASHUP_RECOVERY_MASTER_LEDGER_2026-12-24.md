@@ -631,3 +631,10 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Implementazione:** creato `ecosystem/unified-product-commercial-catalog.json`, con una scheda per ciascuno degli 84 moduli, riferimenti alla divisione economica, descrizione dei modelli di ricavo già registrati, famiglie candidate, stato di offerta in bozza, prezzi non impostati, verifica diritti non presunta e gate di readiness/compliance. Creato `scripts/test-unified-product-commercial-catalog.cjs`; registrato script npm `test:unified-product-commercial-catalog`.
 - **Vincoli:** nessun prezzo, percentuale, previsione o ricavo inventato; nessun prodotto dichiarato pronto alla vendita; nessun diritto dichiarato verificato dal solo catalogo. I diritti white-label, sublicenza, esclusiva, sorgente e perpetuità richiedono approvazione separata.
 - **Stato:** file aggiunti e registrazione documentale in corso; test scritto ma non ancora eseguito in runtime Node; nessuna attivazione live, spesa, campagna, contratto, fatturazione, pagamento, deploy o merge su main.
+
+
+## 27/12/2026 — modelli di offerta e listino configurabile
+- **Implementazione:** aggiunti `ecosystem/commercial-offer-blueprints.json` e `scripts/test-commercial-offer-blueprints.cjs`; registrato `test:commercial-offer-blueprints` in `package.json`.
+- **Modelli:** Starter, Professional, Business, Enterprise, Platform/Reseller, Advertising Campaign e Commission/Partner. Sono archetipi configurabili, non offerte pubblicate. Prezzi, valute, percentuali e durate economiche restano nulli/non impostati.
+- **Controlli:** diritti verificati, cost floor/unit economics, privacy, sicurezza, compliance, fiscalità e approvazione esplicita sono gate obbligatori. Reseller, white-label, sublicenza, marchi e territori estesi richiedono approvazione separata.
+- **Stato:** schema e test aggiunti; test non ancora eseguito in runtime Node; nessuna offerta, licenza, campagna, fattura o pagamento attivato.
