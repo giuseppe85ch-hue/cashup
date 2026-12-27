@@ -34,6 +34,22 @@ assert.match(service, /Sensor\.TYPE_STEP_DETECTOR\s*->/);
 assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
 assert.match(service, /if \(delta <= maximumPlausibleDelta\) todayTotal \+= delta/);
 assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
+
+// Detector and accelerometer are diagnostic-only: only TYPE_STEP_COUNTER
+// may enter the daily aggregate, preventing double counting.
+const detectorStart = service.indexOf("Sensor.TYPE_STEP_DETECTOR -> {");
+const accelerometerStart = service.indexOf("Sensor.TYPE_ACCELEROMETER -> {");
+const counterStart = service.indexOf("Sensor.TYPE_STEP_COUNTER -> recordStepCounter(sample)");
+assert.ok(detectorStart >= 0 && accelerometerStart > detectorStart && counterStart > accelerometerStart,
+  "Sensor event branches must remain ordered and explicit");
+const detectorBranch = service.slice(detectorStart, accelerometerStart);
+const accelerometerBranch = service.slice(accelerometerStart, counterStart);
+for (const [name, branch] of [["step detector", detectorBranch], ["accelerometer", accelerometerBranch]]) {
+  assert.doesNotMatch(branch, /todayTotal|today_steps|recordStepCounter/,
+    name + " must never change the daily step aggregate");
+}
+assert.match(service, /Sensor.TYPE_STEP_COUNTER -> recordStepCounter\\(sample\\)/,
+  "Only TYPE_STEP_COUNTER may update the daily step aggregate");
 console.log("Native step-counter sensor diagnostics and non-double-counting checks passed.");
 
 const app = fs.readFileSync("App.js", "utf8");
