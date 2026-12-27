@@ -23,7 +23,7 @@ const LocalPostCore = (() => {
     const objective=goal==="prenotazioni"?" Scrivici per informazioni o per prenotare.":goal==="visite"?" Ti aspettiamo in sede.":" Seguici per scoprire le prossime novità.";
     const promotion=String(offer||"").trim();
     const text=[name+(place?" · "+place:""),base,voice,promotion?("In evidenza: "+promotion+"."):"",objective].filter(Boolean).join("\n\n");
-    const tags=["#"+name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,""),"#attivitalocale","#qualita",sectorLabel.toLowerCase()==="ristorante"?"#food":sectorLabel.toLowerCase()==="officina"?"#automotive":sectorLabel.toLowerCase()==="hotel"?"#hospitality":"#"+sectorLabel.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,"").toLowerCase()];
+    const tags=["#"+name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,""),"#attivitalocale","#qualita",sectorLabel.toLowerCase()==="ristorante"?"#food":sectorLabel.toLowerCase()==="officina"?"#automotive":sectorLabel.toLowerCase()==="hotel"?"#hospitality":"#"+sectorLabel.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,"").toLowerCase()];
     return {text,hashtags:[...new Set(tags)].join(" "),visual:"Foto originale dell'attività o del servizio, con luce naturale e senza loghi o persone non autorizzate."};
   }
   function normalizeDraft(d) {
