@@ -883,3 +883,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - La verifica statica non sostituisce l'esecuzione CI o QA su dispositivi. Le categorie sono catalogo, non runtime dedicati: non instradare barche/vela, moto o mezzi pesanti nella fisica auto senza modelli di guida dedicati.
 - Workflow Motorsport run 52143046951: job motoring test e PostgreSQL isolato IN_PROGRESS al checkpoint. Cross-platform run 52143045136 e product-workspaces 52143043965 risultano FAILURE con zero job esposti; cause non determinate. Nessun PASS CI dichiarato per l'espansione.
 - Nessun multiplayer reale, matchmaking, social, club, chat, server results o online rewards attivati. Nessuna modifica Supabase live, merge o deploy produzione.
+
+
+## Addendum 27/12/2026 — Motorsport expansion CI result
+- Sul commit di codice `34a64ac159327996609dd7aad06f63f71f327362`, il workflow `CASHUP Motorsport World checks` run `52143046951` è COMPLETED/SUCCESS.
+- Job `Motorsport syntax, driving-engine and contract tests`: SUCCESS; step `Validate Motorsport World and Supabase contracts`: SUCCESS.
+- Job `Isolated PostgreSQL migration regression tests`: SUCCESS; Auth deletion-history, reward RPC security e atomic game-progress regressions: tutti SUCCESS in PostgreSQL isolato CI.
+- Questo PASS copre test automatici e contratti presenti nel workflow, non QA su dispositivi, release readiness, multiplayer live, migrazioni live o completezza di tutte le discipline. Il branch è poi avanzato con soli aggiornamenti documentali.
+- Cross-platform run `52143045136` e product-workspaces run `52143043965` rimangono FAILURE senza job/step esposti; la causa non è determinata e non viene mascherata.
+- Native app validation run `52143046971` risulta CANCELLED; Android APK architecture build `52143046946` era QUEUED al checkpoint. Non dichiarare validazione Android/iOS completata.
