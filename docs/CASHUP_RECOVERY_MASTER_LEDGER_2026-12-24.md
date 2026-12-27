@@ -750,3 +750,8 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Altri advisor:** leaked-password protection disabilitata (WARN); 13 indici non usati (INFO), nessuna rimozione; health advisor senza findings.
 - **Artefatti:** snapshot JSON, piano di riconciliazione e test statico baseline; workflow estesa. Test statico non equivale a test RLS live.
 - **Governance:** nessuna modifica DB, DDL, grants, Auth o Realtime; nessun branch Supabase o costo avviato; nessun merge/deploy production.
+
+
+## Addendum 27/12/2026 — CI baseline finale
+- CI finale sul commit corrente `2dd569b7`: push run `52136015814` SUCCESS e pull_request run `52136020101` SUCCESS. Job logs confermano il completamento positivo dei test Motorsport World, driving engine, social contract e Supabase live baseline.
+PR #46 resta aperta, draft e non merged; nessuna modifica a produzione.
