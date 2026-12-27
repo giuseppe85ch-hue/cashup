@@ -368,3 +368,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Hub `ecosystem/vertical-business-suite.html`: accesso alle cinque aree; collega solo i prototipi esistenti ReputaAI Business, LocalPost AI e AutoCare AI; Craft, Beauty e Property sono marcati in productizzazione. Nessuna funzione cloud o commerciale viene dichiarata attiva.
 
 - Hub e suite verticale: test `npm run test:vertical-business-suite` superato nella CI dedicata run `52115568950` (job `vertical-suite`, success). Due esecuzioni precedenti avevano evidenziato esclusivamente asserzioni del test sull'HTML; normalizzazione `&amp;` e testo di disclosure sono stati corretti e la successiva CI è verde.
+
+
+## 27/12/2026 — prima verticalizzazione Business Operations
+- `shared/business-record-store.js`: archivio locale riutilizzabile per collezioni aziendali (contatti, risorse, appuntamenti, commesse, preventivi, documenti), con namespace e identificativo organizzazione separati; nessuna sincronizzazione cloud.
+- `hospitality/core.js` e `hospitality/index.html`: primo workspace Hospitality con registrazione ospiti, risorse (camere/tavoli/unità), prenotazioni con controllo date e attività/housekeeping; export JSON.
+- `scripts/test-business-record-store.cjs`, `test:business-record-store` e workflow `.github/workflows/business-operations-checks.yml` aggiunti.
+- Limiti: dati locali browser; niente ruoli, multiutente, sincronizzazione, channel manager, POS, invio messaggi o pagamenti. Non è certificazione GDPR/compliance né prodotto SaaS pronto.
