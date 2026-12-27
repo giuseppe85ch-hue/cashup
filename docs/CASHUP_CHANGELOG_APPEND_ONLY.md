@@ -776,3 +776,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Copertura:** syntax checks dei file engine/UI, test statico della pagina/garage e test Node del driving engine per accelerazione, frenata, progresso bot, off-track e conclusione a tre giri.
 - **Limite della prova:** test automatizzati superati; non equivale a browser/device QA, fisica di produzione, multiplayer o release approval.
 - **Stato repository:** PR #46 open/draft/non merged; nessuna modifica su main, deploy production o spesa.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-004 — Read-only online backend audit
+- **Origine:** prosecuzione di CASHUP Motorsport World, prima di attivare multiplayer, social e gruppi.
+- **Fonte live:** Supabase connected project, sola lettura; PostgreSQL 17.12.0.000, stato ACTIVE_HEALTHY, 16 migrazioni applicate nell'inventario restituito.
+- **Risultati:** tabelle live rilevanti limitate a profiles, player_game_progress e player_content_progress con RLS owner-only; nessun modello dati pubblico per amicizie, blocchi, club, chat, lobby, sessioni gara o risultati. realtime.messages RLS attiva ma nessuna policy applicativa rilevata.
+- **Discrepanza da risolvere:** games/cloud-progress.js invoca cashup_save_game_progress, routine non presente nell'inventario live public.
+- **Artefatto:** docs/CASHUP-MOTORSPORT-ONLINE-BACKEND-READINESS-2026-12-27.md, architettura proposta e gate di sicurezza/costo.
+- **Stato:** audit e design only; nessuna migrazione o policy applicata, nessun servizio esterno/paid server attivato. Multiplayer reale non disponibile.
