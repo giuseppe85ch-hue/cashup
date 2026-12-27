@@ -3,6 +3,11 @@ on:
   pull_request:
     branches: [main, "integration/**"]
     paths:
+      - "games/motorsport/**"
+      - "scripts/test-motorsport-world.cjs"
+      - "scripts/test-motorsport-driving-engine.cjs"
+      - "scripts/test-motorsport-social-contract.cjs"
+      - "games/motorsport/README.md"
       - "localpost/**"
       - "reputai/**"
       - "shared/**"
@@ -38,6 +43,11 @@ on:
   push:
     branches: ["integration/**", "feature/**"]
     paths:
+      - "games/motorsport/**"
+      - "scripts/test-motorsport-world.cjs"
+      - "scripts/test-motorsport-driving-engine.cjs"
+      - "scripts/test-motorsport-social-contract.cjs"
+      - "games/motorsport/README.md"
       - "scripts/test-booking-appointments-desk.cjs"
       - "scripts/test-customer-crm-loyalty-desk.cjs"
       - "scripts/test-orders-returns-desk.cjs"
