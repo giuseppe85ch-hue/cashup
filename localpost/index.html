@@ -5,6 +5,7 @@
 </style></head><body>
 <header><a class="brand" href="/">CASHUP</a><a href="/ecosystem/">Ecosistema</a></header>
 <main><div class="hero"><div class="status">CASHUP BUSINESS & MARKETING</div><h1>LocalPost AI</h1><p>Workspace per creare, organizzare e revisionare contenuti per attività locali, professionisti e agenzie.</p><div class="grid"><div><div class="metric" id="draftCount">0</div><small>Bozze salvate su questo dispositivo</small></div><div><div class="metric" id="approvedCount">0</div><small>Contenuti approvati localmente</small></div></div></div>
+<div id="businessSetup"></div>
 <div class="notice"><b>Stato trasparente:</b> questa è una prima workspace dimostrativa. La generazione usa modelli locali, non un modello AI collegato. Le bozze restano nel browser (localStorage); account multi-cliente, sincronizzazione cloud, pubblicazione social, analytics e pagamenti non sono ancora collegati. Non pubblica nulla automaticamente.</div>
 <div class="panel"><h2>Nuovo contenuto</h2><div class="grid">
 <div><label for="business">Nome attività</label><input id="business" maxlength="80" placeholder="Es. Officina Rossi"></div>
@@ -17,9 +18,10 @@
 <section id="editor" class="panel hidden"><h2>Editor contenuto</h2><label for="postText">Testo</label><textarea id="postText" maxlength="3000"></textarea><label for="hashtags">Hashtag</label><input id="hashtags" maxlength="500"><p class="muted" id="visual"></p><div class="grid"><div><label for="draftTitle">Titolo interno</label><input id="draftTitle" maxlength="100" value="Nuovo contenuto"></div><div><label for="draftStatus">Stato</label><select id="draftStatus"><option value="bozza">Bozza</option><option value="da_approvare">Da approvare</option><option value="approvato">Approvato</option></select></div></div><div class="actions"><button class="primary" id="save">Salva bozza</button><button id="copy">Copia testo</button><button id="cancel">Annulla</button></div></section>
 <section class="panel"><div class="grid"><div><h2>Archivio contenuti</h2><p class="muted">Le bozze sono salvate solo nel browser corrente.</p></div><div><label for="filter">Filtra per stato</label><select id="filter"><option value="tutti">Tutti</option><option value="bozza">Bozza</option><option value="da_approvare">Da approvare</option><option value="approvato">Approvato</option><option value="programmato">Programmato</option><option value="pubblicato">Pubblicato</option></select></div></div><div id="drafts"></div><div class="actions"><button id="export">Esporta archivio JSON</button></div></section>
 <footer>CASHUP · LocalPost AI · Nessun collegamento social attivo. Prima della pubblicazione reale saranno necessari connettori ufficiali, autorizzazioni e revisione.</footer></main>
-<script src="../shared/business-name.js"></script><script src="../shared/download-json.js"></script><script src="../shared/html-escape.js"></script><script src="../shared/business-profile.js"></script><script src="./core.js"></script><script>
+<script src="../shared/business-name.js"></script><script src="../shared/download-json.js"></script><script src="../shared/html-escape.js"></script><script src="../shared/business-profile.js"></script><script src="../shared/business-onboarding.js"></script><script src="./core.js"></script><script>
 (function(){
 "use strict";
+CashupBusinessOnboarding.mount({rootId:"businessSetup",storageKey:"cashup.localpost.business-profile.v1",productName:"LocalPost AI"});
 const KEY="cashup.localpost.drafts.v1", $=id=>document.getElementById(id);let editing=null;
 function read(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(x)?x:[]}catch(_){return[]}}
 function write(items){localStorage.setItem(KEY,JSON.stringify(items));render()}
