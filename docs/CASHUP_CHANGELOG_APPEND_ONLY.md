@@ -638,3 +638,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunto shared/** ai path filter push e pull_request del workflow product-workspaces.yml.
 - Audit dei run precedenti: due workflow FAILURE, ma i job/log non sono stati restituiti dal connettore; causa non determinata. Test dei workspace non eseguiti localmente.
 - Dettagli: docs/CASHUP_REUSE_CI_FOLLOWUP_2026-12-27.md. Nessun deploy o merge.
+
+
+## 2026-12-27 — CASHUP-20261227-002
+- **Origine:** verifica del trigger CI dopo l'estrazione del helper `shared/business-name.js`.
+- **Esito:** trovato e corretto il filtro `push` di `product-workspaces.yml`, che non includeva `shared/**`; eliminato anche un duplicato `shared/**` nel filtro pull request.
+- **Evidenza:** commit workflow `e1d3f302aa208c7cedf76131f2da830fa5ad38de`; nessun run push era ancora visibile al momento della registrazione.
+- **Test:** ReputaAI, LocalPost e AutoCare restano da eseguire; nessun risultato inventato.
+- **Vincoli:** nessun deploy, merge, spesa o modifica live.
