@@ -4,8 +4,8 @@ Status: first local playable prototype / not release-approved.
 
 ## Current implementation
 
-- 60 original fictional vehicle entries spanning car racing, 4x4, drift, rallycross, rally raid, formula, endurance, oval, hill climb, kart, motorcycles, motocross, enduro, truck racing, tractor pull, construction machinery, offshore, sailing and snowmobile categories.
-- Search and category filtering across all 60 catalog entries; catalog inclusion does not imply a discipline-specific driving runtime.
+- 61 original fictional vehicle entries spanning car racing, 4x4, drift, rallycross, rally raid, formula, endurance, oval, hill climb, kart, motorcycles, motocross, enduro, truck racing, tractor pull, construction machinery, offshore, sailing and snowmobile categories.
+- Search and category filtering across all 61 catalog entries; catalog inclusion does not imply a discipline-specific driving runtime.
 - Vehicle selection and persistent local collection state.
 - Five tuning upgrade tracks with virtual-only credits and a reset/refund action.
 - Local drag timing exercise with four gear-change windows and local virtual rewards.
@@ -26,7 +26,7 @@ The Online & Club tab describes planned modules and is intentionally labelled as
 ## Local test checklist
 
 1. Open `/games/motorsport/` on mobile and desktop.
-2. Search and filter all 60 vehicle entries and verify each newly added discipline.
+2. Search and filter all 61 vehicle entries and verify each newly added discipline.
 3. Select different vehicles and verify selected state and stats.
 4. Purchase tuning upgrades, check virtual balance, refresh and verify persistence.
 5. Reset tuning and verify refund and persistence.
