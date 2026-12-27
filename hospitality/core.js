@@ -1,7 +1,7 @@
 const BusinessRecordStore = typeof module!=="undefined"&&module.exports ? require("../shared/business-record-store.js") : CashupBusinessRecordStore;
 const HospitalityCore=(()=>{
   function dateRange(checkIn,checkOut){
-    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(checkIn||""))||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(checkOut||"")))throw new Error("Inserisci date valide per arrivo e partenza.");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(checkIn||""))||!/^\d{4}-\d{2}-\d{2}$/.test(String(checkOut||"")))throw new Error("Inserisci date valide per arrivo e partenza.");
     const a=Date.parse(checkIn+"T00:00:00Z"),b=Date.parse(checkOut+"T00:00:00Z");
     if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)throw new Error("La partenza deve essere successiva all'arrivo.");
     return {checkIn,checkOut,nights:(b-a)/86400000};
