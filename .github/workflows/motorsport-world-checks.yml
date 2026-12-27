@@ -6,7 +6,7 @@ on:
     paths:
       - 'games/motorsport/**'
       - 'games/index.html'
-      - 'supabase/contracts/**'
+      - 'supabase/**'
       - 'docs/CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27.json'
       - 'docs/CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27.json'
       - 'docs/CASHUP-SUPABASE-MIGRATION-OBJECT-DRIFT-2026-12-27.md'
@@ -26,7 +26,7 @@ on:
     paths:
       - 'games/motorsport/**'
       - 'games/index.html'
-      - 'supabase/contracts/**'
+      - 'supabase/**'
       - 'docs/CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27.json'
       - 'docs/CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27.json'
       - 'docs/CASHUP-SUPABASE-MIGRATION-OBJECT-DRIFT-2026-12-27.md'
@@ -46,12 +46,52 @@ permissions:
   contents: read
 jobs:
   motorsport-prototype:
-    name: Motorsport syntax and driving-engine tests
+    name: Motorsport syntax, driving-engine and contract tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate Motorsport World
+      - name: Validate Motorsport World and Supabase contracts
         run: npm run test:motorsport-world && npm run test:motorsport-social-contract && npm run test:supabase-live-baseline && npm run test:supabase-migration-drift
+
+  postgres-integration:
+    name: Isolated PostgreSQL migration regression tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Run isolated Auth deletion-history regression
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb -h localhost -U postgres cashup_auth_delete_test
+          psql -h localhost -U postgres -d cashup_auth_delete_test -v ON_ERROR_STOP=1 -f supabase/tests/auth_account_deletion_history_test.sql
+      - name: Run isolated reward RPC security regression
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb -h localhost -U postgres cashup_reward_security_test
+          psql -h localhost -U postgres -d cashup_reward_security_test -v ON_ERROR_STOP=1 -f supabase/tests/reward_rpc_security_test.sql
+      - name: Run isolated atomic game-progress regression
+        env:
+          PGPASSWORD: postgres
+        run: |
+          createdb -h localhost -U postgres cashup_game_progress_test
+          psql -h localhost -U postgres -d cashup_game_progress_test -v ON_ERROR_STOP=1 -f supabase/tests/game_progress_rpc_postgres_test.sql
