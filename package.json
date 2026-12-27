@@ -131,7 +131,8 @@
     "test:number-sprint": "node scripts/test-number-sprint.cjs",
     "test:brick-orbit": "node scripts/test-brick-orbit.cjs",
     "test:shared-business-name": "node --check shared/business-name.js && node scripts/test-shared-business-name.cjs",
-    "test:shared-json-download": "node --check shared/download-json.js && node scripts/test-shared-json-download.cjs"
+    "test:shared-json-download": "node --check shared/download-json.js && node scripts/test-shared-json-download.cjs",
+    "test:shared-html-escape": "node --check shared/html-escape.js && node scripts/test-shared-html-escape.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
