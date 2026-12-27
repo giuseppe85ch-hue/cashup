@@ -552,3 +552,8 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 ## 2026-12-27 — CASHUP-20261227-002 — riuso
 - Richiesta utente: rendere riutilizzabile ciò che già esiste.
 - Creata mappa candidata `docs/CASHUP_REUSE_MAP_2026-12-27.md` dal registro moduli. Non equivale a verifica del codice o implementazione; nessuna modifica live o spesa.
+
+
+## CASHUP-20261227-003 — primo riuso implementato
+- Creato shared/business-name.js e collegato ai core e alle pagine ReputaAI e LocalPost. Dettagli in docs/CASHUP_REUSE_IMPLEMENTATION_2026-12-27.md.
+- Test e verifica CI ancora da confermare; nessuna modifica live, spesa o merge. Ecosistema non completato.
