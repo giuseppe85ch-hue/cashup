@@ -8,4 +8,6 @@ if(core.fullToFull([], {vehicleId:"car-1",odo:10500,litres:25,fullTank:true})!==
 const other=core.fullToFull(entries,{vehicleId:"car-2",odo:10400,litres:10,fullTank:true});if(!other||other.consumption!==10)throw Error("Vehicle records must remain isolated");
 for(const t of ['id="addVehicle"','id="addFuel"','id="addService"','id="fullTank"','pieno-pieno','localStorage','Esporta dati JSON','nessun collegamento OBD-II'])if(!html.includes(t))throw Error("AutoCare page missing "+t);
 if(!html.includes('<script src="../shared/download-json.js"></script>')||!html.includes('CashupJsonDownload.download(data(),"cashup-autocare-data.json")'))throw Error("Shared JSON export integration missing");
+if(!html.includes('<script src="../shared/html-escape.js"></script>')||!html.includes("CashupHtml.escape(s)"))throw Error("Shared HTML escape integration missing");
+
 console.log("AutoCare workspace checks passed: validation, monotonic odometer, vehicle isolation, full-to-full consumption and local persistence disclosure.");
