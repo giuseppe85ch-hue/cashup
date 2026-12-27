@@ -135,7 +135,8 @@
     "test:shared-html-escape": "node --check shared/html-escape.js && node scripts/test-shared-html-escape.cjs",
     "test:shared-business-profile": "node --check shared/business-profile.js && node scripts/test-shared-business-profile.cjs",
     "test:shared-business-onboarding": "node --check shared/business-onboarding.js && node scripts/test-shared-business-onboarding.cjs",
-    "test:reputai-business": "node scripts/test-reputai-business-workspace.cjs"
+    "test:reputai-business": "node scripts/test-reputai-business-workspace.cjs",
+    "test:revenue-rights-licensing": "node scripts/test-revenue-rights-licensing.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
