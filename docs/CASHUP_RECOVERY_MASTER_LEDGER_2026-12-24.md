@@ -638,3 +638,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Modelli:** Starter, Professional, Business, Enterprise, Platform/Reseller, Advertising Campaign e Commission/Partner. Sono archetipi configurabili, non offerte pubblicate. Prezzi, valute, percentuali e durate economiche restano nulli/non impostati.
 - **Controlli:** diritti verificati, cost floor/unit economics, privacy, sicurezza, compliance, fiscalità e approvazione esplicita sono gate obbligatori. Reseller, white-label, sublicenza, marchi e territori estesi richiedono approvazione separata.
 - **Stato:** schema e test aggiunti; test non ancora eseguito in runtime Node; nessuna offerta, licenza, campagna, fattura o pagamento attivato.
+
+
+## 27/12/2026 — workflow CI commerciale dedicata
+- **Implementazione:** aggiunto `.github/workflows/revenue-commercial-checks.yml`, limitato ai tre test `test:revenue-rights-licensing`, `test:unified-product-commercial-catalog` e `test:commercial-offer-blueprints`.
+- **Motivazione:** le workflow preesistenti `product-workspaces` e `cross-platform-check` coprono molte aree non correlate; entrambe risultano fallite nell'ultima verifica, ma l'endpoint di consultazione job ha restituito liste vuote e non è stato possibile attribuire i fallimenti ai nuovi artefatti. La workflow dedicata rende isolabile la verifica commerciale.
+- **Stato:** workflow aggiunto al branch; esecuzione CI dedicata da verificare. Nessuna modifica alle workflow esistenti, nessun deploy o merge.
