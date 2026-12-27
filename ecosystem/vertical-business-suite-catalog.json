@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogId": "cashup-vertical-business-suite-catalog",
+  "asOf": "2026-12-27",
+  "status": "design-catalog-not-published-not-priced",
+  "purpose": "Productization map for the five-sector suite prototype supplied by the user. Reuse shared CASHUP business foundations and existing workspaces; do not duplicate or claim unbuilt capabilities.",
+  "sourcePrototype": {
+    "name": "Gemini Suite 5 Settori — Gestionali, App & Servizi",
+    "format": "single-file HTML prototype",
+    "decision": "reuse requirements and workflows; do not import insecure prototype implementation as production code"
+  },
+  "universalFoundation": {
+    "businessProfile": "shared/business-profile.js",
+    "onboarding": "shared/business-onboarding.js",
+    "businessOperationsCenter": "ecosystem/business-operations-center.html",
+    "businessOperationsContract": "ecosystem/business-operations-contract.json",
+    "commercialCatalog": "ecosystem/unified-product-commercial-catalog.json",
+    "sharedCapabilities": [
+      "universal_business_profile",
+      "multi_entity_and_locations",
+      "contacts_and_customer_records",
+      "staff_roles_and_permissions",
+      "calendar_and_work_orders",
+      "quotes_orders_and_documents",
+      "products_services_and_inventory",
+      "payments_and_receivables_integration",
+      "reports_and_business_metrics",
+      "multilingual_and_multicurrency",
+      "audit_history_and_data_export",
+      "automation_and_ai_assistance"
+    ]
+  },
+  "eligibility": {
+    "industry": "open-text; no closed industry allowlist",
+    "organizationSizes": [
+      "solo",
+      "micro",
+      "small",
+      "medium",
+      "large",
+      "enterprise",
+      "group"
+    ],
+    "operatingModels": [
+      "b2b",
+      "b2c",
+      "b2b2c",
+      "public",
+      "nonprofit",
+      "mixed",
+      "other"
+    ],
+    "locales": "configured per organization",
+    "currencies": "ISO 4217 per commercial/financial record"
+  },
+  "verticals": [
+    {
+      "id": "hospitality",
+      "name": "CASHUP Hospitality",
+      "sector": "hospitality",
+      "description": "Hotels, B&B, resorts, restaurants, bars, campsites, tourism and guest services.",
+      "existingWorkspaces": [
+        "reputai",
+        "localpost"
+      ],
+      "registeredModules": [
+        "business-suite",
+        "travel",
+        "food",
+        "restaurant-discovery",
+        "events"
+      ],
+      "capabilities": [
+        "guest_and_reservation_records",
+        "room_or_table_operations",
+        "check_in_check_out_workflows",
+        "housekeeping_and_service_tasks",
+        "guest_messaging_templates",
+        "review_management_reuse_reputaai",
+        "local_marketing_reuse_localpost",
+        "events_and_experiences"
+      ],
+      "commercial": {
+        "offerStatus": "draft",
+        "priceStatus": "unset",
+        "currency": null,
+        "setupFeeMinor": null,
+        "recurringFeeMinor": null,
+        "usageRates": [],
+        "requiresOwnerApproval": true
+      },
+      "readiness": {
+        "status": "productization_required",
+        "rights": "not_verified_by_catalog",
+        "cloudMultiTenant": "not_implemented_by_catalog",
+        "billing": "not_activated",
+        "production": "not_approved"
+      },
+      "readinessNotes": [
+        "ReviewCare/ReputaAI and LocalPost are existing prototypes; reservation, front-desk, housekeeping and POS integrations require implementation and partner/API review."
+      ]
+    },
+    {
+      "id": "auto-mobility",
+      "name": "CASHUP Auto & Mobility",
+      "sector": "automotive",
+      "description": "Workshops, garages, body shops, tire services, detailing, dealers, rental and fleets.",
+      "existingWorkspaces": [
+        "autocare"
+      ],
+      "registeredModules": [
+        "business-suite",
+        "motor",
+        "mobility-transport",
+        "warranty-repair"
+      ],
+      "capabilities": [
+        "vehicle_and_fleet_records",
+        "service_history_and_odometer",
+        "maintenance_schedule_configurable_by_vehicle",
+        "workshop_job_cards",
+        "estimates_and_customer_approvals",
+        "parts_and_stock",
+        "fleet_and_rental_workflows",
+        "service_reminders"
+      ],
+      "commercial": {
+        "offerStatus": "draft",
+        "priceStatus": "unset",
+        "currency": null,
+        "setupFeeMinor": null,
+        "recurringFeeMinor": null,
+        "usageRates": [],
+        "requiresOwnerApproval": true
+      },
+      "readiness": {
+        "status": "productization_required",
+        "rights": "not_verified_by_catalog",
+        "cloudMultiTenant": "not_implemented_by_catalog",
+        "billing": "not_activated",
+        "production": "not_approved"
+      },
+      "readinessNotes": [
+        "AutoCare AI is an existing prototype; vehicle maintenance intervals must be configurable and sourced, never hard-coded as universal."
+      ]
+    },
+    {
+      "id": "craft-construction",
+      "name": "CASHUP Craft & Construction",
+      "sector": "craft-construction",
+      "description": "Tradespeople, installers, contractors, construction firms, maintenance and field-service businesses.",
+      "existingWorkspaces": [
+        "localpost"
+      ],
+      "registeredModules": [
+        "business-suite",
+        "local-services",
+        "home",
+        "property-real-estate"
+      ],
+      "capabilities": [
+        "lead_and_site_survey_records",
+        "quotes_with_labor_materials_and_tax_rules",
+        "projects_and_work_orders",
+        "time_and_material_tracking",
+        "subcontractor_and_supplier_records",
+        "job_photos_and_documents",
+        "milestones_and_customer_signoff",
+        "maintenance_contracts"
+      ],
+      "commercial": {
+        "offerStatus": "draft",
+        "priceStatus": "unset",
+        "currency": null,
+        "setupFeeMinor": null,
+        "recurringFeeMinor": null,
+        "usageRates": [],
+        "requiresOwnerApproval": true
+      },
+      "readiness": {
+        "status": "productization_required",
+        "rights": "not_verified_by_catalog",
+        "cloudMultiTenant": "not_implemented_by_catalog",
+        "billing": "not_activated",
+        "production": "not_approved"
+      },
+      "readinessNotes": [
+        "No dedicated craft workspace confirmed by this catalog; all workflows are productization work, not available features."
+      ]
+    },
+    {
+      "id": "beauty-wellness",
+      "name": "CASHUP Beauty & Wellness",
+      "sector": "beauty-wellness",
+      "description": "Salons, barbers, beauty centers, spas, gyms and non-clinical wellness providers.",
+      "existingWorkspaces": [
+        "localpost"
+      ],
+      "registeredModules": [
+        "business-suite",
+        "beauty-care",
+        "health-wellness",
+        "fitness-training"
+      ],
+      "capabilities": [
+        "appointment_and_resource_calendar",
+        "service_menu_and_duration",
+        "customer_service_history",
+        "packages_memberships_and_prepaid_entitlements",
+        "staff_commissions_and_shifts",
+        "consumables_inventory",
+        "reminders_and_no_show_controls",
+        "consent_and_sensitive_data_boundaries"
+      ],
+      "commercial": {
+        "offerStatus": "draft",
+        "priceStatus": "unset",
+        "currency": null,
+        "setupFeeMinor": null,
+        "recurringFeeMinor": null,
+        "usageRates": [],
+        "requiresOwnerApproval": true
+      },
+      "readiness": {
+        "status": "productization_required",
+        "rights": "not_verified_by_catalog",
+        "cloudMultiTenant": "not_implemented_by_catalog",
+        "billing": "not_activated",
+        "production": "not_approved"
+      },
+      "readinessNotes": [
+        "Scheduling and customer management require implementation; health/clinical functions are excluded unless separately licensed and compliant."
+      ]
+    },
+    {
+      "id": "property-rentals",
+      "name": "CASHUP Property & Rentals",
+      "sector": "property-rentals",
+      "description": "Short lets, property managers, landlords, agencies, residences and cleaning/maintenance operators.",
+      "existingWorkspaces": [
+        "localpost"
+      ],
+      "registeredModules": [
+        "business-suite",
+        "property-real-estate",
+        "travel",
+        "home"
+      ],
+      "capabilities": [
+        "property_and_unit_register",
+        "availability_and_reservation_calendar",
+        "guest_information_and_access_workflows",
+        "cleaning_turnover_and_inspections",
+        "maintenance_tickets",
+        "owner_and_property_reporting",
+        "pricing_and_channel_sync_connectors",
+        "document_and_deposit_tracking"
+      ],
+      "commercial": {
+        "offerStatus": "draft",
+        "priceStatus": "unset",
+        "currency": null,
+        "setupFeeMinor": null,
+        "recurringFeeMinor": null,
+        "usageRates": [],
+        "requiresOwnerApproval": true
+      },
+      "readiness": {
+        "status": "productization_required",
+        "rights": "not_verified_by_catalog",
+        "cloudMultiTenant": "not_implemented_by_catalog",
+        "billing": "not_activated",
+        "production": "not_approved"
+      },
+      "readinessNotes": [
+        "Channel integrations, payment/deposit handling and legal rental workflows require separate provider, jurisdiction and security review."
+      ]
+    }
+  ]
+}
