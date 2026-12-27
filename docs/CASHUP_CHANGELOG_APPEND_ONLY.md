@@ -760,3 +760,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Esito:** run `52116229936` fallito per regex date con escape duplicato in `hospitality/core.js`; il job ha comunque confermato checkout e setup Node.
 - **Correzione:** regex corrette in `shared/business-record-store.js` e `hospitality/core.js`; commit `6638271c0979044a7b811b2877c316a5da428e6e` e `04ff58adebd269f5207b5db431d3969c4d0e86fa`.
 - **Stato:** fix salvato nel branch; nessun rerun CI disponibile al controllo. La validazione resta pending, non pass.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-002 — Circuit Sprint driving foundation
+- **Origine:** prosecuzione esplicita utente di CASHUP Motorsport World.
+- **Artefatti:** games/motorsport/driving-engine.js, games/motorsport/circuit.html, games/motorsport/circuit.js, scripts/test-motorsport-driving-engine.cjs, .github/workflows/motorsport-world-checks.yml.
+- **Funzioni:** seconda modalità locale distinta dal Drag Lab: circuito a tre giri, bot locale, controlli touch/tastiera, accelerazione/frenata/sterzata, rallentamento fuori pista, pausa/reset, cronometro e miglior giro salvato localmente.
+- **Verifiche previste:** npm run test:motorsport-world (syntax + test struttura/UI + test logica motore). Workflow dedicata avviata; esito da acquisire, non presunto.
+- **Limiti:** prototipo 2D; nessun multiplayer, matchmaking, lobby, cloud save, classifica server o premi verificati. Non release-ready.
+- **Stato:** codice e test registrati nel branch feature; PR #46 draft/non merged. Nessuna spesa, contratto, servizio a pagamento, deploy production o merge main.
