@@ -85,6 +85,8 @@ jobs:
         run: npm run test:shared-business-name
       - name: Check shared JSON download helper
         run: npm run test:shared-json-download
+      - name: Check shared HTML escape helper
+        run: npm run test:shared-html-escape
       - name: Check LocalPost AI workspace
         run: npm run test:localpost
       - name: Check ReputaAI Hospitality workspace
