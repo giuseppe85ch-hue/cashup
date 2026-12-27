@@ -571,3 +571,8 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Contesto:** il commit `6da2bb95e02e9672db23509475d2f611666fe3d2` ha riportato `CASHUP native app validation` SUCCESS (incluso Android build + emulator launch) e Web/PWA SUCCESS; il workflow cross-platform risulta FAILURE con job iOS CANCELLED, non con errore di test applicativo dimostrato.
 - **Limite:** al controllo del commit `e1d3f302aa208c7cedf76131f2da830fa5ad38de` non risultavano ancora workflow push associati. Le suite ReputaAI/LocalPost/AutoCare non sono quindi certificate da questa modifica.
 - **Stato:** filtro aggiornato; attesa CI e test workspace; nessun deploy, merge o attivazione live.
+
+## 2026-12-27 — estensione test riuso condiviso
+- **Modifica:** aggiunto `scripts/test-shared-business-name.cjs` con copertura di `normalize`, `requireName`, uso da ReputaAI/LocalPost in Node e caricamento del helper nelle rispettive pagine HTML.
+- **Automazione:** aggiunto `npm run test:shared-business-name` e step dedicato in `.github/workflows/product-workspaces.yml` prima delle suite ReputaAI, LocalPost e AutoCare.
+- **Stato:** test implementato, non ancora dichiarato superato; attesa esecuzione CI. Nessun deploy o merge.
