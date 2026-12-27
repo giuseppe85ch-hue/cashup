@@ -18,3 +18,7 @@ Stato: modifica sul branch di integrazione, non deployata. Test non eseguiti in 
 - **Limite esplicito:** questa è la base dati/configurazione condivisa; i moduli sono caricati ma le schermate di onboarding, i controlli per piano/dimensione e l'adattamento completo delle funzioni a ogni settore devono ancora essere implementati e verificati. Non dichiarare ancora le app universali o pronte per ogni azienda.
 - Verifica statica dei collegamenti effettuata; esecuzione dei test runtime non confermata.
 - Nessun deploy, merge, spesa o attivazione commerciale. L'intero ecosistema rimane da completare e validare.
+
+
+## Onboarding aziendale universale — 27/12/2026
+`shared/business-onboarding.js` trasforma il profilo condiviso in un modulo di configurazione utilizzabile nelle tre workspace. ReputaAI, LocalPost AI e AutoCare AI caricano il modulo e montano il form con chiavi localStorage distinte per prodotto. Campi inclusi: nome, settore libero, dimensione (autonomo → gruppo/enterprise), modello operativo, paese, valuta, sedi, reparti e descrizione. I dati restano locali al browser; non esiste ancora account multi-tenant, sincronizzazione cloud o gestione utenti/ruoli. Test statici e di modello aggiunti in `scripts/test-shared-business-onboarding.cjs`; comando npm e workflow aggiunti. Esito runtime/CI non ancora confermato.
