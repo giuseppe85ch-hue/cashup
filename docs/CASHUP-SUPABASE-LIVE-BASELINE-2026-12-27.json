@@ -1,0 +1,182 @@
+{
+  "audit_id": "CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27",
+  "captured_at": "2026-12-27",
+  "project_ref": "fzcricigqqpzcujrenkf",
+  "mode": "read_only",
+  "migration_lineage": {
+    "live_count": 16,
+    "repository_count": 17,
+    "exact_version_name_matches": 0,
+    "deployment_decision": "blocked_do_not_apply_repository_migrations_as_a_batch",
+    "live": [
+      {
+        "version": "20261119002027",
+        "name": "cashup_brain_least_privilege_hardening"
+      },
+      {
+        "version": "20261119002108",
+        "name": "cashup_rls_and_foreign_key_performance"
+      },
+      {
+        "version": "20261119002430",
+        "name": "cashup_brain_require_mfa_aal2"
+      },
+      {
+        "version": "20261119002949",
+        "name": "cashup_public_tables_least_privilege"
+      },
+      {
+        "version": "20261119004219",
+        "name": "cashup_brain_atomic_mutations_audit_integrity"
+      },
+      {
+        "version": "20261119004450",
+        "name": "cashup_brain_minimal_client_grants_and_audit_triggers"
+      },
+      {
+        "version": "20261119005006",
+        "name": "cashup_brain_close_direct_write_and_audit_forgery"
+      },
+      {
+        "version": "20261119005321",
+        "name": "cashup_brain_invoker_task_rpc_column_grants"
+      },
+      {
+        "version": "20261119005502",
+        "name": "cashup_profile_and_step_write_lockdown"
+      },
+      {
+        "version": "20261119010607",
+        "name": "cashup_brain_expand_specialist_agent_catalog"
+      },
+      {
+        "version": "20261119013429",
+        "name": "cashup_brain_agent_specifications_catalog_550"
+      },
+      {
+        "version": "20261119013450",
+        "name": "cashup_brain_agent_catalog_metadata_and_default_deny"
+      },
+      {
+        "version": "20261119033726",
+        "name": "create_cashup_daily_steps"
+      },
+      {
+        "version": "20261119133641",
+        "name": "player_progress_saves"
+      },
+      {
+        "version": "20261119144226",
+        "name": "cashup_engagement_rewards_notifications"
+      },
+      {
+        "version": "20261214142151",
+        "name": "harden_cashup_definer_search_paths"
+      }
+    ],
+    "repository": [
+      "20261215030000_cashup_global_ecosystem_foundation.sql",
+      "20261215030100_cashup_ecosystem_registry_seed.sql",
+      "20261215040000_cashup_auth_account_deletion_history.sql",
+      "20261215050000_cashup_full_domain_registry.sql",
+      "20261215051000_cashup_registry_complete_84_modules.sql",
+      "20261215060000_cashup_unified_module_records.sql",
+      "20261215070000_cashup_reward_claims.sql",
+      "20261220180000_cashup_financial_core_foundation.sql",
+      "20261220210000_cashup_trust_reports.sql",
+      "20261221020000_cashup_shared_commerce_core.sql",
+      "20261221030000_cashup_commerce_orders_returns_settlements.sql",
+      "20261221040000_cashup_cart_tax_shipping_quotes.sql",
+      "20261221050000_cashup_quote_to_order_atomic_checkout.sql",
+      "20261221090000_cashup_content_governance.sql",
+      "20261221100000_cashup_local_content_import.sql",
+      "20261221110000_cashup_business_operations_import.sql",
+      "20261222130000_cashup_atomic_game_progress.sql"
+    ],
+    "key_discrepancies": [
+      "All 16 live migration versions are from 2026-11-19 or 2026-12-14; all 17 repository migrations are from 2026-12-15 through 2026-12-22.",
+      "cashup_save_game_progress is defined by repository migration 20261222130000_cashup_atomic_game_progress.sql but is not in the live applied migration list.",
+      "cashup_social_profiles, cashup_social_follows, cashup_social_posts and cashup_social_reports are defined in repository migration 20261215030000_cashup_global_ecosystem_foundation.sql but do not exist in the live public schema."
+    ]
+  },
+  "live_schema": {
+    "public_rls_enabled_table_count": 19,
+    "public_tables_without_rls": 0,
+    "public_policy_count": 33,
+    "realtime_policy_count": 0,
+    "social_tables": {
+      "cashup_social_profiles": false,
+      "cashup_social_follows": false,
+      "cashup_social_posts": false,
+      "cashup_social_reports": false,
+      "motor_clubs": false,
+      "motor_club_members": false,
+      "motor_club_invites": false
+    }
+  },
+  "exposed_security_definer_functions": [
+    {
+      "name": "cashup_claim_verified_ad_reward",
+      "arguments": "p_event_id uuid",
+      "authenticated_execute": true,
+      "anon_execute": false,
+      "public_execute": false,
+      "auth_uid_required": true,
+      "locks_owned_verified_unclaimed_row": true,
+      "assessment": "intentional_authenticated_rpc_candidate; review grant scope and function invariants before changes"
+    },
+    {
+      "name": "cashup_claim_verified_mission",
+      "arguments": "p_mission_key text",
+      "authenticated_execute": true,
+      "anon_execute": false,
+      "public_execute": false,
+      "auth_uid_required": true,
+      "locks_owned_verified_unclaimed_row": true,
+      "assessment": "intentional_authenticated_rpc_candidate; review grant scope and function invariants before changes"
+    },
+    {
+      "name": "cashup_record_app_visit",
+      "arguments": "",
+      "authenticated_execute": true,
+      "anon_execute": false,
+      "public_execute": false,
+      "auth_uid_required": true,
+      "assessment": "intentional_authenticated_rpc_candidate; user-scoped daily cap and no points awarded"
+    }
+  ],
+  "security_advisors": [
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "count": 3,
+      "functions": [
+        "cashup_claim_verified_ad_reward",
+        "cashup_claim_verified_mission",
+        "cashup_record_app_visit"
+      ],
+      "note": "Advisor flags authenticated SECURITY DEFINER RPC exposure; SQL inspection confirms auth.uid checks and narrow self-row predicates. Review each RPC's intended client exposure; do not blanket-revoke without app impact analysis."
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "count": 1,
+      "note": "Supabase Auth leaked-password protection is disabled; configuration change requires a separate Auth settings review."
+    }
+  ],
+  "performance_advisors": [
+    {
+      "name": "unused_index",
+      "level": "INFO",
+      "count": 13,
+      "note": "Unused-index observations; no index was dropped because current low traffic/observation window may explain zero usage."
+    }
+  ],
+  "health_advisors": [],
+  "decisions": [
+    "No SQL DDL, migration, policy, grant, function, Auth setting or Realtime configuration was changed.",
+    "No Supabase branch or paid infrastructure was created.",
+    "No production deploy or PR merge was performed.",
+    "Next: construct a migration adoption/baseline reconciliation plan and isolated RLS test matrix; only then prepare a reviewed, additive social/club migration."
+  ]
+}
