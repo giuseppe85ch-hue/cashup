@@ -375,3 +375,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `hospitality/core.js` e `hospitality/index.html`: primo workspace Hospitality con registrazione ospiti, risorse (camere/tavoli/unità), prenotazioni con controllo date e attività/housekeeping; export JSON.
 - `scripts/test-business-record-store.cjs`, `test:business-record-store` e workflow `.github/workflows/business-operations-checks.yml` aggiunti.
 - Limiti: dati locali browser; niente ruoli, multiutente, sincronizzazione, channel manager, POS, invio messaggi o pagamenti. Non è certificazione GDPR/compliance né prodotto SaaS pronto.
+
+- **Nota verifica 27/12/2026:** la prima esecuzione CI `CASHUP business operations checks` (run `52116229936`) ha rilevato un errore nelle regex data con backslash duplicati; correzione applicata in `shared/business-record-store.js` e `hospitality/core.js` (commit `6638271c0979044a7b811b2877c316a5da428e6e`, `04ff58adebd269f5207b5db431d3969c4d0e86fa`). Il rerun sul nuovo head non è ancora comparso; esito positivo non dichiarato.
