@@ -576,3 +576,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Modifica:** aggiunto `scripts/test-shared-business-name.cjs` con copertura di `normalize`, `requireName`, uso da ReputaAI/LocalPost in Node e caricamento del helper nelle rispettive pagine HTML.
 - **Automazione:** aggiunto `npm run test:shared-business-name` e step dedicato in `.github/workflows/product-workspaces.yml` prima delle suite ReputaAI, LocalPost e AutoCare.
 - **Stato:** test implementato, non ancora dichiarato superato; attesa esecuzione CI. Nessun deploy o merge.
+
+## 2026-12-27 — riuso export JSON cross-product
+- **Modifica:** aggiunto `shared/download-json.js`; ReputaAI, LocalPost e AutoCare ora delegano l'esportazione JSON al helper comune, mantenendo i rispettivi nomi file e payload.
+- **Test introdotti:** `scripts/test-shared-json-download.cjs`; npm script `test:shared-json-download`; le tre suite workspace verificano i collegamenti HTML al helper.
+- **CI:** step dedicato aggiunto a `product-workspaces.yml`; le run associate al commit workflow `7dd1419d049880daa0cc161aa396640b0aa78562` risultano FAILURE ma il connettore non restituisce job/log. Causa non determinata; nessun test dichiarato superato.
+- **Stato:** implementazione sul branch; browser QA e CI da confermare; nessun deploy o merge.
