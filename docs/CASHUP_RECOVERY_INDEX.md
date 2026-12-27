@@ -438,3 +438,12 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Eseguiti con PASS `supabase/tests/auth_account_deletion_history_test.sql`, `supabase/tests/reward_rpc_security_test.sql`, `supabase/tests/game_progress_rpc_postgres_test.sql`.
 - Eseguiti con PASS anche il job Motorsport/contratti Supabase. Push run `52138266014` e PR run `52138269606`, commit `be933eba`.
 - I test PostgreSQL usano un servizio CI effimero; nessuna connessione o modifica al progetto Supabase live. Nessun branch Supabase o costo persistente creato.
+
+
+## Audit integrato dell'ecosistema — 27/12/2026
+- Nuovo checkpoint: `docs/CASHUP_ECOSYSTEM_AUDIT_2026-12-27.md`. Verificati 84 moduli, 33 divisioni, 84 mapping univoci, 6 divisioni senza modulo, 26 voci monetization e distinzione tra planned/beta/active.
+- Giochi: 20.000 concept main, requisito di lungo periodo >25M completi, 4 mini-game prototipi e 0 release-verified. Corretto il refuso "two mini-games" nel README: ora indica i quattro titoli.
+- CI sul commit `4cf6609d`: Motorsport checks PASS su push/PR; cross-platform run `52138415801` FAILURE; product-workspaces run `52138414440` FAILURE; native app run `52138417354` con expo-check PASS e android-release IN_PROGRESS nella fotografia. Job detail non restituito dal connettore: causa dei due fallimenti non ancora accertata.
+- PR #32 open/draft/non-merged, mergeable=false; PR #46 open/draft/non-merged, mergeable=true al momento della lettura.
+- Restano bloccanti: migrazioni live non riconciliate, account deletion/game progress RPC mancanti live, social/club/realtime design-only, Steps non certificato, pagamenti/payout non attivi, QA browser/dispositivo e due workflow falliti.
+- Nessuna modifica Supabase live, merge, deploy produzione, spesa o attivazione provider.
