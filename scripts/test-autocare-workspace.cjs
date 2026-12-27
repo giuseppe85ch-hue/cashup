@@ -9,5 +9,6 @@ const other=core.fullToFull(entries,{vehicleId:"car-2",odo:10400,litres:10,fullT
 for(const t of ['id="addVehicle"','id="addFuel"','id="addService"','id="fullTank"','pieno-pieno','localStorage','Esporta dati JSON','nessun collegamento OBD-II'])if(!html.includes(t))throw Error("AutoCare page missing "+t);
 if(!html.includes('<script src="../shared/download-json.js"></script>')||!html.includes('CashupJsonDownload.download(data(),"cashup-autocare-data.json")'))throw Error("Shared JSON export integration missing");
 if(!html.includes('<script src="../shared/html-escape.js"></script>')||!html.includes("CashupHtml.escape(s)"))throw Error("Shared HTML escape integration missing");
+if(!html.includes('<script src="../shared/business-profile.js"></script>'))throw Error("Universal business profile integration missing");
 
 console.log("AutoCare workspace checks passed: validation, monotonic odometer, vehicle isolation, full-to-full consumption and local persistence disclosure.");
