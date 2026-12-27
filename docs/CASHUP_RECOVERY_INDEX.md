@@ -395,3 +395,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `scripts/test-motorsport-social-contract.cjs`; comando `npm run test:motorsport-social-contract`; workflow Motorsport estesa.
 - Nessuna migration SQL creata/applicata, nessuna policy, RPC, Realtime setting o funzione live modificata. Chat, lobby, matchmaking e gare server-authoritative restano non attivi.
 - Prossimo gate: confrontare migrazioni repository/live e creare test RLS owner/non-owner in ambiente locale o isolato con costo approvato. Nessun branch Supabase creato.
+
+
+## 27/12/2026 — riconciliazione migrazioni social/backend Motorsport
+- Confronto read-only: 17 migrazioni SQL nel branch repository vs 16 migrazioni applicate nel Supabase live; zero version/name match. Non distribuire in blocco la directory migrations.
+- `cashup_save_game_progress` è definita in `20261222130000_cashup_atomic_game_progress.sql` nel repository ma non risulta applicata live: la discrepanza è confermata.
+- La migrazione repository `20261215030000_cashup_global_ecosystem_foundation.sql` contiene già social profiles/follows/posts/reports; non live e con policy follows da hardening. Il contratto Motorsport è stato corretto per riutilizzarle e aggiungere soltanto clubs, members e invites.
+- CI contratto social: push run 52135465998 SUCCESS; PR run 52135465654 SUCCESS. Verifica del contratto statico, non test RLS live.
+- Nessuna migrazione o policy applicata; nessun costo o branch Supabase creato.
