@@ -364,3 +364,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Settore aperto e copertura da professionista individuale a gruppo/enterprise. Funzioni non presenti nei workspace esistenti sono marcate come productization_required; prezzi e diritti restano non impostati/non verificati.
 - Test `scripts/test-vertical-business-suite-catalog.cjs` e comando `npm run test:vertical-business-suite`; workflow dedicata `.github/workflows/vertical-business-suite-checks.yml`.
 - Il prototipo Gemini non viene importato come codice production: localStorage isolato, output non escapato, segreti Wi-Fi in chiaro e formule manutenzione hard-coded sono esclusi dalla base sicura.
+
+- Hub `ecosystem/vertical-business-suite.html`: accesso alle cinque aree; collega solo i prototipi esistenti ReputaAI Business, LocalPost AI e AutoCare AI; Craft, Beauty e Property sono marcati in productizzazione. Nessuna funzione cloud o commerciale viene dichiarata attiva.
