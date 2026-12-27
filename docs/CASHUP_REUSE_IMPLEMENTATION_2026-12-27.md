@@ -22,3 +22,7 @@ Stato: modifica sul branch di integrazione, non deployata. Test non eseguiti in 
 
 ## Onboarding aziendale universale — 27/12/2026
 `shared/business-onboarding.js` trasforma il profilo condiviso in un modulo di configurazione utilizzabile nelle tre workspace. ReputaAI, LocalPost AI e AutoCare AI caricano il modulo e montano il form con chiavi localStorage distinte per prodotto. Campi inclusi: nome, settore libero, dimensione (autonomo → gruppo/enterprise), modello operativo, paese, valuta, sedi, reparti e descrizione. I dati restano locali al browser; non esiste ancora account multi-tenant, sincronizzazione cloud o gestione utenti/ruoli. Test statici e di modello aggiunti in `scripts/test-shared-business-onboarding.cjs`; comando npm e workflow aggiunti. Esito runtime/CI non ancora confermato.
+
+
+## LocalPost — settori aziendali senza catalogo chiuso
+Il campo Settore è ora testo libero con suggerimenti facoltativi. `LocalPostCore.generate` conserva i template per i settori già supportati e genera un testo introduttivo generico per qualsiasi settore aggiuntivo; l'hashtag di settore deriva dal valore inserito. La suite `scripts/test-localpost-workspace.cjs` include controlli per un settore non predefinito. Test Node/CI non eseguiti in questo passaggio.
