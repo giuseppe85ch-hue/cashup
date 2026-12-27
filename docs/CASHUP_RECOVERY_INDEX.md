@@ -403,3 +403,12 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - La migrazione repository `20261215030000_cashup_global_ecosystem_foundation.sql` contiene già social profiles/follows/posts/reports; non live e con policy follows da hardening. Il contratto Motorsport è stato corretto per riutilizzarle e aggiungere soltanto clubs, members e invites.
 - CI contratto social: push run 52135465998 SUCCESS; PR run 52135465654 SUCCESS. Verifica del contratto statico, non test RLS live.
 - Nessuna migrazione o policy applicata; nessun costo o branch Supabase creato.
+
+
+## 27/12/2026 — Supabase live baseline read-only e piano migrazioni
+- Snapshot machine-readable: `docs/CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27.json`.
+- Analisi e sequenza di adozione: `docs/CASHUP-SUPABASE-MIGRATION-RECONCILIATION-2026-12-27.md`.
+- Inventario confermato: 16 migrazioni live, 17 nel branch, zero match esatti; 19 tabelle public con RLS, zero senza RLS; 33 policy public e zero policy Realtime.
+- Social tables e club non esistono live. Tre SECURITY DEFINER RPC sono solo authenticated (non anon/PUBLIC) e verificano auth.uid; Supabase Advisor li segnala comunque per revisione. Password leak protection disabilitata (WARN); 13 indici inutilizzati (INFO, non rimossi).
+- Aggiunto `npm run test:supabase-live-baseline` e integrato nel workflow Motorsport. Il test controlla lo snapshot registrato, non interroga il database live.
+- Nessuna DDL, migration, grant, policy, funzione, Auth setting o Realtime setting modificata; nessun costo o branch creato.
