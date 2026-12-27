@@ -333,3 +333,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## 26/12/2026 — audit webhook rewarded ads live/branch
 - `CASHUP_AD_REWARD_WEBHOOK_LIVE_DIFF_AUDIT_2026-12-26.md`: confronto del webhook HMAC live con la versione branch; evidenzia l'assenza del timestamp anti-replay nel live e il gate presente nel branch.
 - Evento append-only `CASHUP-20261226-023` nel changelog.
+
+
+## 27/12/2026 — diritti economici, licenze e ricavi CASHUP
+- `ecosystem/revenue-rights-licensing-policy.json`: contratto di progettazione trasversale per proprietà IP, licenze d'uso, pubblicità venduta da CASHUP, canoni, commissioni/royalties, utilizzo misurato, fatturazione e gate di attivazione.
+- `scripts/test-revenue-rights-licensing.cjs`: test di coerenza con il registro IP/licenze, il tariffario pubblicitario e i modelli economici esistenti.
+- Il nuovo contratto non attiva licenze, campagne, fatturazione o incassi e non sostituisce i workspace esistenti.
