@@ -745,3 +745,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Due run iniziali hanno rilevato mismatch nelle asserzioni test dell'HTML; corretti escaping HTML e frase di readiness senza modificare la logica applicativa.
 - Run CI finale `52115568950`: job `vertical-suite` SUCCESS; test catalogo e hub superati.
 - Le workflow generiche product-workspaces e cross-platform-check sono ancora in failure nello snapshot osservato; causa non attribuita. Nessun deploy o merge.
+
+
+## 2026-12-27 — CASHUP-20261227-BIZ-001
+- **Origine:** prosecuzione approvata dall'utente nella conversazione corrente.
+- **Tipo:** implementazione prodotto / base riutilizzabile.
+- **Intervento:** creati `shared/business-record-store.js`, `hospitality/core.js`, `hospitality/index.html`, `scripts/test-business-record-store.cjs`; registrato `test:business-record-store` in `package.json` e aggiunto workflow CI dedicato.
+- **Funzioni presenti:** archivio browser locale versionato e separato per organizzazione, contatti/ospiti, risorse, prenotazioni con controllo intervallo date, attività operative, rimozione record, export JSON.
+- **Limiti espliciti:** no cloud, no account/ruoli, no accesso multiutente, no channel manager/POS, no messaggistica o pagamenti. Non dichiarato SaaS o compliance-ready.
+- **Stato verifica al commit documentale:** test locale non eseguito in questo ambiente; in attesa di GitHub Actions. Nessun deploy, merge, spesa o attivazione live.
