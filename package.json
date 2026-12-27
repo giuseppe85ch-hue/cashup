@@ -136,7 +136,8 @@
     "test:shared-business-profile": "node --check shared/business-profile.js && node scripts/test-shared-business-profile.cjs",
     "test:shared-business-onboarding": "node --check shared/business-onboarding.js && node scripts/test-shared-business-onboarding.cjs",
     "test:reputai-business": "node scripts/test-reputai-business-workspace.cjs",
-    "test:revenue-rights-licensing": "node scripts/test-revenue-rights-licensing.cjs"
+    "test:revenue-rights-licensing": "node scripts/test-revenue-rights-licensing.cjs",
+    "test:unified-product-commercial-catalog": "node scripts/test-unified-product-commercial-catalog.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
