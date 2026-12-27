@@ -741,3 +741,12 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Contratto corretto:** solo tre nuove entità proposte — motor_clubs, motor_club_members, motor_club_invites — con riuso del social graph CASHUP.
 - **CI:** push run 52135465998 SUCCESS; pull_request run 52135465654 SUCCESS per la suite Motorsport inclusa la verifica statica del contratto social. Nessun test RLS live eseguito.
 - **Governance:** nessuna migration/policy/RPC/Edge Function applicata; nessuna modifica al database live; nessun branch Supabase o costo avviato.
+
+
+## Addendum 27/12/2026 — baseline Supabase live e migrazione
+- **Audit read-only:** 16 migrazioni applicate live contro 17 file nel branch, zero match esatti; non applicare directory in blocco.
+- **Schema:** 19 tabelle public con RLS attivo, zero senza RLS; 33 policy public; zero policy in schema realtime. Social graph e tabelle club non sono presenti nel database live.
+- **RPC:** tre SECURITY DEFINER esposte agli authenticated ma non anon/PUBLIC; tutte richiedono auth.uid e operano su righe dell'utente. Il security advisor le segnala (WARN); mantenere revisione dei grants e call sites, non revocare indiscriminatamente.
+- **Altri advisor:** leaked-password protection disabilitata (WARN); 13 indici non usati (INFO), nessuna rimozione; health advisor senza findings.
+- **Artefatti:** snapshot JSON, piano di riconciliazione e test statico baseline; workflow estesa. Test statico non equivale a test RLS live.
+- **Governance:** nessuna modifica DB, DDL, grants, Auth o Realtime; nessun branch Supabase o costo avviato; nessun merge/deploy production.
