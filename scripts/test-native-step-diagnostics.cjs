@@ -48,7 +48,7 @@ for (const [name, branch] of [["step detector", detectorBranch], ["accelerometer
   assert.doesNotMatch(branch, /todayTotal|today_steps|recordStepCounter/,
     name + " must never change the daily step aggregate");
 }
-assert.match(service, /Sensor.TYPE_STEP_COUNTER -> recordStepCounter\\(sample\\)/,
+assert.match(service, /Sensor.TYPE_STEP_COUNTER -> recordStepCounter\(sample\)/,
   "Only TYPE_STEP_COUNTER may update the daily step aggregate");
 console.log("Native step-counter sensor diagnostics and non-double-counting checks passed.");
 
