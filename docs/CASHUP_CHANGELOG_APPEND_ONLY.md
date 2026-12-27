@@ -724,3 +724,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Scopo:** esecuzione isolata dei tre test per policy diritti/licenze, copertura catalogo 84 moduli e modelli di offerta.
 - **Motivazione verificata:** le workflow generiche product-workspaces e cross-platform-check erano in failure; i relativi job non erano leggibili dal connettore, quindi causa non attribuita. La workflow dedicata evita di confondere i test commerciali con suite estese.
 - **Stato:** workflow aggiunto; run dedicata non ancora verificata; nessuna attivazione live, deploy, spesa o merge.
+
+
+## 2026-12-27 — CASHUP-20261227-007 — Vertical Business Suite (5 sectors)
+- **Richiesta/origine:** approvazione utente a recuperare e integrare il prototipo Gemini «Suite 5 Settori» nel sistema CASHUP.
+- **Riuso:** shared business profile/onboarding, Business Operations Center/contract, ReputaAI Business, LocalPost AI, AutoCare AI e moduli CASHUP esistenti; nessun CRM duplicato.
+- **Artefatti:** `ecosystem/vertical-business-suite-catalog.json`, `scripts/test-vertical-business-suite-catalog.cjs`, npm script `test:vertical-business-suite`, workflow `.github/workflows/vertical-business-suite-checks.yml`.
+- **Copertura:** Hospitality; Auto & Mobility; Craft & Construction; Beauty & Wellness; Property & Rentals. Settore aperto; professionisti, micro/piccole/medie/grandi imprese, enterprise e gruppi.
+- **Controlli:** prezzi unset, diritti non verificati dal catalogo, productization_required, billing non attivo; il codice Gemini non viene importato senza hardening.
+- **Stato:** aggiunto al branch di integrazione; CI da verificare; no deploy, migration, cloud sync, spending, contract, outreach or merge.
