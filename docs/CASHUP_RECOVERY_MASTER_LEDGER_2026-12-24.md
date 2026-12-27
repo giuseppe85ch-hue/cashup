@@ -652,3 +652,10 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Implementazione:** creato `ecosystem/vertical-business-suite-catalog.json` con cinque pacchetti verticali (Hospitality; Auto & Mobility; Craft & Construction; Beauty & Wellness; Property & Rentals), capacità comuni e specifiche, riferimenti ai workspace/moduli esistenti, stato di productization, gate diritti e commerciale. Creato test `scripts/test-vertical-business-suite-catalog.cjs`, script npm e workflow CI dedicata.
 - **Sicurezza e correttezza:** il prototipo HTML non è copiato direttamente nel prodotto: evita output HTML non escapato, credenziali Wi-Fi in chiaro, storage locale assunto come cloud, preventivi non salvati e intervalli manutenzione hard-coded. Nessun prezzo inventato; nessun servizio dichiarato pronto se non verificato.
 - **Stato:** catalogo e test aggiunti al branch; CI dedicata da verificare. Nessuna migrazione, sincronizzazione cloud, fatturazione, pagamento, pubblicazione, deploy, contatto commerciale o merge su main.
+
+
+## Addendum 27/12/2026 — hub navigabile Vertical Business Suite
+- Aggiunta pagina `ecosystem/vertical-business-suite.html` come catalogo informativo delle cinque aree, con collegamenti ai soli workspace esistenti (ReputaAI Business, LocalPost AI, AutoCare AI) e disclosure esplicita per i tre verticali senza workspace dedicato.
+- Aggiunto `scripts/test-vertical-business-suite-hub.cjs`; il test controlla le cinque schede, i collegamenti, le dichiarazioni di readiness e l'assenza di side effect storage/network.
+- `test:vertical-business-suite` ora include entrambi i test; workflow dedicata estesa alla pagina e al test hub.
+- Stato: hub statico e informativo; non è un gestionale cloud, non attiva billing e non sostituisce i workspace esistenti.
