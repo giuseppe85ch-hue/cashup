@@ -850,3 +850,14 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - PASS: auth account deletion history, reward RPC security, atomic game progress RPC.
 - PASS anche suite Motorsport e contratti Supabase su push run `52138266014` e PR run `52138269606`, commit `be933eba`.
 - Nessuna modifica al database live; nessun costo persistente; PR #46 draft/non-merged.
+
+
+## 2026-12-27 — CASHUP-20261227-ECO-001 — audit integrato e correzione editoriale
+- **Origine:** richiesta utente di procedere, controllare tutto l'ecosistema, correggere e poi fornire riepilogo completo.
+- **Branch/head verificato:** `feature/cashup-motorsport-world-foundation-2026-12-27`, head iniziale `4cf6609d7e8bf809d1cefe67c4059e5e3957e580`; PR #46 draft/open/non-merged. PR #32 open/draft/non-merged e mergeable=false.
+- **Evidenza strutturale:** 84 moduli, 33 divisioni economiche, 84 mapping univoci; 1 active, 10 beta, 73 planned; sei divisioni senza modulo; 26 voci monetization. 133 script test registrati, non tutti eseguiti.
+- **Giochi:** 20.000 concept main, target >25M giochi completi distinti, quattro mini-game prototipi, zero release-verified. Corretto il refuso nel README mini-games da "two" a "four".
+- **CI:** Motorsport PASS; cross-platform FAILURE run 52138415801; product-workspaces FAILURE run 52138414440; native expo-check PASS e android-release IN_PROGRESS run 52138417354. Job detail non esposto dal connettore; cause non attribuite.
+- **Audit Supabase:** nessuna modifica live; restano i gap già descritti nel report, inclusa history migrations non riconciliata e social hardening design-only.
+- **Artefatto:** `docs/CASHUP_ECOSYSTEM_AUDIT_2026-12-27.md`; indice e registro maestro aggiornati.
+- **Limite:** copertura integrata dei registri e delle principali aree, non revisione completa riga-per-riga di ogni sorgente né QA totale. Nessun merge, deploy, spesa o contratto.
