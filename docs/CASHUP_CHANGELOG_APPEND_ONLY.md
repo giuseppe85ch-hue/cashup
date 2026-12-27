@@ -829,3 +829,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 ## 2026-12-27 — CASHUP-20261227-MOTOR-010 — Final baseline CI verification
 - CI finale sul commit corrente `2dd569b7`: push run `52136015814` SUCCESS e pull_request run `52136020101` SUCCESS. Job logs confermano il completamento positivo dei test Motorsport World, driving engine, social contract e Supabase live baseline.
 - Nessuna migration o modifica live; PR #46 draft/non merged.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-011 — Object-level migration drift and social RLS v2
+- Aggiunto report JSON/MD con stato oggetto per tutti i 17 repository migration files e limiti della fonte migration history live.
+- Confermato caso drift: tre reward/engagement RPC live corrispondono semanticamente al file 20261215070000, ma la migration version manca dalla history.
+- Confermato che 20261215040000 non è applicata: FK NO ACTION e tre colonne attribution NOT NULL persistono.
+- Definito contratto social hardening v2 e matrice RLS; static test e CI integrati.
+- Nessuna modifica al database live o costo; PR #46 draft/non merged.
