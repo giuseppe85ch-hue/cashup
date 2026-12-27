@@ -732,3 +732,12 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Realtime/chat:** non attivati; canali privati solo dopo policy topic-based e impostazioni progetto verificate. Chat persistente rimandata fino a moderazione, report, retention e tutele minori.
 - **Test:** aggiunto `npm run test:motorsport-social-contract` e workflow dedicata estesa. Esito CI da verificare; non dichiarare PASS prima del run.
 - **Governance:** nessuna migration SQL, policy, RPC, Edge Function, Realtime setting o modifica DB live. Nessun branch Supabase o servizio pagato creato. PR #46 resta draft/non merged.
+
+
+## Addendum 27/12/2026 — riconciliazione migrazioni e riuso social
+- **Verifica read-only live/repository:** 16 migrazioni applicate live e 17 file migration nel branch; zero version/name match. Il branch migrations non rappresenta la history live e non deve essere distribuito in blocco.
+- **RPC progressi:** `cashup_save_game_progress` è definita nel repository in `20261222130000_cashup_atomic_game_progress.sql`, ma la migration non risulta applicata live. Discrepanza spiegata, non corretta sul database.
+- **Riuso social:** `20261215030000_cashup_global_ecosystem_foundation.sql` contiene già cashup_social_profiles/follows/posts/reports, non live. La policy own-follows FOR ALL consente aggiornamenti di status da hardenare; non usare prima della revisione. Motorsport non creerà duplicati per profili, amicizie o blocchi.
+- **Contratto corretto:** solo tre nuove entità proposte — motor_clubs, motor_club_members, motor_club_invites — con riuso del social graph CASHUP.
+- **CI:** push run 52135465998 SUCCESS; pull_request run 52135465654 SUCCESS per la suite Motorsport inclusa la verifica statica del contratto social. Nessun test RLS live eseguito.
+- **Governance:** nessuna migration/policy/RPC/Edge Function applicata; nessuna modifica al database live; nessun branch Supabase o costo avviato.
