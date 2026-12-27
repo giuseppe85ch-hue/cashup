@@ -663,3 +663,8 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunto test isolato, comando npm, step CI e asserzioni nelle tre suite prodotto.
 - Verifica statica dei collegamenti completata; test runtime non certificati, log Actions non disponibili dal connettore.
 - Nessuna modifica live o merge.
+
+## 2026-12-27 — CASHUP-20261227-006
+- Richiesta: rendere ReputaAI, LocalPost e AutoCare utilizzabili da aziende di ogni settore e dimensione.
+- Aggiunta base comune `shared/business-profile.js`, caricata nei tre workspace; include settore aperto, fasce dimensionali, modelli operativi, sedi, reparti, canali, segmenti e campi personalizzati.
+- Test e controlli CI predisposti; esito runtime non confermato. La piena adattabilità delle schermate e dei flussi resta da implementare.
