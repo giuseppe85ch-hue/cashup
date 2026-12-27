@@ -690,3 +690,10 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Test:** script Node per sintassi, contratto UI, 24 voci veicolo, accelerazione, frenata, avanzamento bot, limiti pista e fine gara; workflow dedicata avviata. Al checkpoint il job Motorsport syntax and driving-engine tests risultava in_progress; non dichiarare PASS finché la run non è conclusa.
 - **Limiti:** non è fisica di produzione; il bot non è multiplayer; i record restano locali; non sono implementati server-authoritative results, matchmaking, lobby, amici, club, chat, tornei, moderazione o sincronizzazione cloud. Nessun premio monetario/cashback.
 - **Governance:** nessuna spesa, servizio a pagamento, licenza, contratto, merge su main o deploy production autorizzato/eseguito. L'eventuale preview automatica del branch non equivale a pubblicazione production.
+
+
+### Verifica CI — CASHUP Motorsport World, 27/12/2026
+- Workflow dedicata .github/workflows/motorsport-world-checks.yml: run 52134556711 SUCCESS, run 52134614449 SUCCESS e run 52134623227 SUCCESS.
+- Il job Motorsport syntax and driving-engine tests ha completato con successo checkout, setup Node e npm run test:motorsport-world, inclusi syntax check, contratto UI/garage e test del motore di guida (accelerazione, frenata, avanzamento bot, limiti pista e fine gara).
+- La run 52134623227 è associata al commit ce222743; il successivo commit c7e0a936 aggiorna solo il changelog. Nessuna modifica applicativa è stata introdotta dopo il commit validato.
+- Questa evidenza certifica i controlli automatizzati della logica e della struttura, non una prova browser, fisica di produzione, QA accessibilità, localizzazione o test su dispositivi reali. PR #46 resta draft/non merged.
