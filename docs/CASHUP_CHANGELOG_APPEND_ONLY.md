@@ -646,3 +646,8 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Evidenza:** commit workflow `e1d3f302aa208c7cedf76131f2da830fa5ad38de`; nessun run push era ancora visibile al momento della registrazione.
 - **Test:** ReputaAI, LocalPost e AutoCare restano da eseguire; nessun risultato inventato.
 - **Vincoli:** nessun deploy, merge, spesa o modifica live.
+
+## 2026-12-27 — CASHUP-20261227-003
+- Aggiunto test automatico dedicato al helper condiviso business-name per ReputaAI e LocalPost.
+- Inserito comando npm e step CI; il test verifica normalizzazione, validazione, integrazione Node e script tag HTML.
+- Stato: implementazione registrata; risultato CI da verificare. Nessuna attivazione live.
