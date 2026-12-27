@@ -659,3 +659,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Aggiunto `scripts/test-vertical-business-suite-hub.cjs`; il test controlla le cinque schede, i collegamenti, le dichiarazioni di readiness e l'assenza di side effect storage/network.
 - `test:vertical-business-suite` ora include entrambi i test; workflow dedicata estesa alla pagina e al test hub.
 - Stato: hub statico e informativo; non è un gestionale cloud, non attiva billing e non sostituisce i workspace esistenti.
+
+
+## Addendum 27/12/2026 — verifica CI hub verticale
+- Le prime due esecuzioni della suite verticale hanno rilevato mismatch nelle asserzioni del test (entità HTML `&amp;` e frase di disclosure), non errori del catalogo. I controlli sono stati corretti e mantenuti espliciti.
+- CI finale: run `52115568950`, job `vertical-suite` completato con `success`; step `Validate five-sector suite and universal foundations` completato con `success`.
+- La CI commerciale preesistente sul commit della prima integrazione è risultata `success`; le workflow generiche `product-workspaces` e `cross-platform-check` restano `failure` nello snapshot consultato, senza attribuzione della causa ai nuovi artefatti.
