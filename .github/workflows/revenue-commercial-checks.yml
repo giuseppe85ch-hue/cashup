@@ -1,0 +1,52 @@
+name: CASHUP revenue rights and commercial catalog checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "ecosystem/revenue-rights-licensing-policy.json"
+      - "ecosystem/unified-product-commercial-catalog.json"
+      - "ecosystem/commercial-offer-blueprints.json"
+      - "scripts/test-revenue-rights-licensing.cjs"
+      - "scripts/test-unified-product-commercial-catalog.cjs"
+      - "scripts/test-commercial-offer-blueprints.cjs"
+      - "ecosystem/modules.json"
+      - "ecosystem/module-economic-traceability.json"
+      - "package.json"
+      - ".github/workflows/revenue-commercial-checks.yml"
+  push:
+    branches: ["integration/**"]
+    paths:
+      - "ecosystem/revenue-rights-licensing-policy.json"
+      - "ecosystem/unified-product-commercial-catalog.json"
+      - "ecosystem/commercial-offer-blueprints.json"
+      - "scripts/test-revenue-rights-licensing.cjs"
+      - "scripts/test-unified-product-commercial-catalog.cjs"
+      - "scripts/test-commercial-offer-blueprints.cjs"
+      - "ecosystem/modules.json"
+      - "ecosystem/module-economic-traceability.json"
+      - "package.json"
+      - ".github/workflows/revenue-commercial-checks.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cashup-revenue-commercial-checks-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  revenue-commercial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate revenue rights and licensing policy
+        run: npm run test:revenue-rights-licensing
+      - name: Validate unified commercial catalog coverage for all CASHUP modules
+        run: npm run test:unified-product-commercial-catalog
+      - name: Validate reusable commercial offer blueprints
+        run: npm run test:commercial-offer-blueprints
