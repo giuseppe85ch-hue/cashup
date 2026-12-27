@@ -8,4 +8,5 @@ const draft=core.normalizeDraft({id:"test-1",text:"Contenuto",status:"approvato"
 if(draft.status!=="approvato"||draft.id!=="test-1")throw new Error("Draft normalization failed");
 const unsafe=core.generate({business:"<img>",sector:"altro",tone:"amichevole"});if(!unsafe.text.includes("<img>"))throw new Error("Core should preserve user text; HTML layer must escape it");
 if(!html.includes("function escapeHtml"))throw new Error("HTML output escaping missing");
+if(!html.includes('<script src="../shared/download-json.js"></script>')||!html.includes('CashupJsonDownload.download(read(),"cashup-localpost-drafts.json")'))throw Error("Shared JSON export integration missing");
 console.log("LocalPost workspace checks passed: generation inputs, validation, draft normalization, local CRUD hooks, export and output escaping.");
