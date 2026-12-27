@@ -89,6 +89,8 @@ jobs:
         run: npm run test:shared-html-escape
       - name: Check universal business profile
         run: npm run test:shared-business-profile
+      - name: Check shared business onboarding UI
+        run: npm run test:shared-business-onboarding
       - name: Check LocalPost AI workspace
         run: npm run test:localpost
       - name: Check ReputaAI Hospitality workspace
