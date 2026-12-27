@@ -7,7 +7,7 @@ concurrency:
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "integration/**", "feature/**"]
   pull_request:
     branches: [main, "integration/**"]
     paths:
