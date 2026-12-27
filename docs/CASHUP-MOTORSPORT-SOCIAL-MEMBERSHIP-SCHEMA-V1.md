@@ -94,3 +94,7 @@ The next safe coding step is migration-lineage reconciliation and a reviewed RLS
 - [Realtime Authorization](https://supabase.com/docs/guides/realtime/authorization)
 - [Postgres Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
 - [Supabase Changelog](https://supabase.com/changelog.md) — checked 27 December 2026; the reviewed breaking changes are unrelated to these schema-only contracts.
+
+
+## Migration lineage correction — 27/12/2026
+The repository currently has a shared social foundation in `20261215030000_cashup_global_ecosystem_foundation.sql`, but it is not in the live applied-migration list. Reuse its profile/follow/post/report domain rather than create parallel Motorsport profiles, friend requests or block tables. The current own-follows `FOR ALL` policy and status transitions require a security redesign before deployment. The Motorsport-specific additions are limited to clubs, memberships and invitations.
