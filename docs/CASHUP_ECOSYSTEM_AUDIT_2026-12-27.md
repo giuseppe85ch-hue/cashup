@@ -117,3 +117,11 @@ Nessun merge, deploy production, modifica Supabase live, attivazione provider/pa
 - Questo PASS copre test automatici e contratti presenti nel workflow, non QA su dispositivi, release readiness, multiplayer live, migrazioni live o completezza di tutte le discipline. Il branch è poi avanzato con soli aggiornamenti documentali.
 - Cross-platform run `52143045136` e product-workspaces run `52143043965` rimangono FAILURE senza job/step esposti; la causa non è determinata e non viene mascherata.
 - Native app validation run `52143046971` risulta CANCELLED; Android APK architecture build `52143046946` era QUEUED al checkpoint. Non dichiarare validazione Android/iOS completata.
+
+
+## Addendum 27/12/2026 — latest validation snapshot
+- Head PR #46 al controllo: `6127a19997641aa93bdfe7e2de4daa0f21748218`, base `integration/cashup-main-sync-2026-12-24`, open/draft/non-merged, mergeable=true; 30 file cambiati nel PR.
+- Sul head, Motorsport syntax/engine/contracts job SUCCESS (run `52143169853`); PostgreSQL isolato era ancora IN_PROGRESS durante l'ultimo polling.
+- Native app validation: `expo-check` SUCCESS (run `52143169783`); `android-release` QUEUED. Nessun APK installato o pubblicato in questo checkpoint.
+- Cross-platform run `52143168335` e product-workspaces run `52143167125`: FAILURE e zero job restituiti dall'API; non è possibile attribuire una causa né dichiarare i relativi test eseguiti. Restano da investigare i workflow.
+- PR #32 risulta open/draft/non-merged e mergeable=true nel controllo corrente; nessuna delle due PR è stata unita.
