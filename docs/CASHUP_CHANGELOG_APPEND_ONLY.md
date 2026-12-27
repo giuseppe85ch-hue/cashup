@@ -709,3 +709,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Controlli:** offerte in draft, prezzi unset, diritti non verificati, nessuna attivazione automatica; zero configurazioni di prezzo o percentuali inventate.
 - **Verifica:** test authored, not executed locally in this step; CI to be checked after file updates.
 - **Stato:** commercial_catalog_added; no live billing, ad serving, license enforcement, customer contact, spending, contract signature, deploy or main merge.
+
+
+## 2026-12-27 — CASHUP-20261227-003 — Reusable commercial offer blueprints
+- **Artefatti:** `ecosystem/commercial-offer-blueprints.json`; `scripts/test-commercial-offer-blueprints.cjs`; script npm `test:commercial-offer-blueprints`.
+- **Copertura:** 7 archetipi per licenze SaaS/software, organizzazioni, enterprise, rivenditori, pubblicità e commissioni partner.
+- **Prezzi:** nessun importo, valuta, percentuale o durata commerciale preimpostata; i campi price/currency/rate restano null.
+- **Controlli:** nessuna offerta pubblicata; diritti, costi, fiscalità, privacy, sicurezza e approvazione titolare restano gate.
+- **Stato:** templates_added; test_authored_not_executed; no customer contact, signature, campaign, billing, payment, spend, deploy or main merge.
