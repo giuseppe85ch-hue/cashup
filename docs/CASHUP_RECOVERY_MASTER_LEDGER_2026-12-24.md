@@ -674,3 +674,8 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Verifiche automatizzabili:** `scripts/test-business-record-store.cjs`, script npm `test:business-record-store`, workflow `.github/workflows/business-operations-checks.yml`.
 - **Stato:** implementazione locale iniziale; test automatici da eseguire in CI. Non sono presenti cloud sync, account multi-tenant server-side, ruoli, API, channel manager, POS, messaggistica, pagamenti, billing o pubblicazione. Il namespace locale non sostituisce l'isolamento server-side/RLS.
 - **Vincoli invariati:** nessun deploy, merge su main, spesa o attivazione di servizi.
+
+### Verifica e correzione CI — 27/12/2026
+- Run `52116229936` (`CASHUP business operations checks`) ha eseguito il job e fallito sul controllo date di `hospitality/core.js`: le regex contenevano backslash duplicati, quindi `YYYY-MM-DD` non veniva riconosciuto.
+- Correzione applicata a `shared/business-record-store.js` e `hospitality/core.js`, commit `6638271c0979044a7b811b2877c316a5da428e6e` e `04ff58adebd269f5207b5db431d3969c4d0e86fa`.
+- Verifica successiva: non è stato restituito un nuovo run CI associato ai commit corretti; test resta **in attesa di riesecuzione**. Non dichiarare test superato.
