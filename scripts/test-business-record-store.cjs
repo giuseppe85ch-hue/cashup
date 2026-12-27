@@ -9,7 +9,7 @@ assert.throws(()=>a.add("contacts",{title:" "}),/obbligatorio/);
 assert.throws(()=>a.add("appointments",{title:"Prenotazione",date:"27-12-2026"}),/AAAA-MM-GG/);
 assert.equal(a.remove("contacts",guest.id),true);assert.equal(a.remove("contacts",guest.id),false);
 assert.throws(()=>Store.create({namespace:"../bad",businessId:"hotel-a",storage}),/Namespace/);
-assert.throws(()=>Store.create({namespace:"hospitality",businessId:"hotel-a",storage:{getItem(){return "{bad"}}).exportData(),/non leggibile/);
+assert.throws(()=>Store.create({namespace:"hospitality",businessId:"hotel-a",storage:{getItem(){return "{bad"}}}).exportData(),/non leggibile/);
 assert.equal(Hospitality.dateRange("2026-12-27","2026-12-29").nights,2);
 assert.throws(()=>Hospitality.dateRange("2026-12-29","2026-12-27"),/successiva/);
 assert.throws(()=>Hospitality.reservation({guest:"",unit:"101",checkIn:"2026-12-27",checkOut:"2026-12-28"}),/obbligatori/);
