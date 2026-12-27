@@ -791,3 +791,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Preventivo per un branch Supabase: USD 0.01344/ora (circa USD 0.32256/giorno; USD 9.6768/30 giorni se sempre attivo).
 - Nessun branch creato e nessun costo avviato; richiesta di approvazione esplicita necessaria prima della creazione.
 - Prosecuzione su repository GitHub e CI senza attivare infrastruttura aggiuntiva a pagamento.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-006 — Motorsport integration CI verified
+- Estesi i test a Games hub → Motorsport World → Circuit Sprint e allo script di guida.
+- Due run intermedie hanno individuato problemi nelle asserzioni di test; corretti escaping regex e case sensitivity, senza rimuovere copertura.
+- Run push 52135054967 SUCCESS e run pull_request 52135061106 SUCCESS sul commit applicativo a22b53f9.
+- Cloudflare Pages branch preview deploy successful sul commit 89213b5; non è deploy production. Browser QA manuale e device QA restano aperti.
+- PR #46 resta draft/non merged; nessun costo di branch Supabase avviato.
