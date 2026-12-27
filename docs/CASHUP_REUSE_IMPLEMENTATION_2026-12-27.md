@@ -10,4 +10,7 @@ Stato: modifica sul branch di integrazione, non deployata. Test non eseguiti in 
 - Creato `shared/download-json.js` e integrato in ReputaAI, LocalPost e AutoCare: i tre export JSON riutilizzano la stessa funzione, mantenendo nomi file e contenuti specifici per prodotto.
 - Aggiunto `scripts/test-shared-json-download.cjs` con ambiente browser simulato; `npm run test:shared-json-download` verifica JSON, MIME type, click e rilascio URL. Le tre suite prodotto verificano anche il collegamento al helper.
 - **Stato test:** i workflow GitHub sono stati creati/aggiornati, ma le run associate risultano `failure` e il connettore non espone job/log (array vuoti); non è possibile attribuire la causa né dichiarare i test superati. Esecuzione locale non disponibile in questa sessione.
+- Creato `shared/html-escape.js` e integrato in ReputaAI, LocalPost e AutoCare: le tre interfacce delegano ora l'escape HTML alla stessa funzione, preservando i nomi wrapper locali.
+- Aggiunto `scripts/test-shared-html-escape.cjs` e comando `npm run test:shared-html-escape`; step CI dedicato e asserzioni di integrazione nelle tre suite workspace.
+- Verifica statica dei file e dei collegamenti completata; **esecuzione dei test non confermata** perché le run Actions precedenti non espongono job/log nel connettore. Nessun risultato runtime dichiarato.
 - Nessun deploy, merge, spesa o attivazione commerciale. L'intero ecosistema rimane da completare e validare.
