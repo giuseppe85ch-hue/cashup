@@ -6,38 +6,49 @@
 
 ## Objective
 
-Define the first safe server-side foundation for player discovery, friendships, blocks, clubs, memberships and invitations. This is not a fake online mode and does not claim that any of these functions are live. The machine-readable source of truth is `supabase/contracts/motorsport-social-v1.json`.
+Define the safe first server-side foundation for player discovery, follow/friend relationships, blocks, clubs, memberships and invitations. Reuse the existing CASHUP social foundation already authored in the repository instead of creating parallel player/profile/friend systems. This is not a fake online mode and does not claim that any function is live.
 
-## Existing database reuse
+Machine-readable source of truth: `supabase/contracts/motorsport-social-v1.json`.
 
-- Identity remains Supabase Auth; the player profile references the existing `public.profiles.id`. Do not create a second authentication/profile identity.
-- Do not copy email, phone, legal identity, DOB, exact location or raw Auth metadata into public player records.
-- Existing `public.profiles.display_name` remains the account display name. The motor profile may hold a distinct public racing handle/name and optional short bio.
-- No current production schema objects are modified by this proposal.
+## Important reuse discovery
 
-## Entity scope
+The repository already contains a social foundation in `supabase/migrations/20261215030000_cashup_global_ecosystem_foundation.sql`:
+- `cashup_social_profiles`: global handle and bio.
+- `cashup_social_follows`: directed follow edges with pending/accepted/blocked states.
+- `cashup_social_posts`: moderated posts.
+- `cashup_social_reports`: user reports.
+
+These migrations are **not applied to the live Supabase project** in the migration inventory checked on 27 December. The tables must therefore not be treated as available in production. Their existing policies also need a hardening review before deployment: in particular, the current `own follows manage FOR ALL` policy allows a user to write the status on their own outgoing relationship, so server-enforced transitions and reciprocal block handling are required.
+
+**No duplicate** `motor_player_profiles`, `motor_friend_requests` or `motor_user_blocks` tables are proposed. Reuse the global social handle, represent friendship as mutual accepted follows, and represent a block as a directed blocked edge whose effect is enforced in both directions by all relevant queries and policies.
+
+## Migration inventory discrepancy
+
+The read-only comparison returned 17 migration files in this repository branch and 16 applied migrations in the live project, with **zero exact version/name matches**. The repository migrations start at 15 December 2026; the live migration inventory contains November and 14 December versions not present in this branch. This means the current repository migration directory is not a safe drop-in representation of live migration history. Do not deploy the directory wholesale or assume the live project matches this branch.
+
+The missing `cashup_save_game_progress` RPC is explained by this discrepancy: the function exists in repository migration `20261222130000_cashup_atomic_game_progress.sql`, but that migration is not listed as applied in the live project. Reconcile the complete migration lineage before any hosted change.
+
+## New Motorsport-specific entities
 
 | Entity | Purpose | Important rules |
 |---|---|---|
-| `motor_player_profiles` | Racing handle and privacy settings | self-managed; public/friends/private visibility; discoverability switch |
-| `motor_user_blocks` | Safety and user control | blocker-owned; block overrides every social surface |
-| `motor_friend_requests` | Friend request lifecycle | one canonical pair; recipient accepts/declines; requester withdraws |
 | `motor_clubs` | Team/club identity | owner-managed; public/private visibility; active/closed lifecycle |
-| `motor_club_members` | Membership and roles | owner authority is anchored to club owner; clients cannot self-promote |
-| `motor_club_invites` | Invitation lifecycle | inviter/owner and invitee visibility; expiry checked server-side |
+| `motor_club_members` | Membership and roles | owner authority anchored to club owner; clients cannot self-promote |
+| `motor_club_invites` | Invitations | inviter/owner and invitee visibility; expiry checked server-side |
 
-Field lists, states and access rules are defined in the JSON contract.
+The global social tables are reused as described above. Club activity can later reuse the moderated social-post foundation; no club feed is required for the first membership release.
 
 ## RLS and authorization model
 
 1. Default deny. Exposed tables require RLS and narrowly scoped grants.
 2. Every authenticated operation also needs an ownership, relationship or membership predicate.
-3. UPDATE policies require both `USING` and `WITH CHECK`; immutable ownership identifiers cannot be reassigned.
-4. Public profile lookup returns only deliberately public fields. Private/friends-only records are not discoverable by guessing UUIDs.
-5. Blocks apply in both directions. A user must not be able to evade a block through a club invite, friend request, presence topic or message.
+3. Every UPDATE policy requires both `USING` and `WITH CHECK`; ownership identifiers and roles cannot be reassigned by clients.
+4. Public profile lookup returns only deliberately public fields. Private profiles are not discoverable by guessing UUIDs.
+5. Blocks apply in both directions and override profile discovery, follows, friend relationships, club invites, membership invitations, presence and messages.
 6. Club roles are not trusted from client payloads. Owner identity comes from the club record; admin/moderator grants need an audited trusted path.
 7. No service-role/secret key in any web, Android or iOS bundle.
 8. No client can create or edit authoritative race results, standings, tournament outcomes or rewards.
+9. Existing `cashup_social_*` broad policies must be reviewed and narrowed before the underlying migrations are deployed.
 
 ## Realtime and chat gates
 
@@ -47,16 +58,18 @@ For that reason this first contract does **not** create Realtime policies, publi
 
 ## Delivery sequence
 
-### Gate A — schema and RLS proof
-- Reconcile repo migrations with live applied versions and resolve the existing `cashup_save_game_progress` repository/live discrepancy.
-- Implement the six entities in a reviewed migration only after the canonical migration workflow is established.
-- Test owner A, owner B, unrelated authenticated user and anonymous access. Include reverse-block and invite bypass attempts.
-- Check constraints, unique pair handling, indexes, account deletion and retry-safe invite acceptance.
+### Gate A — migration lineage and RLS proof
+- Reconcile the 17 repository migration files against the 16 live applied versions; the current inventories have zero exact matches.
+- Resolve the repository/live discrepancy for `cashup_save_game_progress`.
+- Review/harden existing `cashup_social_*` policies and status transitions before reuse.
+- Add the three Motorsport-specific club entities only after the canonical migration workflow is established.
+- Test owner A, owner B, unrelated authenticated user and anonymous access. Include reverse-block and invite-bypass attempts.
+- Check duplicate request handling, role escalation, invite expiry, account deletion and retry-safe acceptance.
 
 ### Gate B — player and club APIs
-- Profile creation/editing, handle availability, discovery, friend request/accept/remove, block/unblock.
+- Profile creation/editing, handle availability, discovery, follow request/accept/remove, mutual-friend calculation and block/unblock.
 - Club creation, invitations, membership, owner transfer/closure and moderation actions.
-- Audit role changes and rate-limit all discovery and invite operations.
+- Audit role changes and rate-limit discovery and invite operations.
 
 ### Gate C — live coordination
 - Private lobby topics only after membership-based Realtime RLS and private-channel project settings are verified.
@@ -74,10 +87,10 @@ No Supabase branch was created; the previously quoted development branch rate wa
 
 ## Current decision
 
-The next safe coding step is a reviewed database migration and owner/non-owner RLS test suite. Until that is run against an isolated, cost-approved Postgres environment, the social/club backend must remain marked **not connected**. This document and JSON are design artifacts, not deployed functionality.
+The next safe coding step is migration-lineage reconciliation and a reviewed RLS proof, not another parallel set of profile/friend tables. Until that is run against an isolated, cost-approved Postgres environment, the social/club backend must remain marked **not connected**. This document and JSON are design artifacts, not deployed functionality.
 
 ## Supabase references
 
 - [Realtime Authorization](https://supabase.com/docs/guides/realtime/authorization)
 - [Postgres Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
-- [Supabase Changelog](https://supabase.com/changelog.md) — checked 27 December 2026; no breaking change in the reviewed entries alters this schema-only proposal. The 21 December `http` extension schema change is unrelated because this proposal does not install or use that extension.
+- [Supabase Changelog](https://supabase.com/changelog.md) — checked 27 December 2026; the reviewed breaking changes are unrelated to these schema-only contracts.
