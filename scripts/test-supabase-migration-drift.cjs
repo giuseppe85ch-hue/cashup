@@ -1,0 +1,24 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const drift = JSON.parse(fs.readFileSync(path.join("docs","CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27.json"),"utf8"));
+const hardening = JSON.parse(fs.readFileSync(path.join("supabase","contracts","cashup-social-hardening-v2.json"),"utf8"));
+assert.equal(drift.audit_id,"CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27");
+assert.equal(drift.live_migration_history.count,16);
+assert.equal(drift.live_migration_history.exact_repository_version_name_matches,0);
+assert.equal(drift.live_migration_history.sql_source_available_via_current_mcp,false);
+assert.equal(drift.repository_migrations.length,17);
+assert.equal(drift.repository_migrations.find(x=>x.version==="20261215070000").status,"objects_present_history_missing");
+assert.equal(drift.repository_migrations.find(x=>x.version==="20261215040000").status,"not_applied_object_drift");
+assert.equal(drift.repository_migrations.find(x=>x.version==="20261222130000").status,"not_present_live");
+assert.equal(drift.governance.some(x=>/no DDL/i.test(x)),true);
+assert.equal(hardening.status,"design_only_not_deployed");
+assert.ok(hardening.core_invariants.some(x=>/only the recipient/.test(x)));
+assert.ok(hardening.core_invariants.some(x=>/either direction/.test(x)));
+assert.ok(hardening.social_follows_policy_design.insert.includes("status='pending'"));
+assert.ok(hardening.social_follows_policy_design.update.includes("Never grant generic table UPDATE"));
+assert.ok(hardening.social_follows_policy_design.reciprocal_block_predicate.includes("status='blocked'"));
+assert.ok(hardening.required_rls_test_matrix.length>=14);
+assert.ok(hardening.deployment_gates.some(x=>/explicit approval/.test(x)));
+console.log("CASHUP migration object-drift and social hardening contracts passed.");
