@@ -412,3 +412,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Social tables e club non esistono live. Tre SECURITY DEFINER RPC sono solo authenticated (non anon/PUBLIC) e verificano auth.uid; Supabase Advisor li segnala comunque per revisione. Password leak protection disabilitata (WARN); 13 indici inutilizzati (INFO, non rimossi).
 - Aggiunto `npm run test:supabase-live-baseline` e integrato nel workflow Motorsport. Il test controlla lo snapshot registrato, non interroga il database live.
 - Nessuna DDL, migration, grant, policy, funzione, Auth setting o Realtime setting modificata; nessun costo o branch creato.
+
+
+### Verifica CI — baseline Supabase, 27/12/2026
+- CI finale sul commit corrente `2dd569b7`: push run `52136015814` SUCCESS e pull_request run `52136020101` SUCCESS. Job logs confermano il completamento positivo dei test Motorsport World, driving engine, social contract e Supabase live baseline.
