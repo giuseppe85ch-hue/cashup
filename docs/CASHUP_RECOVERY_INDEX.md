@@ -346,3 +346,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `scripts/test-unified-product-commercial-catalog.cjs`: test di copertura completa e coerenza con i registri canonici.
 - Esecuzione: `npm run test:unified-product-commercial-catalog`.
 - Il catalogo è solo progettuale: non attiva licenze, pubblicità, fatturazione, pagamenti o campagne.
+
+
+## 27/12/2026 — modelli riutilizzabili di offerta commerciale
+- `ecosystem/commercial-offer-blueprints.json`: sette modelli riutilizzabili (Starter, Professional, Business, Enterprise, Platform/Reseller, Advertising Campaign, Commission/Partner), senza prezzi o percentuali preimpostati.
+- `scripts/test-commercial-offer-blueprints.cjs`: verifica che i modelli restino non pubblicati, non prezzati e soggetti a verifica diritti, costi e approvazioni.
+- Esecuzione: `npm run test:commercial-offer-blueprints`.
