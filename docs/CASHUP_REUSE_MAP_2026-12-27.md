@@ -31,3 +31,5 @@ Mappa documentale; nessun refactoring o test eseguito. La roadmap completa riman
 | `shared/download-json.js` | ReputaAI, LocalPost, AutoCare | Integrato; test helper e asserzioni nelle tre suite aggiunti, esito CI non confermato |
 
 Le funzioni condivise restano limitate a utilità senza stato: normalizzazione del nome attività e download JSON. Dati locali, chiavi storage, modelli di dominio e logiche specifiche restano separati per prodotto.
+
+| `shared/html-escape.js` | ReputaAI, LocalPost, AutoCare | Integrato; test dedicato e asserzioni workspace aggiunti; esito runtime non confermato |
