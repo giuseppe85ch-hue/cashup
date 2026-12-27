@@ -668,3 +668,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Richiesta: rendere ReputaAI, LocalPost e AutoCare utilizzabili da aziende di ogni settore e dimensione.
 - Aggiunta base comune `shared/business-profile.js`, caricata nei tre workspace; include settore aperto, fasce dimensionali, modelli operativi, sedi, reparti, canali, segmenti e campi personalizzati.
 - Test e controlli CI predisposti; esito runtime non confermato. La piena adattabilità delle schermate e dei flussi resta da implementare.
+
+
+## 2026-12-27 — CASHUP-20261227-004
+- **Origine:** richiesta esplicita dell'utente: elaborare le app affinché siano utilizzabili da aziende di ogni settore e dimensione; successivo «Procediamo».
+- **Tipo:** requisito prodotto / implementazione condivisa.
+- **Intervento:** creato `shared/business-onboarding.js`; integrato in ReputaAI, LocalPost AI e AutoCare AI con form di configurazione aziendale; aggiunto `scripts/test-shared-business-onboarding.cjs`, comando npm e step workflow.
+- **Copertura form:** settore libero, dimensione da autonomo a gruppo/enterprise, modello operativo, paese, valuta, sedi, reparti e descrizione.
+- **Isolamento:** chiavi storage distinte per prodotto; dati ancora locali al browser.
+- **Stato:** implementato nel branch; test runtime e CI non confermati; non è ancora una piattaforma multi-tenant cloud né una prova di copertura funzionale universale.
