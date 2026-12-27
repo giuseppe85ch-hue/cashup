@@ -582,3 +582,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Test introdotti:** `scripts/test-shared-json-download.cjs`; npm script `test:shared-json-download`; le tre suite workspace verificano i collegamenti HTML al helper.
 - **CI:** step dedicato aggiunto a `product-workspaces.yml`; le run associate al commit workflow `7dd1419d049880daa0cc161aa396640b0aa78562` risultano FAILURE ma il connettore non restituisce job/log. Causa non determinata; nessun test dichiarato superato.
 - **Stato:** implementazione sul branch; browser QA e CI da confermare; nessun deploy o merge.
+
+## 2026-12-27 — riuso escaping HTML cross-product
+- **Modifica:** aggiunto `shared/html-escape.js`; ReputaAI, LocalPost e AutoCare delegano ora l'escaping dei testi inseriti dagli utenti al helper condiviso, mantenendo wrapper locali compatibili.
+- **Test:** aggiunto `scripts/test-shared-html-escape.cjs`, comando npm `test:shared-html-escape`, step CI e asserzioni d'integrazione nelle tre suite workspace.
+- **Verifica:** collegamenti e contenuti dei file verificati via repository; nessuna esecuzione runtime confermata. Le precedenti run Actions restituivano FAILURE senza job/log accessibili tramite il connettore; causa non attribuita.
+- **Stato:** branch-only; nessun deploy, merge, spesa o attivazione live.
