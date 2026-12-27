@@ -651,3 +651,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunto test automatico dedicato al helper condiviso business-name per ReputaAI e LocalPost.
 - Inserito comando npm e step CI; il test verifica normalizzazione, validazione, integrazione Node e script tag HTML.
 - Stato: implementazione registrata; risultato CI da verificare. Nessuna attivazione live.
+
+## 2026-12-27 — CASHUP-20261227-004
+- Estratta la routine di download JSON in `shared/download-json.js` e riutilizzata da ReputaAI, LocalPost e AutoCare.
+- Aggiunto test isolato del helper e verifiche d'integrazione nelle tre suite workspace; aggiunto step CI.
+- CI non verificabile: run FAILURE senza job/log restituiti dal connettore. Non dichiarare i test superati; browser QA ancora necessario.
+- Nessun deploy, merge, spesa o attivazione live.
