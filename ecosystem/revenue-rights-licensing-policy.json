@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0.0",
+  "policyId": "cashup-revenue-rights-and-licensing",
+  "status": "founder-direction-captured-design-contract-not-live",
+  "effectiveScope": "All CASHUP-owned software, applications, platforms, APIs, digital services, advertising inventory, commercial placements and related intellectual-property assets, subject to verified ownership and third-party rights.",
+  "ownershipPrinciples": [
+    "CASHUP retains ownership of its original intellectual property; a customer payment grants only the expressly documented usage rights.",
+    "A license is not an assignment or sale of intellectual property.",
+    "Third-party, open-source, contributor and customer materials remain subject to their own verified rights and licenses; CASHUP must not claim rights it does not hold.",
+    "Default commercial grants are limited, non-exclusive, non-transferable and non-sublicensable unless a separately approved written agreement expressly states otherwise.",
+    "No exclusivity, source-code transfer, white-label ownership transfer, perpetual right, territory expansion or sublicensing right is implied."
+  ],
+  "rightsRegister": {
+    "requiredFields": [
+      "asset_id",
+      "asset_name",
+      "asset_type",
+      "repository_or_evidence_reference",
+      "rights_holder",
+      "ownership_basis",
+      "contributors_review_status",
+      "third_party_dependency_review_status",
+      "license_status"
+    ],
+    "licenseStatus": [
+      "unverified",
+      "review_required",
+      "verified_for_commercial_offer",
+      "restricted",
+      "withdrawn"
+    ],
+    "rule": "An internal record is not proof of legal ownership. Commercial licensing must be blocked until rights and relevant third-party dependencies have been reviewed."
+  },
+  "licenseGrant": {
+    "requiredCommercialTerms": [
+      "customer_legal_entity",
+      "licensed_asset_ids",
+      "permitted_purpose",
+      "territory",
+      "start_date",
+      "end_date_or_term",
+      "authorized_entities",
+      "authorized_seats_or_devices_or_sites",
+      "permitted_modules",
+      "usage_limits",
+      "price_and_currency",
+      "billing_frequency",
+      "payment_due_terms",
+      "renewal_and_notice_terms",
+      "support_scope",
+      "data_exit_terms"
+    ],
+    "defaultGrant": [
+      "non-exclusive",
+      "non-transferable",
+      "non-sublicensable",
+      "limited-purpose",
+      "limited-term"
+    ],
+    "optionalGrantOnlyBySeparateApproval": [
+      "exclusivity",
+      "reseller_rights",
+      "white_label_rights",
+      "sublicensing",
+      "source_code_access",
+      "perpetual_term",
+      "custom_territory",
+      "affiliate_distribution"
+    ],
+    "lifecycle": [
+      "draft",
+      "internal_review",
+      "approved_for_offer",
+      "signed_pending_start",
+      "active",
+      "past_due",
+      "suspended_after_notice_and_contractual_process",
+      "expired",
+      "terminated"
+    ],
+    "rules": [
+      "No production access or provisioning before the agreement is signed and the required payment or credit approval is verified.",
+      "A quote, internal approval, prospect record or unsigned contract does not create a license.",
+      "Renewal is not automatic unless the signed terms clearly provide for it and applicable law permits it.",
+      "Suspension and termination must follow the signed agreement, notice requirements and applicable law.",
+      "Customer data access, export, retention and deletion are governed separately from intellectual-property ownership."
+    ]
+  },
+  "commercialRevenueModels": [
+    {
+      "id": "direct_advertising",
+      "basis": [
+        "fixed_term",
+        "cpm",
+        "cpc",
+        "cpe",
+        "cpa",
+        "cpl"
+      ],
+      "cashupReceives": "Advertiser fee or contracted performance fee",
+      "conditions": [
+        "verified inventory and measurement",
+        "clear sponsored labels",
+        "approved campaign terms",
+        "privacy and consent review"
+      ]
+    },
+    {
+      "id": "sponsorship",
+      "basis": [
+        "fixed_campaign_fee",
+        "category_sponsorship",
+        "event_sponsorship",
+        "production_plus_distribution"
+      ],
+      "cashupReceives": "Prepaid or contractually due sponsorship fee",
+      "conditions": [
+        "deliverables and term defined",
+        "exclusivity priced and scoped separately",
+        "delivery evidence retained"
+      ]
+    },
+    {
+      "id": "software_license",
+      "basis": [
+        "monthly",
+        "annual",
+        "multi_year",
+        "perpetual_limited_scope"
+      ],
+      "cashupReceives": "License fee",
+      "conditions": [
+        "rights verified",
+        "scope and duration defined",
+        "renewal and termination terms defined"
+      ]
+    },
+    {
+      "id": "subscription_saas",
+      "basis": [
+        "monthly",
+        "annual",
+        "tiered_plan"
+      ],
+      "cashupReceives": "Recurring subscription fee",
+      "conditions": [
+        "service availability and support scope defined",
+        "renewal and cancellation terms disclosed"
+      ]
+    },
+    {
+      "id": "usage_metered",
+      "basis": [
+        "api_call",
+        "ai_task",
+        "document",
+        "transaction",
+        "active_user",
+        "device",
+        "site",
+        "storage_or_compute_unit"
+      ],
+      "cashupReceives": "Measured usage fee",
+      "conditions": [
+        "metering method disclosed",
+        "limits and overage rates defined",
+        "usage evidence auditable"
+      ]
+    },
+    {
+      "id": "commission_or_royalty",
+      "basis": [
+        "percentage_of_gross_defined_base",
+        "percentage_of_net_defined_base",
+        "per_transaction",
+        "per_lead",
+        "per_conversion"
+      ],
+      "cashupReceives": "Contracted commission or royalty",
+      "conditions": [
+        "calculation base defined",
+        "deductions and reversals defined",
+        "attribution window and dispute process defined"
+      ]
+    },
+    {
+      "id": "rental_or_placement",
+      "basis": [
+        "monthly_slot",
+        "weekly_slot",
+        "term_based_placement",
+        "premium_listing"
+      ],
+      "cashupReceives": "Space, placement or access rent",
+      "conditions": [
+        "placement and visibility described accurately",
+        "no guaranteed audience absent evidence"
+      ]
+    },
+    {
+      "id": "professional_services",
+      "basis": [
+        "setup",
+        "integration",
+        "customization",
+        "training",
+        "support_retainer"
+      ],
+      "cashupReceives": "Service fee",
+      "conditions": [
+        "scope, acceptance criteria and change control defined"
+      ]
+    }
+  ],
+  "commissionCalculation": {
+    "requiredTerms": [
+      "rate",
+      "calculation_base",
+      "currency",
+      "attribution_rule",
+      "eligible_event",
+      "deduction_rules",
+      "refund_and_chargeback_treatment",
+      "validation_period",
+      "statement_frequency",
+      "payment_due_date",
+      "audit_and_dispute_window"
+    ],
+    "bases": [
+      "gross_ex_tax",
+      "net_of_defined_refunds",
+      "net_revenue_after_defined_deductions",
+      "fixed_amount_per_valid_event"
+    ],
+    "rules": [
+      "Never use the word net without enumerating every permitted deduction.",
+      "Do not combine currencies without a separately recorded exchange rate, source and timestamp.",
+      "Do not recognize pending, estimated or reversed commissions as collected cash.",
+      "Commission and royalty obligations must be traceable to a signed agreement and source events."
+    ]
+  },
+  "advertisingControls": {
+    "seller": "CASHUP sells its own verified advertising inventory and campaign services; no paid traffic acquisition is implied.",
+    "billableModels": [
+      "fixed_fee",
+      "cpm",
+      "cpc",
+      "cpe",
+      "cpa",
+      "cpl"
+    ],
+    "requirements": [
+      "inventory_id",
+      "placement",
+      "format",
+      "campaign_start",
+      "campaign_end",
+      "targeting_basis",
+      "price_model",
+      "rate",
+      "cap_or_budget",
+      "delivery_kpis",
+      "billing_trigger",
+      "invalid_traffic_policy",
+      "cancellation_terms",
+      "sponsor_disclosure"
+    ],
+    "prohibitions": [
+      "fabricated_impressions",
+      "artificial_clicks",
+      "self-generated conversions",
+      "undisclosed sponsored ranking",
+      "unverified audience guarantees"
+    ],
+    "spendGuard": "No media buying, external ad spend, paid traffic or automatic budget commitment without separate explicit owner approval."
+  },
+  "invoicingAndSettlement": {
+    "currency": "ISO 4217 uppercase currency per invoice and ledger entry; no mixed-currency totals.",
+    "amountRepresentation": "Integer minor units for financial ledger records; no floating-point money arithmetic.",
+    "states": [
+      "draft",
+      "issued",
+      "partially_paid",
+      "paid",
+      "overdue",
+      "disputed",
+      "credited",
+      "written_off"
+    ],
+    "revenueStates": [
+      "estimated",
+      "earned_pending_invoice",
+      "invoiced",
+      "collected",
+      "reversed",
+      "disputed"
+    ],
+    "rules": [
+      "Separate contracted amount, invoiced amount, collected cash, taxes, refunds, fees and receivables.",
+      "Only verified payment-provider or bank evidence can mark an invoice as collected.",
+      "Tax, invoicing, withholding and accounting treatment require jurisdiction-specific approved configuration."
+    ]
+  },
+  "controls": {
+    "ownerApprovalRequiredFor": [
+      "publishing_rate_cards",
+      "discounts_below_margin_floor",
+      "exclusive_or_perpetual_grants",
+      "source_code_or_sublicense_access",
+      "customer_contract_signature",
+      "live_campaign_activation",
+      "payment_provider_activation",
+      "automatic_renewal_or_collection",
+      "external_ad_spend",
+      "production_provisioning"
+    ],
+    "noAutomaticActions": [
+      "signature",
+      "customer_contact",
+      "campaign_launch",
+      "payment_capture",
+      "payout",
+      "license_activation",
+      "license_suspension",
+      "renewal",
+      "external_data_transfer"
+    ],
+    "requiredAudit": [
+      "actor",
+      "timestamp",
+      "record_id",
+      "previous_state",
+      "new_state",
+      "evidence_reference",
+      "approval_reference"
+    ]
+  },
+  "implementationBoundaries": {
+    "currentStatus": "Design contract only. Existing CASHUP advertising, partner, pricing, monetization, operations-asset and reconciliation workspaces remain distinct local planning or read-only tools.",
+    "explicitlyNotLive": [
+      "license provisioning",
+      "entitlement enforcement",
+      "ad serving",
+      "campaign delivery",
+      "usage metering",
+      "invoice issuance",
+      "payment collection",
+      "commission settlement",
+      "bank reconciliation",
+      "legal ownership verification"
+    ],
+    "activationGates": [
+      "rights_and_contributor_review",
+      "third_party_license_review",
+      "jurisdictional_legal_and_tax_review",
+      "privacy_and_advertising_compliance_review",
+      "secure_server_side_identity_and_entitlement_design",
+      "billing_and_settlement_provider_review",
+      "owner_explicit_activation_approval"
+    ]
+  }
+}
