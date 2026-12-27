@@ -121,3 +121,7 @@ jobs:
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
+      - name: Validate CASHUP Motorsport World catalogue, driving runtime and contracts
+        run: npm run test:motorsport-world
+      - name: Validate CASHUP Motorsport social security contract
+        run: npm run test:motorsport-social-contract
