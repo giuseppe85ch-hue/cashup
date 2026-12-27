@@ -23,7 +23,7 @@
       if(!TYPES.includes(type)||!input||typeof input!=="object"||Array.isArray(input))throw new Error("Record non valido.");
       const title=clean(input.title), date=clean(input.date);
       if(!title)throw new Error("Il titolo o nome è obbligatorio.");
-      if(date&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))throw new Error("La data deve essere nel formato AAAA-MM-GG.");
+      if(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error("La data deve essere nel formato AAAA-MM-GG.");
       const data=read(), now=new Date().toISOString();
       const record={id:"biz-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8),type,title,description:clean(input.description).slice(0,2000),date,status:clean(input.status)||"open",createdAt:now,updatedAt:now};
       data.collections[type].push(record);write(data);return {...record};
