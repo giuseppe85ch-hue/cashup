@@ -7,9 +7,9 @@ concurrency:
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "integration/**", "feature/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "integration/**"]
     paths:
       - "App.js"
       - "app.json"

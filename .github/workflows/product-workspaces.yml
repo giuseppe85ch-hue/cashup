@@ -1,8 +1,13 @@
 name: CASHUP product workspace checks
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "integration/**"]
     paths:
+      - "games/motorsport/**"
+      - "scripts/test-motorsport-world.cjs"
+      - "scripts/test-motorsport-driving-engine.cjs"
+      - "scripts/test-motorsport-social-contract.cjs"
+      - "games/motorsport/README.md"
       - "localpost/**"
       - "reputai/**"
       - "shared/**"
@@ -36,8 +41,13 @@ on:
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
-    branches: ["integration/**"]
+    branches: ["integration/**", "feature/**"]
     paths:
+      - "games/motorsport/**"
+      - "scripts/test-motorsport-world.cjs"
+      - "scripts/test-motorsport-driving-engine.cjs"
+      - "scripts/test-motorsport-social-contract.cjs"
+      - "games/motorsport/README.md"
       - "scripts/test-booking-appointments-desk.cjs"
       - "scripts/test-customer-crm-loyalty-desk.cjs"
       - "scripts/test-orders-returns-desk.cjs"
@@ -111,3 +121,7 @@ jobs:
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
+      - name: Validate CASHUP Motorsport World catalogue, driving runtime and contracts
+        run: npm run test:motorsport-world
+      - name: Validate CASHUP Motorsport social security contract
+        run: npm run test:motorsport-social-contract

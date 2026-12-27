@@ -1,0 +1,180 @@
+{
+  "contract_id": "CASHUP-MOTORSPORT-SOCIAL-V1",
+  "version": 1,
+  "status": "design_only_not_deployed",
+  "updated_at": "2026-12-27",
+  "schema": "public",
+  "identity_source": "auth.users.id linked to existing public.profiles.id",
+  "entities": [
+    {
+      "name": "motor_clubs",
+      "purpose": "motor clubs and teams",
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "owner_id",
+        "name",
+        "slug",
+        "description",
+        "visibility",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "access": {
+        "select": "public active club OR owner OR active member",
+        "insert": "owner_id=auth.uid; validated name and slug",
+        "update": "owner only; owner_id immutable",
+        "delete": "owner only; soft-close preferred"
+      }
+    },
+    {
+      "name": "motor_club_members",
+      "purpose": "club membership and roles",
+      "primary_key": [
+        "club_id",
+        "user_id"
+      ],
+      "fields": [
+        "club_id",
+        "user_id",
+        "role",
+        "status",
+        "joined_at"
+      ],
+      "access": {
+        "select": "self; public club directory only when enabled and block rules pass",
+        "insert": "self with valid accepted invite OR owner adds member; role cannot be elevated by client",
+        "update": "owner-controlled role/status transitions; member cannot self-promote",
+        "delete": "self leave OR owner removes member"
+      },
+      "roles": [
+        "owner",
+        "admin",
+        "moderator",
+        "member"
+      ],
+      "invariants": [
+        "owner authority derived from motor_clubs.owner_id; client inserts cannot assign admin/moderator",
+        "membership changes must be audited"
+      ]
+    },
+    {
+      "name": "motor_club_invites",
+      "purpose": "private invitations to join a club",
+      "primary_key": "id",
+      "fields": [
+        "id",
+        "club_id",
+        "inviter_id",
+        "invitee_id",
+        "status",
+        "expires_at",
+        "created_at"
+      ],
+      "access": {
+        "select": "inviter or invitee only",
+        "insert": "club owner or authorized admin; invitee differs; neither side blocked",
+        "update": "invitee may accept/decline pending unexpired invite; inviter/owner may revoke",
+        "delete": "owner/inviter only"
+      },
+      "states": [
+        "pending",
+        "accepted",
+        "declined",
+        "revoked",
+        "expired"
+      ],
+      "invariants": [
+        "expiry enforced server-side",
+        "invite acceptance must create membership atomically or be safely retryable"
+      ]
+    }
+  ],
+  "policy_matrix": {
+    "default": "deny",
+    "exposed_tables": "RLS required on every table; explicit grants only for required operations",
+    "anonymous": "no access to private social records",
+    "updates": "every UPDATE policy requires both USING and WITH CHECK; immutable ownership keys enforced",
+    "authorization": "TO authenticated is never sufficient without ownership, membership or relationship predicates",
+    "profile_privacy": "no email, phone, exact location, date of birth, legal identity or account metadata in discoverable profile",
+    "block_enforcement": "apply both directions to search, invites, friend relationships, clubs, presence and messages",
+    "realtime": "private channels only after per-topic membership RLS; do not alter objects in realtime schema; never grant blanket authenticated access",
+    "privileged_functions": "prefer SECURITY INVOKER; any unavoidable SECURITY DEFINER must be in non-exposed schema, fixed search_path, explicit auth.uid checks, narrow EXECUTE grants and advisor review",
+    "client_secrets": "never embed service_role/secret keys in browser or mobile bundles",
+    "moderation": "reporting, blocking, age-appropriate controls, retention and moderator audit required before persistent chat",
+    "results": "no client writes to authoritative race results, rankings, competition standings or rewards",
+    "existing_social_tables": "Reuse the repository's existing cashup_social_profiles, cashup_social_follows, cashup_social_posts and cashup_social_reports; do not create duplicate motor profile/block/friend tables. These objects exist in repository migrations but are not in the live schema yet. Their current broad policies must be hardened before any deployment."
+  },
+  "deferred_until_gates": [
+    "persistent chat and direct messages",
+    "live presence and private Realtime topics",
+    "matchmaking and lobby creation",
+    "authoritative race sessions and result writes",
+    "leaderboards, tournaments and rewards",
+    "public member directory",
+    "moderation console and appeals workflow"
+  ],
+  "deployment_gates": [
+    "review and harden existing cashup_social_* migration policies before reuse; do not duplicate profile/follow/report domains",
+    "reconcile repository migrations against live applied migration versions",
+    "resolve existing game progress RPC discrepancy",
+    "build and run owner/non-owner RLS tests in isolated local Postgres or explicitly cost-approved environment",
+    "verify cross-account isolation and reciprocal block behavior",
+    "review grants, indexes, query plans and Supabase security/performance advisors",
+    "test invite expiry, duplicate requests, race conditions, account deletion and data retention",
+    "explicit approval before any hosted migration, Supabase branch, paid service or production change"
+  ],
+  "sources": [
+    "https://supabase.com/docs/guides/realtime/authorization",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    "https://supabase.com/changelog.md"
+  ],
+  "reused_entities": [
+    {
+      "name": "cashup_social_profiles",
+      "source": "supabase/migrations/20261215030000_cashup_global_ecosystem_foundation.sql",
+      "status_in_repository": "migration_not_live",
+      "reuse": "single CASHUP-wide player handle and bio; do not create a duplicate motor profile table",
+      "hardening": [
+        "review current public/private visibility policy",
+        "add discoverability/friends semantics only if needed",
+        "preserve owner-only update and immutable user_id"
+      ]
+    },
+    {
+      "name": "cashup_social_follows",
+      "source": "supabase/migrations/20261215030000_cashup_global_ecosystem_foundation.sql",
+      "status_in_repository": "migration_not_live",
+      "reuse": "directed social edges; pending means follow request, accepted means follow; mutual accepted edges represent friendship; blocked status is the directed block marker",
+      "hardening": [
+        "enforce valid status transitions server-side",
+        "prevent self/duplicate/reverse duplicate requests",
+        "block checks must apply in both directions",
+        "review broad own-follows FOR ALL policy before enabling"
+      ]
+    },
+    {
+      "name": "cashup_social_posts",
+      "source": "supabase/migrations/20261215030000_cashup_global_ecosystem_foundation.sql",
+      "status_in_repository": "migration_not_live",
+      "reuse": "future club activity feed only after moderation approval; not required for first club membership slice",
+      "hardening": [
+        "only approved content is publicly readable",
+        "author cannot self-approve or alter moderation status",
+        "moderation workflow and rate limits required"
+      ]
+    },
+    {
+      "name": "cashup_social_reports",
+      "source": "supabase/migrations/20261215030000_cashup_global_ecosystem_foundation.sql",
+      "status_in_repository": "migration_not_live",
+      "reuse": "reuse general trust-report workflow where its target model supports clubs/invites; otherwise extend through reviewed migration",
+      "hardening": [
+        "reporter reads own report only",
+        "moderator operations remain server-side",
+        "add club target type only through migration after checking consumers"
+      ]
+    }
+  ]
+}

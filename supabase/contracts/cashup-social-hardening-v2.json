@@ -1,0 +1,86 @@
+{
+  "contract_id": "CASHUP-SOCIAL-HARDENING-V2",
+  "version": 2,
+  "status": "design_only_not_deployed",
+  "updated_at": "2026-12-27",
+  "applies_to": "repository migration 20261215030000_cashup_global_ecosystem_foundation.sql",
+  "current_live_status": "social tables absent from live schema; do not treat as deployed",
+  "core_invariants": [
+    "A user can create only their own outgoing follow request with status pending.",
+    "Only the recipient of a pending request can accept it; the user cannot rewrite follower_id or followed_id.",
+    "Either party can remove an incoming pending request; the requester can withdraw their own pending or accepted edge.",
+    "A user can block another user regardless of whether a follow edge already exists; unblock can only remove the block created by that user.",
+    "Any block in either direction suppresses discovery, follow/friend actions, club invitations, member discovery, presence and messages.",
+    "Friendship means mutual accepted directed follows; one-way accepted follow is not friendship.",
+    "No client can set moderation_status, report status, club role, club owner or authoritative race result."
+  ],
+  "social_follows_policy_design": {
+    "select": "Authenticated parties only: follower_id=auth.uid() OR followed_id=auth.uid(); any public-facing directory/feed query must use a separate safe view or controlled query.",
+    "insert": "Authenticated; follower_id=auth.uid(); followed_id<>auth.uid(); status='pending'; reject if either direction has status='blocked'.",
+    "update": "Never grant generic table UPDATE. If direct accept is retained, grant UPDATE(status) only and permit recipient transition pending -> accepted; immutable edge endpoints must be enforced. Otherwise use a trusted server operation.",
+    "delete": "Requester may delete own pending/accepted edge; recipient may delete an incoming pending request; blocker may remove only their own blocked edge.",
+    "block": "Use a narrowly scoped trusted operation or controlled server endpoint; create/update only the caller's directed blocked edge, clean or neutralize reciprocal follow state safely, and serialize concurrent block/unblock changes.",
+    "status_transitions": [
+      "pending -> accepted (recipient only)",
+      "pending -> deleted (requester or recipient)",
+      "accepted -> deleted (either party)",
+      "pending/accepted -> blocked (blocker only, trusted path)",
+      "blocked -> deleted/unblocked (blocker only, trusted path)"
+    ],
+    "reciprocal_block_predicate": "For actor A and target B, deny interaction if any cashup_social_follows row exists with (follower_id=A AND followed_id=B OR follower_id=B AND followed_id=A) AND status='blocked'."
+  },
+  "profiles": {
+    "select": "Only explicitly public profile fields for visibility=public; owner can read own private profile.",
+    "write": "Owner-only; immutable user_id; allowlist handle/bio/visibility fields; no account metadata, email, phone, date of birth or precise location.",
+    "public_lookup": "Use a minimal safe view or query contract; no unrestricted direct table grants for private rows."
+  },
+  "posts": {
+    "insert": "Author must equal auth.uid(); initial moderation_status must be pending.",
+    "select": "Author can read own posts; other users only approved posts matching public/follower visibility, and only when no block exists in either direction.",
+    "update": "No client moderation-status update; edits to approved content must return to pending via controlled path.",
+    "delete": "Author may delete own post subject to retention/moderation audit requirements.",
+    "moderation": "Approve/reject/remove only trusted moderator workflow with audit trail."
+  },
+  "reports": {
+    "insert": "Reporter must equal auth.uid(); status must be open; validate target existence and target visibility server-side.",
+    "select": "Reporter reads own report; moderators read through trusted moderation workflow.",
+    "update_delete": "No client update/delete; moderator transitions are audited."
+  },
+  "clubs": {
+    "motor_clubs": "Public active club directory exposes only safe fields; private clubs visible only to members and authorized invitees; owner_id immutable and owner authority derived from club row.",
+    "motor_club_members": "No direct client role writes. Membership creation/removal and role transitions via trusted atomic operations; owner cannot be removed by ordinary member operation; prevent last-owner orphaning.",
+    "motor_club_invites": "Inviter/invitee-only read; invite creation only owner/admin; invite acceptance validates invitee, pending state, expiry, no reciprocal block, club capacity and role defaults, then creates membership atomically and marks invite accepted."
+  },
+  "realtime_chat": {
+    "realtime": "No private topics until realtime.messages RLS authorizes each topic against live club membership and current block state.",
+    "chat": "Disabled until reporting, moderation, retention, appeals, rate limits and age-appropriate controls exist."
+  },
+  "grants_and_functions": {
+    "exposed_tables": "RLS on every exposed table; explicit minimal table and column grants.",
+    "functions": "Prefer SECURITY INVOKER. If SECURITY DEFINER is unavoidable, use non-exposed schema, fixed search_path, explicit auth.uid checks, narrowly granted EXECUTE, and review via Supabase advisors.",
+    "secrets": "No service_role or secret keys in browser/mobile clients."
+  },
+  "required_rls_test_matrix": [
+    "anonymous cannot read or mutate private profiles, follows, posts, reports, clubs, memberships or invites",
+    "user A cannot read user B private profile or reports",
+    "user A cannot create follow rows with follower_id=user B",
+    "user A cannot insert accepted or blocked follow state through ordinary follow-request insert",
+    "recipient B can accept A's pending request but cannot change either endpoint",
+    "requester A cannot accept own outgoing pending request",
+    "either direction of block prevents follow, profile discovery, invite and membership discovery",
+    "blocked target cannot remove blocker-created block",
+    "non-member cannot read private club/member/invite data",
+    "member cannot self-promote to moderator/admin/owner",
+    "invite acceptance is atomic, expiry-aware and retry-safe",
+    "concurrent invite accept and capacity changes cannot overfill club",
+    "user cannot approve own post or edit report status",
+    "account deletion preserves required moderation/audit records under documented retention rules"
+  ],
+  "deployment_gates": [
+    "reconstruct or formally baseline live migration lineage; no fake migration history",
+    "harden existing social migration before reuse",
+    "test in isolated local Postgres or explicitly cost-approved environment",
+    "review Supabase grants and advisors after test",
+    "explicit approval before any hosted DDL, migration, branch, Edge Function, Realtime setting or production change"
+  ]
+}

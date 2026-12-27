@@ -679,3 +679,170 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Run `52116229936` (`CASHUP business operations checks`) ha eseguito il job e fallito sul controllo date di `hospitality/core.js`: le regex contenevano backslash duplicati, quindi `YYYY-MM-DD` non veniva riconosciuto.
 - Correzione applicata a `shared/business-record-store.js` e `hospitality/core.js`, commit `6638271c0979044a7b811b2877c316a5da428e6e` e `04ff58adebd269f5207b5db431d3969c4d0e86fa`.
 - Verifica successiva: non è stato restituito un nuovo run CI associato ai commit corretti; test resta **in attesa di riesecuzione**. Non dichiarare test superato.
+
+
+## Addendum 27/12/2026 — CASHUP Motorsport World, phase B driving foundation
+- **Origine:** prosecuzione esplicita richiesta dall'utente nella conversazione del 27/12/2026, dopo l'approvazione della direzione prodotto e della prima PR Motorsport World.
+- **Branch di lavoro:** feature/cashup-motorsport-world-foundation-2026-12-27; PR #46 verso integration/cashup-main-sync-2026-12-24, draft e non merged al checkpoint.
+- **Riuso e perimetro:** mantenuti il garage e il Drag Lab esistenti; aggiunta una seconda esperienza distinta senza modificare i target dei cataloghi giochi e senza alterare la roadmap generale CASHUP.
+- **Nuovi artefatti:** games/motorsport/driving-engine.js, games/motorsport/circuit.html, games/motorsport/circuit.js, scripts/test-motorsport-driving-engine.cjs, workflow .github/workflows/motorsport-world-checks.yml. Aggiornati games/motorsport/index.html, README, registro giochi, package.json e specifica prodotto.
+- **Funzioni implementate:** circuito top-down a tre giri, avversario bot locale, accelerazione/frenata/sterzata, rilevamento fuori pista e rallentamento, pausa/ripresa/reset, controlli tastiera WASD/frecce e touch press-and-hold, cronometro e miglior giro locale.
+- **Test:** script Node per sintassi, contratto UI, 24 voci veicolo, accelerazione, frenata, avanzamento bot, limiti pista e fine gara; workflow dedicata avviata. Al checkpoint il job Motorsport syntax and driving-engine tests risultava in_progress; non dichiarare PASS finché la run non è conclusa.
+- **Limiti:** non è fisica di produzione; il bot non è multiplayer; i record restano locali; non sono implementati server-authoritative results, matchmaking, lobby, amici, club, chat, tornei, moderazione o sincronizzazione cloud. Nessun premio monetario/cashback.
+- **Governance:** nessuna spesa, servizio a pagamento, licenza, contratto, merge su main o deploy production autorizzato/eseguito. L'eventuale preview automatica del branch non equivale a pubblicazione production.
+
+
+### Verifica CI — CASHUP Motorsport World, 27/12/2026
+- Workflow dedicata .github/workflows/motorsport-world-checks.yml: run 52134556711 SUCCESS, run 52134614449 SUCCESS e run 52134623227 SUCCESS.
+- Il job Motorsport syntax and driving-engine tests ha completato con successo checkout, setup Node e npm run test:motorsport-world, inclusi syntax check, contratto UI/garage e test del motore di guida (accelerazione, frenata, avanzamento bot, limiti pista e fine gara).
+- La run 52134623227 è associata al commit ce222743; il successivo commit c7e0a936 aggiorna solo il changelog. Nessuna modifica applicativa è stata introdotta dopo il commit validato.
+- Questa evidenza certifica i controlli automatizzati della logica e della struttura, non una prova browser, fisica di produzione, QA accessibilità, localizzazione o test su dispositivi reali. PR #46 resta draft/non merged.
+
+
+## Addendum 27/12/2026 — audit read-only del backend online Motorsport
+- **Origine:** prosecuzione richiesta dall'utente; analisi necessaria prima di implementare matchmaking, profili pubblici, club, chat e gare online reali.
+- **Progetto Supabase live:** stato ACTIVE_HEALTHY, regione eu-west-1, PostgreSQL 17.12.0.000. Audit eseguito in sola lettura; nessuna modifica al database.
+- **Tabelle rilevanti:** public.profiles, public.player_game_progress e public.player_content_progress, tutte con RLS e policy owner-only. Non risultano tabelle pubbliche per amicizie, blocchi, club, lobby, chat, sessioni gara o risultati competitivi.
+- **Discrepanza:** il codice games/cloud-progress.js chiama cashup_save_game_progress, ma la funzione non compare nell'inventario live delle routine public. La sincronizzazione arcade non deve essere considerata operativa finché non si riconciliano migrazioni repository e schema live.
+- **Realtime:** realtime.messages ha RLS abilitata ma la query live non ha trovato policy applicative. Non è pronto per canali privati di gioco; vietate policy generiche che consentano a ogni utente autenticato di leggere/scrivere ogni topic.
+- **Security findings preesistenti:** leaked-password protection disabilitata; tre funzioni SECURITY DEFINER pubbliche eseguibili da authenticated. Sono registrate come audit findings separati, non modificate in questo lavoro.
+- **Architettura:** Supabase per identità, dati, membership, lobby, presenza e messaggi a bassa frequenza; server autorevole separato per simulazione/risultati live. Nessun punteggio o premio competitivo deve dipendere dal client.
+- **Artefatto:** docs/CASHUP-MOTORSPORT-ONLINE-BACKEND-READINESS-2026-12-27.md con schema proposto per profili motore, blocchi/amicizie, club, lobby, sessioni, risultati, competizioni e moderazione.
+- **Gate economico/sicurezza:** nessun branch Supabase, migration, policy, Edge Function, server esterno o servizio a pagamento creato/attivato. Nessuna modifica live, spesa o deploy production.
+
+
+### Controllo costi — branch Supabase Motorsport, 27/12/2026
+- Preventivo read-only per un branch di sviluppo Supabase: USD 0,01344/ora, equivalente a circa USD 0,32256/giorno o USD 9,6768 per 30 giorni se lasciato attivo ininterrottamente.
+- Decisione operativa: branch NON creato; nessun costo ricorrente avviato. La creazione richiede approvazione esplicita del costo. Il lavoro continua su codice e test locali/CI senza aprire un branch Supabase.
+
+
+### Verifica CI finale — Motorsport World integration, 27/12/2026
+- Estesi i test per controllare anche il collegamento dalla pagina CASHUP GAMES a Motorsport World e da Motorsport World a Circuit Sprint, il caricamento del motore e lo script controller.
+- Due tentativi intermedi sono falliti per difetti nel test (regex con escaping errato; successivamente asserzione case-sensitive). Entrambi i difetti sono stati corretti senza rimuovere i controlli funzionali.
+- Run finale push 52135054967 SUCCESS e run PR 52135061106 SUCCESS sul commit applicativo a22b53f9; controllati syntax check, UI integration, 24 veicoli, persistenza locale e driving engine. I successivi commit a0519252/a700b6d0 aggiornano solo registri e documentazione.
+- Cloudflare Pages ha confermato deploy riuscito del branch preview sul commit 89213b5; il preview non è production. Test browser manuale e QA su dispositivo fisico ancora da eseguire.
+- PR #46 resta open/draft/non merged.
+
+
+## Addendum 27/12/2026 — contratto social Motorsport v1
+- **Origine:** prosecuzione esplicita dell'utente dopo la tranche Garage/Drag Lab/Circuit Sprint e l'audit backend read-only.
+- **Artefatti:** `supabase/contracts/motorsport-social-v1.json`; `docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md`; `scripts/test-motorsport-social-contract.cjs`.
+- **Modello:** sei entità progettuali: profilo racing, blocchi, richieste amicizia, club, membri e inviti; identità collegata al profilo esistente `public.profiles`, senza duplicare account/Auth.
+- **Sicurezza:** default deny, RLS/grants espliciti, ownership/membership predicate, UPDATE con USING + WITH CHECK, ruoli non elevabili dal client, blocchi applicati su tutte le superfici, nessuna chiave service-role nei client, nessuna scrittura client di risultati o premi.
+- **Realtime/chat:** non attivati; canali privati solo dopo policy topic-based e impostazioni progetto verificate. Chat persistente rimandata fino a moderazione, report, retention e tutele minori.
+- **Test:** aggiunto `npm run test:motorsport-social-contract` e workflow dedicata estesa. Esito CI da verificare; non dichiarare PASS prima del run.
+- **Governance:** nessuna migration SQL, policy, RPC, Edge Function, Realtime setting o modifica DB live. Nessun branch Supabase o servizio pagato creato. PR #46 resta draft/non merged.
+
+
+## Addendum 27/12/2026 — riconciliazione migrazioni e riuso social
+- **Verifica read-only live/repository:** 16 migrazioni applicate live e 17 file migration nel branch; zero version/name match. Il branch migrations non rappresenta la history live e non deve essere distribuito in blocco.
+- **RPC progressi:** `cashup_save_game_progress` è definita nel repository in `20261222130000_cashup_atomic_game_progress.sql`, ma la migration non risulta applicata live. Discrepanza spiegata, non corretta sul database.
+- **Riuso social:** `20261215030000_cashup_global_ecosystem_foundation.sql` contiene già cashup_social_profiles/follows/posts/reports, non live. La policy own-follows FOR ALL consente aggiornamenti di status da hardenare; non usare prima della revisione. Motorsport non creerà duplicati per profili, amicizie o blocchi.
+- **Contratto corretto:** solo tre nuove entità proposte — motor_clubs, motor_club_members, motor_club_invites — con riuso del social graph CASHUP.
+- **CI:** push run 52135465998 SUCCESS; pull_request run 52135465654 SUCCESS per la suite Motorsport inclusa la verifica statica del contratto social. Nessun test RLS live eseguito.
+- **Governance:** nessuna migration/policy/RPC/Edge Function applicata; nessuna modifica al database live; nessun branch Supabase o costo avviato.
+
+
+## Addendum 27/12/2026 — baseline Supabase live e migrazione
+- **Audit read-only:** 16 migrazioni applicate live contro 17 file nel branch, zero match esatti; non applicare directory in blocco.
+- **Schema:** 19 tabelle public con RLS attivo, zero senza RLS; 33 policy public; zero policy in schema realtime. Social graph e tabelle club non sono presenti nel database live.
+- **RPC:** tre SECURITY DEFINER esposte agli authenticated ma non anon/PUBLIC; tutte richiedono auth.uid e operano su righe dell'utente. Il security advisor le segnala (WARN); mantenere revisione dei grants e call sites, non revocare indiscriminatamente.
+- **Altri advisor:** leaked-password protection disabilitata (WARN); 13 indici non usati (INFO), nessuna rimozione; health advisor senza findings.
+- **Artefatti:** snapshot JSON, piano di riconciliazione e test statico baseline; workflow estesa. Test statico non equivale a test RLS live.
+- **Governance:** nessuna modifica DB, DDL, grants, Auth o Realtime; nessun branch Supabase o costo avviato; nessun merge/deploy production.
+
+
+## Addendum 27/12/2026 — CI baseline finale
+- CI finale sul commit corrente `2dd569b7`: push run `52136015814` SUCCESS e pull_request run `52136020101` SUCCESS. Job logs confermano il completamento positivo dei test Motorsport World, driving engine, social contract e Supabase live baseline.
+PR #46 resta aperta, draft e non merged; nessuna modifica a produzione.
+
+
+## Addendum 27/12/2026 — object drift e social RLS hardening v2
+- Il migration inventory Supabase non espone i corpi SQL delle 16 migrazioni live; il report non inventa la cronologia originale e si limita al confronto oggetto per oggetto.
+- `20261215070000_cashup_reward_claims`: tre funzioni live e tabelle dipendenti presenti; definizioni normalizzate e grants corrispondono alla logica repository, ma migration version non registrata. Classificata `objects_present_history_missing`.
+- `20261215040000_cashup_auth_account_deletion_history`: non applicata; sei FK ispezionate restano NO ACTION; tre colonne attribuzione restano NOT NULL, quindi la cancellazione account non segue il comportamento SET NULL previsto.
+- `20261215030000` social/registry foundation non presente; seed e registry bloccati. `20261215060000` module records assente. `20261222130000` game save RPC assente anche se `player_game_progress` esiste. Finanza, trust, commerce, content governance e import RPC assenti o bloccati.
+- Nuovo hardening design: nessun UPDATE generico su follows; INSERT solo pending self; acceptance solo destinatario; endpoint immutabili; blocco direzionale con effetto reciproco; ruoli club e inviti via operazioni atomiche trusted; chat/Realtime restano disattivati.
+- Static contract test aggiunto alla CI; non sostituisce test d'integrazione PostgreSQL/RLS. Nessuna modifica live, nessun branch/costo, nessun merge/deploy.
+
+
+## Addendum 27/12/2026 — CI object drift e hardening v2
+- CI finale sul commit `6337101f`: push run `52137759340` SUCCESS e pull_request run `52137762319` SUCCESS. Il job ha eseguito con esito positivo i test Motorsport World/driving engine, social contract, Supabase live baseline e migration object-drift/social hardening.
+- Un primo run aveva rilevato una sola asserzione del test con testo non allineato al contratto; corretto il test (nessuna modifica al modello di sicurezza) e verificato il rerun verde su entrambi gli eventi.
+PR #46 resta draft/open/non-merged; nessuna modifica al database live.
+
+
+## Addendum 27/12/2026 — PostgreSQL regression suite in CI
+- Il workflow `motorsport-world-checks.yml` ora avvia PostgreSQL 17 come service container effimero, installa il client e crea database indipendenti per ciascun test SQL.
+- PASS su push `52138266014` e pull_request `52138269606`, commit `be933eba9bb35e10cfb7ae607f3c968baff2d8ec`.
+- Test passati: Auth deletion-history (record storici preservati, attribution FK SET NULL), reward RPC security (SECURITY DEFINER intenzionale, search_path fisso, auth.uid e grants authenticated-only), game progress RPC (SECURITY INVOKER, owner isolation, merge atomico, allowlist e input invalidi).
+- Suite Node Motorsport/social/Supabase contracts PASS in entrambi i run.
+- PostgreSQL gira soltanto nel runner GitHub Actions; nessuna DDL/migrazione o modifica di dati, grants, Auth o Realtime sul progetto Supabase live. Nessun branch o costo persistente.
+
+
+## Addendum 27/12/2026 — audit integrato ecosistema
+- Verificato branch `feature/cashup-motorsport-world-foundation-2026-12-27`, commit iniziale `4cf6609d7e8bf809d1cefe67c4059e5e3957e580`, PR #46 draft/open/non-merged e PR #32 draft/open/non-merged (mergeable=false).
+- Registri: 84 moduli (1 active, 10 beta, 73 planned), 33 divisioni, 84 mapping univoci e senza riferimenti orfani; sei divisioni senza modulo assegnato: 05, 06, 23, 25, 27, 32. Mappa monetization: 26 voci.
+- Giochi: 20.000 concept main; target >25M distinti/completi; 4 mini-game prototipi, 0 release-verified. La sezione mini-games README è stata corretta da "due" a "quattro" titoli.
+- CI: Motorsport PASS su push/PR; cross-platform FAILURE (run 52138415801); product-workspaces FAILURE (run 52138414440); native app expo-check PASS e android-release IN_PROGRESS (run 52138417354). Il connettore non ha esposto job/step detail per i due fallimenti: non attribuire cause senza log.
+- Restano non operativi/non certificati i pagamenti, wallet monetario, payout, cashback, social/club/realtime e i quattro mini-game per la release. Baseline Supabase read-only e migration drift restano validi; nessuna modifica live.
+- Report completo: `docs/CASHUP_ECOSYSTEM_AUDIT_2026-12-27.md`. Audit parziale verificato, non certificazione totale.
+
+
+## Addendum 27/12/2026 — QA wording mini-games
+- Corretto `games/mini-games/README.md`: le note di verifica non dichiarano più che i test non siano stati eseguiti; lo stato è demandato al workflow CI sul commit preciso. Nessuna promozione dei prototipi a release-ready.
+
+
+## Addendum 27/12/2026 — CI trigger reconciliation and verification
+- Verificato head PR #46: `3ea285a4f7281f54cf865aa6556d1d4ab098f401`, branch feature/cashup-motorsport-world-foundation-2026-12-27, base integration/cashup-main-sync-2026-12-24; PR open/draft/non-merged, mergeable=true al controllo.
+- Rilevata una lacuna concreta nei trigger: i workflow cross-platform e product-workspaces limitavano i pull_request alla base `main`, mentre PR #46 è diretta alla branch `integration/**`; product-workspaces limitava inoltre i push alle sole branch `integration/**`, escludendo `feature/**`.
+- Correzione branch-only: entrambi i workflow ora includono `integration/**` nei target pull_request; product-workspaces include anche `feature/**` nei push. Nessuna modifica alle suite o ai gate di test.
+- Le run push appena generate sul nuovo head per cross-platform (52139648002) e product-workspaces (52139646589) risultano FAILURE; l'API GitHub restituisce zero job per entrambe, quindi la causa tecnica del fallimento non è ancora visibile e non viene ipotizzata. I workflow non sono dichiarati verdi.
+- Nuova run PR Motorsport 52139649388 in corso; al checkpoint, job PostgreSQL isolato IN_PROGRESS e job Motorsport queued. Attendere entrambi prima di attribuire PASS al nuovo head.
+- Nessun merge, deploy production, modifica Supabase live, spesa o attivazione provider.
+
+
+## Addendum 27/12/2026 — CASHUP Motorsport catalogue expansion
+- Implementato nel garage Motorsport il catalogo UI con 61 veicoli fittizi originali, rispetto ai 24 precedenti; aggiornati contatore, README e test strutturale.
+- Nuove discipline nel catalogo/filtro: drift, rallycross, rally raid, formula, endurance, oval, hill climb, kart, motorcycle, motocross, enduro, truck racing, tractor pull, construction, offshore, sailing e snowmobile.
+- Verifica statica del branch: 61 record rilevati dal parser di controllo e 61 attesi; categorie nuove presenti nei filtri; parsing JavaScript OK per inline garage script, driving engine, circuit controller e due script di test.
+- La verifica statica non sostituisce l'esecuzione CI o QA su dispositivi. Le categorie sono catalogo, non runtime dedicati: non instradare barche/vela, moto o mezzi pesanti nella fisica auto senza modelli di guida dedicati.
+- Workflow Motorsport run 52143046951: job motoring test e PostgreSQL isolato IN_PROGRESS al checkpoint. Cross-platform run 52143045136 e product-workspaces 52143043965 risultano FAILURE con zero job esposti; cause non determinate. Nessun PASS CI dichiarato per l'espansione.
+- Nessun multiplayer reale, matchmaking, social, club, chat, server results o online rewards attivati. Nessuna modifica Supabase live, merge o deploy produzione.
+
+
+## Addendum 27/12/2026 — Motorsport expansion CI result
+- Sul commit di codice `34a64ac159327996609dd7aad06f63f71f327362`, il workflow `CASHUP Motorsport World checks` run `52143046951` è COMPLETED/SUCCESS.
+- Job `Motorsport syntax, driving-engine and contract tests`: SUCCESS; step `Validate Motorsport World and Supabase contracts`: SUCCESS.
+- Job `Isolated PostgreSQL migration regression tests`: SUCCESS; Auth deletion-history, reward RPC security e atomic game-progress regressions: tutti SUCCESS in PostgreSQL isolato CI.
+- Questo PASS copre test automatici e contratti presenti nel workflow, non QA su dispositivi, release readiness, multiplayer live, migrazioni live o completezza di tutte le discipline. Il branch è poi avanzato con soli aggiornamenti documentali.
+- Cross-platform run `52143045136` e product-workspaces run `52143043965` rimangono FAILURE senza job/step esposti; la causa non è determinata e non viene mascherata.
+- Native app validation run `52143046971` risulta CANCELLED; Android APK architecture build `52143046946` era QUEUED al checkpoint. Non dichiarare validazione Android/iOS completata.
+
+
+## Addendum 27/12/2026 — latest validation snapshot
+- Head PR #46 al controllo: `6127a19997641aa93bdfe7e2de4daa0f21748218`, base `integration/cashup-main-sync-2026-12-24`, open/draft/non-merged, mergeable=true; 30 file cambiati nel PR.
+- Sul head, Motorsport syntax/engine/contracts job SUCCESS (run `52143169853`); PostgreSQL isolato era ancora IN_PROGRESS durante l'ultimo polling.
+- Native app validation: `expo-check` SUCCESS (run `52143169783`); `android-release` QUEUED. Nessun APK installato o pubblicato in questo checkpoint.
+- Cross-platform run `52143168335` e product-workspaces run `52143167125`: FAILURE e zero job restituiti dall'API; non è possibile attribuire una causa né dichiarare i relativi test eseguiti. Restano da investigare i workflow.
+- PR #32 risulta open/draft/non-merged e mergeable=true nel controllo corrente; nessuna delle due PR è stata unita.
+
+
+## Addendum 27/12/2026 — product-workspaces coverage and latest preview checks
+- Aggiornati i trigger di `.github/workflows/product-workspaces.yml` per includere `games/motorsport/**`, README e i tre test dedicati Motorsport (garage/engine e social contract), sia su push feature/integration sia su pull request verso main/integration.
+- Aggiunti al job product-workspaces due step espliciti: `npm run test:motorsport-world` e `npm run test:motorsport-social-contract`. La suite esegue quindi controlli dedicati quando il workflow viene effettivamente avviato.
+- Sul commit `23833c06fec61aa48f57c648e069c0c6060e5e48`: Cloudflare Pages preview SUCCESS (`dc1ec377.cashup-859.pages.dev`); Expo check SUCCESS; Motorsport syntax/engine/contracts SUCCESS; PostgreSQL isolato regressions SUCCESS.
+- Android release run `52143474225`: in corso al checkpoint; installazione dipendenze completata, generazione progetto/build APK/emulatore non ancora conclusi. Non dichiarare APK verificato.
+- Cross-platform e product-workspaces hanno ancora run-level FAILURE con zero job registrati (`52143472551`, `52143471154`); i dettagli non sono disponibili tramite API. La causa non è determinata. Il nuovo test step Motorsport nel product-workspaces non è ancora stato eseguito da un job visibile.
+- PR #46 rimane open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione; la preview Cloudflare è un ambiente di branch.
+
+
+## Addendum 27/12/2026 — native Android release verified on emulator
+- Commit testato: `d3360d7254240c9b054122a757d8e8587bee3b47`, branch `feature/cashup-motorsport-world-foundation-2026-12-27`.
+- Native app validation run `52143765387`: COMPLETED/SUCCESS. Job `expo-check` SUCCESS; job `android-release` SUCCESS.
+- Android release: build APK SUCCESS; embedded JS bundle verification SUCCESS; artifact upload SUCCESS; KVM SUCCESS; emulator boot SUCCESS; `adb install -r` ha restituito `Success`; avvio package `com.cashup.mobile` tramite `monkey` ha iniettato l'evento di lancio; dopo 30 secondi il controllo logcat non ha trovato `Unable to load script`, `Unable to load JS bundle`, `FATAL EXCEPTION` o errori ReactNativeJS. È una prova positiva su emulatore CI, non sostituisce test sul dispositivo fisico Xiaomi.
+- APK nativo scaricato dall'artefatto run `52143765387`, archivio ZIP e APK verificati; include AndroidManifest.xml, DEX, `assets/index.android.bundle` e librerie `arm64-v8a`. SHA-256 APK: `c9fd5cc167b130cc674f08198aeb1b144aa9fbb43da7bfb93eeeac8d079de499`. Artifact GitHub: `17989717292`, nome `cashup-android-release`, scadenza 2027-03-27. Non è stata attestata in questo checkpoint una verifica indipendente della firma APK.
+- Run ABI `52143765294`: build e upload SUCCESS per `armeabi-v7a`, `x86_64` e `arm64-v8a`; gli APK sono stati ispezionati e i rispettivi checksum embedded combaciano. Questi build ABI separati non sostituiscono il test di installazione/avvio appena eseguito sull'APK release arm64.
+- Cloudflare Pages branch preview sul medesimo head: SUCCESS, `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; non è deploy di produzione.
+- I workflow `cross-platform-check.yml` run `52143763805` e `product-workspaces.yml` run `52143762570` risultano ancora run-level FAILURE con zero job registrati. I file YAML sono stati recuperati e i trigger/job appaiono presenti, ma non è stata individuata una causa certa; non dichiarare eseguiti i test di quei workflow e non applicare correzioni speculative.
+- PR #46 resta open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione.

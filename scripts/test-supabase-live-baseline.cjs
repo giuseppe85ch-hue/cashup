@@ -1,0 +1,25 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const file = path.join("docs", "CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27.json");
+const baseline = JSON.parse(fs.readFileSync(file, "utf8"));
+assert.equal(baseline.audit_id, "CASHUP-SUPABASE-LIVE-BASELINE-2026-12-27");
+assert.equal(baseline.mode, "read_only");
+assert.equal(baseline.migration_lineage.live_count, 16);
+assert.equal(baseline.migration_lineage.repository_count, 17);
+assert.equal(baseline.migration_lineage.exact_version_name_matches, 0);
+assert.equal(baseline.migration_lineage.deployment_decision, "blocked_do_not_apply_repository_migrations_as_a_batch");
+assert.equal(baseline.live_schema.public_rls_enabled_table_count, 19);
+assert.equal(baseline.live_schema.public_tables_without_rls, 0);
+assert.equal(baseline.live_schema.public_policy_count, 33);
+assert.equal(baseline.live_schema.realtime_policy_count, 0);
+assert.equal(baseline.live_schema.social_tables.cashup_social_profiles, false);
+assert.equal(baseline.live_schema.social_tables.motor_clubs, false);
+assert.equal(baseline.exposed_security_definer_functions.length, 3);
+assert.ok(baseline.exposed_security_definer_functions.every((fn) => fn.authenticated_execute && !fn.anon_execute && !fn.public_execute && fn.auth_uid_required));
+assert.equal(baseline.security_advisors.find((a) => a.name === "authenticated_security_definer_function_executable").count, 3);
+assert.equal(baseline.security_advisors.find((a) => a.name === "auth_leaked_password_protection").level, "WARN");
+assert.equal(baseline.performance_advisors.find((a) => a.name === "unused_index").count, 13);
+assert.equal(baseline.decisions.some((decision) => /No SQL DDL/.test(decision)), true);
+console.log("CASHUP Supabase live baseline checks passed.");

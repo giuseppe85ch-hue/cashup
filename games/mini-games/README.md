@@ -21,7 +21,7 @@ Four standalone mini-games currently have gameplay implementations: Memory Grid,
 - Play loop: 10 rounds, randomized target delay and position, tap/click or keyboard, reaction-time scoring, early-tap penalty, local best score.
 - Accessibility: semantic controls, live status announcement, keyboard support, responsive viewport.
 - Persistence: best score stored locally in the browser; no account or network dependency.
-- Verification: static source checks are wired into `npm run test:game-catalog` via `test:reflex-arena`. The checks have been added but have not yet been executed in a Node runtime or GitHub Actions.
+- Verification: static source checks are wired into `npm run test:game-catalog` via `test:reflex-arena`. The checks are registered in the repository test suite and CI workflow. Consult the run associated with the exact commit before treating them as passed.
 
 This is one implemented playable mini-game. Procedural catalog entries and design variants elsewhere in this repository are not counted as completed games.
 
@@ -32,11 +32,11 @@ This is one implemented playable mini-game. Procedural catalog entries and desig
 - Play loop: 60-second rounds, randomized addition/subtraction/multiplication, rising difficulty, three-error limit, score and local best.
 - Accessibility: labeled numeric input, live question and status announcements, mobile numeric keyboard.
 - Persistence: best score stored locally; no account or network dependency.
-- Verification: static source checks are wired into `npm run test:game-catalog`; execution in Node or GitHub Actions is still pending.
+- Verification: static source checks are wired into `npm run test:game-catalog`; execution status must be read from the CI run for the exact commit; this document does not assert a pass.
 
 ## Verification boundary
 
-The two mini-games above have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
+The four mini-games listed above have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
 
 ## Brick Orbit
 
@@ -45,7 +45,7 @@ The two mini-games above have implemented standalone gameplay. Do not mark them 
 - Play loop: paddle and ball physics, destructible bricks, multiple levels, increasing speed, three lives, pause/resume and restart.
 - Controls: pointer/touch and keyboard arrows.
 - Persistence: best score stored locally; no account or network dependency.
-- Verification: static checks are wired into `npm run test:game-catalog`; execution in Node or GitHub Actions remains to be confirmed.
+- Verification: static checks are wired into `npm run test:game-catalog`; execution status must be read from the CI run for the exact commit; this document does not assert a pass.
 
 
 

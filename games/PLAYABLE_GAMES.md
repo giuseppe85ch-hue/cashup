@@ -45,3 +45,12 @@ The mini-game section is separate from the main-game catalogue and never contrib
 - User-approved separate mini-game target: 20,000 distinct mini-games, excluded from the main-game total. Every mini-game included in launch scope must be complete, playable, tested and approved. No 6,500,000 target is approved; that number came from an assistant-generated summary and is retired.
 
 The four implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
+
+
+## Additional product prototype — CASHUP Motorsport World
+
+| ID | Product | Current implementation | Not release-approved / remaining work |
+|---|---|---|---|
+| motorsport-world | CASHUP Motorsport World | Standalone responsive garage with 24 fictional vehicle entries, search/filter, vehicle selection, local tuning upgrades and virtual credits; includes a local drag timing exercise and a separate 3-lap Circuit Sprint with touch/keyboard driving, bot rival and local best-lap record. Mounted at `/games/motorsport/`. | Production driving physics, complete vehicle assets/audio, further distinct race disciplines, server persistence, real multiplayer/matchmaking/lobbies, friends/clubs/chat, moderation, authoritative results, tournaments, cross-device sync, accessibility/localization/performance and real-device QA. |
+
+This is an additional product prototype and is not included in the 16-prototype arcade count above. Its Online & Club tab is a roadmap description only; it is not connected to online services. Local race results and virtual credits are not cash, cashback, redeemable rewards or verified competitive results. See `games/motorsport/README.md` and `docs/CASHUP-MOTORSPORT-WORLD-PRODUCT-SPEC-2026-12-27.md`.
