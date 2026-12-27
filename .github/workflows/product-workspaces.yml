@@ -83,6 +83,8 @@ jobs:
           node-version: 22
       - name: Check shared business-name helper
         run: npm run test:shared-business-name
+      - name: Check shared JSON download helper
+        run: npm run test:shared-json-download
       - name: Check LocalPost AI workspace
         run: npm run test:localpost
       - name: Check ReputaAI Hospitality workspace
