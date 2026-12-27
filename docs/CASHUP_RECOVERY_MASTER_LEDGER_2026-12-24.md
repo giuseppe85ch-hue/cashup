@@ -594,3 +594,10 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Implementato sul branch:** `shared/business-profile.js` con settore libero, sottosettore, fasce solo/micro/piccola/media/grande/enterprise/gruppo, modelli B2B/B2C/ibrido/pubblico/non profit, sedi, reparti, segmenti, canali, prodotti e campi personalizzati.
 - Caricato in ReputaAI, LocalPost e AutoCare; aggiunti test unitari, comando npm, step CI e asserzioni d'integrazione.
 - **Stato reale:** fondamenta di configurazione condivise; onboarding e adattamento operativo completo di ciascuna app ancora da realizzare. Test runtime non confermati. Nessuna pubblicazione o attivazione live.
+
+## Addendum 27/12/2026 — configurazione aziendale universale nelle workspace
+- Aggiunti `shared/business-onboarding.js` e `scripts/test-shared-business-onboarding.cjs`.
+- ReputaAI, LocalPost AI e AutoCare AI caricano il modulo e presentano un form per nome, settore libero, dimensione, modello operativo, paese, valuta, sedi, reparti e descrizione.
+- Le tre app usano chiavi localStorage separate (`cashup.reputa.business-profile.v1`, `cashup.localpost.business-profile.v1`, `cashup.autocare.business-profile.v1`); nessuna condivisione automatica di dati tra prodotti.
+- Registrato il comando `test:shared-business-onboarding` e aggiunto il relativo step a `.github/workflows/product-workspaces.yml`.
+- Stato: codice integrato nel branch; verifica statica di presenza script/container/mount eseguita tramite lettura GitHub; test Node e CI non eseguiti/confermati in questo passaggio. Le workspace restano prototipi locali, non SaaS multi-tenant pronto alla vendita.
