@@ -826,3 +826,12 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 - Native app validation: `expo-check` SUCCESS (run `52143169783`); `android-release` QUEUED. Nessun APK installato o pubblicato in questo checkpoint.
 - Cross-platform run `52143168335` e product-workspaces run `52143167125`: FAILURE e zero job restituiti dall'API; non è possibile attribuire una causa né dichiarare i relativi test eseguiti. Restano da investigare i workflow.
 - PR #32 risulta open/draft/non-merged e mergeable=true nel controllo corrente; nessuna delle due PR è stata unita.
+
+
+## Addendum 27/12/2026 — product-workspaces coverage and latest preview checks
+- Aggiornati i trigger di `.github/workflows/product-workspaces.yml` per includere `games/motorsport/**`, README e i tre test dedicati Motorsport (garage/engine e social contract), sia su push feature/integration sia su pull request verso main/integration.
+- Aggiunti al job product-workspaces due step espliciti: `npm run test:motorsport-world` e `npm run test:motorsport-social-contract`. La suite esegue quindi controlli dedicati quando il workflow viene effettivamente avviato.
+- Sul commit `23833c06fec61aa48f57c648e069c0c6060e5e48`: Cloudflare Pages preview SUCCESS (`dc1ec377.cashup-859.pages.dev`); Expo check SUCCESS; Motorsport syntax/engine/contracts SUCCESS; PostgreSQL isolato regressions SUCCESS.
+- Android release run `52143474225`: in corso al checkpoint; installazione dipendenze completata, generazione progetto/build APK/emulatore non ancora conclusi. Non dichiarare APK verificato.
+- Cross-platform e product-workspaces hanno ancora run-level FAILURE con zero job registrati (`52143472551`, `52143471154`); i dettagli non sono disponibili tramite API. La causa non è determinata. Il nuovo test step Motorsport nel product-workspaces non è ancora stato eseguito da un job visibile.
+- PR #46 rimane open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione; la preview Cloudflare è un ambiente di branch.
