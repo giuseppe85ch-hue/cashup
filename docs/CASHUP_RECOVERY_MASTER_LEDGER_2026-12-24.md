@@ -547,3 +547,8 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Richiesta utente: procedere al completamento dell'ecosistema, contenendo i costi senza ridurne il perimetro.
 - Creato `docs/CASHUP_COST_MODEL_B2B_2026-12-27.md`: ipotesi economiche, costi da misurare e sequenza operativa. Non è un preventivo né un prodotto completato.
 - Nessuna spesa, modifica produzione, contatto commerciale o pubblicazione. Restano da verificare costi reali, implementazione e test.
+
+
+## 2026-12-27 — CASHUP-20261227-002 — riuso
+- Richiesta utente: rendere riutilizzabile ciò che già esiste.
+- Creata mappa candidata `docs/CASHUP_REUSE_MAP_2026-12-27.md` dal registro moduli. Non equivale a verifica del codice o implementazione; nessuna modifica live o spesa.
