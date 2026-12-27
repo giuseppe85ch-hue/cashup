@@ -36,3 +36,15 @@ The Online & Club tab describes planned modules and is intentionally labelled as
 ## Release status
 
 Prototype only. No runtime, automated, accessibility, localization, device, performance or release QA is claimed by this file. The CASHUP initial launch gate remains governed by the latest direct-user decision record; this prototype does not replace the four existing mini-game launch candidates.
+
+
+## Circuit Sprint — second playable local mode
+
+- Separate page: `/games/motorsport/circuit.html`, linked from the Motorsport World navigation.
+- Reusable 2D driving simulation engine: `driving-engine.js`.
+- Top-down closed circuit, three-lap race, one locally simulated rival, acceleration/braking/steering, off-track slowdown, pause/reset and best-lap storage.
+- Keyboard: WASD or arrow keys. Touch: on-screen press-and-hold controls.
+- The rival is a local bot, not an online player. Results and records are local and unverified; they do not feed a server leaderboard or reward wallet.
+- Automated engine checks: `npm run test:motorsport-world` (includes the structure test and physics-engine checks).
+
+This mode is still a prototype. It does not yet provide production vehicle physics, collision modelling, track editor, weather, pit strategy, telemetry, online multiplayer or device QA.
