@@ -49,3 +49,7 @@ Prototype only. No runtime, automated, accessibility, localization, device, perf
 - Automated engine checks: `npm run test:motorsport-world` (includes the structure test and physics-engine checks).
 
 This mode is still a prototype. It does not yet provide production vehicle physics, collision modelling, track editor, weather, pit strategy, telemetry, online multiplayer or device QA.
+
+
+## Social / clubs backend — design gate
+La specifica `../../docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md` e il contratto `../../supabase/contracts/motorsport-social-v1.json` definiscono il futuro schema per profili, blocchi, amicizie, club, membri e inviti. Sono **design-only**: nessun account sociale, invito, chat o club online è attualmente collegato. La suite automatica `npm run test:motorsport-social-contract` verifica il contratto, non l'RLS live.
