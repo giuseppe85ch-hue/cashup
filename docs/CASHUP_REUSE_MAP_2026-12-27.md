@@ -34,3 +34,8 @@ Le funzioni condivise restano limitate a utilità senza stato: normalizzazione d
 
 | `shared/html-escape.js` | ReputaAI, LocalPost, AutoCare | Integrato; test dedicato e asserzioni workspace aggiunti; esito runtime non confermato |
 | `shared/business-profile.js` | ReputaAI, LocalPost, AutoCare | Base di configurazione universale caricata; test predisposti; onboarding e adattamento dei flussi ancora da implementare |
+
+## Estensione settoriale LocalPost — 27/12/2026
+- `localpost/core.js`: generazione contenuti accetta un settore libero; i settori predefiniti mantengono i modelli specifici, gli altri producono un testo generico non settorialmente vincolato e hashtag derivati dal settore.
+- `localpost/index.html`: sostituito il menu chiuso con campo libero e suggerimenti non vincolanti.
+- `scripts/test-localpost-workspace.cjs`: aggiunti controlli sul settore personalizzato e sul campo aperto.
