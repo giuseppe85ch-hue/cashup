@@ -778,3 +778,12 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 - Test passati: Auth deletion-history (record storici preservati, attribution FK SET NULL), reward RPC security (SECURITY DEFINER intenzionale, search_path fisso, auth.uid e grants authenticated-only), game progress RPC (SECURITY INVOKER, owner isolation, merge atomico, allowlist e input invalidi).
 - Suite Node Motorsport/social/Supabase contracts PASS in entrambi i run.
 - PostgreSQL gira soltanto nel runner GitHub Actions; nessuna DDL/migrazione o modifica di dati, grants, Auth o Realtime sul progetto Supabase live. Nessun branch o costo persistente.
+
+
+## Addendum 27/12/2026 — audit integrato ecosistema
+- Verificato branch `feature/cashup-motorsport-world-foundation-2026-12-27`, commit iniziale `4cf6609d7e8bf809d1cefe67c4059e5e3957e580`, PR #46 draft/open/non-merged e PR #32 draft/open/non-merged (mergeable=false).
+- Registri: 84 moduli (1 active, 10 beta, 73 planned), 33 divisioni, 84 mapping univoci e senza riferimenti orfani; sei divisioni senza modulo assegnato: 05, 06, 23, 25, 27, 32. Mappa monetization: 26 voci.
+- Giochi: 20.000 concept main; target >25M distinti/completi; 4 mini-game prototipi, 0 release-verified. La sezione mini-games README è stata corretta da "due" a "quattro" titoli.
+- CI: Motorsport PASS su push/PR; cross-platform FAILURE (run 52138415801); product-workspaces FAILURE (run 52138414440); native app expo-check PASS e android-release IN_PROGRESS (run 52138417354). Il connettore non ha esposto job/step detail per i due fallimenti: non attribuire cause senza log.
+- Restano non operativi/non certificati i pagamenti, wallet monetario, payout, cashback, social/club/realtime e i quattro mini-game per la release. Baseline Supabase read-only e migration drift restano validi; nessuna modifica live.
+- Report completo: `docs/CASHUP_ECOSYSTEM_AUDIT_2026-12-27.md`. Audit parziale verificato, non certificazione totale.
