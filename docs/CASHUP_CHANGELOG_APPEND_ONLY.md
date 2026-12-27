@@ -733,3 +733,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Copertura:** Hospitality; Auto & Mobility; Craft & Construction; Beauty & Wellness; Property & Rentals. Settore aperto; professionisti, micro/piccole/medie/grandi imprese, enterprise e gruppi.
 - **Controlli:** prezzi unset, diritti non verificati dal catalogo, productization_required, billing non attivo; il codice Gemini non viene importato senza hardening.
 - **Stato:** aggiunto al branch di integrazione; CI da verificare; no deploy, migration, cloud sync, spending, contract, outreach or merge.
+
+
+## 2026-12-27 — CASHUP-20261227-008 — Vertical Business Suite hub
+- Aggiunta pagina `ecosystem/vertical-business-suite.html` per la navigazione dei cinque verticali; collegamenti solo ai prototipi verificati come esistenti, mentre Craft & Construction, Beauty & Wellness e Property & Rentals restano esplicitamente in productizzazione.
+- Aggiunto test `scripts/test-vertical-business-suite-hub.cjs`; estesi script npm e workflow CI dedicata.
+- Nessuna attivazione cloud, billing, pagamenti, pubblicazione o modifica production.
