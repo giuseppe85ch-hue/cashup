@@ -104,3 +104,15 @@ Until that service exists, online features must remain disabled or clearly marke
 6. Add load, abuse, reconnect, privacy and cross-account isolation tests.
 
 **Current conclusion:** the existing Supabase project is a useful identity/database foundation, but it does not currently contain the social or multiplayer data model required by Motorsport World. The next safe step is a reviewed schema design and test harness, not a production migration or a fake online UI.
+
+
+## Addendum — repository/live migration reconciliation (27 December 2026)
+
+A second read-only comparison resolved the earlier RPC discrepancy:
+- The live Supabase project reports 16 applied migrations, all versioned 20261119... or 20261214142151.
+- The current repository branch contains 17 migration files, all versioned 20261215... through 20261222130000.
+- The two inventories have **zero exact version/name matches**. Do not deploy the repository migration directory wholesale and do not treat repository schema as live schema.
+- The missing `cashup_save_game_progress` RPC is present in repository migration `20261222130000_cashup_atomic_game_progress.sql`, but that migration is not listed as applied in the live project. The discrepancy is therefore confirmed as a repository/live migration-lineage gap, not proof that the function was never authored.
+- Repository migration `20261215030000_cashup_global_ecosystem_foundation.sql` already defines `cashup_social_profiles`, `cashup_social_follows`, `cashup_social_posts` and `cashup_social_reports`. These are also not live. It contains broad policies, including an own-follows `FOR ALL` policy; those policies require hardening and lifecycle validation before any deployment.
+- The Motorsport social contract was revised to reuse those shared CASHUP social entities and add only three Motorsport-specific entities: clubs, club members and club invites. Duplicate motor profile, friend-request and block tables were removed from the proposal.
+- No migration, SQL, RLS policy, RPC or live data was changed. No branch or recurring cost was started.
