@@ -134,3 +134,14 @@ Nessun merge, deploy production, modifica Supabase live, attivazione provider/pa
 - Android release run `52143474225`: in corso al checkpoint; installazione dipendenze completata, generazione progetto/build APK/emulatore non ancora conclusi. Non dichiarare APK verificato.
 - Cross-platform e product-workspaces hanno ancora run-level FAILURE con zero job registrati (`52143472551`, `52143471154`); i dettagli non sono disponibili tramite API. La causa non è determinata. Il nuovo test step Motorsport nel product-workspaces non è ancora stato eseguito da un job visibile.
 - PR #46 rimane open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione; la preview Cloudflare è un ambiente di branch.
+
+
+## Addendum 27/12/2026 — native Android release verified on emulator
+- Commit testato: `d3360d7254240c9b054122a757d8e8587bee3b47`, branch `feature/cashup-motorsport-world-foundation-2026-12-27`.
+- Native app validation run `52143765387`: COMPLETED/SUCCESS. Job `expo-check` SUCCESS; job `android-release` SUCCESS.
+- Android release: build APK SUCCESS; embedded JS bundle verification SUCCESS; artifact upload SUCCESS; KVM SUCCESS; emulator boot SUCCESS; `adb install -r` ha restituito `Success`; avvio package `com.cashup.mobile` tramite `monkey` ha iniettato l'evento di lancio; dopo 30 secondi il controllo logcat non ha trovato `Unable to load script`, `Unable to load JS bundle`, `FATAL EXCEPTION` o errori ReactNativeJS. È una prova positiva su emulatore CI, non sostituisce test sul dispositivo fisico Xiaomi.
+- APK nativo scaricato dall'artefatto run `52143765387`, archivio ZIP e APK verificati; include AndroidManifest.xml, DEX, `assets/index.android.bundle` e librerie `arm64-v8a`. SHA-256 APK: `c9fd5cc167b130cc674f08198aeb1b144aa9fbb43da7bfb93eeeac8d079de499`. Artifact GitHub: `17989717292`, nome `cashup-android-release`, scadenza 2027-03-27. Non è stata attestata in questo checkpoint una verifica indipendente della firma APK.
+- Run ABI `52143765294`: build e upload SUCCESS per `armeabi-v7a`, `x86_64` e `arm64-v8a`; gli APK sono stati ispezionati e i rispettivi checksum embedded combaciano. Questi build ABI separati non sostituiscono il test di installazione/avvio appena eseguito sull'APK release arm64.
+- Cloudflare Pages branch preview sul medesimo head: SUCCESS, `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; non è deploy di produzione.
+- I workflow `cross-platform-check.yml` run `52143763805` e `product-workspaces.yml` run `52143762570` risultano ancora run-level FAILURE con zero job registrati. I file YAML sono stati recuperati e i trigger/job appaiono presenti, ma non è stata individuata una causa certa; non dichiarare eseguiti i test di quei workflow e non applicare correzioni speculative.
+- PR #46 resta open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione.
