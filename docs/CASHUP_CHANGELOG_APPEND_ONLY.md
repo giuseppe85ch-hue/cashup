@@ -691,3 +691,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Limiti conservati:** niente import recensioni da portali, AI reale, pubblicazione automatica, cloud sync o billing.
 - **Test:** aggiunta suite `test:reputai-business`; esito runtime/CI da verificare.
 - **Stato:** implementato nel branch, non pubblicato.
+
+
+## 2026-12-27 — CASHUP-20261227-001 — Revenue, rights & licensing
+- **Origine:** richiesta esplicita utente: CASHUP vende pubblicità e riceve il pagamento; mantiene diritti e licenze sui propri programmi; deve ricevere canoni e compensi secondo durata, modalità e quantità d'uso, oltre a percentuali, commissioni, affitti e ricavi concordati.
+- **Tipo:** indirizzo commerciale e requisito trasversale di proprietà intellettuale/licensing/revenue.
+- **Esito persistito:** `ecosystem/revenue-rights-licensing-policy.json`; test `scripts/test-revenue-rights-licensing.cjs`; script npm `test:revenue-rights-licensing`.
+- **Riutilizzo verificato:** tariffario pubblicitario (8 pacchetti), pricing/unit economics, monetization control center, partner revenue desk, revenue settlement reconciliation, operations asset/IP/license register e financial core contract già presenti nel branch.
+- **Stato:** design_contract_added; test_authored_not_executed; no live billing/ad serving/license enforcement; no external spend, contact, signature, deployment or main merge.
+- **Regola economica:** nessuna proprietà intellettuale si considera ceduta con la licenza d'uso; le eccezioni ai diritti standard richiedono approvazione separata e verifica contrattuale. Nessun ricavo stimato è dichiarato incassato.
