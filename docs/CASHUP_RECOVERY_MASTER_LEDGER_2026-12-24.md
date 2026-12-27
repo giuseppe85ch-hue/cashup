@@ -557,3 +557,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 ## CASHUP-20261227-003 — primo riuso implementato
 - Creato shared/business-name.js e collegato ai core e alle pagine ReputaAI e LocalPost. Dettagli in docs/CASHUP_REUSE_IMPLEMENTATION_2026-12-27.md.
 - Test e verifica CI ancora da confermare; nessuna modifica live, spesa o merge. Ecosistema non completato.
+
+
+## CASHUP-20261227-004 — trigger CI per componenti condivisi
+- Aggiunto shared/** ai path filter push e pull_request del workflow product-workspaces.yml.
+- Audit dei run precedenti: due workflow FAILURE, ma i job/log non sono stati restituiti dal connettore; causa non determinata. Test dei workspace non eseguiti localmente.
+- Dettagli: docs/CASHUP_REUSE_CI_FOLLOWUP_2026-12-27.md. Nessun deploy o merge.
