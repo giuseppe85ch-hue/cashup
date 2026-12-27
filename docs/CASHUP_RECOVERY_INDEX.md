@@ -339,3 +339,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `ecosystem/revenue-rights-licensing-policy.json`: contratto di progettazione trasversale per proprietà IP, licenze d'uso, pubblicità venduta da CASHUP, canoni, commissioni/royalties, utilizzo misurato, fatturazione e gate di attivazione.
 - `scripts/test-revenue-rights-licensing.cjs`: test di coerenza con il registro IP/licenze, il tariffario pubblicitario e i modelli economici esistenti.
 - Il nuovo contratto non attiva licenze, campagne, fatturazione o incassi e non sostituisce i workspace esistenti.
+
+
+## 27/12/2026 — catalogo commerciale unico per tutti gli 84 moduli
+- `ecosystem/unified-product-commercial-catalog.json`: catalogo commerciale centralizzato che copre tutti gli 84 moduli registrati, collegandoli alla tracciabilità economica esistente e alle famiglie di ricavo candidate. Prezzi e offerte concrete restano non impostati.
+- `scripts/test-unified-product-commercial-catalog.cjs`: test di copertura completa e coerenza con i registri canonici.
+- Esecuzione: `npm run test:unified-product-commercial-catalog`.
+- Il catalogo è solo progettuale: non attiva licenze, pubblicità, fatturazione, pagamenti o campagne.
