@@ -754,3 +754,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Funzioni presenti:** archivio browser locale versionato e separato per organizzazione, contatti/ospiti, risorse, prenotazioni con controllo intervallo date, attività operative, rimozione record, export JSON.
 - **Limiti espliciti:** no cloud, no account/ruoli, no accesso multiutente, no channel manager/POS, no messaggistica o pagamenti. Non dichiarato SaaS o compliance-ready.
 - **Stato verifica al commit documentale:** test locale non eseguito in questo ambiente; in attesa di GitHub Actions. Nessun deploy, merge, spesa o attivazione live.
+
+## 2026-12-27 — CASHUP-20261227-BIZ-002
+- **Origine:** log GitHub Actions della prima validazione del nuovo workspace Hospitality.
+- **Esito:** run `52116229936` fallito per regex date con escape duplicato in `hospitality/core.js`; il job ha comunque confermato checkout e setup Node.
+- **Correzione:** regex corrette in `shared/business-record-store.js` e `hospitality/core.js`; commit `6638271c0979044a7b811b2877c316a5da428e6e` e `04ff58adebd269f5207b5db431d3969c4d0e86fa`.
+- **Stato:** fix salvato nel branch; nessun rerun CI disponibile al controllo. La validazione resta pending, non pass.
