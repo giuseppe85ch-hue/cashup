@@ -709,3 +709,8 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Architettura:** Supabase per identità, dati, membership, lobby, presenza e messaggi a bassa frequenza; server autorevole separato per simulazione/risultati live. Nessun punteggio o premio competitivo deve dipendere dal client.
 - **Artefatto:** docs/CASHUP-MOTORSPORT-ONLINE-BACKEND-READINESS-2026-12-27.md con schema proposto per profili motore, blocchi/amicizie, club, lobby, sessioni, risultati, competizioni e moderazione.
 - **Gate economico/sicurezza:** nessun branch Supabase, migration, policy, Edge Function, server esterno o servizio a pagamento creato/attivato. Nessuna modifica live, spesa o deploy production.
+
+
+### Controllo costi — branch Supabase Motorsport, 27/12/2026
+- Preventivo read-only per un branch di sviluppo Supabase: USD 0,01344/ora, equivalente a circa USD 0,32256/giorno o USD 9,6768 per 30 giorni se lasciato attivo ininterrottamente.
+- Decisione operativa: branch NON creato; nessun costo ricorrente avviato. La creazione richiede approvazione esplicita del costo. Il lavoro continua su codice e test locali/CI senza aprire un branch Supabase.
