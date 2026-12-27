@@ -769,3 +769,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Verifiche previste:** npm run test:motorsport-world (syntax + test struttura/UI + test logica motore). Workflow dedicata avviata; esito da acquisire, non presunto.
 - **Limiti:** prototipo 2D; nessun multiplayer, matchmaking, lobby, cloud save, classifica server o premi verificati. Non release-ready.
 - **Stato:** codice e test registrati nel branch feature; PR #46 draft/non merged. Nessuna spesa, contratto, servizio a pagamento, deploy production o merge main.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-003 — Motorsport CI green
+- **Evidenza:** workflow CASHUP Motorsport World checks, run 52134556711 SUCCESS, 52134614449 SUCCESS, 52134623227 SUCCESS.
+- **Copertura:** syntax checks dei file engine/UI, test statico della pagina/garage e test Node del driving engine per accelerazione, frenata, progresso bot, off-track e conclusione a tre giri.
+- **Limite della prova:** test automatizzati superati; non equivale a browser/device QA, fisica di produzione, multiplayer o release approval.
+- **Stato repository:** PR #46 open/draft/non merged; nessuna modifica su main, deploy production o spesa.
