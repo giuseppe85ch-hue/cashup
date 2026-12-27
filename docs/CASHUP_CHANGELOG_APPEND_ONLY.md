@@ -861,3 +861,7 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Audit Supabase:** nessuna modifica live; restano i gap già descritti nel report, inclusa history migrations non riconciliata e social hardening design-only.
 - **Artefatto:** `docs/CASHUP_ECOSYSTEM_AUDIT_2026-12-27.md`; indice e registro maestro aggiornati.
 - **Limite:** copertura integrata dei registri e delle principali aree, non revisione completa riga-per-riga di ogni sorgente né QA totale. Nessun merge, deploy, spesa o contratto.
+
+
+## 2026-12-27 — CASHUP-20261227-ECO-002 — allineamento evidenze QA
+- Aggiornato `games/mini-games/README.md` rimuovendo affermazioni obsolete/non ancorate al commit sul fatto che i test fossero ancora da eseguire. Il README ora richiede di consultare il run CI dello specifico commit e non afferma un esito positivo.
