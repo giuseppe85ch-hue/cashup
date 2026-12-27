@@ -22,3 +22,12 @@ Fonte: ecosystem/modules.json (blob def0bc4d73595d0557a155d7f186872794a1ad0c); p
 Prima inventario dei file e test di comportamento; poi estrazione di una funzione comune alla volta, con compatibilità dei percorsi esistenti, test di regressione e isolamento dei dati aziendali. Non condividere dati fra clienti. Misurare costi e tempi prima/dopo; nessuna eliminazione di moduli o modifica a produzione. Nessuna spesa autorizzata.
 ## Stato
 Mappa documentale; nessun refactoring o test eseguito. La roadmap completa rimane invariata.
+
+
+## Riuso effettivamente estratto — 27/12/2026
+| Componente | Prodotti | Stato |
+|---|---|---|
+| `shared/business-name.js` | ReputaAI, LocalPost | Integrato; test dedicato aggiunto, esito CI non confermato |
+| `shared/download-json.js` | ReputaAI, LocalPost, AutoCare | Integrato; test helper e asserzioni nelle tre suite aggiunti, esito CI non confermato |
+
+Le funzioni condivise restano limitate a utilità senza stato: normalizzazione del nome attività e download JSON. Dati locali, chiavi storage, modelli di dominio e logiche specifiche restano separati per prodotto.
