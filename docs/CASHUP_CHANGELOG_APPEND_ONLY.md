@@ -739,3 +739,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunta pagina `ecosystem/vertical-business-suite.html` per la navigazione dei cinque verticali; collegamenti solo ai prototipi verificati come esistenti, mentre Craft & Construction, Beauty & Wellness e Property & Rentals restano esplicitamente in productizzazione.
 - Aggiunto test `scripts/test-vertical-business-suite-hub.cjs`; estesi script npm e workflow CI dedicata.
 - Nessuna attivazione cloud, billing, pagamenti, pubblicazione o modifica production.
+
+
+## 2026-12-27 — CASHUP-20261227-009 — Vertical suite CI correction and green run
+- Due run iniziali hanno rilevato mismatch nelle asserzioni test dell'HTML; corretti escaping HTML e frase di readiness senza modificare la logica applicativa.
+- Run CI finale `52115568950`: job `vertical-suite` SUCCESS; test catalogo e hub superati.
+- Le workflow generiche product-workspaces e cross-platform-check sono ancora in failure nello snapshot osservato; causa non attribuita. Nessun deploy o merge.
