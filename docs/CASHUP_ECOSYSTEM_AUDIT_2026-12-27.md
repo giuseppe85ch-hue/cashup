@@ -1,0 +1,92 @@
+# CASHUP — audit integrato dell'ecosistema, checkpoint 27/12/2026
+
+**Branch verificato:** `feature/cashup-motorsport-world-foundation-2026-12-27`  
+**Commit verificato prima di questo checkpoint:** `4cf6609d7e8bf809d1cefe67c4059e5e3957e580`  
+**PR #46:** open, draft, non merged; base `integration/cashup-main-sync-2026-12-24`; mergeable al momento della lettura.  
+**PR #32:** open, draft, non merged; base `main`; mergeable=false al momento della lettura.  
+**Natura:** audit repository e registri, con evidenze CI/Supabase già registrate. Non è certificazione completa di produzione o di tutti i dispositivi.
+
+## 1. Esito sintetico
+
+Il repository conserva un ecosistema ampio e coerente come perimetro documentale e di sviluppo, ma non è ancora un ecosistema interamente operativo. La verifica distingue rigorosamente cataloghi, specifiche, prototipi, test automatici, servizi live e release approvate.
+
+### Registri strutturali verificati
+- 84 moduli registrati; 84 ID univoci e 84 route univoche.
+- Stato dichiarato dei moduli: 1 active, 10 beta, 73 planned. Queste etichette sono metadati del registro, non certificazione funzionale.
+- 33 divisioni economiche e 84 mapping modulo→divisione, tutti univoci; nessun mapping orfano o verso una divisione inesistente.
+- 6 divisioni senza un modulo direttamente assegnato: division-05, division-06, division-23, division-25, division-27, division-32. Devono restare visibili nel crosswalk; non assegnare moduli artificialmente.
+- La mappa divisione→monetizzazione contiene 26 voci; i collegamenti commerciali sono classificazioni candidate e non attestano ricavi o partner attivi.
+- 133 script `test:*` registrati in `package.json`; il numero di script non equivale al numero di suite eseguite con successo.
+
+## 2. Giochi
+
+- Catalogo principale: 20.000 concept indicizzati; requisito di lungo periodo superiore a 25.000.000 giochi distinti e completi; 0 giochi principali release-verified.
+- Mini-giochi: 20.000 concept catalogati separatamente; 4 prototipi autonomi implementati (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit); 0 release-verified.
+- Per il primo lancio restano candidati soltanto i quattro mini-giochi già implementati, subordinati a runtime, QA dispositivo, accessibilità e regressione. Nessun gioco principale è richiesto come gate numerico del primo lancio.
+- Varianti procedurali, concept, reskin e rotazioni non si contano come giochi completi. Il vecchio catalogo di 6.500.000 varianti mini-game resta un artefatto legacy di varianti non giocabili, non un target approvato di mini-giochi e non un conteggio di giochi completi.
+- Correzione editoriale applicata in questo checkpoint: il README mini-games ora parla dei quattro prototipi, non dei "due mini-giochi" indicati erroneamente nella sezione di verifica.
+
+## 3. Core, finanza, commercio e monetizzazione
+
+- Account/profilo è l'unico modulo classificato active nel registro; Steps e Games sono beta; Wallet, Rewards e la maggior parte degli altri moduli sono planned.
+- Wallet/ledger monetario, pagamenti, cashback, payout e settlement non sono attestati come operativi. I contratti provider-neutral e le dashboard locali non sono prova di transazioni reali.
+- La regola di prodotto resta: cashback e premi finanziati dai partner e da fondi effettivamente verificati; nessun premio finanziato da CASHUP senza copertura; nessun pay-to-win nelle competizioni cash.
+- Marketplace, seller, ordini, resi, aste, checkout, trust e content governance hanno componenti e test repository, ma i moduli/migrazioni non risultano integralmente installati sul database live.
+- ReputaAI Hospitality, LocalPost AI e AutoCare AI hanno workspace/prototipi e logiche locali; non vanno descritti come servizi AI cloud, multi-tenant, billing e integrazioni provider completi.
+- CASHUP BRAIN: 550 profili/agent blueprint pianificati; non risultano agenti attivi validati nell'audit registrato. Nessun agente va attivato senza modelli, strumenti, autorizzazioni e costi approvati.
+- Cataloghi opportunità: il totale documentale aggregato di 7.230 record-occurrence non equivale a 7.230 opportunità uniche validate, partner acquisiti o ricavi.
+
+## 4. Supabase e sicurezza — baseline read-only già registrata
+
+- Il progetto live è stato ispezionato in sola lettura. La history live riportava 16 migrazioni; il branch aveva 17 file migration e zero corrispondenze esatte versione/nome. Non applicare in blocco la directory migrations.
+- Le tre RPC reward/engagement risultavano presenti con dipendenze e logica/grants coerenti con il file repository, ma con versione migration non registrata: non riapplicare alla cieca.
+- La migration account-deletion non risultava applicata: le FK/colonne ispezionate non riflettevano ancora il comportamento SET NULL previsto.
+- `player_game_progress` esisteva, ma `cashup_save_game_progress` non risultava presente live.
+- Le tabelle social/club, registry, financial core, trust, commerce e content-governance progettate non risultavano tutte presenti live; alcune migrazioni dipendono da prerequisiti mancanti.
+- Baseline precedente: 19 tabelle public con RLS attivo, zero senza RLS; 33 policy public; nessuna policy applicativa nello schema realtime. Le superfici social/realtime non sono pronte per l'uso live.
+- Le tre funzioni SECURITY DEFINER esaminate erano eseguibili da authenticated ma non anon/PUBLIC e verificavano `auth.uid()`; restano da completare la revisione dei call-site/grants e degli advisor.
+- Leaked-password protection risultava disabilitata (WARN); 13 indici erano segnalati come non usati (INFO), non rimossi.
+- I tre test SQL Auth deletion-history, reward RPC security e game-progress RPC sono stati eseguiti con PASS in PostgreSQL 17 effimero CI. Questo non prova che le stesse migrazioni siano state applicate live né certifica RLS social.
+- Nessuna DDL, migration, policy, grant, RPC, impostazione Auth/Realtime o dato è stato modificato sul Supabase live.
+
+## 5. CI e QA — fotografia del commit 4cf6609
+
+- `CASHUP Motorsport World checks`: push SUCCESS e pull_request SUCCESS sul commit `4cf6609d7e8bf809d1cefe67c4059e5e3957e580`.
+- `cross-platform-check.yml`: run push `52138415801`, FAILURE.
+- `product-workspaces.yml`: run push `52138414440`, FAILURE.
+- `CASHUP native app validation`: run push `52138417354`; expo-check SUCCESS, android-release ancora IN_PROGRESS nella fotografia acquisita.
+- Il connettore GitHub non ha restituito job/step detail per i due run falliti; la causa specifica non è quindi verificata e non è stata inventata. Questi due workflow restano bloccanti fino a recupero log e rerun.
+- Il workflow cross-platform contiene un numero elevato di test seriali e il product-workspaces controlla helper condivisi, workspace verticali e i quattro mini-giochi. Serve individuare il primo step fallito nei log, correggere la causa e rilanciare sullo stesso head.
+- Browser runtime QA e QA su dispositivo fisico per i quattro mini-giochi e i flussi core restano da documentare. La CI non li sostituisce.
+
+## 6. Rischi e dipendenze che bloccano la certificazione
+
+1. PR #32 non mergeable e PR #46 ancora draft: serve una riconciliazione ordinata dei rami, non un merge cieco.
+2. Due workflow generali falliti e validazione Android non ancora conclusa.
+3. Migration history Supabase non riconciliata con il branch; account deletion e game progress RPC assenti live.
+4. Sicurezza social/club/realtime ancora design-only; hardening RLS e test PostgreSQL social mancanti.
+5. Accuratezza Steps e antifrode non certificati; è già stato registrato un test fisico con overcount significativo.
+6. Pagamenti, wallet monetario, cashback, payout e provider non attivati/certificati.
+7. I quattro mini-giochi non sono ancora release-verified.
+8. Privacy, minori, accessibilità, compliance internazionale, supporto, backup/restore, incident response, monitoraggio e QA store richiedono evidenze operative per i moduli effettivamente inclusi nel lancio.
+9. I prototipi verticali richiedono test browser/dispositivo, integrazione backend, multi-tenant, ruoli e billing secondo lo scope di ciascun prodotto.
+
+## 7. Correzioni applicate in questo checkpoint
+
+- Corretto il testo impreciso nel README dei mini-giochi: la verifica si riferisce ai quattro titoli implementati.
+- Aggiunto questo audit integrato con separazione esplicita tra dati di catalogo, implementazioni, test e stato live.
+- Aggiornati indice di recupero, registro maestro e changelog append-only.
+
+## 8. Prossimo ordine di lavoro
+
+1. Recuperare i log dei due workflow falliti e concludere la validazione Android; correggere e rerun.
+2. Eseguire la quality suite completa e salvare report per suite, commit, esito e durata.
+3. Riconciliare PR #32, branch integration e PR #46; risolvere conflitti e non-mergeable state senza alterare main.
+4. Recuperare/reconciliare le migrazioni live; predisporre test RLS PostgreSQL social/club e correggere account deletion/game progress solo dopo baseline affidabile.
+5. Completare audit core Steps, Wallet/Rewards, pagamenti/monetizzazione e antifrode.
+6. Verificare i quattro mini-giochi in browser e dispositivo.
+7. Continuare gli audit verticali (commerce, seller, ReputaAI, LocalPost, AutoCare, AI agents, licensing, travel, creator, media, family, mobility e opportunità) senza eliminare scope.
+
+## 9. Governance
+
+Nessun merge, deploy production, modifica Supabase live, attivazione provider/pagamenti/premi, spesa, contratto o contatto commerciale è stato autorizzato o eseguito da questo checkpoint. Il documento è un audit parziale ma verificato sulle fonti indicate; non certifica che l'intero ecosistema sia concluso.
