@@ -1,0 +1,32 @@
+name: CASHUP Motorsport World checks
+on:
+  push:
+    branches:
+      - feature/cashup-motorsport-world-foundation-2026-12-27
+    paths:
+      - 'games/motorsport/**'
+      - 'scripts/test-motorsport-*.cjs'
+      - 'package.json'
+      - '.github/workflows/motorsport-world-checks.yml'
+  pull_request:
+    branches:
+      - integration/cashup-main-sync-2026-12-24
+    paths:
+      - 'games/motorsport/**'
+      - 'scripts/test-motorsport-*.cjs'
+      - 'package.json'
+      - '.github/workflows/motorsport-world-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  motorsport-prototype:
+    name: Motorsport syntax and driving-engine tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Motorsport World
+        run: npm run test:motorsport-world
