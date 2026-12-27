@@ -13,19 +13,19 @@ new vm.Script(script, { filename: "games/motorsport/index.html:inline-script" })
 for (const id of ["cars", "upgrades", "startRace", "shift", "online"]) {
   assert.ok(html.includes('id="' + id + '"'), "missing UI contract: " + id);
 }
-assert.match(html, /CASHUP Motorsport World/);
-assert.match(html, /MODULO PIANIFICATO/);
-assert.match(html, /non sono ancora collegate a sessioni online/i);
-assert.match(html, /href="\.\/circuit.html"/, "Motorsport World must link Circuit Sprint");
-assert.match(hub, /href="\/games\/motorsport\/"/, "CASHUP GAMES hub must link Motorsport World");
-assert.match(hub, /Circuit Sprint/, "CASHUP GAMES hub must describe the second race mode");
-assert.match(circuitHtml, /driving-engine\.js/, "Circuit Sprint must load the shared driving engine");
-assert.match(circuitHtml, /circuit\.js/, "Circuit Sprint must load its gameplay controller");
-assert.match(circuitHtml, /data-control/, "Circuit Sprint must expose touch controls");
+assert.ok(html.includes("CASHUP Motorsport World"));
+assert.ok(html.includes("MODULO PIANIFICATO"));
+assert.ok(html.includes("non sono ancora collegate a sessioni online"));
+assert.ok(html.includes('href="./circuit.html"'), "Motorsport World must link Circuit Sprint");
+assert.ok(hub.includes('href="/games/motorsport/"'), "CASHUP GAMES hub must link Motorsport World");
+assert.ok(hub.includes("Circuit Sprint"), "CASHUP GAMES hub must describe the second race mode");
+assert.ok(circuitHtml.includes("driving-engine.js"), "Circuit Sprint must load the shared driving engine");
+assert.ok(circuitHtml.includes("circuit.js"), "Circuit Sprint must load its gameplay controller");
+assert.ok(circuitHtml.includes("data-control"), "Circuit Sprint must expose touch controls");
 new vm.Script(circuitScript, { filename: "games/motorsport/circuit.js" });
 const vehicleEntries = script.match(/\["(?:Veloce|Aster|Nami|Bravura|Rocca|Velaris|Aureon|Nyx|Eon|Terra|Vortex|Apex|Kairo)[^"]*",/g) || [];
 assert.equal(vehicleEntries.length, 24, "expected 24 original vehicle entries");
-assert.match(script, /cashup_motorsport_v1/, "local garage state must be persisted");
-assert.match(script, /localStorage/, "prototype must use local persistence");
-assert.match(script, /credits/, "tuning must use virtual credits");
+assert.ok(script.includes("cashup_motorsport_v1"), "local garage state must be persisted");
+assert.ok(script.includes("localStorage"), "prototype must use local persistence");
+assert.ok(script.includes("credits"), "tuning must use virtual credits");
 console.log("CASHUP Motorsport World prototype checks passed.");
