@@ -1,0 +1,128 @@
+{
+  "audit_id": "CASHUP-MIGRATION-OBJECT-DRIFT-2026-12-27",
+  "captured_at": "2026-12-27",
+  "project_ref": "fzcricigqqpzcujrenkf",
+  "method": "read-only comparison of all 17 repository migration files against live public table/function/constraint inventory",
+  "live_migration_history": {
+    "count": 16,
+    "exact_repository_version_name_matches": 0,
+    "sql_source_available_via_current_mcp": false
+  },
+  "repository_migrations": [
+    {
+      "version": "20261215030000",
+      "name": "cashup_global_ecosystem_foundation",
+      "status": "not_present_live",
+      "evidence": "22 authored public tables include cashup_social_profiles/follows/posts/reports; all absent from live public schema."
+    },
+    {
+      "version": "20261215030100",
+      "name": "cashup_ecosystem_registry_seed",
+      "status": "blocked_prerequisite_absent",
+      "evidence": "Depends on cashup_ecosystem_modules from prior migration; table absent live."
+    },
+    {
+      "version": "20261215040000",
+      "name": "cashup_auth_account_deletion_history",
+      "status": "not_applied_object_drift",
+      "evidence": "Live brain tables exist, but all six inspected auth.users FKs remain default NO ACTION; requested_by, brain_memory.created_by and brain_tasks.created_by remain NOT NULL, contrary to migration's intended nullable SET NULL behavior."
+    },
+    {
+      "version": "20261215050000",
+      "name": "cashup_full_domain_registry",
+      "status": "not_present_live",
+      "evidence": "cashup_ecosystem_modules prerequisite/table absent."
+    },
+    {
+      "version": "20261215051000",
+      "name": "cashup_registry_complete_84_modules",
+      "status": "not_present_live",
+      "evidence": "Registry foundation absent; cannot apply independently."
+    },
+    {
+      "version": "20261215060000",
+      "name": "cashup_unified_module_records",
+      "status": "not_present_live",
+      "evidence": "cashup_module_records, trigger function and indexes absent."
+    },
+    {
+      "version": "20261215070000",
+      "name": "cashup_reward_claims",
+      "status": "objects_present_history_missing",
+      "evidence": "All three RPCs and dependency tables are present live. Normalized function logic and authenticated-only EXECUTE grants match repository intent; migration version absent from live history. Do not reapply blindly."
+    },
+    {
+      "version": "20261220180000",
+      "name": "cashup_financial_core_foundation",
+      "status": "not_present_live",
+      "evidence": "All seven authored cashup_financial_* core tables absent."
+    },
+    {
+      "version": "20261220210000",
+      "name": "cashup_trust_reports",
+      "status": "not_present_live",
+      "evidence": "cashup_trust_reports and cashup_trust_report_events absent; associated RPCs absent."
+    },
+    {
+      "version": "20261221020000",
+      "name": "cashup_shared_commerce_core",
+      "status": "not_present_live",
+      "evidence": "cashup_sellers, cashup_listings, cashup_deals, cashup_auctions and associated tables absent."
+    },
+    {
+      "version": "20261221030000",
+      "name": "cashup_commerce_orders_returns_settlements",
+      "status": "not_present_live",
+      "evidence": "Commerce orders, fulfilment, return, refund and settlement tables absent."
+    },
+    {
+      "version": "20261221040000",
+      "name": "cashup_cart_tax_shipping_quotes",
+      "status": "not_present_live",
+      "evidence": "Commerce cart, tax, shipping and quote tables absent."
+    },
+    {
+      "version": "20261221050000",
+      "name": "cashup_quote_to_order_atomic_checkout",
+      "status": "blocked_prerequisite_absent",
+      "evidence": "Depends on commerce quote/order/return tables and RPCs absent live."
+    },
+    {
+      "version": "20261221090000",
+      "name": "cashup_content_governance",
+      "status": "not_present_live",
+      "evidence": "Module record versions/moderation tables and functions absent."
+    },
+    {
+      "version": "20261221100000",
+      "name": "cashup_local_content_import",
+      "status": "blocked_prerequisite_absent",
+      "evidence": "cashup_module_records absent."
+    },
+    {
+      "version": "20261221110000",
+      "name": "cashup_business_operations_import",
+      "status": "not_present_live",
+      "evidence": "Import RPC absent."
+    },
+    {
+      "version": "20261222130000",
+      "name": "cashup_atomic_game_progress",
+      "status": "not_present_live",
+      "evidence": "cashup_save_game_progress RPC absent; player_game_progress table itself exists live."
+    }
+  ],
+  "conclusions": [
+    "The 16 live migration SQL bodies are not available through the current Supabase migration inventory tool; the live history lists versions/names only.",
+    "The live migration history and current repository branch are different lineages: zero exact version/name matches.",
+    "Repository migration 20261215070000 is a clear example of schema/history drift: its three RPCs and supporting tables are live, with matching normalized logic and grants, despite no corresponding applied migration record.",
+    "Repository migration 20261215040000 is not applied: live FK delete actions and nullability contradict its intended SET NULL semantics.",
+    "The remaining later repository migrations are absent or blocked by absent prerequisites; do not mark them applied or apply them in bulk.",
+    "This matrix is object-level evidence, not a reconstruction of the original 16 live SQL migration bodies."
+  ],
+  "governance": [
+    "Read-only audit only; no DDL, data, migration history, grants, policies, Auth settings or Realtime settings changed.",
+    "No Supabase branch or paid infrastructure created.",
+    "No production deployment or PR merge."
+  ]
+}
