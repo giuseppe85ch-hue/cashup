@@ -683,3 +683,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Origine:** requisito utente di rendere le app utilizzabili da aziende di ogni settore e dimensione; richiesta di accelerare il completamento dell'ecosistema.
 - **Intervento:** LocalPost passa da elenco chiuso a settore libero; suggerimenti facoltativi; generazione con fallback neutro per settori non predefiniti e hashtag derivato dal settore; test workspace aggiornato.
 - **Stato:** codice integrato nel branch; test runtime e CI non confermati. Nessuna pubblicazione o attivazione esterna.
+
+
+## 2026-12-27 — CASHUP-20261227-REPUTAI-MULTISECTOR
+- **Origine:** prosecuzione richiesta dall'utente; applicazione del requisito di compatibilità con aziende di ogni settore e dimensione.
+- **Modifiche:** ReputaAI passa da etichetta Hospitality a Business; profilo locale condiviso precompila il nome e il settore viene passato al generatore template-based.
+- **Limiti conservati:** niente import recensioni da portali, AI reale, pubblicazione automatica, cloud sync o billing.
+- **Test:** aggiunta suite `test:reputai-business`; esito runtime/CI da verificare.
+- **Stato:** implementato nel branch, non pubblicato.
