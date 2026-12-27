@@ -426,3 +426,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `supabase/contracts/cashup-social-hardening-v2.json`: modello policy ristretto per follow requests, accept solo destinatario, blocchi reciproci, profili/feed/report, club, inviti e matrice RLS di 14+ test.
 - Aggiunto `npm run test:supabase-migration-drift` e integrato nel workflow Motorsport. Test statico del contratto, non test RLS PostgreSQL.
 - Nessuna DDL, migrazione, grant, policy, Auth, Realtime o dato live modificato; nessun branch/costo; PR #46 draft/non merged.
+
+
+### Verifica CI — object drift e social hardening v2, 27/12/2026
+- CI finale sul commit `6337101f`: push run `52137759340` SUCCESS e pull_request run `52137762319` SUCCESS. Il job ha eseguito con esito positivo i test Motorsport World/driving engine, social contract, Supabase live baseline e migration object-drift/social hardening.
+- Un primo run aveva rilevato una sola asserzione del test con testo non allineato al contratto; corretto il test (nessuna modifica al modello di sicurezza) e verificato il rerun verde su entrambi gli eventi.
