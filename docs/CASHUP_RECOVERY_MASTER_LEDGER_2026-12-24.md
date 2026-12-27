@@ -714,3 +714,11 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 ### Controllo costi — branch Supabase Motorsport, 27/12/2026
 - Preventivo read-only per un branch di sviluppo Supabase: USD 0,01344/ora, equivalente a circa USD 0,32256/giorno o USD 9,6768 per 30 giorni se lasciato attivo ininterrottamente.
 - Decisione operativa: branch NON creato; nessun costo ricorrente avviato. La creazione richiede approvazione esplicita del costo. Il lavoro continua su codice e test locali/CI senza aprire un branch Supabase.
+
+
+### Verifica CI finale — Motorsport World integration, 27/12/2026
+- Estesi i test per controllare anche il collegamento dalla pagina CASHUP GAMES a Motorsport World e da Motorsport World a Circuit Sprint, il caricamento del motore e lo script controller.
+- Due tentativi intermedi sono falliti per difetti nel test (regex con escaping errato; successivamente asserzione case-sensitive). Entrambi i difetti sono stati corretti senza rimuovere i controlli funzionali.
+- Run finale push 52135054967 SUCCESS e run PR 52135061106 SUCCESS sul commit applicativo a22b53f9; controllati syntax check, UI integration, 24 veicoli, persistenza locale e driving engine. I successivi commit a0519252/a700b6d0 aggiornano solo registri e documentazione.
+- Cloudflare Pages ha confermato deploy riuscito del branch preview sul commit 89213b5; il preview non è production. Test browser manuale e QA su dispositivo fisico ancora da eseguire.
+- PR #46 resta open/draft/non merged.
