@@ -1,3 +1,4 @@
+const businessNameHelper = typeof module !== "undefined" && module.exports ? require("../shared/business-name.js") : CashupBusinessName;
 const LocalPostCore = (() => {
   const tones = {
     professionale: "Un servizio curato, attenzione ai dettagli e qualità ogni giorno.",
@@ -14,7 +15,7 @@ const LocalPostCore = (() => {
     altro: "Contattaci per conoscere i nostri servizi e trovare la soluzione più adatta."
   };
   function generate({business, sector, city, tone, offer, goal}) {
-    const name=String(business||"").trim(), place=String(city||"").trim();
+    const name=businessNameHelper.normalize(business), place=String(city||"").trim();
     if(!name) throw new Error("Inserisci il nome dell'attività.");
     const base=sectors[sector]||sectors.altro;
     const voice=tones[tone]||tones.professionale;
