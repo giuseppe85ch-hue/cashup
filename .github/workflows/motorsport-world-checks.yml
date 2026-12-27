@@ -5,6 +5,7 @@ on:
       - feature/cashup-motorsport-world-foundation-2026-12-27
     paths:
       - 'games/motorsport/**'
+      - 'games/index.html'
       - 'scripts/test-motorsport-*.cjs'
       - 'package.json'
       - '.github/workflows/motorsport-world-checks.yml'
