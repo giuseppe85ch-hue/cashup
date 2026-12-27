@@ -9,6 +9,7 @@ Status: first local playable prototype / not release-approved.
 - Vehicle selection and persistent local collection state.
 - Five tuning upgrade tracks with virtual-only credits and a reset/refund action.
 - Local drag timing exercise with four gear-change windows and local virtual rewards.
+- Separate three-lap Circuit Sprint with a reusable 2D driving engine, one local bot rival, keyboard/touch controls, acceleration, braking, steering, off-track slowdown, pause/reset and local best-lap storage.
 - Mobile-responsive single-page experience.
 - Entry point: `/games/motorsport/`; mounted from `games/index.html`.
 
