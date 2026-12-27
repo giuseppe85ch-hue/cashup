@@ -1,0 +1,42 @@
+name: CASHUP vertical business suite checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "ecosystem/vertical-business-suite-catalog.json"
+      - "ecosystem/modules.json"
+      - "shared/business-profile.js"
+      - "shared/business-onboarding.js"
+      - "scripts/test-vertical-business-suite-catalog.cjs"
+      - "package.json"
+      - ".github/workflows/vertical-business-suite-checks.yml"
+  push:
+    branches: ["integration/**"]
+    paths:
+      - "ecosystem/vertical-business-suite-catalog.json"
+      - "ecosystem/modules.json"
+      - "shared/business-profile.js"
+      - "shared/business-onboarding.js"
+      - "scripts/test-vertical-business-suite-catalog.cjs"
+      - "package.json"
+      - ".github/workflows/vertical-business-suite-checks.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cashup-vertical-suite-checks-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  vertical-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate five-sector suite and universal foundations
+        run: npm run test:vertical-business-suite
