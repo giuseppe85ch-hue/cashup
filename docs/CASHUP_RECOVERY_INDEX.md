@@ -447,3 +447,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - PR #32 open/draft/non-merged, mergeable=false; PR #46 open/draft/non-merged, mergeable=true al momento della lettura.
 - Restano bloccanti: migrazioni live non riconciliate, account deletion/game progress RPC mancanti live, social/club/realtime design-only, Steps non certificato, pagamenti/payout non attivi, QA browser/dispositivo e due workflow falliti.
 - Nessuna modifica Supabase live, merge, deploy produzione, spesa o attivazione provider.
+
+
+## Addendum 27/12/2026 — QA wording mini-games
+- Il README mini-games è stato ulteriormente corretto: rimosse frasi che descrivevano i test come non ancora eseguiti senza legarle al commit; ora rimanda al run CI esatto e non dichiara PASS in assenza di evidenza.
