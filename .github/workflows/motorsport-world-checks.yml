@@ -14,6 +14,7 @@ on:
       - integration/cashup-main-sync-2026-12-24
     paths:
       - 'games/motorsport/**'
+      - 'games/index.html'
       - 'scripts/test-motorsport-*.cjs'
       - 'package.json'
       - '.github/workflows/motorsport-world-checks.yml'
