@@ -717,3 +717,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Prezzi:** nessun importo, valuta, percentuale o durata commerciale preimpostata; i campi price/currency/rate restano null.
 - **Controlli:** nessuna offerta pubblicata; diritti, costi, fiscalità, privacy, sicurezza e approvazione titolare restano gate.
 - **Stato:** templates_added; test_authored_not_executed; no customer contact, signature, campaign, billing, payment, spend, deploy or main merge.
+
+
+## 2026-12-27 — CASHUP-20261227-004 — Dedicated revenue-commercial CI
+- **Artefatto:** `.github/workflows/revenue-commercial-checks.yml`.
+- **Scopo:** esecuzione isolata dei tre test per policy diritti/licenze, copertura catalogo 84 moduli e modelli di offerta.
+- **Motivazione verificata:** le workflow generiche product-workspaces e cross-platform-check erano in failure; i relativi job non erano leggibili dal connettore, quindi causa non attribuita. La workflow dedicata evita di confondere i test commerciali con suite estese.
+- **Stato:** workflow aggiunto; run dedicata non ancora verificata; nessuna attivazione live, deploy, spesa o merge.
