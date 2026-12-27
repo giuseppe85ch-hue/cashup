@@ -24,7 +24,7 @@ assert.ok(circuitHtml.includes("circuit.js"), "Circuit Sprint must load its game
 assert.ok(circuitHtml.includes("data-control"), "Circuit Sprint must expose touch controls");
 new vm.Script(circuitScript, { filename: "games/motorsport/circuit.js" });
 const vehicleEntries = script.match(/\["(?:Veloce|Aster|Nami|Bravura|Rocca|Velaris|Aureon|Nyx|Eon|Terra|Vortex|Apex|Kairo)[^"]*",/g) || [];
-assert.equal(vehicleEntries.length, 60, "expected 60 original vehicle entries");
+assert.equal(vehicleEntries.length, 61, "expected 61 original vehicle entries");
 for (const category of ["Drift", "Rallycross", "Formula", "Endurance", "Kart", "Motorcycle", "Motocross", "Enduro", "Truck Racing", "Tractor Pull", "Construction", "Offshore", "Sailing", "Snowmobile"]) {
   assert.ok(script.includes('"'+category+'"'), "missing expanded discipline: " + category);
 }
