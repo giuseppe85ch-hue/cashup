@@ -657,3 +657,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunto test isolato del helper e verifiche d'integrazione nelle tre suite workspace; aggiunto step CI.
 - CI non verificabile: run FAILURE senza job/log restituiti dal connettore. Non dichiarare i test superati; browser QA ancora necessario.
 - Nessun deploy, merge, spesa o attivazione live.
+
+## 2026-12-27 — CASHUP-20261227-005
+- Estratta routine HTML escaping in `shared/html-escape.js` e collegata a ReputaAI, LocalPost e AutoCare.
+- Aggiunto test isolato, comando npm, step CI e asserzioni nelle tre suite prodotto.
+- Verifica statica dei collegamenti completata; test runtime non certificati, log Actions non disponibili dal connettore.
+- Nessuna modifica live o merge.
