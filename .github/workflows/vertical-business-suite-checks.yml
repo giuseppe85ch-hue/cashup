@@ -1,4 +1,4 @@
-name: CASHUP vertical business suite checks
+name: CASHUP vertical business suite checks (v2)
 
 on:
   pull_request:
