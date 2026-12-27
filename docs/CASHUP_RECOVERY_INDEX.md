@@ -356,3 +356,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 ## 27/12/2026 — CI mirata per diritti, catalogo e offerte commerciali
 - `.github/workflows/revenue-commercial-checks.yml`: workflow dedicato che esegue i tre test del contratto diritti/licenze, catalogo 84 moduli e blueprint commerciali.
+
+
+## 27/12/2026 — suite gestionale verticale CASHUP (5 aree)
+- `ecosystem/vertical-business-suite-catalog.json`: catalogo di productization per Hospitality, Auto & Mobility, Craft & Construction, Beauty & Wellness e Property & Rentals, derivato dal prototipo HTML fornito dall'utente.
+- Riutilizza `shared/business-profile.js`, `shared/business-onboarding.js`, Business Operations Center e moduli CASHUP già registrati; nessuna duplicazione del nucleo comune.
+- Settore aperto e copertura da professionista individuale a gruppo/enterprise. Funzioni non presenti nei workspace esistenti sono marcate come productization_required; prezzi e diritti restano non impostati/non verificati.
+- Test `scripts/test-vertical-business-suite-catalog.cjs` e comando `npm run test:vertical-business-suite`; workflow dedicata `.github/workflows/vertical-business-suite-checks.yml`.
+- Il prototipo Gemini non viene importato come codice production: localStorage isolato, output non escapato, segreti Wi-Fi in chiaro e formule manutenzione hard-coded sono esclusi dalla base sicura.
