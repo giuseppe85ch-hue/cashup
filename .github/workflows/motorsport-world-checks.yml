@@ -5,8 +5,11 @@ on:
       - feature/cashup-motorsport-world-foundation-2026-12-27
     paths:
       - 'games/motorsport/**'
+      - 'supabase/contracts/**'
+      - 'docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md'
       - 'games/index.html'
       - 'scripts/test-motorsport-*.cjs'
+      - 'scripts/test-motorsport-social-contract.cjs'
       - 'package.json'
       - '.github/workflows/motorsport-world-checks.yml'
   pull_request:
@@ -31,4 +34,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate Motorsport World
-        run: npm run test:motorsport-world
+        run: npm run test:motorsport-world && npm run test:motorsport-social-contract
