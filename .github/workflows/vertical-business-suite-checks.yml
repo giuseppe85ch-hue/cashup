@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "ecosystem/vertical-business-suite-catalog.json"
+      - "ecosystem/vertical-business-suite.html"
+      - "scripts/test-vertical-business-suite-hub.cjs"
       - "ecosystem/modules.json"
       - "shared/business-profile.js"
       - "shared/business-onboarding.js"
