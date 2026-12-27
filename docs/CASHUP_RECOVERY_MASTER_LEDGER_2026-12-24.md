@@ -722,3 +722,13 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - Run finale push 52135054967 SUCCESS e run PR 52135061106 SUCCESS sul commit applicativo a22b53f9; controllati syntax check, UI integration, 24 veicoli, persistenza locale e driving engine. I successivi commit a0519252/a700b6d0 aggiornano solo registri e documentazione.
 - Cloudflare Pages ha confermato deploy riuscito del branch preview sul commit 89213b5; il preview non è production. Test browser manuale e QA su dispositivo fisico ancora da eseguire.
 - PR #46 resta open/draft/non merged.
+
+
+## Addendum 27/12/2026 — contratto social Motorsport v1
+- **Origine:** prosecuzione esplicita dell'utente dopo la tranche Garage/Drag Lab/Circuit Sprint e l'audit backend read-only.
+- **Artefatti:** `supabase/contracts/motorsport-social-v1.json`; `docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md`; `scripts/test-motorsport-social-contract.cjs`.
+- **Modello:** sei entità progettuali: profilo racing, blocchi, richieste amicizia, club, membri e inviti; identità collegata al profilo esistente `public.profiles`, senza duplicare account/Auth.
+- **Sicurezza:** default deny, RLS/grants espliciti, ownership/membership predicate, UPDATE con USING + WITH CHECK, ruoli non elevabili dal client, blocchi applicati su tutte le superfici, nessuna chiave service-role nei client, nessuna scrittura client di risultati o premi.
+- **Realtime/chat:** non attivati; canali privati solo dopo policy topic-based e impostazioni progetto verificate. Chat persistente rimandata fino a moderazione, report, retention e tutele minori.
+- **Test:** aggiunto `npm run test:motorsport-social-contract` e workflow dedicata estesa. Esito CI da verificare; non dichiarare PASS prima del run.
+- **Governance:** nessuna migration SQL, policy, RPC, Edge Function, Realtime setting o modifica DB live. Nessun branch Supabase o servizio pagato creato. PR #46 resta draft/non merged.
