@@ -352,3 +352,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `ecosystem/commercial-offer-blueprints.json`: sette modelli riutilizzabili (Starter, Professional, Business, Enterprise, Platform/Reseller, Advertising Campaign, Commission/Partner), senza prezzi o percentuali preimpostati.
 - `scripts/test-commercial-offer-blueprints.cjs`: verifica che i modelli restino non pubblicati, non prezzati e soggetti a verifica diritti, costi e approvazioni.
 - Esecuzione: `npm run test:commercial-offer-blueprints`.
+
+
+## 27/12/2026 — CI mirata per diritti, catalogo e offerte commerciali
+- `.github/workflows/revenue-commercial-checks.yml`: workflow dedicato che esegue i tre test del contratto diritti/licenze, catalogo 84 moduli e blueprint commerciali.
