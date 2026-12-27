@@ -588,3 +588,9 @@ L'utente chiarisce che il precedente test sul POCO M7 4G (annotato come 20 passi
 - **Test:** aggiunto `scripts/test-shared-html-escape.cjs`, comando npm `test:shared-html-escape`, step CI e asserzioni d'integrazione nelle tre suite workspace.
 - **Verifica:** collegamenti e contenuti dei file verificati via repository; nessuna esecuzione runtime confermata. Le precedenti run Actions restituivano FAILURE senza job/log accessibili tramite il connettore; causa non attribuita.
 - **Stato:** branch-only; nessun deploy, merge, spesa o attivazione live.
+
+## 2026-12-27 — profilo aziendale universale
+- **Richiesta utente:** le app CASHUP devono poter servire aziende di qualsiasi settore e dimensione/livello.
+- **Implementato sul branch:** `shared/business-profile.js` con settore libero, sottosettore, fasce solo/micro/piccola/media/grande/enterprise/gruppo, modelli B2B/B2C/ibrido/pubblico/non profit, sedi, reparti, segmenti, canali, prodotti e campi personalizzati.
+- Caricato in ReputaAI, LocalPost e AutoCare; aggiunti test unitari, comando npm, step CI e asserzioni d'integrazione.
+- **Stato reale:** fondamenta di configurazione condivise; onboarding e adattamento operativo completo di ciascuna app ancora da realizzare. Test runtime non confermati. Nessuna pubblicazione o attivazione live.
