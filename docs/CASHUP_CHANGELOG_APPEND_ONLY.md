@@ -807,3 +807,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Verifica automatica:** nuovo comando `test:motorsport-social-contract`, incluso nella workflow `CASHUP Motorsport World checks`; esito da acquisire.
 - **Limiti:** è un contratto di progettazione, non schema live. Nessuna migration, policy, RPC, Edge Function, Realtime o chat attivata.
 - **Sicurezza/costi:** nessun branch Supabase, costo, contratto o servizio esterno attivato. PR #46 resta draft/non merged.
+
+
+## 2026-12-27 — CASHUP-20261227-MOTOR-008 — Repository/live migration lineage and reuse correction
+- Confrontate le migrazioni live con i file del branch: 16 live, 17 repository, zero match esatti di versione/nome.
+- Confermato che `cashup_save_game_progress` esiste nella migration repository `20261222130000_cashup_atomic_game_progress.sql` ma non è live-applicata.
+- Rilevata la base social già definita nella migration repository `20261215030000_cashup_global_ecosystem_foundation.sql`: profiles/follows/posts/reports; non live e policy follows da hardening.
+- Corretto il contratto Motorsport per riutilizzare i domini social esistenti, evitando tabelle duplicate; solo club, membership e inviti sono specifici Motorsport.
+- Test statico CI: push 52135465998 SUCCESS, PR 52135465654 SUCCESS. Non è un test RLS live.
+- Nessuna migration, policy o RPC applicata; nessuna spesa/branch Supabase.
