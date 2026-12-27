@@ -387,3 +387,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Dedicated CI final PASS: push run 52135054967 and PR run 52135061106 on application commit `a22b53f9`. Later commits update documentation only.
 - Cloudflare branch preview deploy successful at `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; this is not production. Manual browser and physical-device QA remain open.
 - Scope now includes 24 fictional garage vehicles, Drag Lab and Circuit Sprint. Real multiplayer/social/backend remains unimplemented; see online readiness audit. Supabase dev branch quote USD 0.01344/hour; no branch created and no cost started.
+
+
+## 27/12/2026 — contratto social e club Motorsport v1
+- `supabase/contracts/motorsport-social-v1.json`: contratto machine-readable per profili motore, blocchi, amicizie, club, membri e inviti; stato `design_only_not_deployed`.
+- `docs/CASHUP-MOTORSPORT-SOCIAL-MEMBERSHIP-SCHEMA-V1.md`: campi, matrice RLS, privacy, ruoli, lifecycle e gate di implementazione.
+- `scripts/test-motorsport-social-contract.cjs`; comando `npm run test:motorsport-social-contract`; workflow Motorsport estesa.
+- Nessuna migration SQL creata/applicata, nessuna policy, RPC, Realtime setting o funzione live modificata. Chat, lobby, matchmaking e gare server-authoritative restano non attivi.
+- Prossimo gate: confrontare migrazioni repository/live e creare test RLS owner/non-owner in ambiente locale o isolato con costo approvato. Nessun branch Supabase creato.
