@@ -142,7 +142,8 @@
     "test:business-record-store": "node --check shared/business-record-store.js && node --check hospitality/core.js && node scripts/test-business-record-store.cjs",
     "test:vertical-business-suite": "node --check scripts/test-vertical-business-suite-catalog.cjs && node scripts/test-vertical-business-suite-catalog.cjs && node --check scripts/test-vertical-business-suite-hub.cjs && node scripts/test-vertical-business-suite-hub.cjs",
     "test:motorsport-world": "node --check games/motorsport/driving-engine.js && node --check games/motorsport/circuit.js && node scripts/test-motorsport-world.cjs && node scripts/test-motorsport-driving-engine.cjs",
-    "test:motorsport-social-contract": "node scripts/test-motorsport-social-contract.cjs"
+    "test:motorsport-social-contract": "node scripts/test-motorsport-social-contract.cjs",
+    "test:supabase-live-baseline": "node scripts/test-supabase-live-baseline.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
