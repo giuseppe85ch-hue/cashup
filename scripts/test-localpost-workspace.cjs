@@ -10,5 +10,6 @@ const unsafe=core.generate({business:"<img>",sector:"altro",tone:"amichevole"});
 if(!html.includes("function escapeHtml"))throw new Error("HTML output escaping missing");
 if(!html.includes('<script src="../shared/download-json.js"></script>')||!html.includes('CashupJsonDownload.download(read(),"cashup-localpost-drafts.json")'))throw Error("Shared JSON export integration missing");
 if(!html.includes('<script src="../shared/html-escape.js"></script>')||!html.includes("CashupHtml.escape(s)"))throw Error("Shared HTML escape integration missing");
+if(!html.includes('<script src="../shared/business-profile.js"></script>'))throw Error("Universal business profile integration missing");
 
 console.log("LocalPost workspace checks passed: generation inputs, validation, draft normalization, local CRUD hooks, export and output escaping.");
