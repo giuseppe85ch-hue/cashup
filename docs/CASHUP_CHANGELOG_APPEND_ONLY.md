@@ -927,3 +927,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Registrato nuovo falso positivo contapassi: 20–30 passi durante il movimento del braccio senza camminare, da seduto o sdraiato.
 - Prima correzione del gate di plausibilità: limite da `4 * secondi + 30` a `3,2 * secondi + 2`; è un filtro anti-burst preliminare, non una certificazione di accuratezza.
 - QA fisico riaperto; premi/punti restano sospesi. Nessuna modifica live, merge o deploy produzione.
+
+
+## 2026-12-29 — CASHUP-20261229-UI-ICON-001
+- **Origine:** richiesta esplicita dell'utente di rendere CASHUP molto più bella, professionale e futuristica e sostituire l'icona Android giudicata brutta.
+- **Decisione visiva:** identità premium tecnologica con smeraldo, oro, nero profondo e ciano; gerarchia e profondità più forti; launcher mark geometrico senza testo e senza globo.
+- **Asset:** aggiunto `assets/cashup-app-icon.svg`; sorgente vettoriale originale. La build Android converte il sorgente in PNG 1024×1024 prima di Expo prebuild tramite sharp-cli.
+- **Integrazione prevista:** app icon e Android adaptive foreground puntano al PNG generato; favicon e manifest web puntano al sorgente SVG.
+- **Interfaccia:** estesa la revisione mobile con gerarchia dashboard, header, saldo, cards e navigazione più distintivi; non è una certificazione visuale completa delle 84 aree.
+- **Stato:** modifiche su branch fix dedicato, da validare con CI e anteprima; nessun merge o deploy produzione, nessuna modifica Supabase live, nessuna spesa.
