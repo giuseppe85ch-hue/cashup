@@ -538,3 +538,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_STEPS_WEBVIEW_AND_VISUAL_CASCADE_ROOT_CAUSE_AUDIT_2026-12-29.md`: diagnosi codice del falso positivo (counter unico aggregato, detector solo diagnostico e fallback permissivo, accelerometro non classificante) e della cascata UI (stili inline + due CSS + WebView remota/cache).
 - Decisione corrente: non distribuire un altro APK sulla sola base della CI. Prima identificare il contenuto remoto effettivamente caricato, consolidare la UI core, raccogliere tracce temporali sensori e completare test fisici. Icona corrente non approvata; nessun marchio definitivo senza consenso.
 - PR #47 resta draft/open/non-merged. Punti/premi sospesi; nessun deploy produzione o modifica Supabase live.
+
+
+## 29/12/2026 — programma operativo ecosistema completo
+- `CASHUP_FULL_ECOSYSTEM_EXECUTION_CHECKPOINT_2026-12-29.md`: workstream W0–W9 per governance, UX/core, sicurezza, Steps/Wallet/Rewards, commerce, monetizzazione, Games/Motorsport, BRAIN/AI, verticali/globalizzazione e operations. Include inventario 84 moduli/33 divisioni/26 superfici commerciali e criteri di uscita. È un checkpoint operativo, non dichiarazione di completamento.
+- Changelog append-only: evento `CASHUP-20261229-ECOSYSTEM-EXECUTION-001`.
