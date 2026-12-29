@@ -978,3 +978,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Documento:** `docs/CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`.
 - **Limiti:** nessuna spesa, provider, contratto, contatto commerciale, upgrade, deploy, migrazione live o attivazione finanziaria autorizzata; nessuna divisione dichiarata profittevole senza prove.
 - **Stato:** policy registrata sul branch di lavoro; non equivale a implementazione del controllo automatico o verifica di profittabilità.
+
+
+## 2026-12-29 — CASHUP-20261229-ALL-DIVISIONS-RETAINED
+- **Origine:** chiarimento esplicito dell'utente in conversazione.
+- **Decisione:** tutte le divisioni restano approvate integralmente; per ciascuna si deve trovare la via commerciale e operativa corretta.
+- **Tipo:** conferma di approvazione / vincolo di conservazione dello scope.
+- **Effetto:** la disciplina economica non autorizza cancellazione, rifiuto, accorpamento, riduzione o abbandono di alcuna divisione approvata. Ogni divisione deve ricevere una propria analisi route-to-sustainability; se una via non funziona, si valutano alternative e sequenze diverse.
+- **Documento:** addendum a `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`.
+- **Stato:** decisione registrata sul branch di lavoro; nessuna attivazione o spesa autorizzata.
