@@ -9,7 +9,7 @@ on:
   push:
     branches: [main, "feature/**", "fix/**", cashup-native-steps, fix/android-embedded-js-bundle]
   pull_request:
-    branches: [main]
+    branches: [main, "integration/**", "feature/**"]
     paths:
       - "App.js"
       - "app.json"
