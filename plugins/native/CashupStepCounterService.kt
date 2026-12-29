@@ -227,7 +227,6 @@ class CashupStepCounterService : Service(), SensorEventListener {
           val maximumPlausibleDelta = (elapsedSeconds * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
           if (delta <= maximumPlausibleDelta) {
             todayTotal += delta
-            preferences.edit().putLong("rejected_counter_steps_today", preferences.getLong("rejected_counter_steps_today", 0L)).apply()
           } else {
             preferences.edit().putLong(
               "rejected_counter_steps_today",
