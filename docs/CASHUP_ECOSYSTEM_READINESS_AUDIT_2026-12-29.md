@@ -249,3 +249,14 @@ Audit del registry completato per 84 moduli e 33 divisioni. Non equivale a compl
 Il conteggio 84 moduli / sei divisioni scoperte riportato nello snapshot originario è superato. Dopo il riallineamento di CASHUP Education e la registrazione di cinque moduli dedicati, lo stato strutturale è 89 moduli, 89 specifiche, 89 mapping univoci e 33/33 divisioni coperte.
 
 I cinque nuovi moduli sono `mini-games-catalogue`, `competition-network`, `machines-mobility-world`, `electric-motors-powertrain` e `universal-customization-workshop`. Tutti restano `planned`; le divisioni non sono considerate implementate o pronte al lancio. La CI native run `52594257104` ha verificato il nuovo test di copertura con PASS; Android release è stato skipped.
+
+
+
+## Addendum 30/12/2026 — registry reconciliation, authoritative current counts
+A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module-specifications.json`, `ecosystem/module-economic-traceability.json` and `ecosystem/cost-funding-matrix.json` on this branch confirms:
+- 89 module registry entries, 89 unique module IDs, 89 specifications and 89 unique economic traceability mappings.
+- No missing specification, missing mapping or orphan mapping across the 89 registered modules.
+- 33 economic divisions; all 33 have at least one module mapping (zero divisions without a mapped module).
+- Registry statuses: 1 `active`, 10 `beta`, 78 `planned`.
+- This supersedes the earlier snapshot in this document that reported 84 modules / 27 mapped divisions / 6 gaps. The five additional dedicated modules recorded in the 29/12 addendum are now present in all four source registries.
+- **Critical interpretation:** structural coverage is not feature completion. The 78 `planned` modules remain planned; `active`/`beta` labels do not certify release readiness, production functionality, user QA, legal compliance, paying customers or positive margins. Per-division market research and final route-to-market approvals remain outstanding where not evidenced separately.
