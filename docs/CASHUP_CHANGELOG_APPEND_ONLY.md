@@ -1083,3 +1083,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - LocalPost: generazione template locale e bozze; nessun AI reale, scheduler o collegamento social.
 - Hardening AutoCare: `autocare/core.js` ora rifiuta pieno parziale nel calcolo pieno-pieno e chilometraggio regressivo; test aggiunti in `scripts/test-autocare-workspace.cjs`. Commit core `b1f097b548ff8f2e3191fcf304dee97cb684ef25`; test `4f2fb25e0aa04aefb59733109613d6b17a0ab888`.
 - Nessun contatto, spesa, provider o dato cliente reale; test CI aggiornato non ancora confermato sul commit più recente.
+
+
+## 2026-12-29 — CASHUP-20261229-CI-FIX-BRANCH-COVERAGE
+- **Problema:** workflow `product-workspaces.yml` e `cross-platform-check.yml` non includevano `fix/**` nei push e `feature/**` come base delle PR; il branch fix e la PR #47 stacked su base `feature/**` non avevano copertura coerente. I run precedenti riportavano failure senza job/step esposti.
+- **Correzione:** aggiunto `fix/**` ai push trigger di product-workspaces e cross-platform; aggiunto `feature/**` ai trigger pull_request di product-workspaces e cross-platform; aggiunti `integration/**` e `feature/**` ai pull_request trigger native-app.
+- **Scopo:** fare eseguire i test di workspace (LocalPost, ReputaAI, AutoCare e commerce) e la suite cross-platform/native sulle PR stacked e sui branch fix.
+- **Limite:** la correzione dei trigger non dimostra che i workflow siano verdi; verificare i nuovi run, jobs, steps e logs sul commit risultante.
