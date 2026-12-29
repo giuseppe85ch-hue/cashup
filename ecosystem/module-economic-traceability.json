@@ -12,7 +12,7 @@
     "no_spend_or_live_activation_authorized": true,
     "scope_reduction": "prohibited"
   },
-  "module_count": 84,
+  "module_count": 89,
   "economic_division_count": 33,
   "mappings": [
     {
@@ -1190,6 +1190,76 @@
       "recurring_cost_status": "not-audited-not-assumed-free",
       "variable_cost_note": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati.",
       "activation_gates": "regulated activity boundary, licensing, AML/KYC, no custody without approval"
+    },
+    {
+      "module_id": "mini-games-catalogue",
+      "module_name": "CASHUP Mini-Games",
+      "category": "games",
+      "registry_status": "planned",
+      "economic_division_id": "division-05",
+      "economic_division_name": "Mini-games — separate catalogue",
+      "scope": "separate mini-game family, excluded from main game count",
+      "revenue_models": "ads, rewarded ads, sponsored challenges",
+      "setup_cost_status": "not-quoted-no-approved-spend",
+      "recurring_cost_status": "not-audited-not-assumed-free",
+      "variable_cost_note": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati.",
+      "activation_gates": "separate count and per-title QA"
+    },
+    {
+      "module_id": "competition-network",
+      "module_name": "CASHUP Competition Network",
+      "category": "sports",
+      "registry_status": "planned",
+      "economic_division_id": "division-06",
+      "economic_division_name": "Arcade, tournaments & Competition Network",
+      "scope": "solo/team/club/nation events, asynchronous/live formats",
+      "revenue_models": "sponsors, ads, premium cosmetics; entry-fee model requires legal review",
+      "setup_cost_status": "not-quoted-no-approved-spend",
+      "recurring_cost_status": "not-audited-not-assumed-free",
+      "variable_cost_note": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati.",
+      "activation_gates": "fairness, anti-cheat, rules, prize funding, dispute handling"
+    },
+    {
+      "module_id": "machines-mobility-world",
+      "module_name": "CASHUP Machines & Mobility World",
+      "category": "mobility",
+      "registry_status": "planned",
+      "economic_division_id": "division-25",
+      "economic_division_name": "Machines & Mobility World",
+      "scope": "16 families: automotive, aviation, marine, rail, robotics, space and more",
+      "revenue_models": "licensing, B2B simulation, sponsorship, premium tools",
+      "setup_cost_status": "not-quoted-no-approved-spend",
+      "recurring_cost_status": "not-audited-not-assumed-free",
+      "variable_cost_note": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati.",
+      "activation_gates": "real-world safety, IP, export/sanctions where relevant"
+    },
+    {
+      "module_id": "electric-motors-powertrain",
+      "module_name": "CASHUP Electric Motors & Powertrain",
+      "category": "technology",
+      "registry_status": "planned",
+      "economic_division_id": "division-27",
+      "economic_division_name": "Electric Motors & Powertrain",
+      "scope": "EV, motors, batteries, charging, powertrain",
+      "revenue_models": "B2B tools, licensing, affiliate, sponsorship",
+      "setup_cost_status": "not-quoted-no-approved-spend",
+      "recurring_cost_status": "not-audited-not-assumed-free",
+      "variable_cost_note": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati.",
+      "activation_gates": "battery safety, standards, technical claims, IP"
+    },
+    {
+      "module_id": "universal-customization-workshop",
+      "module_name": "CASHUP Universal Customization Workshop",
+      "category": "creator",
+      "registry_status": "planned",
+      "economic_division_id": "division-32",
+      "economic_division_name": "Universal customization & creator workshop",
+      "scope": "customization, calibration, diagnostics, sandbox, version restore across divisions",
+      "revenue_models": "premium tools, creator marketplace commission, licensing",
+      "setup_cost_status": "not-quoted-no-approved-spend",
+      "recurring_cost_status": "not-audited-not-assumed-free",
+      "variable_cost_note": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati.",
+      "activation_gates": "safety, interoperability, IP, test evidence"
     }
   ]
 }
