@@ -902,3 +902,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - La matrice è derivata dai 33 record di `ecosystem/cost-funding-matrix.json` e dagli 89 mapping di `ecosystem/module-economic-traceability.json`; non presenta come implementati lavori ancora da fare e non inventa preventivi, partner, clienti o ricavi.
 - Stato di partenza: 89 mapping, 1 modulo `active`, 10 `beta`, 78 `planned`; setup non quotato e costi ricorrenti non auditati. Margini e readiness restano da dimostrare con prove.
 - Guardrail: nessuna spesa, provider a pagamento, contratto, campagna o pubblicazione senza approvazione; cashback/reward monetari solo con fondi partner coperti e riconciliati.
+
+
+## Addendum 30/12/2026 — crosswalk commerciale per tutte le 33 divisioni
+- Esteso `ecosystem/division-monetization-map.json` con `economicDivisionCoverage`: una riga per ciascuna delle 33 divisioni economiche, riferimenti ai modelli commerciali già classificati e flag `classificationOnly`.
+- Aggiunto `scripts/test-33-division-commercial-coverage.cjs`, registrato come `npm run test:33-division-commercial-coverage` e inserito nel gate CI `native-app-check.yml`.
+- Il controllo confronta ID e nomi con `cost-funding-matrix.json`, richiede copertura esattamente una volta di ciascuna divisione, riferimenti validi e non attivazione della monetizzazione live.
+- La classificazione è un crosswalk commerciale preliminare: non prova che i modelli siano attivati, che esistano contratti/partner o che generino ricavi; nessun costo o attivazione è autorizzato.
