@@ -32,9 +32,9 @@ assert.throws(()=>core.transition(e,"roster-lock",actor,at(10,"10:00:00")),/befo
 e=core.transition(e,"roster-lock",actor,at(10,"09:00:00"));
 assert.deepEqual(e.rosterSnapshot,["p1","p2"]);
 assert.throws(()=>core.registerParticipant(e,{participantId:"p3",age:25,region:"EU",consent:true},at(3)),/state/);
-assert.throws(()=>core.transition(e,"check-in",actor,at(10,"08:00:00")),/30-minute pre-start/);
+assert.throws(()=>core.transition(e,"check-in",actor,at(10,"09:00:00")),/30-minute pre-start/);
 e=core.transition(e,"check-in",actor,at(10,"09:30:00"));
-assert.throws(()=>core.checkInParticipant(e,"p1",at(10,"09:00:00")),/30-minute pre-start/);
+assert.throws(()=>core.checkInParticipant(e,"p1",at(10,"10:01:00")),/30-minute pre-start/);
 assert.throws(()=>core.transition(e,"live-or-challenge-window",actor,at(10,"10:00:00")),/checked-in/);
 e=core.checkInParticipant(e,"p1",at(10,"09:35:00"));
 e=core.checkInParticipant(e,"p2",at(10,"09:36:00"));
