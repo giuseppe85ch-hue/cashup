@@ -959,3 +959,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Deliverable:** `docs/CASHUP_STEPS_WEBVIEW_AND_VISUAL_CASCADE_ROOT_CAUSE_AUDIT_2026-12-29.md`.
 - **Gate:** tracce temporali sensori reali, test fisici ripetibili, screenshot Android del contenuto remoto e approvazione esplicita dell'identità. Punti/premi restano sospesi.
 - **Governance:** PR #47 draft/open/non-merged; nessun merge, deploy produzione, modifica Supabase live, spesa o provider activation.
+
+
+## 2026-12-29 — CASHUP-20261229-ECOSYSTEM-EXECUTION-001 — ripresa completamento ecosistema
+- **Mandato utente:** procedere con l'intero ecosistema; il riscatto del credito Supabase viene rimandato dall'utente e non è stato eseguito.
+- **Fonti master lette:** recovery master ledger, master ecosystem spec, full ecosystem completion program, recovery index, registry modules, cost/funding matrix, module-economic traceability, division monetization map e package scripts.
+- **Inventario confermato:** 84 moduli registrati; 33 divisioni economiche; tracciabilità 84→33; mapping monetization 26 voci da riconciliare. I registri sono classificazione/scaffold, non prova di operatività.
+- **Nuovo deliverable:** `docs/CASHUP_FULL_ECOSYSTEM_EXECUTION_CHECKPOINT_2026-12-29.md`, con 10 workstream W0–W9, criteri di uscita e ordine operativo immediato.
+- **Prossima attività tecnica:** verificare head/PR/CI; poi identificare URL e commit effettivamente caricati nella WebView prima di ulteriori modifiche grafiche; parallelamente progettare diagnostica temporale Steps e mantenere punti/premi bloccati.
+- **Vincoli:** nessun upgrade Supabase, spesa, provider, contratto, contatto commerciale, merge, deploy, migrazione live o attivazione finanziaria. Intero scope preservato.
