@@ -726,6 +726,10 @@ if ("serviceWorker" in navigator) {
     detail.textContent=[
      'Servizio attivo: '+(diagnostics.trackingActive?'sì':'no'),
      'Sensore step detector: '+(diagnostics.stepDetectorAvailable?'disponibile':'non disponibile'),
+     'Step detector registrato: '+(diagnostics.stepDetectorRegistered?'sì':'no'),
+     'Eventi detector dall’ultimo campione contatore: '+Math.round(diagnostics.detectorEventsSinceCounter||0),
+     'Ultimo delta detector corroborante: '+Math.round(diagnostics.lastDetectorDelta||0),
+     'Passi scartati dal filtro: '+Math.round(diagnostics.rejectedCounterStepsToday||0),
      'Accelerometro: '+(diagnostics.accelerometerAvailable?'disponibile':'non disponibile'),
      'Eventi step detector oggi: '+Math.round(diagnostics.detectorEventsToday||0),
      'Campioni accelerometro oggi: '+Math.round(diagnostics.accelerometerSamplesToday||0),

@@ -86,6 +86,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
     }
     preferences.edit()
       .putBoolean("step_detector_available", detectorSensor != null)
+      .putBoolean("step_detector_registered", detectorRegistered)
       .putBoolean("accelerometer_available", accelerometer != null)
       .apply()
     return START_STICKY
@@ -232,7 +233,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
             (sample.timestamp - previousElapsed) / 1_000_000_000.0
           } else 0.0
           val maximumPlausibleDelta = (elapsedSeconds * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
-          val detectorCorroborates = detectorSensor == null || delta <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
+          val detectorCorroborates = !detectorRegistered || delta <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
           if (delta <= maximumPlausibleDelta && detectorCorroborates) {
             todayTotal += delta
           } else {
@@ -244,7 +245,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
         } else {
           val secondsSinceBoot = sample.timestamp / 1_000_000_000.0
           val maximumSinceBoot = (secondsSinceBoot * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
-          val detectorCorroborates = detectorSensor == null || rawTotal <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
+          val detectorCorroborates = !detectorRegistered || rawTotal <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
           if (rawTotal <= maximumSinceBoot && detectorCorroborates) {
             delta = rawTotal
             todayTotal += rawTotal

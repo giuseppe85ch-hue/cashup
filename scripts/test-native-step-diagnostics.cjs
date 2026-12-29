@@ -20,6 +20,8 @@ for (const token of [
 
 for (const token of [
   "stepDetectorAvailable",
+  "stepDetectorRegistered",
+  "detectorEventsSinceCounter",
   "accelerometerAvailable",
   "detectorEventsToday",
   "accelerometerSamplesToday",
@@ -38,6 +40,8 @@ assert.match(service, /MAX_PLAUSIBLE_STEPS_PER_SECOND = 3\.2/);
 assert.match(service, /MAX_COUNTER_DELTA_GRACE = 2L/);
 assert.match(service, /DETECTOR_CORROBORATION_GRACE = 1L/);
 assert.match(service, /delta <= detectorEvidence \+ DETECTOR_CORROBORATION_GRACE/);
+assert.match(service, /!detectorRegistered \|\| delta <= detectorEvidence/);
+assert.match(service, /putBoolean\("step_detector_registered", detectorRegistered\)/);
 assert.match(service, /detectorEventsSinceCounter \+= 1L/);
 assert.doesNotMatch(service, /secondsSinceBoot \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.match(service, /if \(delta <= maximumPlausibleDelta\)/);
