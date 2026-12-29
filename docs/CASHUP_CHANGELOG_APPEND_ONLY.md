@@ -1152,3 +1152,15 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Awin Access pubblica primo mese gratuito ma minimo 3 mesi e preavviso cancellazione 14 giorni.
 - Corretto `CASHUP_ADS_AFFILIATE_PAYOUT_POLICY_RESEARCH_2026-12-29.md`; publisher signup indicato da Awin come gratuito senza costi nascosti, con revisione manuale e verifica identità.
 - Fonti ufficiali: https://www.awin.com/it/pricing/advertisers e https://www.awin.com/it/pricing/affiliate-partners. Nessuna iscrizione o attivazione eseguita.
+
+
+## 2026-12-29 — CASHUP-20261229-DIVISION-MODULE-GAP-AUDIT
+- **Origine:** prosecuzione tecnica autorizzata dall'utente sul branch di lavoro CASHUP.
+- **Snapshot verificato prima dell'audit:** head `8ae9bb0212286a64e57b92987f6b297518b2ef5c`; PR #47 open/draft/non-merged, head corrispondente e base `feature/cashup-motorsport-world-foundation-2026-12-27`. PR #46 e #32 risultano anch'esse open/draft/non-merged; nessun merge eseguito.
+- **Fonti lette direttamente:** `ecosystem/modules.json`, `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceability.json`, `ecosystem/commercial-crosswalk-candidates-2026-12-25.json`, `scripts/test-module-economic-traceability.cjs`.
+- **Risultato strutturale:** 84 moduli nel registry; 84 mapping e 84 ID modulo distinti; ogni modulo esistente è mappato una sola volta. Le divisioni economiche sono 33; 27 hanno almeno un modulo e 6 non hanno un modulo tecnico dedicato: division-05 Mini-games, division-06 Arcade/Tournaments, division-23 Education & skills, division-25 Machines & Mobility World, division-27 Electric Motors & Powertrain, division-32 Universal customization & creator workshop.
+- **Precisazione:** il test attuale garantisce la copertura 84/84 dei moduli esistenti, ma non richiede un modulo per ciascuna divisione. Il controllo strutturale è stato ricalcolato leggendo i JSON; non si dichiara una nuova esecuzione locale del test.
+- **Output:** creato `docs/CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md` con sei proposte di moduli dedicati, confini funzionali e gate. Le proposte non sono state aggiunte al registry, non cambiano il conteggio 84 e non costituiscono implementazione o approvazione tecnica definitiva.
+- **Indice:** aggiornato `docs/CASHUP_RECOVERY_INDEX.md` con il nuovo audit e lo snapshot branch/PR corrente.
+- **Governance:** nessuna modifica applicativa o ai registry, nessuna migrazione Supabase, deploy produzione, spesa, contratto, provider o attivazione commerciale.
+- **Stato:** audit documentale verificato sui contenuti GitHub; proposte candidate, sei divisioni preservate integralmente.
