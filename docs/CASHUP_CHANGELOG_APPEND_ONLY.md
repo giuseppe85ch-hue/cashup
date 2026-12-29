@@ -1024,3 +1024,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Crosswalk:** creato `docs/CASHUP_26_TO_33_MONETIZATION_CROSSWALK_2026-12-29.md`, riconciliazione semantica many-to-many delle 26 superfici con tutte le 33 divisioni; evidenzia overlay trasversali, responsabilità e prevenzione doppio conteggio. Le associazioni restano candidate da validare.
 - **Compliance:** creato `docs/CASHUP_EU_ITALY_COMPLIANCE_GATES_2026-12-29.md` usando fonti ufficiali UE/Italia su DSA, consenso minori, AI Act, trasparenza ads e pagamenti. Baseline preliminare, non parere legale o certificazione.
 - **Economia:** nessun provider scelto, nessuna spesa autorizzata, nessun incasso/partner dichiarato, nessuna modifica live o pubblicazione.
+
+
+## 2026-12-29 — CASHUP-20261229-COMPLIANCE-BASELINE-RESTORED
+- Ripristinato nel branch attivo il documento `docs/CASHUP_EU_ITALY_COMPLIANCE_GATES_2026-12-29.md`, dopo verifica che il primo commit di creazione non fosse presente nell'albero del branch aggiornato.
+- Il documento riassume fonti ufficiali UE/Italia su consenso minori, DSA, AI Act, pagamenti e pubblicità; è una baseline preliminare e non un parere legale.
+- Nessuna attivazione, spesa o modifica live.
