@@ -1191,3 +1191,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Conteggio atteso dopo riallineamento:** 84 moduli, 84 mapping univoci, 28 divisioni coperte, 5 senza modulo dedicato.
 - **Documentazione:** addendum a `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md` e aggiornamento indice.
 - **Stato:** modifica classificatoria sul branch; CI aggiornato in attesa di verifica. Nessuna attivazione, spesa o modifica live.
+
+
+## 2026-12-29 — CASHUP-20261229-EDUCATION-REALIGNMENT-CI-RESULT
+- **CI verificata:** run `52591919814`, commit codice `e4b0072737b1af5f713b1074127a59c73e27e111`, workflow `CASHUP native app validation`.
+- **Esito:** `expo-check` SUCCESS; `test:module-economic-traceability` PASS; `test:division-module-coverage` PASS. Il log conferma 84 moduli, mapping univoci e 28 divisioni coperte; cinque divisioni residue senza modulo dedicato: 05, 06, 25, 27, 32. `android-release` SKIPPED perché manual-only.
+- **Ambito:** il commit validato contiene il riallineamento Education, crosswalk aggiornato e test con asserzione semantica. I commit successivi sono documentali. Nessun APK prodotto.
+- **Limite:** `product-workspaces` e `cross-platform-check` continuano a mostrare failure senza job esposti; la causa resta non determinata.
+- **Stato:** riallineamento classificatorio e nuova guard di copertura verificati in CI native; CASHUP Education resta planned, nessuna implementazione o monetizzazione live dichiarata.
