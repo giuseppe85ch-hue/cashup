@@ -11,7 +11,8 @@ const files = [
   "catalog-6001-7000.json",
   "catalog-7001-8000.json",
   "catalog-8001-9000.json",
-  "catalog-9001-10000.json"
+  "catalog-9001-10000.json",
+  ...Array.from({ length: 10 }, (_, i) => `catalog-${10001 + i * 1000}-${11000 + i * 1000}.json`)
 ];
 const ids = new Set();
 let total = 0;
@@ -29,7 +30,7 @@ for (const file of files) {
     total++;
   }
 }
-if (total !== 10000) throw new Error("Expected 10000 catalog concepts, found " + total);
+if (total !== 20000) throw new Error("Expected 20000 catalog concepts, found " + total);
 const plan = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-350-categories-plan.json"), "utf8"));
 if (plan.categories?.length !== 600) throw new Error("Expected 600 planned categories");
 const existing = plan.categories.filter((item) => item.status === "existing_category").length;
