@@ -543,3 +543,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## 29/12/2026 — programma operativo ecosistema completo
 - `CASHUP_FULL_ECOSYSTEM_EXECUTION_CHECKPOINT_2026-12-29.md`: workstream W0–W9 per governance, UX/core, sicurezza, Steps/Wallet/Rewards, commerce, monetizzazione, Games/Motorsport, BRAIN/AI, verticali/globalizzazione e operations. Include inventario 84 moduli/33 divisioni/26 superfici commerciali e criteri di uscita. È un checkpoint operativo, non dichiarazione di completamento.
 - Changelog append-only: evento `CASHUP-20261229-ECOSYSTEM-EXECUTION-001`.
+
+- `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`: vincolo economico permanente di autofinanziamento, copertura di cassa, dossier per divisione, evidenza degli incassi e gate per spesa/pilot/scala; policy documentale, non certificazione di redditività.
