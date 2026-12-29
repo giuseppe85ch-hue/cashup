@@ -73,3 +73,29 @@ La verifica delle specifiche esistenti ha individuato una classificazione correg
 **Conteggio aggiornato dopo la correzione:** 84 moduli, 84 mapping univoci; 28 divisioni con almeno un modulo; 5 divisioni senza modulo dedicato: division-05, division-06, division-25, division-27 e division-32. La proposta di creare un nuovo modulo `education-skills` è superseduta: non va creato un duplicato di CASHUP Education.
 
 La correzione è una classificazione tecnica, non una dichiarazione che il prodotto Education sia implementato o pronto alla vendita. Il modulo resta `planned`; nessuna funzionalità, spesa o attivazione è stata abilitata. Il test CI aggiornato deve ancora completarsi sul commit che contiene la correzione.
+
+
+## Addendum 29/12/2026 — cinque moduli dedicati registrati
+
+Le cinque lacune strutturali residue sono state affrontate aggiungendo moduli distinti, senza riciclare i moduli Games, Auto & Motor o Creator già assegnati ad altri perimetri. La registrazione è stata applicata a registry, specifiche, traceability economica e crosswalk commerciale.
+
+| Divisione | Nuovo modulo | Route | Workspaces |
+|---|---|---|---:|
+| 05 Mini-games | `mini-games-catalogue` | `/mini-games` | 5 |
+| 06 Competition Network | `competition-network` | `/competition` | 5 |
+| 25 Machines & Mobility | `machines-mobility-world` | `/machines` | 5 |
+| 27 Electric Motors | `electric-motors-powertrain` | `/electric-mobility` | 5 |
+| 32 Universal Customization | `universal-customization-workshop` | `/customize` | 5 |
+
+**Conteggio di progetto aggiornato:** 89 moduli nel registry, 89 specifiche e 89 mapping economici univoci; tutte le 33 divisioni hanno ora almeno un modulo dedicato o associato.
+
+**Importante distinzione di stato:** i cinque moduli sono registrati e specificati, ma tutti restano `planned`. Le route sono identificatori di prodotto pianificati, non prova di pagine funzionanti. Non vengono dichiarati giochi giocabili, tornei live, simulazioni ingegneristiche operative o strumenti di calibrazione realmente eseguibili.
+
+**Confini e gate principali:**
+- Mini-games: conteggio separato dai giochi principali, QA titolo per titolo, accessibilità, anti-cheat e diritti.
+- Competition Network: risultati server-authoritative, regole e ricorsi, no pay-to-win, premi non attivati senza fondi e revisione legale.
+- Machines & Mobility: separazione concept/prototipo/release, sicurezza, provenienza dati e licenze.
+- Electric Motors: sicurezza batterie/alta tensione, standard e validazione tecnica qualificata.
+- Universal Customization: sandbox, preview, test, versioning/restore, compatibilità e autorizzazioni; nessun controllo dispositivo rischioso abilitato.
+
+Il test `test:division-module-coverage` è stato esteso per richiedere 89 registry entries, 89 specifiche, mapping per tutte le 33 divisioni e la presenza esatta dei cinque nuovi moduli con cinque workspace ciascuno. Esito CI da verificare.
