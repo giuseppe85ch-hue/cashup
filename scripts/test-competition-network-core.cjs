@@ -6,7 +6,7 @@ const at = (day, hour="10:00:00") => "2027-01-"+String(day).padStart(2,"0")+"T"+
 const input = {
   id:"event-001", title:"CASHUP Time Trial", discipline:"rally-gravel", format:"time-trial",
   region:"EU", timezone:"Europe/Rome", startsAt:at(10), endsAt:at(10,"12:00:00"),
-  capacity:4, minParticipants:2, ageMin:13, ageMax:120, allowedRegions:["EU"],
+  capacity:2, minParticipants:2, ageMin:13, ageMax:120, allowedRegions:["EU"],
   rules:"One validated attempt. Highest score wins.", scoring:{metric:"points",direction:"higher"},
   tieBreakers:["earliest-valid-submission"], entryFeeCents:0, cashPrizesEnabled:false
 };
