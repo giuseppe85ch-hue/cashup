@@ -1317,3 +1317,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Limite funzionale:** il fail-closed impedisce di fidarsi del solo contatore grezzo quando il detector non è registrato; non dimostra che il detector non produca falsi positivi con oscillazioni del braccio. Restano necessari test fisici sullo Xiaomi Poco M7 e una strategia di corroborazione temporale/qualità prima di riattivare punti o premi.
 - **Workflow workspace/cross-platform:** sul medesimo head, `product-workspaces` run `52628626357` e `cross-platform-check` run `52628628317` restano FAILURE con zero job registrati anche dall'endpoint jobs. Aggiunto `workflow_dispatch` a product-workspaces per rendere possibile un avvio manuale futuro; la modifica non ha risolto l'anomalia del run push. Causa non determinata; non dichiarare i test interni eseguiti.
 - **PR #47:** open/draft/non-merged. Nessuna nuova APK, merge, deploy produzione, modifica Supabase live, spesa o attivazione partner. Icona/UI restano non approvate. Ecosistema completo preservato.
+
+
+## 2026-12-30 — CASHUP-20261230-LATEST-HEAD-RECHECK
+- Verificato head `c60c4129ccf7af202ea3a472b038e9a5c05c7d08` e PR #47 open/draft/non-merged.
+- Native pull_request run `52628863183`: SUCCESS; `expo-check` PASS; `android-release` SKIPPED, nessun APK generato sul head.
+- Push runs `52628859780` (product-workspaces) e `52628861875` (cross-platform): FAILURE con zero job visibili; causa non determinata, nessun test interno conteggiato come superato.
+- Cloudflare branch preview per c60c412: deploy preview SUCCESS; non production.
+- Icona/UI nuove presenti nella PR e generazione automatica icona PASS; approvazione visiva utente e QA Xiaomi ancora pendenti.
+- Steps fail-closed e test statico PASS, ma test fisico Xiaomi e accuratezza ripetibile restano gate. Punti/premi sospesi.
+- Nessun merge, produzione, Supabase live, spesa, contratto, provider o pubblicazione. Ecosistema integrale preservato.
