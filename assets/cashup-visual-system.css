@@ -50,3 +50,27 @@ input,select,textarea{accent-color:var(--cu-green)}
   :where(.stat){min-width:calc(50% - 8px)}
   :where(button){min-height:44px}
 }
+
+/* Global CASHUP palette refresh — inherited by every page using this shared stylesheet */
+:root{
+ --cu-bg:#070d12;--cu-surface:#101b22;--cu-surface-2:#152630;
+ --cu-line:rgba(117,180,167,.22);--cu-green:#35e6a1;--cu-gold:#e7c56a;
+ --cu-cyan:#54d9ed;--cu-text:#f3fbfa;--cu-muted:#a4b9ba;
+ --cu-radius:20px;--cu-shadow:0 16px 42px rgba(0,0,0,.28)
+}
+body{background-color:var(--cu-bg);color:var(--cu-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+:where(.card,.panel,.module,.metric,.stat,.item,.auth-card,.detail){
+ background:linear-gradient(155deg,rgba(22,39,48,.96),rgba(13,25,32,.98));
+ border:1px solid var(--cu-line);border-radius:var(--cu-radius);
+ box-shadow:0 8px 24px rgba(0,0,0,.16)
+}
+:where(h1,h2,h3){letter-spacing:-.025em;text-wrap:balance}
+:where(.muted,p small){color:var(--cu-muted)}
+:where(.primary,button.primary){background:linear-gradient(120deg,#38e6a1,#7ce8c4);color:#06251c;border:0}
+:where(.secondary,button.secondary){background:linear-gradient(145deg,#172b35,#11212a);border:1px solid rgba(84,217,237,.24);color:#e4f5f4}
+:where(input,select,textarea){background:#0a151b;border:1px solid rgba(117,180,167,.3);color:var(--cu-text);border-radius:13px}
+:where(input:focus,select:focus,textarea:focus){border-color:var(--cu-cyan);box-shadow:0 0 0 3px rgba(84,217,237,.12)}
+:where(.status,.eyebrow,.tag){color:var(--cu-gold)}
+:where(a){color:var(--cu-cyan)}
+:where(:focus-visible){outline-color:var(--cu-cyan)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
