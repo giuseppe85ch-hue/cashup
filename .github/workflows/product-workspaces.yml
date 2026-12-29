@@ -1,7 +1,7 @@
 name: CASHUP product workspace checks
 on:
   pull_request:
-    branches: [main, "integration/**"]
+    branches: [main, "integration/**", "feature/**"]
     paths:
       - "games/motorsport/**"
       - "scripts/test-motorsport-world.cjs"
@@ -41,7 +41,7 @@ on:
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
-    branches: ["integration/**", "feature/**"]
+    branches: ["integration/**", "feature/**", "fix/**"]
     paths:
       - "games/motorsport/**"
       - "scripts/test-motorsport-world.cjs"
