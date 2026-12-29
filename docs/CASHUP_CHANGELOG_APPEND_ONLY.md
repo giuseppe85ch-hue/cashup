@@ -1096,3 +1096,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Aggiunto a `.github/workflows/native-app-check.yml` uno step che esegue in CI i test ReputaAI, AutoCare, LocalPost, flexible monetization, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division monetization map, module economic traceability e revenue settlement reconciliation.
 - Motivazione: i workflow product-workspaces/cross-platform sui push fix/PR stacked continuavano a riportare failure senza job/step ispezionabili; i test critici sono stati aggiunti al workflow native-app-check che espone job e step effettivi sul branch fix.
 - La suite è in attesa di esecuzione sul commit aggiornato; non dichiarare PASS prima di vedere tutti gli step.
+
+
+## 2026-12-29 — CASHUP-20261229-CI-REGRESSION-FIXES-AND-DEPENDENCY-AUDIT
+- **ReputaAI test correction:** il test export JSON si aspettava uno spazio non presente nel markup; sostituito con regex whitespace-insensitive e corretta l'escaping regex. Non è stata modificata la funzione prodotto.
+- **CI test reali:** il nuovo step `Validate vertical workspaces and economic safeguards` ha effettivamente eseguito npm scripts e trovato il primo blocco: `scripts/test-reputaai-workspace.cjs` falliva solo per l'asserzione fragile sullo spazio nella chiamata export. Il fix è stato applicato; il test deve essere rieseguito per conferma.
+- **Dependency audit:** `npm ci` segnala una vulnerabilità high nel lockfile. Aggiunto step non bloccante che stampa package, severity, range e fixAvailable di `npm audit`; nessun `npm audit fix` automatico e nessun aggiornamento dipendenze alla cieca.
+- **Workflow:** la suite native ora esegue anche i test ReputaAI, AutoCare, LocalPost, flexible monetization, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division mapping, traceability e revenue reconciliation.
+- **AutoCare:** test locale Node del core eseguito con esito PASS su consumo, pieno-pieno, rifiuto rifornimento parziale, rollback km e primo pieno baseline; questo test locale non sostituisce CI/device QA.
+- **Stato:** fix e audit diagnostico registrati; CI completa sul nuovo head ancora da verificare. Nessuna release APK, merge o deploy produzione.
