@@ -43,3 +43,11 @@ Head verificato: `c8feed915503f1eb0864e43b4ce051e04d0b2911`.
 
 ## Limiti
 Questo è un audit di metadati GitHub e topologia dichiarata delle PR, non una revisione completa di ogni riga di codice. La mergeability può cambiare. Lo stato CI è uno snapshot; i run possono terminare dopo la consultazione. Nessuna PR è stata modificata, unita o chiusa.
+
+
+## Addendum 2026-12-29 — verifica CI dopo Competition Network deadline guard
+
+- Native app validation push sul commit codice `0e01ce3308c622490dd60d2f8c0c06e871b9e83b`: **SUCCESS**. Job `expo-check` SUCCESS; `android-release` SKIPPED perché manual-only. Il test di regressione del nuovo gate è incluso nel workflow.
+- Native app validation pull_request sul successivo commit documentale `9e0b946513801eda6bb42a6fad052c16044a7ac3`: avviata e in corso al momento della verifica; non anticipare l'esito.
+- `cross-platform-check` e `product-workspaces` per push sul branch continuano a riportare `failure` con zero job disponibili nell'API GitHub. Non esiste un log di job da cui dedurre la causa; lo stato è **diagnosi aperta**, non un test applicativo fallito identificato.
+- Nessun rerun o modifica alle definizioni workflow effettuato alla cieca; prima occorre recuperare la causa del mancato avvio dei job.
