@@ -93,6 +93,8 @@ jobs:
           exit 1
       - name: Install dependencies
         run: npm ci
+      - name: Generate premium CASHUP launcher icon
+        run: npx --yes sharp-cli -i assets/cashup-app-icon.svg -o assets/cashup-app-icon.png resize 1024 1024
       - name: Generate Android native project
         run: CI=1 npx expo prebuild --platform android --non-interactive
       - name: Use the preinstalled JDK without the Foojay resolver plugin
