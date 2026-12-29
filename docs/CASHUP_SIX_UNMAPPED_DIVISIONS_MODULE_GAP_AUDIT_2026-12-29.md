@@ -55,3 +55,21 @@ I seguenti ID sono proposte di design per rendere esplicita la responsabilità t
 - `ecosystem/module-economic-traceability.json`
 - `ecosystem/commercial-crosswalk-candidates-2026-12-25.json`
 - `scripts/test-module-economic-traceability.cjs`
+
+
+## Addendum 29/12/2026 — riallineamento semantico CASHUP Education
+
+La verifica delle specifiche esistenti ha individuato una classificazione correggibile senza creare un nuovo modulo:
+- Il modulo registry `education-courses` / **CASHUP Education** dichiara corsi, micro-learning, tutoring discovery, credenziali e progressi didattici.
+- La divisione-23 **Education & skills** ha scope corsi, percorsi formativi, valutazioni e tutor: corrispondenza diretta più precisa.
+- La divisione-17 **Simulation & education** conserva `languages`; il suo scope generale resta simulatori, apprendimento e sviluppo competenze.
+- La specifica esistente `ecosystem/module-specifications.json` conferma che `education-courses` è già un modulo autonomo con route `/education` e cinque workspace.
+
+**Correzione applicata sul branch:**
+- `ecosystem/module-economic-traceability.json`: `education-courses` riallineato da division-17 a division-23, con nome, scope, modelli di ricavo e gate della divisione 23.
+- `ecosystem/commercial-crosswalk-candidates-2026-12-25.json`: `education-courses` rimosso da `division-17.module_ids` e aggiunto a `division-23.module_ids`.
+- `scripts/test-division-module-coverage.cjs`: baseline aggiornata e asserzione esplicita che CASHUP Education appartenga alla divisione 23.
+
+**Conteggio aggiornato dopo la correzione:** 84 moduli, 84 mapping univoci; 28 divisioni con almeno un modulo; 5 divisioni senza modulo dedicato: division-05, division-06, division-25, division-27 e division-32. La proposta di creare un nuovo modulo `education-skills` è superseduta: non va creato un duplicato di CASHUP Education.
+
+La correzione è una classificazione tecnica, non una dichiarazione che il prodotto Education sia implementato o pronto alla vendita. Il modulo resta `planned`; nessuna funzionalità, spesa o attivazione è stata abilitata. Il test CI aggiornato deve ancora completarsi sul commit che contiene la correzione.
