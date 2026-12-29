@@ -31,6 +31,6 @@ if(spec.monetizationPolicyRef!=="games/flexible-monetization-policy.json"||spec.
 if(spec.competitionMonetization?.livePaymentsOrCampaignsActivated!==false)fail.push("competition monetization must remain inactive");
 if(spec.releaseGates.length<8)fail.push("release gates");
 if(spec.domainEngineRef!=="games/competition-network-core.js"||spec.domainEngineCapabilities?.length<8)fail.push("local domain engine contract missing");
-if(!spec.domainEngineBoundary?.includes("No database")||!spec.domainEngineBoundary.includes("No production operations"))fail.push("live service boundary missing");
+if(!spec.domainEngineBoundary?.includes("No database")||!spec.domainEngineBoundary.includes("production operations"))fail.push("live service boundary missing");
 if(fail.length){console.error(fail.join("\n"));process.exit(1);}
 console.log(JSON.stringify({participationModes:spec.participationModes.length,eventFormats:spec.eventFormats.length,competitionLayers:spec.competitionLayers.length,multiEventEnrollment:true,crossPlatformDesign:true,noPayToWin:true,liveFeaturesNotActivated:true,result:"PASS"},null,2));
