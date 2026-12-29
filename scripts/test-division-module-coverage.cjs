@@ -10,7 +10,6 @@ const crosswalk = read("ecosystem/commercial-crosswalk-candidates-2026-12-25.jso
 const expectedUnmapped = [
   "division-05",
   "division-06",
-  "division-23",
   "division-25",
   "division-27",
   "division-32"
@@ -39,6 +38,12 @@ if (JSON.stringify(actualUnmapped) !== JSON.stringify(expected)) {
 if (modules.length !== 84 || mappings.length !== 84) fail.push("expected 84 registry modules and 84 one-to-one mappings");
 if (divisions.length !== 33) fail.push("expected 33 economic divisions");
 const commercialById = new Map((crosswalk.economic || []).map((item) => [item.id, item]));
+const educationMapping = mappings.find((item) => item.module_id === "education-courses");
+const division17 = (crosswalk.economic || []).find((item) => item.id === "division-17");
+const division23 = (crosswalk.economic || []).find((item) => item.id === "division-23");
+if (educationMapping?.economic_division_id !== "division-23") fail.push("CASHUP Education must map to Education & skills (division-23)");
+if (division17?.module_ids?.includes("education-courses")) fail.push("CASHUP Education must not remain mapped to division-17");
+if (!division23?.module_ids?.includes("education-courses")) fail.push("division-23 crosswalk must include CASHUP Education");
 for (const id of expectedUnmapped) {
   const item = commercialById.get(id);
   if (!item) fail.push("commercial crosswalk lacks economic division: " + id);
