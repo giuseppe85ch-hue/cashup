@@ -1249,3 +1249,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **CI verificata:** native workflow push run `52624886486`, commit `619ad4c14b60d8ccf488557257b84cfb82bab094`, SUCCESS. Nel job `expo-check`: `test:competition-network-core` PASS e `test:competition-network` PASS; test core conferma lifecycle 10 stati, idempotenza, review moderata, 1 ricorso e PASS. Tutti gli altri step del job native risultano SUCCESS; Android release SKIPPED (manual-only).
 - **Stato prodotto:** il motore resta logica locale, non un servizio online. Nessuna route live, backend, database, auth, matchmaking, premi o pagamenti.
 - **Confini:** i ricorsi sono gestiti dal motore di dominio locale; restano necessari backend affidabile, identità/ruoli verificati, evidenze anti-cheat, persistenza e test di sicurezza prima dell'uso reale.
+
+
+## 2026-12-29 — CASHUP-20261229-COMPETITION-APPEAL-INDEPENDENCE
+- **Rafforzamento:** `resolveAppeal` rifiuta la decisione del medesimo moderatore che ha revisionato originariamente il risultato; serve un secondo moderatore/amministratore autorizzato.
+- **Test regressione:** aggiunto caso negativo per lo stesso moderatore e caso positivo per un revisore indipendente in `scripts/test-competition-network-core.cjs`.
+- **Motivo:** ridurre il conflitto di interesse nella revisione dei ricorsi e impedire che il controllo d'appello sia una semplice auto-conferma della decisione iniziale.
+- **Stato:** implementato sul branch di lavoro; CI del commit finale da verificare. Nessun servizio live, backend o processo di moderazione reale è stato attivato.
