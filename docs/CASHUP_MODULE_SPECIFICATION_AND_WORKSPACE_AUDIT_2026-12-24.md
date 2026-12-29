@@ -65,3 +65,17 @@ Il comando di test resta quello già configurato; la modifica aggiorna la descri
 2. Non chiamare le 420 workspace definitions “420 app” o “420 moduli operativi”.
 3. Prima di dichiarare cloud sync, applicare le migrazioni soltanto in ambiente autorizzato, testare RLS, optimistic concurrency, versioning e import; nessuna migrazione live è stata eseguita.
 4. Aggiornare la CI affinché segnali le discrepanze tra registry e spec e impedisca conteggi fuorvianti.
+
+
+## Addendum 29/12/2026 — registry aggiornato a 89 moduli
+
+Il conteggio iniziale di 84 moduli documentato in questo audit è uno snapshot storico. Il registry e le specifiche sono stati estesi con cinque moduli dedicati:
+- `mini-games-catalogue` — divisione 05;
+- `competition-network` — divisione 06;
+- `machines-mobility-world` — divisione 25;
+- `electric-motors-powertrain` — divisione 27;
+- `universal-customization-workshop` — divisione 32.
+
+Stato corrente verificato nei file del branch: 89 registry entries, 89 module specifications, 89 economic mappings univoci e 33/33 divisioni coperte. Ogni nuovo modulo ha cinque workspace specifici e resta `planned`; questa estensione non dichiara che le relative pagine, servizi o strumenti siano implementati.
+
+La verifica automatizzata è stata eseguita con esito PASS nella CI native run `52594257104`, commit codice `0fdf05c5bb5eb2e15ca30a5fccf775d3c630ce6b`. Il job Android release è stato skipped perché manual-only.
