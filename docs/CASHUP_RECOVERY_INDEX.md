@@ -545,3 +545,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Changelog append-only: evento `CASHUP-20261229-ECOSYSTEM-EXECUTION-001`.
 
 - `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`: vincolo economico permanente di autofinanziamento, copertura di cassa, dossier per divisione, evidenza degli incassi e gate per spesa/pilot/scala; policy documentale, non certificazione di redditività.
+
+- **Decisione 2026-12-29:** tutte le divisioni restano approvate; applicare la disciplina economica trovando una via sostenibile specifica per ciascuna, senza cancellazioni o riduzioni: vedere `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`.
