@@ -1222,3 +1222,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Stato prodotto:** 89 moduli registrati e specificati; tutti i cinque nuovi moduli restano `planned`. Copertura di registry/specification non equivale a implementazione delle route o delle funzioni.
 - **Workflow residui:** `cross-platform-check` e `product-workspaces` continuano a presentare failure senza job esposti in API; non inclusi nel PASS del native workflow e causa ancora da determinare.
 - **Governance:** nessuna spesa, provider, contratto, premio, pagamento, deploy produzione, migrazione Supabase o release.
+
+
+## 2026-12-29 — CASHUP-20261229-READINESS-DOCS-RECONCILIATION
+- **Documenti aggiornati:** recovery index, `CASHUP_MODULE_SPECIFICATION_AND_WORKSPACE_AUDIT_2026-12-24.md`, `CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md`.
+- **Motivo:** gli snapshot storici riportavano 84 moduli e sei divisioni scoperte; aggiunti addendum e correzioni d'indice per rendere esplicito che tali conteggi sono superati.
+- **Stato corrente:** 89 moduli, 89 specifiche, 89 mapping univoci e 33/33 divisioni coperte; i cinque moduli nuovi sono planned, non implementati.
+- **Prova CI di riferimento:** run `52594257104`, commit codice `0fdf05c5bb5eb2e15ca30a5fccf775d3c630ce6b`, PASS.
+- **Governance:** gli snapshot storici sono conservati e non sovrascritti; aggiunti soltanto addendum e note di supersessione.
