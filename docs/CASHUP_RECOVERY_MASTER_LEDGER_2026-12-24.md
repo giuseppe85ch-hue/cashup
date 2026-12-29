@@ -865,3 +865,13 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 - Questo è un gate fail-closed, non una certificazione dell'algoritmo contro movimenti del braccio: resta obbligatorio test fisico Xiaomi e verifica della correlazione temporale del detector prima di punti/premi.
 - `product-workspaces` run `52628626357` e `cross-platform-check` run `52628628317`: failure senza job; causa non determinata. Aggiunto workflow_dispatch al primo per futuri test manuali, senza risolvere la run vuota.
 - PR #47 ancora open/draft/non-merged. Nessun APK, merge, deploy produzione, Supabase live, spesa o partner attivati; UI/icona non approvate. Ecosistema preservato.
+
+
+## Addendum 30/12/2026 — CASHUP latest-head recheck (c60c412)
+- **Branch/head:** `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`, commit `c60c4129ccf7af202ea3a472b038e9a5c05c7d08`; PR #47 remains open/draft/non-merged, base `feature/cashup-motorsport-world-foundation-2026-12-27`.
+- **Native CI on exact head:** pull_request run `52628863183` COMPLETED/SUCCESS. Job `expo-check` SUCCESS, including dependency audit, vertical workspaces/economic safeguards, icon generation, Games catalog, native step-counter diagnostics, Expo compatibility and Expo Doctor. Job `android-release` SKIPPED; this run did not produce a new APK.
+- **Other workflows on exact head:** push run `52628859780` (`product-workspaces`) and `52628861875` (`cross-platform-check`) concluded FAILURE. The Jobs API returns zero jobs for both; no internal test result or root cause can be inferred. Do not mark them PASS and do not apply speculative changes.
+- **Preview:** Cloudflare Pages branch preview for `c60c412` reports deployment SUCCESS at `https://df802028.cashup-859.pages.dev`; this is a branch preview, not production.
+- **Visual assets:** the PR contains the new launcher icon generation and UI refresh; automated icon generation passed. User acceptance of the icon/UI and visual QA on the Xiaomi device are still outstanding; no design is considered finally approved.
+- **Steps:** fail-closed detector corroboration remains in the code and its automated diagnostic test passed. This does not certify physical step accuracy; Xiaomi Poco M7 tests remain necessary. Points/rewards remain disabled until physical accuracy and server-side anti-fraud gates pass.
+- **Governance:** no merge, production deployment, Supabase live mutation, provider activation, spending, contract, store submission or release was performed. Full ecosystem scope remains preserved.
