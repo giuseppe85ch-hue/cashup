@@ -1129,3 +1129,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Shopify Basic EU: €24/mese annuale o €32/mese mensile; benchmark store proprietario, non marketplace.
 - Google Maps Platform: free usage caps per SKU/categoria (Essentials 10k, Pro 5k, Enterprise 1k mensili per la maggior parte degli SKU); Dynamic Maps $7/1.000, Geocoding $5/1.000, Autocomplete $2.83/1.000, Place Details Essentials $5/1.000 oltre soglia; Embed/SDK con condizioni e limiti specifici.
 - Via candidata: seller SaaS e affiliate link-out prima del marketplace transazionale; directory/mappe embed e dataset verificati prima di chiamate Places/Routes a consumo. Nessuna API key, billing, seller o merchant contattato.
+
+
+## 2026-12-29 — CASHUP-20261229-NATIVE-CI-COST-AND-RELEASE-GATES
+- Limitati i trigger push del workflow native a `main`, `integration/**`, `feature/**` e ai percorsi di codice/prodotto; i branch `fix/**` vengono controllati dalla PR invece di avviare build ripetute su ogni push/documento.
+- Estesi i path filter pull_request a workspace verticali (`autocare`, `reputai`, `localpost`, `shared`), registri economici (`ecosystem`, `governance`) e asset.
+- Il job `android-release` ora è eseguibile solo con `workflow_dispatch` manuale. Nessuna APK build automatica su ogni push/PR; riduce uso runner/artefatti e impedisce di generare una nuova APK prima dell'approvazione UI.
+- Il job `expo-check` continua a eseguire dependency audit, workspace/economic tests, icon/catalog/Steps checks e Expo Doctor per le PR.
