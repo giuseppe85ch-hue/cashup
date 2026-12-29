@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "CASHUP",
   "stage": "ecosystem-scaffold",
-  "moduleCount": 84,
+  "moduleCount": 89,
   "categories": [
     "ai",
     "business",
@@ -699,6 +699,46 @@
       "description": "Workspace read-only per la mappa ordini, pagamenti, rimborsi, ledger, funding partner e liquidazioni; evidenzia i collegamenti provider/bancari mancanti, senza transazioni live.",
       "path": "/ecosystem/financial-commerce-reconciliation.html",
       "status": "beta"
+    },
+    {
+      "id": "mini-games-catalogue",
+      "name": "CASHUP Mini-Games",
+      "category": "games",
+      "description": "Separate mini-game catalogue, session delivery, per-title QA and independent counting; excluded from the main-games total.",
+      "path": "/mini-games",
+      "status": "planned"
+    },
+    {
+      "id": "competition-network",
+      "name": "CASHUP Competition Network",
+      "category": "sports",
+      "description": "Dedicated competition, tournament, matchmaking, team, club, ranking, appeals and fair-play orchestration; no live entry fees or prizes enabled.",
+      "path": "/competition",
+      "status": "planned"
+    },
+    {
+      "id": "machines-mobility-world",
+      "name": "CASHUP Machines & Mobility World",
+      "category": "mobility",
+      "description": "Dedicated multi-domain machines and mobility experience spanning the approved 16 families and concept backlog; concepts are not represented as playable products.",
+      "path": "/machines",
+      "status": "planned"
+    },
+    {
+      "id": "electric-motors-powertrain",
+      "name": "CASHUP Electric Motors & Powertrain",
+      "category": "technology",
+      "description": "Dedicated electric mobility and powertrain domain covering motors, batteries, charging, traction and applications; no engineering or safety claim without validation.",
+      "path": "/electric-mobility",
+      "status": "planned"
+    },
+    {
+      "id": "universal-customization-workshop",
+      "name": "CASHUP Universal Customization Workshop",
+      "category": "creator",
+      "description": "Cross-ecosystem customization, calibration, diagnostics, sandbox, preview, test, versioning and restore workspace; no direct unsafe device control.",
+      "path": "/customize",
+      "status": "planned"
     }
   ]
 }
