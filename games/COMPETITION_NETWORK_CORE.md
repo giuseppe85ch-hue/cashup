@@ -19,6 +19,7 @@ Transitions cannot be skipped. The module checks publication fields, minimum ros
 - submitResult(event, input, at): accepts one non-negative finite score per checked-in participant; idempotency keys reject payload reuse.
 - reviewResult(event, input, actor, at): permits moderator/administrator decisions in the domain contract, requires rejection reasons and prohibits self-review.
 - openAppeal(event, input, actor, at): records one owner-submitted appeal per result inside the appeal window.
+- resolveAppeal(event, input, actor, at): moderator/administrator upholds or overturns an appeal; overturning reverses the result decision and recomputes the leaderboard.
 
 Leaderboard ordering uses the configured higher/lower score direction and the explicitly supported tie-breakers earliest-valid-submission and participant-id-ascending.
 
@@ -28,7 +29,7 @@ The engine rejects paid entry, cash prizes and redeemable rewards unless separat
 
 ## Explicit non-claims
 
-This is NOT a live tournament service. It has no database, API, authentication, server clock, anti-cheat evidence verification, team roster/scoring engine, matchmaking, appeal adjudication or operations dashboard. Actor roles, ages, consent flags, region and scores are input data and are not trusted merely because this module accepts them. Production must verify identity, age/region, consent, permissions, time, result evidence and idempotency on a trusted server, with persistence, rate limits, privacy controls, moderation and security tests.
+This is NOT a live tournament service. It has no database, API, authentication, server clock, anti-cheat evidence verification, team roster/scoring engine, matchmaking or production operations dashboard. Actor roles, ages, consent flags, region and scores are input data and are not trusted merely because this module accepts them. Production must verify identity, age/region, consent, permissions, time, result evidence and idempotency on a trusted server, with persistence, rate limits, privacy controls, moderation and security tests.
 
 The component does not make the /competition route operational and does not authorize launch. All product/service activation gates in games/competition-network-policy.json remain in force.
 
@@ -39,4 +40,4 @@ Run:
 npm run test:competition-network-core
 npm run test:competition-network
 
-The regression covers lifecycle order, paid-entry/prize blocks, timezone validation, age/region/consent/capacity, roster lock, schedule windows, check-in, idempotent submissions, moderator permissions, self-review prevention, score ranking/tie-breaks, appeal deadlines and audit history.
+The regression covers lifecycle order, paid-entry/prize blocks, timezone validation, age/region/consent/capacity, roster lock, schedule windows, check-in, idempotent submissions, moderator permissions, self-review prevention, score ranking/tie-breaks, appeal deadlines, moderator appeal resolution/overturn and leaderboard recomputation, and audit history.
