@@ -1074,3 +1074,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Separazione:** cashback partner-funded resta in flusso separato dagli ads rewarded, con fondi ricevuti e riconciliati prima di promessa/payout.
 - **Test:** `scripts/test-flexible-monetization-policy.cjs` esteso per impedire regressioni su tali regole.
 - **Fonti:** Google AdMob Rewarded Ads policies e implementation guidance; nessuna integrazione o campagna attivata.
+
+
+## 2026-12-29 — CASHUP-20261229-VERTICAL-WORKSPACE-READINESS
+- Creato `docs/CASHUP_VERTICAL_WORKSPACES_READINESS_2026-12-29.md` con audit di ReputaAI Business, AutoCare AI e LocalPost.
+- ReputaAI: template statici, input manuale, storage browser e export JSON; nessuna AI reale, Google/Booking/Tripadvisor API o pubblicazione.
+- AutoCare: registro locale veicoli/rifornimenti/promemoria e consumo pieno-pieno; nessuna AI reale, OBD-II, diagnosi, cataloghi, notifiche cloud o integrazione officine.
+- LocalPost: generazione template locale e bozze; nessun AI reale, scheduler o collegamento social.
+- Hardening AutoCare: `autocare/core.js` ora rifiuta pieno parziale nel calcolo pieno-pieno e chilometraggio regressivo; test aggiunti in `scripts/test-autocare-workspace.cjs`. Commit core `b1f097b548ff8f2e3191fcf304dee97cb684ef25`; test `4f2fb25e0aa04aefb59733109613d6b17a0ab888`.
+- Nessun contatto, spesa, provider o dato cliente reale; test CI aggiornato non ancora confermato sul commit più recente.
