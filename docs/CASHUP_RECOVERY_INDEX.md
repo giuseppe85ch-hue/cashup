@@ -554,3 +554,6 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Tutte le divisioni e sezioni approvate restano approvate; la priorità operativa non riduce lo scope. La strategia va trovata elemento per elemento.
 
 - `CASHUP_33_DIVISION_ROUTE_REGISTER_2026-12-29.md`: registro iniziale di tutte le 33 divisioni economiche, con scope, stato sorgente, mapping ai moduli, ipotesi ricavi/percorso e campi di ricerca/collaudo. Distingue chiaramente ipotesi da strategie validate; evidenzia 6 divisioni senza mapping modulo nel crosswalk corrente. Il mapping delle 26 superfici monetizzazione usa ID funzionali e richiede crosswalk semantico, non join per ID.
+
+- `CASHUP_33_DIVISION_ROUTE_STRATEGY_CANDIDATES_2026-12-29.md`: prima ipotesi candidata di percorso commerciale, esperimento minimo e gate per tutte le 33 divisioni. Ipotesi non validate, nessuna attivazione autorizzata.
+- `CASHUP_PULL_REQUEST_DEPENDENCY_AND_CI_AUDIT_2026-12-29.md`: snapshot topologia PR #32, #41–#47, sovrapposizioni/dipendenze e CI sul head #47; PR dirty e failure documentati senza merge.
