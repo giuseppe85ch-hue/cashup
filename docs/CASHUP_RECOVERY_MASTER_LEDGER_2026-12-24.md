@@ -846,3 +846,13 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 - Cloudflare Pages branch preview sul medesimo head: SUCCESS, `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; non è deploy di produzione.
 - I workflow `cross-platform-check.yml` run `52143763805` e `product-workspaces.yml` run `52143762570` risultano ancora run-level FAILURE con zero job registrati. I file YAML sono stati recuperati e i trigger/job appaiono presenti, ma non è stata individuata una causa certa; non dichiarare eseguiti i test di quei workflow e non applicare correzioni speculative.
 - PR #46 resta open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione.
+
+
+## Addendum 29/12/2026 — verifica di prosecuzione PR #47
+- Head verificato: `a4de9e24b065f4063220e9e1377edb9460d1e906`, branch `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`; PR #47 open/draft/non-merged, base `feature/cashup-motorsport-world-foundation-2026-12-27`.
+- Native CI sul head corrente run `52627386874`: SUCCESS per `expo-check`; `android-release` SKIPPED. La build APK/emulatore del run `52573625351` appartiene a un checkpoint precedente e non va presentata come build sul head corrente.
+- `product-workspaces` run `52627380473` e `cross-platform-check` run `52627379023`: FAILURE a livello run, zero job restituiti anche dall'endpoint jobs. Causa non determinata; nessun PASS/FAIL dei singoli test può essere inferito.
+- Rilettura del codice nativo conferma il difetto già auditato: detector solo diagnostico, accelerometro non classificante, fallback permissivo quando il detector non è registrato. Non è stato applicato un filtro arbitrario senza tracce reali, perché potrebbe eliminare passi validi e non dimostrerebbe di risolvere i falsi positivi.
+- UI: WebView carica URL remoto; build APK non identifica da sola la revisione remota visualizzata. CSS e icona precedenti restano non accettati/non definitivi.
+- QA fisico Xiaomi ancora obbligatorio (immobile 15 min, 100 oscillazioni, 100/1.000 passi, mano/tasca, foreground/background). Punti e premi disabilitati fino ad accuratezza ripetibile e antifrode server-side.
+- Nessuna modifica codice, APK nuova, modifica Supabase live, merge, deploy produzione, spesa o attivazione partner in questo checkpoint. Ecosistema completo preservato.
