@@ -1,7 +1,7 @@
 name: CASHUP product workspace checks
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "integration/**"]
     paths:
       - "localpost/**"
       - "reputai/**"
