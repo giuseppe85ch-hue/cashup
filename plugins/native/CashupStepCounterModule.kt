@@ -65,6 +65,8 @@ class CashupStepCounterModule(
       putDouble("detectorEventsToday", preferences.getLong("detector_events_today", 0L).toDouble())
       putDouble("accelerometerSamplesToday", preferences.getLong("accelerometer_samples_today", 0L).toDouble())
       putDouble("lastRawCounterDelta", preferences.getLong("last_raw_delta", 0L).toDouble())
+      putDouble("lastDetectorDelta", preferences.getLong("last_detector_delta", 0L).toDouble())
+      putDouble("rejectedCounterStepsToday", preferences.getLong("rejected_counter_steps_today", 0L).toDouble())
       putDouble("lastCounterIntervalSeconds", preferences.getFloat("last_delta_seconds", 0f).toDouble())
       putDouble("maxLinearAcceleration", preferences.getFloat("max_linear_acceleration", 0f).toDouble())
     }
