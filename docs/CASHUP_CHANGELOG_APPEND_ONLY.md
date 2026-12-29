@@ -1049,3 +1049,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 ## 2026-12-29 — CASHUP-20261229-CROSSWALK-TRANSVERSAL-CORRECTION
 - Corretto il mapping inverso delle divisioni trasversali: division-01 core, division-28 advertising, division-29 affiliate/partner, division-30 localization, division-31 trust/safety e division-32 customization sono ora esplicitate come overlay sulle superfici applicabili, non associate a una sola superficie per errore.
 - Le 26 superfici mantengono le classificazioni funzionali free/paid/advertising/affiliate/partner; i mapping restano semantici e non dimostrano implementazione o ricavi.
+
+
+## 2026-12-29 — CASHUP-20261229-ADS-AFFILIATE-PAYOUT-RESEARCH
+- Creato `docs/CASHUP_ADS_AFFILIATE_PAYOUT_POLICY_RESEARCH_2026-12-29.md` da fonti ufficiali Awin, Amazon Associates e Google AdMob.
+- Awin publisher: iscrizione presentata come gratuita ma soggetta ad approvazione; advertiser Access da €99/mese + IVA e tracking 3,5%, Accelerate da €199/mese + IVA e 30% della commissione publisher; non attivare fee fisse prima di ricavi.
+- Amazon Associates: payout circa 60 giorni dopo fine mese e soglia €25 per bonifico/buono regalo; commissioni variabili per categoria.
+- AdMob EUR: soglia pagamento €70; rewarded ads vietano premi monetari diretti, gift card e punti convertibili in denaro; solo vantaggi interni non trasferibili/convertibili. Separare completamente cashback partner-funded dagli annunci rewarded.
+- Nessuna candidatura, account, tracking, campagna o spesa attivata.
