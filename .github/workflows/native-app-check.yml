@@ -35,18 +35,33 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm ci
-      - name: Report dependency audit findings
+      - name: Generate and verify patched dependency lock candidate
         run: |
-          npm audit --json > "$RUNNER_TEMP/cashup-npm-audit.json" || true
+          npm pkg set "overrides.node-forge=1.5.0"
+          npm install --package-lock-only --ignore-scripts
+          npm ci
+          npm ls node-forge
+          npm audit --json > "$RUNNER_TEMP/cashup-npm-audit-after.json" || true
           node - <<'NODE'
           const fs = require("node:fs");
-          const report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/cashup-npm-audit.json", "utf8"));
+          const report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/cashup-npm-audit-after.json", "utf8"));
           const entries = Object.entries(report.vulnerabilities || {});
-          console.log("Dependency vulnerability count:", entries.length);
+          console.log("Dependency vulnerabilities after node-forge override:", entries.length);
           for (const [name, item] of entries) {
             console.log(JSON.stringify({name, severity:item.severity, isDirect:item.isDirect, range:item.range, fixAvailable:item.fixAvailable, via:item.via}));
           }
+          if (entries.some(([, item]) => item.severity === "high" || item.severity === "critical")) {
+            console.log("Review remaining high/critical advisories before merging the candidate.");
+          }
           NODE
+      - name: Upload patched dependency lock candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: cashup-node-forge-security-lock-candidate
+          path: |
+            package.json
+            package-lock.json
+          if-no-files-found: error
       - name: Validate vertical workspaces and economic safeguards
         run: |
           npm run test:reputaai
