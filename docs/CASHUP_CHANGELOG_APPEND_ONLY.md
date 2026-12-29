@@ -1256,3 +1256,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Test regressione:** aggiunto caso negativo per lo stesso moderatore e caso positivo per un revisore indipendente in `scripts/test-competition-network-core.cjs`.
 - **Motivo:** ridurre il conflitto di interesse nella revisione dei ricorsi e impedire che il controllo d'appello sia una semplice auto-conferma della decisione iniziale.
 - **Stato:** implementato sul branch di lavoro; CI del commit finale da verificare. Nessun servizio live, backend o processo di moderazione reale è stato attivato.
+
+
+## 2026-12-29 — CASHUP-20261229-MODULE-DIVISION-TRACEABILITY-RECONCILIATION
+- Riletti i registri canonici `ecosystem/modules.json`, `ecosystem/module-economic-traceability.json`, `ecosystem/cost-funding-matrix.json`.
+- Snapshot verificato: 89 moduli, 89 mapping unici, 33 divisioni tutte coperte; stati 1 active, 10 beta, 78 planned.
+- I sei gap del precedente audit da 84 moduli risultano ora mappati: division-05 `mini-games-catalogue`; division-06 `competition-network`; division-23 `education-courses`; division-25 `machines-mobility-world`; division-27 `electric-motors-powertrain`; division-32 `universal-customization-workshop`.
+- Nuovo dossier: `docs/CASHUP_DIVISION_MODULE_TRACEABILITY_RECONCILIATION_2026-12-29.md`; indice recovery aggiornato.
+- Interpretazione: la copertura 89/33 è solo tracciabilità di registro, non readiness, implementazione o ricavi. Le sei nuove associazioni sono moduli `planned`. Nessuna divisione rimossa o ridotta.
