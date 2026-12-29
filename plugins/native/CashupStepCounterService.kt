@@ -224,8 +224,16 @@ class CashupStepCounterService : Service(), SensorEventListener {
           elapsedSeconds = if (previousElapsed >= 0L && sample.timestamp >= previousElapsed) {
             (sample.timestamp - previousElapsed) / 1_000_000_000.0
           } else 0.0
-          val maximumPlausibleDelta = (elapsedSeconds * 4.0).toLong() + 30L
-          if (delta <= maximumPlausibleDelta) todayTotal += delta
+          val maximumPlausibleDelta = (elapsedSeconds * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
+          if (delta <= maximumPlausibleDelta) {
+            todayTotal += delta
+            preferences.edit().putLong("rejected_counter_steps_today", preferences.getLong("rejected_counter_steps_today", 0L)).apply()
+          } else {
+            preferences.edit().putLong(
+              "rejected_counter_steps_today",
+              preferences.getLong("rejected_counter_steps_today", 0L) + delta
+            ).apply()
+          }
         } else {
           val secondsSinceBoot = sample.timestamp / 1_000_000_000.0
           val maximumSinceBoot = (secondsSinceBoot * 4.0).toLong() + 30L
@@ -263,5 +271,9 @@ class CashupStepCounterService : Service(), SensorEventListener {
     const val ACTION_STOP = "com.cashup.mobile.action.STOP_STEP_TRACKING"
     private const val CHANNEL_ID = "cashup-step-tracking"
     private const val NOTIFICATION_ID = 2417
+    // Human walking cadence is normally below this ceiling; keep only a tiny batching allowance.
+    // This rejects implausible bursts but is not a full arm-swing classifier.
+    private const val MAX_PLAUSIBLE_STEPS_PER_SECOND = 3.2
+    private const val MAX_COUNTER_DELTA_GRACE = 2L
   }
 }
