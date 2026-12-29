@@ -8,8 +8,8 @@ Ricerca preliminare sui modelli di ricavo pubblicitari/affiliate senza attivare 
 ### Awin
 - La pagina italiana Awin per affiliate partner presenta l'iscrizione publisher come gratuita, senza costi iniziali, con accesso a oltre 30.000 brand dopo approvazione.
 - La FAQ Awin dichiara che l'application publisher è soggetta a verifica di conformità e approvazione; il publisher deve descrivere sito, social, newsletter o altri canali promozionali.
-- Per advertiser, Awin Access è indicato a €99/mese + IVA e tracking fee del 3,5% sulle transazioni; Awin Accelerate da €199/mese + IVA e tracking fee pari al 30% della commissione pagata al publisher. La FAQ indica un primo mese gratuito per Awin Access, ma i termini devono essere verificati prima di ogni impegno.
-- Una pagina procedurale Awin più vecchia menziona un deposito di €5 per la candidatura; le pagine attuali publisher pricing/FAQ indicano iscrizione gratuita. Trattare la discrepanza come da confermare per iscritto, non assumere un costo o una gratuità senza verifica.
+- Per advertiser, Awin Access è indicato a €99/mese + IVA e tracking fee del 3,5% sul valore della transazione; Awin Accelerate da €199/mese + IVA e tracking fee del 2,5% sul valore della transazione. Awin Access pubblica primo mese gratuito ma contratto minimo di 3 mesi e preavviso di cancellazione di 14 giorni; i termini devono essere verificati prima di ogni impegno.
+- La pagina ufficiale Awin publisher pricing indica iscrizione gratuita e nessun costo nascosto; la procedura di candidatura prevede revisione manuale e verifica identità.
 - Implicazione CASHUP: candidarsi come publisher solo quando sito/app e disclosure sono pronti; non comprare Awin advertiser access per trovare affiliati finché ricavi contrattualizzati non coprono fee fisse e tracking.
 
 ### Amazon Associates Italia
