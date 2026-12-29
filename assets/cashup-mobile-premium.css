@@ -59,3 +59,86 @@ body:has(#catalog) .toolbar{gap:12px}
 body:has(#catalog) .chip,body:has(#catalog) button{border:1px solid rgba(84,217,237,.24);border-radius:12px;background:#152a34;color:#dff4f2}
 body:has(#catalog) .chip[aria-pressed=true]{background:var(--cu-green);color:#06251c;border-color:transparent}
 body:has(#catalog) footer{border-color:var(--cu-line)}
+
+/* CASHUP flagship mobile direction — stronger hierarchy, depth and signature accents */
+body:has(#home) header{
+  min-height:76px;padding:14px clamp(18px,4vw,30px);
+  background:linear-gradient(180deg,rgba(8,19,24,.97),rgba(7,13,18,.9));
+  box-shadow:0 10px 32px rgba(0,0,0,.2)
+}
+body:has(#home) .logo{
+  display:flex;align-items:center;gap:10px;font-size:26px;font-weight:900;
+  letter-spacing:2.8px;color:#e9fff7;text-shadow:none
+}
+body:has(#home) .logo:before{
+  content:"";width:31px;height:31px;flex:0 0 31px;border-radius:10px;
+  background:linear-gradient(145deg,#8af5c9 0%,#24d69a 55%,#08765e 100%);
+  box-shadow:0 0 22px rgba(53,230,161,.28),inset 0 1px 0 rgba(255,255,255,.55);
+  clip-path:polygon(0 0,100% 0,100% 28%,35% 28%,35% 72%,72% 72%,72% 100%,0 100%)
+}
+body:has(#home) .logo span{color:var(--cu-gold)}
+body:has(#home) header small{
+  padding:8px 11px;border:1px solid rgba(231,197,106,.22);border-radius:999px;
+  background:rgba(231,197,106,.06);color:#e9d58f;font-size:9px;letter-spacing:1.35px
+}
+body:has(#home) #home>h1{
+  margin-top:23px;font-size:clamp(31px,8vw,43px);line-height:1.05;
+  letter-spacing:-1.6px;max-width:680px
+}
+body:has(#home) #home>h1:after{
+  content:"";display:block;width:68px;height:3px;margin-top:15px;border-radius:3px;
+  background:linear-gradient(90deg,var(--cu-green),var(--cu-gold),transparent)
+}
+body:has(#home) #home>.muted{font-size:15px;max-width:520px}
+body:has(#home) .balance{
+  min-height:190px;padding:25px 24px;border-radius:26px;
+  background:radial-gradient(circle at 88% 18%,rgba(84,217,237,.18),transparent 30%),
+    linear-gradient(132deg,#124d40 0%,#102d36 58%,#101b2a 100%);
+  border:1px solid rgba(94,235,190,.34);
+  box-shadow:0 18px 48px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)
+}
+body:has(#home) .balance:before{
+  content:"";position:absolute;right:26px;bottom:-74px;width:190px;height:190px;
+  border:1px solid rgba(231,197,106,.23);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(231,197,106,.035),0 0 0 38px rgba(84,217,237,.025)
+}
+body:has(#home) .balance .amount{position:relative;z-index:1}
+body:has(#home) #home>h2,body:has(#home) #ecosystem>h2{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:20px
+}
+body:has(#home) #home>h2:before,body:has(#home) #ecosystem>h2:before{
+  content:"";width:4px;height:19px;border-radius:4px;background:linear-gradient(var(--cu-green),var(--cu-cyan))
+}
+body:has(#home) #home>.grid .card{
+  min-height:166px;padding:18px;border-radius:21px;
+  background:linear-gradient(150deg,rgba(25,48,57,.98),rgba(11,24,31,.99));
+  box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045)
+}
+body:has(#home) #home>.grid .card:before{
+  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;
+  background:linear-gradient(90deg,rgba(53,230,161,.55),rgba(84,217,237,.16),transparent)
+}
+body:has(#home) #home>.grid .emoji{
+  width:51px;height:51px;border-radius:17px;
+  background:linear-gradient(145deg,rgba(31,93,79,.9),rgba(17,42,52,.98));
+  border-color:rgba(84,217,237,.26)
+}
+body:has(#home) #home>.grid .card h3{font-size:15px;letter-spacing:-.25px}
+body:has(#home) #home>.grid .card p{font-size:12.5px;line-height:1.55}
+body:has(#home) nav{
+  padding-left:8px;padding-right:8px;background:rgba(6,14,20,.96);
+  border-top:1px solid rgba(84,217,237,.2);box-shadow:0 -14px 36px rgba(0,0,0,.35)
+}
+body:has(#home) nav button{border-radius:15px;font-size:10.5px;letter-spacing:.01em}
+body:has(#home) nav button.active{
+  color:#65edb7;background:linear-gradient(145deg,rgba(53,230,161,.16),rgba(84,217,237,.07));
+  box-shadow:inset 0 0 0 1px rgba(53,230,161,.25),0 4px 16px rgba(53,230,161,.08)
+}
+@media(min-width:700px){
+  body:has(#home) #home>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  body:has(#home) .balance{padding:30px}
+}
+@media(max-width:390px){
+  body:has(#home) header small{font-size:8px;padding:7px 8px}
+  body:has(#home) #home>.grid .card{min-height:150px;padding:15px}
+}
