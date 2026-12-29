@@ -567,3 +567,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_MARKET_VALIDATION_REPUTAAI_AUTOCARE_2026-12-29.md`: benchmark preliminare dei prezzi pubblici di concorrenti per ReputaAI Hospitality e AutoCare AI; verifica prerequisiti Google Business Profile API e percorsi MVP a costo zero. Nessuna intervista o attivazione eseguita.
 
 - `CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md`: snapshot degli 84 moduli e 33 divisioni: 1 active, 10 beta, 73 planned; dettaglia moduli per divisione e 6 divisioni senza mapping.
+
+- `CASHUP_ADS_AFFILIATE_PAYOUT_POLICY_RESEARCH_2026-12-29.md`: ricerca su Awin publisher vs advertiser, Amazon payout, soglia AdMob €70 e policy Rewarded Ads; vietato collegare rewarded ads a denaro/cashback/gift card o punti convertibili.
