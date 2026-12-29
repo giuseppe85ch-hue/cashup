@@ -250,6 +250,9 @@
     const appeal = event.appeals.find(x => x.submissionId === input.submissionId);
     if (!appeal) fail("Unknown appeal");
     if (appeal.participantId === reviewerId) fail("Self-review is prohibited");
+    const appealedResult = event.resultSubmissions.find(x => x.submissionId === input.submissionId);
+    if (!appealedResult) fail("Appealed result is missing");
+    if (appealedResult.reviewedBy === reviewerId) fail("Appeal must be reviewed by a different moderator");
     if (appeal.status !== "pending") fail("Appeal already resolved");
     if (!["upheld","overturned"].includes(input.decision)) fail("Invalid appeal decision");
     const reason = text(input.reason, "appeal resolution reason", 500);
