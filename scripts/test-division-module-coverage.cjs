@@ -7,12 +7,13 @@ const registry = read("ecosystem/modules.json");
 const matrix = read("ecosystem/cost-funding-matrix.json");
 const trace = read("ecosystem/module-economic-traceability.json");
 const crosswalk = read("ecosystem/commercial-crosswalk-candidates-2026-12-25.json");
-const expectedUnmapped = [
-  "division-05",
-  "division-06",
-  "division-25",
-  "division-27",
-  "division-32"
+const expectedUnmapped = [];
+const expectedNewModules = [
+  { id: "mini-games-catalogue", division: "division-05", route: "/mini-games" },
+  { id: "competition-network", division: "division-06", route: "/competition" },
+  { id: "machines-mobility-world", division: "division-25", route: "/machines" },
+  { id: "electric-motors-powertrain", division: "division-27", route: "/electric-mobility" },
+  { id: "universal-customization-workshop", division: "division-32", route: "/customize" }
 ];
 const fail = [];
 const modules = registry.modules || [];
@@ -35,9 +36,22 @@ const expected = [...expectedUnmapped].sort();
 if (JSON.stringify(actualUnmapped) !== JSON.stringify(expected)) {
   fail.push("unmapped division baseline changed; review architecture and update this guard intentionally");
 }
-if (modules.length !== 84 || mappings.length !== 84) fail.push("expected 84 registry modules and 84 one-to-one mappings");
+if (modules.length !== 89 || mappings.length !== 89 || registry.moduleCount !== 89) fail.push("expected 89 registry modules and 89 one-to-one mappings");
 if (divisions.length !== 33) fail.push("expected 33 economic divisions");
 const commercialById = new Map((crosswalk.economic || []).map((item) => [item.id, item]));
+const specifications = read("ecosystem/module-specifications.json");
+if (specifications.moduleCount !== 89 || specifications.modules.length !== 89) fail.push("expected 89 module specifications");
+const specById = new Map(specifications.modules.map((item) => [item.moduleId, item]));
+for (const expectedModule of expectedNewModules) {
+  const registryModule = modules.find((item) => item.id === expectedModule.id);
+  const specification = specById.get(expectedModule.id);
+  const mapping = mappings.find((item) => item.module_id === expectedModule.id);
+  const commercial = commercialById.get(expectedModule.division);
+  if (!registryModule || registryModule.status !== "planned" || registryModule.path !== expectedModule.route) fail.push("new registry module mismatch: " + expectedModule.id);
+  if (!specification || specification.readiness !== "planned" || specification.route !== expectedModule.route || specification.workspaces.length < 5) fail.push("new module specification incomplete: " + expectedModule.id);
+  if (!mapping || mapping.economic_division_id !== expectedModule.division) fail.push("new module economic mapping mismatch: " + expectedModule.id);
+  if (!commercial?.module_ids?.includes(expectedModule.id)) fail.push("commercial crosswalk missing module: " + expectedModule.id);
+}
 const educationMapping = mappings.find((item) => item.module_id === "education-courses");
 const division17 = (crosswalk.economic || []).find((item) => item.id === "division-17");
 const division23 = (crosswalk.economic || []).find((item) => item.id === "division-23");
@@ -64,7 +78,7 @@ console.log(JSON.stringify({
   oneToOneModuleMappings: mappedModules.size,
   economicDivisions: divisions.length,
   divisionsWithModules: mappedDivisions.size,
-  documentedUnmappedDivisions: actualUnmapped,
+  documentedUnmappedDivisions: actualUnmapped,\n  newDedicatedModules: expectedNewModules.map((item) => item.id),
   candidateCommercialRoutesPresent: true,
   implementationOrActivationClaimed: false
 }, null, 2));
