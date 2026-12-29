@@ -1264,3 +1264,5 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - I sei gap del precedente audit da 84 moduli risultano ora mappati: division-05 `mini-games-catalogue`; division-06 `competition-network`; division-23 `education-courses`; division-25 `machines-mobility-world`; division-27 `electric-motors-powertrain`; division-32 `universal-customization-workshop`.
 - Nuovo dossier: `docs/CASHUP_DIVISION_MODULE_TRACEABILITY_RECONCILIATION_2026-12-29.md`; indice recovery aggiornato.
 - Interpretazione: la copertura 89/33 è solo tracciabilità di registro, non readiness, implementazione o ricavi. Le sei nuove associazioni sono moduli `planned`. Nessuna divisione rimossa o ridotta.
+
+- **Riconciliazione traceability:** aggiornato `ecosystem/module-economic-traceability.json` con `as_of: 2026-12-29` dopo verifica 89/89 moduli e 33/33 divisioni; nessun contenuto di scope o mapping rimosso.
