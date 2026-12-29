@@ -78,7 +78,8 @@ console.log(JSON.stringify({
   oneToOneModuleMappings: mappedModules.size,
   economicDivisions: divisions.length,
   divisionsWithModules: mappedDivisions.size,
-  documentedUnmappedDivisions: actualUnmapped,\n  newDedicatedModules: expectedNewModules.map((item) => item.id),
+  documentedUnmappedDivisions: actualUnmapped,
+  newDedicatedModules: expectedNewModules.map((item) => item.id),
   candidateCommercialRoutesPresent: true,
   implementationOrActivationClaimed: false
 }, null, 2));
