@@ -51,3 +51,11 @@ Non introdurre filtri finché non sono disponibili campioni grezzi sufficienti p
 
 ## 7. Stato conclusivo di questo audit
 **Implementazione Android presente nel branch; compilazione/CI non equivale a test fisico; accuratezza non validata; anti-frode non completa; premi sospesi.** Il contapassi non è dichiarato risolto e non blocca il resto dell'ecosistema.
+
+
+## Addendum 29/12/2026 — user-reported false positives and burst-gate change
+- Nuova prova fisica riferita dall'utente sul telefono: da fermo, seduto o sdraiato, il solo movimento del braccio fa aumentare il contatore di circa 20–30 passi. Questo è un fallimento reale di accuratezza e supersede ogni precedente nota qualitativa positiva non accompagnata da misure ripetibili.
+- Debolezza individuata nel codice: il gate precedente consentiva `elapsedSeconds * 4 + 30` passi per intervallo, quindi ammetteva incrementi brevi e implausibili.
+- Nel branch di correzione `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29` il gate è stato ristretto a `elapsedSeconds * 3.2 + 2` passi per intervallo. Gli incrementi oltre il limite vengono scartati e il contatore grezzo avanza alla nuova baseline.
+- Questo è un filtro anti-burst conservativo, NON un classificatore completo braccio/camminata. Non dichiarare risolto il problema finché non è stato testato sul dispositivo fisico con telefono in mano, tasca e fermo su superficie, oltre a camminata controllata.
+- Premi e punti collegati ai passi restano sospesi.
