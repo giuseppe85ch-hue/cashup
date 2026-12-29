@@ -579,3 +579,6 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `.github/workflows/{product-workspaces,cross-platform-check,native-app-check}.yml`: corretti i trigger CI per includere branch `fix/**` nei push e `feature/**` come base delle PR stacked, così i test di prodotto/piattaforma possono coprire PR #47 e le correzioni sui branch fix.
 
 - `.github/workflows/native-app-check.yml`: aggiunto step CI per eseguire test ReputaAI, AutoCare, LocalPost, policy monetizzazione, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division mapping, traceability e revenue reconciliation.
+
+- `package.json` + `package-lock.json`: pin transitive `node-forge` to patched 1.5.0 (was 1.4.5) using a root npm override; generated lock candidate verified in CI with `npm audit` reporting 0 vulnerabilities.
+- `.github/workflows/native-app-check.yml`: dependency audit now lists `node-forge` and fails the gate on high/critical advisories.
