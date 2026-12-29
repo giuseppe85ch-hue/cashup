@@ -566,7 +566,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 - `CASHUP_MARKET_VALIDATION_REPUTAAI_AUTOCARE_2026-12-29.md`: benchmark preliminare dei prezzi pubblici di concorrenti per ReputaAI Hospitality e AutoCare AI; verifica prerequisiti Google Business Profile API e percorsi MVP a costo zero. Nessuna intervista o attivazione eseguita.
 
-- `CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md`: snapshot degli 84 moduli e 33 divisioni: 1 active, 10 beta, 73 planned; dettaglia moduli per divisione e 6 divisioni senza mapping.
+- `CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md`: snapshot storico iniziale degli 84 moduli e 6 gap; superseduto dall'aggiornamento del 29/12 a 89 moduli e 33/33 divisioni coperte (cinque nuovi moduli planned).
 
 - `CASHUP_ADS_AFFILIATE_PAYOUT_POLICY_RESEARCH_2026-12-29.md`: ricerca su Awin publisher vs advertiser, Amazon payout, soglia AdMob €70 e policy Rewarded Ads; vietato collegare rewarded ads a denaro/cashback/gift card o punti convertibili.
 
@@ -593,14 +593,14 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 
 ## 29/12/2026 — audit delle sei divisioni senza modulo dedicato
-- `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md`: verifica diretta di registry, matrice economica, traceability e crosswalk; 84/84 moduli esistenti mappati univocamente, 27/33 divisioni con modulo, 6 divisioni senza modulo dedicato (05, 06, 23, 25, 27, 32). Contiene sei proposte di moduli candidati, non inserite nel registry e non approvate come implementazione. Nessuna modifica applicativa o attivazione.
+- `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md`: audit storico iniziale delle sei lacune, con addendum successivo che riallinea Education e registra cinque moduli dedicati. Stato corrente: 89 moduli, 33/33 divisioni coperte; cinque moduli nuovi restano planned e non implementati.
 
-- `scripts/test-division-module-coverage.cjs` + `npm run test:division-module-coverage`: aggiunto guard automatizzato per 84 moduli mappati una sola volta, 33 divisioni e baseline esplicita delle sei divisioni ancora senza modulo; verifica anche la presenza delle rotte commerciali candidate. Integrato in `.github/workflows/native-app-check.yml`. La logica è stata verificata anche in CI native: run `52591421019`, commit codice `952746edb90e34103372bf03db6d315203c7d3fb`, `expo-check` SUCCESS e `test:division-module-coverage` PASS; Android release SKIPPED perché manual-only. `product-workspaces` e `cross-platform-check` restano failure con zero job esposti, causa non determinata.
+- `scripts/test-division-module-coverage.cjs` + `npm run test:division-module-coverage`: aggiunto guard automatizzato, poi esteso da 84 a 89 moduli per verificare 89 mapping univoci e 33/33 divisioni coperte. Integrato in `.github/workflows/native-app-check.yml`. La logica è stata verificata anche in CI native: run `52591421019`, commit codice `952746edb90e34103372bf03db6d315203c7d3fb`, `expo-check` SUCCESS e `test:division-module-coverage` PASS; Android release SKIPPED perché manual-only. `product-workspaces` e `cross-platform-check` restano failure con zero job esposti, causa non determinata.
 
 - **Riallineamento successivo:** `education-courses` / CASHUP Education è stato spostato dalla divisione-17 alla divisione-23 in traceability e crosswalk perché lo scope coincide con Education & skills. Copertura aggiornata: 28/33; restano cinque divisioni senza modulo dedicato (05, 06, 25, 27, 32). Nessun modulo nuovo o duplicato; test CI aggiornato in attesa di esito.
 
 - **CI del riallineamento Education:** run `52591919814` sul commit `e4b0072737b1af5f713b1074127a59c73e27e111`: `expo-check` SUCCESS; `test:module-economic-traceability` e `test:division-module-coverage` PASS; 28/33 divisioni coperte, 5 gap espliciti. Android release SKIPPED (manual-only). `product-workspaces` e `cross-platform-check` restano non risolti: failure senza job esposti.
 
-- **Copertura moduli completata a livello di registry/specification:** aggiunti cinque moduli dedicati per divisioni 05, 06, 25, 27 e 32. Conteggio aggiornato a 89 moduli, 89 specifiche e 89 mapping; 33/33 divisioni coperte. Tutti i cinque nuovi moduli restano `planned`: non equivalgono a implementazione software o funzionalità live. Audit dettagliato in `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md`; nuovo test esteso in attesa di CI.
+- **Copertura moduli completata a livello di registry/specification:** aggiunti cinque moduli dedicati per divisioni 05, 06, 25, 27 e 32. Conteggio aggiornato a 89 moduli, 89 specifiche e 89 mapping; 33/33 divisioni coperte. Tutti i cinque nuovi moduli restano `planned`: non equivalgono a implementazione software o funzionalità live. Audit dettagliato in `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md`; nuovo test esteso verificato in CI run `52594257104` (PASS).
 
 - **CI finale 89 moduli:** run `52594253801` (push) e `52594257104` (pull_request), commit `0fdf05c5bb5eb2e15ca30a5fccf775d3c630ce6b`, entrambi SUCCESS. `test:module-economic-traceability` e `test:division-module-coverage` PASS: 89/89 moduli mappati, 33/33 divisioni coperte, zero gap. Expo Doctor 18/18. Android release SKIPPED (manual-only). `cross-platform-check` e `product-workspaces` restano failure senza job esposti, non inclusi nel PASS.
