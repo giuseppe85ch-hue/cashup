@@ -584,3 +584,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `.github/workflows/native-app-check.yml`: dependency audit now lists `node-forge` and fails the gate on high/critical advisories.
 
 - `.github/workflows/native-app-check.yml` e `.github/workflows/cross-platform-check.yml`: concurrency group distinto per push e pull_request per evitare che eventi differenti sullo stesso branch si cancellino a vicenda.
+
+- `CASHUP_MARKET_VALIDATION_MARKETPLACE_MAPS_2026-12-29.md`: benchmark fee Etsy/eBay/Shopify e costi Google Maps Platform; propone test SaaS seller, affiliate link-out e directory/mappe a basso costo prima del marketplace transazionale.
