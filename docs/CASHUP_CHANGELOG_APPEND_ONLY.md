@@ -920,3 +920,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Cloudflare Pages branch preview sul medesimo head: SUCCESS, `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; non è deploy di produzione.
 - I workflow `cross-platform-check.yml` run `52143763805` e `product-workspaces.yml` run `52143762570` risultano ancora run-level FAILURE con zero job registrati. I file YAML sono stati recuperati e i trigger/job appaiono presenti, ma non è stata individuata una causa certa; non dichiarare eseguiti i test di quei workflow e non applicare correzioni speculative.
 - PR #46 resta open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione.
+
+
+## 29/12/2026 — segnalazione utente e prima correzione Steps/UI
+- Registrato feedback diretto sull'APK installato: interfaccia percepita come brutta, anonima e poco intuitiva; avviata una revisione visuale mobile-first con smeraldo/oro/ciano su base scura, superfici più leggibili, gerarchia e controlli touch più chiari.
+- Registrato nuovo falso positivo contapassi: 20–30 passi durante il movimento del braccio senza camminare, da seduto o sdraiato.
+- Prima correzione del gate di plausibilità: limite da `4 * secondi + 30` a `3,2 * secondi + 2`; è un filtro anti-burst preliminare, non una certificazione di accuratezza.
+- QA fisico riaperto; premi/punti restano sospesi. Nessuna modifica live, merge o deploy produzione.
