@@ -1327,3 +1327,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Icona/UI nuove presenti nella PR e generazione automatica icona PASS; approvazione visiva utente e QA Xiaomi ancora pendenti.
 - Steps fail-closed e test statico PASS, ma test fisico Xiaomi e accuratezza ripetibile restano gate. Punti/premi sospesi.
 - Nessun merge, produzione, Supabase live, spesa, contratto, provider o pubblicazione. Ecosistema integrale preservato.
+
+
+## Addendum 30/12/2026 — daily rejected-step diagnostics reset
+- On local-day rollover, reset `rejected_counter_steps_today` together with the other daily diagnostics; previously the diagnostic count accumulated across days even though its label implied a daily value.
+- Added a static regression assertion to `scripts/test-native-step-diagnostics.cjs` requiring the reset.
+- Commits: service `a1157e2c5ef1e0a429d26ce5f7cac3b822bc92b8`; test `958fcf60c3645f6487306b8373437315ff89f9b9`.
+- Exact-head native PR validation run `52639694473` was queued at the time of this append; no test result is claimed here.
+- This is a diagnostics correctness fix only. It does not improve or prove physical step accuracy. Device QA remains required; rewards remain gated.
