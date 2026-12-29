@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const core = require("../games/competition-network-core.js");
 const actor = { id: "organizer-1", role: "administrator" };
 const mod = { id: "moderator-1", role: "moderator" };
+const mod2 = { id: "moderator-2", role: "moderator" };
 const at = (day, hour="10:00:00") => "2027-01-"+String(day).padStart(2,"0")+"T"+hour+"Z";
 const input = {
   id:"event-001", title:"CASHUP Time Trial", discipline:"rally-gravel", format:"time-trial",
@@ -62,7 +63,8 @@ assert.equal(e.appeals[0].status,"pending");
 assert.throws(()=>core.openAppeal(e,{submissionId:"result-2",reason:"Duplicate"}, {id:"p2"},at(10,"12:15:00")),/already exists/);
 assert.throws(()=>core.resolveAppeal(e,{submissionId:"result-2",decision:"overturned",reason:"Self review"}, {id:"p2",role:"moderator"},at(11,"12:00:00")),/Self-review/);
 assert.throws(()=>core.transition(e,"archived",actor,at(11,"12:11:00")),/Pending appeals/);
-e=core.resolveAppeal(e,{submissionId:"result-2",decision:"overturned",reason:"Additional evidence verified"},mod,at(11,"12:00:00"));
+assert.throws(()=>core.resolveAppeal(e,{submissionId:"result-2",decision:"overturned",reason:"Same moderator"},mod,at(11,"12:00:00")),/different moderator/);
+e=core.resolveAppeal(e,{submissionId:"result-2",decision:"overturned",reason:"Additional evidence verified"},mod2,at(11,"12:00:00"));
 assert.equal(e.appeals[0].status,"overturned");
 assert.deepEqual(e.leaderboard.map(x=>[x.rank,x.participantId,x.score]),[[1,"p1",900],[2,"p2",900]]);
 e=core.transition(e,"archived",actor,at(11,"12:11:00"));
