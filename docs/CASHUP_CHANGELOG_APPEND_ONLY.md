@@ -1284,3 +1284,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Documentazione:** aggiornata la specifica del motore e la lista delle capacità della policy.
 - **CI:** commit di codice e test da sottoporre a una nuova run; nessun esito viene anticipato.
 - **Nota workflow:** le run push `52626118187` (cross-platform) e `52626119682` (product-workspaces) risultano FAILURE ma l'API GitHub restituisce zero job per entrambe. Il motivo non è ancora diagnosticato; non vengono conteggiate come test falliti né come test superati.
+
+
+## 2026-12-29 — CASHUP-20261229-COMPETITION-PUBLISH-DEADLINE-CI-PASS
+- **Commit sottoposto a PR CI:** `9e0b946513801eda6bb42a6fad052c16044a7ac3`.
+- **Run GitHub Actions pull_request:** `52627161734` — SUCCESS; job `expo-check` SUCCESS.
+- **Test espliciti nei log:** `test:division-module-coverage` PASS; `test:competition-network-core` PASS; `test:competition-network` PASS. Il test copre il rifiuto della pubblicazione esattamente all'orario di inizio.
+- **Gate di ecosistema:** log nativo conferma test di protezione capitale e matrice costi/finanziamento con 33 divisioni; il gate nativo completo termina SUCCESS.
+- **Release Android:** SKIPPED (manual-only), nessun APK generato.
+- **Nota:** la CI sopra verifica il commit che contiene la modifica codice e il test. Le modifiche successive al solo changelog/index restano documentali; PR #47 rimane aperta, draft e non merged.
