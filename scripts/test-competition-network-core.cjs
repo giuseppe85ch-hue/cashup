@@ -25,7 +25,7 @@ assert.throws(()=>core.registerParticipant(e,{participantId:"p1",age:25,region:"
 e=core.registerParticipant(e,{participantId:"p1",age:25,region:"EU",consent:true},at(2));
 e=core.registerParticipant(e,{participantId:"p2",age:17,region:"EU",consent:true},at(2));
 assert.throws(()=>core.registerParticipant(e,{participantId:"p3",age:25,region:"EU",consent:true},at(2)),/capacity/);
-assert.throws(()=>core.transition(e,"roster-lock",actor,at(3)),/before event start/);
+assert.throws(()=>core.transition(e,"roster-lock",actor,at(10,"10:00:00")),/before event start/);
 e=core.transition(e,"roster-lock",actor,at(10,"09:00:00"));
 assert.deepEqual(e.rosterSnapshot,["p1","p2"]);
 assert.throws(()=>core.registerParticipant(e,{participantId:"p3",age:25,region:"EU",consent:true},at(3)),/state/);
