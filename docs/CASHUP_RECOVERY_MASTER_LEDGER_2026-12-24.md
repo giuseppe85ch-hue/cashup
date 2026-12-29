@@ -856,3 +856,12 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 - UI: WebView carica URL remoto; build APK non identifica da sola la revisione remota visualizzata. CSS e icona precedenti restano non accettati/non definitivi.
 - QA fisico Xiaomi ancora obbligatorio (immobile 15 min, 100 oscillazioni, 100/1.000 passi, mano/tasca, foreground/background). Punti e premi disabilitati fino ad accuratezza ripetibile e antifrode server-side.
 - Nessuna modifica codice, APK nuova, modifica Supabase live, merge, deploy produzione, spesa o attivazione partner in questo checkpoint. Ecosistema completo preservato.
+
+
+## Addendum 29/12/2026 — Steps fail-closed gate e CI
+- Modificato `CashupStepCounterService.kt`: il totale giornaliero accetta delta raw solo se Step Detector risulta registrato e corroborante; rimosso il fallback permissivo quando il detector manca.
+- Aggiornato `test-native-step-diagnostics.cjs` per imporre il gate in entrambi i rami del contatore e vietare `!detectorRegistered ||`.
+- Run native PR `52628634338` sul commit codice `8dce0ecd0cdb31c7e8a1e6b26792a27d87cee1d5`: COMPLETED/SUCCESS; step diagnostica Steps PASS, Expo Doctor PASS. Android release SKIPPED (manual-only), nessun APK nuovo.
+- Questo è un gate fail-closed, non una certificazione dell'algoritmo contro movimenti del braccio: resta obbligatorio test fisico Xiaomi e verifica della correlazione temporale del detector prima di punti/premi.
+- `product-workspaces` run `52628626357` e `cross-platform-check` run `52628628317`: failure senza job; causa non determinata. Aggiunto workflow_dispatch al primo per futuri test manuali, senza risolvere la run vuota.
+- PR #47 ancora open/draft/non-merged. Nessun APK, merge, deploy produzione, Supabase live, spesa o partner attivati; UI/icona non approvate. Ecosistema preservato.
