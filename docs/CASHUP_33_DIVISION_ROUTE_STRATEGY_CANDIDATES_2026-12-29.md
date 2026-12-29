@@ -321,3 +321,142 @@ L'ordine operativo va determinato dopo aver stimato per ciascuna divisione tempo
 3. Verificare le sei divisioni prive di mapping modulo e collegare i moduli corretti senza inventare corrispondenze.
 4. Costruire modello unit economics e break-even per ogni route candidata.
 5. Presentare opzioni e rischi per approvazione prima di qualsiasi attivazione.
+
+
+## Percorso candidato B — alternativa da confrontare per ciascuna divisione
+Questa seconda ipotesi è una direzione alternativa, non una scelta o un'approvazione. La ricerca deve confrontare A e B con prezzi, costi, domanda, rischi, margini e tempo all'incasso; per alcune divisioni potrà emergere una terza via o un modello ibrido.
+
+### division-01 — Core platform, accounts & identity
+**Alternativa B:** Licensing/API di componenti account e profilo per piattaforme terze, con supporto e SLA venduti separatamente; valutare solo dopo security certification e costo di supporto.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-02 — Steps, movement & health integrations
+**Alternativa B:** Programmi di engagement per aziende, assicurazioni o associazioni sportive a canone per partecipante, senza incentivi monetari CASHUP e con dati minimizzati.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-03 — Rewards, wallet & loyalty
+**Alternativa B:** White-label loyalty e coupon management per reti di negozi, con canone software e commissione su campagne prefinanziate.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-04 — Games — main catalogue
+**Alternativa B:** Licenze premium/white-label di giochi a editori o brand, oppure bundle di giochi premium senza advertising; richiede validazione IP e domanda.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-05 — Mini-games — separate catalogue
+**Alternativa B:** Mini-game pack licenziati a brand, eventi o publisher con fee di personalizzazione e manutenzione, oltre al modello pubblicitario.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-06 — Arcade, tournaments & Competition Network
+**Alternativa B:** Licenza della piattaforma torneo a club/associazioni con canone stagione, senza prize pool cash e senza entry fee.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-07 — Market, Seller, Deals & Auctions
+**Alternativa B:** SaaS seller con piani per numero inserzioni/ordini e servizi opzionali di onboarding; commissioni transazionali solo quando il flusso pagamenti è verificato.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-08 — Luxury & collectibles
+**Alternativa B:** Abbonamento seller verificato e servizi di catalogazione/provenienza; ricavo fisso riduce dipendenza dal valore delle vendite ma richiede prova willingness-to-pay.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-09 — Live, events & experiences
+**Alternativa B:** Licenza B2B per organizzatori di eventi (pagina, registrazioni, comunicazioni) con fee per evento, senza acquistare biglietti o anticipare costi.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-10 — Social, Community & messaging
+**Alternativa B:** Piani team/organizzazioni per community private con strumenti di membership e moderazione, prezzo per organizzazione e non monetizzazione dei dati.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-11 — Creator, Media & publishing
+**Alternativa B:** Licenza on-premise o white-label dei workflow creator/documentali a studi e PMI, con manutenzione annuale e limiti di elaborazione.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-12 — AI, Brain, Labs, Studio, Translate & Agents
+**Alternativa B:** Pacchetti enterprise/on-premise con licenza annuale e setup, oppure modelli locali per evitare costi variabili cloud; confronto TCO obbligatorio.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-13 — Motor, Auto & Motorsports
+**Alternativa B:** Software SaaS per officine, dealer o club (schede veicolo, manutenzione, gestione community) con canone per sede/utente.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-14 — Fishing & Outdoor
+**Alternativa B:** Abbonamento a contenuti e strumenti per guide/associazioni outdoor, con licenze a club; alternativa alle sole commissioni affiliate.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-15 — Kids & Family
+**Alternativa B:** Licenze family/school a organizzazioni con controlli parentali, contenuti offline e fee annuale; no monetizzazione comportamentale.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-16 — Sports & Performance
+**Alternativa B:** Licenza strumenti gestione atleti/club per società sportive, con fee per squadra/stagione e servizi analytics premium.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-17 — Simulation & education
+**Alternativa B:** Licenze annuali per simulazioni didattiche e pacchetti formazione per aziende, con formazione e aggiornamenti a tariffa fissa.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-18 — Travel & Local services
+**Alternativa B:** SaaS per operatori turistici e destinazioni (schede, richieste, itinerari) a canone, in alternativa al solo referral.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-19 — Food & restaurants
+**Alternativa B:** Abbonamento B2B per ristoranti a strumenti reputazione, menu, prenotazioni e offerte; commissioni referral come ricavo aggiuntivo.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-20 — Home, living & energy
+**Alternativa B:** Abbonamento fornitori/installatori per dashboard preventivi e gestione richieste, con lead premium solo se consenso e qualità sono dimostrati.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-21 — Jobs & opportunities
+**Alternativa B:** SaaS recruiting per PMI con canone per recruiter/annunci, evitando fee per assunzione finché non è chiarita la normativa e la responsabilità.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-22 — Finance & payments
+**Alternativa B:** Licenza software di riconciliazione e reporting pagamenti per merchant, senza detenere fondi né fornire consulenza finanziaria regolamentata.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-23 — Education & skills
+**Alternativa B:** Licenze white-label di percorsi formativi e assessment a enti, aziende e scuole, con canone annuale e contenuti aggiornati.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-24 — Fragrance & daily-use products
+**Alternativa B:** Abbonamento merchant per gestione catalogo e campagne prodotto, oltre alle commissioni affiliate; niente acquisto di profumi o stock.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-25 — Machines & Mobility World
+**Alternativa B:** Servizi B2B di configurazione/simulazione su commessa a prezzo fisso, riutilizzando moduli proprietari e controllando il costo di delivery.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-26 — Electronics & Technology
+**Alternativa B:** Servizi feed/catalogo e comparazione per merchant con canone, oltre alle commissioni affiliate su vendite tracciate.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-27 — Electric Motors & Powertrain
+**Alternativa B:** Licenza di simulatori/calcolatori di flotta e powertrain per scuole, officine o aziende, con manutenzione e aggiornamento dati a pagamento.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-28 — Advertising & publisher network
+**Alternativa B:** SaaS per publisher/merchant per gestione campagne e reporting, con canone per account; non assumere inventario pubblicitario o ricavi CPM senza audience.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-29 — Affiliate & partner commerce
+**Alternativa B:** Servizio B2B di gestione feed, campagne e tracking affiliate per merchant/brand a canone o setup, separato dalle commissioni da publisher.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-30 — Internationalization & localization
+**Alternativa B:** Pacchetti di localizzazione/licenza per aziende che espandono i propri prodotti in mercati esteri, con revisione umana e SLA.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-31 — Trust, safety, legal & operations
+**Alternativa B:** Prodotto B2B separato per workflow trust/safety e audit evidenziale; nessuna promessa di certificazione legale e nessun conflitto con i controlli interni CASHUP.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-32 — Universal customization & creator workshop
+**Alternativa B:** Licenza enterprise di sandbox/versioning e configurazione per team prodotto, con piani per workspace e supporto.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+### division-33 — Maps, discovery & recommendations
+**Alternativa B:** SaaS merchant per presenza locale, aggiornamento schede e gestione lead; sponsorship e affiliate restano ricavi accessori e chiaramente etichettati.
+**Confronto richiesto:** ricavo netto per unità, costo variabile di erogazione, costo acquisizione, tempo all'incasso, costi fissi, rischio legale/operativo, reversibilità e fabbisogno massimo di cassa.
+
+## Regola di selezione A/B
+Non scegliere in base al fatturato teorico. Selezionare solo dopo evidenze di domanda e un modello economico prudente; se A e B non superano i gate, cercare C o un modello ibrido senza rimuovere la divisione. Il pilota deve essere prefinanziato o sostenuto da incassi già disponibili, avere un tetto di spesa approvato e poter essere interrotto senza penali.
