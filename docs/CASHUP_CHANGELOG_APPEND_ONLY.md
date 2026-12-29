@@ -1114,3 +1114,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **CI hardening:** native workflow now runs `npm ls node-forge`, reports npm audit details and fails on high/critical advisories.
 - **Test evidence on the candidate workflow:** dependency candidate generation, all 11 workspace/economic scripts, icon validation, Games catalog, Steps diagnostics, JavaScript syntax, Expo dependency check and Expo Doctor all passed; Expo Doctor 18/18. Final commit with package override and final audit gate still requires its own CI confirmation.
 - **No release:** Android release build was cancelled before APK build/artifact; no new APK delivered, no production deployment or Supabase upgrade.
+
+
+## 2026-12-29 — CASHUP-20261229-CI-CONCURRENCY-ISOLATION
+- **Problema osservato:** sullo stesso branch fix GitHub Actions avviava run distinti per push e pull_request; i run native risultavano cancellati durante setup/install prima di completare i test e il build Android.
+- **Correzione:** `concurrency.group` dei workflow `native-app-check.yml` e `cross-platform-check.yml` ora include `${{ github.event_name }}`, così push e pull_request non condividono lo stesso gruppo di cancellazione; run più vecchi dello stesso evento/branch possono ancora essere sostituiti da commit più recenti.
+- **Verifica finale richiesta:** eseguire il native workflow sul head finale e controllare job/step, audit, test e Expo Doctor; non considerare il precedente run candidato come prova sul lockfile committato.
