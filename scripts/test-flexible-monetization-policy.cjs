@@ -7,6 +7,11 @@ const required=["free","paid","advertising-supported","affiliate","partner-funde
 if(p.policyId!=="cashup-flexible-free-paid-advertising-affiliate-monetization"||p.approvedByFounder!==true)fail.push("policy identity/approval");
 for(const id of required)if(!p.accessModels.some(x=>x.id===id))fail.push("missing access model: "+id);
 if(p.competitionRules?.noPayToWin!==true)fail.push("no-pay-to-win");
+const rewarded=p.rewardedAdRewardRestrictions;
+if(rewarded?.googleAdMob?.directMonetaryRewardsProhibited!==true)fail.push("AdMob direct monetary rewards must be prohibited");
+if(rewarded?.googleAdMob?.physicalGoodsVoucherMaximumDiscountPercent!==25)fail.push("AdMob physical-goods voucher cap");
+if(rewarded?.googleAdMob?.affirmativeOptInRequired!==true||rewarded?.googleAdMob?.declineOrSkipMustNotBlockNormalUse!==true)fail.push("rewarded ad opt-in/decline rules");
+if(rewarded?.partnerFundedCashbackSeparateFromRewardedAds!==true||rewarded?.partnerFundingMustBeReceivedAndReconciledBeforePromiseOrPayout!==true)fail.push("partner cashback must remain separate and prefunded");
 if(!p.competitionRules?.freeParticipation)fail.push("free competition access");
 if(!p.commercialControls?.ownerApprovalRequired||!p.commercialControls?.noUnapprovedSpendOrCommitments)fail.push("owner approval and spend guardrails");
 if(!p.monetizationNotActivated?.includes("does not activate"))fail.push("inactive integrations guard");
