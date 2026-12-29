@@ -525,3 +525,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Workflow native run `52573378015` avviato sul nuovo head; al controllo il job expo-check era in corso. Il precedente run `52572026419` aveva expo-check SUCCESS ma android-release CANCELLED durante Build release APK; nessun APK nuovo verificato.
 - L'accesso web alla preview Cloudflare non è stato possibile tramite il controllo browser; non dichiarare l'anteprima verificata visivamente.
 - Nessun merge, deploy produzione, modifica Supabase live, spesa o attivazione partner.
+
+
+## Addendum 29/12/2026 — correzione pipeline icona
+- Native run `52573378015`: Expo Doctor ha rilevato che il PNG launcher viene generato soltanto nel job Android, mentre expo-check valida prima i campi asset di `app.json`. Il job expo-check è fallito su `icon` e `android.adaptiveIcon.foregroundImage`; Android release è stato skipped. Tutti gli altri controlli visibili in expo-check sono passati.
+- Aggiunta generazione PNG SVG→PNG dopo npm ci anche nel job expo-check, con controllo che il file esista; mantenuta la generazione indipendente nel job Android.
+- Il risultato non è un APK verificato. Nuova CI richiesta dalla modifica e ancora da eseguire.
