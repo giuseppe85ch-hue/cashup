@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFor": "CASHUP",
-  "moduleCount": 84,
+  "moduleCount": 89,
   "notice": "This is a complete domain specification scaffold, not evidence that every workflow or external integration is implemented.",
   "modules": [
     {
@@ -5730,6 +5730,381 @@
         "automated-tests",
         "compliance-review",
         "release-approval"
+      ]
+    },
+    {
+      "moduleId": "mini-games-catalogue",
+      "displayName": "CASHUP Mini-Games",
+      "domain": "games",
+      "route": "/mini-games",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "mini-games-catalogue-1",
+          "name": "mini-game discovery and category filters",
+          "order": 1
+        },
+        {
+          "id": "mini-games-catalogue-2",
+          "name": "rules, tutorials and accessibility",
+          "order": 2
+        },
+        {
+          "id": "mini-games-catalogue-3",
+          "name": "session lifecycle and saved progress",
+          "order": 3
+        },
+        {
+          "id": "mini-games-catalogue-4",
+          "name": "per-title QA, compatibility and release evidence",
+          "order": 4
+        },
+        {
+          "id": "mini-games-catalogue-5",
+          "name": "catalogue governance, versioning and retirement",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "catalogue-adapter",
+        "analytics-adapter",
+        "notification-adapter",
+        "rights-and-safety-review"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval",
+        "separate mini-game count from main games",
+        "playable build and per-title QA evidence",
+        "age-appropriate content and accessibility",
+        "anti-cheat and score integrity",
+        "rights and original-IP clearance"
+      ]
+    },
+    {
+      "moduleId": "competition-network",
+      "displayName": "CASHUP Competition Network",
+      "domain": "sports",
+      "route": "/competition",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "competition-network-1",
+          "name": "event creation, rules and eligibility",
+          "order": 1
+        },
+        {
+          "id": "competition-network-2",
+          "name": "registration, teams, clubs and brackets",
+          "order": 2
+        },
+        {
+          "id": "competition-network-3",
+          "name": "matchmaking, results and server validation",
+          "order": 3
+        },
+        {
+          "id": "competition-network-4",
+          "name": "rankings, moderation, disputes and appeals",
+          "order": 4
+        },
+        {
+          "id": "competition-network-5",
+          "name": "sponsor inventory, event reporting and release gates",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "catalogue-adapter",
+        "analytics-adapter",
+        "notification-adapter",
+        "rights-and-safety-review"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval",
+        "server-authoritative results and anti-cheat",
+        "published rules, eligibility and dispute handling",
+        "no pay-to-win and no paid competitive advantage",
+        "prize funding and legal review before any prize",
+        "child safety, moderation and cross-platform fairness"
+      ]
+    },
+    {
+      "moduleId": "machines-mobility-world",
+      "displayName": "CASHUP Machines & Mobility World",
+      "domain": "mobility",
+      "route": "/machines",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "machines-mobility-world-1",
+          "name": "16-family catalogue and domain navigation",
+          "order": 1
+        },
+        {
+          "id": "machines-mobility-world-2",
+          "name": "vehicle, machine and platform profiles",
+          "order": 2
+        },
+        {
+          "id": "machines-mobility-world-3",
+          "name": "simulation and scenario workspace",
+          "order": 3
+        },
+        {
+          "id": "machines-mobility-world-4",
+          "name": "licensing, data provenance and safety review",
+          "order": 4
+        },
+        {
+          "id": "machines-mobility-world-5",
+          "name": "concept-to-prototype pipeline and QA evidence",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "catalogue-adapter",
+        "analytics-adapter",
+        "notification-adapter",
+        "rights-and-safety-review"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval",
+        "distinguish concept, prototype and released experience",
+        "real-world safety and non-operational simulation boundaries",
+        "brand, vehicle, track and content rights clearance",
+        "technical data provenance and validation",
+        "export and sanctions screening where applicable"
+      ]
+    },
+    {
+      "moduleId": "electric-motors-powertrain",
+      "displayName": "CASHUP Electric Motors & Powertrain",
+      "domain": "technology",
+      "route": "/electric-mobility",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "electric-motors-powertrain-1",
+          "name": "24-domain catalogue and application discovery",
+          "order": 1
+        },
+        {
+          "id": "electric-motors-powertrain-2",
+          "name": "motor, battery and powertrain profiles",
+          "order": 2
+        },
+        {
+          "id": "electric-motors-powertrain-3",
+          "name": "charging, energy and performance models",
+          "order": 3
+        },
+        {
+          "id": "electric-motors-powertrain-4",
+          "name": "technical sources, standards and compatibility",
+          "order": 4
+        },
+        {
+          "id": "electric-motors-powertrain-5",
+          "name": "simulation validation, safety and release review",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "catalogue-adapter",
+        "analytics-adapter",
+        "notification-adapter",
+        "rights-and-safety-review"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval",
+        "battery and high-voltage safety review",
+        "standards and technical-claim substantiation",
+        "no repair or operating instruction beyond validated scope",
+        "IP and third-party data rights",
+        "qualified expert review before commercial engineering use"
+      ]
+    },
+    {
+      "moduleId": "universal-customization-workshop",
+      "displayName": "CASHUP Universal Customization Workshop",
+      "domain": "creator",
+      "route": "/customize",
+      "readiness": "planned",
+      "workspaces": [
+        {
+          "id": "universal-customization-workshop-1",
+          "name": "profile, project and compatible target selection",
+          "order": 1
+        },
+        {
+          "id": "universal-customization-workshop-2",
+          "name": "visual editor, configuration and calibration",
+          "order": 2
+        },
+        {
+          "id": "universal-customization-workshop-3",
+          "name": "sandbox, preview and automated test bench",
+          "order": 3
+        },
+        {
+          "id": "universal-customization-workshop-4",
+          "name": "version history, compare, backup and restore",
+          "order": 4
+        },
+        {
+          "id": "universal-customization-workshop-5",
+          "name": "creator sharing, permissions and marketplace readiness",
+          "order": 5
+        }
+      ],
+      "records": [
+        "id",
+        "owner_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "lifecycle": [
+        "draft",
+        "active",
+        "paused",
+        "archived"
+      ],
+      "access": [
+        "guest-read-limited",
+        "authenticated-user",
+        "owner",
+        "moderator",
+        "administrator"
+      ],
+      "integrationSlots": [
+        "catalogue-adapter",
+        "analytics-adapter",
+        "notification-adapter",
+        "rights-and-safety-review"
+      ],
+      "qualityGates": [
+        "authorization",
+        "input-validation",
+        "audit-trail",
+        "accessibility",
+        "localization",
+        "automated-tests",
+        "compliance-review",
+        "release-approval",
+        "compatibility validation and safe defaults",
+        "sandbox and preview before applying changes",
+        "non-destructive versioning and restore",
+        "authorization, audit trail and owner approval",
+        "IP, interoperability and device-safety review"
       ]
     }
   ]
