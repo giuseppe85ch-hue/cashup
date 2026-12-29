@@ -1181,3 +1181,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Ambito della prova:** il commit validato contiene lo script, il comando npm e il passo CI; i commit successivi sul branch sono documentali. Non è stato prodotto APK perché il job Android resta manual-only.
 - **Altri workflow:** `product-workspaces` e `cross-platform-check` continuano a risultare failure con zero job restituiti dall'API; la causa non è determinata e non vengono conteggiati come superati.
 - **Stato:** guard di copertura automatizzato e verificato in CI native; sei divisioni ancora senza modulo dedicato, da risolvere con specifiche e confini architetturali, non con mapping fittizi.
+
+
+## 2026-12-29 — CASHUP-20261229-EDUCATION-DIVISION-REALIGNMENT
+- **Origine:** revisione semantica delle sei lacune dopo il controllo delle specifiche esistenti.
+- **Evidenza:** il modulo `education-courses` / CASHUP Education ha descrizione e specifica coerenti con division-23 Education & skills (corsi, percorsi, valutazioni, tutor), mentre era assegnato a division-17 Simulation & education. Division-17 conserva il modulo `languages`.
+- **Modifiche:** riallineato `ecosystem/module-economic-traceability.json` per `education-courses` (division-23, scope, revenue models, activation gates); riallineato `ecosystem/commercial-crosswalk-candidates-2026-12-25.json` rimuovendo il modulo da division-17 e aggiungendolo a division-23.
+- **Test:** `scripts/test-division-module-coverage.cjs` aggiornato: cinque divisioni residue attese (05, 06, 25, 27, 32) e asserzione esplicita sul mapping Education. Nessun nuovo modulo, duplicazione o modifica dello status `planned`.
+- **Conteggio atteso dopo riallineamento:** 84 moduli, 84 mapping univoci, 28 divisioni coperte, 5 senza modulo dedicato.
+- **Documentazione:** addendum a `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md` e aggiornamento indice.
+- **Stato:** modifica classificatoria sul branch; CI aggiornato in attesa di verifica. Nessuna attivazione, spesa o modifica live.
