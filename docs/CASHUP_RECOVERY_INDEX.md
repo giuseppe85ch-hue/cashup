@@ -1,9 +1,9 @@
 # CASHUP — indice permanente del recupero
 
-**Registro principale aggiornato:** 24 dicembre 2026  
-**Repository:** `giuseppe85ch-hue/cashup`  
-**Branch di lavoro:** `integration/cashup-main-sync-2026-12-24`  
-**PR:** #32 (open, draft, non merged alla verifica).
+**Snapshot di continuità aggiornato:** 29 dicembre 2026  
+**Repository:** `github.com/giuseppe85ch-hue/cashup`  
+**Branch di lavoro verificato:** `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`  
+**PR corrente:** #47 (open, draft, non merged; base `feature/cashup-motorsport-world-foundation-2026-12-27`). La PR #32 resta aperta/draft verso `main`; consultare il changelog per snapshot e dipendenze.
 
 ## Punto di ingresso obbligatorio
 - **Registro maestro corrente:** [CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md](CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md)
