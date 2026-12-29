@@ -582,3 +582,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 - `package.json` + `package-lock.json`: pin transitive `node-forge` to patched 1.5.0 (was 1.4.5) using a root npm override; generated lock candidate verified in CI with `npm audit` reporting 0 vulnerabilities.
 - `.github/workflows/native-app-check.yml`: dependency audit now lists `node-forge` and fails the gate on high/critical advisories.
+
+- `.github/workflows/native-app-check.yml` e `.github/workflows/cross-platform-check.yml`: concurrency group distinto per push e pull_request per evitare che eventi differenti sullo stesso branch si cancellino a vicenda.
