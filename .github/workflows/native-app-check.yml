@@ -91,6 +91,7 @@ jobs:
           npm run test:cost-funding-matrix
           npm run test:service-cost-register
           npm run test:division-monetization-map
+          npm run test:33-division-commercial-coverage
           npm run test:module-economic-traceability
           npm run test:division-module-coverage
           npm run test:competition-network-core
