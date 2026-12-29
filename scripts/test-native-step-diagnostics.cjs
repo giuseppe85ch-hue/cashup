@@ -32,7 +32,10 @@ for (const token of [
 assert.match(service, /Sensor\.TYPE_STEP_COUNTER\s*->\s*recordStepCounter\(sample\)/);
 assert.match(service, /Sensor\.TYPE_STEP_DETECTOR\s*->/);
 assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
-assert.match(service, /if \(delta <= maximumPlausibleDelta\) todayTotal \+= delta/);
+assert.match(service, /MAX_PLAUSIBLE_STEPS_PER_SECOND = 3\.2/);
+assert.match(service, /MAX_COUNTER_DELTA_GRACE = 2L/);
+assert.match(service, /if \(delta <= maximumPlausibleDelta\)/);
+assert.doesNotMatch(service, /elapsedSeconds \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
 
 // Detector and accelerometer are diagnostic-only: only TYPE_STEP_COUNTER
