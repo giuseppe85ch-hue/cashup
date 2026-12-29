@@ -7,7 +7,28 @@ concurrency:
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feature/**", "fix/**", cashup-native-steps, fix/android-embedded-js-bundle]
+    branches: [main, "integration/**", "feature/**"]
+    paths:
+      - "App.js"
+      - "app.json"
+      - "index.js"
+      - "package.json"
+      - "package-lock.json"
+      - "index.html"
+      - "NATIVE_STEPS.md"
+      - "plugins/**"
+      - "games/**"
+      - "scripts/**"
+      - "sw.js"
+      - "globalization.js"
+      - "assets/**"
+      - "autocare/**"
+      - "reputai/**"
+      - "localpost/**"
+      - "shared/**"
+      - "ecosystem/**"
+      - "governance/**"
+      - ".github/workflows/native-app-check.yml"
   pull_request:
     branches: [main, "integration/**", "feature/**"]
     paths:
@@ -23,6 +44,14 @@ on:
       - "scripts/**"
       - "sw.js"
       - "globalization.js"
+      - "assets/**"
+      - "autocare/**"
+      - "reputai/**"
+      - "localpost/**"
+      - "shared/**"
+      - "ecosystem/**"
+      - "governance/**"
+      - "docs/CASHUP-VISUAL-SYSTEM-2026-12-24.md"
       - ".github/workflows/native-app-check.yml"
 
 jobs:
@@ -92,6 +121,7 @@ jobs:
         run: npx expo-doctor
 
   android-release:
+    if: github.event_name == 'workflow_dispatch'
     needs: expo-check
     runs-on: ubuntu-24.04
     timeout-minutes: 45
