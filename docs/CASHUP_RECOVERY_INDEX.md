@@ -506,3 +506,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Cloudflare Pages branch preview sul medesimo head: SUCCESS, `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; non è deploy di produzione.
 - I workflow `cross-platform-check.yml` run `52143763805` e `product-workspaces.yml` run `52143762570` risultano ancora run-level FAILURE con zero job registrati. I file YAML sono stati recuperati e i trigger/job appaiono presenti, ma non è stata individuata una causa certa; non dichiarare eseguiti i test di quei workflow e non applicare correzioni speculative.
 - PR #46 resta open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione.
+
+
+## Addendum 29/12/2026 — feedback build installata: UX e accuratezza Steps
+- L'utente ha installato l'APK Android e conferma che l'app si avvia, ma giudica l'interfaccia interna anonima, brutta e poco intuitiva (sezioni, colori e gerarchia visiva). La UI attuale non va trattata come livello grafico finale; è stata aperta una linea di revisione visuale dedicata.
+- Nuovo difetto contapassi riprodotto dall'utente: da fermo, seduto o sdraiato, muovendo il braccio, vengono registrati circa 20–30 passi. Accuratezza non accettabile; punti e premi restano sospesi.
+- È stato individuato un gate di plausibilità troppo permissivo (`4 passi/s + 30`) e introdotta una prima soglia più stretta (`3,2 passi/s + 2`) su branch separato. Non è una soluzione certificata: serve classificazione e collaudo fisico sullo Xiaomi.
+- Branch di lavoro: `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`; PR non ancora creata; nessun merge, deploy produzione o intervento Supabase live.
