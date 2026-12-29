@@ -883,3 +883,14 @@ PR #46 resta draft/open/non-merged; nessuna modifica al database live.
 - Commits: service `a1157e2c5ef1e0a429d26ce5f7cac3b822bc92b8`; test `958fcf60c3645f6487306b8373437315ff89f9b9`.
 - Exact-head native PR validation run `52639694473` was queued at the time of this append; no test result is claimed here.
 - This is a diagnostics correctness fix only. It does not improve or prove physical step accuracy. Device QA remains required; rewards remain gated.
+
+
+
+## Addendum 30/12/2026 — registry reconciliation, authoritative current counts
+A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module-specifications.json`, `ecosystem/module-economic-traceability.json` and `ecosystem/cost-funding-matrix.json` on this branch confirms:
+- 89 module registry entries, 89 unique module IDs, 89 specifications and 89 unique economic traceability mappings.
+- No missing specification, missing mapping or orphan mapping across the 89 registered modules.
+- 33 economic divisions; all 33 have at least one module mapping (zero divisions without a mapped module).
+- Registry statuses: 1 `active`, 10 `beta`, 78 `planned`.
+- This supersedes the earlier snapshot in this document that reported 84 modules / 27 mapped divisions / 6 gaps. The five additional dedicated modules recorded in the 29/12 addendum are now present in all four source registries.
+- **Critical interpretation:** structural coverage is not feature completion. The 78 `planned` modules remain planned; `active`/`beta` labels do not certify release readiness, production functionality, user QA, legal compliance, paying customers or positive margins. Per-division market research and final route-to-market approvals remain outstanding where not evidenced separately.
