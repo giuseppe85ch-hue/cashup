@@ -24,6 +24,8 @@ for (const token of [
   "detectorEventsToday",
   "accelerometerSamplesToday",
   "lastRawCounterDelta",
+  "lastDetectorDelta",
+  "rejectedCounterStepsToday",
   "lastCounterIntervalSeconds",
   "maxLinearAcceleration",
   "CASHUP_STEP_PERMISSION",
@@ -34,6 +36,10 @@ assert.match(service, /Sensor\.TYPE_STEP_DETECTOR\s*->/);
 assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
 assert.match(service, /MAX_PLAUSIBLE_STEPS_PER_SECOND = 3\.2/);
 assert.match(service, /MAX_COUNTER_DELTA_GRACE = 2L/);
+assert.match(service, /DETECTOR_CORROBORATION_GRACE = 1L/);
+assert.match(service, /delta <= detectorEvidence \+ DETECTOR_CORROBORATION_GRACE/);
+assert.match(service, /detectorEventsSinceCounter \+= 1L/);
+assert.doesNotMatch(service, /secondsSinceBoot \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.match(service, /if \(delta <= maximumPlausibleDelta\)/);
 assert.doesNotMatch(service, /elapsedSeconds \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
