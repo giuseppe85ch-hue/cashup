@@ -430,7 +430,6 @@
         "sim"
       ],
       "module_ids": [
-        "education-courses",
         "languages"
       ],
       "status": "review_required"
@@ -514,7 +513,9 @@
       "candidate_commercial_ids": [
         "education"
       ],
-      "module_ids": [],
+      "module_ids": [
+        "education-courses"
+      ],
       "status": "review_required"
     },
     {
