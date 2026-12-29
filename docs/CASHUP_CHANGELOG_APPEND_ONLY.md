@@ -943,3 +943,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Esito:** catalog validation, native step diagnostics, arcade checks, cloud progress syntax e Expo install compatibility SUCCESS; Expo Doctor FAILED perché i campi `icon` e `android.adaptiveIcon.foregroundImage` puntano al PNG generato in build ma il file non esiste ancora durante expo-check.
 - **Correzione:** anticipata la generazione del PNG da SVG anche nel job expo-check, immediatamente dopo npm ci; la generazione resta ripetuta nel job android-release, che è un runner separato.
 - **Stato:** fix in branch, nuova CI da verificare; nessun APK prodotto da questo run, perché android-release è stato skipped.
+
+
+## 2026-12-29 — CASHUP-20261229-UI-ICON-003
+- **Origine:** preparazione della prossima build installabile per il test fisico.
+- **Modifica:** versione Android incrementata a `1.0.1` / `versionCode: 2`, così il nuovo APK è identificabile come revisione successiva e non viene confuso con il pacchetto già installato.
+- **Gate:** l'APK resta non distribuibile finché generazione PNG, Expo Doctor, build, verifica bundle, installazione e avvio emulator non risultano superati.
