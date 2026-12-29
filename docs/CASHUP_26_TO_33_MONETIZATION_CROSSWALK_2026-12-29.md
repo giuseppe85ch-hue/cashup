@@ -111,7 +111,7 @@ Divisioni candidate: division-10 (Social, Community & messaging); division-18 (T
 Motivo: corrispondenza funzionale tra capacità di catalogo/monetizzazione e perimetro divisione; richiede validazione dei confini prodotto, owner e flussi dati.
 
 ## Copertura inversa divisione → superfici
-- **division-01 — Core platform, accounts & identity:** ai
+- **division-01 — Core platform, accounts & identity:** tutte le 26 superfici come infrastruttura comune; nessuna monetizzazione diretta dell'account essenziale.
 - **division-02 — Steps, movement & health integrations:** sports
 - **division-03 — Rewards, wallet & loyalty:** deals, finance
 - **division-04 — Games — main catalogue:** arcade-games, kids, sim
@@ -138,11 +138,11 @@ Motivo: corrispondenza funzionale tra capacità di catalogo/monetizzazione e per
 - **division-25 — Machines & Mobility World:** motor, sim, machines-mobility, electronics-technology, electric-mobility
 - **division-26 — Electronics & Technology:** market, deals, seller, home, electronics-technology
 - **division-27 — Electric Motors & Powertrain:** motor, sim, home, auto, machines-mobility, electric-mobility
-- **division-28 — Advertising & publisher network:** media
-- **division-29 — Affiliate & partner commerce:** finance
-- **division-30 — Internationalization & localization:** media, ai
-- **division-31 — Trust, safety, legal & operations:** ai
-- **division-32 — Universal customization & creator workshop:** creator, ai, electronics-technology
+- **division-28 — Advertising & publisher network:** tutte le 26 superfici come overlay advertising/sponsorship; la copertura concreta dipende dalle campagne effettivamente abilitate.
+- **division-29 — Affiliate & partner commerce:** tutte le 26 superfici come overlay affiliate/referral/partner; le commissioni vanno attribuite e liquidate una sola volta.
+- **division-30 — Internationalization & localization:** tutte le 26 superfici nei mercati localizzati; media e AI sono esempi, non limiti di perimetro.
+- **division-31 — Trust, safety, legal & operations:** tutte le 26 superfici come gate obbligatorio trasversale; non è un semplice add-on AI.
+- **division-32 — Universal customization & creator workshop:** tutte le superfici che richiedono personalizzazione, configurazione o sandbox; casi diretti in creator, AI ed elettronica.
 - **division-33 — Maps, discovery & recommendations:** market, seller, travel, community-services
 
 ## Divisioni trasversali e cautele
