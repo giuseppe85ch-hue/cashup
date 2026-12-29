@@ -78,3 +78,20 @@ Profit distribution percentages apply only to distributable profit after costs, 
 
 ## 8. Review rule
 Review the economic dossier before each material scope, price, provider, market or volume change and at least once per monthly operating cycle once the business is active. Record decisions and evidence append-only. A negative margin or cash-coverage breach triggers a pause and corrective review before further expansion.
+
+# Addendum — preservation of all approved divisions
+
+## Founder clarification — 2026-12-29
+All 33 economic divisions and every approved ecosystem division remain approved in full. This economic policy must never be interpreted as permission to delete, reject, merge, downgrade, permanently defer, or reduce any approved division, product family, audience, geography, or scope.
+
+The requirement is to find the right route for each division:
+- identify its best-fit customer, payer, value proposition and revenue model;
+- compare multiple monetization routes and low-cost delivery approaches;
+- determine whether it can be funded by customer prepayment, subscriptions, licensing, white-label, API usage, commissions, advertising, affiliate, sponsorship, partner funding or another lawful model suited to that division;
+- define a cost-light sequence, evidence milestones and the conditions needed for positive contribution margin;
+- if the first route is not viable, test a different route, segment, offer, partner-funded model or activation sequence without removing the division;
+- preserve dependencies and shared infrastructure so one division can enable revenue in others.
+
+A division may be marked **not yet economically validated**, **not yet funded**, or **not ready for activation**. These statuses describe evidence and timing only; they do not revoke approval or reduce scope. Work may be sequenced according to available resources, but every approved division remains in the portfolio and must receive its own route-to-sustainability analysis.
+
+The economic objective is not to select a few divisions and abandon the rest. It is to develop a viable, appropriately funded commercial and operational path for every division, while maintaining the cash-protection rules in this policy. No unsupported revenue promise is permitted.
