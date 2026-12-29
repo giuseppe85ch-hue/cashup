@@ -24,6 +24,7 @@ assert.throws(()=>core.registerParticipant(e,{participantId:"p1",age:25,region:"
 assert.throws(()=>core.registerParticipant(e,{participantId:"p1",age:12,region:"EU",consent:true},at(2)),/age/);
 assert.throws(()=>core.registerParticipant(e,{participantId:"p1",age:25,region:"US",consent:true},at(2)),/region/);
 e=core.registerParticipant(e,{participantId:"p1",age:25,region:"EU",consent:true},at(2));
+assert.throws(()=>core.registerParticipant(e,{participantId:"p2",age:17,region:"EU",consent:true},at(2,"09:59:00")),/timestamp cannot precede/);
 e=core.registerParticipant(e,{participantId:"p2",age:17,region:"EU",consent:true},at(2));
 assert.throws(()=>core.registerParticipant(e,{participantId:"p3",age:25,region:"EU",consent:true},at(2)),/capacity/);
 assert.throws(()=>core.transition(e,"roster-lock",actor,at(10,"10:00:00")),/before event start/);
