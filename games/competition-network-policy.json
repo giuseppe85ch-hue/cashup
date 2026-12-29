@@ -333,7 +333,10 @@
     "idempotent score submission",
     "moderator-only result review and self-review prevention",
     "deterministic leaderboard ordering",
-    "participant-owned appeals and audit log"
+    "participant-owned appeals and audit log",
+    "scheduled roster-lock, pre-start check-in and event result windows",
+    "explicit deterministic tie-breaker handling",
+    "configurable appeal deadline and archive gate"
   ],
-  "domainEngineBoundary": "Local pure domain logic only. No database, authentication, trusted server clock, anti-cheat evidence verification, live matchmaking, network API, payments, paid entry, cash prizes or production operations."
+  "domainEngineBoundary": "Local pure domain logic only. No database, authentication, trusted server clock, anti-cheat evidence verification, live matchmaking, network API, team roster/scoring engine, appeal adjudication, payments, paid entry, cash prizes or production operations. Supplied actor roles, ages, consent and scores are untrusted until independently verified by a trusted backend."
 }
