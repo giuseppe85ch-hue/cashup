@@ -1066,3 +1066,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - GitHub: Free $12 compute incluso e 500MB artifact storage; standard runners pubblici gratuiti; controllare storage/altre voci e stop-usage budget.
 - Expo: Free 15 build Android + 15 iOS, 60 min CI/CD, 1k MAU updates; Starter $19/mese + uso; nessun upgrade.
 - Prezzi pubblici non dimostrano fatture o piano effettivo dell'account; billing reale e metodi di pagamento restano da verificare nel dashboard. Nessuna spesa eseguita.
+
+
+## 2026-12-29 — CASHUP-20261229-REWARDED-ADS-CASH-SEPARATION
+- **Policy aggiornata:** `games/flexible-monetization-policy.json` ora vieta di offrire, per Google AdMob Rewarded Ads, denaro, cashback, criptovalute, gift card o punti convertibili in denaro/valore trasferibile.
+- **Regole ammesse:** premi interni CASHUP non trasferibili e non convertibili; opt-in esplicito, disclosure prima della visione, rifiuto/skip senza bloccare l'uso normale; voucher fisici entro il limite provider del 25%.
+- **Separazione:** cashback partner-funded resta in flusso separato dagli ads rewarded, con fondi ricevuti e riconciliati prima di promessa/payout.
+- **Test:** `scripts/test-flexible-monetization-policy.cjs` esteso per impedire regressioni su tali regole.
+- **Fonti:** Google AdMob Rewarded Ads policies e implementation guidance; nessuna integrazione o campagna attivata.
