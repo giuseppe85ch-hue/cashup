@@ -1,16 +1,16 @@
 # CASHUP — registro iniziale dei percorsi per le 33 divisioni economiche — 2026-12-29
 
 ## Scopo e stato
-Registro iniziale derivato dai registri canonici del branch. Mantiene tutte le 33 divisioni e costituisce la base di lavoro per la ricerca specifica di mercato, clienti, concorrenti, modelli di ricavo, partner, costi, rischi e collaudi.
+Registro iniziale derivato dai registri canonici del branch. Mantiene tutte le 33 divisioni e costituisce la base per la ricerca specifica di mercato, clienti, concorrenti, modelli di ricavo, partner, costi, rischi e collaudi.
 
-**Attenzione:** i modelli e i percorsi riportati sotto sono ipotesi/classificazioni già presenti nei registri CASHUP, non risultati di ricerca di mercato aggiornati, non strategie definitivamente selezionate, non ricavi e non approvazioni operative. Ogni strategia deve essere verificata, confrontata, sottoposta ad approvazione specifica e collaudata.
+**Attenzione:** modelli e percorsi riportati sono ipotesi/classificazioni già presenti nei registri CASHUP, non risultati di ricerca di mercato aggiornati, non strategie definitivamente selezionate, non ricavi e non approvazioni operative.
 
-Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceability.json`, `ecosystem/division-monetization-map.json`, protocollo `docs/CASHUP_DIVISION_AND_SECTION_ROUTE_DISCOVERY_PROTOCOL_2026-12-29.md`.
+Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceability.json`, `ecosystem/division-monetization-map.json`, `docs/CASHUP_DIVISION_AND_SECTION_ROUTE_DISCOVERY_PROTOCOL_2026-12-29.md`.
 
 ## Stato di copertura iniziale
 - Divisioni economiche mantenute: 33.
 - Moduli registrati collegati: 84 mapping; i mapping non certificano operatività.
-- Superfici monetizzazione registrate: 26; non equivalgono a copertura validata delle 33 divisioni.
+- Il registro monetizzazione contiene 26 superfici funzionali con identificativi propri; non usa gli ID `division-01`…`division-33`, quindi non va unito per semplice corrispondenza testuale. Il crosswalk semantico 33→26 deve essere verificato senza forzare associazioni.
 - Ricerca aggiornata di mercato per singola divisione: da eseguire.
 - Strategie commerciali specifiche approvate: da valutare con il fondatore.
 - Piloti e margini verificati: nessuno dichiarato da questo registro.
@@ -25,7 +25,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** organic acquisition; revenue reinvestment
 - **Gate già indicati:** release/security/privacy and device QA
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. hosting/domain/app-store and security costs require invoice audit hosting, monitoring, email, storage, maintenance
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -38,7 +38,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** partner-funded pilots after sensor and antifraud proof
 - **Gate già indicati:** physical accuracy, anti-fraud, accessibility, funding
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. native QA, device matrix, sensor validation; quote required support, telemetry if approved, maintenance
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -51,7 +51,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** signed partner funding and reconciled ledger
 - **Gate già indicati:** funds segregation, ledger, KYC/AML applicability, payout tests
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. provider/legal/security integration; quote required payment fees, fraud, support, refunds
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -64,7 +64,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** organic game pilots and cross-promotion; internal production
 - **Gate già indicati:** each title playable, QA, IP, child safety, accessibility, unit economics
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. internal founder time, QA, art/audio/tooling; no reliable total quoted hosting, moderation, updates, support, content ops
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -77,7 +77,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** small internal prototypes then evidence-led expansion
 - **Gate già indicati:** separate count and per-title QA
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. internal build and QA time; no total quoted hosting, content updates, moderation
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -90,7 +90,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** sponsor-funded pilots, no cash prizes initially
 - **Gate già indicati:** fairness, anti-cheat, rules, prize funding, dispute handling
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. competition backend, moderation, anti-cheat; quote required event operations, support, infrastructure
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -103,7 +103,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** manual seller discovery and non-binding validation
 - **Gate già indicati:** seller verification, listing moderation, checkout, refunds, settlement
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. KYC/KYB, payments, legal, marketplace testing; quote required payment fees, fraud, support, disputes, storage
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -116,7 +116,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** partner-led pilot with verified sellers
 - **Gate già indicati:** authenticity claims, consumer rights, fraud, insurance scope
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. authentication, insurance/logistics integrations if offered; quote required verification, disputes, support, payment fees
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -129,7 +129,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** partner-hosted events and organic formats
 - **Gate già indicati:** rights, moderation, safety, ticket refunds
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. streaming/ticketing rights and infrastructure; quote required bandwidth, moderation, ticket fees, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -142,7 +142,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** community-led growth
 - **Gate già indicati:** privacy, reporting, moderation, child safety, abuse response
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. moderation, safety and privacy engineering; quote required moderation, storage, abuse response, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -155,7 +155,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** manual/local tools and creator demand validation
 - **Gate già indicati:** IP rights, consent, content safety, compute unit economics
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. generation/storage/compute only if connected; quote required media storage, bandwidth, model/API costs if approved
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -168,7 +168,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** local no-API prototypes and paid customer discovery
 - **Gate già indicati:** data protection, model evaluation, human oversight, positive margin
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. model/API/compute and security costs unquoted; no activation approved token/compute, storage, monitoring, human review
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -181,7 +181,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** content and partner validation without rights spend
 - **Gate già indicati:** trademarks, safety, vehicle data rights, insurance
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. licensing, data, maps, insurance and event costs unquoted moderation, data, support, event operations
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -194,7 +194,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** affiliate discovery and expert content tests
 - **Gate già indicati:** local rules, safety, protected species, advertising disclosures
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. maps/weather/data/licensing costs unquoted content, support, moderation
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -207,7 +207,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** parent/guardian research without behavioural ads
 - **Gate già indicati:** age assurance, child privacy, parental controls, no behavioural ads
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. child-safety/privacy review and QA unquoted moderation, safeguarding, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -220,7 +220,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** manual content and sponsor discovery
 - **Gate già indicati:** rights, health claims, fairness, safeguarding
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. sports data and rights licences unquoted data, moderation, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -233,7 +233,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** small self-authored learning prototypes
 - **Gate già indicati:** accuracy, accessibility, age appropriateness, IP
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. content expertise, QA and specialist assets unquoted content maintenance, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -246,7 +246,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** no-cost affiliate eligibility and local merchant validation
 - **Gate già indicati:** travel seller/intermediary role, consumer law, availability accuracy
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. maps, inventory and booking API costs unquoted API calls, support, refunds if intermediary
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -259,7 +259,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** merchant interviews and manual listings
 - **Gate già indicati:** allergen accuracy, food safety, delivery role, refunds
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. catalogue/menu integrations unquoted support, data updates, payment fees if checkout
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -272,7 +272,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** B2B lead validation without paid traffic
 - **Gate già indicati:** claims substantiation, lead consent, regulated advice boundaries
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. supplier/data integrations and regulatory review unquoted lead verification, support, data
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -285,7 +285,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** direct employer validation
 - **Gate già indicati:** employment law, discrimination, scam controls, privacy
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. job feed integrations and moderation unquoted listing moderation, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -298,7 +298,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** non-custodial information and partner discovery
 - **Gate già indicati:** regulated activity boundary, licensing, AML/KYC, no custody without approval
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. regulated partner/legal/security costs unquoted provider fees, compliance, disputes
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -311,7 +311,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** original free sample content and partner interviews
 - **Gate già indicati:** content rights, qualifications claims, child safety
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. content creation and assessment QA unquoted hosting, tutor support, updates
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -324,7 +324,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** affiliate/merchant-funded model; no inventory purchase
 - **Gate già indicati:** product safety, labelling, cosmetics compliance, claims
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. supplier sampling, compliance, inventory avoided unless approved returns, fulfilment only if seller role, product liability
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -337,7 +337,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** digital concept prototypes and B2B discovery
 - **Gate già indicati:** real-world safety, IP, export/sanctions where relevant
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. specialist simulation/content/licensing and QA unquoted data, simulation compute, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -350,7 +350,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** affiliate-first validation; no stock purchase
 - **Gate già indicati:** product compliance, warranties, cybersecurity, IP
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. engineering/prototyping and compliance unquoted support, updates, warranty if seller
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -363,7 +363,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** research and simulation concepts
 - **Gate già indicati:** battery safety, standards, technical claims, IP
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. specialist engineering/data/testing unquoted technical support, data, updates
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -376,7 +376,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** direct manual sales only after audience evidence
 - **Gate già indicati:** consent, disclosures, invalid traffic, child safety, proof of delivery
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. ad serving/measurement integration and privacy review unquoted fraud, measurement, support, ad operations
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -389,7 +389,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** manual links only after terms and eligibility verification
 - **Gate già indicati:** terms, geo eligibility, attribution, reversal, payment evidence
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. integration/attribution costs unquoted reversals, tracking, support, compliance
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -402,7 +402,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** prioritize based on verified demand, not broad paid rollout
 - **Gate già indicati:** country-by-country legal, tax, consumer and data requirements
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. translation QA, legal localization, tax review unquoted ongoing translations, support, FX/payment costs
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -415,7 +415,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** internal controls and required professional advice
 - **Gate già indicati:** mandatory before affected launch; no automated legal/tax conclusions
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. professional legal/accounting/security review unquoted support, monitoring, audits, incident response
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -428,7 +428,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** local design tools and validated creator demand
 - **Gate già indicati:** safety, interoperability, IP, test evidence
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. engineering and compatibility QA unquoted compatibility maintenance, storage, support
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -441,7 +441,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - **Percorso di finanziamento già indicato (ipotesi da verificare):** organic search and manual directory validation
 - **Gate già indicati:** location consent, ranking transparency, API cost caps
 - **Costi:** setup not-quoted-no-approved-spend; ricorrenti not-audited-not-assumed-free. map/search API and privacy costs unquoted API usage, indexing, moderation
-- **Superfici monetizzazione:** nessuna corrispondenza diretta nel mapping corrente; non è una ragione per escludere la divisione. Cercare e documentare modelli adatti.
+- **Monetizzazione:** da riconciliare tramite crosswalk funzionale; non associare automaticamente le 26 superfici alle 33 divisioni usando gli ID.
 - **Ricerca da svolgere:** domanda e pagatore; segmenti e prezzi; concorrenti/sostituti; canali; partner e condizioni; costi totali e commissioni; requisiti legali/tecnici; alternative low-cost; sinergie; esperimento e criteri QA.
 - **Decisione corrente:** route-to-market da ricercare e confrontare; nessuna strategia specifica approvata da questo registro.
 - **Collaudo/pilota/incassi/margine:** non verificati in questo registro.
@@ -449,6 +449,7 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 ## Regole di aggiornamento
 - Non rimuovere divisioni, neppure se prive di modulo o di mapping monetizzazione diretto.
 - Ogni ricerca aggiunge fonti, data, evidenze, ipotesi e limiti; nessuna stima senza base verificabile.
+- Riconciliare le 26 superfici di monetizzazione con le 33 divisioni per significato, scope e modello, documentando mapping multipli e lacune.
 - Registrare separatamente proposta, approvazione specifica, test, pilota, incasso riconciliato e margine misurato.
-- Aggiornare in modo append-only la cronologia delle decisioni; conservare le strategie scartate con motivazione, senza cancellare lo scope.
+- Aggiornare in modo append-only la cronologia delle decisioni; conservare strategie scartate con motivazione, senza cancellare lo scope.
 - Nessuna spesa, provider, contratto, contatto, deploy o attivazione senza approvazione specifica e copertura di cassa.
