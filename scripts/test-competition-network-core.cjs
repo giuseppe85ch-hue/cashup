@@ -18,6 +18,7 @@ assert.throws(()=>core.createEvent({...input,endsAt:at(9)},actor,at(1)),/after/)
 assert.throws(()=>core.createEvent({...input,tieBreakers:["unsupported"]},actor,at(1)),/tie-breaker/);
 let e=core.createEvent(input,actor,at(1));
 assert.equal(e.state,"draft");
+assert.throws(()=>core.transition(e,"published",actor,at(10)),/cannot be published after its scheduled start/);
 assert.throws(()=>core.transition(e,"registration-open",actor,at(1)),/Invalid lifecycle/);
 e=core.transition(e,"published",actor,at(1));
 e=core.transition(e,"registration-open",actor,at(1));
