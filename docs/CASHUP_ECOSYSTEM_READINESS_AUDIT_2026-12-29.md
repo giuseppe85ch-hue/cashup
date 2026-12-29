@@ -242,3 +242,10 @@ Snapshot ricavato dai registri `ecosystem/modules.json`, `ecosystem/module-econo
 
 ## Stato
 Audit del registry completato per 84 moduli e 33 divisioni. Non equivale a completamento tecnico o QA dell'ecosistema; il lavoro applicativo rimane aperto.
+
+
+## Addendum 29/12/2026 — aggiornamento copertura divisioni
+
+Il conteggio 84 moduli / sei divisioni scoperte riportato nello snapshot originario è superato. Dopo il riallineamento di CASHUP Education e la registrazione di cinque moduli dedicati, lo stato strutturale è 89 moduli, 89 specifiche, 89 mapping univoci e 33/33 divisioni coperte.
+
+I cinque nuovi moduli sono `mini-games-catalogue`, `competition-network`, `machines-mobility-world`, `electric-motors-powertrain` e `universal-customization-workshop`. Tutti restano `planned`; le divisioni non sono considerate implementate o pronte al lancio. La CI native run `52594257104` ha verificato il nuovo test di copertura con PASS; Android release è stato skipped.
