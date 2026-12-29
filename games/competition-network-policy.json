@@ -338,7 +338,8 @@
     "explicit deterministic tie-breaker handling",
     "configurable appeal deadline and archive gate",
     "moderated appeal resolution with uphold/overturn decisions and leaderboard recomputation",
-    "appeal decisions restricted to a moderator different from the original result reviewer"
+    "appeal decisions restricted to a moderator different from the original result reviewer",
+    "publication rejected when attempted at or after the scheduled event start"
   ],
   "domainEngineBoundary": "Local pure domain logic only. No database, authentication, trusted server clock, anti-cheat evidence verification, live matchmaking, network API, team roster/scoring engine, payments, paid entry, cash prizes or production operations. Supplied actor roles, ages, consent and scores are untrusted until independently verified by a trusted backend."
 }
