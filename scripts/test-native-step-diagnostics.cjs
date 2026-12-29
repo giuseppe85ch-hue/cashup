@@ -45,6 +45,7 @@ assert.match(service, /detectorRegistered && rawTotal <= detectorEvidence \+ DET
 assert.doesNotMatch(service, /!detectorRegistered \|\|/);
 assert.match(service, /Fail closed: never convert raw counter deltas into trusted steps/);
 assert.match(service, /putBoolean\("step_detector_registered", detectorRegistered\)/);
+assert.match(service, /putLong\("rejected_counter_steps_today", 0L\)/);
 assert.match(service, /detectorEventsSinceCounter \+= 1L/);
 assert.doesNotMatch(service, /secondsSinceBoot \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.match(service, /if \(delta <= maximumPlausibleDelta && detectorCorroborates\)/);
