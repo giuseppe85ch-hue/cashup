@@ -1037,3 +1037,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Evidenze: mercato review management include offerte entry low-cost e piani hospitality più articolati; la nuova Reviews API Google è v1alpha e l'accesso richiede approvazione/profilo aziendale verificato e attivo da oltre 60 giorni e sito del business.
 - Route candidate: ReputaAI parte da demo manuale/import e revisione umana, non da automazione API presunta; AutoCare parte da archivio/promemoria owner-first, senza competere subito con ERP officina.
 - Prezzi indicati sono benchmark esterni, non listino CASHUP approvato; nessun contatto, intervista, spesa, contratto o attivazione.
+
+
+## 2026-12-29 — CASHUP-20261229-ECOSYSTEM-READINESS-AUDIT
+- Creato `docs/CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md` da registry canonici: 84 moduli (1 active, 10 beta, 73 planned), 33 divisioni e 84 mapping.
+- Sei divisioni senza modulo collegato nel crosswalk corrente: division-05, division-06, division-23, division-25, division-27, division-32. Scope preservato; mapping/progettazione da completare.
+- Gap ad alto impatto registrati: Steps beta e contapassi contestato nel test fisico; Games beta e catalogo non produzione; wallet/rewards/commerce per lo più planned; strumenti economici in beta non collegati automaticamente a incassi reali.
+- Audit documentale del registry, non QA applicativo. Nessuna modifica live o spesa.
