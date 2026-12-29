@@ -1276,3 +1276,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Altri gate:** workspace verticali/economici, audit dipendenze, controlli icona, Games catalog, diagnostica contapassi, Expo dependency check e Expo Doctor PASS nel medesimo job.
 - **Release:** `android-release` SKIPPED per impostazione manual-only; nessun APK generato. Cloudflare ha creato un preview di branch con esito SUCCESS; non è un deploy di produzione.
 - **PR #47:** resta aperta, draft e non merged; nessuna integrazione in branch base autorizzata o eseguita.
+
+
+## 2026-12-29 — CASHUP-20261229-COMPETITION-PUBLISH-DEADLINE-GATE
+- **Correzione:** il passaggio `draft → published` ora rifiuta la pubblicazione quando l'orario corrente fornito è uguale o successivo all'inizio programmato dell'evento. Evita che un evento già iniziato venga lasciato in stato pubblicato senza poter aprire regolarmente le iscrizioni.
+- **Test regressione:** aggiunto un caso che tenta la pubblicazione esattamente all'orario di inizio e richiede il rifiuto.
+- **Documentazione:** aggiornata la specifica del motore e la lista delle capacità della policy.
+- **CI:** commit di codice e test da sottoporre a una nuova run; nessun esito viene anticipato.
+- **Nota workflow:** le run push `52626118187` (cross-platform) e `52626119682` (product-workspaces) risultano FAILURE ma l'API GitHub restituisce zero job per entrambe. Il motivo non è ancora diagnosticato; non vengono conteggiate come test falliti né come test superati.
