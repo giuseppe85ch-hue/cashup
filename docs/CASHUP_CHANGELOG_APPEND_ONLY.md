@@ -968,3 +968,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Nuovo deliverable:** `docs/CASHUP_FULL_ECOSYSTEM_EXECUTION_CHECKPOINT_2026-12-29.md`, con 10 workstream W0–W9, criteri di uscita e ordine operativo immediato.
 - **Prossima attività tecnica:** verificare head/PR/CI; poi identificare URL e commit effettivamente caricati nella WebView prima di ulteriori modifiche grafiche; parallelamente progettare diagnostica temporale Steps e mantenere punti/premi bloccati.
 - **Vincoli:** nessun upgrade Supabase, spesa, provider, contratto, contatto commerciale, merge, deploy, migrazione live o attivazione finanziaria. Intero scope preservato.
+
+
+## 2026-12-29 — CASHUP-20261229-ECONOMIC-SELF-FUNDING
+- **Origine:** dichiarazione esplicita dell'utente in conversazione.
+- **Decisione:** CASHUP e l'intero ecosistema devono autofinanziarsi almeno nella fase iniziale; costi e impegni non devono superare ricavi effettivi e liquidità disponibile; ogni divisione deve massimizzare ricavi e margini sostenibili minimizzando le spese.
+- **Tipo:** vincolo economico permanente / governance del fondatore.
+- **Effetto:** introdotto il dossier economico obbligatorio per divisione/prodotto, la distinzione tra pipeline e incassi riconciliati, i gate di spesa/pilot/scala, la regola di copertura di cassa non negativa e gli stop trigger.
+- **Documento:** `docs/CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`.
+- **Limiti:** nessuna spesa, provider, contratto, contatto commerciale, upgrade, deploy, migrazione live o attivazione finanziaria autorizzata; nessuna divisione dichiarata profittevole senza prove.
+- **Stato:** policy registrata sul branch di lavoro; non equivale a implementazione del controllo automatico o verifica di profittabilità.
