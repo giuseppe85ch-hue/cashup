@@ -996,3 +996,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Documento:** `docs/CASHUP_DIVISION_AND_SECTION_ROUTE_DISCOVERY_PROTOCOL_2026-12-29.md`; indice aggiornato.
 - **Limiti:** protocollo metodologico, non prova che ogni ricerca sia già stata eseguita o che ogni strategia sia stata approvata/collaudata. Nessuna spesa, contatto commerciale, contratto, attivazione, merge o deploy autorizzato.
 - **Stato:** registrato sul branch di lavoro; tutte le divisioni approvate restano nel portafoglio.
+
+
+## 2026-12-29 — CASHUP-20261229-33-DIVISION-ROUTE-REGISTER
+- **Origine:** attuazione del protocollo approvato per cercare la strada corretta per ogni divisione.
+- **Fonti lette:** matrice costi/finanziamento delle 33 divisioni, registry degli 84 moduli, tracciabilità 84→33 e mappa delle 26 superfici di monetizzazione.
+- **Esito strutturale:** create schede iniziali per tutte le 33 divisioni; 84 mapping modulo→divisione presenti nella fonte; 6 divisioni non hanno un modulo collegato nel crosswalk corrente (division-05, 06, 23, 25, 27, 32) e restano integralmente mantenute.
+- **Rettifica crosswalk:** le 26 superfici monetizzazione usano identificativi funzionali diversi dagli ID divisione; non è corretto fare join testuale diretto. Serve riconciliazione semantica, senza associazioni arbitrarie.
+- **Documento:** `docs/CASHUP_33_DIVISION_ROUTE_REGISTER_2026-12-29.md`.
+- **Limiti:** registro di baseline derivato dai file, non ricerca di mercato completata, non approvazione di strategie, non prova di ricavi o collaudi. Nessuna spesa/attivazione autorizzata.
