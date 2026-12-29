@@ -14,8 +14,8 @@
       "package": "com.cashup.mobile",
       "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./file_00000000e4d0820ab6aea49d5c5ae3db.png",
-        "backgroundColor": "#08110C"
+        "foregroundImage": "./assets/cashup-app-icon.png",
+        "backgroundColor": "#07130F"
       }
     },
     "plugins": [
@@ -32,11 +32,11 @@
       "expo-notifications",
       "./plugins/withCashupStepCounter"
     ],
-    "icon": "./file_00000000e4d0820ab6aea49d5c5ae3db.png",
+    "icon": "./assets/cashup-app-icon.png",
     "splash": {
       "image": "./file_00000000e4d0820ab6aea49d5c5ae3db.png",
       "resizeMode": "contain",
-      "backgroundColor": "#08110C"
+      "backgroundColor": "#07130F"
     }
   }
 }
