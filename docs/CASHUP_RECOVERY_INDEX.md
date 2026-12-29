@@ -588,3 +588,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_MARKET_VALIDATION_MARKETPLACE_MAPS_2026-12-29.md`: benchmark fee Etsy/eBay/Shopify e costi Google Maps Platform; propone test SaaS seller, affiliate link-out e directory/mappe a basso costo prima del marketplace transazionale.
 
 - `.github/workflows/native-app-check.yml`: limitato il trigger push ai rami main/integration/feature e ai percorsi di codice; i branch fix vengono validati dalla PR. La generazione APK Android è ora manuale tramite `workflow_dispatch`, non automatica su ogni commit.
+
+- **CI verificata:** run `52585323026` attempt 2 sul commit codice `1ae7b9957caae31f0c945aa3eb86ab11b79f31ef` — `expo-check` SUCCESS, 17 step; npm audit 0 vulnerabilità; `node-forge@1.5.0`; suite verticali/economiche e Expo Doctor 18/18 PASS. Android APK job manual-only/skipped.
