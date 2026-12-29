@@ -1090,3 +1090,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Correzione:** aggiunto `fix/**` ai push trigger di product-workspaces e cross-platform; aggiunto `feature/**` ai trigger pull_request di product-workspaces e cross-platform; aggiunti `integration/**` e `feature/**` ai pull_request trigger native-app.
 - **Scopo:** fare eseguire i test di workspace (LocalPost, ReputaAI, AutoCare e commerce) e la suite cross-platform/native sulle PR stacked e sui branch fix.
 - **Limite:** la correzione dei trigger non dimostra che i workflow siano verdi; verificare i nuovi run, jobs, steps e logs sul commit risultante.
+
+
+## 2026-12-29 — CASHUP-20261229-NATIVE-CI-ECONOMIC-WORKSPACE-TESTS
+- Aggiunto a `.github/workflows/native-app-check.yml` uno step che esegue in CI i test ReputaAI, AutoCare, LocalPost, flexible monetization, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division monetization map, module economic traceability e revenue settlement reconciliation.
+- Motivazione: i workflow product-workspaces/cross-platform sui push fix/PR stacked continuavano a riportare failure senza job/step ispezionabili; i test critici sono stati aggiunti al workflow native-app-check che espone job e step effettivi sul branch fix.
+- La suite è in attesa di esecuzione sul commit aggiornato; non dichiarare PASS prima di vedere tutti gli step.
