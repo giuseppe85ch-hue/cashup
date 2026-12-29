@@ -531,3 +531,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Native run `52573378015`: Expo Doctor ha rilevato che il PNG launcher viene generato soltanto nel job Android, mentre expo-check valida prima i campi asset di `app.json`. Il job expo-check è fallito su `icon` e `android.adaptiveIcon.foregroundImage`; Android release è stato skipped. Tutti gli altri controlli visibili in expo-check sono passati.
 - Aggiunta generazione PNG SVG→PNG dopo npm ci anche nel job expo-check, con controllo che il file esista; mantenuta la generazione indipendente nel job Android.
 - Il risultato non è un APK verificato. Nuova CI richiesta dalla modifica e ancora da eseguire.
+
+
+## Addendum 29/12/2026 — audit causale dopo il rifiuto dell'APK 1.0.1
+- `CASHUP_DEVICE_QA_REJECTION_AND_REWORK_2026-12-29.md`: esito QA fisico FAIL per UI e Steps; icona installata rifiutata; gate di riapertura.
+- `CASHUP_STEPS_WEBVIEW_AND_VISUAL_CASCADE_ROOT_CAUSE_AUDIT_2026-12-29.md`: diagnosi codice del falso positivo (counter unico aggregato, detector solo diagnostico e fallback permissivo, accelerometro non classificante) e della cascata UI (stili inline + due CSS + WebView remota/cache).
+- Decisione corrente: non distribuire un altro APK sulla sola base della CI. Prima identificare il contenuto remoto effettivamente caricato, consolidare la UI core, raccogliere tracce temporali sensori e completare test fisici. Icona corrente non approvata; nessun marchio definitivo senza consenso.
+- PR #47 resta draft/open/non-merged. Punti/premi sospesi; nessun deploy produzione o modifica Supabase live.
