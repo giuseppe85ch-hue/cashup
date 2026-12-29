@@ -35,6 +35,19 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm ci
+      - name: Validate vertical workspaces and economic safeguards
+        run: |
+          npm run test:reputaai
+          npm run test:autocare
+          npm run test:localpost
+          npm run test:flexible-monetization
+          npm run test:pricing-unit-economics
+          npm run test:capital-protection-policy
+          npm run test:cost-funding-matrix
+          npm run test:service-cost-register
+          npm run test:division-monetization-map
+          npm run test:module-economic-traceability
+          npm run test:revenue-reconciliation
       # Validates all indexed main-game shards and their authoritative index; concepts are not release-ready games.
       - name: Generate and validate premium CASHUP launcher icon
         run: |
