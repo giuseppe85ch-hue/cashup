@@ -513,3 +513,15 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Nuovo difetto contapassi riprodotto dall'utente: da fermo, seduto o sdraiato, muovendo il braccio, vengono registrati circa 20–30 passi. Accuratezza non accettabile; punti e premi restano sospesi.
 - È stato individuato un gate di plausibilità troppo permissivo (`4 passi/s + 30`) e introdotta una prima soglia più stretta (`3,2 passi/s + 2`) su branch separato. Non è una soluzione certificata: serve classificazione e collaudo fisico sullo Xiaomi.
 - Branch di lavoro: `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`; PR non ancora creata; nessun merge, deploy produzione o intervento Supabase live.
+
+
+## Addendum 29/12/2026 — revisione visuale premium e nuova icona launcher
+- L'utente chiede un salto visivo sostanziale: CASHUP deve apparire professionale, futuristica e riconoscibile; l'icona Android installata è giudicata inadeguata.
+- Nuova identità visiva: smeraldo luminoso, oro, ciano e grafite profonda; più profondità, gerarchia e superfici premium nella dashboard mobile, nel saldo, nelle card e nella navigazione.
+- Creato il marchio vettoriale originale `assets/cashup-app-icon.svg`: segno geometrico smeraldo con accento oro/ciano, senza testo e senza globo. Il sorgente è usato come favicon e icona del manifest web.
+- `app.json` ora punta a `assets/cashup-app-icon.png` per l'icona Expo e l'Android adaptive foreground. Il workflow nativo genera il PNG 1024×1024 dal sorgente SVG con sharp-cli prima di Expo prebuild; il PNG è un output di build, non un file sorgente già committato.
+- `assets/cashup-mobile-premium.css` rafforza l'identità della dashboard mobile. È un primo passaggio di sistema, non la riprogettazione certificata di tutte le 84 aree.
+- PR #47 aggiornata: `https://github.com/giuseppe85ch-hue/cashup/pull/47`, ancora open/draft/non-merged. Head al checkpoint: `892bb43ebd437e11bab11a97686afdea38b2f4ee`.
+- Workflow native run `52573378015` avviato sul nuovo head; al controllo il job expo-check era in corso. Il precedente run `52572026419` aveva expo-check SUCCESS ma android-release CANCELLED durante Build release APK; nessun APK nuovo verificato.
+- L'accesso web alla preview Cloudflare non è stato possibile tramite il controllo browser; non dichiarare l'anteprima verificata visivamente.
+- Nessun merge, deploy produzione, modifica Supabase live, spesa o attivazione partner.
