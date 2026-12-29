@@ -1057,3 +1057,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Amazon Associates: payout circa 60 giorni dopo fine mese e soglia €25 per bonifico/buono regalo; commissioni variabili per categoria.
 - AdMob EUR: soglia pagamento €70; rewarded ads vietano premi monetari diretti, gift card e punti convertibili in denaro; solo vantaggi interni non trasferibili/convertibili. Separare completamente cashback partner-funded dagli annunci rewarded.
 - Nessuna candidatura, account, tracking, campagna o spesa attivata.
+
+
+## 2026-12-29 — CASHUP-20261229-SERVICE-COST-PRICE-SNAPSHOT
+- Aggiornato `governance/service-cost-register.json` da snapshot 22/12 a 29/12/2026, mantenendo 8 servizi e tutte le autorizzazioni di spesa/ricorrenza a zero.
+- Cloudflare: Workers Free 100k richieste/giorno, static assets gratuiti; Workers Paid da $5/mese, Pages Functions fatturate come Workers.
+- Supabase: Free $0 con 2 progetti attivi, 500MB DB, 5GB egress, 1GB storage, 50k MAU e 500k invocazioni Edge Function; Pro da $25/mese e costi extra; nessun upgrade/credito attivato.
+- GitHub: Free $12 compute incluso e 500MB artifact storage; standard runners pubblici gratuiti; controllare storage/altre voci e stop-usage budget.
+- Expo: Free 15 build Android + 15 iOS, 60 min CI/CD, 1k MAU updates; Starter $19/mese + uso; nessun upgrade.
+- Prezzi pubblici non dimostrano fatture o piano effettivo dell'account; billing reale e metodi di pagamento restano da verificare nel dashboard. Nessuna spesa eseguita.
