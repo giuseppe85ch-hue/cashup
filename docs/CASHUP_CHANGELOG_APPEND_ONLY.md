@@ -1011,3 +1011,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Percorsi:** create ipotesi iniziali di route-to-market, esperimento minimo e gate per tutte le 33 divisioni in `docs/CASHUP_33_DIVISION_ROUTE_STRATEGY_CANDIDATES_2026-12-29.md`. Sono ipotesi da validare con ricerca fonti, domanda, prezzi, costi e approvazione specifica; non sono ricavi o strategie attivate.
 - **PR/CI:** snapshot e dipendenze documentati in `docs/CASHUP_PULL_REQUEST_DEPENDENCY_AND_CI_AUDIT_2026-12-29.md`. #32 ampia; #46 si basa sull'head #32; #47 si basa sull'head #46; #41/#42/#44/#45 risultano dirty e necessitano riconciliazione; #43 clean ma da verificare. Sul head #47, product-workspaces e cross-platform falliti, native-app in corso. API jobs dei run falliti ha restituito zero job, quindi causa non attribuita.
 - **Sicurezza:** nessuna PR modificata/unita, nessun rebase/cherry-pick, deploy o intervento live; nessuna spesa o contatto commerciale.
+
+
+## 2026-12-29 — CASHUP-20261229-33-ROUTE-ALTERNATIVE-B
+- **Aggiornamento:** aggiunta un'alternativa B per ciascuna delle 33 divisioni nel documento `docs/CASHUP_33_DIVISION_ROUTE_STRATEGY_CANDIDATES_2026-12-29.md`.
+- **Scopo:** evitare che la prima ipotesi venga trattata come scelta predefinita; confrontare almeno A/B e ricercare C/ibrido quando opportuno.
+- **Stato:** tutte le 66 direzioni sono ipotesi candidate da verificare; nessuna strategia specifica è approvata o attivata, nessun ricavo/partner è dichiarato, nessuna spesa autorizzata.
