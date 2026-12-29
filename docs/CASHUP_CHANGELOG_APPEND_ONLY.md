@@ -1105,3 +1105,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Workflow:** la suite native ora esegue anche i test ReputaAI, AutoCare, LocalPost, flexible monetization, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division mapping, traceability e revenue reconciliation.
 - **AutoCare:** test locale Node del core eseguito con esito PASS su consumo, pieno-pieno, rifiuto rifornimento parziale, rollback km e primo pieno baseline; questo test locale non sostituisce CI/device QA.
 - **Stato:** fix e audit diagnostico registrati; CI completa sul nuovo head ancora da verificare. Nessuna release APK, merge o deploy produzione.
+
+
+## 2026-12-29 — CASHUP-20261229-NODE-FORGE-SECURITY-PATCH
+- **Finding:** CI npm audit identified `node-forge@1.4.5` as a transitive dependency of Expo CLI / `@expo/code-signing-certificates`, with a high-severity advisory affecting versions below 1.5.0. GitHub advisory published 27/12/2026; patched version 1.5.0.
+- **Verification candidate:** workflow generated an npm lock candidate with root override `node-forge=1.5.0`; `npm ls node-forge` showed both transitive paths resolved to 1.5.0 and `npm audit` reported 0 vulnerabilities. Candidate artifact ID 18172550983 was downloaded and inspected; SHA256 ZIP `d7b317a6e7add0519fd8e93d0cdb83982657a6d73b262d1807a46e89b2e13e5e`.
+- **Applied to repository:** `package.json` override `node-forge: 1.5.0`; `package-lock.json` resolved tarball/integrity from the generated npm candidate. No `npm audit fix` bulk update and no unrelated dependency upgrades.
+- **CI hardening:** native workflow now runs `npm ls node-forge`, reports npm audit details and fails on high/critical advisories.
+- **Test evidence on the candidate workflow:** dependency candidate generation, all 11 workspace/economic scripts, icon validation, Games catalog, Steps diagnostics, JavaScript syntax, Expo dependency check and Expo Doctor all passed; Expo Doctor 18/18. Final commit with package override and final audit gate still requires its own CI confirmation.
+- **No release:** Android release build was cancelled before APK build/artifact; no new APK delivered, no production deployment or Supabase upgrade.
