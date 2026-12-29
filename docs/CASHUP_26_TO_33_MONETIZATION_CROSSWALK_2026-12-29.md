@@ -163,3 +163,11 @@ Motivo: corrispondenza funzionale tra capacità di catalogo/monetizzazione e per
 
 ## Stato
 Crosswalk semantico iniziale: 26 superfici assegnate; 33 divisioni coperte o esplicitamente classificate come funzioni abilitanti. Nessuna associazione è certificata come implementata; nessun ricavo è riconosciuto.
+
+
+## Overlay trasversali — regola esplicita
+- `division-01` abilita tutte le superfici ma non genera ricavo diretto tramite paywall delle funzioni essenziali.
+- `division-28` si applica a tutte le superfici che hanno inventory advertising/sponsorship; la copertura va letta dalla presenza effettiva dei campi `advertising` e `partner` nel registro, non da una singola categoria.
+- `division-29` si applica a tutte le superfici che hanno campi `affiliate` o referral/partner; ogni payout deve avere tracciamento, approvazione programma e liquidazione.
+- `division-30` e `division-31` sono overlay trasversali: localizzazione e trust/safety sono costi/controlli condivisi, non si limitano alla superficie in cui compare una funzione.
+- `division-32` è un layer di personalizzazione riusabile; l'uso in una superficie non prova che sandbox, permessi o restore siano implementati.
