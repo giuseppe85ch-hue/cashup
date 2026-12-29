@@ -72,7 +72,10 @@
     const rules = text(input.rules, "published rules", 4000);
     const scoring = input.scoring;
     if (!scoring || !text(scoring.metric, "scoring.metric", 80) || !["higher","lower"].includes(scoring.direction)) fail("Invalid scoring definition");
-    if (!Array.isArray(input.tieBreakers) || input.tieBreakers.length === 0 || input.tieBreakers.some(x => typeof x !== "string" || !x.trim())) fail("At least one tie-breaker is required");
+    const supportedTieBreakers = ["earliest-valid-submission", "participant-id-ascending"];
+    if (!Array.isArray(input.tieBreakers) || input.tieBreakers.length === 0 || input.tieBreakers.some(x => !supportedTieBreakers.includes(x)) || new Set(input.tieBreakers).size !== input.tieBreakers.length) fail("Unsupported or duplicate tie-breaker");
+    const appealWindowHours = input.appealWindowHours == null ? 24 : input.appealWindowHours;
+    if (!Number.isInteger(appealWindowHours) || appealWindowHours < 1 || appealWindowHours > 168) fail("Invalid appeal window");
     const allowedRegions = input.allowedRegions == null ? [region] : input.allowedRegions;
     if (!Array.isArray(allowedRegions) || !allowedRegions.length || allowedRegions.some(x => typeof x !== "string" || !x.trim())) fail("Invalid allowedRegions");
     return {
@@ -80,7 +83,7 @@
       startsAt: input.startsAt, endsAt: input.endsAt, capacity, minParticipants,
       ageMin, ageMax, allowedRegions: [...new Set(allowedRegions.map(x => x.trim()))],
       rules, scoring: { metric: scoring.metric.trim(), direction: scoring.direction },
-      tieBreakers: input.tieBreakers.map(x => x.trim()),
+      tieBreakers: input.tieBreakers.slice(), appealWindowHours, appealClosesAt: null,
       state: "draft", participants: [], rosterSnapshot: [], resultSubmissions: [],
       leaderboard: [], appeals: [], auditLog: [{
         type: "event-created", actorId: actorId(actor), at, details: { state: "draft" }
@@ -110,6 +113,7 @@
       if (checked < event.minParticipants) fail("Minimum checked-in participant count not reached");
     }
     if (event.state === "live-or-challenge-window" && now < ends) fail("Results cannot close before the scheduled event end");
+    if (event.state === "appeal-window" && event.appealClosesAt && now < Date.parse(event.appealClosesAt)) fail("Appeal window is still open");
     if (event.state === "results-pending-validation") {
       if (!event.resultSubmissions.length) fail("No result submissions to finalize");
       if (event.resultSubmissions.some(x => x.reviewStatus === "pending")) fail("All results must be reviewed before finalization");
@@ -118,11 +122,23 @@
     const next = clone(event);
     next.state = nextState;
     if (nextState === "roster-lock") next.rosterSnapshot = next.participants.map(x => x.participantId);
+    if (nextState === "appeal-window") next.appealClosesAt = new Date(Date.parse(at) + event.appealWindowHours * 60 * 60 * 1000).toISOString();
     if (nextState === "finalized") next.leaderboard = next.resultSubmissions
       .filter(x => x.reviewStatus === "approved")
       .sort((a,b) => {
         const score = event.scoring.direction === "higher" ? b.score - a.score : a.score - b.score;
-        return score || Date.parse(a.submittedAt) - Date.parse(b.submittedAt) || a.participantId.localeCompare(b.participantId);
+        if (score) return score;
+        for (const tieBreaker of event.tieBreakers) {
+          if (tieBreaker === "earliest-valid-submission") {
+            const byTime = Date.parse(a.submittedAt) - Date.parse(b.submittedAt);
+            if (byTime) return byTime;
+          }
+          if (tieBreaker === "participant-id-ascending") {
+            const byId = a.participantId.localeCompare(b.participantId);
+            if (byId) return byId;
+          }
+        }
+        return a.participantId.localeCompare(b.participantId);
       })
       .map((x,i) => ({ rank: i+1, participantId: x.participantId, score: x.score, metric: event.scoring.metric }));
     next.auditLog.push({ type: "state-transition", actorId: actorId(actor), at, details: { from: event.state, to: nextState } });
@@ -213,6 +229,7 @@
     assertState(event, "appeal-window");
     iso(at, "appeal timestamp");
     const participantId = actorId(actor);
+    if (!event.appealClosesAt || Date.parse(at) > Date.parse(event.appealClosesAt)) fail("Appeal window has closed");
     const submission = event.resultSubmissions.find(x => x.submissionId === input.submissionId);
     if (!submission || submission.participantId !== participantId) fail("Only the result owner can appeal");
     if (event.appeals.some(x => x.submissionId === input.submissionId)) fail("Appeal already exists");
