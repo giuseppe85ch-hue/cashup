@@ -1173,3 +1173,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Verifica eseguita:** la logica del controllo è stata eseguita sul contenuto JSON recuperato dal branch e ha restituito PASS (84 moduli, 84 mapping, 33 divisioni, 27 coperte, 6 gap attesi). Non si dichiara esecuzione Node locale né PASS CI del nuovo script.
 - **Workflow:** aggiunto `fix/**` al filtro push di `native-app-check.yml` per consentire la validazione dei branch fix. Al momento della registrazione non è stato trovato un nuovo run native-app-check associato al commit; i workflow `product-workspaces` e `cross-platform-check` sul push documentale risultano failure con zero job esposti, causa non determinata. Nessun falso PASS dichiarato.
 - **Governance:** nessuna modifica a registry, moduli di prodotto, mapping economici o funzionalità live; nessun deploy, spesa o migrazione.
+
+
+## 2026-12-29 — CASHUP-20261229-DIVISION-COVERAGE-CI-RESULT
+- **CI verificata:** workflow `CASHUP native app validation`, run `52591421019`, commit `952746edb90e34103372bf03db6d315203c7d3fb`, evento push sul branch fix.
+- **Esito:** job `expo-check` SUCCESS; job `android-release` SKIPPED (manual-only). Nei log è visibile l'esecuzione di `npm run test:division-module-coverage` con risultato **PASS**: 84 moduli, 84 mapping univoci, 33 divisioni, 27 coperte e le sei divisioni attese (05, 06, 23, 25, 27, 32) senza modulo dedicato. Anche `test:module-economic-traceability` risulta PASS.
+- **Ambito della prova:** il commit validato contiene lo script, il comando npm e il passo CI; i commit successivi sul branch sono documentali. Non è stato prodotto APK perché il job Android resta manual-only.
+- **Altri workflow:** `product-workspaces` e `cross-platform-check` continuano a risultare failure con zero job restituiti dall'API; la causa non è determinata e non vengono conteggiati come superati.
+- **Stato:** guard di copertura automatizzato e verificato in CI native; sei divisioni ancora senza modulo dedicato, da risolvere con specifiche e confini architetturali, non con mapping fittizi.
