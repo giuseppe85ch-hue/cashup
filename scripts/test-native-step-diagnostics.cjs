@@ -44,7 +44,7 @@ assert.match(service, /!detectorRegistered \|\| delta <= detectorEvidence/);
 assert.match(service, /putBoolean\("step_detector_registered", detectorRegistered\)/);
 assert.match(service, /detectorEventsSinceCounter \+= 1L/);
 assert.doesNotMatch(service, /secondsSinceBoot \* 4\.0\)\.toLong\(\) \+ 30L/);
-assert.match(service, /if \(delta <= maximumPlausibleDelta\)/);
+assert.match(service, /if \(delta <= maximumPlausibleDelta && detectorCorroborates\)/);
 assert.doesNotMatch(service, /elapsedSeconds \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
 
