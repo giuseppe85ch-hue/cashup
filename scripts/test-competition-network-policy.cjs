@@ -7,7 +7,7 @@ for(const x of requiredModes)if(!spec.participationModes.includes(x))fail.push("
 if(spec.schemaVersion!==1)fail.push("schema version");
 if(spec.systemId!=="cashup-competition-network")fail.push("system id");
 if(spec.status!=="approved-product-specification")fail.push("approval status");
-if(spec.implementationStatus!=="specification-only-no-live-tournaments-or-matchmaking-activated")fail.push("must not claim live implementation");
+if(spec.implementationStatus!=="local-deterministic-domain-engine-implemented-no-live-tournaments-or-matchmaking-activated")fail.push("must not claim live implementation");
 if(!spec.membershipAndParticipation.multiEventEnrollment)fail.push("multi-event enrollment");
 if(!spec.membershipAndParticipation.crossPlatform)fail.push("cross-platform design");
 if(!spec.rankingModel.noPayToWin)fail.push("no pay-to-win");
@@ -30,5 +30,7 @@ if(!spec.customizationRules?.crossGameGarage)fail.push("cross-game garage portab
 if(spec.monetizationPolicyRef!=="games/flexible-monetization-policy.json"||spec.competitionMonetization?.noPayToWin!==true)fail.push("competition monetization policy link/fairness");
 if(spec.competitionMonetization?.livePaymentsOrCampaignsActivated!==false)fail.push("competition monetization must remain inactive");
 if(spec.releaseGates.length<8)fail.push("release gates");
+if(spec.domainEngineRef!=="games/competition-network-core.js"||spec.domainEngineCapabilities?.length<8)fail.push("local domain engine contract missing");
+if(!spec.domainEngineBoundary?.includes("No database")||!spec.domainEngineBoundary.includes("No production operations"))fail.push("live service boundary missing");
 if(fail.length){console.error(fail.join("\n"));process.exit(1);}
 console.log(JSON.stringify({participationModes:spec.participationModes.length,eventFormats:spec.eventFormats.length,competitionLayers:spec.competitionLayers.length,multiEventEnrollment:true,crossPlatformDesign:true,noPayToWin:true,liveFeaturesNotActivated:true,result:"PASS"},null,2));
