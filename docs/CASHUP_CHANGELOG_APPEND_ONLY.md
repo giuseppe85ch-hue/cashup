@@ -987,3 +987,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Effetto:** la disciplina economica non autorizza cancellazione, rifiuto, accorpamento, riduzione o abbandono di alcuna divisione approvata. Ogni divisione deve ricevere una propria analisi route-to-sustainability; se una via non funziona, si valutano alternative e sequenze diverse.
 - **Documento:** addendum a `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`.
 - **Stato:** decisione registrata sul branch di lavoro; nessuna attivazione o spesa autorizzata.
+
+
+## 2026-12-29 — CASHUP-20261229-ALL-SCOPE-ROUTE-DISCOVERY
+- **Origine:** ulteriore chiarimento esplicito dell'utente: tutte le divisioni e sezioni restano approvate; per qualsiasi divisione, sezione e componente si deve cercare la strada giusta, individuare strategie, valutarle, sottoporle ad approvazione e collaudarle.
+- **Decisione:** conservazione integrale dello scope approvato; nessuna eliminazione/accorpamento/riduzione per motivi economici. L'approvazione generale dello scope non è approvazione automatica delle singole strategie, spese, provider, contratti, contatti o attivazioni.
+- **Metodo:** inventario completo; ricerca di domanda, clienti/pagatori, concorrenti, prezzi, modelli di ricavo, canali, partner, requisiti e alternative low-cost; dossier comparativo per elemento; approvazione specifica; prototipo/sandbox; collaudo; pilota autorizzato; misurazione di incassi riconciliati e margine.
+- **Documento:** `docs/CASHUP_DIVISION_AND_SECTION_ROUTE_DISCOVERY_PROTOCOL_2026-12-29.md`; indice aggiornato.
+- **Limiti:** protocollo metodologico, non prova che ogni ricerca sia già stata eseguita o che ogni strategia sia stata approvata/collaudata. Nessuna spesa, contatto commerciale, contratto, attivazione, merge o deploy autorizzato.
+- **Stato:** registrato sul branch di lavoro; tutte le divisioni approvate restano nel portafoglio.
