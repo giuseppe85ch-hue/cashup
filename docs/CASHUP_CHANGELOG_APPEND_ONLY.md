@@ -1030,3 +1030,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Ripristinato nel branch attivo il documento `docs/CASHUP_EU_ITALY_COMPLIANCE_GATES_2026-12-29.md`, dopo verifica che il primo commit di creazione non fosse presente nell'albero del branch aggiornato.
 - Il documento riassume fonti ufficiali UE/Italia su consenso minori, DSA, AI Act, pagamenti e pubblicità; è una baseline preliminare e non un parere legale.
 - Nessuna attivazione, spesa o modifica live.
+
+
+## 2026-12-29 — CASHUP-20261229-REPUTAAI-AUTOCARE-MARKET-BENCHMARK
+- Creato `docs/CASHUP_MARKET_VALIDATION_REPUTAAI_AUTOCARE_2026-12-29.md` con benchmark di prezzi pubblici di strumenti hospitality/review management e software officina, prerequisiti Google Business Profile Reviews API, rischi e MVP senza spesa.
+- Evidenze: mercato review management include offerte entry low-cost e piani hospitality più articolati; la nuova Reviews API Google è v1alpha e l'accesso richiede approvazione/profilo aziendale verificato e attivo da oltre 60 giorni e sito del business.
+- Route candidate: ReputaAI parte da demo manuale/import e revisione umana, non da automazione API presunta; AutoCare parte da archivio/promemoria owner-first, senza competere subito con ERP officina.
+- Prezzi indicati sono benchmark esterni, non listino CASHUP approvato; nessun contatto, intervista, spesa, contratto o attivazione.
