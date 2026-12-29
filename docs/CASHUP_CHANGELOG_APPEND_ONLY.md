@@ -1164,3 +1164,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Indice:** aggiornato `docs/CASHUP_RECOVERY_INDEX.md` con il nuovo audit e lo snapshot branch/PR corrente.
 - **Governance:** nessuna modifica applicativa o ai registry, nessuna migrazione Supabase, deploy produzione, spesa, contratto, provider o attivazione commerciale.
 - **Stato:** audit documentale verificato sui contenuti GitHub; proposte candidate, sei divisioni preservate integralmente.
+
+
+## 2026-12-29 — CASHUP-20261229-DIVISION-COVERAGE-GUARD
+- **Origine:** hardening successivo all'audit delle sei divisioni senza modulo dedicato.
+- **Nuovo test:** `scripts/test-division-module-coverage.cjs`; nuovo comando `npm run test:division-module-coverage`; aggiunto al job di regressione in `.github/workflows/native-app-check.yml`.
+- **Controlli:** 84 moduli registrati e mappati una sola volta; 33 divisioni economiche; baseline attesa di sei divisioni senza modulo dedicato (05, 06, 23, 25, 27, 32); crosswalk economico con rotta commerciale candidata per tutte e sei; nessun modulo assegnato artificialmente.
+- **Verifica eseguita:** la logica del controllo è stata eseguita sul contenuto JSON recuperato dal branch e ha restituito PASS (84 moduli, 84 mapping, 33 divisioni, 27 coperte, 6 gap attesi). Non si dichiara esecuzione Node locale né PASS CI del nuovo script.
+- **Workflow:** aggiunto `fix/**` al filtro push di `native-app-check.yml` per consentire la validazione dei branch fix. Al momento della registrazione non è stato trovato un nuovo run native-app-check associato al commit; i workflow `product-workspaces` e `cross-platform-check` sul push documentale risultano failure con zero job esposti, causa non determinata. Nessun falso PASS dichiarato.
+- **Governance:** nessuna modifica a registry, moduli di prodotto, mapping economici o funzionalità live; nessun deploy, spesa o migrazione.
