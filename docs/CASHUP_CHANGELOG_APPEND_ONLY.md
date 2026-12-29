@@ -1145,3 +1145,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Altri gate:** icon asset validation, Games catalog, native step plugin syntax, Steps diagnostics/anti-double-counting, mini-game JS syntax, cloud progress module syntax, Expo dependency compatibility PASS; Expo Doctor PASS (18/18).
 - **APK:** job `android-release` SKIPPED perché ora manuale `workflow_dispatch`; nessun APK nuovo generato o consegnato, coerente con UI/icona ancora non approvate. Nessuna pubblicazione o deploy produzione.
 - **Nota:** il test finale è sul commit codice `1ae7b995...`; la head corrente della PR è `bb1815e98a1058f5d4b0587af7254fabcb992286`, con soli aggiornamenti documentali successivi e nessuna modifica applicativa dopo il commit validato.
+
+
+## 2026-12-29 — CASHUP-20261229-AWIN-PRICING-CORRECTION
+- Verificata la pagina ufficiale Awin advertiser pricing: Access €99/mese + IVA e tracking fee 3,5% del valore transazione; Accelerate da €199/mese + IVA e tracking fee 2,5% del valore transazione (non 30% della commissione publisher).
+- Awin Access pubblica primo mese gratuito ma minimo 3 mesi e preavviso cancellazione 14 giorni.
+- Corretto `CASHUP_ADS_AFFILIATE_PAYOUT_POLICY_RESEARCH_2026-12-29.md`; publisher signup indicato da Awin come gratuito senza costi nascosti, con revisione manuale e verifica identità.
+- Fonti ufficiali: https://www.awin.com/it/pricing/advertisers e https://www.awin.com/it/pricing/affiliate-partners. Nessuna iscrizione o attivazione eseguita.
