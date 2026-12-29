@@ -271,7 +271,9 @@
       "candidate_commercial_ids": [
         "arcade-games"
       ],
-      "module_ids": [],
+      "module_ids": [
+        "mini-games-catalogue"
+      ],
       "status": "review_required"
     },
     {
@@ -280,7 +282,9 @@
       "candidate_commercial_ids": [
         "arcade-games"
       ],
-      "module_ids": [],
+      "module_ids": [
+        "competition-network"
+      ],
       "status": "review_required"
     },
     {
@@ -536,7 +540,9 @@
         "auto",
         "machines-mobility"
       ],
-      "module_ids": [],
+      "module_ids": [
+        "machines-mobility-world"
+      ],
       "status": "review_required"
     },
     {
@@ -559,7 +565,9 @@
         "auto",
         "electric-mobility"
       ],
-      "module_ids": [],
+      "module_ids": [
+        "electric-motors-powertrain"
+      ],
       "status": "review_required"
     },
     {
@@ -613,7 +621,9 @@
       "candidate_commercial_ids": [
         "creator"
       ],
-      "module_ids": [],
+      "module_ids": [
+        "universal-customization-workshop"
+      ],
       "status": "review_required"
     },
     {
