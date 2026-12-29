@@ -573,3 +573,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `governance/service-cost-register.json`: aggiornato snapshot prezzi pubblici al 2026-12-29 per Cloudflare Workers/Pages, Supabase, GitHub Actions ed Expo EAS; billing effettivo degli account resta da verificare read-only.
 
 - `games/flexible-monetization-policy.json` + `scripts/test-flexible-monetization-policy.cjs`: introdotto e testato il vincolo AdMob Rewarded Ads: niente denaro/cashback/gift card/crediti convertibili; solo premi interni non trasferibili, separando cashback partner-funded dal flusso ads.
+
+- `CASHUP_VERTICAL_WORKSPACES_READINESS_2026-12-29.md`: audit del codice e test di ReputaAI Business, AutoCare AI e LocalPost; chiarisce che sono prototipi locali, non SaaS/AI/integrations pronte; registra hardening del calcolo pieno-pieno AutoCare.
