@@ -44,7 +44,7 @@ const replay=core.submitResult(e,{participantId:"p1",score:900,idempotencyKey:"p
 assert.equal(replay.replayed,true);
 assert.throws(()=>core.submitResult(e,{participantId:"p1",score:901,idempotencyKey:"p1-result-1"},at(10,"11:00:00")),/Idempotency/);
 assert.throws(()=>core.submitResult(e,{participantId:"p2",score:Infinity,idempotencyKey:"bad"},at(10,"11:00:00")),/finite/);
-e=core.submitResult(e,{participantId:"p2",score:1200,idempotencyKey:"p2-result-1"},at(10,"11:01:00")).event;
+e=core.submitResult(e,{participantId:"p2",score:900,idempotencyKey:"p2-result-1"},at(10,"11:01:00")).event;
 assert.throws(()=>core.transition(e,"results-pending-validation",actor,at(10,"11:59:00")),/before the scheduled event end/);
 e=core.transition(e,"results-pending-validation",actor,at(10,"12:00:00"));
 assert.throws(()=>core.reviewResult(e,{submissionId:"result-1",decision:"approved"}, {id:"p1",role:"moderator"},at(10,"12:05:00")),/Self-review/);
@@ -63,7 +63,7 @@ assert.throws(()=>core.resolveAppeal(e,{submissionId:"result-2",decision:"overtu
 assert.throws(()=>core.transition(e,"archived",actor,at(11,"12:11:00")),/Pending appeals/);
 e=core.resolveAppeal(e,{submissionId:"result-2",decision:"overturned",reason:"Additional evidence verified"},mod,at(11,"12:00:00"));
 assert.equal(e.appeals[0].status,"overturned");
-assert.deepEqual(e.leaderboard.map(x=>[x.rank,x.participantId,x.score]),[[1,"p2",1200],[2,"p1",900]]);
+assert.deepEqual(e.leaderboard.map(x=>[x.rank,x.participantId,x.score]),[[1,"p1",900],[2,"p2",900]]);
 e=core.transition(e,"archived",actor,at(11,"12:11:00"));
 assert.equal(e.state,"archived");
 assert.equal(core.STATES.length,10);
