@@ -48,6 +48,27 @@
     if (!event || event.state !== expected) fail("Operation requires state " + expected);
   }
 
+  function buildLeaderboard(event) {
+    return event.resultSubmissions
+      .filter(x => x.reviewStatus === "approved")
+      .sort((a,b) => {
+        const score = event.scoring.direction === "higher" ? b.score - a.score : a.score - b.score;
+        if (score) return score;
+        for (const tieBreaker of event.tieBreakers) {
+          if (tieBreaker === "earliest-valid-submission") {
+            const byTime = Date.parse(a.submittedAt) - Date.parse(b.submittedAt);
+            if (byTime) return byTime;
+          }
+          if (tieBreaker === "participant-id-ascending") {
+            const byId = a.participantId < b.participantId ? -1 : a.participantId > b.participantId ? 1 : 0;
+            if (byId) return byId;
+          }
+        }
+        return a.participantId < b.participantId ? -1 : a.participantId > b.participantId ? 1 : 0;
+      })
+      .map((x,i) => ({ rank: i+1, participantId: x.participantId, score: x.score, metric: event.scoring.metric }));
+  }
+
   function createEvent(input, actor, at) {
     if (!input || typeof input !== "object") fail("Event input required");
     const id = text(input.id, "event.id", 80);
@@ -114,6 +135,7 @@
     }
     if (event.state === "live-or-challenge-window" && now < ends) fail("Results cannot close before the scheduled event end");
     if (event.state === "appeal-window" && event.appealClosesAt && now < Date.parse(event.appealClosesAt)) fail("Appeal window is still open");
+    if (event.state === "appeal-window" && event.appeals.some(x => x.status === "pending")) fail("Pending appeals must be resolved before archive");
     if (event.state === "results-pending-validation") {
       if (!event.resultSubmissions.length) fail("No result submissions to finalize");
       if (event.resultSubmissions.some(x => x.reviewStatus === "pending")) fail("All results must be reviewed before finalization");
@@ -123,24 +145,7 @@
     next.state = nextState;
     if (nextState === "roster-lock") next.rosterSnapshot = next.participants.map(x => x.participantId);
     if (nextState === "appeal-window") next.appealClosesAt = new Date(Date.parse(at) + event.appealWindowHours * 60 * 60 * 1000).toISOString();
-    if (nextState === "finalized") next.leaderboard = next.resultSubmissions
-      .filter(x => x.reviewStatus === "approved")
-      .sort((a,b) => {
-        const score = event.scoring.direction === "higher" ? b.score - a.score : a.score - b.score;
-        if (score) return score;
-        for (const tieBreaker of event.tieBreakers) {
-          if (tieBreaker === "earliest-valid-submission") {
-            const byTime = Date.parse(a.submittedAt) - Date.parse(b.submittedAt);
-            if (byTime) return byTime;
-          }
-          if (tieBreaker === "participant-id-ascending") {
-            const byId = a.participantId.localeCompare(b.participantId);
-            if (byId) return byId;
-          }
-        }
-        return a.participantId.localeCompare(b.participantId);
-      })
-      .map((x,i) => ({ rank: i+1, participantId: x.participantId, score: x.score, metric: event.scoring.metric }));
+    if (nextState === "finalized") next.leaderboard = buildLeaderboard(event);
     next.auditLog.push({ type: "state-transition", actorId: actorId(actor), at, details: { from: event.state, to: nextState } });
     return next;
   }
@@ -225,6 +230,35 @@
     return next;
   }
 
+  function resolveAppeal(event, input, actor, at) {
+    assertState(event, "appeal-window");
+    iso(at, "appeal resolution timestamp");
+    if (!actor || !["moderator","administrator"].includes(actor.role)) fail("Moderator permission required");
+    const reviewerId = actorId(actor);
+    const appeal = event.appeals.find(x => x.submissionId === input.submissionId);
+    if (!appeal) fail("Unknown appeal");
+    if (appeal.participantId === reviewerId) fail("Self-review is prohibited");
+    if (appeal.status !== "pending") fail("Appeal already resolved");
+    if (!["upheld","overturned"].includes(input.decision)) fail("Invalid appeal decision");
+    const reason = text(input.reason, "appeal resolution reason", 500);
+    const next = clone(event);
+    const targetAppeal = next.appeals.find(x => x.submissionId === input.submissionId);
+    targetAppeal.status = input.decision;
+    targetAppeal.resolvedBy = reviewerId;
+    targetAppeal.resolvedAt = at;
+    targetAppeal.resolutionReason = reason;
+    if (input.decision === "overturned") {
+      const result = next.resultSubmissions.find(x => x.submissionId === input.submissionId);
+      result.reviewStatus = result.reviewStatus === "approved" ? "rejected" : "approved";
+      result.rejectionReason = result.reviewStatus === "rejected" ? "Result decision overturned on appeal" : null;
+      result.reviewedBy = reviewerId;
+      result.reviewedAt = at;
+      next.leaderboard = buildLeaderboard(next);
+    }
+    next.auditLog.push({ type: "appeal-resolved", actorId: reviewerId, at, details: { submissionId: input.submissionId, decision: input.decision } });
+    return next;
+  }
+
   function openAppeal(event, input, actor, at) {
     assertState(event, "appeal-window");
     iso(at, "appeal timestamp");
@@ -240,5 +274,5 @@
     return next;
   }
 
-  return Object.freeze({ STATES, createEvent, transition, registerParticipant, checkInParticipant, submitResult, reviewResult, openAppeal });
+  return Object.freeze({ STATES, createEvent, transition, registerParticipant, checkInParticipant, submitResult, reviewResult, openAppeal, resolveAppeal });
 });
