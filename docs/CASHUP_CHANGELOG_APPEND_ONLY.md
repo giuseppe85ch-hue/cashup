@@ -1230,3 +1230,14 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Stato corrente:** 89 moduli, 89 specifiche, 89 mapping univoci e 33/33 divisioni coperte; i cinque moduli nuovi sono planned, non implementati.
 - **Prova CI di riferimento:** run `52594257104`, commit codice `0fdf05c5bb5eb2e15ca30a5fccf775d3c630ce6b`, PASS.
 - **Governance:** gli snapshot storici sono conservati e non sovrascritti; aggiunti soltanto addendum e note di supersessione.
+
+
+## 2026-12-29 — CASHUP-20261229-COMPETITION-NETWORK-DOMAIN-ENGINE
+- **Componente implementato:** `games/competition-network-core.js`, motore di dominio locale puro e deterministico, senza dipendenze.
+- **Copertura funzionale:** creazione evento, lifecycle in 10 stati senza salti, iscrizione con controlli di consenso/età/regione/capacità, blocco roster, check-in nella finestra di 30 minuti prima dell'inizio, finestra temporale competizione/risultati, invio score con idempotency key, revisione moderatore/amministratore, prevenzione auto-revisione, classifica deterministica con tie-breaker espliciti, finestra ricorsi configurabile e audit log.
+- **Policy economica:** paid entry, cash prizes e redeemable rewards vengono rifiutati. Nessun pagamento, premio, sponsor, pool, pay-to-win o servizio live attivato.
+- **Test:** `scripts/test-competition-network-core.cjs`; comando `npm run test:competition-network-core`; inserito nel gate `native-app-check.yml` insieme al test della policy `test:competition-network`.
+- **Limite esplicito:** motore locale di riferimento, non backend. Mancano database/API, autenticazione, clock attendibile, verifica server anti-cheat/evidenze, team roster/scoring, matchmaking, adjudication dei ricorsi e dashboard operativa. Ruoli, età, consenso e risultati in input non sono attendibili senza verifica server-side.
+- **Documentazione:** `games/COMPETITION_NETWORK_CORE.md`; policy aggiornata con capacità e confini reali.
+- **CI:** le prime esecuzioni hanno trovato errori nei fixture di test durante l'introduzione delle finestre temporali e dei tie-breaker; corretti nei commit successivi. La verifica del commit finale è in corso e non viene dichiarata PASS finché la run esatta non termina.
+- **Governance:** nessuna route resa live, nessuna migrazione Supabase, nessuna spesa, provider, premio, pagamento, deploy, APK o pubblicazione.
