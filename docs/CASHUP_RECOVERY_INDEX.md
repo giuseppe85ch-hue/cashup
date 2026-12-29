@@ -590,3 +590,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `.github/workflows/native-app-check.yml`: limitato il trigger push ai rami main/integration/feature e ai percorsi di codice; i branch fix vengono validati dalla PR. La generazione APK Android è ora manuale tramite `workflow_dispatch`, non automatica su ogni commit.
 
 - **CI verificata:** run `52585323026` attempt 2 sul commit codice `1ae7b9957caae31f0c945aa3eb86ab11b79f31ef` — `expo-check` SUCCESS, 17 step; npm audit 0 vulnerabilità; `node-forge@1.5.0`; suite verticali/economiche e Expo Doctor 18/18 PASS. Android APK job manual-only/skipped.
+
+
+## 29/12/2026 — audit delle sei divisioni senza modulo dedicato
+- `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md`: verifica diretta di registry, matrice economica, traceability e crosswalk; 84/84 moduli esistenti mappati univocamente, 27/33 divisioni con modulo, 6 divisioni senza modulo dedicato (05, 06, 23, 25, 27, 32). Contiene sei proposte di moduli candidati, non inserite nel registry e non approvate come implementazione. Nessuna modifica applicativa o attivazione.
