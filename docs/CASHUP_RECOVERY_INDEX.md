@@ -547,3 +547,8 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`: vincolo economico permanente di autofinanziamento, copertura di cassa, dossier per divisione, evidenza degli incassi e gate per spesa/pilot/scala; policy documentale, non certificazione di redditività.
 
 - **Decisione 2026-12-29:** tutte le divisioni restano approvate; applicare la disciplina economica trovando una via sostenibile specifica per ciascuna, senza cancellazioni o riduzioni: vedere `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`.
+
+
+## 29/12/2026 — protocollo di ricerca e collaudo per ogni divisione e sezione
+- `CASHUP_DIVISION_AND_SECTION_ROUTE_DISCOVERY_PROTOCOL_2026-12-29.md`: inventario integrale dello scope approvato, ricerca fonti/mercato/concorrenti/modelli/partner, confronto di strategie, approvazione specifica, prototipo, collaudo, pilota e verifica di margine. Non dichiara ricerche o test già eseguiti e non autorizza spese/attivazioni.
+- Tutte le divisioni e sezioni approvate restano approvate; la priorità operativa non riduce lo scope. La strategia va trovata elemento per elemento.
