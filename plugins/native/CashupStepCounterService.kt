@@ -233,7 +233,9 @@ class CashupStepCounterService : Service(), SensorEventListener {
             (sample.timestamp - previousElapsed) / 1_000_000_000.0
           } else 0.0
           val maximumPlausibleDelta = (elapsedSeconds * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
-          val detectorCorroborates = !detectorRegistered || delta <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
+          // Fail closed: never convert raw counter deltas into trusted steps unless the
+          // step detector is actually registered and corroborates this counter interval.
+          val detectorCorroborates = detectorRegistered && delta <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
           if (delta <= maximumPlausibleDelta && detectorCorroborates) {
             todayTotal += delta
           } else {
@@ -245,7 +247,8 @@ class CashupStepCounterService : Service(), SensorEventListener {
         } else {
           val secondsSinceBoot = sample.timestamp / 1_000_000_000.0
           val maximumSinceBoot = (secondsSinceBoot * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
-          val detectorCorroborates = !detectorRegistered || rawTotal <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
+          // A counter reset/reboot is also untrusted without a registered detector.
+          val detectorCorroborates = detectorRegistered && rawTotal <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
           if (rawTotal <= maximumSinceBoot && detectorCorroborates) {
             delta = rawTotal
             todayTotal += rawTotal
@@ -288,7 +291,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
     private const val CHANNEL_ID = "cashup-step-tracking"
     private const val NOTIFICATION_ID = 2417
     // Human walking cadence is normally below this ceiling; keep only a tiny batching allowance.
-    // This rejects implausible bursts but is not a full arm-swing classifier.
+    // Detector corroboration is a fail-closed minimum, not proof against every arm movement.
     private const val MAX_PLAUSIBLE_STEPS_PER_SECOND = 3.2
     private const val MAX_COUNTER_DELTA_GRACE = 2L
     private const val DETECTOR_CORROBORATION_GRACE = 1L
