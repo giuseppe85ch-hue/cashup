@@ -569,3 +569,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md`: snapshot degli 84 moduli e 33 divisioni: 1 active, 10 beta, 73 planned; dettaglia moduli per divisione e 6 divisioni senza mapping.
 
 - `CASHUP_ADS_AFFILIATE_PAYOUT_POLICY_RESEARCH_2026-12-29.md`: ricerca su Awin publisher vs advertiser, Amazon payout, soglia AdMob €70 e policy Rewarded Ads; vietato collegare rewarded ads a denaro/cashback/gift card o punti convertibili.
+
+- `governance/service-cost-register.json`: aggiornato snapshot prezzi pubblici al 2026-12-29 per Cloudflare Workers/Pages, Supabase, GitHub Actions ed Expo EAS; billing effettivo degli account resta da verificare read-only.
