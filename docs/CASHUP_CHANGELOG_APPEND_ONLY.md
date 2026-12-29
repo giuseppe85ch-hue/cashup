@@ -936,3 +936,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Integrazione prevista:** app icon e Android adaptive foreground puntano al PNG generato; favicon e manifest web puntano al sorgente SVG.
 - **Interfaccia:** estesa la revisione mobile con gerarchia dashboard, header, saldo, cards e navigazione più distintivi; non è una certificazione visuale completa delle 84 aree.
 - **Stato:** modifiche su branch fix dedicato, da validare con CI e anteprima; nessun merge o deploy produzione, nessuna modifica Supabase live, nessuna spesa.
+
+
+## 2026-12-29 — CASHUP-20261229-UI-ICON-002
+- **Origine:** esito del native workflow run `52573378015` sul commit `892bb43ebd437e11bab11a97686afdea38b2f4ee`.
+- **Esito:** catalog validation, native step diagnostics, arcade checks, cloud progress syntax e Expo install compatibility SUCCESS; Expo Doctor FAILED perché i campi `icon` e `android.adaptiveIcon.foregroundImage` puntano al PNG generato in build ma il file non esiste ancora durante expo-check.
+- **Correzione:** anticipata la generazione del PNG da SVG anche nel job expo-check, immediatamente dopo npm ci; la generazione resta ripetuta nel job android-release, che è un runner separato.
+- **Stato:** fix in branch, nuova CI da verificare; nessun APK prodotto da questo run, perché android-release è stato skipped.
