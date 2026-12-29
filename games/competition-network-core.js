@@ -92,14 +92,24 @@
     const expected = NEXT[event && event.state];
     if (!expected || expected !== nextState) fail("Invalid lifecycle transition");
     iso(at, "transition timestamp");
+    const now = Date.parse(at);
+    const starts = Date.parse(event.startsAt);
+    const ends = Date.parse(event.endsAt);
     if (event.state === "draft") {
       if (!event.title || !event.rules || !event.scoring.metric || !event.tieBreakers.length) fail("Event publication requirements incomplete");
     }
-    if (event.state === "registration-open" && event.participants.length < event.minParticipants) fail("Minimum participant count not reached");
+    if (event.state === "published" && now >= starts) fail("Registration must open before event start");
+    if (event.state === "registration-open") {
+      if (now >= starts) fail("Roster must lock before event start");
+      if (event.participants.length < event.minParticipants) fail("Minimum participant count not reached");
+    }
+    if (event.state === "roster-lock" && (now < starts - 30 * 60 * 1000 || now > starts)) fail("Check-in may open only in the 30-minute pre-start window");
     if (event.state === "check-in") {
+      if (now < starts || now > ends) fail("Competition may start only within its scheduled window");
       const checked = event.participants.filter(x => x.checkedIn).length;
       if (checked < event.minParticipants) fail("Minimum checked-in participant count not reached");
     }
+    if (event.state === "live-or-challenge-window" && now < ends) fail("Results cannot close before the scheduled event end");
     if (event.state === "results-pending-validation") {
       if (!event.resultSubmissions.length) fail("No result submissions to finalize");
       if (event.resultSubmissions.some(x => x.reviewStatus === "pending")) fail("All results must be reviewed before finalization");
@@ -139,6 +149,9 @@
   function checkInParticipant(event, participantId, at) {
     assertState(event, "check-in");
     iso(at, "check-in timestamp");
+    const checkInTime = Date.parse(at);
+    const startTime = Date.parse(event.startsAt);
+    if (checkInTime < startTime - 30 * 60 * 1000 || checkInTime > startTime) fail("Check-in is outside the 30-minute pre-start window");
     const next = clone(event);
     const participant = next.participants.find(x => x.participantId === participantId);
     if (!participant) fail("Participant is not on the locked roster");
@@ -151,7 +164,10 @@
   function submitResult(event, input, at) {
     assertState(event, "live-or-challenge-window");
     iso(at, "result timestamp");
+    const resultTime = Date.parse(at);
+    if (resultTime < Date.parse(event.startsAt) || resultTime > Date.parse(event.endsAt)) fail("Result is outside the scheduled competition window");
     const participantId = text(input && input.participantId, "participantId", 80);
+    if (!event.participants.some(x => x.participantId === participantId && x.checkedIn)) fail("Only checked-in participants may submit results");
     const idempotencyKey = text(input && input.idempotencyKey, "idempotencyKey", 120);
     const score = input && input.score;
     if (typeof score !== "number" || !Number.isFinite(score) || score < 0) fail("Score must be a finite non-negative number");
