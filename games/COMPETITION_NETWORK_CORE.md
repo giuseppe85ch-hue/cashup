@@ -19,7 +19,7 @@ Transitions cannot be skipped. The module checks publication fields, minimum ros
 - submitResult(event, input, at): accepts one non-negative finite score per checked-in participant; idempotency keys reject payload reuse.
 - reviewResult(event, input, actor, at): permits moderator/administrator decisions in the domain contract, requires rejection reasons and prohibits self-review.
 - openAppeal(event, input, actor, at): records one owner-submitted appeal per result inside the appeal window.
-- resolveAppeal(event, input, actor, at): moderator/administrator upholds or overturns an appeal; overturning reverses the result decision and recomputes the leaderboard.
+- resolveAppeal(event, input, actor, at): a different moderator/administrator upholds or overturns an appeal from the original result reviewer; overturning reverses the result decision and recomputes the leaderboard.
 
 Leaderboard ordering uses the configured higher/lower score direction and the explicitly supported tie-breakers earliest-valid-submission and participant-id-ascending.
 
@@ -40,4 +40,4 @@ Run:
 npm run test:competition-network-core
 npm run test:competition-network
 
-The regression covers lifecycle order, paid-entry/prize blocks, timezone validation, age/region/consent/capacity, roster lock, schedule windows, check-in, idempotent submissions, moderator permissions, self-review prevention, score ranking/tie-breaks, appeal deadlines, moderator appeal resolution/overturn and leaderboard recomputation, and audit history.
+The regression covers lifecycle order, paid-entry/prize blocks, timezone validation, age/region/consent/capacity, roster lock, schedule windows, check-in, idempotent submissions, moderator permissions, self-review prevention, score ranking/tie-breaks, appeal deadlines, independent-moderator appeal resolution/overturn and leaderboard recomputation, and audit history.
