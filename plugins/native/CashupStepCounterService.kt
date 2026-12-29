@@ -216,6 +216,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
         .putLong("last_elapsed_ns", sample.timestamp)
         .putLong("today_steps", todayTotal)
         .putLong("detector_events_today", 0L)
+        .putLong("rejected_counter_steps_today", 0L)
         .putLong("accelerometer_samples_today", 0L)
         .putLong("last_raw_delta", 0L)
         .putLong("last_detector_delta", 0L)
