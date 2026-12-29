@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "CASHUP",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-29",
   "purpose": "Explicit traceability from every module in ecosystem/modules.json to the 33-division cost/funding matrix. This is classification, not proof of implementation or revenue.",
   "source_registry": "ecosystem/modules.json",
   "source_economic_matrix": "ecosystem/cost-funding-matrix.json",
