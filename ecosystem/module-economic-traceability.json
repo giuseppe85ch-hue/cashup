@@ -692,14 +692,14 @@
       "module_name": "CASHUP Education",
       "category": "learning",
       "registry_status": "planned",
-      "economic_division_id": "division-17",
-      "economic_division_name": "Simulation & education",
-      "scope": "simulators, learning, skill development",
-      "revenue_models": "subscriptions, course/licensing, B2B",
+      "economic_division_id": "division-23",
+      "economic_division_name": "Education & skills",
+      "scope": "courses, learning paths, assessments, tutors",
+      "revenue_models": "course commissions, subscriptions, institutional licensing",
       "setup_cost_status": "not-quoted-no-approved-spend",
       "recurring_cost_status": "not-audited-not-assumed-free",
       "variable_cost_note": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati.",
-      "activation_gates": "accuracy, accessibility, age appropriateness, IP"
+      "activation_gates": "content rights, qualifications claims, child safety"
     },
     {
       "module_id": "languages",
