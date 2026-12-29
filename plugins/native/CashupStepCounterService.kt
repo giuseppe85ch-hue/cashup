@@ -29,6 +29,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
   private var accelerometerRegistered = false
   private val gravity = FloatArray(3)
   private var maxLinearAcceleration = 0.0
+  private var detectorEventsSinceCounter = 0L
   private val preferences by lazy {
     getSharedPreferences("cashup_hardware_steps_v1", Context.MODE_PRIVATE)
   }
@@ -167,9 +168,11 @@ class CashupStepCounterService : Service(), SensorEventListener {
     when (sample.sensor.type) {
       Sensor.TYPE_STEP_DETECTOR -> {
         if (sample.values.isNotEmpty() && sample.values[0] > 0f) {
+          detectorEventsSinceCounter += 1L
           preferences.edit()
             .putLong("detector_events_today", preferences.getLong("detector_events_today", 0L) + 1L)
             .putLong("last_detector_event_ns", sample.timestamp)
+            .putLong("detector_events_since_counter", detectorEventsSinceCounter)
             .apply()
         }
       }
@@ -199,6 +202,8 @@ class CashupStepCounterService : Service(), SensorEventListener {
     val previousDay = preferences.getString("day", "")
     val previousRaw = preferences.getLong("last_raw_total", -1L)
     val previousElapsed = preferences.getLong("last_elapsed_ns", -1L)
+    val detectorEvidence = detectorEventsSinceCounter
+    detectorEventsSinceCounter = 0L
     var todayTotal = preferences.getLong("today_steps", 0L)
 
     if (previousDay != today) {
@@ -212,6 +217,8 @@ class CashupStepCounterService : Service(), SensorEventListener {
         .putLong("detector_events_today", 0L)
         .putLong("accelerometer_samples_today", 0L)
         .putLong("last_raw_delta", 0L)
+        .putLong("last_detector_delta", 0L)
+        .putLong("detector_events_since_counter", 0L)
         .putFloat("last_delta_seconds", 0f)
         .putFloat("max_linear_acceleration", 0f)
         .apply()
@@ -225,7 +232,8 @@ class CashupStepCounterService : Service(), SensorEventListener {
             (sample.timestamp - previousElapsed) / 1_000_000_000.0
           } else 0.0
           val maximumPlausibleDelta = (elapsedSeconds * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
-          if (delta <= maximumPlausibleDelta) {
+          val detectorCorroborates = detectorSensor == null || delta <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
+          if (delta <= maximumPlausibleDelta && detectorCorroborates) {
             todayTotal += delta
           } else {
             preferences.edit().putLong(
@@ -235,15 +243,23 @@ class CashupStepCounterService : Service(), SensorEventListener {
           }
         } else {
           val secondsSinceBoot = sample.timestamp / 1_000_000_000.0
-          val maximumSinceBoot = (secondsSinceBoot * 4.0).toLong() + 30L
-          if (rawTotal <= maximumSinceBoot) {
+          val maximumSinceBoot = (secondsSinceBoot * MAX_PLAUSIBLE_STEPS_PER_SECOND).toLong() + MAX_COUNTER_DELTA_GRACE
+          val detectorCorroborates = detectorSensor == null || rawTotal <= detectorEvidence + DETECTOR_CORROBORATION_GRACE
+          if (rawTotal <= maximumSinceBoot && detectorCorroborates) {
             delta = rawTotal
             todayTotal += rawTotal
+          } else {
+            preferences.edit().putLong(
+              "rejected_counter_steps_today",
+              preferences.getLong("rejected_counter_steps_today", 0L) + rawTotal
+            ).apply()
           }
         }
       }
       preferences.edit()
         .putLong("last_raw_delta", delta)
+        .putLong("last_detector_delta", detectorEvidence)
+        .putLong("detector_events_since_counter", detectorEventsSinceCounter)
         .putFloat("last_delta_seconds", elapsedSeconds.toFloat())
         .putLong("last_raw_total", rawTotal)
         .putLong("last_elapsed_ns", sample.timestamp)
@@ -274,5 +290,6 @@ class CashupStepCounterService : Service(), SensorEventListener {
     // This rejects implausible bursts but is not a full arm-swing classifier.
     private const val MAX_PLAUSIBLE_STEPS_PER_SECOND = 3.2
     private const val MAX_COUNTER_DELTA_GRACE = 2L
+    private const val DETECTOR_CORROBORATION_GRACE = 1L
   }
 }
