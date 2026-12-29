@@ -1136,3 +1136,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Estesi i path filter pull_request a workspace verticali (`autocare`, `reputai`, `localpost`, `shared`), registri economici (`ecosystem`, `governance`) e asset.
 - Il job `android-release` ora è eseguibile solo con `workflow_dispatch` manuale. Nessuna APK build automatica su ogni push/PR; riduce uso runner/artefatti e impedisce di generare una nuova APK prima dell'approvazione UI.
 - Il job `expo-check` continua a eseguire dependency audit, workspace/economic tests, icon/catalog/Steps checks e Expo Doctor per le PR.
+
+
+## 2026-12-29 — CASHUP-20261229-FINAL-NATIVE-VALIDATION-PASS
+- **Run GitHub Actions:** `52585323026`, attempt 2, head `1ae7b9957caae31f0c945aa3eb86ab11b79f31ef`, evento pull_request, conclusion SUCCESS; job `expo-check` 17 steps completati.
+- **Dependency security:** `npm ci` ha installato 633 pacchetti e riportato 0 vulnerabilità; `npm ls node-forge` mostra `node-forge@1.5.0` deduplicato/overridden lungo entrambe le dipendenze Expo; `npm audit` count 0.
+- **Regression suite:** ReputaAI, AutoCare, LocalPost, flexible monetization, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division monetization map, module economic traceability e revenue reconciliation PASS.
+- **Altri gate:** icon asset validation, Games catalog, native step plugin syntax, Steps diagnostics/anti-double-counting, mini-game JS syntax, cloud progress module syntax, Expo dependency compatibility PASS; Expo Doctor PASS (18/18).
+- **APK:** job `android-release` SKIPPED perché ora manuale `workflow_dispatch`; nessun APK nuovo generato o consegnato, coerente con UI/icona ancora non approvate. Nessuna pubblicazione o deploy produzione.
+- **Nota:** il test finale è sul commit codice `1ae7b995...`; la head corrente della PR è `bb1815e98a1058f5d4b0587af7254fabcb992286`, con soli aggiornamenti documentali successivi e nessuna modifica applicativa dopo il commit validato.
