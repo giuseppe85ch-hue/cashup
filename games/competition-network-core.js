@@ -48,6 +48,12 @@
     if (!event || event.state !== expected) fail("Operation requires state " + expected);
   }
 
+  function assertChronology(event, at) {
+    const entries = event && Array.isArray(event.auditLog) ? event.auditLog : [];
+    const latest = entries.length ? Date.parse(entries[entries.length - 1].at) : NaN;
+    if (Number.isFinite(latest) && Date.parse(at) < latest) fail("Operation timestamp cannot precede the latest event audit entry");
+  }
+
   function buildLeaderboard(event) {
     return event.resultSubmissions
       .filter(x => x.reviewStatus === "approved")
@@ -116,6 +122,7 @@
     const expected = NEXT[event && event.state];
     if (!expected || expected !== nextState) fail("Invalid lifecycle transition");
     iso(at, "transition timestamp");
+    assertChronology(event, at);
     const now = Date.parse(at);
     const starts = Date.parse(event.startsAt);
     const ends = Date.parse(event.endsAt);
@@ -153,6 +160,7 @@
   function registerParticipant(event, input, at) {
     assertState(event, "registration-open");
     iso(at, "registration timestamp");
+    assertChronology(event, at);
     if (Date.parse(at) >= Date.parse(event.startsAt)) fail("Registration closed at event start");
     const participantId = text(input && input.participantId, "participantId", 80);
     if (event.participants.some(x => x.participantId === participantId)) fail("Participant already registered");
@@ -170,6 +178,7 @@
   function checkInParticipant(event, participantId, at) {
     assertState(event, "check-in");
     iso(at, "check-in timestamp");
+    assertChronology(event, at);
     const checkInTime = Date.parse(at);
     const startTime = Date.parse(event.startsAt);
     if (checkInTime < startTime - 30 * 60 * 1000 || checkInTime > startTime) fail("Check-in is outside the 30-minute pre-start window");
@@ -185,6 +194,7 @@
   function submitResult(event, input, at) {
     assertState(event, "live-or-challenge-window");
     iso(at, "result timestamp");
+    assertChronology(event, at);
     const resultTime = Date.parse(at);
     if (resultTime < Date.parse(event.startsAt) || resultTime > Date.parse(event.endsAt)) fail("Result is outside the scheduled competition window");
     const participantId = text(input && input.participantId, "participantId", 80);
@@ -212,6 +222,7 @@
   function reviewResult(event, input, actor, at) {
     assertState(event, "results-pending-validation");
     iso(at, "review timestamp");
+    assertChronology(event, at);
     if (!actor || !["moderator","administrator"].includes(actor.role)) fail("Moderator permission required");
     const reviewerId = actorId(actor);
     const submission = event.resultSubmissions.find(x => x.submissionId === input.submissionId);
@@ -233,6 +244,7 @@
   function resolveAppeal(event, input, actor, at) {
     assertState(event, "appeal-window");
     iso(at, "appeal resolution timestamp");
+    assertChronology(event, at);
     if (!actor || !["moderator","administrator"].includes(actor.role)) fail("Moderator permission required");
     const reviewerId = actorId(actor);
     const appeal = event.appeals.find(x => x.submissionId === input.submissionId);
@@ -262,6 +274,7 @@
   function openAppeal(event, input, actor, at) {
     assertState(event, "appeal-window");
     iso(at, "appeal timestamp");
+    assertChronology(event, at);
     const participantId = actorId(actor);
     if (!event.appealClosesAt || Date.parse(at) > Date.parse(event.appealClosesAt)) fail("Appeal window has closed");
     const submission = event.resultSubmissions.find(x => x.submissionId === input.submissionId);
