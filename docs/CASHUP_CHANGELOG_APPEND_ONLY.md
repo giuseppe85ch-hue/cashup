@@ -1266,3 +1266,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Interpretazione: la copertura 89/33 è solo tracciabilità di registro, non readiness, implementazione o ricavi. Le sei nuove associazioni sono moduli `planned`. Nessuna divisione rimossa o ridotta.
 
 - **Riconciliazione traceability:** aggiornato `ecosystem/module-economic-traceability.json` con `as_of: 2026-12-29` dopo verifica 89/89 moduli e 33/33 divisioni; nessun contenuto di scope o mapping rimosso.
+
+
+## 2026-12-29 — CASHUP-20261229-COMPETITION-NETWORK-CI-VERIFIED
+- **Commit verificato:** `24a4e84a959f1cc9df735b88a0218b1e9f1795fe`.
+- **CI nativa push:** run `52625953205` conclusa SUCCESS; `expo-check` SUCCESS.
+- **Test Competition Network:** `test:competition-network-core` PASS dopo correzione dei fixture temporali; `test:competition-network` PASS.
+- **Mappatura ecosistema:** `test:division-module-coverage` PASS; 89 mapping uno-a-uno, 33 divisioni collegate, nessuna divisione senza modulo nel registro corrente.
+- **Altri gate:** workspace verticali/economici, audit dipendenze, controlli icona, Games catalog, diagnostica contapassi, Expo dependency check e Expo Doctor PASS nel medesimo job.
+- **Release:** `android-release` SKIPPED per impostazione manual-only; nessun APK generato. Cloudflare ha creato un preview di branch con esito SUCCESS; non è un deploy di produzione.
+- **PR #47:** resta aperta, draft e non merged; nessuna integrazione in branch base autorizzata o eseguita.
