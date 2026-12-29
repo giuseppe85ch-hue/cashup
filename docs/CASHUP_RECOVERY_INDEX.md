@@ -577,3 +577,5 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - `CASHUP_VERTICAL_WORKSPACES_READINESS_2026-12-29.md`: audit del codice e test di ReputaAI Business, AutoCare AI e LocalPost; chiarisce che sono prototipi locali, non SaaS/AI/integrations pronte; registra hardening del calcolo pieno-pieno AutoCare.
 
 - `.github/workflows/{product-workspaces,cross-platform-check,native-app-check}.yml`: corretti i trigger CI per includere branch `fix/**` nei push e `feature/**` come base delle PR stacked, così i test di prodotto/piattaforma possono coprire PR #47 e le correzioni sui branch fix.
+
+- `.github/workflows/native-app-check.yml`: aggiunto step CI per eseguire test ReputaAI, AutoCare, LocalPost, policy monetizzazione, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division mapping, traceability e revenue reconciliation.
