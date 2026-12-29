@@ -1,0 +1,67 @@
+{
+  "schema": "cashup-security-continuity-contract",
+  "version": 1,
+  "status": "local-prototype-not-enforcement",
+  "records": {
+    "access": {
+      "required": [
+        "id",
+        "title",
+        "status"
+      ]
+    },
+    "incident": {
+      "required": [
+        "id",
+        "title",
+        "status"
+      ]
+    },
+    "backup": {
+      "required": [
+        "id",
+        "title",
+        "status"
+      ]
+    },
+    "approval": {
+      "required": [
+        "id",
+        "title",
+        "status"
+      ]
+    }
+  },
+  "controls": {
+    "noSecrets": true,
+    "defaultAgentState": "disabled",
+    "humanApprovalRequired": true,
+    "leastPrivilege": true,
+    "productionDeployRequiresSeparateApproval": true,
+    "spendingRequiresSeparateApproval": true,
+    "backupEncryptionRequiredForRealBackups": true,
+    "restoreDrillRequired": true
+  },
+  "storage": {
+    "mode": "browser-local-storage",
+    "key": "cashup_security_continuity_v1",
+    "backup": {
+      "format": "json",
+      "schemaVersion": 1,
+      "maxImportBytes": 2097152,
+      "duplicatePolicy": "skip-existing-id",
+      "overwriteExisting": false
+    }
+  },
+  "exclusions": [
+    "No IAM/RBAC enforcement",
+    "No authentication or MFA implementation",
+    "No security scanning",
+    "No incident alerting",
+    "No cloud synchronization",
+    "No secret storage",
+    "No backup execution or encryption",
+    "No legal compliance certification",
+    "No production deployment"
+  ]
+}

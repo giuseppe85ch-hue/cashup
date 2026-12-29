@@ -1,0 +1,70 @@
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+
+const service = fs.readFileSync("plugins/native/CashupStepCounterService.kt", "utf8");
+const bridge = fs.readFileSync("plugins/native/CashupStepCounterModule.kt", "utf8");
+
+for (const token of [
+  "Sensor.TYPE_STEP_COUNTER",
+  "Sensor.TYPE_STEP_DETECTOR",
+  "Sensor.TYPE_ACCELEROMETER",
+  "SensorManager.SENSOR_DELAY_GAME",
+  "detector_events_today",
+  "accelerometer_samples_today",
+  "last_raw_delta",
+  "last_delta_seconds",
+  "max_linear_acceleration",
+  "START_STICKY",
+  "ACTION_STOP",
+]) assert.ok(service.includes(token), `Missing native sensor safeguard/diagnostic: ${token}`);
+
+for (const token of [
+  "stepDetectorAvailable",
+  "accelerometerAvailable",
+  "detectorEventsToday",
+  "accelerometerSamplesToday",
+  "lastRawCounterDelta",
+  "lastCounterIntervalSeconds",
+  "maxLinearAcceleration",
+  "CASHUP_STEP_PERMISSION",
+]) assert.ok(bridge.includes(token), `Missing bridge diagnostic field: ${token}`);
+
+assert.match(service, /Sensor\.TYPE_STEP_COUNTER\s*->\s*recordStepCounter\(sample\)/);
+assert.match(service, /Sensor\.TYPE_STEP_DETECTOR\s*->/);
+assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
+assert.match(service, /if \(delta <= maximumPlausibleDelta\) todayTotal \+= delta/);
+assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
+console.log("Native step-counter sensor diagnostics and non-double-counting checks passed.");
+
+const app = fs.readFileSync("App.js", "utf8");
+const page = fs.readFileSync("index.html", "utf8");
+for (const token of [
+  'diagnostics: {',
+  'trackingActive:',
+  'detectorEventsToday:',
+  'accelerometerSamplesToday:',
+  'lastRawCounterDelta:',
+  'lastCounterIntervalSeconds:',
+  'maxLinearAcceleration:'
+]) assert.ok(app.includes(token), `Missing diagnostics bridge field: ${token}`);
+for (const token of [
+  'Diagnostica sensori Android',
+  'Eventi step detector oggi:',
+  'Campioni accelerometro oggi:',
+  'Ultimo delta contatore:',
+  'Massima accelerazione lineare osservata:'
+]) assert.ok(page.includes(token), `Missing diagnostics UI field: ${token}`);
+
+// Keep the iOS HealthKit per-source diagnostic path covered too. Sample totals
+// are diagnostic only; the daily aggregate remains the value used for steps.
+for (const token of [
+  'HealthKit.queryQuantitySamples({',
+  'const grouped = new Map()',
+  'const sourceId = sample.sourceId || "origine-sconosciuta"',
+  'current.samples += 1',
+  'current.steps += Math.max(0, Number(sample.value) || 0)',
+  'sendResult(requestId, { sources, sampleCount: (samples || []).length })'
+]) assert.ok(app.includes(token), `Missing iOS HealthKit source diagnostic: ${token}`);
+assert.ok(app.includes('getTodayStepSources: function ()'), 'Native bridge must expose source diagnostics');
+assert.ok(app.includes('message.type === "CASHUP_GET_STEP_SOURCES"'), 'Native message handler must route source diagnostics');
+console.log("iOS HealthKit per-source diagnostics and native bridge routing checks passed.");

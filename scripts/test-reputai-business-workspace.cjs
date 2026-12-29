@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const html=fs.readFileSync("reputai/index.html","utf8");
+const core=require("../reputai/core.js");
+assert.match(html,/ReputaAI Business/);
+assert.match(html,/Nome azienda \/ attività/);
+assert.match(html,/cashup\.reputa\.business-profile\.v1/);
+assert.match(html,/industry:\(businessSetup\.getProfile\(\)\|\|\{\}\)\.industry/);
+const reply=core.reply({business:"Impresa",rating:5,review:"Ottimo",industry:"ricerca oceanografica"});
+assert.match(reply,/ricerca oceanografica/);
+assert.throws(()=>core.reply({business:"",rating:5,review:"test"}));
+console.log("ReputaAI Business workspace checks passed.");

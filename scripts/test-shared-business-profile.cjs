@@ -1,0 +1,18 @@
+const assert = require("node:assert/strict");
+const profile = require("../shared/business-profile.js");
+const solo = profile.create({name:"Studio Alfa",industry:"Consulenza ambientale",size:"solo",operatingModel:"b2b"});
+assert.equal(solo.industry,"Consulenza ambientale");
+assert.equal(profile.capabilities(solo).teamManagement,false);
+assert.equal(profile.capabilities(solo).b2bWorkflows,true);
+const enterprise = profile.create({name:"Gruppo Globale",industry:"Produzione avanzata",size:"enterprise",operatingModel:"mixed",locations:[{name:"HQ",country:"IT"},{name:"Plant",country:"DE"}],departments:["Finance","Operations"],enabledProducts:["reputai","localpost","autocare"],customFields:{erp:"SAP"}});
+const flags = profile.capabilities(enterprise);
+assert.equal(flags.multiLocation,true);
+assert.equal(flags.departmentManagement,true);
+assert.equal(flags.consumerWorkflows,true);
+assert.equal(flags.b2bWorkflows,true);
+assert.deepEqual(flags.productAccess,["reputai","localpost","autocare"]);
+assert.equal(enterprise.customFields.erp,"SAP");
+assert.throws(()=>profile.create({industry:"Retail"}),/nome dell'azienda/);
+assert.throws(()=>profile.create({name:"Azienda"}),/settore/);
+assert.deepEqual(profile.create({name:"Associazione",industry:"Cultura",departments:["Eventi","Eventi"]}).departments,["Eventi"]);
+console.log("Universal business profile checks passed: open industries, solo-to-enterprise, multi-location, B2B/B2C, departments and custom fields.");

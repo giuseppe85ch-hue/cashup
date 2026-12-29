@@ -6,6 +6,9 @@
 
 Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Operativo**. La presenza di codice non equivale a una funzione collaudata o pronta per gli utenti.
 
+> **Requisiti di lancio aggiornati — 21 dicembre 2026 (prevalgono sui target storici):** catalogo principale con obiettivo di 25.000.000 giochi completi; almeno 20.000.000 devono essere già completi, funzionanti e collaudati al lancio. Sezione mini-giochi separata: 6.500.000 mini-giochi completi e collaudati al lancio. L'intero ecosistema previsto deve essere pronto prima del lancio, senza rinviare funzionalità essenziali a dopo. Questi sono requisiti, non risultati: il catalogo attuale contiene soltanto 20.000 concept e un numero limitato di prototipi, non milioni di giochi completi. Il lancio resta bloccato finché non esistono build verificabili e report QA per ogni elemento conteggiato.
+
+
 ## 1. Piattaforma web e account
 
 | Area | Stato | Evidenza / lavoro residuo |
@@ -30,15 +33,19 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 
 ## 3. Giochi e cataloghi
 
+**Nuovi target inderogabili al lancio (21 dicembre 2026):** 25.000.000 giochi completi nel catalogo principale; almeno 20.000.000 già pronti, funzionanti e collaudati al lancio; 6.500.000 mini-giochi completi e collaudati in una sezione separata. Nessun concept o prototipo può essere contato come completo. Questi target non sono ancora raggiunti.
+
+
 | Area | Stato | Evidenza / lavoro residuo |
 |---|---|---|
-| Catalogo concettuale giochi | Verificato | README registra 10.000 concetti in nove file JSON |
+| Catalogo concettuale giochi | Verificato | L'indice corrente registra 20.000 concept in 19 file JSON |
 | Categorie giochi | In sviluppo | README registra 100 categorie con voci e 500 pianificate, per 600 previste |
-| Quattro prototipi giocabili | Verificato | Reflexes, Memory, Math Challenge, Quick Quiz |
+| Quindici prototipi arcade | In sviluppo | 15 prototipi registrati; quattro aggiunti nell'ultima espansione; QA di produzione ancora necessario |
 | Salvataggio locale punteggi/partite | Verificato | Prototipi con persistenza locale |
 | Sincronizzazione cloud progressi | In sviluppo | Modulo Supabase presente; test end-to-end, RLS e integrità da completare |
 | Anticheat e premi monetari nei giochi | Pianificato | Non attribuire premi in denaro a punteggi non verificati |
-| Catalogo ampio di giochi realmente giocabili al lancio | Pianificato | I 10.000 concetti non sono 10.000 giochi finiti; serve piano di produzione e QA |
+| Factory interna per nuovi giochi | In sviluppo | Generatore di pacchetti per 345 famiglie, con schede di design e gate obbligatori; non crea giochi finiti automaticamente |
+| Catalogo principale: 25.000.000 giochi completi; 20.000.000 pronti al lancio | Pianificato | Requisito aggiornato 21/12/2026; 20.000 concept esistenti, nessuna evidenza di milioni di build complete; lancio bloccato fino a QA verificata |
 
 ## 4. Backend, sicurezza e monetizzazione
 
@@ -263,4 +270,58 @@ Gli stati sono rigorosi: **Pianificato**, **In sviluppo**, **Verificato**, **Ope
 | Web/PWA sul commit `9cb29ec` | Verificato | Catalogo, sintassi JavaScript e sito/manifest pubblicato superati; run https://github.com/giuseppe85ch-hue/cashup/actions/runs/45039792804 |
 | Controllo Expo/Android sul commit `9cb29ec` | In corso all'ultimo controllo | Expo check superato; compilazione APK ed emulatore ancora in esecuzione; run https://github.com/giuseppe85ch-hue/cashup/actions/runs/45039792770 |
 | iOS sul commit `9cb29ec` | In corso all'ultimo controllo | Installazione dipendenze in corso; run https://github.com/giuseppe85ch-hue/cashup/actions/runs/45039792804 |
+
+
+
+## 13. Stato verificato del registro moduli — 20 dicembre 2026
+
+Fonte macchina: `ecosystem/modules.json` e `ecosystem/module-specifications.json`.
+
+- Moduli registrati: **76** in **22** categorie.
+- Stato del registro: **1 active**, **2 beta**, **73 planned**.
+- Active: Account & Profile.
+- Beta: CASHUP Steps e CASHUP Games. Beta non significa rilascio commerciale completo.
+- Tutti gli altri moduli restano pianificati: la specifica/workspace registrata non dimostra l'esistenza di un flusso utente funzionante.
+- La specifica dei moduli è una struttura di dominio e non una prova di implementazione completa.
+
+### Verifiche CI correnti sul branch di lavoro
+
+- Commit verificato: `b2ce7ce9c62de1380cf0c3c106736adf6436e4e6`.
+- Cross-platform checks: **success** (run 50649291239): validazione web/PWA, regressione PostgreSQL account deletion, progetto iOS e bundle JavaScript.
+- Dependency security verification: **success** (run 50649291231).
+- Native app validation: `expo-check` **success**; `android-release` ancora **in progress** nel run 50649291230 al momento dell'aggiornamento.
+- Il test diagnostico del contapassi è stato aggiunto alla pipeline nativa. Non equivale alla calibrazione su dispositivo fisico.
+- Nessun merge, deploy, pagamento, provider commerciale o spesa è autorizzato da questo aggiornamento.
+
+### Regola unica di avanzamento
+
+Ogni modulo passa da Planned a Beta solo con route e flusso funzionante, dati/backend e permessi coerenti, test automatici e prova manuale. Passa a Active/Operativo solo dopo QA, sicurezza, accessibilità, privacy, localizzazione e dipendenze commerciali verificate. Il conteggio dei moduli registrati non va mai presentato come conteggio dei moduli completati.
+
+
+## 14. Verifica backend Supabase e CI sicurezza — 20 dicembre 2026
+
+Verifica live del progetto Supabase CASHUP:
+
+- **19/19 tabelle pubbliche** elencate dal progetto hanno RLS abilitata.
+- **Nessun finding critico** restituito dai controlli Supabase al momento della verifica.
+- Un warning di configurazione: **Leaked Password Protection disabilitata**. La funzione va attivata nelle impostazioni Auth del progetto; non è stata modificata automaticamente.
+- Tre RPC `SECURITY DEFINER` risultano segnalate perché eseguibili da utenti autenticati: `cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission`, `cashup_record_app_visit`. Sono intenzionali e mantengono controllo `auth.uid()`, `search_path` fissato e grant negato ad `anon`; i test SQL di regressione verificano queste condizioni. Non revocare i grant senza sostituire i flussi applicativi.
+- Il catalogo di 550 agenti è presente nel database, ma i record non significano agenti autonomi attivi: restano governati da permessi e approvazioni.
+
+### Nuovi test automatici CI
+
+- Il workflow cross-platform ora esegue anche `npm run test:ecosystem` e `npm run test:ad-webhook`, oltre ai controlli già presenti.
+- Commit workflow: `4cd72f6376f04cbfa0dcf9f2a97a1f441469bc9f`.
+- I nuovi test sono in attesa di una run CI riferita a questo commit; non vengono dichiarati superati finché il run non termina con esito positivo.
+
+
+## 12. Gate mini-giochi e completezza globale — 21 dicembre 2026
+
+| Area | Stato | Evidenza / lavoro residuo |
+|---|---|---|
+| 25 milioni di giochi completi catalogo principale | Pianificato | Nuovo obiettivo; non realizzato |
+| 20 milioni di giochi principali pronti al lancio | Pianificato | Requisito obbligatorio; richiede build indipendenti, test e report QA |
+| 6,5 milioni di mini-giochi pronti al lancio | Pianificato | Sezione e conteggio separati; non realizzato |
+| Ecosistema completo senza rinvii post-lancio | Pianificato | Tutti i moduli e flussi inclusi nel perimetro devono superare test e gate prima della pubblicazione |
+| Prove di completezza | Pianificato | Manifest build, hash, versioni, licenze, test automatici, QA manuale, accessibilità, sicurezza e compatibilità per ogni titolo |
 

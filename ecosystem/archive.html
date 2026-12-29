@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08110c"><title>CASHUP · Archivio</title>
+<style>
+:root{color-scheme:dark;--bg:#08110c;--panel:#111f16;--line:#294333;--green:#42e890;--muted:#a4b8aa;--gold:#e7c56a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4fff7;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--green)}header{padding:16px max(16px,calc((100vw - 950px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between}main{max-width:950px;margin:auto;padding:22px 16px 70px}.hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.hero{background:linear-gradient(130deg,#16482d,#0d2115);border-color:#286b43}h1{font-size:clamp(28px,5vw,40px);margin:8px 0}.muted{color:var(--muted)}button{border:1px solid #42634b;background:#17271c;color:#e6f5e9;border-radius:10px;padding:11px 15px;font:inherit;cursor:pointer}button.primary{background:var(--green);color:#062012;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}.notice{border-left:3px solid var(--gold);background:#1a1b12;color:#d9d3b6;padding:12px;margin:14px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{max-width:100%}input{padding:12px;border:1px solid #42634b;background:#0b150e;color:white;border-radius:10px;max-width:100%}.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{display:inline-block;background:#203b29;border-radius:20px;padding:3px 8px;font-size:12px;color:#baf6ce}.hidden{display:none!important}#status{min-height:1.5em}
+</style><link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-2">
+</head><body><header><b style="color:var(--green);letter-spacing:2px">CASHUP</b><nav><a href="/ecosystem/">← Ecosistema</a></nav></header><main>
+<section class="hero"><div class="muted">STRUMENTI TRASVERSALI</div><h1>Archivio CASHUP</h1><p class="muted">Un unico backup delle bozze conservate nei workspace di questo browser. Puoi esportarlo, conservarlo e ripristinarlo senza cancellare i record già presenti.</p><div class="row"><span class="tag">Backup locale</span><span class="tag">Import cloud facoltativo</span><span class="tag">Ripristino senza sovrascrittura</span></div></section>
+<div class="notice">Il backup contiene i record locali dei workspace. L'import cloud è un'operazione separata, facoltativa e in una sola direzione: carica bozze private, non elimina dati locali e non sovrascrive i record cloud. Non include account, pagamenti, allegati o file esterni.</div>
+<section class="panel"><h2>Esporta backup completo</h2><p class="muted">Raccoglie le bozze di tutti i settori disponibili su questo dispositivo.</p><button class="primary" id="export">Crea e scarica backup JSON</button><p id="exportInfo" class="muted" aria-live="polite"></p></section>
+<section class="panel"><h2>Sincronizza bozze locali nel cloud</h2><p class="muted">Trasferimento facoltativo e in una sola direzione: dal browser corrente al tuo account CASHUP. Prima vedrai un'anteprima. Le bozze cloud già esistenti non vengono sovrascritte.</p><div class="notice">Richiede accesso e migrazioni cloud attive. I record vengono creati come bozze private. Nessun contenuto viene pubblicato.</div><div class="row"><button id="cloudScan">Analizza le mie bozze locali</button><button class="primary" id="cloudImport" disabled>Confermo: importa le bozze mancanti</button></div><div id="cloudPreview" class="muted" aria-live="polite"></div><p id="cloudStatus" class="muted" aria-live="polite"></p></section>
+<section class="panel"><h2>Ripristina da backup</h2><p class="muted">Seleziona un file CASHUP JSON. Prima del ripristino verranno controllati formato, settori, limiti e record duplicati.</p><div class="row"><input type="file" id="file" accept=".json,application/json"><button id="preview" disabled>Verifica e mostra anteprima</button></div><div id="previewArea" class="hidden"><h3>Anteprima del ripristino</h3><div id="summary"></div><div class="notice">Il ripristino aggiunge solo gli ID mancanti. Se un ID esiste già, il record presente sul dispositivo viene mantenuto. Nessuna sovrascrittura.</div><button class="primary" id="restore" disabled>Confermo: aggiungi gli elementi mancanti</button></div><p id="status" class="muted" aria-live="polite"></p></section>
+<footer class="muted">CASHUP · Backup e ripristino locali · Non sostituisce la sincronizzazione cloud o un backup server-side.</footer>
+</main>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+import {createContentArchive,validateContentArchive,planContentArchiveRestore,applyContentArchiveRestore,collectLocalContent,escapeContentHtml} from "./content-service.mjs";
+const $=s=>document.querySelector(s);const supabase=createClient("https://fzcricigqqpzcujrenkf.supabase.co","sb_publishable_uy1xJ_55eYnmne1K8UrBQg_lV3LEyae");let modules=[],plan=null,validated=null,cloudPlan=null;
+function storage(){try{return window.localStorage;}catch{return null;}}
+function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function init(){const response=await fetch("/ecosystem/modules.json");if(!response.ok)throw Error("Catalogo settori non disponibile.");const data=await response.json();modules=(data.modules||[]).map(m=>({id:m.id,name:m.name}));if(!modules.length)throw Error("Nessun settore disponibile.");$("#export").disabled=!storage();$("#file").disabled=!storage();$("#cloudScan").disabled=!storage();$("#status").textContent=storage()?"Archivio locale pronto.":"Il browser non consente l'accesso all'archivio locale.";}
+$("#export").addEventListener("click",()=>{const store=storage();if(!store){$("#exportInfo").textContent="Memoria locale non disponibile.";return;}const archive=createContentArchive(store,modules);const count=archive.modules.reduce((n,m)=>n+m.records.length,0);download("cashup-archivio-"+new Date().toISOString().slice(0,10)+".json",archive);$("#exportInfo").textContent="Backup creato: "+count+" elementi in "+archive.modules.length+" settori."});
+$("#file").addEventListener("change",()=>{$("#preview").disabled=!$("#file").files?.[0];$("#previewArea").classList.add("hidden");$("#restore").disabled=true;plan=null;validated=null;$("#status").textContent="";});
+$("#preview").addEventListener("click",async()=>{try{const file=$("#file").files?.[0];if(!file)throw Error("Seleziona prima un file.");if(file.size>5*1024*1024)throw Error("Il file supera il limite di 5 MB.");const parsed=JSON.parse(await file.text());validated=validateContentArchive(parsed,modules);plan=planContentArchiveRestore(storage(),validated);const add=plan.reduce((n,x)=>n+x.additions.length,0),dupes=plan.reduce((n,x)=>n+x.duplicateCount,0);$("#summary").innerHTML='<p><b>'+validated.totalRecords+'</b> record letti · <b>'+add+'</b> nuovi · <b>'+dupes+'</b> duplicati che saranno mantenuti invariati.</p>'+plan.filter(x=>x.incomingCount).map(x=>'<div class="item"><b>'+escapeContentHtml(x.name)+'</b><div class="muted">'+x.incomingCount+' nel backup · '+x.additions.length+' da aggiungere · '+x.duplicateCount+' già presenti</div></div>').join("");$("#previewArea").classList.remove("hidden");$("#restore").disabled=add===0;$("#status").textContent=add?"Anteprima completata. Nessun dato è stato ancora modificato.":"Backup valido: non ci sono nuovi elementi da aggiungere.";}catch(error){$("#status").textContent="Verifica non riuscita: "+(error.message||"file non valido");$("#previewArea").classList.add("hidden");$("#restore").disabled=true;plan=null;}});
+$("#restore").addEventListener("click",()=>{if(!plan||!confirm("Confermi di aggiungere soltanto gli elementi mancanti?"))return;const result=applyContentArchiveRestore(storage(),plan);if(!result.ok){$("#status").textContent="Ripristino interrotto: "+result.error;return;}$("#status").textContent="Ripristino completato: "+result.added+" elementi aggiunti; "+result.duplicates+" duplicati mantenuti senza modifiche.";$("#restore").disabled=true;});
+
+$("#cloudScan").addEventListener("click",async()=>{
+ const button=$("#cloudScan");button.disabled=true;$("#cloudImport").disabled=true;cloudPlan=null;$("#cloudPreview").textContent="Verifica accesso e confronto degli ID locali…";$("#cloudStatus").textContent="";
+ try{
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  const user=sessionData?.session?.user;
+  if(sessionError||!user)throw Error("Accedi a CASHUP per preparare la sincronizzazione cloud.");
+  const local=collectLocalContent(storage(),modules).filter(r=>r.status==="draft");
+  const existing=[];const keys=modules.map(m=>m.id);let offset=0;
+  while(offset<20000){
+   const {data,error}=await supabase.from("cashup_module_records").select("module_key,source_local_id,title,description,record_type").eq("owner_user_id",user.id).in("module_key",keys).not("source_local_id","is",null).order("updated_at",{ascending:false}).range(offset,offset+999);
+   if(error)throw Error("Archivio cloud non ancora pronto o migrazione mancante ("+(error.code||"errore")+"). Nessun dato è stato trasferito.");
+   const page=data||[];existing.push(...page);offset+=page.length;if(page.length<1000)break;
+  }
+  const byKey=new Map(existing.map(r=>[r.module_key+":"+r.source_local_id,r]));
+  const missing=[],duplicates=[],conflicts=[],invalid=[];
+  for(const r of local){
+   const moduleKey=String(r.module_key||""),sourceId=String(r.id||""),type=String(r.type||"");
+   if(!keys.includes(moduleKey)||!sourceId||sourceId.length>128||! /^[a-z][a-z0-9_-]{1,63}$/.test(type)||!r.title||r.title.length>180||String(r.description||"").length>5000){invalid.push(r);continue;}
+   const prior=byKey.get(moduleKey+":"+sourceId);
+   if(!prior){missing.push(r);continue;}
+   if(prior.title===r.title&&String(prior.description||"")===String(r.description||"")&&prior.record_type===type)duplicates.push(r);
+   else conflicts.push({local:r,cloud:prior});
+  }
+  cloudPlan={userId:user.id,missing,duplicates,conflicts,invalid};
+  const counts="<b>"+local.length+"</b> bozze locali · <b>"+missing.length+"</b> da importare · <b>"+duplicates.length+"</b> già sincronizzate · <b>"+conflicts.length+"</b> in conflitto · <b>"+invalid.length+"</b> non valide/non importabili";
+  $("#cloudPreview").innerHTML=counts+(conflicts.length?'<p class="notice">I conflitti vengono saltati: il contenuto cloud esistente non sarà modificato.</p>':"")+(missing.length>500?'<p class="muted">Per sicurezza verranno trasferiti al massimo 500 elementi per operazione. Potrai ripetere l\'analisi per i successivi.</p>':"")+'<p class="muted">Anteprima soltanto: non è stato ancora caricato nulla.</p>';
+  $("#cloudImport").disabled=missing.length===0;
+ }catch(error){$("#cloudPreview").textContent=error.message||"Analisi non riuscita.";}
+ finally{button.disabled=false;}
+});
+$("#cloudImport").addEventListener("click",async()=>{
+ if(!cloudPlan||!cloudPlan.missing.length)return;
+ if(!confirm("Confermi il trasferimento di massimo 500 bozze private nel tuo account? I record esistenti non saranno sovrascritti."))return;
+ const button=$("#cloudImport");button.disabled=true;$("#cloudScan").disabled=true;
+ let imported=0,duplicates=0,conflicts=0,failed=0;
+ const batch=cloudPlan.missing.slice(0,500);
+ try{
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  if(sessionError||sessionData?.session?.user?.id!==cloudPlan.userId)throw Error("Account o sessione cambiati: ripeti l'analisi prima di importare.");
+  for(let i=0;i<batch.length;i+=10){
+   const {data:currentSession,error:currentSessionError}=await supabase.auth.getSession();
+   if(currentSessionError||currentSession?.session?.user?.id!==cloudPlan.userId)throw Error("Sessione cambiata durante l'importazione. Interrompo il trasferimento.");
+   const results=await Promise.all(batch.slice(i,i+10).map(async r=>{
+    const {data,error}=await supabase.rpc("cashup_import_local_module_record",{p_module_key:r.module_key,p_source_local_id:r.id,p_record_type:r.type,p_title:r.title,p_description:r.description||""});
+    return {data,error};
+   }));
+   for(const result of results){
+    if(result.error){failed++;continue;}
+    if(result.data?.imported===true)imported++;
+    else if(result.data?.conflict===true)conflicts++;
+    else duplicates++;
+   }
+   $("#cloudStatus").textContent="Trasferimento in corso: "+Math.min(i+10,batch.length)+" / "+batch.length+".";
+  }
+  $("#cloudStatus").textContent="Operazione conclusa: "+imported+" importate · "+duplicates+" già presenti · "+conflicts+" conflitti non sovrascritti · "+failed+" errori. Esegui una nuova analisi per verificare gli eventuali record rimasti.";
+  cloudPlan=null;
+  $("#cloudPreview").textContent="Anteprima consumata. Nessuna bozza locale è stata eliminata.";
+ }catch(error){$("#cloudStatus").textContent="Trasferimento interrotto: "+(error.message||"errore");}
+ finally{button.disabled=false;$("#cloudScan").disabled=false;}
+});
+
+init().catch(error=>{$("#status").textContent=error.message||"Archivio non disponibile.";$("#export").disabled=true;$("#preview").disabled=true;$("#cloudScan").disabled=true;});
+</script>  <script src="../globalization.js" defer></script>
+</body></html>

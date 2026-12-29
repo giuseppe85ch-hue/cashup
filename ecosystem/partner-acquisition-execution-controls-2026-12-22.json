@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "internal-execution-pack-not-authorized-for-outreach",
+  "scorecard": {
+    "maxPoints": 100,
+    "criteria": [
+      {
+        "name": "strategic-audience-fit",
+        "points": 15
+      },
+      {
+        "name": "economic-potential",
+        "points": 20
+      },
+      {
+        "name": "contract-payment-protection",
+        "points": 20
+      },
+      {
+        "name": "eligibility-access",
+        "points": 10
+      },
+      {
+        "name": "repeatability-duration",
+        "points": 10
+      },
+      {
+        "name": "operational-simplicity",
+        "points": 10
+      },
+      {
+        "name": "compliance-brand-safety",
+        "points": 10
+      },
+      {
+        "name": "ip-exclusivity-safety",
+        "points": 5
+      }
+    ],
+    "bands": {
+      "80-100": "founder-review",
+      "65-79": "nurture",
+      "50-64": "low-priority-research",
+      "below-50": "do-not-pursue"
+    },
+    "unknownEvidenceScore": 0,
+    "hardStopsOverride": true
+  },
+  "commercialStructures": [
+    "prepaid-fixed-fee",
+    "contractual-minimum-guarantee",
+    "fixed-plus-performance",
+    "recurring-revenue-share",
+    "pre-funded-sponsored-missions",
+    "annual-category-sponsorship",
+    "ip-license-plus-royalty"
+  ],
+  "hardStops": [
+    "unapproved-upfront-cost",
+    "debt-or-personal-guarantee",
+    "fabricated-audience-or-performance-claims",
+    "transfer-of-cashup-ip-or-customer-database",
+    "unbounded-exclusivity",
+    "unlawful-or-undisclosed-personal-data-use",
+    "behavioural-advertising-to-children",
+    "cashup-funded-unfunded-rewards",
+    "unclear-attribution-or-unbounded-reversals",
+    "unapproved-recurring-commitment"
+  ],
+  "pipelineStatuses": [
+    "researched",
+    "qualified",
+    "approved-to-contact",
+    "contacted",
+    "replied",
+    "negotiation",
+    "proposal-submitted",
+    "contract-signed",
+    "delivery-in-progress",
+    "earned",
+    "approved",
+    "invoiced",
+    "received",
+    "available"
+  ],
+  "templates": [
+    "Italian outreach email",
+    "English outreach email",
+    "negotiation questionnaire"
+  ],
+  "controls": {
+    "founderApprovalRequiredBeforeContact": true,
+    "founderApprovalRequiredBeforeApplication": true,
+    "founderApprovalRequiredBeforeProposal": true,
+    "founderApprovalRequiredBeforeSignature": true,
+    "newSpendAuthorizedEur": 0,
+    "recurringSpendAuthorizedEur": 0,
+    "debtAllowed": false,
+    "personalGuaranteesAllowed": false
+  },
+  "activity": {
+    "prospectsContacted": 0,
+    "applicationsSubmitted": 0,
+    "proposalsSent": 0,
+    "contractsSigned": 0,
+    "campaignsActivated": 0,
+    "cashReceivedEur": 0,
+    "newSpendAuthorizedEur": 0
+  },
+  "researchSources": [
+    "https://www.shopify.com/blog/how-to-get-sponsored",
+    "https://www.awin.com/us/pricing/affiliate-partners",
+    "https://www.cj.com/publisher",
+    "https://support.google.com/admanager/answer/6239628?hl=en"
+  ]
+}

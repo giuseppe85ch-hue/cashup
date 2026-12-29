@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "1.0.0",
+  "blueprintId": "cashup-commercial-offer-blueprints",
+  "status": "template-only-not-published-not-priced",
+  "purpose": "Reusable commercial offer structures for CASHUP products; product-specific entitlements, prices and legal terms must be approved separately.",
+  "pricingSafety": {
+    "currency": "One ISO 4217 currency per offer and invoice.",
+    "money": "Integer minor units only for stored amounts; no floating-point financial calculations.",
+    "noInventedPrices": true,
+    "tax": "Tax treatment must be set per jurisdiction before issuing an offer.",
+    "priceFields": "All amounts and rates remain null until validated costs, market evidence and owner approval exist."
+  },
+  "offerTemplates": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "availabilityStatus": "template_only_not_offered",
+      "intendedCustomer": "individual professionals and very small organizations",
+      "billingModels": [
+        "monthly_subscription",
+        "annual_subscription",
+        "fixed_term_license"
+      ],
+      "pricingComponents": [
+        "base_license_fee",
+        "included_seats",
+        "included_sites",
+        "included_usage_allowance",
+        "overage_rate_if_enabled"
+      ],
+      "configurableEntitlements": [
+        "enabled_modules",
+        "seats",
+        "sites",
+        "usage_limits",
+        "support_level"
+      ],
+      "price": null,
+      "currency": null,
+      "rate": null,
+      "term": null,
+      "requiresRightsReview": true
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "availabilityStatus": "template_only_not_offered",
+      "intendedCustomer": "professionals and small teams",
+      "billingModels": [
+        "monthly_subscription",
+        "annual_subscription",
+        "fixed_term_license",
+        "base_plus_usage"
+      ],
+      "pricingComponents": [
+        "base_license_fee",
+        "additional_seat_fee",
+        "additional_site_fee",
+        "usage_overage"
+      ],
+      "configurableEntitlements": [
+        "enabled_modules",
+        "seats",
+        "sites",
+        "roles",
+        "usage_limits",
+        "exports",
+        "integrations",
+        "support_level"
+      ],
+      "price": null,
+      "currency": null,
+      "rate": null,
+      "term": null,
+      "requiresRightsReview": true
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "availabilityStatus": "template_only_not_offered",
+      "intendedCustomer": "SMEs and multi-department organizations",
+      "billingModels": [
+        "monthly_subscription",
+        "annual_subscription",
+        "multi_year_license",
+        "base_plus_usage"
+      ],
+      "pricingComponents": [
+        "organization_base_fee",
+        "seat_fee",
+        "site_fee",
+        "department_or_workspace_fee",
+        "metered_usage",
+        "support_retainer"
+      ],
+      "configurableEntitlements": [
+        "organizations",
+        "legal_entities",
+        "sites",
+        "departments",
+        "seats",
+        "roles",
+        "integrations",
+        "api_access",
+        "usage_limits",
+        "support_sla"
+      ],
+      "price": null,
+      "currency": null,
+      "rate": null,
+      "term": null,
+      "requiresRightsReview": true
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "availabilityStatus": "template_only_not_offered",
+      "intendedCustomer": "large companies, groups, public bodies and complex organizations",
+      "billingModels": [
+        "annual_enterprise_license",
+        "multi_year_license",
+        "custom_subscription",
+        "usage_metered"
+      ],
+      "pricingComponents": [
+        "enterprise_base_fee",
+        "deployment_and_setup",
+        "custom_integrations",
+        "metered_usage",
+        "support_sla",
+        "training",
+        "optional_custom_development"
+      ],
+      "configurableEntitlements": [
+        "legal_entities",
+        "territories",
+        "sites",
+        "departments",
+        "seats",
+        "roles",
+        "security_controls",
+        "api_access",
+        "data_residency_if_supported",
+        "support_sla"
+      ],
+      "price": null,
+      "currency": null,
+      "rate": null,
+      "term": null,
+      "requiresRightsReview": true
+    },
+    {
+      "id": "platform_reseller",
+      "name": "Platform / Reseller",
+      "availabilityStatus": "separate_approval_required",
+      "intendedCustomer": "approved distributors, resellers and white-label operators",
+      "billingModels": [
+        "platform_license",
+        "reseller_subscription",
+        "revenue_share",
+        "minimum_guarantee_plus_usage"
+      ],
+      "pricingComponents": [
+        "platform_access_fee",
+        "minimum_commitment",
+        "per_customer_or_tenant_fee",
+        "usage_fee",
+        "revenue_share",
+        "support_and_enablement"
+      ],
+      "configurableEntitlements": [
+        "authorized_customers",
+        "territories",
+        "branding_scope",
+        "support_responsibilities",
+        "reporting",
+        "api_access"
+      ],
+      "price": null,
+      "currency": null,
+      "rate": null,
+      "term": null,
+      "requiresRightsReview": true,
+      "requiresSeparateApprovalFor": [
+        "reseller_rights",
+        "white_label_rights",
+        "sublicensing",
+        "territory_expansion",
+        "trademark_use"
+      ]
+    },
+    {
+      "id": "advertising_campaign",
+      "name": "Advertising Campaign",
+      "availabilityStatus": "template_only_not_offered",
+      "intendedCustomer": "brands, merchants, agencies and sponsors",
+      "billingModels": [
+        "fixed_term",
+        "cpm",
+        "cpc",
+        "cpa",
+        "cpl",
+        "fixed_sponsorship"
+      ],
+      "pricingComponents": [
+        "inventory_or_placement_fee",
+        "production_fee",
+        "distribution_fee",
+        "performance_fee",
+        "optional_category_exclusivity"
+      ],
+      "configurableEntitlements": [
+        "placements",
+        "formats",
+        "campaign_period",
+        "targeting_basis",
+        "delivery_kpis",
+        "frequency_caps",
+        "reporting"
+      ],
+      "price": null,
+      "currency": null,
+      "rate": null,
+      "term": null,
+      "requiresRightsReview": true,
+      "requiresInventoryAndPrivacyReview": true
+    },
+    {
+      "id": "commission_partner",
+      "name": "Commission / Partner",
+      "availabilityStatus": "template_only_not_offered",
+      "intendedCustomer": "merchants, suppliers, service providers and commercial partners",
+      "billingModels": [
+        "percentage_commission",
+        "fixed_fee_per_valid_event",
+        "accepted_lead_fee",
+        "subscription_plus_commission"
+      ],
+      "pricingComponents": [
+        "commission_rate",
+        "calculation_base",
+        "eligible_event_fee",
+        "minimum_monthly_fee_if_approved"
+      ],
+      "configurableEntitlements": [
+        "attribution_window",
+        "eligible_products_or_services",
+        "geography",
+        "validation_period",
+        "reporting",
+        "refund_and_reversal_rules"
+      ],
+      "price": null,
+      "currency": null,
+      "rate": null,
+      "term": null,
+      "requiresRightsReview": true
+    }
+  ],
+  "requiredOfferApproval": [
+    "product_readiness_verified",
+    "rights_and_third_party_license_review_passed",
+    "unit_economics_and_cost_floor_approved",
+    "price_currency_and_tax_treatment_approved",
+    "privacy_security_and_sector_compliance_reviewed",
+    "contract_terms_and_customer_data_exit_defined",
+    "owner_explicit_approval_to_publish_offer"
+  ],
+  "forbiddenImplicitGrants": [
+    "ownership_assignment",
+    "exclusive_rights",
+    "source_code_transfer",
+    "sublicensing",
+    "reseller_rights",
+    "white_label_rights",
+    "perpetual_use",
+    "unlimited_territory"
+  ],
+  "activationBoundary": "Templates do not create an offer, quote, contract, license, subscription, campaign, invoice, payment or customer entitlement."
+}

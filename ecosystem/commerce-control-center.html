@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08110c"><title>CASHUP · Commerce Control Center</title>
+<style>
+:root{color-scheme:dark;--bg:#08110c;--panel:#111f16;--line:#294333;--green:#42e890;--muted:#a4b8aa;--gold:#e7c56a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4fff7;font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--green)}header{padding:16px max(16px,calc((100vw - 1100px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between}main{max-width:1100px;margin:auto;padding:22px 16px 70px}.hero,.panel,.source{border:1px solid var(--line);border-radius:15px;padding:17px;background:var(--panel)}.hero{background:linear-gradient(130deg,#16482d,#0d2115);border-color:#286b43}h1{font-size:clamp(28px,5vw,42px);margin:7px 0}.muted,.small{color:var(--muted)}.small{font-size:12px}.notice{border-left:3px solid var(--gold);background:#1a1b12;color:#d9d3b6;padding:13px;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}.source strong{display:block;color:var(--green);font-size:22px}.tag{display:inline-block;background:#203b29;color:#baf6ce;border-radius:20px;padding:3px 8px;font-size:11px}button{border:1px solid #42634b;background:#17271c;color:#e6f5e9;border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}.primary{background:var(--green);color:#062012;border-color:var(--green)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}footer{margin-top:30px;color:var(--muted);font-size:12px}
+</style><link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-2">
+</head><body><header><b style="color:var(--green);letter-spacing:2px">CASHUP</b><a href="/ecosystem/">← Ecosistema</a></header><main>
+<section class="hero"><span class="tag">COMMERCIO · CONTROLLO LOCALE</span><h1>Commerce Control Center</h1><p class="muted">Un riepilogo unico in sola lettura dei dati commerciali già presenti nel browser: Merchant Studio, Seller Desk, Deals Desk e Commerce Desk.</p></section>
+<div class="notice"><b>Confini importanti:</b> questa pagina non sincronizza dati, non crea ordini, non pubblica offerte e non verifica venditori. I moduli restano archivi locali separati. I conteggi non rappresentano vendite, clienti verificati o ricavi incassati.</div>
+<section class="grid" id="sources" aria-live="polite"></section>
+<section class="panel"><h2>Controllo integrità locale</h2><p id="health" class="muted" aria-live="polite">Lettura degli archivi in corso…</p><div class="actions"><button id="refresh" class="primary">Aggiorna riepilogo</button><button id="export">Esporta backup commerciale</button></div><p id="message" class="small" role="status" aria-live="polite"></p><p class="small">Il backup può contenere dati personali e commerciali inseriti nei moduli (ad esempio contatti ed email). Conservalo in modo sicuro e non condividerlo pubblicamente.</p></section>
+<section class="panel" style="margin-top:14px"><h2>Apri gli strumenti</h2><div class="actions"><a href="/ecosystem/merchant-studio.html">Merchant Studio</a><a href="/ecosystem/seller-desk.html">Seller Desk</a><a href="/ecosystem/deals-desk.html">Deals Desk</a><a href="/ecosystem/commerce-desk.html">Commerce Desk</a><a href="/ecosystem/shared-commerce-contract.json">Contratto dati condiviso</a><a href="/ecosystem/revenue-settlement-reconciliation.html">Revenue & Settlement Reconciliation</a></div></section>
+<footer>CASHUP · Commerce Control Center · Dashboard locale read-only. Nessuna API cloud o transazione reale.</footer></main>
+<script>
+"use strict";
+const sources=[
+ {id:"merchant",name:"Merchant Studio",key:"cashup_merchant_studio_v1",kind:"collections"},
+ {id:"seller",name:"Seller Desk",key:"cashup_seller_desk_v1",kind:"seller"},
+ {id:"deals",name:"Deals Desk",key:"cashup_deals_desk_v1",kind:"deals"},
+ {id:"commerce",name:"Commerce Desk",key:"cashup_commerce_desk_v1",kind:"commerce"}
+];
+let snapshot=[];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function read(source){
+ try{
+  const raw=localStorage.getItem(source.key);
+  if(raw===null)return {status:"assente",count:0,bytes:0,data:null,error:null};
+  const data=JSON.parse(raw);
+  const validRows=(rows,label)=>{
+   if(!Array.isArray(rows))throw new Error(label+": elenco non valido");
+   const seen=new Set();
+   for(const row of rows){
+    if(!row||typeof row!=="object"||Array.isArray(row)||typeof row.id!=="string"||!row.id.trim())throw new Error(label+": record senza ID valido");
+    if(seen.has(row.id))throw new Error(label+": ID duplicato");
+    seen.add(row.id);
+   }
+   return rows.length;
+  };
+  let count=0;
+  if(source.kind==="collections"){
+   if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Archivio Merchant non valido");
+   for(const key of ["products","leads","quotes","campaigns"])count+=validRows(data[key],key);
+  }else if(source.kind==="seller"){
+   if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Archivio Seller non valido");
+   if(!(data.profile===null||(data.profile&&typeof data.profile==="object"&&!Array.isArray(data.profile))))throw new Error("Profilo venditore non valido");
+   const allowed=["legal_identity","business_status","beneficial_owner","catalogue_rights","policies","payout_review"];
+   if(!Array.isArray(data.checks)||data.checks.some(x=>!allowed.includes(x))||typeof data.docRefs!=="string")throw new Error("Checklist o riferimenti documentali non validi");
+   count=data.checks.length+(data.profile?1:0)+(data.docRefs.trim()?1:0);
+  }else if(source.kind==="deals"){
+   count=validRows(data,"offerte");
+   for(const row of data)if(typeof row.title!=="string"||typeof row.merchant!=="string"||typeof row.terms!=="string")throw new Error("Offerta con campi obbligatori mancanti");
+  }else if(source.kind==="commerce"){
+   count=validRows(data,"schede commerciali");
+   const allowed=["product","store","auction","offer","service"];
+   for(const row of data)if(typeof row.title!=="string"||!allowed.includes(row.kind))throw new Error("Scheda commerciale con tipo o titolo non valido");
+  }
+  return {status:count?"leggibile":"vuoto",count,bytes:new Blob([raw]).size,data,error:null};
+ }catch(e){return {status:"errore",count:0,bytes:0,data:null,error:e.message||"Errore di lettura"}}
+}
+function refresh(){
+ snapshot=sources.map(s=>({source:s,result:read(s)}));
+ document.querySelector("#sources").innerHTML=snapshot.map(({source:s,result:r})=>'<article class="source"><span class="tag">'+esc(r.status)+'</span><h3>'+esc(s.name)+'</h3><strong>'+r.count+'</strong><span class="small">elementi stimati · '+r.bytes+' byte</span>'+(r.error?'<p class="small">'+esc(r.error)+'</p>':'')+'</article>').join("");
+ const errors=snapshot.filter(x=>x.result.status==="errore").length, present=snapshot.filter(x=>["leggibile","vuoto"].includes(x.result.status)).length, absent=snapshot.filter(x=>x.result.status==="assente").length;
+ document.querySelector("#health").textContent=errors?errors+" archivio/i con formato o record non valido; "+present+" archivi validi; "+absent+" non creati. Nessun dato è stato modificato.":present+" archivi validi ("+snapshot.filter(x=>x.result.status==="leggibile").length+" con dati, "+snapshot.filter(x=>x.result.status==="vuoto").length+" vuoti), "+absent+" non creati. La lettura è terminata senza modifiche.";
+ document.querySelector("#message").textContent="Ultimo aggiornamento: "+new Date().toLocaleString("it-IT");
+}
+document.querySelector("#refresh").addEventListener("click",refresh);
+document.querySelector("#export").addEventListener("click",()=>{
+ const bundle={product:"CASHUP Commerce Control Center",schemaVersion:1,exportedAt:new Date().toISOString(),scope:"local-browser-snapshot",records:snapshot.map(x=>({module:x.source.id,storageKey:x.source.key,status:x.result.status,data:x.result.data}))};
+ const blob=new Blob([JSON.stringify(bundle,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="cashup-commerce-backup.json";a.click();URL.revokeObjectURL(url);
+ document.querySelector("#message").textContent="Backup JSON generato. Verifica e conserva il file in modo sicuro.";
+});
+refresh();
+</script><script src="../globalization.js" defer></script></body></html>

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "product": "CASHUP",
+  "createdAt": "2026-12-21",
+  "status": "profit-focused-global-opportunity-backlog-not-implemented",
+  "ideaCount": 5000,
+  "categoryCount": 100,
+  "ideasPerCategory": 50,
+  "shardCount": 10,
+  "shards": [
+    "ecosystem/profit-opportunities/sector-opportunities-01.json",
+    "ecosystem/profit-opportunities/sector-opportunities-02.json",
+    "ecosystem/profit-opportunities/sector-opportunities-03.json",
+    "ecosystem/profit-opportunities/sector-opportunities-04.json",
+    "ecosystem/profit-opportunities/sector-opportunities-05.json",
+    "ecosystem/profit-opportunities/sector-opportunities-06.json",
+    "ecosystem/profit-opportunities/sector-opportunities-07.json",
+    "ecosystem/profit-opportunities/sector-opportunities-08.json",
+    "ecosystem/profit-opportunities/sector-opportunities-09.json",
+    "ecosystem/profit-opportunities/sector-opportunities-10.json"
+  ],
+  "commercialPriority": [
+    "recurring B2B SaaS",
+    "CASHUP-owned software and IP licensing",
+    "marketplace commissions",
+    "qualified lead fees",
+    "sponsored visibility",
+    "premium analytics and training"
+  ],
+  "scope": "5,000 profit-oriented hypotheses across 100 sectors; ideas only, not implemented, validated or revenue-generating",
+  "guardrails": [
+    "No guaranteed revenue",
+    "No paid provider, contract, subscription or external development cost without separate approval",
+    "Human approval for financial, legal, publishing and agentic actions",
+    "Validate buyer demand, competition, unit economics, licensing, privacy and country compliance",
+    "No CASHUP-funded cashback or sale of personal data"
+  ]
+}

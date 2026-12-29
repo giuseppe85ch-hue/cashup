@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "status": "local-design-contract-not-live",
+  "purpose": "Manual local reference register for documents, due dates, income, expenses, cash movements and internal planning.",
+  "money": {
+    "currency": "ISO-4217 per record",
+    "amount": "decimal string, maximum two fractional digits",
+    "no_mixed_currency_aggregation": true
+  },
+  "document_states": [
+    "draft_reference",
+    "recorded_external",
+    "partially_paid",
+    "paid",
+    "credited",
+    "void",
+    "needs_review"
+  ],
+  "cash_states": [
+    "planned",
+    "pending",
+    "cleared",
+    "reconciled",
+    "disputed",
+    "reversed"
+  ],
+  "entities": {
+    "document_reference": {
+      "required": [
+        "id",
+        "document_type",
+        "counterparty_label",
+        "document_date",
+        "currency",
+        "net_amount",
+        "tax_amount",
+        "gross_amount",
+        "status"
+      ],
+      "types": [
+        "sales_invoice",
+        "purchase_invoice",
+        "credit_note",
+        "debit_note",
+        "external_receipt",
+        "network_statement",
+        "payment_record"
+      ],
+      "rules": [
+        "reference only; no fiscal document is generated",
+        "tax rate and tax amount are manually entered only after professional verification",
+        "no personal tax identifiers or bank account data"
+      ]
+    },
+    "due_item": {
+      "required": [
+        "id",
+        "title",
+        "due_date",
+        "category",
+        "status"
+      ],
+      "rules": [
+        "manually verified date only",
+        "no legal deadline calculation or notification"
+      ]
+    },
+    "financial_item": {
+      "required": [
+        "id",
+        "direction",
+        "category",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "evidence_reference"
+      ],
+      "directions": [
+        "income",
+        "expense"
+      ],
+      "rules": [
+        "pending affiliate amounts are not cleared cash",
+        "expense deductibility is not determined",
+        "source evidence must be retained externally"
+      ]
+    },
+    "cash_movement": {
+      "required": [
+        "id",
+        "direction",
+        "date",
+        "amount",
+        "currency",
+        "status",
+        "reference"
+      ],
+      "rules": [
+        "only cleared/reconciled movements count as available cash",
+        "partner restricted funds and user wallet balances are excluded from own cash"
+      ]
+    },
+    "allocation_plan": {
+      "required": [
+        "base_amount",
+        "currency",
+        "approved_by_owner"
+      ],
+      "percentages": {
+        "founder_compensation": 30,
+        "development_reinvestment": 25,
+        "company_reserve": 20,
+        "marketing_acquisition": 15,
+        "innovation_technology": 10
+      },
+      "rules": [
+        "planning illustration only",
+        "base amount must be manually approved and already net of relevant costs, taxes and mandatory reserves",
+        "not a calculation of profit, tax, dividends, salary or legally distributable funds"
+      ]
+    }
+  },
+  "invariants": [
+    "Never aggregate different currencies.",
+    "No automatic VAT, tax, contribution or deductibility determination.",
+    "No fiscal invoice/XML/SDI issuance or statutory archiving.",
+    "No banking connection, payment execution, reminders or external transmission.",
+    "Partner-funded reward funds, user wallet balances and CASHUP own revenue remain separate.",
+    "No distribution or founder payment is recommended by this tool."
+  ],
+  "activation_gates": [
+    "legal_entity_and_tax_position_verified",
+    "accounting_regime_reviewed",
+    "invoicing_workflow_approved",
+    "professional_tax_review_completed",
+    "privacy_and_data_retention_reviewed",
+    "bank_and_cash_reconciliation_verified",
+    "founder_explicit_go_live_approval"
+  ]
+}

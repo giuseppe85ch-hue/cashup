@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "status": "design-contract-not-live",
+  "purpose": "Local draft registry for sponsor agreements, affiliate terms, invoices, settlements, refunds and partner-funded rewards.",
+  "currency_policy": "ISO-4217 per record; never aggregate different currencies.",
+  "amount_policy": "Decimal strings; never use floating point for authoritative money calculations.",
+  "states": {
+    "agreement": [
+      "draft",
+      "review_required",
+      "approved_internal",
+      "signed",
+      "active",
+      "paused",
+      "terminated"
+    ],
+    "commission": [
+      "estimated",
+      "pending",
+      "approved",
+      "reversed",
+      "disputed",
+      "paid"
+    ],
+    "invoice": [
+      "draft",
+      "issued_external",
+      "partially_paid",
+      "paid",
+      "credited",
+      "void"
+    ],
+    "refund": [
+      "requested",
+      "under_review",
+      "approved",
+      "rejected",
+      "paid",
+      "cancelled"
+    ],
+    "funding": [
+      "pledged",
+      "received",
+      "reserved",
+      "partially_used",
+      "reconciled",
+      "refunded",
+      "disputed"
+    ]
+  },
+  "entities": {
+    "agreement": {
+      "required": [
+        "id",
+        "counterparty",
+        "kind",
+        "status",
+        "currency",
+        "created_at"
+      ],
+      "kinds": [
+        "sponsorship",
+        "affiliate",
+        "publisher",
+        "licensing",
+        "service"
+      ],
+      "sensitive_fields_not_allowed": [
+        "bank_account",
+        "tax_id_personal",
+        "identity_document"
+      ]
+    },
+    "commission": {
+      "required": [
+        "id",
+        "partner_id",
+        "source_reference",
+        "period",
+        "gross_amount",
+        "commission_amount",
+        "currency",
+        "status"
+      ],
+      "rules": [
+        "source_reference unique per partner/program",
+        "pending is not cash",
+        "reversed amounts excluded from payable total"
+      ]
+    },
+    "invoice_reference": {
+      "required": [
+        "id",
+        "counterparty",
+        "external_document_number",
+        "issue_date",
+        "currency",
+        "net_amount",
+        "tax_amount",
+        "gross_amount",
+        "status"
+      ],
+      "rules": [
+        "CASHUP desk does not issue fiscal documents",
+        "external_document_number required only after actual issuance"
+      ]
+    },
+    "refund": {
+      "required": [
+        "id",
+        "reference_type",
+        "reference_id",
+        "reason",
+        "amount",
+        "currency",
+        "status",
+        "requested_at"
+      ],
+      "rules": [
+        "request is not approval",
+        "approval is not payment",
+        "payment requires evidence"
+      ]
+    },
+    "partner_funding": {
+      "required": [
+        "id",
+        "partner_id",
+        "purpose",
+        "amount",
+        "currency",
+        "status"
+      ],
+      "rules": [
+        "partner-funded rewards remain separate from CASHUP revenue",
+        "no reward release without received and reconciled funds"
+      ]
+    },
+    "reconciliation": {
+      "required": [
+        "id",
+        "period",
+        "source",
+        "currency",
+        "recorded_amount",
+        "evidence_reference",
+        "status"
+      ],
+      "rules": [
+        "only documented matched entries may be marked reconciled",
+        "retain original source report and adjustment trail"
+      ]
+    }
+  },
+  "invariants": [
+    "No mixed-currency totals.",
+    "No estimated or pending affiliate commission is treated as cash received.",
+    "No partner-funded reward is classified as CASHUP operating revenue.",
+    "No invoice issuance, signature, payment, refund execution or provider connection occurs in this local desk.",
+    "Every correction is traceable; do not silently overwrite settled records."
+  ],
+  "activation_gates": [
+    "legal_entity_verified",
+    "tax_and_invoicing_reviewed",
+    "contract_signed",
+    "privacy_and_disclosure_approved",
+    "partner_terms_verified",
+    "funding_reconciled",
+    "fraud_and_refund_controls_tested",
+    "founder_go_live_approval"
+  ]
+}

@@ -1,0 +1,2730 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogId": "cashup-unified-product-commercial-catalog",
+  "status": "draft-commercial-classification-not-published-not-priced",
+  "asOf": "2026-12-27",
+  "currencyPolicy": "No prices are set in this catalog. Every future offer must specify one ISO 4217 currency and integer minor-unit amounts in financial records.",
+  "ownershipPolicyRef": "ecosystem/revenue-rights-licensing-policy.json",
+  "sourceRegistries": {
+    "productModules": {
+      "path": "ecosystem/modules.json",
+      "moduleCount": 84
+    },
+    "moduleEconomicTraceability": {
+      "path": "ecosystem/module-economic-traceability.json",
+      "mappingCount": 84
+    },
+    "divisionMonetizationMap": {
+      "path": "ecosystem/division-monetization-map.json",
+      "divisionCount": 26
+    }
+  },
+  "commercialPrinciples": [
+    "All 84 registered modules are represented; no module is silently omitted.",
+    "A catalog entry is a commercial planning record, not proof of intellectual-property ownership, product readiness, market demand or permission to sell.",
+    "CASHUP retains rights it owns; customers receive only documented usage rights. Third-party and open-source components remain subject to their own terms.",
+    "No prices, percentages, revenue forecasts or guaranteed returns are invented here.",
+    "No offer becomes publishable until rights, product readiness, costs, privacy, security, tax, consumer and sector-specific compliance are reviewed.",
+    "CASHUP sells its own verified advertising inventory; this catalog does not authorize buying traffic or external media.",
+    "All amounts and currencies are separated; no cross-currency totals without recorded FX evidence."
+  ],
+  "standardCommercialDimensions": {
+    "licenseTerm": [
+      "monthly",
+      "annual",
+      "multi_year",
+      "fixed_term",
+      "perpetual_only_if_separately_approved"
+    ],
+    "billingBasis": [
+      "per_organization",
+      "per_legal_entity",
+      "per_site",
+      "per_department",
+      "per_seat",
+      "per_device",
+      "per_api_call",
+      "per_task",
+      "per_document",
+      "per_transaction",
+      "per_storage_or_compute_unit",
+      "fixed_campaign_fee",
+      "cpm",
+      "cpc",
+      "cpa",
+      "cpl",
+      "percentage_commission",
+      "fixed_rental_or_placement"
+    ],
+    "licenseDefaults": [
+      "non-exclusive",
+      "non-transferable",
+      "non-sublicensable",
+      "limited-purpose",
+      "limited-term"
+    ],
+    "optionalRightsRequireSeparateApproval": [
+      "exclusive",
+      "reseller",
+      "white_label",
+      "sublicense",
+      "source_code_access",
+      "perpetual",
+      "territory_expansion"
+    ],
+    "offerStatuses": [
+      "draft",
+      "rights_review",
+      "product_readiness_review",
+      "unit_economics_review",
+      "legal_tax_privacy_review",
+      "approved_for_offer",
+      "withdrawn"
+    ],
+    "priceStatus": "unset_pending_cost_and_market_validation"
+  },
+  "products": [
+    {
+      "moduleId": "steps",
+      "name": "CASHUP Steps",
+      "category": "movement",
+      "productPath": "/steps",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-02",
+      "economicDivisionName": "Steps, movement & health integrations",
+      "existingRevenueModelDescription": "partner-funded missions, sponsorship, ads where lawful",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "physical accuracy, anti-fraud, accessibility, funding",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "games",
+      "name": "CASHUP Games",
+      "category": "games",
+      "productPath": "/games",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-04",
+      "economicDivisionName": "Games — main catalogue",
+      "existingRevenueModelDescription": "ads, rewarded ads, subscriptions, cosmetics, sponsorship, licensing",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "each title playable, QA, IP, child safety, accessibility, unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "account",
+      "name": "Account & Profile",
+      "category": "core",
+      "productPath": "/profile",
+      "productRegistryStatus": "active",
+      "economicDivisionId": "division-01",
+      "economicDivisionName": "Core platform, accounts & identity",
+      "existingRevenueModelDescription": "none directly; enables all divisions",
+      "candidateRevenueFamilies": [
+        "platform_enabler_no_direct_revenue"
+      ],
+      "commercializationRole": "shared_platform_enabler",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "release/security/privacy and device QA",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "wallet",
+      "name": "Wallet",
+      "category": "finance",
+      "productPath": "/wallet",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-03",
+      "economicDivisionName": "Rewards, wallet & loyalty",
+      "existingRevenueModelDescription": "partner-funded cashback, funded offers, loyalty sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "funds segregation, ledger, KYC/AML applicability, payout tests",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "rewards",
+      "name": "Rewards",
+      "category": "rewards",
+      "productPath": "/rewards",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-03",
+      "economicDivisionName": "Rewards, wallet & loyalty",
+      "existingRevenueModelDescription": "partner-funded cashback, funded offers, loyalty sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "funds segregation, ledger, KYC/AML applicability, payout tests",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "market",
+      "name": "Market",
+      "category": "commerce",
+      "productPath": "/market",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-07",
+      "economicDivisionName": "Market, Seller, Deals & Auctions",
+      "existingRevenueModelDescription": "seller fees, promoted listings, transaction commissions, ads",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "seller verification, listing moderation, checkout, refunds, settlement",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "luxury",
+      "name": "Luxury",
+      "category": "commerce",
+      "productPath": "/luxury",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-08",
+      "economicDivisionName": "Luxury & collectibles",
+      "existingRevenueModelDescription": "commissions, premium placement, seller services",
+      "candidateRevenueFamilies": [
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "authenticity claims, consumer rights, fraud, insurance scope",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "deals-auctions",
+      "name": "Deals & Auctions",
+      "category": "commerce",
+      "productPath": "/deals",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-07",
+      "economicDivisionName": "Market, Seller, Deals & Auctions",
+      "existingRevenueModelDescription": "seller fees, promoted listings, transaction commissions, ads",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "seller verification, listing moderation, checkout, refunds, settlement",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "seller",
+      "name": "Seller & Business",
+      "category": "commerce",
+      "productPath": "/seller",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-07",
+      "economicDivisionName": "Market, Seller, Deals & Auctions",
+      "existingRevenueModelDescription": "seller fees, promoted listings, transaction commissions, ads",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "seller verification, listing moderation, checkout, refunds, settlement",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "social",
+      "name": "Social & Community",
+      "category": "community",
+      "productPath": "/social",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-10",
+      "economicDivisionName": "Social, Community & messaging",
+      "existingRevenueModelDescription": "ads (age/consent compliant), premium features, sponsorship",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "privacy, reporting, moderation, child safety, abuse response",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "creator",
+      "name": "Creator Studio",
+      "category": "media",
+      "productPath": "/creator",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "live",
+      "name": "Live",
+      "category": "media",
+      "productPath": "/live",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-09",
+      "economicDivisionName": "Live, events & experiences",
+      "existingRevenueModelDescription": "sponsorship, ticket commissions, premium visibility",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "rights, moderation, safety, ticket refunds",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "media",
+      "name": "Media",
+      "category": "media",
+      "productPath": "/media",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "travel",
+      "name": "Travel",
+      "category": "services",
+      "productPath": "/travel",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-18",
+      "economicDivisionName": "Travel & Local services",
+      "existingRevenueModelDescription": "affiliate commissions, sponsored local placements",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "travel seller/intermediary role, consumer law, availability accuracy",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "food",
+      "name": "Food",
+      "category": "services",
+      "productPath": "/food",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-19",
+      "economicDivisionName": "Food & restaurants",
+      "existingRevenueModelDescription": "affiliate/referral, sponsored placements, merchant tools",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "allergen accuracy, food safety, delivery role, refunds",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "home",
+      "name": "Home",
+      "category": "services",
+      "productPath": "/home",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-20",
+      "economicDivisionName": "Home, living & energy",
+      "existingRevenueModelDescription": "qualified leads, affiliate, sponsored supplier listings",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "claims substantiation, lead consent, regulated advice boundaries",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "motor",
+      "name": "Auto & Motor",
+      "category": "mobility",
+      "productPath": "/motor",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-13",
+      "economicDivisionName": "Motor, Auto & Motorsports",
+      "existingRevenueModelDescription": "sponsorship, affiliate, listings, premium tools",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "trademarks, safety, vehicle data rights, insurance",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "fishing",
+      "name": "Fishing",
+      "category": "hobbies",
+      "productPath": "/fishing",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-14",
+      "economicDivisionName": "Fishing & Outdoor",
+      "existingRevenueModelDescription": "affiliate, sponsored gear, listings, subscriptions",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "subscription",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "local rules, safety, protected species, advertising disclosures",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "sports",
+      "name": "Sports",
+      "category": "sports",
+      "productPath": "/sports",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-16",
+      "economicDivisionName": "Sports & Performance",
+      "existingRevenueModelDescription": "sponsorship, affiliate, premium analytics",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "rights, health claims, fairness, safeguarding",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "kids-family",
+      "name": "Kids & Family",
+      "category": "family",
+      "productPath": "/kids",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-15",
+      "economicDivisionName": "Kids & Family",
+      "existingRevenueModelDescription": "contextual sponsorship only where lawful; family subscriptions",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "age assurance, child privacy, parental controls, no behavioural ads",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "jobs-learning",
+      "name": "Jobs & Learning",
+      "category": "learning",
+      "productPath": "/learning",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-21",
+      "economicDivisionName": "Jobs & opportunities",
+      "existingRevenueModelDescription": "employer listings, sponsored jobs, B2B services",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "employment law, discrimination, scam controls, privacy",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "brain-ai",
+      "name": "CASHUP BRAIN & AI",
+      "category": "ai",
+      "productPath": "/brain",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-12",
+      "economicDivisionName": "AI, Brain, Labs, Studio, Translate & Agents",
+      "existingRevenueModelDescription": "subscriptions, B2B SaaS, licensing, usage-based services",
+      "candidateRevenueFamilies": [
+        "subscription",
+        "software_license_or_royalty",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "data protection, model evaluation, human oversight, positive margin",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "global-translate",
+      "name": "Global & Translate",
+      "category": "global",
+      "productPath": "/global",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-30",
+      "economicDivisionName": "Internationalization & localization",
+      "existingRevenueModelDescription": "enables all revenue streams; localization services/licensing",
+      "candidateRevenueFamilies": [
+        "software_license_or_royalty",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "country-by-country legal, tax, consumer and data requirements",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "events",
+      "name": "Events & Challenges",
+      "category": "community",
+      "productPath": "/events",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-09",
+      "economicDivisionName": "Live, events & experiences",
+      "existingRevenueModelDescription": "sponsorship, ticket commissions, premium visibility",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "rights, moderation, safety, ticket refunds",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "everyday",
+      "name": "CASHUP Everyday",
+      "category": "services",
+      "productPath": "/everyday",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-18",
+      "economicDivisionName": "Travel & Local services",
+      "existingRevenueModelDescription": "affiliate commissions, sponsored local placements",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "travel seller/intermediary role, consumer law, availability accuracy",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "fragrance",
+      "name": "CASHUP Fragrance",
+      "category": "commerce",
+      "productPath": "/fragrance",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-24",
+      "economicDivisionName": "Fragrance & daily-use products",
+      "existingRevenueModelDescription": "affiliate, seller commission, sponsored discovery",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "product safety, labelling, cosmetics compliance, claims",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "beauty-care",
+      "name": "CASHUP Beauty & Care",
+      "category": "commerce",
+      "productPath": "/beauty",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-24",
+      "economicDivisionName": "Fragrance & daily-use products",
+      "existingRevenueModelDescription": "affiliate, seller commission, sponsored discovery",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "product safety, labelling, cosmetics compliance, claims",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "fashion",
+      "name": "CASHUP Fashion",
+      "category": "commerce",
+      "productPath": "/fashion",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-24",
+      "economicDivisionName": "Fragrance & daily-use products",
+      "existingRevenueModelDescription": "affiliate, seller commission, sponsored discovery",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "product safety, labelling, cosmetics compliance, claims",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "watches-jewelry",
+      "name": "CASHUP Watches & Jewelry",
+      "category": "commerce",
+      "productPath": "/watches",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-08",
+      "economicDivisionName": "Luxury & collectibles",
+      "existingRevenueModelDescription": "commissions, premium placement, seller services",
+      "candidateRevenueFamilies": [
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "authenticity claims, consumer rights, fraud, insurance scope",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "electronics",
+      "name": "CASHUP Electronics",
+      "category": "commerce",
+      "productPath": "/electronics",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-26",
+      "economicDivisionName": "Electronics & Technology",
+      "existingRevenueModelDescription": "affiliate, marketplace commission, B2B licensing",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "software_license_or_royalty",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "product compliance, warranties, cybersecurity, IP",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "books-knowledge",
+      "name": "CASHUP Books & Knowledge",
+      "category": "media",
+      "productPath": "/books",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "music-audio",
+      "name": "CASHUP Music & Audio",
+      "category": "media",
+      "productPath": "/music",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "video-cinema",
+      "name": "CASHUP Video & Cinema",
+      "category": "media",
+      "productPath": "/video",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "office-studio",
+      "name": "CASHUP Office & Document Studio",
+      "category": "productivity",
+      "productPath": "/office",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-12",
+      "economicDivisionName": "AI, Brain, Labs, Studio, Translate & Agents",
+      "existingRevenueModelDescription": "subscriptions, B2B SaaS, licensing, usage-based services",
+      "candidateRevenueFamilies": [
+        "subscription",
+        "software_license_or_royalty",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "data protection, model evaluation, human oversight, positive margin",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "image-studio",
+      "name": "CASHUP Image Studio",
+      "category": "creator",
+      "productPath": "/image-studio",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "video-studio",
+      "name": "CASHUP Video Studio",
+      "category": "creator",
+      "productPath": "/video-studio",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "music-studio",
+      "name": "CASHUP Music Studio",
+      "category": "creator",
+      "productPath": "/music-studio",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "health-wellness",
+      "name": "CASHUP Health & Wellness",
+      "category": "services",
+      "productPath": "/wellness",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-18",
+      "economicDivisionName": "Travel & Local services",
+      "existingRevenueModelDescription": "affiliate commissions, sponsored local placements",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "travel seller/intermediary role, consumer law, availability accuracy",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "fitness-training",
+      "name": "CASHUP Fitness & Training",
+      "category": "sports",
+      "productPath": "/fitness",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-16",
+      "economicDivisionName": "Sports & Performance",
+      "existingRevenueModelDescription": "sponsorship, affiliate, premium analytics",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "rights, health claims, fairness, safeguarding",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "pets",
+      "name": "CASHUP Pets",
+      "category": "services",
+      "productPath": "/pets",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-18",
+      "economicDivisionName": "Travel & Local services",
+      "existingRevenueModelDescription": "affiliate commissions, sponsored local placements",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "travel seller/intermediary role, consumer law, availability accuracy",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "local-services",
+      "name": "CASHUP Local Services",
+      "category": "services",
+      "productPath": "/services",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-18",
+      "economicDivisionName": "Travel & Local services",
+      "existingRevenueModelDescription": "affiliate commissions, sponsored local placements",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "travel seller/intermediary role, consumer law, availability accuracy",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "resale-circular",
+      "name": "CASHUP Resale & Circular",
+      "category": "commerce",
+      "productPath": "/resale",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-07",
+      "economicDivisionName": "Market, Seller, Deals & Auctions",
+      "existingRevenueModelDescription": "seller fees, promoted listings, transaction commissions, ads",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "seller verification, listing moderation, checkout, refunds, settlement",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "tickets-experiences",
+      "name": "CASHUP Tickets & Experiences",
+      "category": "events",
+      "productPath": "/tickets",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-09",
+      "economicDivisionName": "Live, events & experiences",
+      "existingRevenueModelDescription": "sponsorship, ticket commissions, premium visibility",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "rights, moderation, safety, ticket refunds",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "mobility-transport",
+      "name": "CASHUP Mobility & Transport",
+      "category": "mobility",
+      "productPath": "/mobility",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-13",
+      "economicDivisionName": "Motor, Auto & Motorsports",
+      "existingRevenueModelDescription": "sponsorship, affiliate, listings, premium tools",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "trademarks, safety, vehicle data rights, insurance",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "property-real-estate",
+      "name": "CASHUP Property",
+      "category": "services",
+      "productPath": "/property",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-20",
+      "economicDivisionName": "Home, living & energy",
+      "existingRevenueModelDescription": "qualified leads, affiliate, sponsored supplier listings",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "claims substantiation, lead consent, regulated advice boundaries",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "garden-outdoor",
+      "name": "CASHUP Garden & Outdoor",
+      "category": "services",
+      "productPath": "/garden",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-20",
+      "economicDivisionName": "Home, living & energy",
+      "existingRevenueModelDescription": "qualified leads, affiliate, sponsored supplier listings",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "claims substantiation, lead consent, regulated advice boundaries",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "smart-home",
+      "name": "CASHUP Smart Home",
+      "category": "technology",
+      "productPath": "/smart-home",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-20",
+      "economicDivisionName": "Home, living & energy",
+      "existingRevenueModelDescription": "qualified leads, affiliate, sponsored supplier listings",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "claims substantiation, lead consent, regulated advice boundaries",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "home-energy",
+      "name": "CASHUP Home Energy",
+      "category": "services",
+      "productPath": "/energy",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-20",
+      "economicDivisionName": "Home, living & energy",
+      "existingRevenueModelDescription": "qualified leads, affiliate, sponsored supplier listings",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "claims substantiation, lead consent, regulated advice boundaries",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "education-courses",
+      "name": "CASHUP Education",
+      "category": "learning",
+      "productPath": "/education",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-17",
+      "economicDivisionName": "Simulation & education",
+      "existingRevenueModelDescription": "subscriptions, course/licensing, B2B",
+      "candidateRevenueFamilies": [
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "accuracy, accessibility, age appropriateness, IP",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "languages",
+      "name": "CASHUP Languages",
+      "category": "learning",
+      "productPath": "/languages",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-17",
+      "economicDivisionName": "Simulation & education",
+      "existingRevenueModelDescription": "subscriptions, course/licensing, B2B",
+      "candidateRevenueFamilies": [
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "accuracy, accessibility, age appropriateness, IP",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "business-suite",
+      "name": "CASHUP Business Suite",
+      "category": "business",
+      "productPath": "/business",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "business-procurement",
+      "name": "CASHUP Business Procurement",
+      "category": "business",
+      "productPath": "/procurement",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-29",
+      "economicDivisionName": "Affiliate & partner commerce",
+      "existingRevenueModelDescription": "commission on approved and paid referrals",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "terms, geo eligibility, attribution, reversal, payment evidence",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "payments-network",
+      "name": "CASHUP Payments Network",
+      "category": "finance",
+      "productPath": "/payments",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-22",
+      "economicDivisionName": "Finance & payments",
+      "existingRevenueModelDescription": "referral only where permitted, B2B tools",
+      "candidateRevenueFamilies": [
+        "affiliate"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "regulated activity boundary, licensing, AML/KYC, no custody without approval",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "finance-tools",
+      "name": "CASHUP Finance Tools",
+      "category": "finance",
+      "productPath": "/finance-tools",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-22",
+      "economicDivisionName": "Finance & payments",
+      "existingRevenueModelDescription": "referral only where permitted, B2B tools",
+      "candidateRevenueFamilies": [
+        "affiliate"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "regulated activity boundary, licensing, AML/KYC, no custody without approval",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "esim-connectivity",
+      "name": "CASHUP eSIM & Connectivity",
+      "category": "travel",
+      "productPath": "/connectivity",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-18",
+      "economicDivisionName": "Travel & Local services",
+      "existingRevenueModelDescription": "affiliate commissions, sponsored local placements",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "travel seller/intermediary role, consumer law, availability accuracy",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "motor-sport",
+      "name": "CASHUP Motorsport",
+      "category": "sports",
+      "productPath": "/motorsport",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-13",
+      "economicDivisionName": "Motor, Auto & Motorsports",
+      "existingRevenueModelDescription": "sponsorship, affiliate, listings, premium tools",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "trademarks, safety, vehicle data rights, insurance",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "nautical",
+      "name": "CASHUP Nautical",
+      "category": "sports",
+      "productPath": "/nautical",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-14",
+      "economicDivisionName": "Fishing & Outdoor",
+      "existingRevenueModelDescription": "affiliate, sponsored gear, listings, subscriptions",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "subscription",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "local rules, safety, protected species, advertising disclosures",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "equestrian",
+      "name": "CASHUP Equestrian",
+      "category": "sports",
+      "productPath": "/equestrian",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-16",
+      "economicDivisionName": "Sports & Performance",
+      "existingRevenueModelDescription": "sponsorship, affiliate, premium analytics",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "rights, health claims, fairness, safeguarding",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "outdoor-adventure",
+      "name": "CASHUP Outdoor & Adventure",
+      "category": "sports",
+      "productPath": "/outdoor",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-14",
+      "economicDivisionName": "Fishing & Outdoor",
+      "existingRevenueModelDescription": "affiliate, sponsored gear, listings, subscriptions",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "subscription",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "local rules, safety, protected species, advertising disclosures",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "family-parenting",
+      "name": "CASHUP Family & Parenting",
+      "category": "family",
+      "productPath": "/family",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-15",
+      "economicDivisionName": "Kids & Family",
+      "existingRevenueModelDescription": "contextual sponsorship only where lawful; family subscriptions",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "age assurance, child privacy, parental controls, no behavioural ads",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "restaurant-discovery",
+      "name": "CASHUP Restaurants",
+      "category": "services",
+      "productPath": "/restaurants",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-19",
+      "economicDivisionName": "Food & restaurants",
+      "existingRevenueModelDescription": "affiliate/referral, sponsored placements, merchant tools",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "allergen accuracy, food safety, delivery role, refunds",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "food-delivery",
+      "name": "CASHUP Food Delivery",
+      "category": "services",
+      "productPath": "/food-delivery",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-19",
+      "economicDivisionName": "Food & restaurants",
+      "existingRevenueModelDescription": "affiliate/referral, sponsored placements, merchant tools",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "allergen accuracy, food safety, delivery role, refunds",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "warranty-repair",
+      "name": "CASHUP Warranty & Repair",
+      "category": "services",
+      "productPath": "/repair",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-20",
+      "economicDivisionName": "Home, living & energy",
+      "existingRevenueModelDescription": "qualified leads, affiliate, sponsored supplier listings",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "claims substantiation, lead consent, regulated advice boundaries",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "product-passport",
+      "name": "CASHUP Product Passport",
+      "category": "business",
+      "productPath": "/passport",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-26",
+      "economicDivisionName": "Electronics & Technology",
+      "existingRevenueModelDescription": "affiliate, marketplace commission, B2B licensing",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "software_license_or_royalty",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "product compliance, warranties, cybersecurity, IP",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "accessibility-commerce",
+      "name": "CASHUP Accessibility Commerce",
+      "category": "commerce",
+      "productPath": "/accessible-commerce",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-07",
+      "economicDivisionName": "Market, Seller, Deals & Auctions",
+      "existingRevenueModelDescription": "seller fees, promoted listings, transaction commissions, ads",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "seller verification, listing moderation, checkout, refunds, settlement",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "creator-commerce",
+      "name": "CASHUP Creator Commerce",
+      "category": "commerce",
+      "productPath": "/creator-commerce",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-11",
+      "economicDivisionName": "Creator, Media & publishing",
+      "existingRevenueModelDescription": "subscriptions, licensing, creator commerce, sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "subscription",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "IP rights, consent, content safety, compute unit economics",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "digital-goods",
+      "name": "CASHUP Digital Goods",
+      "category": "commerce",
+      "productPath": "/digital-goods",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-07",
+      "economicDivisionName": "Market, Seller, Deals & Auctions",
+      "existingRevenueModelDescription": "seller fees, promoted listings, transaction commissions, ads",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "seller verification, listing moderation, checkout, refunds, settlement",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "advertising-network",
+      "name": "CASHUP Advertising Network",
+      "category": "business",
+      "productPath": "/advertising",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-28",
+      "economicDivisionName": "Advertising & publisher network",
+      "existingRevenueModelDescription": "CPM/CPC/CPL/fixed sponsorship, publisher share",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "consent, disclosures, invalid traffic, child safety, proof of delivery",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "partner-network",
+      "name": "CASHUP Partner Network",
+      "category": "business",
+      "productPath": "/partners",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-29",
+      "economicDivisionName": "Affiliate & partner commerce",
+      "existingRevenueModelDescription": "commission on approved and paid referrals",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "transaction_commission",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "terms, geo eligibility, attribution, reversal, payment evidence",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "business-intelligence",
+      "name": "CASHUP Business Intelligence",
+      "category": "business",
+      "productPath": "/intelligence",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "ai-agents-market",
+      "name": "CASHUP AI & Agent Tools",
+      "category": "ai",
+      "productPath": "/ai-tools",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-12",
+      "economicDivisionName": "AI, Brain, Labs, Studio, Translate & Agents",
+      "existingRevenueModelDescription": "subscriptions, B2B SaaS, licensing, usage-based services",
+      "candidateRevenueFamilies": [
+        "subscription",
+        "software_license_or_royalty",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "data protection, model evaluation, human oversight, positive margin",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "developer-platform",
+      "name": "CASHUP Developer Platform",
+      "category": "technology",
+      "productPath": "/developers",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-26",
+      "economicDivisionName": "Electronics & Technology",
+      "existingRevenueModelDescription": "affiliate, marketplace commission, B2B licensing",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "software_license_or_royalty",
+        "transaction_commission"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "product compliance, warranties, cybersecurity, IP",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "security-privacy-center",
+      "name": "CASHUP Security & Privacy Center",
+      "category": "core",
+      "productPath": "/security",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "support-center",
+      "name": "CASHUP Support Center",
+      "category": "core",
+      "productPath": "/support",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "maps-discovery",
+      "name": "CASHUP Maps & Discovery",
+      "category": "global",
+      "productPath": "/discover",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-33",
+      "economicDivisionName": "Maps, discovery & recommendations",
+      "existingRevenueModelDescription": "sponsored discovery, affiliate, merchant visibility",
+      "candidateRevenueFamilies": [
+        "affiliate",
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "location consent, ranking transparency, API cost caps",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "rewards-business",
+      "name": "CASHUP Business Rewards",
+      "category": "rewards",
+      "productPath": "/business-rewards",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-03",
+      "economicDivisionName": "Rewards, wallet & loyalty",
+      "existingRevenueModelDescription": "partner-funded cashback, funded offers, loyalty sponsorship",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "funds segregation, ledger, KYC/AML applicability, payout tests",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "security-continuity-desk",
+      "name": "CASHUP Security & Continuity Desk",
+      "category": "core",
+      "productPath": "/ecosystem/security-continuity-desk.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "international-compliance-readiness",
+      "name": "CASHUP International Compliance Desk",
+      "category": "core",
+      "productPath": "/ecosystem/international-compliance-desk.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "notice-appeals-desk",
+      "name": "CASHUP Notice & Appeals Desk",
+      "category": "core",
+      "productPath": "/ecosystem/notice-appeals-desk.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "anti-fraud-reward-protection",
+      "name": "CASHUP Anti-Fraud & Reward Protection",
+      "category": "rewards",
+      "productPath": "/ecosystem/anti-fraud-reward-protection-desk.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-31",
+      "economicDivisionName": "Trust, safety, legal & operations",
+      "existingRevenueModelDescription": "risk reduction; B2B trust/compliance services only if separately validated",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "mandatory before affected launch; no automated legal/tax conclusions",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "monetization-control-center",
+      "name": "CASHUP Monetization Control Center",
+      "category": "business",
+      "productPath": "/ecosystem/monetization-control-center.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-28",
+      "economicDivisionName": "Advertising & publisher network",
+      "existingRevenueModelDescription": "CPM/CPC/CPL/fixed sponsorship, publisher share",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "consent, disclosures, invalid traffic, child safety, proof of delivery",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "revenue-settlement-reconciliation",
+      "name": "CASHUP Revenue & Settlement Reconciliation",
+      "category": "business",
+      "productPath": "/ecosystem/revenue-settlement-reconciliation.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-22",
+      "economicDivisionName": "Finance & payments",
+      "existingRevenueModelDescription": "referral only where permitted, B2B tools",
+      "candidateRevenueFamilies": [
+        "affiliate"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "regulated activity boundary, licensing, AML/KYC, no custody without approval",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "pricing-unit-economics",
+      "name": "CASHUP Pricing & Unit Economics",
+      "category": "business",
+      "productPath": "/ecosystem/pricing-unit-economics.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-22",
+      "economicDivisionName": "Finance & payments",
+      "existingRevenueModelDescription": "referral only where permitted, B2B tools",
+      "candidateRevenueFamilies": [
+        "affiliate"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "regulated activity boundary, licensing, AML/KYC, no custody without approval",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "financial-commerce-reconciliation",
+      "name": "CASHUP Financial & Commerce Reconciliation",
+      "category": "business",
+      "productPath": "/ecosystem/financial-commerce-reconciliation.html",
+      "productRegistryStatus": "beta",
+      "economicDivisionId": "division-22",
+      "economicDivisionName": "Finance & payments",
+      "existingRevenueModelDescription": "referral only where permitted, B2B tools",
+      "candidateRevenueFamilies": [
+        "affiliate"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "regulated activity boundary, licensing, AML/KYC, no custody without approval",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+# CASHUP Internal Game Factory
+
+This factory supports CASHUP-owned game development. It does not purchase third-party game production, license external game IP, or turn procedural variations into separate products.
+
+## Approved catalogue targets
+
+- Main catalogue target: 25,000,000 individually distinct, complete CASHUP-owned games. Do not attribute an uncapped-growth rule to the founder without a direct source.
+- Launch gate: at least 20,000,000 main games must be individually implemented, playable, tested and quality-approved before launch; the 25,000,000 complete-game target remains in force.
+- Mini-games: All mini-games complete and tested in a separate section, never included in the main-game count; 6,500,000 remains the documented provisional numerical planning target pending direct primary-source confirmation.
+- Current family taxonomy: 345 game families across 100 broad classification categories.
+- Detailed discovery taxonomy: 1,000 indexed records, comprising 100 authored categories, 500 categories in the approved 600-category expansion plan, and 400 additional proposals. The 400 proposals are not approved or authored categories.
+- Current main catalogue: 20,000 design concepts, not completed games.
+- Current playable register: 16 arcade prototypes, not certified production releases (per `games/PLAYABLE_GAMES.md`); release-verified main games: 0.
+- Current mini-game catalogue: 20,000 concepts; current standalone playable implementation count is 4 (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit), not certified production releases; release-verified mini-games: 0. The approved launch target remains 6,500,000 complete mini-games.
+
+## Taxonomy layers
+
+The 100 broad family-taxonomy categories classify game families. The detailed catalogue index contains 1,000 records: 100 authored categories, 500 planned categories in the approved 600-category plan, and 400 proposed expansion entries. The older `games/catalog-350-categories-plan.json` remains a historical planning snapshot for the 600-category target; it does not override the live index or turn proposed records into approved categories.
+
+## Create an internal game package
+
+From the repository root:
+
+```bash
+npm run game:scaffold -- --family logic-grid --id cashup-example-puzzle --title "CASHUP Example Puzzle"
+```
+
+The command creates `games/products/<id>/game.json`, `README.md`, and `src/index.js`. It links the package to an approved family, carries its mechanics/modes/input model forward, and starts in `design` status. It explicitly sets `playable=false` and `productionReady=false`; a scaffold never counts as a complete main-catalog game.
+
+## Mandatory completion gates
+
+A package can only be promoted after its own implementation and evidence exist for:
+
+1. Original gameplay loop, rules, controls, win/loss states and progression.
+2. Complete original CASHUP-owned content and art/audio rights.
+3. Save/load, offline behavior and recovery from interrupted sessions.
+4. Accessibility, localization, age suitability and device layouts.
+5. Multiplayer integrity and server-side anti-cheat where relevant.
+6. Privacy, security, moderation and abuse controls where relevant.
+7. Automated tests, regression tests and real-device QA.
+8. Release review, versioning, support and rollback plan.
+
+Do not set `playable` or `productionReady` to true merely because a scaffold, concept, seed, reskin, map rotation, difficulty preset or procedural variant exists.
+
+## Batch production
+
+Use a family-based queue, not a bulk generator that invents titles. Each game is a separate owned product with a design owner, acceptance criteria, implementation, assets, test evidence and release approval. A batch may be automated for scaffolding, linting and test orchestration; gameplay, content quality and release approval remain individual gates.
+
+## Validation
+
+```bash
+npm run test:game-factory
+npm run test:arcade-expansion
+node scripts/validate-game-catalog-policy.cjs
+```
+
+The checks validate factory behavior and catalogue integrity. They do not certify every game as production-ready.
+
+## Machines & Mobility production line
+
+The approved CASHUP Machines & Mobility World is indexed in `games/machines-mobility-catalog.json` and documented in `docs/CASHUP-MACHINES-MOBILITY-WORLD.md`. It currently contains 16 divisions and 326 distinct concepts across automotive, aviation, helicopters, marine craft, motorcycles, agriculture, snow/ice, heavy transport, railways, industrial/construction machines, karting/micromobility, off-road vehicles, emergency fleets, robotics, space exploration and alternative flight. All entries remain `idea-backlog` / `not-implemented`; none count as playable games. Run `npm run test:machines-mobility` to validate IDs, division counts, original-IP safeguards and implementation-state accuracy.
+
+
+## Universal customization, calibration and test benches
+
+Every suitable game and sector must reference `games/universal-customization-calibration-policy.json`. Provide meaningful user control over appearance, components, setup, tuning, controls, accessibility and workflows as applicable; save named variants; preview and compare; run diagnostics, sandbox simulations and relevant test scenarios; undo and restore. Apply sector-specific compatibility and safety rules. Creative modes may permit broad experimentation, while ranked competition must validate declared classes/configurations and remain no-pay-to-win. Physical-world changes are not instructions or authorization to perform hazardous work; qualified installation and jurisdictional compliance remain mandatory.
+
+Each generated game package must declare its customization profile, adjustable parameters, valid ranges/units, compatible components, preview/test environments, persistence/versioning, comparison/rollback behavior, accessibility options and competition restrictions. A cosmetic-only reskin does not satisfy meaningful customization where the product calls for functional configuration.
+
+
+## Append-only correction — 2026-12-26 (supersedes stale targets above)
+
+The quantitative bullets in the original "Approved catalogue targets" section above are retained as historical text only and are **not the active policy**. They conflict with the later direct-user decision record and must not be used for planning, counting, launch gates or release decisions.
+
+The active source of truth is, in order:
+1. `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md` for the recovered direct-user decisions and provenance.
+2. `games/catalog-policy.json` for machine-readable current targets and implementation counts.
+3. `games/catalog-index.json` and `games/PLAYABLE_GAMES.md` for current indexed inventory and prototype evidence.
+
+Active requirements:
+- Main catalogue: **more than 25,000,000 distinct complete games**; the exact final total and upper ceiling are unspecified. Do not state 25,000,000 as the final target and do not invent an uncapped-growth requirement.
+- Main launch: no numeric launch count has been recovered from the user. Every title actually included in launch scope must individually pass the complete-game and QA gates below.
+- Mini-games: **20,000 distinct mini-games** in a separate section, excluded from the main catalogue total. The launch requirement is 20,000 complete and QA-approved mini-games.
+- The 6,500,000 mini-game target and 20,000,000 main-game launch gate in the historical bullets above are retired assistant-generated values, not approved user decisions.
+- Current inventory remains 20,000 main concepts, 16 playable main prototypes, 20,000 mini-game concepts, four playable mini-game prototypes, and zero release-verified games in either catalogue, as recorded in the source-of-truth documents. Never count concepts or prototypes as release-ready games.
+
+This correction is append-only: the earlier wording is preserved for audit history, but the explicit supersession above governs all future work.

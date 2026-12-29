@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-no-contact-or-application",
+  "title": "CASHUP Banking, Payments, AI Cloud, EV Energy and Game Distribution Partner Expansion",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "PAY-NEW-001",
+      "name": "Wallester",
+      "sector": "Fintech, business cards and embedded finance",
+      "model": [
+        "Affiliate referral",
+        "White-label referral"
+      ],
+      "publicTerms": "Official programme advertises up to €200 per signed referred business, a €100 + €300 milestone model, 20–30% net-revenue share, or €100 plus 6% net-revenue share depending on selected plan. Actual plan, eligibility and calculation must be confirmed.",
+      "url": "https://wallester.com/affiliate-program",
+      "fit": "Potential CASHUP Finance/Business ecosystem offer for merchants and companies, not a consumer cash reward.",
+      "eligibility": "Qualified business referrals and approved promotion; do not assume ordinary app users qualify.",
+      "priority": "high-if-B2B-audience",
+      "guaranteedIncome": false,
+      "nextStep": "If later approved, request Italian publisher eligibility, eligible business profile, commission base, attribution, reversals, payout timing and compliant promotional wording."
+    },
+    {
+      "id": "PAY-NEW-002",
+      "name": "Payoneer Partner Program",
+      "sector": "Cross-border payments and business financial services",
+      "model": [
+        "Referral",
+        "Technology integration",
+        "Co-marketing",
+        "Custom revenue share"
+      ],
+      "publicTerms": "Official programme describes milestone bonuses and custom revenue share based on partner tier; specific rates and payout schedules are confirmed during onboarding.",
+      "url": "https://www.payoneer.com/become-a-partner/",
+      "fit": "Potential B2B seller, creator, marketplace and cross-border merchant integrations across CASHUP Market/Seller/Creator.",
+      "eligibility": "Programme accepts businesses, consultants, agencies, software platforms and ecommerce partners; tier and integration requirements apply.",
+      "priority": "high-strategic",
+      "guaranteedIncome": false,
+      "nextStep": "Seek a no-fee referral-only route first; obtain written rates, minimums, customer qualification and payout terms."
+    },
+    {
+      "id": "PAY-NEW-003",
+      "name": "Xe Business Partnerships",
+      "sector": "International payments and foreign exchange",
+      "model": [
+        "Affiliate",
+        "Referral",
+        "Revenue share",
+        "White-label"
+      ],
+      "publicTerms": "Official page lists affiliate conversion payouts, revenue-share/introducer arrangements and white-label partnerships; no public fixed commission rate.",
+      "url": "https://www.xe.com/en-us/business/partnerships/",
+      "fit": "Potential Travel, Market, Seller and international merchant use case.",
+      "eligibility": "Page identifies technology firms, app developers, associations, software vendors, media and content creators as possible partners; approval required.",
+      "priority": "medium-high",
+      "guaranteedIncome": false,
+      "nextStep": "Request Italy eligibility, referral economics, app attribution, compliance obligations and no-upfront-cost terms."
+    },
+    {
+      "id": "PAY-NEW-004",
+      "name": "UQPay",
+      "sector": "Licensed cross-border payment infrastructure",
+      "model": [
+        "Affiliate",
+        "Channel partnership",
+        "Platform integration"
+      ],
+      "publicTerms": "Official affiliate programme says free to join, pays for qualifying business accounts that pass verification and begin transacting, and allows custom terms for high-volume partners. Separate channel partnerships offer individually agreed ongoing revenue share.",
+      "url": "https://www.uqpay.com/en-US/partners/affiliate",
+      "fit": "Potential B2B seller and cross-border commerce referrals; not a promise of payment integration for CASHUP wallet.",
+      "eligibility": "Best fit appears to be business audiences, reviewers and communities; CASHUP eligibility must be assessed.",
+      "priority": "medium-high",
+      "guaranteedIncome": false,
+      "nextStep": "Verify legal entity and Italian publisher eligibility, exact cash reward, licensing scope by target country, data responsibilities and payout terms."
+    },
+    {
+      "id": "AI-NEW-001",
+      "name": "Nebius Partner Program",
+      "sector": "AI cloud, compute and managed inference",
+      "model": [
+        "Referral",
+        "Authorized reseller",
+        "Distribution",
+        "Co-sell"
+      ],
+      "publicTerms": "Official programme describes referral fees for eligible business under agreement and authorized/distribution models; no public commission schedule or minimum guarantee.",
+      "url": "https://nebius.com/nebius-partner-program",
+      "fit": "Potential CASHUP AI/Brain/Studio/Agents infrastructure and B2B referral channel, but do not incur compute commitments.",
+      "eligibility": "Commercial customer relationships and technical/service capability likely required for reseller models; referral is the lowest-commitment route.",
+      "priority": "strategic-high-barrier",
+      "guaranteedIncome": false,
+      "nextStep": "Ask for referral-only eligibility, no cloud spend commitment, attribution, fee schedule and whether any credits are conditional or non-cash."
+    },
+    {
+      "id": "EV-NEW-001",
+      "name": "ChargePoint Channel Partner Program",
+      "sector": "EV charging, fleet and mobility infrastructure",
+      "model": [
+        "Referral",
+        "Reseller",
+        "Distributor",
+        "Value-added services"
+      ],
+      "publicTerms": "October 2026 announcement describes tiered discounts, performance rebates, joint marketing funds for eligible tiers, software/services recurring opportunities and deal protection. The announced geography includes UK, France, DACH, Benelux and Nordic regions; Italy is not listed in that announcement.",
+      "url": "https://www.chargepoint.com/about/news/chargepoint-launches-new-channel-partner-program-help-resellers-grow-profitable-ev",
+      "fit": "Potential CASHUP Motor, Auto, Machines & Mobility and Energy business leads; geography and operational ability are major constraints.",
+      "eligibility": "Authorized resellers and established channel capabilities; not a passive guaranteed-income affiliate.",
+      "priority": "defer-geography-and-capability",
+      "guaranteedIncome": false,
+      "nextStep": "Do not apply until Italy eligibility is confirmed and CASHUP has qualified business customers; ask for referral-only route and written rebates."
+    },
+    {
+      "id": "EV-NEW-002",
+      "name": "ABB E-mobility Channel Partner",
+      "sector": "EV charging hardware, software and services",
+      "model": [
+        "VAR",
+        "Installer",
+        "System integrator",
+        "Wholesaler"
+      ],
+      "publicTerms": "Official recruitment page offers lead sharing, deal prioritization, co-marketing and sales incentives; it does not publish cash commission rates.",
+      "url": "https://e-mobility.abb.com/en/channel-partner-recruitment",
+      "fit": "Potential Machines & Mobility, Auto and Energy supplier ecosystem.",
+      "eligibility": "Published ideal profiles include charging solution providers, VARs, installers, system integrators and wholesalers; proven sales/technical support, financial stability and established customer base expected.",
+      "priority": "defer-high-barrier",
+      "guaranteedIncome": false,
+      "nextStep": "Only revisit with an established qualified installer/reseller partner or business customer base; no inventory or certification spend."
+    },
+    {
+      "id": "EV-NEW-003",
+      "name": "Unified Energy Group",
+      "sector": "Commercial solar and energy projects",
+      "model": [
+        "Commercial referral"
+      ],
+      "publicTerms": "Official UK programme advertises 5% commission on qualifying contract value excluding VAT, payable after project completion and full cleared customer payment; commission is subject to referral acceptance and terms.",
+      "url": "https://ueg.co.uk/partners",
+      "fit": "Potential CASHUP Home, Energy and B2B industrial lead generation, but UK-only scope and project qualification constrain relevance.",
+      "eligibility": "UK commercial organisations with suitable energy profile; referral attribution and customer consent required.",
+      "priority": "defer-UK-only",
+      "guaranteedIncome": false,
+      "nextStep": "No action unless UK commercial lead channel exists; confirm whether non-UK introducers can qualify and whether commission can be paid to an Italian entity."
+    },
+    {
+      "id": "GAME-NEW-001",
+      "name": "Epic Games Store Distribution",
+      "sector": "PC and mobile game distribution",
+      "model": [
+        "Developer distribution",
+        "Web shop",
+        "Creator affiliate"
+      ],
+      "publicTerms": "Official distribution page advertises 100%/0% revenue share on the first USD 1 million of net revenue per product per year, then 88%/12%; opt-in exclusivity may offer 100% for six months. These are platform revenue splits, not cash advances or guaranteed sales.",
+      "url": "https://store.epicgames.com/distribution",
+      "fit": "High strategic fit for original CASHUP-owned PC/mobile games and digital products; preserve CASHUP IP subject to platform terms.",
+      "eligibility": "Each game/product must meet store technical, content, tax, payment, rights and release requirements; no volume of sales is guaranteed.",
+      "priority": "high-strategic",
+      "guaranteedIncome": false,
+      "nextStep": "Prepare internal store-readiness and rights checklist; no exclusivity, porting cost or release commitment without founder approval."
+    },
+    {
+      "id": "GAME-NEW-002",
+      "name": "QooApp Developer Center",
+      "sector": "Android game distribution and Asian gamer audience",
+      "model": [
+        "Game distribution",
+        "SDK/payment integration"
+      ],
+      "publicTerms": "Official developer page claims over 6 million monthly active gamers and says developers receive 75% of total transaction payments for each game; exact deductions, tax, refund, settlement, country coverage and SDK terms require written confirmation.",
+      "url": "https://open.qooapp.io/intro/",
+      "fit": "Potential CASHUP Games entry point for East Asian mobile audiences and localization/distribution.",
+      "eligibility": "Game quality/editorial selection and technical SDK integration apply; do not assume every CASHUP title is accepted.",
+      "priority": "high-strategic-qualification",
+      "guaranteedIncome": false,
+      "nextStep": "Request full developer agreement, definition of gross/eligible transaction payment, deductions, payout currency/timing, supported territories, privacy and SDK obligations."
+    },
+    {
+      "id": "EV-NEW-004",
+      "name": "Plug Me In",
+      "sector": "Solar, battery and EV charging installations",
+      "model": [
+        "Project referral",
+        "Strategic collaboration"
+      ],
+      "publicTerms": "Official page says it pays commission for each introduced solar or EV charging project after delivery and customer payment; no public rate found. The service footprint described is nationwide UK.",
+      "url": "https://www.plugmein.com/solar-battery/partner-with-us",
+      "fit": "Potential Energy/Home/Mobility B2B lead route but UK geography only.",
+      "eligibility": "Referrers with complementary business, property or professional client relationships; customer consent and accepted referral required.",
+      "priority": "defer-UK-only",
+      "guaranteedIncome": false,
+      "nextStep": "Retain as geographic watchlist only; ask about Italy only if a real cross-border channel is offered."
+    }
+  ],
+  "hardStops": [
+    "No programme is treated as guaranteed CASHUP income unless a signed enforceable agreement contains a minimum amount, currency, term, deliverables, payment dates, conditions, cancellation and remedies.",
+    "Affiliate and referral commissions are variable and depend on qualified conversions, customer payment, attribution, cancellations and approval.",
+    "No application, contact, proposal, account creation, SDK integration, reseller purchase, cloud usage, certification, inventory, exclusivity or paid onboarding without explicit founder approval.",
+    "No consumer financial promotion, payment/wallet integration or regulated activity before Italian/EU legal and compliance review.",
+    "No transfer of CASHUP intellectual property, user database or unlimited exclusivity.",
+    "Do not confuse platform revenue share paid to a game developer with sponsor funding or guaranteed game sales.",
+    "No cashback or cash prizes unless partner funds are received, segregated and reconciled."
+  ],
+  "activity": {
+    "contacted": 0,
+    "applications": 0,
+    "proposals": 0,
+    "contracts": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

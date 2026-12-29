@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-no-contact-or-application",
+  "title": "CASHUP telecom and digital distribution partnership prospect",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "TELCO-NEW-001",
+      "name": "Telefónica Global Partnerships",
+      "sector": "Telecommunications, digital services, gaming, social, video, music and edutainment",
+      "type": "Strategic distribution / B2B partnership prospect",
+      "fit": "Potential channel for CASHUP Games, Social, Media, Creator, Music and Edutainment products in Telefónica markets; possible bundled distribution or commercial digital-service collaboration.",
+      "evidence": "Official partnership page describes global alliances and B2C digital services including gaming, personal cloud, video, social, music/podcast and edutainment; it invites interested parties to contact the global partnerships team.",
+      "url": "https://www.telefonica.com/en/about-us/partnerships/",
+      "status": "researched-not-contacted",
+      "eligibility": "Unconfirmed. Existing examples primarily show major established service providers and telecom operators. CASHUP must demonstrate a working product, legal entity, audience and commercial case.",
+      "terms": "No commission, fee, minimum guarantee, exclusivity or commercial rate published for CASHUP. No income forecast.",
+      "next": "Prepare evidence-based one-page partnership brief; verify correct intake route and whether a non-operator digital publisher/service provider is eligible before seeking founder approval to contact."
+    }
+  ],
+  "screenedOutOrDeferred": [
+    {
+      "name": "Orange Alliance Program",
+      "reason": "Published programme is designed for telecom companies outside Orange's footprint; CASHUP is not a telecom operator."
+    },
+    {
+      "name": "e& Partner Networks",
+      "reason": "Published programme invites independent telecom operating companies; CASHUP is not a telecom operator."
+    },
+    {
+      "name": "Vodafone Partners",
+      "reason": "Published partner model primarily supports telecom operators and network/IoT platform partners; eligibility for a consumer digital ecosystem is unconfirmed."
+    },
+    {
+      "name": "Microsoft Event Sponsorships",
+      "reason": "This is an opportunity for CASHUP to pay to sponsor Microsoft events, not a programme paying CASHUP. Excluded from revenue prospect pipeline."
+    },
+    {
+      "name": "AWS Global Sponsorship Program",
+      "reason": "This is an opportunity for CASHUP to pay to sponsor AWS events, not a programme paying CASHUP. Excluded from revenue prospect pipeline."
+    },
+    {
+      "name": "TM Forum sponsorship/exhibitor packages",
+      "reason": "These are paid visibility opportunities for CASHUP. No fee or membership purchase authorised; not treated as revenue prospect."
+    },
+    {
+      "name": "Aramco and SAP",
+      "reason": "Already present in prior CASHUP prospect records; not duplicated."
+    }
+  ],
+  "activity": {
+    "contacted": 0,
+    "applications": 0,
+    "proposals": 0,
+    "contracts": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

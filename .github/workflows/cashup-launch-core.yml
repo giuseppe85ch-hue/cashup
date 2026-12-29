@@ -1,0 +1,71 @@
+name: CASHUP launch-core readiness
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["integration/**"]
+    paths:
+      - "App.js"
+      - "app.json"
+      - "index.js"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "NATIVE_STEPS.md"
+      - "plugins/**"
+      - "supabase/functions/cashup-account-delete/**"
+      - "scripts/test-native-step-diagnostics.cjs"
+      - "scripts/test-account-deletion-function.cjs"
+      - "scripts/test-ui-brand-consistency.cjs"
+      - "scripts/test-native-bridge-origin.cjs"
+      - ".github/workflows/cashup-launch-core.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "App.js"
+      - "app.json"
+      - "index.js"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "NATIVE_STEPS.md"
+      - "plugins/**"
+      - "supabase/functions/cashup-account-delete/**"
+      - "scripts/test-native-step-diagnostics.cjs"
+      - "scripts/test-account-deletion-function.cjs"
+      - "scripts/test-ui-brand-consistency.cjs"
+      - "scripts/test-native-bridge-origin.cjs"
+      - ".github/workflows/cashup-launch-core.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cashup-launch-core-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  launch-core:
+    name: Account, Steps, Web/PWA and security contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check JavaScript entrypoint syntax
+        run: node --check index.js
+      - name: Validate CASHUP UI and brand consistency
+        run: npm run test:ui-brand-consistency
+      - name: Validate exact trusted origin for native bridge
+        run: npm run test:native-bridge-origin
+      - name: Validate native step counter diagnostics and anti-double-counting
+        run: npm run test:native-steps
+      - name: Validate account deletion security contract (static; live test remains a release gate)
+        run: npm run test:account-deletion
+      - name: Validate notification preference ownership and defaults
+        run: npm run test:notification-preferences

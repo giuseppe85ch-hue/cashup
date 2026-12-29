@@ -1,0 +1,321 @@
+{
+  "schema": "cashup-international-compliance-readiness",
+  "version": 1,
+  "updated": "2026-12-22",
+  "status": "planning-register-not-legal-opinion",
+  "disclaimer": "Applicability depends on CASHUP's exact legal role, size, features, users, target countries and operating entity. Professional legal/tax review required before launch.",
+  "gates": [
+    {
+      "id": "eu-gdpr",
+      "region": "EU/EEA",
+      "area": "Privacy and personal data",
+      "trigger": "CASHUP established in EU or offers services to / monitors people in EU",
+      "requirements": [
+        "Map controller, joint-controller and processor roles per activity",
+        "Create records of processing, purposes, legal bases, retention and recipients",
+        "Publish layered privacy notices and implement data-subject rights",
+        "Execute processor agreements and assess international transfers",
+        "Implement privacy by design/default, security and breach response",
+        "Screen processing for DPIA and DPO requirements"
+      ],
+      "evidence": [
+        "Data inventory",
+        "RoPA",
+        "Privacy notices",
+        "Processor agreements",
+        "Retention schedule",
+        "DPIA screening and, if required, DPIA"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679",
+        "https://www.edpb.europa.eu/sme/learn-the-basics/data-controller-or-data-processor_en"
+      ]
+    },
+    {
+      "id": "eu-dsa",
+      "region": "EU/EEA",
+      "area": "Digital Services Act / intermediary services",
+      "trigger": "Hosting, online platform, social content, marketplace or other intermediary functionality offered in EU",
+      "requirements": [
+        "Classify each service separately: mere conduit, caching, hosting, online platform, marketplace",
+        "Provide applicable points of contact and notice/action mechanisms",
+        "Document content moderation, reasons and user complaint handling as applicable",
+        "For marketplace functions, assess trader traceability, seller verification and product compliance workflows",
+        "Label ads and provide required advertiser / targeting transparency; avoid dark patterns",
+        "Assess proportional exemptions for micro/small enterprises and service-specific scope"
+      ],
+      "evidence": [
+        "Service-role assessment",
+        "Notice/action process",
+        "Moderation and appeals policy",
+        "Trader onboarding controls if marketplace",
+        "Ad transparency specification"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://digital-strategy.ec.europa.eu/it/policies/digital-services-act",
+        "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+      ]
+    },
+    {
+      "id": "eu-consumer",
+      "region": "EU/EEA",
+      "area": "Consumer and e-commerce rules",
+      "trigger": "Selling goods, digital content or services to consumers in EU; marketplace facilitating trader sales",
+      "requirements": [
+        "Show trader identity and contact information, total price, taxes, delivery and contract terms",
+        "Distinguish professional traders from private sellers where applicable",
+        "Implement pre-contract information, order confirmation and complaint handling",
+        "Assess withdrawal rights, exceptions, conformity guarantees and digital-content rules",
+        "Design cancellation/refund/return flows and marketplace allocation of responsibilities"
+      ],
+      "evidence": [
+        "Terms of sale",
+        "Checkout disclosure review",
+        "Withdrawal and returns policy",
+        "Complaint workflow",
+        "Trader/private seller classification"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://digital-strategy.ec.europa.eu/en/policies/e-commerce-rules-eu",
+        "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/consumer-contracts-guarantees/index_en.htm"
+      ]
+    },
+    {
+      "id": "eu-accessibility",
+      "region": "EU/EEA",
+      "area": "European Accessibility Act",
+      "trigger": "Covered products/services, including e-commerce services, placed on EU market; assess entity/service exemptions",
+      "requirements": [
+        "Determine whether each CASHUP service is in scope and whether a microenterprise service-provider exemption applies",
+        "Test web and mobile journeys for keyboard, screen reader, contrast, text scaling and accessible authentication",
+        "Publish accessibility information and maintain feedback/remediation process",
+        "Retain assessment evidence and technical documentation where applicable"
+      ],
+      "evidence": [
+        "Scope and exemption memo",
+        "Accessibility audit",
+        "Remediation backlog",
+        "Accessibility statement / required information"
+      ],
+      "priority": "high",
+      "status": "not-assessed",
+      "sources": [
+        "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en",
+        "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm"
+      ]
+    },
+    {
+      "id": "eu-ai-act",
+      "region": "EU/EEA",
+      "area": "AI Act",
+      "trigger": "CASHUP develops, places on market or uses AI systems in EU; role provider/deployer/importer/distributor matters",
+      "requirements": [
+        "Inventory each AI feature and determine provider/deployer role and risk category",
+        "Ensure AI literacy and prohibited-practice screening",
+        "Provide required user disclosure for AI interaction and machine-generated/manipulated content",
+        "Document human oversight, logging, accuracy, cybersecurity and instructions where applicable",
+        "Assess GPAI obligations if CASHUP provides a general-purpose AI model; using a third-party model alone does not automatically make CASHUP its provider",
+        "Reassess high-risk classifications and applicable transition dates"
+      ],
+      "evidence": [
+        "AI system inventory",
+        "Role and risk classification",
+        "AI literacy record",
+        "Transparency UX",
+        "Human oversight and incident procedure"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      ]
+    },
+    {
+      "id": "eu-advertising",
+      "region": "EU/EEA",
+      "area": "Advertising, cookies and profiling",
+      "trigger": "Ad delivery, affiliate tracking, cookies/SDKs, behavioural targeting or sponsored rankings",
+      "requirements": [
+        "Separate necessary storage from non-essential tracking and implement valid consent where required",
+        "Label sponsored placements and affiliate links clearly",
+        "Document advertiser, targeting criteria and campaign evidence",
+        "Do not target ads using prohibited sensitive categories or minors' data under applicable DSA rules",
+        "Provide preference controls and withdrawal mechanisms"
+      ],
+      "evidence": [
+        "Consent inventory",
+        "Cookie/SDK audit",
+        "Ad labelling policy",
+        "Campaign disclosure templates",
+        "Vendor contracts"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://digital-strategy.ec.europa.eu/en/faqs/digital-services-act-questions-and-answers",
+        "https://eur-lex.europa.eu/eli/reg/2002/58/oj"
+      ]
+    },
+    {
+      "id": "eu-payments",
+      "region": "EU/EEA",
+      "area": "Payments, wallet and stored value",
+      "trigger": "CASHUP receives, holds, transfers, safeguards or initiates payment funds, issues e-money or provides regulated payment services",
+      "requirements": [
+        "Map actual funds flow and legal roles before implementation",
+        "Keep licensed PSP responsible for regulated payment execution where required",
+        "Do not treat an internal points ledger as money or a payment account without legal analysis",
+        "Assess PSD2, e-money, safeguarding, AML/KYC, sanctions, refunds and chargebacks with specialist counsel",
+        "Keep partner-funded rewards segregated from company revenue and user funds"
+      ],
+      "evidence": [
+        "Funds-flow diagram",
+        "PSP agreement and licensing review",
+        "Wallet legal classification",
+        "KYC/AML allocation",
+        "Reconciliation and safeguarding design"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://eur-lex.europa.eu/eli/dir/2015/2366/oj",
+        "https://www.eba.europa.eu/regulation-and-policy/payment-services-and-electronic-money"
+      ]
+    },
+    {
+      "id": "eu-children",
+      "region": "EU/EEA",
+      "area": "Children and minors",
+      "trigger": "Kids section, child-directed games, accounts, social features, location, profiling or ads to minors",
+      "requirements": [
+        "Define age groups and age-assurance approach proportionate to risk",
+        "Assess parental consent and national age thresholds where relevant",
+        "Default minors to private, safe settings; restrict location exposure and profiling",
+        "Set moderation, reporting, contact restrictions and child-safety escalation",
+        "Review advertising, purchases, loot boxes and reward mechanics for minors"
+      ],
+      "evidence": [
+        "Age-risk assessment",
+        "Child privacy notice",
+        "Parental flows if required",
+        "Safety and moderation rules",
+        "Ads/purchase restrictions"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://eur-lex.europa.eu/eli/reg/2016/679",
+        "https://digital-strategy.ec.europa.eu/en/policies/digital-services-act"
+      ]
+    },
+    {
+      "id": "eu-gaming-prizes",
+      "region": "EU/EEA",
+      "area": "Games, contests and prizes",
+      "trigger": "Cash prizes, chance-based mechanics, paid entry, wagering, redeemable value or competitions",
+      "requirements": [
+        "Classify every mechanic by skill/chance, consideration, prize and redeemability",
+        "Review gambling/lottery and promotional contest laws country by country",
+        "Publish eligibility, rules, winner selection, tax and dispute terms",
+        "Apply age, fraud, anti-cheat and geolocation controls where lawful",
+        "Do not launch cash rewards until legal classification, funding and antifraud are approved"
+      ],
+      "evidence": [
+        "Mechanic-by-mechanic legal matrix",
+        "Official rules",
+        "Prize funding proof",
+        "Fraud controls",
+        "Age and territory rules"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://www.adm.gov.it/portale/monopoli/giochi"
+      ]
+    },
+    {
+      "id": "eu-ip-content",
+      "region": "EU/EEA",
+      "area": "IP, music, images and user content",
+      "trigger": "User uploads, creator marketplace, AI generation, music finder, streaming, video or licensing",
+      "requirements": [
+        "Define licences and ownership for code, games, music, images, fonts and datasets",
+        "Obtain rights for user content and define takedown/counter-notice process",
+        "Avoid implying a music-identification feature has playback or distribution rights",
+        "Document AI input/output terms, training restrictions and commercial-use rights",
+        "Assess copyright, trademark, database and personality rights"
+      ],
+      "evidence": [
+        "IP register",
+        "Contributor assignments/licences",
+        "UGC terms",
+        "Takedown workflow",
+        "Third-party asset register"
+      ],
+      "priority": "high",
+      "status": "not-assessed",
+      "sources": [
+        "https://eur-lex.europa.eu/eli/dir/2019/790/oj",
+        "https://euipo.europa.eu/"
+      ]
+    },
+    {
+      "id": "global-market-entry",
+      "region": "Each target country",
+      "area": "Local market-entry and tax",
+      "trigger": "Marketing, user accounts, seller transactions or revenue in a new jurisdiction",
+      "requirements": [
+        "Check entity registration, local tax/VAT/GST, permanent establishment and invoicing",
+        "Check consumer, advertising, privacy, localization and language requirements",
+        "Check sanctions, export controls and restricted product/service categories",
+        "Check payment availability, currency, chargeback and local payout rules",
+        "Check local rules for contests, gambling, minors, health claims and regulated verticals"
+      ],
+      "evidence": [
+        "Country launch memo",
+        "Tax and entity review",
+        "Payment availability confirmation",
+        "Restricted categories list",
+        "Local terms and notices"
+      ],
+      "priority": "critical",
+      "status": "not-assessed",
+      "sources": [
+        "https://europa.eu/youreurope/business/"
+      ]
+    },
+    {
+      "id": "app-stores",
+      "region": "Global / platform-specific",
+      "area": "App store and mobile distribution",
+      "trigger": "Publishing native apps or using store billing, ads, tracking or child-directed categories",
+      "requirements": [
+        "Review current Apple, Google Play and Huawei policies per feature and country",
+        "Map in-app digital goods versus physical goods/services payment rules",
+        "Complete privacy labels, data safety declarations, age ratings and SDK disclosures",
+        "Check subscriptions, refunds, account deletion and user-generated content policies",
+        "Keep store-specific release evidence and policy change monitoring"
+      ],
+      "evidence": [
+        "Store policy checklist",
+        "SDK/data disclosure inventory",
+        "Age rating evidence",
+        "Billing architecture review",
+        "Release approval record"
+      ],
+      "priority": "high",
+      "status": "not-assessed",
+      "sources": [
+        "https://developer.apple.com/app-store/review/guidelines/",
+        "https://support.google.com/googleplay/android-developer/answer/9858738"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "researched-not-contacted",
+  "title": "CASHUP Enterprise Recurring Revenue and Affiliate Partner Pipeline Expansion",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "ENT-001",
+      "name": "Fortra",
+      "sector": "Cybersecurity B2B",
+      "model": [
+        "VAR",
+        "Distributor",
+        "Strategic Alliance"
+      ],
+      "publicTerms": "Official channel page describes recurring revenue from services and renewals; VAR tiers depend on annual revenue commitments and certifications.",
+      "url": "https://www.fortra.com/about/channel-program",
+      "priority": "high-potential-high-barrier",
+      "eligibility": "Requires channel fit; reseller/support and annual commitments/certifications may apply.",
+      "guaranteedIncome": false,
+      "nextStep": "Seek written channel pack with margins, renewals, sales thresholds, support obligations, territory and payment schedule."
+    },
+    {
+      "id": "ENT-002",
+      "name": "PanTerra Networks",
+      "sector": "Cloud communications and managed IT",
+      "model": [
+        "Master Agent/MSP",
+        "Agent",
+        "VAR",
+        "Wholesaler",
+        "Referral"
+      ],
+      "publicTerms": "Official page advertises recurring residual revenue for qualifying Master Agent/MSP partners and $500 per qualified partner referral; established customer base and sales capability are expected for master agents.",
+      "url": "https://www.panterranetworks.com/partners",
+      "priority": "high-potential-high-barrier",
+      "eligibility": "Master Agent/MSP candidate should already have business customers and sub-agent network; referral qualification rules apply.",
+      "guaranteedIncome": false,
+      "nextStep": "Ask if a low-commitment referral route exists for CASHUP and obtain written definition of qualified referral and payment trigger."
+    },
+    {
+      "id": "ENT-003",
+      "name": "Rackspace Technology",
+      "sector": "AI, hybrid cloud, data and managed services",
+      "model": [
+        "Global Partner",
+        "Cloud alliance",
+        "Referral"
+      ],
+      "publicTerms": "Official global program offers commissions on eligible approved opportunities; states no minimum or maximum payout terms for qualified opportunities.",
+      "url": "https://www.rackspace.com/en-gb/about/channel-partners",
+      "priority": "high-potential",
+      "eligibility": "Lead registration and approval rules apply; likely B2B enterprise customer access required.",
+      "guaranteedIncome": false,
+      "nextStep": "Request Italy/EMEA partner eligibility, commission schedule, opportunity qualification, attribution duration and payment timing."
+    },
+    {
+      "id": "ENT-004",
+      "name": "Cyble",
+      "sector": "Cybersecurity and threat intelligence",
+      "model": [
+        "Referral",
+        "Reseller",
+        "MSSP",
+        "Technology Alliance"
+      ],
+      "publicTerms": "Official network describes referral commissions, reseller enablement, MSSP and API alliance; commission rates not publicly stated.",
+      "url": "https://partnernetwork.cyble.com/",
+      "priority": "high-potential",
+      "eligibility": "Referral may be lighter than MSSP/reseller; technical/service delivery models require capabilities.",
+      "guaranteedIncome": false,
+      "nextStep": "Ask for referral-only tier with no certification or minimum purchase, exact commission and renewal share."
+    },
+    {
+      "id": "AFF-015",
+      "name": "Airwallex",
+      "sector": "Global business payments and financial operations",
+      "model": [
+        "Affiliate",
+        "Business community"
+      ],
+      "publicTerms": "Official programme is free to join, commission per qualified new customer, uncapped earning potential advertised; payout rate is tailored after application and approval.",
+      "url": "https://www.airwallex.com/global/partners/affiliate-programme",
+      "priority": "high",
+      "eligibility": "Businesses, publishers and communities aligned with its SME/e-commerce/global business audience; financial promotion rules apply.",
+      "guaranteedIncome": false,
+      "nextStep": "Confirm Italian eligibility, regulated promotion restrictions, qualifying customer definition, commission, payout and clawbacks."
+    },
+    {
+      "id": "AFF-016",
+      "name": "Trip.com",
+      "sector": "Travel bookings",
+      "model": [
+        "Affiliate"
+      ],
+      "publicTerms": "Official page advertises up to 7% basic commission, 30-day web cookie and free registration; payout threshold $200/HKD 1,500 and bank transfer settlement; app cookie 7 days.",
+      "url": "https://www.trip.com/partners/index?locale=en_xx",
+      "priority": "high",
+      "eligibility": "Page says applicants worldwide can apply, including individuals and companies; approval/terms still apply.",
+      "guaranteedIncome": false,
+      "nextStep": "Check CASHUP travel property fit, app deep-link attribution, eligible booking categories, cancellations and payout details."
+    },
+    {
+      "id": "AFF-017",
+      "name": "SanDisk",
+      "sector": "Storage and consumer electronics",
+      "model": [
+        "Affiliate via CJ",
+        "Creator"
+      ],
+      "publicTerms": "Official programme is free to apply, no minimum sales requirement, 90-day referral window and commission up to 10%; Europe programme includes Italy.",
+      "url": "https://www.sandisk.com/company/programs/affiliate-program",
+      "priority": "medium-high",
+      "eligibility": "Applicants subject to quality/content approval; separate publisher and creator tracks.",
+      "guaranteedIncome": false,
+      "nextStep": "Confirm Italian/EU programme commission by category, cookie attribution and product exclusions."
+    },
+    {
+      "id": "AFF-018",
+      "name": "Anker",
+      "sector": "Consumer electronics, charging and power",
+      "model": [
+        "Affiliate"
+      ],
+      "publicTerms": "Official EU page states 8% commission, 30-day cookie and affiliate tools; approval and eligible product terms apply.",
+      "url": "https://www.anker.com/eu-en/become-an-affiliate",
+      "priority": "medium-high",
+      "eligibility": "Blogs, forums, review sites, social and publishers; content relevance and approval required.",
+      "guaranteedIncome": false,
+      "nextStep": "Confirm Italy tracking store, commission base, return reversals, payout timing and app placements."
+    }
+  ],
+  "commercialGuaranteeRules": [
+    "No partner is represented as guaranteeing CASHUP income until a signed enforceable contract defines minimum amount, currency, term, payment dates, deliverables, conditions, cancellation, remedies and counterparty authority.",
+    "Affiliate commissions and residual revenue are variable; no guaranteed minimum unless separately contracted.",
+    "Prioritize prepaid fixed fees, minimum annual guarantees, quarterly advances, fixed-plus-performance, and recurring revenue share with auditable attribution.",
+    "Never pay onboarding, certification, integration, minimum purchase, wallet funding, marketing or exclusivity fees without separate explicit approval.",
+    "Do not promise leads, enterprise customers, audience, conversion or inventory that CASHUP cannot evidence.",
+    "No debt, personal guarantees, IP transfer, unlimited exclusivity or unfunded rewards."
+  ],
+  "activity": {
+    "contacted": 0,
+    "applications": 0,
+    "proposals": 0,
+    "contracts": 0,
+    "receivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

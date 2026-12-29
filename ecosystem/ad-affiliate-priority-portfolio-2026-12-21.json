@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-21",
+  "title": "CASHUP advertising and affiliate prioritized commercial portfolio",
+  "status": "prioritization-hypothesis-not-validated",
+  "count": 30,
+  "selectionMethod": "qualitative preliminary scoring; not market validation or revenue forecast",
+  "scoringDimensions": [
+    "buyer clarity",
+    "recurring revenue potential",
+    "internal build fit",
+    "regulatory simplicity"
+  ],
+  "products": [
+    {
+      "rank": 1,
+      "id": "portfolio-01",
+      "product": "campaign-measurement-studio",
+      "name": "CASHUP Campaign Measurement Studio",
+      "buyer": "SME, ecommerce and agencies",
+      "revenueModel": "B2B SaaS subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Low-Medium",
+      "noSpendValidation": "Build a reporting prototype with manual CSV import; no ad-network connection",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 5,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 2,
+      "id": "portfolio-02",
+      "product": "affiliate-operations-hub",
+      "name": "CASHUP Affiliate Operations Hub",
+      "buyer": "Merchants and affiliate publishers",
+      "revenueModel": "SaaS subscription and managed service",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Track partner terms, approved events, reversals and payout statements offline",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 3,
+      "id": "portfolio-03",
+      "product": "partner-directory-leads",
+      "name": "CASHUP Partner Directory & Leads",
+      "buyer": "Local service providers and SMEs",
+      "revenueModel": "Qualified lead fee and supplier subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Validate 3 buyer categories with manually qualified leads",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 4,
+      "id": "portfolio-04",
+      "product": "creator-commerce-kit",
+      "name": "CASHUP Creator Commerce Kit",
+      "buyer": "Creators and merchants",
+      "revenueModel": "Creator subscription and verified-sale commission",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Prototype storefront and track referral codes without payment processing",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 5,
+      "id": "portfolio-05",
+      "product": "sponsored-placement-manager",
+      "name": "CASHUP Sponsored Placement Manager",
+      "buyer": "Advertisers and module owners",
+      "revenueModel": "Campaign setup and placement fee",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Low-Medium",
+      "noSpendValidation": "Local campaign drafts, disclosure and placement approval workflow",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 5,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 6,
+      "id": "portfolio-06",
+      "product": "merchant-feed-optimizer",
+      "name": "CASHUP Merchant Feed Optimizer",
+      "buyer": "Retailers and marketplaces",
+      "revenueModel": "Monthly SaaS subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Upload sample product feed and generate quality diagnostics",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 7,
+      "id": "portfolio-07",
+      "product": "incrementality-test-planner",
+      "name": "CASHUP Incrementality Test Planner",
+      "buyer": "Agencies and advertisers",
+      "revenueModel": "Project fee and analytics subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Design controlled test plans and manual result reports",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 8,
+      "id": "portfolio-08",
+      "product": "local-business-growth",
+      "name": "CASHUP Local Business Growth",
+      "buyer": "Local merchants and venues",
+      "revenueModel": "Monthly visibility subscription and qualified lead fee",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "One-city directory prototype with verified merchant consent",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 9,
+      "id": "portfolio-09",
+      "product": "coupon-deal-attribution",
+      "name": "CASHUP Deal & Coupon Attribution",
+      "buyer": "Retailers and coupon publishers",
+      "revenueModel": "SaaS plus completed-sale commission",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Coupon registry, attribution rules and reversal simulation",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 10,
+      "id": "portfolio-10",
+      "product": "newsletter-affiliate-desk",
+      "name": "CASHUP Newsletter Affiliate Desk",
+      "buyer": "Newsletter publishers",
+      "revenueModel": "Publisher subscription and affiliate commission",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Low-Medium",
+      "noSpendValidation": "Publisher campaign workspace and link disclosure checks",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 5,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 11,
+      "id": "portfolio-11",
+      "product": "b2b-rfq-exchange",
+      "name": "CASHUP B2B RFQ Exchange",
+      "buyer": "SMEs and suppliers",
+      "revenueModel": "Supplier subscription and accepted RFQ fee",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium-High",
+      "noSpendValidation": "Manual quote request intake and supplier qualification",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 12,
+      "id": "portfolio-12",
+      "product": "subscription-referral-manager",
+      "name": "CASHUP Subscription Referral Manager",
+      "buyer": "SaaS and membership businesses",
+      "revenueModel": "Recurring commission and SaaS fee",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Model recurring commission, churn and clawback rules",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 13,
+      "id": "portfolio-13",
+      "product": "post-purchase-discovery",
+      "name": "CASHUP Post-Purchase Discovery",
+      "buyer": "Retailers and complementary brands",
+      "revenueModel": "Sponsored placement and referral commission",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Clickable prototype with non-transactional mock placements",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 14,
+      "id": "portfolio-14",
+      "product": "publisher-revenue-dashboard",
+      "name": "CASHUP Publisher Revenue Dashboard",
+      "buyer": "Independent publishers",
+      "revenueModel": "Monthly subscription",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Revenue source aggregation from CSV exports",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 15,
+      "id": "portfolio-15",
+      "product": "creator-rights-licensing",
+      "name": "CASHUP Creator Rights Licensing",
+      "buyer": "Creators, agencies and brands",
+      "revenueModel": "Licence fee and usage royalty",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Rights register, permitted use, expiry and licence draft workflow",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 16,
+      "id": "portfolio-16",
+      "product": "retail-media-campaign-desk",
+      "name": "CASHUP Retail Media Campaign Desk",
+      "buyer": "Retailers and suppliers",
+      "revenueModel": "Campaign management subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "High",
+      "noSpendValidation": "Manual campaign planning and reporting; no inventory connection",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 2
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 17,
+      "id": "portfolio-17",
+      "product": "affiliate-quality-monitor",
+      "name": "CASHUP Affiliate Quality Monitor",
+      "buyer": "Advertisers and networks",
+      "revenueModel": "SaaS subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium-High",
+      "noSpendValidation": "Rules-based duplicate, reversal and anomaly review on sample data",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 18,
+      "id": "portfolio-18",
+      "product": "cross-border-localization",
+      "name": "CASHUP Global Campaign Localizer",
+      "buyer": "International merchants",
+      "revenueModel": "Subscription and localization service fee",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Country checklist, currency and disclosure templates",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 19,
+      "id": "portfolio-19",
+      "product": "event-sponsor-exchange",
+      "name": "CASHUP Event Sponsor Exchange",
+      "buyer": "Event organizers and local brands",
+      "revenueModel": "Sponsor package commission and organizer SaaS",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Manual sponsor inventory and lead qualification",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 20,
+      "id": "portfolio-20",
+      "product": "energy-installation-leads",
+      "name": "CASHUP Energy Upgrade Leads",
+      "buyer": "Installers and energy firms",
+      "revenueModel": "Qualified appointment fee",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "High",
+      "noSpendValidation": "One-region installer discovery; compliance check before lead routing",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 2
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 21,
+      "id": "portfolio-21",
+      "product": "home-services-marketplace",
+      "name": "CASHUP Home Services Marketplace",
+      "buyer": "Households and service firms",
+      "revenueModel": "Qualified lead and supplier subscription",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium-High",
+      "noSpendValidation": "Start with non-regulated service category and manual vetting",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 22,
+      "id": "portfolio-22",
+      "product": "travel-experience-affiliates",
+      "name": "CASHUP Travel Experience Affiliates",
+      "buyer": "Tour operators and local experiences",
+      "revenueModel": "Completed booking commission",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Partner catalogue and referral tracking mock; no booking API",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 23,
+      "id": "portfolio-23",
+      "product": "food-hospitality-media",
+      "name": "CASHUP Food & Hospitality Media",
+      "buyer": "Restaurants and food brands",
+      "revenueModel": "Sponsored placement and qualified order referral",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Local restaurant campaign planner and disclosure labels",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 24,
+      "id": "portfolio-24",
+      "product": "sports-club-sponsor-manager",
+      "name": "CASHUP Sports Club Sponsor Manager",
+      "buyer": "Amateur clubs and local sponsors",
+      "revenueModel": "Club SaaS and sponsor fee",
+      "commercialPriority": "Medium",
+      "deliveryComplexity": "Low-Medium",
+      "noSpendValidation": "Sponsor inventory and campaign reporting for one club",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 3,
+        "internalBuildFit": 5,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 25,
+      "id": "portfolio-25",
+      "product": "repair-reuse-referrals",
+      "name": "CASHUP Repair & Reuse Referrals",
+      "buyer": "Repair shops and recommerce firms",
+      "revenueModel": "Completed service/refurbishment commission",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Manual referral workflow and service confirmation",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 26,
+      "id": "portfolio-26",
+      "product": "saas-affiliate-marketplace",
+      "name": "CASHUP SaaS Affiliate Marketplace",
+      "buyer": "Software vendors and reviewers",
+      "revenueModel": "Recurring commission and vendor subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Curated vendor cards and explicit affiliate terms",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 27,
+      "id": "portfolio-27",
+      "product": "api-partner-exchange",
+      "name": "CASHUP API Partner Exchange",
+      "buyer": "API and software providers",
+      "revenueModel": "API subscription and referral commission",
+      "commercialPriority": "Medium",
+      "deliveryComplexity": "High",
+      "noSpendValidation": "Documentation directory and partner lead forms",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 3,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 2
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 28,
+      "id": "portfolio-28",
+      "product": "campaign-creative-testing",
+      "name": "CASHUP Creative Testing Desk",
+      "buyer": "SME marketers and agencies",
+      "revenueModel": "SaaS subscription and managed test fee",
+      "commercialPriority": "Medium-High",
+      "deliveryComplexity": "Medium",
+      "noSpendValidation": "Creative asset registry and manual A/B result import",
+      "scoring": {
+        "buyerClarity": 5,
+        "recurringRevenue": 4,
+        "internalBuildFit": 4,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 29,
+      "id": "portfolio-29",
+      "product": "consent-preference-manager",
+      "name": "CASHUP Consent Preference Manager",
+      "buyer": "Merchants and publishers",
+      "revenueModel": "SaaS subscription",
+      "commercialPriority": "High",
+      "deliveryComplexity": "High",
+      "noSpendValidation": "Requirements mapping and consent audit checklist; not a legal compliance guarantee",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 2
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    },
+    {
+      "rank": 30,
+      "id": "portfolio-30",
+      "product": "affiliate-settlement-reconciliation",
+      "name": "CASHUP Affiliate Settlement Reconciliation",
+      "buyer": "Merchants and publishers",
+      "revenueModel": "SaaS subscription and enterprise licence",
+      "commercialPriority": "High",
+      "deliveryComplexity": "Medium-High",
+      "noSpendValidation": "Import CSV statements and reconcile commissions, returns and disputes",
+      "scoring": {
+        "buyerClarity": 4,
+        "recurringRevenue": 4,
+        "internalBuildFit": 3,
+        "regulatorySimplicity": 4
+      },
+      "gates": [
+        "10 buyer interviews",
+        "3 non-binding expressions of interest",
+        "unit economics and gross margin model",
+        "privacy/security and country legal review",
+        "founder approval before paid pilot or production activation"
+      ],
+      "status": "proposed-priority-not-validated",
+      "implementation": "not-implemented",
+      "noRevenueGuarantee": true
+    }
+  ],
+  "mandatoryGates": [
+    "10 buyer interviews",
+    "3 non-binding expressions of interest",
+    "unit economics model",
+    "privacy and legal review",
+    "explicit founder approval before paid pilot or activation"
+  ],
+  "guardrails": [
+    "no sale of personal data",
+    "clear sponsored and affiliate disclosures",
+    "partner-funded rewards only",
+    "no paid provider without approval",
+    "CASHUP retains IP and control",
+    "no guaranteed revenue"
+  ]
+}

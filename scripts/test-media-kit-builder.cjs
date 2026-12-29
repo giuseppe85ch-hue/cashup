@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs');const path=require('path');const assert=require('assert');
+const root=path.join(__dirname,'..');const kit=JSON.parse(fs.readFileSync(path.join(root,'ecosystem','media-kit-evidence-template-2026-12-21.json'),'utf8'));
+const html=fs.readFileSync(path.join(root,'ecosystem','media-kit-builder.html'),'utf8');const md=fs.readFileSync(path.join(root,'docs','CASHUP-MEDIA-KIT-AND-SPONSOR-PROPOSAL-2026-12-21.md'),'utf8');
+assert.strictEqual(kit.status,'commercial-media-kit-template-not-publishable-until-evidence-complete');
+assert.ok(kit.audience.monthlyActiveUsers===null&&kit.audience.monthlyImpressions===null);
+assert.ok(kit.evidenceRequired.length>=7&&kit.notices.length>=3);
+assert.ok(html.includes('Stampa / salva PDF')&&html.includes('Esporta bozza JSON')&&html.includes('Non disponibile / non verificato'));
+assert.ok(html.includes('BOZZA NON VINCOLANTE')&&html.includes('Blob('));
+assert.ok(md.includes('NON DISPONIBILE')&&md.includes('Non presentare numeri stimati'));
+console.log('PASS: media kit evidence gates, blank audience metrics, proposal builder and non-binding disclosures');

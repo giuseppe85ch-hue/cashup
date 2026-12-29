@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-22",
+  "status": "research-only-not-contacted",
+  "spend_authorized_eur": 0,
+  "contacts": 0,
+  "applications": 0,
+  "proposals": 0,
+  "contracts": 0,
+  "cash_received_eur": 0,
+  "exclusions": [
+    "Nebius, Fortra and UpCloud already exist in previous CASHUP registers",
+    "Epic Games Store already exists in previous CASHUP register"
+  ],
+  "prospects": [
+    {
+      "name": "Tencent WeGame",
+      "sector": "PC game distribution",
+      "model": "Developer share 80% of Gross Revenue under published distribution agreement",
+      "requirements": "Developer account, game acceptance, distribution agreement and regional/technical readiness",
+      "risk": "Gross Revenue definition, territory, tax, localization, IP and platform requirements need contract review",
+      "priority": "high-after-game-readiness",
+      "source": "https://developer.wegame.com/agreements/wegame_distribution_agreement_en.html"
+    },
+    {
+      "name": "Entity Games",
+      "sector": "Web game distribution",
+      "model": "Browser distribution and creator-powered discovery; commercial revenue share described as industry-leading but exact rate not public",
+      "requirements": "Submit original game, review, agree terms; platform handles browser porting in its described model",
+      "risk": "Confirm exact revenue share, porting ownership, IP, exclusivity, data, territories and exit rights",
+      "priority": "high-for-web-games",
+      "source": "https://entitygames.com/game-developers/"
+    },
+    {
+      "name": "CyberHoot",
+      "sector": "Cybersecurity referral",
+      "model": "20% commission on year-one revenue; enterprise bespoke structure",
+      "requirements": "Approved referral partner and qualified security prospects",
+      "risk": "Year-one only public rate; verify attribution, payment trigger, reversals and geography",
+      "priority": "medium-if-qualified-b2b-network",
+      "source": "https://cyberhoot.com/solutions/for-partners/"
+    },
+    {
+      "name": "Serviceform",
+      "sector": "AI SaaS referral",
+      "model": "30% recurring of referred customer payments while customer remains",
+      "requirements": "Join partner program; relevant business customer referrals",
+      "risk": "Check payout threshold, duration, eligible plans, refunds and Italy eligibility",
+      "priority": "high-if-b2b-leads",
+      "source": "https://2026.serviceform.com/become-a-partner/"
+    },
+    {
+      "name": "Check Point",
+      "sector": "Cybersecurity referral",
+      "model": "Referral fees up to 8%, dependent on qualified opportunity and partner involvement",
+      "requirements": "BANT-qualified opportunity, co-sell and demo engagement through approved partner",
+      "risk": "Not passive affiliate; payment depends on contribution and deal terms",
+      "priority": "medium-low",
+      "source": "https://www.checkpoint.com/resources/items/guide--check-point-referral-partner-program-guide"
+    },
+    {
+      "name": "Pro CISO",
+      "sector": "Cybersecurity sales partner",
+      "model": "Tiered commissions; rate not publicly specified",
+      "requirements": "EU-registered freelancer/business with valid EU VAT number",
+      "risk": "CASHUP currently has no registered business/VAT status; not eligible until regularized",
+      "priority": "defer-until-entity-ready",
+      "source": "https://prociso.com/insights/introducing-the-pro-ciso-sales-partners-program"
+    },
+    {
+      "name": "Fonio",
+      "sector": "AI voice agent reseller/referral",
+      "model": "Up to 35% lifetime revenue share on referrals or up to 35% reseller discount",
+      "requirements": "Free partner account; customer referral or resale route",
+      "risk": "Confirm territory, payout basis, recurring duration, telephony costs and VAT",
+      "priority": "high-if-local-business-offer",
+      "source": "https://fonio.info/en/onboarding/welcome"
+    },
+    {
+      "name": "Wiply",
+      "sector": "AI business software",
+      "model": "15% referral/consulting at entry tier; higher tiers require 20/100 customers and revenue thresholds; commission first 12 months",
+      "requirements": "Apply with company name, country, website and partner type",
+      "risk": "Commission paid 30 days after provider receives customer payment; requires real B2B sales capability",
+      "priority": "medium-if-b2b-network",
+      "source": "https://wiply.eu/partner-programme/"
+    },
+    {
+      "name": "HoloLogix AI",
+      "sector": "AI communication SaaS",
+      "model": "20% recurring licence revenue for 12 months; resale discounts 20–40%",
+      "requirements": "Referral or reseller onboarding",
+      "risk": "Confirm eligible products, customer territory, payout timing, annual tier requirements",
+      "priority": "medium",
+      "source": "https://www.holologix.ai/en/partners"
+    },
+    {
+      "name": "Spiky",
+      "sector": "AI sales intelligence SaaS",
+      "model": "10% recognized revenue first year referral; 20% recognized revenue for reseller deals",
+      "requirements": "Partner portal; referral or close/resell model",
+      "risk": "Verify EU/Italy availability, attribution, payout schedule and recognized revenue definition",
+      "priority": "medium",
+      "source": "https://spiky.ai/en/partnerships"
+    },
+    {
+      "name": "The Security Company (TSC)",
+      "sector": "Cybersecurity referral",
+      "model": "15% recurring commission on referred revenue",
+      "requirements": "Approved partner; new leads and professional relationship with prospects",
+      "risk": "Verify contract term, commission duration, payment trigger and eligible territories",
+      "priority": "medium-if-enterprise-network",
+      "source": "https://thesecurity.company/partners"
+    },
+    {
+      "name": "UESE",
+      "sector": "Cybersecurity and compliance reseller",
+      "model": "Fees on activations and renewals; exact percentages negotiated",
+      "requirements": "Affiliate/reseller onboarding and customer delivery supported by UESE",
+      "risk": "Confirm partner contract, service responsibility, regulatory claims and fee schedule",
+      "priority": "medium-low",
+      "source": "https://www.uese.eu/diventa-affiliato.html"
+    },
+    {
+      "name": "DSecured",
+      "sector": "IT security referral",
+      "model": "Up to 15% of net order value per successful referred customer",
+      "requirements": "Approved referral relationship and closed eligible deals",
+      "risk": "Confirm country coverage, attribution, payment timing, refunds and net-order definition",
+      "priority": "medium",
+      "source": "https://www.dsecured.com/en/referral-program"
+    }
+  ],
+  "guardrails": [
+    "No application before business eligibility and tax status are checked",
+    "No referral commission counted as revenue before provider approval, qualifying customer activity and payment receipt",
+    "No paid SDK, deposit, prepayment, subscription, campaign, debt or personal guarantee without explicit founder approval",
+    "No transfer of CASHUP IP or customer data; no unlimited exclusivity",
+    "For distribution, preserve developer IP and obtain clear written rights, territories, revenue share, reporting, payment and termination terms",
+    "No behavioural advertising to children; review privacy, consent, data processing and age-rating obligations"
+  ]
+}

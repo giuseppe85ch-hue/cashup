@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'../ecosystem/operations-asset-control-desk.html'),'utf8');
+const contract=JSON.parse(fs.readFileSync(path.join(__dirname,'../ecosystem/operations-asset-control-contract.json'),'utf8'));
+const doc=fs.readFileSync(path.join(__dirname,'../docs/CASHUP-OPERATIONS-ASSET-IP-COST-CONTROL-2026-12-22.md'),'utf8');
+assert.equal(contract.status,'local-design-contract-not-live');
+for(const k of ['budget','commitment','vendor','contract','license','asset','ip_asset','renewal'])assert.ok(contract.records[k], 'missing contract record '+k);
+for(const k of ['budgets','commitments','vendors','contracts','licenses','ip_assets','assets','renewals'])assert.ok(html.includes(k),'missing UI registry '+k);
+assert.ok(html.includes('db.records[active].push') && html.includes('persist();'),'record creation must persist to local storage');
+for(const token of ['cashup.operations-assets.v1','localStorage','Esporta backup JSON','Importa backup JSON','renewal_date','owner_approval','repository_reference','third_party'])assert.ok(html.includes(token),'missing UI feature '+token);
+for(const token of ['Regola di spesa','Fornitori e procurement','Contratti e licenze','Proprietà intellettuale CASHUP','Controllo dei costi ricorrenti','Gate prima di qualsiasi acquisto'])assert.ok(doc.includes(token),'missing guide section '+token);
+for(const forbidden of ['fetch(','XMLHttpRequest','sendBeacon','supabase.from(','stripe.','GenUI.'])assert.ok(!html.includes(forbidden),'unexpected remote integration '+forbidden);
+assert.ok(contract.invariants.some(x=>x.includes('No spend')));
+assert.ok(contract.invariants.some(x=>x.includes('No mixed-currency totals')));
+console.log('CASHUP operations and asset control static regression checks passed.');

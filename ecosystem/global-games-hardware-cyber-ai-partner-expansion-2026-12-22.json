@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22",
+  "title": "CASHUP international partner expansion: game distribution, hardware, cybersecurity and AI governance",
+  "principles": {
+    "scope": "Research only; preserve full CASHUP ecosystem and IP ownership.",
+    "spend_authorized_eur": 0,
+    "contact_authorized": false,
+    "applications_authorized": false,
+    "contracts_authorized": false,
+    "guaranteed_revenue_eur": 0,
+    "recognition_rule": "Only signed enforceable terms and cash actually received count as guaranteed/received revenue.",
+    "hard_stops": [
+      "No upfront fees or recurring spend without explicit founder approval.",
+      "No debt, personal guarantees or transfer of CASHUP IP/customer data.",
+      "No unverified audience or sales claims.",
+      "No exclusivity without narrow scope, duration and guaranteed consideration.",
+      "No partner-funded rewards until funds are received and segregated.",
+      "No contact, application, proposal or contract without explicit approval."
+    ]
+  },
+  "prospects": [
+    {
+      "id": "tencent-wegame",
+      "name": "Tencent WeGame",
+      "area": "game_distribution",
+      "model": "game publishing/distribution",
+      "terms": "Published distribution agreement states 80% Developer Revenue Share of Gross Revenue for licensed game.",
+      "fit": "High strategic fit for original CASHUP PC games after legal and technical readiness.",
+      "gate": "Territory, Chinese publishing/ISBN and content approvals, localization, IP ownership, tax, platform access and contract-specific deductions must be confirmed. Not a guaranteed minimum.",
+      "url": "https://developer.wegame.com/agreements/wegame_distribution_agreement_en.html",
+      "status": "research_only"
+    },
+    {
+      "id": "thrustmaster",
+      "name": "Thrustmaster",
+      "area": "sim_hardware",
+      "model": "affiliate and potential simulator ecosystem collaboration",
+      "terms": "Official affiliate page advertises 3%-10% commission on qualifying eShop sales; programme described as beta.",
+      "fit": "Strong thematic fit with CASHUP SIM, racing, flight, farming and trucking simulations.",
+      "gate": "Commission tiers, country eligibility, attribution, returns, payout threshold and current beta availability must be confirmed.",
+      "url": "https://www.thrustmaster.com/it-it/affiliate/",
+      "status": "research_only"
+    },
+    {
+      "id": "msi-italy",
+      "name": "MSI Italy Official Store",
+      "area": "gaming_hardware",
+      "model": "affiliate / media partnership",
+      "terms": "Awin listing describes 30-day attribution and welcomes publishers, creators, media partners and technology communities; rate not public in retrieved listing.",
+      "fit": "Gaming, creator, PC and hardware verticals.",
+      "gate": "Awin publisher eligibility, rate, geographic coverage, attribution and payout terms require portal verification.",
+      "url": "https://ui.awin.com/merchant-profile/130769",
+      "status": "research_only"
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike",
+      "area": "cybersecurity",
+      "model": "SMB referral and channel partnership",
+      "terms": "Official Accelerate programme describes revenue share for SMB referrals and recurring-revenue channel models; no public commission rate.",
+      "fit": "Potential B2B cybersecurity partner only if CASHUP develops qualified business audience and compliant referral capability.",
+      "gate": "Partner eligibility, geographic coverage, qualification criteria, payment schedule and any sales/customer-base requirements.",
+      "url": "https://www.crowdstrike.com/en-gb/partner-program/small-medium-business-partners/",
+      "status": "research_only"
+    },
+    {
+      "id": "proofpoint",
+      "name": "Proofpoint",
+      "area": "cybersecurity",
+      "model": "global channel partner / strategic alliance",
+      "terms": "2026 global Proofpoint Partner Network announcement describes incentives, strategic investments and partner-led recurring business; no public rates.",
+      "fit": "Enterprise cybersecurity and compliance distribution.",
+      "gate": "Requires channel qualification, sales capability, territory, certification and written commercial schedule; no evidence of a fixed fee for CASHUP.",
+      "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-launches-proofpoint-partner-network",
+      "status": "research_only"
+    },
+    {
+      "id": "recordpoint",
+      "name": "RecordPoint",
+      "area": "ai_data_governance",
+      "model": "referral, reseller and co-sell",
+      "terms": "Official 2026 announcement confirms global partner programme for resellers, consultancies and systems integrators; compensation not published.",
+      "fit": "AI/data governance B2B services and enterprise distribution.",
+      "gate": "Validate partner onboarding, geographic coverage, sales capability, margin, recurring share and support commitments.",
+      "url": "https://www.recordpoint.com/news/recordpoint-launches-global-partner-program",
+      "status": "research_only"
+    },
+    {
+      "id": "cognna",
+      "name": "COGNNA",
+      "area": "cybersecurity",
+      "model": "MDR referral and revenue share",
+      "terms": "Official partner page advertises recurring revenue share/referral fees and deal registration; no rates published.",
+      "fit": "Potential MENA-oriented managed detection and compliance channel.",
+      "gate": "Verify legal entity, product certifications, references, geography, liability, data processing and written payment terms before any engagement.",
+      "url": "https://www.cognna.com/partners",
+      "status": "research_only"
+    },
+    {
+      "id": "cybersilo",
+      "name": "CyberSilo",
+      "area": "cybersecurity",
+      "model": "MSSP/reseller/distributor",
+      "terms": "Official page claims up to 40% first-year margins and recurring annual-renewal revenue; marketing claim, not a guaranteed rate.",
+      "fit": "Possible cybersecurity channel only after a real B2B sales capability exists.",
+      "gate": "Independently verify company, customer references, margin basis, renewal share, contract, territories and support. Treat advertised maximum as unverified.",
+      "url": "https://www.cybersilo.tech/partner-program",
+      "status": "due_diligence"
+    },
+    {
+      "id": "gfi",
+      "name": "GFI Software",
+      "area": "cybersecurity_software",
+      "model": "reseller and MSP channel",
+      "terms": "Official programme describes tiered reseller margins; MSP incentive advertises $300/month for three months subject to a business plan and onboarding.",
+      "fit": "SMB software/cybersecurity recurring channel, potentially via managed services.",
+      "gate": "Eligibility, incentive conditions, recurring margin, certifications, customer support obligations and geographic availability.",
+      "url": "https://gfi.ai/gfi-partner-programs/",
+      "status": "research_only"
+    },
+    {
+      "id": "firefly",
+      "name": "Firefly",
+      "area": "cloud_resilience",
+      "model": "referral, reseller, MSP and technology partner",
+      "terms": "Official page confirms revenue share per deal for referrals and reseller margins; exact rates unpublished.",
+      "fit": "Cloud infrastructure resilience and governance for enterprise customers.",
+      "gate": "Verify partner criteria, customer prerequisites, referral registration, territory, rate, payout trigger and service obligations.",
+      "url": "https://www.firefly.ai/partners",
+      "status": "research_only"
+    },
+    {
+      "id": "gt-omega",
+      "name": "GT Omega",
+      "area": "sim_hardware",
+      "model": "reseller and affiliate",
+      "terms": "Reseller programme offers wholesale pricing; affiliate page states 5% base commission, 30-day attribution, and explicitly says registration only by invitation.",
+      "fit": "CASHUP SIM and racing hardware ecosystem.",
+      "gate": "Do not apply unsolicited to affiliate portal; obtain invitation first. Confirm country/territory and reseller minimums. UK sim-racing reseller onboarding restriction noted on page.",
+      "url": "https://www.gtomega.com/pages/reseller-network",
+      "status": "research_only"
+    },
+    {
+      "id": "trak-racer",
+      "name": "Trak Racer",
+      "area": "sim_hardware",
+      "model": "affiliate / hardware collaboration",
+      "terms": "Official page advertises up to 5% referral commission and no programme fee.",
+      "fit": "Racing and flight simulator hardware, suitable for CASHUP SIM and Machines & Mobility.",
+      "gate": "Confirm EU/Italy availability, eligible products, attribution, returns, payout threshold and whether strategic sponsorship can be negotiated separately.",
+      "url": "https://trakracer.eu/pages/affiliates",
+      "status": "research_only"
+    }
+  ]
+}

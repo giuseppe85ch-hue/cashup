@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "policyId": "cashup-universal-customization-calibration-and-test-system",
+  "title": "CASHUP Universal Customization, Calibration & Test System",
+  "status": "founder-approved-product-specification",
+  "approvedByFounder": true,
+  "implementationStatus": "cross-ecosystem-product-specification-not-yet-implemented-as-a-live-universal-tool",
+  "principle": "Every suitable CASHUP product, game, service and sector should expose meaningful user-controlled configuration, calibration, creation, preview, simulation and testing. Users may create their own style and preferred setup, save variants, compare changes and share permitted creations.",
+  "userPromise": [
+    "Make it your own: personal style, identity, layouts, equipment, vehicles, machines, spaces, creations and workflows.",
+    "Adjust what matters: visual, functional, ergonomic, mechanical, electronic, software, performance and accessibility settings where applicable.",
+    "Try before applying: preview, simulate, test, compare, undo and restore configurations.",
+    "No single official setup: multiple valid builds and play styles are supported, subject to safety, compatibility and fair competition."
+  ],
+  "universalTools": [
+    {
+      "id": "visual-customizer",
+      "name": "Visual and identity customizer",
+      "capabilities": [
+        "colours",
+        "materials-and-finishes",
+        "decals-and-original-graphics",
+        "bodywork-and-appearance-options",
+        "interiors-and-cabins",
+        "avatars-clothing-accessories",
+        "themes-layouts-and-personal-spaces"
+      ]
+    },
+    {
+      "id": "parts-and-component-builder",
+      "name": "Parts and component builder",
+      "capabilities": [
+        "compatible-parts-library",
+        "component-placement",
+        "assembly-and-disassembly-simulation",
+        "fitment-and-clearance-checks",
+        "weight-and-balance-estimates",
+        "versioned-builds"
+      ]
+    },
+    {
+      "id": "calibration-workbench",
+      "name": "Calibration and tuning workbench",
+      "capabilities": [
+        "presets-and-custom-curves",
+        "gearing-and-ratios",
+        "suspension-and-handling",
+        "brakes-and-control-response",
+        "motor-and-inverter-maps-in-simulation",
+        "battery-energy-and-thermal-models",
+        "sensors-and-actuators",
+        "audio-equalization-and-signal-chains",
+        "network-and-software-settings",
+        "precision-controls-and-accessibility"
+      ]
+    },
+    {
+      "id": "diagnostic-lab",
+      "name": "Diagnostic and measurement lab",
+      "capabilities": [
+        "virtual-sensors-and-instruments",
+        "fault-detection",
+        "before-after-measurements",
+        "efficiency-and-energy-use",
+        "performance-and-reliability",
+        "heat-noise-vibration-and-load-simulation",
+        "compatibility-and-error-reports"
+      ]
+    },
+    {
+      "id": "simulation-test-track",
+      "name": "Simulation and test environment",
+      "capabilities": [
+        "sandbox-mode",
+        "test-track-and-test-course",
+        "wind-weather-water-and-terrain-conditions",
+        "bench-and-dyno-simulation",
+        "scenario-testing",
+        "repeatable-test-profiles",
+        "stress-and-endurance-simulation"
+      ]
+    },
+    {
+      "id": "compare-version-restore",
+      "name": "Compare, version and restore",
+      "capabilities": [
+        "save-unlimited-named-builds-subject-to-storage-limits",
+        "side-by-side-comparison",
+        "change-history",
+        "undo-redo",
+        "duplicate-branch-and-merge-configurations",
+        "rollback-to-known-good-setup",
+        "export-and-import-with-validation"
+      ]
+    },
+    {
+      "id": "creator-workshop",
+      "name": "Creation and fabrication studio",
+      "capabilities": [
+        "custom-designs-and-blueprints",
+        "track-course-and-arena-editor",
+        "home-room-and-workspace-designer",
+        "product-and-device-concepts",
+        "original-assets-and-user-generated-content",
+        "templates-and-community-sharing"
+      ]
+    },
+    {
+      "id": "compatibility-safety-checker",
+      "name": "Compatibility and safety checker",
+      "capabilities": [
+        "fitment-validation",
+        "operating-envelope",
+        "virtual-risk-warnings",
+        "legal-and-region-specific-restrictions",
+        "age-appropriate-controls",
+        "accessibility-review",
+        "real-world-versus-simulation-labels"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "vehicles-and-mobility",
+      "scope": "cars, motorcycles, cycles, aircraft, boats, rail, emergency and special vehicles",
+      "calibrations": [
+        "powertrain",
+        "gearing",
+        "suspension",
+        "brakes",
+        "steering",
+        "aero",
+        "tyres",
+        "weight-balance",
+        "battery-and-energy",
+        "controls"
+      ],
+      "tests": [
+        "dyno",
+        "handling",
+        "braking",
+        "range",
+        "endurance",
+        "terrain",
+        "weather",
+        "safety-envelope"
+      ]
+    },
+    {
+      "id": "industrial-and-heavy-machines",
+      "scope": "tractors, construction, mining, lifting, logistics and industrial machines",
+      "calibrations": [
+        "motor-drive",
+        "hydraulics-in-simulation",
+        "actuators",
+        "load-response",
+        "tooling",
+        "efficiency",
+        "stability"
+      ],
+      "tests": [
+        "load-cycle",
+        "precision",
+        "uptime",
+        "energy",
+        "terrain",
+        "virtual-safety-envelope"
+      ]
+    },
+    {
+      "id": "electronics-and-computing",
+      "scope": "PCs, phones, circuits, semiconductors, gaming gear, networking and smart devices",
+      "calibrations": [
+        "components",
+        "clock-and-power-profiles-in-simulation",
+        "cooling",
+        "firmware-settings-in-sandbox",
+        "audio-video",
+        "network",
+        "sensor",
+        "accessibility"
+      ],
+      "tests": [
+        "benchmark-simulation",
+        "thermal-model",
+        "compatibility",
+        "latency",
+        "reliability",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "electric-powertrain-and-energy",
+      "scope": "motors, batteries, inverters, chargers, grids, storage and electric mobility",
+      "calibrations": [
+        "motor-curves",
+        "inverter-control-in-simulation",
+        "battery-capacity-and-thermal-model",
+        "charging-profile",
+        "regeneration",
+        "energy-management",
+        "drive-modes"
+      ],
+      "tests": [
+        "dyno",
+        "range",
+        "efficiency",
+        "thermal",
+        "charging",
+        "endurance",
+        "fault-simulation"
+      ]
+    },
+    {
+      "id": "homes-spaces-and-products",
+      "scope": "homes, rooms, furniture, appliances, tools, products and personal environments",
+      "calibrations": [
+        "dimensions",
+        "materials",
+        "layout",
+        "lighting",
+        "comfort",
+        "energy",
+        "accessibility",
+        "device-settings"
+      ],
+      "tests": [
+        "fit-and-clearance",
+        "workflow",
+        "energy-use",
+        "durability-simulation",
+        "usability"
+      ]
+    },
+    {
+      "id": "creative-media-and-digital",
+      "scope": "art, images, video, audio, creator assets, software and digital experiences",
+      "calibrations": [
+        "style",
+        "composition",
+        "colour",
+        "timing",
+        "sound",
+        "effects",
+        "interface",
+        "workflow",
+        "export-settings"
+      ],
+      "tests": [
+        "preview",
+        "render-preview",
+        "quality-check",
+        "accessibility",
+        "format-compatibility"
+      ]
+    },
+    {
+      "id": "avatars-fashion-and-personal-style",
+      "scope": "avatars, clothing, accessories, personal spaces and non-clinical appearance options",
+      "calibrations": [
+        "appearance",
+        "wardrobe",
+        "accessories",
+        "colourways",
+        "style-presets",
+        "inclusive-representation"
+      ],
+      "tests": [
+        "fit-preview",
+        "visual-preview",
+        "compatibility",
+        "community-guideline-check"
+      ]
+    },
+    {
+      "id": "sports-games-and-simulations",
+      "scope": "sports, competitions, simulation and gameplay systems",
+      "calibrations": [
+        "controls",
+        "difficulty",
+        "equipment-setup",
+        "vehicle-class",
+        "assist-options",
+        "camera-and-interface"
+      ],
+      "tests": [
+        "practice-sandbox",
+        "repeatable-trial",
+        "replay",
+        "class-balance",
+        "accessibility-check"
+      ]
+    }
+  ],
+  "workflow": [
+    "Choose an object, product, vehicle, machine, character, space or workflow.",
+    "Select compatible parts, visual options, settings and calibration parameters.",
+    "Save a named configuration or branch from a template.",
+    "Run preview, simulation, diagnostics and relevant test scenarios.",
+    "Compare results, inspect compatibility and safety warnings, then revise.",
+    "Keep the build private, export it, or share it under user-controlled permissions.",
+    "Apply a configuration only to the appropriate product/game context; physical-world changes require qualified installation and legal compliance."
+  ],
+  "sectorsCovered": [
+    "all CASHUP ecosystem sectors",
+    "Market and commerce",
+    "Luxury and fashion",
+    "Motor and mobility",
+    "Electric powertrain and energy",
+    "Electronics and computing",
+    "Home and appliances",
+    "Food and hospitality",
+    "Travel and local experiences",
+    "Sports and fitness simulations",
+    "Games and esports",
+    "Creator and media",
+    "Social and community",
+    "Education and skills",
+    "Industrial and logistics",
+    "Agriculture and marine",
+    "AI and productivity tools",
+    "Accessibility and assistive interfaces"
+  ],
+  "competitionRules": {
+    "sandboxFreedom": "Creative and practice modes may allow broad experimentation within the simulation.",
+    "rankedFairness": "Ranked events use published classes, allowed configuration ranges, homologation or equivalent checks, validated version hashes and separate ratings where necessary.",
+    "noPayToWin": true,
+    "paidContent": "Paid cosmetics or content must not secretly improve ranked performance; any permitted equipment differences must be disclosed and class-balanced.",
+    "userCreations": "Sharing, remixing and competition use require creator permissions, moderation, provenance and rights checks."
+  },
+  "safetyAndRights": {
+    "simulations": "High-risk modifications are simulated by default; no real-world dangerous how-to instructions are generated by the customization system.",
+    "realWorld": "Physical installation, high voltage, batteries, brakes, steering, aircraft, marine craft, lifting equipment, structural changes and regulated devices require qualified professionals, standards and local legal checks.",
+    "intellectualProperty": "Original CASHUP/user-created designs by default; third-party marks, protected designs, licensed tracks, firmware and assets require rights clearance.",
+    "privacy": "Private by default; sharing and telemetry are opt-in and data-minimized.",
+    "accessibility": "Controls, interfaces, contrast, text size, audio, timing and input methods should be configurable wherever appropriate."
+  },
+  "releaseGates": [
+    "Per-sector compatibility schema",
+    "Parameter ranges and unit validation",
+    "Deterministic save/load and version history",
+    "Simulation accuracy and model validation",
+    "Safety and legal review by sector and jurisdiction",
+    "Ranked fairness and anti-cheat integration",
+    "Accessibility and localization",
+    "Privacy, permissions and moderation",
+    "Automated regression and real-device QA",
+    "Explicit release approval"
+  ],
+  "monetization": {
+    "principle": "Universal customization should use the most suitable access model: core options can remain free; advanced tools, premium assets and creator services may be paid; selected free experiences may be ad-supported; and optional third-party parts/products may generate disclosed affiliate or partner revenue.",
+    "freeAccess": "Keep useful baseline customization, save/restore and fair competition access available without payment wherever sustainable.",
+    "paidOptions": [
+      "advanced creator tools",
+      "premium cosmetic themes and original asset packs",
+      "additional design templates and non-competitive content",
+      "professional and business tools"
+    ],
+    "advertising": "Optional ad-supported access and voluntary rewarded ads may support free experiences; ads cannot create ranked performance advantages.",
+    "affiliate": "Disclosed referrals may connect users to third-party parts, equipment, products or services; merchant fulfilment remains with the merchant unless separately contracted.",
+    "noPayToWin": true,
+    "activation": "All billing, ad serving, affiliate tracking and partner integrations remain inactive until legal, privacy, technical and commercial release gates pass and the founder explicitly approves."
+  },
+  "competitionUsePolicy": {
+    "principle": "User-created and user-modified builds are intended to be usable across the CASHUP competition network, not trapped in the game or workshop where they were created.",
+    "universalEntry": "A player may register any saved build for any competition. If the event supports an unrestricted/open-custom class, the original build can compete without being forced into a standard configuration.",
+    "eventClassOptions": [
+      {
+        "id": "open-custom-unrestricted",
+        "name": "Open Custom / Unrestricted",
+        "rule": "Broadest permitted creative freedom; all declared modifications and parameters are visible, with safety, simulation integrity, anti-cheat and rights checks."
+      },
+      {
+        "id": "custom-performance-classes",
+        "name": "Custom Performance Classes",
+        "rule": "User modifications remain enabled; entrants are grouped by published performance, power, weight, energy, capability or equivalent class limits."
+      },
+      {
+        "id": "homologated-or-spec",
+        "name": "Homologated / Spec Classes",
+        "rule": "The user may submit any build, but the event applies its published technical rules. The player can create a separate compliant variant without losing or overwriting the original."
+      },
+      {
+        "id": "cross-discipline-adapted",
+        "name": "Cross-Discipline Adapted Classes",
+        "rule": "Compatible builds may be adapted for another game, vehicle family or discipline using a saved derivative; original build and full change history remain intact."
+      }
+    ],
+    "buildPortability": [
+      "One user-owned garage/workshop library across compatible CASHUP games and divisions.",
+      "Export/import and cross-title use where component schemas and simulation models are compatible.",
+      "Automatic compatibility report and suggested conversion for different vehicle or device families.",
+      "Never silently overwrite, strip or reset user changes; create a derived copy when an event needs a compliant setup.",
+      "Allow entry into all events; where the exact build cannot meet a class, offer an open class or a clearly explained conversion path."
+    ],
+    "fairness": "No pay-to-win. Open classes disclose all performance-affecting modifications; classed events compare like with like using published rules. Event rules may classify a build but must not erase the user's creation or block it from the whole competition network.",
+    "safety": "Unrestricted means freedom inside the simulation and within applicable law, not exemption from real-world safety, licensing or event regulations."
+  },
+  "monetizationPolicyRef": "games/flexible-monetization-policy.json"
+}

@@ -1,0 +1,45 @@
+-- Initial CASHUP module registry. Planned entries are intentionally not advertised as live.
+insert into public.cashup_ecosystem_modules(module_key,title,sector,description,route_path,status,capabilities,sort_order) values
+('steps','CASHUP Steps','movement','Activity tracking adapter; rewards remain disabled until anti-fraud validation.','/steps','beta','["device_activity","daily_progress"]'::jsonb,10),
+('games','CASHUP Games','games','Playable prototypes and expanding internally-developed catalogue.','/games','beta','["game_catalog","player_progress"]'::jsonb,20),
+('account','Account & Profile','core','Email authentication and personal profile.','/profile','active','["authentication","profile"]'::jsonb,30),
+('wallet','Wallet','finance','Wallet interface foundation; no stored value or payouts are enabled.','/wallet','planned','["ledger","payouts"]'::jsonb,40),
+('rewards','Rewards','rewards','Partner-funded rewards and verified points, pending compliance and antifraud gates.','/rewards','planned','["partner_rewards","redemption"]'::jsonb,50),
+('market','Market','commerce','Marketplace storefront and listing foundation.','/market','planned','["catalog","checkout"]'::jsonb,60),
+('luxury','Luxury','commerce','Curated premium offers and brand partnerships.','/luxury','planned','["curated_offers","affiliate"]'::jsonb,70),
+('deals-auctions','Deals & Auctions','commerce','Deals, sponsored offers and auction workflow foundation.','/deals','planned','["deals","auctions"]'::jsonb,80),
+('seller','Seller & Business','commerce','Seller stores, business accounts and paid visibility workflows.','/seller','planned','["seller_portal","campaigns"]'::jsonb,90),
+('social','Social & Community','community','Profiles, follows, posts, reporting and moderation foundation.','/social','planned','["profiles","follows","posts","moderation"]'::jsonb,100),
+('creator','Creator Studio','media','Creator publishing and monetization workflows.','/creator','planned','["creator_profiles","publishing"]'::jsonb,110),
+('live','Live','media','Live event and broadcast integration layer.','/live','planned','["live_events","streaming"]'::jsonb,120),
+('media','Media','media','Licensed media catalogue and progress tracking foundation.','/media','planned','["books","audio","video","courses"]'::jsonb,130),
+('travel','Travel','services','Travel affiliate and service discovery.','/travel','planned','["travel_offers","affiliate"]'::jsonb,140),
+('food','Food','services','Food, recipes, dining and local offers.','/food','planned','["recipes","local_offers"]'::jsonb,150),
+('home','Home','services','Home products, services and partner discovery.','/home','planned','["catalog","service_leads"]'::jsonb,160),
+('motor','Auto & Motor','mobility','Vehicles, mobility products and services.','/motor','planned','["vehicle_catalog","offers"]'::jsonb,170),
+('fishing','Fishing','hobbies','Fishing gear, guides, events and community.','/fishing','planned','["catalog","community","events"]'::jsonb,180),
+('sports','Sports','sports','Sports challenges, events and simulations.','/sports','planned','["challenges","events","simulations"]'::jsonb,190),
+('kids-family','Kids & Family','family','Protected family experiences; disabled pending age-safety design.','/kids','planned','["parental_controls","age_gating"]'::jsonb,200),
+('jobs-learning','Jobs & Learning','learning','Learning catalogue and opportunity discovery.','/learning','planned','["courses","opportunities"]'::jsonb,210),
+('brain-ai','CASHUP BRAIN & AI','ai','Governed agent orchestration; agent profiles remain inactive by default.','/brain','planned','["agent_registry","approval_gates","audit"]'::jsonb,220),
+('global-translate','Global & Translate','global','Locale, translation, currency and country configuration foundation.','/global','planned','["locales","translations","currency_metadata"]'::jsonb,230),
+('events','Events & Challenges','community','Global events, registration and challenge scheduling.','/events','planned','["event_calendar","registration"]'::jsonb,240)
+on conflict(module_key) do update set title=excluded.title,sector=excluded.sector,description=excluded.description,route_path=excluded.route_path,capabilities=excluded.capabilities,sort_order=excluded.sort_order,updated_at=now();
+
+insert into public.cashup_locales(locale,language_name,currency_code,direction,enabled) values
+('it-IT','Italiano','EUR','ltr',false),
+('en-US','English','USD','ltr',false),
+('ar-AE','العربية','AED','rtl',false),
+('ar-SA','العربية','SAR','rtl',false),
+('ja-JP','日本語','JPY','ltr',false),
+('zh-CN','简体中文','CNY','ltr',false),
+('zh-TW','繁體中文','TWD','ltr',false),
+('fr-FR','Français','EUR','ltr',false),
+('de-DE','Deutsch','EUR','ltr',false),
+('es-ES','Español','EUR','ltr',false),
+('pt-BR','Português','BRL','ltr',false),
+('hi-IN','हिन्दी','INR','ltr',false),
+('ko-KR','한국어','KRW','ltr',false),
+('tr-TR','Türkçe','TRY','ltr',false),
+('ru-RU','Русский','RUB','ltr',false)
+on conflict(locale) do nothing;

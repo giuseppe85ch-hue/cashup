@@ -1,0 +1,27 @@
+name: CASHUP business operations checks
+on:
+  push:
+    branches: [integration/**]
+    paths:
+      - 'shared/business-record-store.js'
+      - 'hospitality/**'
+      - 'scripts/test-business-record-store.cjs'
+      - 'package.json'
+      - '.github/workflows/business-operations-checks.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'shared/business-record-store.js'
+      - 'hospitality/**'
+      - 'scripts/test-business-record-store.cjs'
+      - 'package.json'
+      - '.github/workflows/business-operations-checks.yml'
+jobs:
+  business-operations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run test:business-record-store

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "local-design-contract-not-live",
+  "currency_policy": "Every monetary record has one ISO-4217 currency. Never aggregate across currencies.",
+  "records": {
+    "budget": {
+      "required": [
+        "id",
+        "name",
+        "period",
+        "currency",
+        "planned_amount"
+      ],
+      "optional": [
+        "owner",
+        "notes"
+      ],
+      "states": [
+        "draft",
+        "approved",
+        "closed"
+      ]
+    },
+    "commitment": {
+      "required": [
+        "id",
+        "description",
+        "vendor_id",
+        "currency",
+        "amount",
+        "frequency",
+        "status",
+        "owner_approval"
+      ],
+      "states": [
+        "proposed",
+        "under_review",
+        "approved_not_ordered",
+        "ordered",
+        "invoiced",
+        "paid",
+        "cancelled",
+        "disputed"
+      ],
+      "rules": [
+        "approval is not proof of order or payment",
+        "recurring costs require renewal date and cancellation notice"
+      ]
+    },
+    "vendor": {
+      "required": [
+        "id",
+        "name",
+        "service",
+        "verification_status"
+      ],
+      "states": [
+        "unverified",
+        "reviewing",
+        "verified_by_owner",
+        "rejected"
+      ],
+      "rules": [
+        "record is not due diligence",
+        "no unnecessary personal or bank data"
+      ]
+    },
+    "contract": {
+      "required": [
+        "id",
+        "counterparty",
+        "subject",
+        "start_date",
+        "status"
+      ],
+      "optional": [
+        "end_date",
+        "renewal_date",
+        "notice_days",
+        "currency",
+        "value",
+        "rights_summary",
+        "source_reference"
+      ],
+      "states": [
+        "draft",
+        "under_legal_review",
+        "approved_for_signature",
+        "signed_external",
+        "expired",
+        "terminated"
+      ],
+      "rules": [
+        "desk does not create, sign or legally validate contracts"
+      ]
+    },
+    "license": {
+      "required": [
+        "id",
+        "asset_name",
+        "rights_holder",
+        "source",
+        "license_type",
+        "commercial_use",
+        "status"
+      ],
+      "states": [
+        "unverified",
+        "review_required",
+        "verified_by_owner",
+        "expired",
+        "prohibited"
+      ],
+      "rules": [
+        "repository presence is not evidence of permission",
+        "record redistribution, sublicensing, territory, attribution and term"
+      ]
+    },
+    "asset": {
+      "required": [
+        "id",
+        "name",
+        "asset_type",
+        "custodian",
+        "status"
+      ],
+      "optional": [
+        "acquisition_date",
+        "cost",
+        "currency",
+        "warranty_until",
+        "backup_reference"
+      ],
+      "states": [
+        "planned",
+        "active",
+        "maintenance",
+        "retired",
+        "disposed"
+      ],
+      "rules": [
+        "no tax depreciation or valuation calculation"
+      ]
+    },
+    "ip_asset": {
+      "required": [
+        "id",
+        "title",
+        "asset_type",
+        "created_at",
+        "repository_reference",
+        "evidence_reference",
+        "rights_status"
+      ],
+      "states": [
+        "internal_claim_recorded",
+        "contributors_review",
+        "third_party_review",
+        "legal_review",
+        "verified_externally"
+      ],
+      "rules": [
+        "internal register does not create ownership or transfer rights",
+        "track contributors and third-party components"
+      ]
+    },
+    "renewal": {
+      "required": [
+        "id",
+        "service_or_contract",
+        "renewal_date",
+        "notice_days",
+        "owner",
+        "status"
+      ],
+      "states": [
+        "open",
+        "reviewed",
+        "cancel_requested",
+        "renewed",
+        "closed"
+      ],
+      "rules": [
+        "manual reminders only; no automatic cancellation"
+      ]
+    }
+  },
+  "invariants": [
+    "No spend, subscription, order or payment without explicit owner approval.",
+    "No automatic procurement, email, signature, payment, renewal or external API.",
+    "No mixed-currency totals.",
+    "No credentials, secrets, bank details or identity documents in local records.",
+    "Local browser storage only; user must export and protect backups.",
+    "No legal title, license compliance, tax depreciation or vendor due-diligence guarantee."
+  ],
+  "go_live_gates": [
+    "legal_entity_and_signatory_verified",
+    "vendor_and_contract_due_diligence_completed",
+    "privacy_and_security_reviewed",
+    "budget_and_cash_availability_verified",
+    "owner_explicit_purchase_approval"
+  ]
+}

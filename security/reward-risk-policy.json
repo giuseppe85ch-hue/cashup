@@ -1,0 +1,153 @@
+{
+  "schema": "cashup-reward-risk-policy",
+  "version": 1,
+  "status": "design-policy-not-production-enforcement",
+  "currencyHandling": "ISO-4217 per reward and funding record; never combine currencies",
+  "eventTrust": "client events are untrusted; authoritative verification must occur server-side",
+  "scoring": {
+    "bands": [
+      {
+        "min": 0,
+        "max": 19,
+        "label": "normal",
+        "action": "continue_standard_checks"
+      },
+      {
+        "min": 20,
+        "max": 39,
+        "label": "observe",
+        "action": "enhanced_monitoring_no_penalty"
+      },
+      {
+        "min": 40,
+        "max": 69,
+        "label": "manual_review",
+        "action": "hold_reward_pending_human_review"
+      },
+      {
+        "min": 70,
+        "max": 100,
+        "label": "high_risk_review",
+        "action": "hold_reward_pending_human_review"
+      }
+    ],
+    "signals": [
+      {
+        "id": "duplicate_event",
+        "points": 45,
+        "description": "Same idempotency key/event claimed more than once."
+      },
+      {
+        "id": "impossible_velocity",
+        "points": 30,
+        "description": "Event frequency exceeds physically or commercially plausible limits."
+      },
+      {
+        "id": "integrity_failure",
+        "points": 25,
+        "description": "Server-verified app/device integrity verdict indicates an elevated risk."
+      },
+      {
+        "id": "sensor_mismatch",
+        "points": 20,
+        "description": "Independent sensor streams materially disagree during a validated window."
+      },
+      {
+        "id": "abnormal_step_spike",
+        "points": 15,
+        "description": "Unusual step delta requires contextual review; not proof of fraud."
+      },
+      {
+        "id": "linked_account_signal",
+        "points": 15,
+        "description": "Privacy-reviewed evidence suggests coordinated account abuse; no device fingerprint alone."
+      },
+      {
+        "id": "replay_or_signature_failure",
+        "points": 45,
+        "description": "Nonce, signature, timestamp or replay validation fails."
+      }
+    ],
+    "maxScore": 100,
+    "criticalHoldSignals": [
+      "duplicate_event",
+      "replay_or_signature_failure"
+    ]
+  },
+  "prohibitedAutomaticActions": [
+    "permanent_ban",
+    "account_deletion",
+    "confiscate_user_funds",
+    "deny_access_to_basic_service",
+    "label_user_as_fraudster"
+  ],
+  "rewardLifecycle": [
+    "earned_pending_verification",
+    "risk_review",
+    "eligible_pending_funding",
+    "funds_reserved",
+    "approved_for_payout",
+    "paid",
+    "reversed",
+    "disputed",
+    "cancelled"
+  ],
+  "releaseGates": [
+    {
+      "id": "server_verified_mission",
+      "required": true
+    },
+    {
+      "id": "idempotency_and_replay_check",
+      "required": true
+    },
+    {
+      "id": "source_integrity_review",
+      "required": true
+    },
+    {
+      "id": "step_accuracy_physical_tests_passed",
+      "required": true,
+      "appliesTo": "step-linked-rewards"
+    },
+    {
+      "id": "risk_case_resolved",
+      "required": true
+    },
+    {
+      "id": "partner_funding_received_and_segregated",
+      "required": true,
+      "appliesTo": "partner-funded-rewards"
+    },
+    {
+      "id": "ledger_reconciliation_passed",
+      "required": true
+    },
+    {
+      "id": "eligibility_and_terms_check",
+      "required": true
+    },
+    {
+      "id": "human_authorization_recorded",
+      "required": true
+    }
+  ],
+  "privacy": {
+    "noPreciseDeviceFingerprint": true,
+    "noSensitiveHealthDataForFraudScoring": true,
+    "noDisabilityInference": true,
+    "noRawEvidenceInLocalDesk": true,
+    "retentionDefinedBeforeProduction": true
+  },
+  "review": {
+    "humanReviewRequired": true,
+    "appealAvailable": true,
+    "explainReasons": true,
+    "allowCorrectionAndRecheck": true
+  },
+  "sources": [
+    "https://developer.android.com/health-and-fitness/health-connect/features/steps",
+    "https://developer.android.com/google/play/integrity/overview",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Mobile_Application_Security_Cheat_Sheet.html"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-no-contact-or-application",
+  "title": "CASHUP Direct Global Sponsorship and Strategic Partnership Prospects — New",
+  "noSpendAuthorizedEur": 0,
+  "records": [
+    {
+      "id": "SPONSOR-NEW-001",
+      "name": "Etihad Airways",
+      "sector": "International airline, sports, entertainment and esports",
+      "type": "Direct sponsorship prospect",
+      "fit": "Potential alignment with CASHUP Travel, Sports, Live, Games and international events.",
+      "evidence": "Official sponsorship page lists entertainment, Formula 1, football, basketball, cricket, badminton, tennis and esports partnerships.",
+      "url": "https://www.etihad.com/en-us/about-us/sponsorships-and-more",
+      "status": "researched-not-contacted",
+      "commercialTerms": "No public CASHUP rate or minimum guarantee. Any proposal must be based on verified reach, inventory, markets and deliverables.",
+      "next": "Prepare a tailored sponsorship concept only after CASHUP has demonstrable audience and a legally contracting entity."
+    },
+    {
+      "id": "SPONSOR-NEW-002",
+      "name": "TM Forum",
+      "sector": "Telecommunications, digital services and enterprise technology",
+      "type": "Industry sponsorship and ecosystem prospect",
+      "fit": "Potential B2B visibility and introductions across telecom operators, technology suppliers and enterprise members.",
+      "evidence": "Official sponsorship page advertises global events, regional workshops, Catalyst programmes, webinars, reports and media sponsorship.",
+      "url": "https://www.tmforum.org/about/sponsorship-and-exhibitors",
+      "status": "researched-not-contacted",
+      "commercialTerms": "Packages and prices are not publicly specified on the reviewed page; sponsorship of TM Forum is a paid visibility opportunity for CASHUP, therefore no spend without separate approval. Prefer exploring whether TM Forum can introduce enterprise partners without paid membership or event fees.",
+      "next": "Check free entry routes, eligibility and whether a no-fee collaboration or reciprocal content partnership exists."
+    },
+    {
+      "id": "SPONSOR-NEW-003",
+      "name": "Lenovo",
+      "sector": "Global technology, devices, gaming and digital experiences",
+      "type": "Strategic brand sponsorship prospect",
+      "fit": "Potential relevance to CASHUP Games, Creator, AI, Electronics & Technology, Sports and esports.",
+      "evidence": "FIFA describes Lenovo as Official Technology Partner supporting fan experiences through technology and innovation.",
+      "url": "https://inside.fifa.com/tournament-organisation/partners/lenovo",
+      "status": "researched-not-contacted",
+      "commercialTerms": "FIFA partnership is not evidence Lenovo will sponsor CASHUP. No public rate, availability or minimum guarantee identified.",
+      "next": "Qualify the correct regional/global brand partnership team and propose measurable digital fan-engagement inventory only after product and audience evidence exist."
+    },
+    {
+      "id": "SOCIAL-NEW-001",
+      "name": "UNICEF Corporate Partnerships",
+      "sector": "Youth, education, child rights and social impact",
+      "type": "Non-commercial social-impact collaboration prospect",
+      "fit": "Potential future alignment with CASHUP Kids, education, accessibility and youth digital safety.",
+      "evidence": "UNICEF describes corporate partnerships with multinational, national and mid-sized companies and lists technology, consumer and mobility companies among its partners.",
+      "url": "https://www.unicef.org/partnerships/corporate/our-partners",
+      "status": "researched-not-contacted",
+      "commercialTerms": "Not classified as a revenue sponsor. Any collaboration must protect child rights, privacy and independence; no assumption of funding to CASHUP.",
+      "next": "Consider only a clearly separated social-impact programme with child-safety, safeguarding, privacy and governance controls."
+    }
+  ],
+  "classificationRules": [
+    "A public sponsorship portfolio is evidence of sponsorship activity, not evidence that the organisation will sponsor CASHUP.",
+    "UNICEF is classified as a social-impact collaboration lead, not a revenue-generating sponsor.",
+    "TM Forum event sponsorship may cost money; no paid package is authorised.",
+    "Lenovo's FIFA technology partnership is not a commitment or signal of interest in CASHUP."
+  ],
+  "activity": {
+    "contacted": 0,
+    "applications": 0,
+    "proposals": 0,
+    "contracts": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

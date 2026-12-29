@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-only-not-applied",
+  "title": "CASHUP eSIM & Global Connectivity Partner Expansion",
+  "noSpendAuthorizedEur": 0,
+  "partners": [
+    {
+      "id": "ESIM-001",
+      "name": "Airalo",
+      "type": "affiliate-and-enterprise-partnership",
+      "url": "https://partners.airalo.com/solutions/affiliates",
+      "publicTerms": {
+        "commission": "10% standard commission on final sale value; rates may vary by promotional method",
+        "payout": "28th of following month; $15 minimum; PayPal incurs 2% fee",
+        "reach": "200+ destinations; partner and enterprise solutions advertised"
+      },
+      "fit": [
+        "Travel",
+        "Market",
+        "Deals",
+        "Mobility",
+        "Global connectivity"
+      ],
+      "eligibility": "Application review; accepts publishers, creators, comparison sites and apps with global audience; CASHUP approval not verified",
+      "status": "researched-not-applied",
+      "nextAction": "Confirm Italian publisher/app eligibility, legal entity requirements, commission attribution and payout currency."
+    },
+    {
+      "id": "ESIM-002",
+      "name": "Ubigi",
+      "type": "affiliate",
+      "url": "https://cellulardata.ubigi.com/it/pro/join-our-affiliate-program/",
+      "publicTerms": {
+        "commission": "10% on first data-plan purchase",
+        "cookie": "60 days",
+        "cost": "Participation advertised as free",
+        "reach": "200+ destinations"
+      },
+      "fit": [
+        "Travel",
+        "Motor",
+        "Market",
+        "Creator"
+      ],
+      "eligibility": "Page identifies eSIM comparison sites, travel media, travel/hospitality sites and travel creators; social influencers are directed to a separate programme",
+      "status": "researched-not-applied",
+      "nextAction": "Verify whether a multi-vertical app without an established travel audience qualifies."
+    },
+    {
+      "id": "ESIM-003",
+      "name": "Roamless",
+      "type": "affiliate-via-impact",
+      "url": "https://roamless.com/it/partnerships/affiliates",
+      "publicTerms": {
+        "commission": "15% per eligible purchase",
+        "cost": "Registration advertised as free through Impact",
+        "coverage": "Destination pages include Europe, Middle East, Asia and worldwide"
+      },
+      "fit": [
+        "Travel",
+        "Market",
+        "Deals",
+        "Global connectivity"
+      ],
+      "eligibility": "Application through Impact; approval and full terms remain unverified",
+      "status": "researched-not-applied",
+      "nextAction": "Confirm Italy acceptance, eligible traffic sources, repeat-purchase attribution and payment terms."
+    },
+    {
+      "id": "ESIM-004",
+      "name": "Vynk Partners",
+      "type": "affiliate-reseller-api-and-enterprise-partnership",
+      "url": "https://partners.vynknetwork.com/",
+      "publicTerms": {
+        "affiliate": "Up to 25% recurring margin commission advertised; separate page also advertises 20% top-tier consumer referral commission",
+        "cookie": "30 days",
+        "b2b": "Wholesale, co-branding, REST API/SDK and free developer sandbox advertised",
+        "productionCaveat": "Reseller production orders use a prepaid wallet; no CASHUP wallet funding authorized"
+      },
+      "fit": [
+        "Travel",
+        "Telecom",
+        "Market",
+        "Seller",
+        "Enterprise",
+        "Airline and financial-institution partnerships"
+      ],
+      "eligibility": "Broad publisher, travel platform, airline, enterprise and business partner positioning; approval and final commission tier unverified",
+      "status": "researched-not-applied",
+      "nextAction": "Request written confirmation of Italian partner eligibility, exact margin basis, recurring definition, payout timing and zero-upfront affiliate-only option."
+    },
+    {
+      "id": "ESIM-005",
+      "name": "Bcengi",
+      "type": "affiliate-via-impact",
+      "url": "https://www.bcengi.com/it/business/affiliate",
+      "publicTerms": {
+        "commission": "15% recurring on eligible purchases and top-ups for 12 months per referred customer",
+        "products": "Consumer TravelPass and business WorkPass",
+        "cost": "Application through Impact; account approval required"
+      },
+      "fit": [
+        "Travel",
+        "Telecom",
+        "Jobs",
+        "Seller",
+        "Business mobility"
+      ],
+      "eligibility": "Page targets creators, bloggers, influencers and travel communities; acceptance not verified",
+      "status": "researched-not-applied",
+      "nextAction": "Verify legal entity and app eligibility, commission calculation, refunds and payout rules."
+    },
+    {
+      "id": "ESIM-006",
+      "name": "Horizon eSIM",
+      "type": "affiliate",
+      "url": "https://horizonesim.com/affiliate-program",
+      "publicTerms": {
+        "commission": "15% on qualifying net sales",
+        "discount": "10% for referred customers",
+        "attribution": "30-day first-party window",
+        "payout": "Monthly after €50 cleared balance"
+      },
+      "fit": [
+        "Travel",
+        "Deals",
+        "Market",
+        "Global connectivity"
+      ],
+      "eligibility": "Publisher, creator and community positioning; approval and Italian availability not verified",
+      "status": "researched-not-applied",
+      "nextAction": "Confirm country coverage, permitted app placements, net-sale definition and payout eligibility."
+    },
+    {
+      "id": "ESIM-007",
+      "name": "Turnaa",
+      "type": "affiliate-and-wholesale-api",
+      "url": "https://esim.turnaa.cloud/partners/",
+      "publicTerms": {
+        "affiliate": "5–20% recurring commission advertised on every order including repeat purchases",
+        "payout": "Monthly to bank or Wise; no minimum advertised",
+        "cost": "Affiliate free/no minimum/no exclusivity; sandbox advertised as free",
+        "wholesaleCaveat": "Production reseller API requires prepaid wallet funding"
+      },
+      "fit": [
+        "Travel",
+        "Market",
+        "Seller",
+        "Creator",
+        "Global connectivity"
+      ],
+      "eligibility": "Creators, agencies and communities; approval still required",
+      "status": "researched-not-applied",
+      "nextAction": "Confirm legal counterparty, Italy acceptance, exact commission tier, attribution and payment terms; do not activate wholesale."
+    },
+    {
+      "id": "ESIM-008",
+      "name": "ConnectedYou",
+      "type": "affiliate-and-distribution",
+      "url": "https://esim.connectedyou.io/it/pages/connectedyou-partner-program",
+      "publicTerms": {
+        "affiliate": "10% or more on sales advertised",
+        "otherModels": "Distribution/reseller and business partner models described"
+      },
+      "fit": [
+        "Travel",
+        "Seller",
+        "Telecom",
+        "Mobility"
+      ],
+      "eligibility": "Page targets technology/travel influencers, bloggers, creators and digital brands; contact route published, approval not verified",
+      "status": "researched-not-applied",
+      "nextAction": "Request written commission schedule, Italy eligibility, attribution, payout and whether a no-prepayment referral model is available."
+    }
+  ],
+  "additionalDirectSponsorshipProspects": [
+    {
+      "id": "SPONSOR-013",
+      "name": "SAP",
+      "url": "https://www.sap.com/corporate/en/company/global-sponsorships.html",
+      "route": "Strategic sponsorship proposal portal",
+      "publicFit": "Sports, arts and entertainment; SAP describes fan experience, sports performance, venue operations and sustainability as sponsorship focus areas.",
+      "cashPotential": "Strategic brand sponsorship candidate; no published CASHUP fee, budget or offer verified.",
+      "status": "researched-not-contacted",
+      "nextAction": "Only qualify when CASHUP has a credible live sports/esports/entertainment property, measurable audience and clear activation rights."
+    },
+    {
+      "id": "SPONSOR-014",
+      "name": "Abu Dhabi Commercial Bank (ADCB)",
+      "url": "https://www.adcb.com/en/personal/general/sponsorship-management",
+      "route": "Official sponsorship submission portal",
+      "publicFit": "Seeks measurable brand and community impact aligned with business objectives; excludes political, religious, harmful or misaligned initiatives.",
+      "timing": "Proposal at least eight weeks before initiative start.",
+      "cashPotential": "Regional UAE/GCC sponsorship prospect; no published CASHUP fee or budget verified.",
+      "status": "researched-not-contacted",
+      "nextAction": "Qualify UAE audience and a measurable financial-literacy/community/technology initiative; regulated financial content requires legal review."
+    }
+  ],
+  "guardrails": [
+    "No applications, outreach, proposals, contracts, API integrations, paid plans or campaigns without explicit founder approval.",
+    "No new spend authorized; EUR 0.",
+    "Affiliate rates are public marketing terms, not guaranteed final contract terms or CASHUP earnings.",
+    "No wholesale reseller wallet funding or minimum purchase commitments.",
+    "No revenue forecast until audience, conversion, attribution, refunds, costs and payout evidence exist.",
+    "Do not represent CASHUP as an established travel publisher or claim audience figures that have not been measured."
+  ]
+}

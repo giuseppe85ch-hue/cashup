@@ -1,0 +1,61 @@
+# CASHUP GAMES — registro decisioni consolidato
+Data di correzione della provenienza: 24 dicembre 2026
+Ambito: requisiti di catalogo, lancio, mini-giochi, tassonomia, proprietà intellettuale e criteri di conteggio.
+
+## 1. Decisioni quantitative dell'utente recuperate
+- **Catalogo principale:** l'utente ha detto **«più di 25 milioni»** e ha specificato **«25 milioni non lo consideriamo più»** (21 dicembre 2026, 23:34 UTC). Pertanto 25.000.000 esatti non è il target finale: il requisito è superare 25.000.000 di giochi distinti e completi. Il numero totale definitivo e un eventuale tetto superiore non sono specificati.
+- **Mini-giochi:** l'utente ha richiesto **20.000 mini-giochi** in una sezione separata, non conteggiata nel totale principale. Tutti quelli inclusi nel lancio devono essere completi e collaudati.
+- **Numero di giochi completi al lancio nel catalogo principale:** nessuna soglia numerica primaria dell'utente è stata recuperata. Il requisito generale è non lanciare contenuti incompleti: ogni gioco incluso nel lancio deve essere completo, funzionante, testato e approvato. Non attribuire all'utente la cifra di 20.000.000.
+- **6.500.000 mini-giochi:** valore comparso in precedenti riepiloghi dell'assistente; non è una decisione numerica approvata dall'utente. È stato ritirato dalla policy attiva.
+- **20.000.000 giochi completi al lancio:** valore comparso in precedenti riepiloghi dell'assistente; non è una decisione numerica primaria recuperata. È stato ritirato dalla policy attiva.
+
+## 2. Cronologia e conflitti
+Le quantità storiche (100, 200, 600, 1.000 giochi al lancio; cataloghi da 1,5M, 2M, 10M, 25M, 60M e altre cifre; mini-giochi 1.500, 3.000, 20.000 e 6,5M) restano conservate come storia. Non sono tutte contemporaneamente vigenti.
+Il 21 dicembre l'utente ha esplicitamente detto che 25 milioni non bastano più e che il catalogo deve superare 25 milioni. Le ricostruzioni dell'assistente che hanno trasformato questo in 25M esatti, in 20M giochi al lancio o 6,5M mini-giochi non devono prevalere sulle parole dell'utente.
+Il valore di 20.000 mini-giochi separati è la decisione quantitativa utente recuperata più recente per quella sezione.
+
+## 3. Stato effettivo rilevato nel repository
+- Catalogo principale indicizzato: 20.000 concept; non sono 20.000 giochi completi.
+- Registro arcade: 16 prototipi giocabili documentati; non sono release certificate.
+- Mini-giochi indicizzati: 20.000 concept.
+- Mini-giochi autonomi implementati: 4 (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit); non sono release certificate.
+- Giochi principali release-verified: 0 nel registro consultato.
+- Mini-giochi release-verified: 0 nel registro consultato.
+Questi conteggi sono una fotografia del branch e devono essere aggiornati solo con prove di codice, test e QA.
+
+## 4. Tassonomia
+- 345 famiglie di giochi censite.
+- 100 categorie generali redatte.
+- Piano di espansione approvato fino a 600 categorie: 100 redatte + 500 pianificate.
+- 400 ulteriori voci sono proposte non approvate.
+- L'indice di scoperta da 1.000 record è un insieme di livelli diversi (100 esistenti, 500 pianificate, 400 proposte), non 1.000 categorie approvate.
+- La vecchia fotografia di 350 categorie è storica.
+
+## 5. Cosa conta come gioco completo
+Un prodotto conta soltanto se possiede un'identità ludica e un'esperienza sostanzialmente distinta, con loop implementato, regole, controlli, obiettivi e stati terminali; contenuti e asset originali CASHUP o diritti documentati; progressione e salvataggi dove pertinenti; UX completa, accessibilità e localizzazione; compatibilità e QA su dispositivi reali; sicurezza/anti-cheat/moderazione dove pertinenti; test automatici, regressione, prova manuale e approvazione release.
+Concept, schede, scaffold, prototipi, seed, reskin, cambio di colore/nome, difficoltà, rotazioni mappa e variazioni procedurali non contano come giochi completi distinti.
+
+## 6. Proprietà intellettuale e sviluppo
+CASHUP progetta, programma, realizza, testa e mantiene internamente i propri giochi. Non acquistare produzione da studi, freelance o creator esterni. Non usare IP di terzi senza licenza. Strumenti, servizi, asset pack, abbonamenti, cloud a pagamento, licenze, contratti o spese richiedono approvazione esplicita. Le automazioni possono assistere scaffolding e test, ma non trasformano automaticamente una variazione generata in un gioco distinto.
+
+## 7. Pubblico e varietà
+Progettare per bambini, adolescenti, giovani adulti, adulti, anziani e persone con disabilità, con protezioni per minori e accessibilità verificata. Il catalogo deve includere giochi brevi e sessioni profonde/di lunga durata; single-player, cooperativi, competitivi, gestionali, simulativi, educativi, creativi, offline e online dove sostenibile. Nessun premio in denaro o cashback basato su punteggi non verificati; nessun pay-to-win nelle competizioni cash.
+
+## 8. Famiglie e contenuti da preservare
+Preservare giochi da tavolo e carte (dama, bocce, dadi, scacchi, domino, mahjong e giochi regionali); arcade e sale giochi; tornei e sfide; caccia esclusivamente simulata con cani, gruppi e prove; addestramento e cura responsabile degli animali; tiro al piattello e tiro con arco simulati; equitazione, Palio di Siena, salto, trotto, galoppo, carri e polo; pallanuoto, nuoto, gare in mare, vela, canoa e sport acquatici; motorsport, pesca, avventura, strategia, RPG, creatività, educazione, scienza, simulatori, gestionali, social e multiplayer. Conservare tutte le famiglie e categorie registrate nel catalogo, senza restringere il perimetro a questo elenco esemplificativo.
+
+## 9. Governance
+- Policy quantitativa: `games/catalog-policy.json`.
+- Indice catalogo e categorie: `games/catalog-index.json`.
+- Mini-giochi: `games/mini-games/catalog.json`.
+- Registro prototipi: `games/PLAYABLE_GAMES.md`.
+- Regole e fabbrica interna: `games/FACTORY.md`.
+- Ogni aggiornamento numerico deve essere accompagnato dalla fonte utente, dalla data, dallo stato e dai test che ne verificano la coerenza.
+
+
+## Addendum — decisione utente 26 dicembre 2026: chiusura del perimetro giochi per il primo lancio
+
+- La decisione più recente dell'utente sostituisce ogni precedente gate di lancio numerico: per la prima release si usano esclusivamente i **quattro mini-giochi già implementati** — Memory Grid, Reflex Arena, Number Sprint e Brick Orbit.
+- Non sviluppare altri giochi, non aggiungere varianti e non investire altro tempo nell'espansione del catalogo finché non sarà completato il resto dell'ecosistema CASHUP.
+- La modifica riguarda il perimetro del lancio e la priorità temporale; non cancella la visione di lungo periodo dei cataloghi. I precedenti target restano nella cronologia, ma non sono gate attivi del lancio corrente.
+- Stato tecnico: i quattro HTML sono stati rifiniti con fallback per storage locale e correzioni di input/tastiera. Restano necessari test automatici eseguiti, prova runtime, verifica su dispositivi reali, accessibilità e regressione. Non dichiarare i giochi release-verified prima delle evidenze.

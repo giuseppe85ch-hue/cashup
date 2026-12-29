@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "status": "research-and-negotiation-framework-not-contacted",
+  "title": "CASHUP High-Value Partner Acquisition Register",
+  "noSpendAuthorizedEur": 0,
+  "guaranteePolicy": "No guaranteed revenue is assumed. A minimum guarantee exists only if executed in a valid contract with defined amount, currency, term, deliverables, payment schedule, cancellation and remedies.",
+  "platformProspects": [
+    {
+      "id": "NETWORK-001",
+      "name": "impact.com",
+      "type": "publisher partnership marketplace",
+      "publicEvidence": "Official publisher pages describe access to 6,500+ brands and CPA, flat-fee, hybrid, CPL and negotiated performance campaigns; affiliate partner sign-up is advertised as free.",
+      "source": "https://impact.com/partners/affiliate-partners/",
+      "status": "candidate-not-applied",
+      "costCommitment": "none-authorized",
+      "nextAction": "Verify publisher eligibility, Italian entity requirements, media-property requirements, payout terms and advertiser-specific approvals."
+    },
+    {
+      "id": "NETWORK-002",
+      "name": "Awin",
+      "type": "affiliate network",
+      "publicEvidence": "Italian FAQ states 30,000+ brands and advertiser discovery by sector, country and commission type; each advertiser separately reviews publisher applications.",
+      "source": "https://www.awin.com/it/faq",
+      "status": "candidate-not-applied",
+      "costCommitment": "none-authorized",
+      "nextAction": "Verify publisher onboarding fees/terms, eligibility, property approval and individual advertiser terms before applying."
+    },
+    {
+      "id": "NETWORK-003",
+      "name": "CJ",
+      "type": "global affiliate and publisher network",
+      "publicEvidence": "Official publisher pages describe global brands, mobile app, incentive/loyalty and content publisher models; publisher account is described as free in support documentation.",
+      "source": "https://www.cj.com/publisher",
+      "status": "candidate-not-applied",
+      "costCommitment": "none-authorized",
+      "nextAction": "Verify account eligibility, app/site review, geographic restrictions, payout thresholds, advertiser terms and attribution."
+    }
+  ],
+  "directPartnerVerticals": [
+    "Cloud, SaaS, cybersecurity and privacy",
+    "Telecommunications, connectivity and eSIM",
+    "Travel, airlines, hotels and mobility",
+    "Energy, storage, EV and smart home",
+    "Automotive, motorsport and parts",
+    "Electronics, computing, gaming hardware and creator equipment",
+    "Professional education and creator tools",
+    "Retail, luxury, beauty, fragrance and repeat-purchase consumer goods",
+    "Regulated financial and insurance products subject to legal review",
+    "Sports, entertainment, events and major sponsorships"
+  ],
+  "commercialStructures": [
+    "prepaid-fixed-sponsorship",
+    "contractual-minimum-guarantee",
+    "validated-cpa-cpl",
+    "recurring-revenue-share",
+    "fixed-plus-performance-hybrid",
+    "annual-category-or-event-sponsorship",
+    "ip-licensing-fee-plus-royalty"
+  ],
+  "arithmeticScenarios": [
+    {
+      "annualRevenueEur": 1000000,
+      "dealCount": 20,
+      "averageAnnualValueEur": 50000,
+      "classification": "arithmetic-example-not-forecast"
+    },
+    {
+      "annualRevenueEur": 1000000,
+      "dealCount": 10,
+      "averageAnnualValueEur": 100000,
+      "classification": "arithmetic-example-not-forecast"
+    },
+    {
+      "annualRevenueEur": 1000000,
+      "dealCount": 4,
+      "averageAnnualValueEur": 250000,
+      "classification": "arithmetic-example-not-forecast"
+    },
+    {
+      "annualRevenueEur": 1000000,
+      "dealCount": 1,
+      "averageAnnualValueEur": 1000000,
+      "classification": "arithmetic-example-not-forecast"
+    }
+  ],
+  "mandatoryGates": [
+    "verified legal contracting entity and tax details",
+    "live product and measured inventory",
+    "verified audience and performance metrics",
+    "privacy, consent, minors and brand-safety review",
+    "unit economics and currency-specific reconciliation",
+    "founder approval before proposal, spend or signature",
+    "signed agreement and verified counterparty authority",
+    "prepayment or approved credit risk",
+    "tracking and attribution QA before activation",
+    "cash receipt and reconciliation before treating funds as available"
+  ],
+  "statuses": [
+    "prospect",
+    "contacted",
+    "in-negotiation",
+    "proposal-sent",
+    "contract-signed",
+    "earned",
+    "approved",
+    "received",
+    "available"
+  ],
+  "guardrails": [
+    "No revenue or minimum guarantee is represented as certain before enforceable contract and payment conditions.",
+    "No application, outreach, contract, spend, recurring subscription or campaign without explicit founder approval.",
+    "No debt or personal guarantees.",
+    "No fabricated audience, conversion, traffic or inventory metrics.",
+    "No sale of personal data; lead generation requires appropriate notice and legal basis.",
+    "No CASHUP-funded cashback or cash prizes without verified external funding and approval.",
+    "No transfer of CASHUP intellectual property through a sponsorship agreement.",
+    "All currencies and gross/net/cash statuses remain separate."
+  ],
+  "integratedExistingAssets": [
+    "docs/CASHUP-DIRECT-ADVERTISING-PARTNER-SALES-PLAYBOOK-2026-12-21.md",
+    "docs/CASHUP-DIRECT-BRAND-SPONSORSHIP-PROSPECTS-2026-12-21.md",
+    "docs/CASHUP-AFFILIATE-PROSPECT-PRIORITIES-2026-12-21.md",
+    "docs/CASHUP-MEDIA-KIT-AND-SPONSOR-PROPOSAL-2026-12-21.md",
+    "ecosystem/partner-sales-pipeline.html",
+    "ecosystem/affiliate-operations-hub.html",
+    "ecosystem/direct-sponsorship-sales-pipeline.html",
+    "ecosystem/publisher-revenue-dashboard.html",
+    "ecosystem/revenue-settlement-reconciliation.html"
+  ],
+  "activity": {
+    "contacted": 0,
+    "applicationsSubmitted": 0,
+    "proposalsSent": 0,
+    "contractsSigned": 0,
+    "campaignsLive": 0,
+    "cashReceivedEur": 0,
+    "spendAuthorizedEur": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22",
+  "title": "CASHUP esports commercial intermediary and funding routes",
+  "controls": {
+    "research_only": true,
+    "contact_authorized_under_standing_instruction": true,
+    "send_only_after_readiness_review": true,
+    "contract_signature_authorized": false,
+    "spend_authorized_eur": 0,
+    "application_authorized": false
+  },
+  "prospects": [
+    {
+      "id": "eef-commercial-partnerships",
+      "name": "European Esports Federation (EEF)",
+      "type": "commercial sponsorship broker / sales partner",
+      "opportunity": "EEF's official partner page says it published a 14 January 2026 RFP inviting sponsorship brokers, commercial agencies and independent agents to develop long-term commercial partnerships for events, programmes and host-city partnerships.",
+      "cashup_fit": "Potential route for CASHUP to source and develop brand sponsorship relationships around esports and competitions, without paying to sponsor EEF.",
+      "conditions": "RFP details and current acceptance window must be checked directly; CASHUP must demonstrate legal contracting capacity, credible sponsor pipeline, relevant commercial experience, deliverables and compliance. No commission or minimum guarantee is published in the page summary.",
+      "source": "https://eef.gg/partner",
+      "status": "research_only",
+      "priority": "high_after_legal_readiness"
+    },
+    {
+      "id": "teto-games-partner",
+      "name": "TETO Games",
+      "type": "esports agency / sponsorship sales partner",
+      "opportunity": "Official partner programme includes sponsorship sales partners who introduce brands to tournament sponsorship opportunities while TETO manages tournament operations.",
+      "cashup_fit": "Could let CASHUP offer esports activations to brands through an operating partner, avoiding building event operations from zero.",
+      "conditions": "Commission, attribution, client ownership, payment trigger, territory, deliverables and exclusivity must be negotiated in writing. Their published metrics are provider claims, not independently verified.",
+      "source": "https://tetogames.com/corp/en/partners",
+      "status": "research_only",
+      "priority": "medium"
+    },
+    {
+      "id": "esports-foundation-club-program-2027",
+      "name": "Esports Foundation Club Program 2027",
+      "type": "conditional funding programme for established esports clubs",
+      "opportunity": "Official programme states up to USD 100,000 for up to 100 Club Members and up to USD 1 million for up to 32 Club Program Partners; application deadline 31 December 2026 23:59 Riyadh time.",
+      "cashup_fit": "Potential future opportunity only if CASHUP has a genuinely established esports club meeting eligibility and track-record requirements.",
+      "conditions": "Not currently qualified on available evidence: CASHUP has no established esports club, team history, competitive results or verified fan base documented. Do not apply or present CASHUP as an existing club. Deadline is imminent; no application authorized.",
+      "source": "https://ewc-web.prod.esf-systems.com/en/clubprogram",
+      "status": "not_eligible_now",
+      "priority": "defer"
+    }
+  ]
+}
