@@ -10,9 +10,9 @@
   "theme_color": "#08110C",
   "icons": [
     {
-      "src": "/file_00000000e4d0820ab6aea49d5c5ae3db.png",
-      "sizes": "1254x1254",
-      "type": "image/png"
+      "src": "/assets/cashup-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
