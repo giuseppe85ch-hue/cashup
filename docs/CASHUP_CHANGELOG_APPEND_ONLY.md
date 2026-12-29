@@ -1120,3 +1120,12 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Problema osservato:** sullo stesso branch fix GitHub Actions avviava run distinti per push e pull_request; i run native risultavano cancellati durante setup/install prima di completare i test e il build Android.
 - **Correzione:** `concurrency.group` dei workflow `native-app-check.yml` e `cross-platform-check.yml` ora include `${{ github.event_name }}`, così push e pull_request non condividono lo stesso gruppo di cancellazione; run più vecchi dello stesso evento/branch possono ancora essere sostituiti da commit più recenti.
 - **Verifica finale richiesta:** eseguire il native workflow sul head finale e controllare job/step, audit, test e Expo Doctor; non considerare il precedente run candidato come prova sul lockfile committato.
+
+
+## 2026-12-29 — CASHUP-20261229-MARKETPLACE-MAPS-BENCHMARK
+- Creato `docs/CASHUP_MARKET_VALIDATION_MARKETPLACE_MAPS_2026-12-29.md` per division-07 Seller, division-08 Luxury & verified goods, division-26 Marketplace & catalogues e division-33 Maps & Discovery.
+- Etsy Italia: 6,5% commissione transazione + 4% + €0,30 Etsy Payments per Italia, listing fee e regulatory operating fee potenzialmente aggiuntive; costo effettivo supera già 10,5% + €0,30 prima delle altre fee.
+- eBay: dal 1/9/2026 venditori privati SEE hanno 150 listing gratuiti e zero commissioni transazione su eBay.it; condizioni private non comparabili con seller professionali.
+- Shopify Basic EU: €24/mese annuale o €32/mese mensile; benchmark store proprietario, non marketplace.
+- Google Maps Platform: free usage caps per SKU/categoria (Essentials 10k, Pro 5k, Enterprise 1k mensili per la maggior parte degli SKU); Dynamic Maps $7/1.000, Geocoding $5/1.000, Autocomplete $2.83/1.000, Place Details Essentials $5/1.000 oltre soglia; Embed/SDK con condizioni e limiti specifici.
+- Via candidata: seller SaaS e affiliate link-out prima del marketplace transazionale; directory/mappe embed e dataset verificati prima di chiamate Places/Routes a consumo. Nessuna API key, billing, seller o merchant contattato.
