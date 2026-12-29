@@ -1293,3 +1293,18 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Gate di ecosistema:** log nativo conferma test di protezione capitale e matrice costi/finanziamento con 33 divisioni; il gate nativo completo termina SUCCESS.
 - **Release Android:** SKIPPED (manual-only), nessun APK generato.
 - **Nota:** la CI sopra verifica il commit che contiene la modifica codice e il test. Le modifiche successive al solo changelog/index restano documentali; PR #47 rimane aperta, draft e non merged.
+
+
+## 2026-12-29 — CASHUP-20261229-PR47-CONTINUATION-RECHECK
+- **Richiesta/origine:** prosecuzione richiesta dall'utente; nuova verifica read-only del repository e della PR #47.
+- **Branch/head verificato:** `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`, commit `a4de9e24b065f4063220e9e1377edb9460d1e906` (commit documentale relativo al Competition Network).
+- **PR #47:** open, draft, non merged; base `feature/cashup-motorsport-world-foundation-2026-12-27`. Nessun merge o deploy eseguito.
+- **Native CI sul head corrente:** run `52627386874` COMPLETED/SUCCESS; `expo-check` SUCCESS, `android-release` SKIPPED. Questo run non ha generato un nuovo APK.
+- **Android build precedente:** run `52573625351` aveva completato build APK, verifica bundle embedded e installazione/avvio emulatore CI; resta una prova CI/emulatore e non sostituisce test fisico Xiaomi. Non attribuire tale build al head corrente senza una nuova build sullo stesso SHA.
+- **Workflow residui sul head corrente:** `product-workspaces` run `52627380473` e `cross-platform-check` run `52627379023` conclusi FAILURE; l'API GitHub restituisce zero job per entrambi, anche tramite endpoint jobs. Non sono disponibili log di job e la causa resta indeterminata; non dichiarare i test interni eseguiti né applicare correzioni speculative.
+- **Steps:** riletta la logica Kotlin. `TYPE_STEP_COUNTER` incrementa il totale; `TYPE_STEP_DETECTOR` è solo diagnostico; l'accelerometro non classifica il movimento; il fallback `!detectorRegistered` continua ad accettare delta raw senza corroborazione. L'audit causale esistente resta valido. Nessun algoritmo può essere dichiarato corretto senza tracce sincronizzate e prova fisica.
+- **UI/WebView:** confermata la dipendenza dell'APK dall'URL remoto `EXPO_PUBLIC_CASHUP_URL` con fallback Cloudflare; la build nativa non dimostra quale revisione/cached content venga visualizzata sul telefono. La precedente revisione CSS e l'icona sono respinte e non definitive.
+- **Gate fisici:** 15 minuti immobile (target 0), 100 oscillazioni braccio (massimo 2 falsi), 100 e 1.000 passi reali (±5%), prove telefono in mano/tasca e foreground/background. Restano da eseguire sul dispositivo dell'utente; l'assistente non può simulare la prova fisica.
+- **Decisione di sicurezza:** punti/premi restano disabilitati finché accuratezza fisica ripetibile e antifrode server-side non sono dimostrate.
+- **Governance:** nessuna modifica Supabase live, spesa, provider, partner, contratto, pubblicazione o deploy produzione. Ecosistema completo preservato.
+- **Stato del lavoro in questo checkpoint:** verifica e riconciliazione documentale eseguite; nessuna modifica al codice Steps/UI, nessuna nuova APK e nessuna correzione CI dichiarata. Prossimo lavoro ammesso: acquisire i log/causa dei workflow a zero job, introdurre diagnostica Steps sincronizzata e revisione UI basata sulla revisione remota effettivamente servita, quindi ripetere CI sul medesimo head e test fisico.
