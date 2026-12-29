@@ -93,6 +93,8 @@ jobs:
           npm run test:division-monetization-map
           npm run test:module-economic-traceability
           npm run test:division-module-coverage
+          npm run test:competition-network-core
+          npm run test:competition-network
           npm run test:revenue-reconciliation
       # Validates all indexed main-game shards and their authoritative index; concepts are not release-ready games.
       - name: Generate and validate premium CASHUP launcher icon
