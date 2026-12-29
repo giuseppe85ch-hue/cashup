@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="emerald" x1="180" y1="170" x2="820" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75F5C2"/><stop offset=".48" stop-color="#25D99A"/><stop offset="1" stop-color="#087B63"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="590" y1="270" x2="790" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0B1"/><stop offset=".55" stop-color="#E9C66D"/><stop offset="1" stop-color="#B98631"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="390" y1="590" x2="650" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A1F4FF"/><stop offset="1" stop-color="#43BFD5"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M715 250A322 322 0 1 0 752 690" stroke="#35E6A1" stroke-opacity=".16" stroke-width="76"/>
+    <path d="M700 268A322 322 0 1 0 752 690" stroke="url(#emerald)" stroke-width="82" filter="url(#glow)"/>
+    <path d="M695 270L790 270L790 365" stroke="url(#gold)" stroke-width="58"/>
+    <path d="M340 650H440V560H535V470H630" stroke="url(#cyan)" stroke-width="58"/>
+    <path d="M570 470H630V530" stroke="url(#gold)" stroke-width="22"/>
+  </g>
+  <circle cx="630" cy="470" r="20" fill="#FFF1BC"/>
+  <path d="M790 180L808 228L856 246L808 264L790 312L772 264L724 246L772 228Z" fill="url(#gold)"/>
+</svg>
