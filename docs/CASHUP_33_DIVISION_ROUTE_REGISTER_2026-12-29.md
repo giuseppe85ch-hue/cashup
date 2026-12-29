@@ -453,3 +453,14 @@ Fonti: `ecosystem/cost-funding-matrix.json`, `ecosystem/module-economic-traceabi
 - Registrare separatamente proposta, approvazione specifica, test, pilota, incasso riconciliato e margine misurato.
 - Aggiornare in modo append-only la cronologia delle decisioni; conservare strategie scartate con motivazione, senza cancellare lo scope.
 - Nessuna spesa, provider, contratto, contatto, deploy o attivazione senza approvazione specifica e copertura di cassa.
+
+
+
+## Addendum 30/12/2026 — registry reconciliation, authoritative current counts
+A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module-specifications.json`, `ecosystem/module-economic-traceability.json` and `ecosystem/cost-funding-matrix.json` on this branch confirms:
+- 89 module registry entries, 89 unique module IDs, 89 specifications and 89 unique economic traceability mappings.
+- No missing specification, missing mapping or orphan mapping across the 89 registered modules.
+- 33 economic divisions; all 33 have at least one module mapping (zero divisions without a mapped module).
+- Registry statuses: 1 `active`, 10 `beta`, 78 `planned`.
+- This supersedes the earlier snapshot in this document that reported 84 modules / 27 mapped divisions / 6 gaps. The five additional dedicated modules recorded in the 29/12 addendum are now present in all four source registries.
+- **Critical interpretation:** structural coverage is not feature completion. The 78 `planned` modules remain planned; `active`/`beta` labels do not certify release readiness, production functionality, user QA, legal compliance, paying customers or positive margins. Per-division market research and final route-to-market approvals remain outstanding where not evidenced separately.
