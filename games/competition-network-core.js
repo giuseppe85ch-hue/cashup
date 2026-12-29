@@ -128,6 +128,7 @@
     const ends = Date.parse(event.endsAt);
     if (event.state === "draft") {
       if (!event.title || !event.rules || !event.scoring.metric || !event.tieBreakers.length) fail("Event publication requirements incomplete");
+      if (now >= starts) fail("Event cannot be published after its scheduled start");
     }
     if (event.state === "published" && now >= starts) fail("Registration must open before event start");
     if (event.state === "registration-open") {
