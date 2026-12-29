@@ -1044,3 +1044,8 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - Sei divisioni senza modulo collegato nel crosswalk corrente: division-05, division-06, division-23, division-25, division-27, division-32. Scope preservato; mapping/progettazione da completare.
 - Gap ad alto impatto registrati: Steps beta e contapassi contestato nel test fisico; Games beta e catalogo non produzione; wallet/rewards/commerce per lo più planned; strumenti economici in beta non collegati automaticamente a incassi reali.
 - Audit documentale del registry, non QA applicativo. Nessuna modifica live o spesa.
+
+
+## 2026-12-29 — CASHUP-20261229-CROSSWALK-TRANSVERSAL-CORRECTION
+- Corretto il mapping inverso delle divisioni trasversali: division-01 core, division-28 advertising, division-29 affiliate/partner, division-30 localization, division-31 trust/safety e division-32 customization sono ora esplicitate come overlay sulle superfici applicabili, non associate a una sola superficie per errore.
+- Le 26 superfici mantengono le classificazioni funzionali free/paid/advertising/affiliate/partner; i mapping restano semantici e non dimostrano implementazione o ricavi.
