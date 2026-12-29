@@ -1005,3 +1005,9 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Rettifica crosswalk:** le 26 superfici monetizzazione usano identificativi funzionali diversi dagli ID divisione; non è corretto fare join testuale diretto. Serve riconciliazione semantica, senza associazioni arbitrarie.
 - **Documento:** `docs/CASHUP_33_DIVISION_ROUTE_REGISTER_2026-12-29.md`.
 - **Limiti:** registro di baseline derivato dai file, non ricerca di mercato completata, non approvazione di strategie, non prova di ricavi o collaudi. Nessuna spesa/attivazione autorizzata.
+
+
+## 2026-12-29 — CASHUP-20261229-33-ROUTES-AND-PR-AUDIT
+- **Percorsi:** create ipotesi iniziali di route-to-market, esperimento minimo e gate per tutte le 33 divisioni in `docs/CASHUP_33_DIVISION_ROUTE_STRATEGY_CANDIDATES_2026-12-29.md`. Sono ipotesi da validare con ricerca fonti, domanda, prezzi, costi e approvazione specifica; non sono ricavi o strategie attivate.
+- **PR/CI:** snapshot e dipendenze documentati in `docs/CASHUP_PULL_REQUEST_DEPENDENCY_AND_CI_AUDIT_2026-12-29.md`. #32 ampia; #46 si basa sull'head #32; #47 si basa sull'head #46; #41/#42/#44/#45 risultano dirty e necessitano riconciliazione; #43 clean ma da verificare. Sul head #47, product-workspaces e cross-platform falliti, native-app in corso. API jobs dei run falliti ha restituito zero job, quindi causa non attribuita.
+- **Sicurezza:** nessuna PR modificata/unita, nessun rebase/cherry-pick, deploy o intervento live; nessuna spesa o contatto commerciale.
