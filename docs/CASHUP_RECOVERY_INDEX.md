@@ -557,3 +557,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 
 - `CASHUP_33_DIVISION_ROUTE_STRATEGY_CANDIDATES_2026-12-29.md`: prima ipotesi candidata di percorso commerciale, esperimento minimo e gate per tutte le 33 divisioni. Ipotesi non validate, nessuna attivazione autorizzata.
 - `CASHUP_PULL_REQUEST_DEPENDENCY_AND_CI_AUDIT_2026-12-29.md`: snapshot topologia PR #32, #41–#47, sovrapposizioni/dipendenze e CI sul head #47; PR dirty e failure documentati senza merge.
+
+- `CASHUP_UNIT_ECONOMICS_AND_CASH_GATES_2026-12-29.md`: formule e gate economici per tutte le 33 divisioni, KPI unitari, break-even, CAC, TCO e stop/go; include esempio PSP basato su prezzi pubblici non vincolante.
+- `CASHUP_26_TO_33_MONETIZATION_CROSSWALK_2026-12-29.md`: crosswalk semantico many-to-many fra le 26 superfici di monetizzazione e tutte le 33 divisioni, con overlay trasversali e cautele contro doppi conteggi.
+- `CASHUP_EU_ITALY_COMPLIANCE_GATES_2026-12-29.md`: baseline preliminare UE/Italia su minori, pubblicità, DSA, AI Act, pagamenti, affiliazioni e gate per piloti live; non è parere legale.
