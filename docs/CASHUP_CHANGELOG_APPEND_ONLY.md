@@ -949,3 +949,13 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Origine:** preparazione della prossima build installabile per il test fisico.
 - **Modifica:** versione Android incrementata a `1.0.1` / `versionCode: 2`, così il nuovo APK è identificabile come revisione successiva e non viene confuso con il pacchetto già installato.
 - **Gate:** l'APK resta non distribuibile finché generazione PNG, Expo Doctor, build, verifica bundle, installazione e avvio emulator non risultano superati.
+
+
+## 2026-12-29 — CASHUP-20261229-ROOT-CAUSE-001 — audit causale dopo rifiuto APK 1.0.1
+- **Origine:** prova diretta utente su Xiaomi: interfaccia ancora inaccettabile, icona rifiutata, movimenti del braccio ancora conteggiati come passi.
+- **Audit Steps:** `TYPE_STEP_COUNTER` è l'unica fonte che incrementa il totale; `TYPE_STEP_DETECTOR` è solo diagnostico e la corroborazione è permissiva quando non risulta registrato (`!detectorRegistered`); accelerometro registra solo campioni e massima accelerazione, non classifica camminata/braccio. Il gate 3,2 passi/s + 2 è anti-burst, non classificatore. Il falso positivo osservato è quindi compatibile con il codice attuale.
+- **Audit UI:** `index.html` ha stili inline e carica due fogli CSS sovrapposti; entrambi ridefiniscono token/componenti e il foglio mobile aggiunge selettori molto specifici. `App.js` carica una WebView da URL remoto, perciò la build APK da sola non certifica quale revisione remota/cache venga mostrata sul device.
+- **Decisione:** la precedente revisione CSS non è accettata come risultato; occorre identificare URL/commit realmente caricati, consolidare il design system e riprogettare schermate core. L'icona geometrica attuale è rifiutata e resta non definitiva.
+- **Deliverable:** `docs/CASHUP_STEPS_WEBVIEW_AND_VISUAL_CASCADE_ROOT_CAUSE_AUDIT_2026-12-29.md`.
+- **Gate:** tracce temporali sensori reali, test fisici ripetibili, screenshot Android del contenuto remoto e approvazione esplicita dell'identità. Punti/premi restano sospesi.
+- **Governance:** PR #47 draft/open/non-merged; nessun merge, deploy produzione, modifica Supabase live, spesa o provider activation.
