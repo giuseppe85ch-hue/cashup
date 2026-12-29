@@ -1017,3 +1017,10 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Aggiornamento:** aggiunta un'alternativa B per ciascuna delle 33 divisioni nel documento `docs/CASHUP_33_DIVISION_ROUTE_STRATEGY_CANDIDATES_2026-12-29.md`.
 - **Scopo:** evitare che la prima ipotesi venga trattata come scelta predefinita; confrontare almeno A/B e ricercare C/ibrido quando opportuno.
 - **Stato:** tutte le 66 direzioni sono ipotesi candidate da verificare; nessuna strategia specifica è approvata o attivata, nessun ricavo/partner è dichiarato, nessuna spesa autorizzata.
+
+
+## 2026-12-29 — CASHUP-20261229-ECONOMICS-COMPLIANCE-CROSSWALK
+- **Unit economics:** creato `docs/CASHUP_UNIT_ECONOMICS_AND_CASH_GATES_2026-12-29.md` con formule RNI/CVU/MCU/break-even/CAC/TCO, scenari downside e KPI distinti per tutte le 33 divisioni. Nessun prezzo o costo interno è inventato; le voci non quotate restano bloccanti.
+- **Crosswalk:** creato `docs/CASHUP_26_TO_33_MONETIZATION_CROSSWALK_2026-12-29.md`, riconciliazione semantica many-to-many delle 26 superfici con tutte le 33 divisioni; evidenzia overlay trasversali, responsabilità e prevenzione doppio conteggio. Le associazioni restano candidate da validare.
+- **Compliance:** creato `docs/CASHUP_EU_ITALY_COMPLIANCE_GATES_2026-12-29.md` usando fonti ufficiali UE/Italia su DSA, consenso minori, AI Act, trasparenza ads e pagamenti. Baseline preliminare, non parere legale o certificazione.
+- **Economia:** nessun provider scelto, nessuna spesa autorizzata, nessun incasso/partner dichiarato, nessuna modifica live o pubblicazione.
