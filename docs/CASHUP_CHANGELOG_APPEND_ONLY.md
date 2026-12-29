@@ -1241,3 +1241,11 @@ Il blocco immediatamente precedente, aggiunto senza la propria intestazione dura
 - **Documentazione:** `games/COMPETITION_NETWORK_CORE.md`; policy aggiornata con capacità e confini reali.
 - **CI:** le prime esecuzioni hanno trovato errori nei fixture di test durante l'introduzione delle finestre temporali e dei tie-breaker; corretti nei commit successivi. La verifica del commit finale è in corso e non viene dichiarata PASS finché la run esatta non termina.
 - **Governance:** nessuna route resa live, nessuna migrazione Supabase, nessuna spesa, provider, premio, pagamento, deploy, APK o pubblicazione.
+
+
+## 2026-12-29 — CASHUP-20261229-COMPETITION-ENGINE-APPEALS-CI-PASS
+- **Estensione funzionale:** aggiunta `resolveAppeal`, con decisioni moderator/admin `upheld` o `overturned`; l'overturn aggiorna l'esito del risultato e ricalcola la classifica. L'archiviazione è bloccata finché esistono ricorsi pendenti.
+- **Determinismo:** tie-breaker espliciti e confronto stabile degli identificativi; test del pari punteggio risolto tramite prima submission valida.
+- **CI verificata:** native workflow push run `52624886486`, commit `619ad4c14b60d8ccf488557257b84cfb82bab094`, SUCCESS. Nel job `expo-check`: `test:competition-network-core` PASS e `test:competition-network` PASS; test core conferma lifecycle 10 stati, idempotenza, review moderata, 1 ricorso e PASS. Tutti gli altri step del job native risultano SUCCESS; Android release SKIPPED (manual-only).
+- **Stato prodotto:** il motore resta logica locale, non un servizio online. Nessuna route live, backend, database, auth, matchmaking, premi o pagamenti.
+- **Confini:** i ricorsi sono gestiti dal motore di dominio locale; restano necessari backend affidabile, identità/ruoli verificati, evidenze anti-cheat, persistenza e test di sicurezza prima dell'uso reale.
