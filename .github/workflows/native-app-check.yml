@@ -7,7 +7,7 @@ concurrency:
 on:
   workflow_dispatch:
   push:
-    branches: [main, "integration/**", "feature/**"]
+    branches: [main, "integration/**", "feature/**", "fix/**"]
     paths:
       - "App.js"
       - "app.json"
