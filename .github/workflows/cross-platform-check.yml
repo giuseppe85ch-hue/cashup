@@ -1,7 +1,7 @@
 name: CASHUP cross-platform checks
 
 concurrency:
-  group: cashup-cross-platform-${{ github.ref }}
+  group: cashup-cross-platform-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 on:
