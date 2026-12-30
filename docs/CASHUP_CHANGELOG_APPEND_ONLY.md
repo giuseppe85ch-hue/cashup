@@ -1408,3 +1408,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - File aggiornato con commit `cca123b4bb225d0cb1a3ccf07822890ba87a4a61` sul branch di lavoro.
 - I test sono stati aggiunti al sorgente, ma non è stata eseguita qui la suite Node né osservato un risultato CI per questo commit. Stato: test aggiunti, esecuzione pendente; Rally Frontier resta prototipo, non release-ready.
 - Nessuna modifica a Supabase live, nessun deploy, merge, spesa o attivazione provider.
+
+
+## 30/12/2026 — CASHUP all-fronts deadline acceleration
+- User superseded the 28 February 2027 target with 31 January 2027 and explicitly requested substantive parallel execution across all 33 divisions.
+- Added `ecosystem/33-division-execution-board-2027-01-31.json`: 33 individual work packages, deliverables, acceptance gates, evidence requirements and compressed checkpoints.
+- Added `scripts/test-33-division-deadline.cjs`, registered `test:33-division-deadline` in `package.json`, and wired the test into `.github/workflows/cross-platform-check.yml`.
+- Updated accelerated completion directive and appended this decision to the recovery index/master ledger and 33-division programme.
+- Validation boundary: source artifacts added; test execution and CI result not yet observed. Board status does not imply implementation completion. No merge, production deployment, live Supabase change, provider activation, spending or contract.
