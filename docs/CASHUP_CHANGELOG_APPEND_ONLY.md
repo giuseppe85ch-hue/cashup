@@ -1538,3 +1538,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Conteggi correnti non alterati:** main 20.000 concept, 16 prototipi, 0 release-verified; mini 20.000 concept indicizzati, 5 prototipi documentati, 0 release-verified. Mancano 5.000 concept mini da ideare/indicizzare; non vengono creati record segnaposto. I 20.000 concept esistenti non equivalgono a giochi completi.
 - **Distinzione di scala:** il catalogo procedurale di varianti/configurazioni non è un insieme di giochi completi e non viene contato nei 30 milioni. Le varianti, i reskin e le combinazioni automatiche non aumentano il conteggio dei giochi completi.
 - **Stato:** requisiti e gate aggiornati nel branch; obiettivi non raggiunti; fattibilità entro la scadenza non garantita; nessuna spesa, merge, deploy o pubblicazione eseguiti.
+
+
+## 2026-12-30 — CASHUP-20261230-RECOVERY-ALIGNMENT-013
+- **Origine:** chiusura del ciclo di aggiornamento della nuova decisione giochi 30M/25K.
+- **Modifiche:** aggiunti addendum append-only a docs/CASHUP_RECOVERY_INDEX.md e docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md per rendere immediatamente visibili i target correnti, l'espansione senza limite, i conteggi verificati e lo stato CI.
+- **Commit:** recovery index `eccd2cc3072989272f13adbb2d51aa34640760e1`; master ledger `c1b7c8e9e1176f6143080cbf89e58689d69dd68d`.
+- **Stato:** continuità aggiornata; cronologia precedente conservata; nessun risultato QA simulato.
