@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "section": "CASHUP Mini-Games",
   "catalogType": "separate-sharded-mini-game-catalog",
-  "targetCount": 60000,
+  "targetCount": 500000,
   "count": 20000,
   "shardCount": 10,
   "shards": [
@@ -18,16 +18,19 @@
     "games/mini-games/catalog-10.json"
   ],
   "excludedFromMainGamesTarget": true,
-  "completionPolicy": "User decision 2026-12-30: 60,000 distinct mini-games must be independently complete, playable, QA-passed and release-approved by 2027-01-07. This is a milestone, not a cap; the catalogue is continuously expandable beyond 60,000. Current indexed concept count remains 20,000, current prototypes 5, release-verified 0. Concepts, generated variants and index records do not count as complete games.",
-  "status": "Target 60,000 release-verified mini-games by 2027-01-07; current 20,000 concepts indexed, 5 prototypes documented, 0 release-verified. Catalogue expandable without a fixed upper limit.",
+  "completionPolicy": "User decision 2026-12-30: 500,000 distinct mini-games must be independently complete, playable, QA-passed and release-approved by 2027-01-07. This is a milestone, not a cap; the catalogue is continuously expandable beyond it. Every individual mini-game also requires 100,000,000,000 meaningful playable progression units. Current indexed concept count remains 20,000, prototypes 5, release-verified 0.",
+  "status": "Target 500,000 release-verified mini-games by 2027-01-07; current 20,000 concepts indexed, 5 prototypes documented, 0 release-verified. Per-title progression target: 100 billion. Catalogue expandable without a fixed upper limit.",
   "currentIndexedConceptCount": 20000,
   "currentPlayableCount": 0,
-  "requiredLaunchReadyCount": 60000,
+  "requiredLaunchReadyCount": 500000,
   "currentPlayablePrototypeCount": 5,
   "currentReleaseVerifiedCount": 0,
-  "statusClarification": "20,000 indexed concepts; 5 standalone playable prototypes documented; 0 release-verified. Target 60,000 by 2027-01-07, leaving 40,000 concept records to author and index; target is not a cap.",
-  "targetProvenance": "User decision dated 2026-12-30: raise the mini-game milestone to 60,000 by 2027-01-07 and keep the catalogue continuously expandable.",
+  "statusClarification": "20,000 indexed concepts; 5 standalone playable prototypes documented; 0 release-verified. Target 500,000 by 2027-01-07; current evidence is not inflated.",
+  "targetProvenance": "User decision dated 2026-12-30: supersede 60,000 mini-games and 2 billion progression units per title with 500,000 mini-games and 100 billion per-title progression.",
   "releaseDeadline": "2027-01-07",
   "catalogExpandable": true,
-  "expansionMode": "continuous-no-fixed-upper-limit"
+  "expansionMode": "continuous-no-fixed-upper-limit",
+  "launchTargetCount": 500000,
+  "progressionTargetPerGame": 100000000000,
+  "progressionStandard": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"
 }
