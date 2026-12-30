@@ -1064,3 +1064,14 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - **Specifiche canoniche:** `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`; `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
 - **Implementazione:** policy/catalog-index, validator e board 33 divisioni aggiornati; documentazione Factory, registro playable, mini-giochi, decisioni e recovery allineata.
 - **Stato:** decisione e governance documentate; contenuti, implementazioni, verifiche e rilasci effettivi restano da eseguire e provare. Non attribuire livelli o aggiornamenti non eseguiti. Nessun deploy/merge/spesa/pubblicazione autorizzato automaticamente.
+
+
+## Decisione più recente — 500 milioni di livelli per ogni gioco (30/12/2026)
+
+- L'utente ha innalzato il requisito per ogni singolo gioco CASHUP a **500.000.000 di livelli o unità equivalenti di progressione significative e realmente giocabili**, inclusi mini-giochi, tutti i generi e tutte le categorie.
+- La nuova soglia sostituisce i precedenti requisiti per titolo di 1.000.000 e 30.000.000. Non cambia i target distinti di quantità di giochi nel catalogo main e mini.
+- Ogni livello/unità deve essere identificabile e versionato, giocabile, significativo e sottoposto a validazione di solvibilità, fairness, difficoltà, anti-duplicazione, runtime, accessibilità e regressione. I seed teorici, reskin, varianti cosmetiche e record non giocabili non contano.
+- Il ciclo permanente di aggiornamenti periodici si applica a tutte le 33 divisioni e a ogni gioco, app, prodotto, servizio, piattaforma, API e strumento CASHUP. Seguire ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md.
+- La soglia è già riportata nello standard games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md, nella policy e nell'indice catalogo; il validator controlla la soglia. La realizzazione e la verifica per ciascun gioco restano da eseguire: nessun titolo è automaticamente dichiarato conforme.
+- Changelog append-only: CASHUP-20261230-500M-LEVELS-017.
+- Nessun merge, deploy, spesa, contratto, provider activation o modifica Supabase live autorizzati.
