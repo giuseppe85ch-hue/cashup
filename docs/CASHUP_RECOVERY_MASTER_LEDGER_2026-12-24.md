@@ -1149,3 +1149,20 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - Aggiornato scripts/test-game-taxonomy-expansion.cjs per confrontare i nuovi target; i conteggi correnti (main 0 release-verified, mini 0 release-verified) restano distinti e invariati.
 - Dependency security verification PASS; expo-check PASS; quality-suite FAIL per il test tassonomia; android-release SKIPPED perché dipende dalla quality suite. Cross-platform pending; product-workspaces FAILURE con zero job esposti, causa non determinata.
 - Correzione in branch; nuova CI da verificare. Nessun merge, deploy, modifica Supabase live, spesa o attivazione provider.
+
+
+## 30/12/2026 — Latest superseding CASHUP GAMES directive: 90M / 500K / 100B
+
+The user's latest explicit instruction supersedes the operational targets recorded earlier on 30/12/2026. Preserve earlier values as history; do not use them as current targets.
+
+- Main games: **90,000,000** distinct complete, genuinely playable and independently release-verified titles.
+- Mini-games: **500,000** distinct complete, genuinely playable and independently release-verified titles, in a separate catalogue excluded from the main total.
+- Progression: **100,000,000,000** meaningful, genuinely playable levels or genre-equivalent progression units for every individual main game and every individual mini-game. This is per title, not pooled.
+- No fixed upper limit applies to either catalogue or progression.
+- The prior target date **2027-01-07** remains the recorded milestone; targets are not proof of feasibility or completion.
+- Taxonomy: preserve **345 families**; approved detailed plan remains **600 categories** (100 authored/defined + 500 planned); retain the previous **400 unapproved proposals** and add **100 new proposed categories**, IDs 1001–1100. New index totals: **1,100 records = 600 approved-plan records + 500 unapproved proposals**. Do not silently approve or author proposals.
+- Expansion proposal register: `games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md`, with 20 candidate umbrella sections, 100 category ideas and cross-cutting game-system proposals.
+- Current evidence counters remain unchanged: main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 concepts / 5 prototypes / 0 release-verified. Targets do not create content.
+- Requirements and documentation have been aligned in `games/catalog-policy.json`, `games/catalog-index.json`, `games/families.json`, `games/mini-games/catalog.json`, `games/mini-games/README.md` and `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+- Security, accessibility, rights, privacy, anti-cheat, runtime/device QA and release approval gates remain mandatory. No merge, deployment, production change, Supabase live change, spend, contract or provider activation is authorized by this update.
+- Changelog event: `CASHUP-20261230-GAME-90M-500K-100B-028`.
