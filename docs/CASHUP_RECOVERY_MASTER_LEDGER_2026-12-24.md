@@ -1090,3 +1090,15 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - **Stato al momento della registrazione:** standard documentato; audit e implementazione per componente non ancora completati. L'audit Supabase storico del 24/12 resta evidenza datata, non attestazione attuale; tra i punti da rivalutare: quattro tabelle RLS senza FORCE RLS, protezione password compromesse, webhook replay/timestamp e divergenza migrazioni live/branch. Nessuna modifica live eseguita.
 - **Governance e limiti:** monitoraggio dove tecnicamente/legittimamente disponibile; revisione settimanale vulnerabilità/incidenti; readiness mensile; revisione architettura/rischio trimestrale; fix critici fuori ciclo. Nessuna spesa, contratto, provider security, modifica produzione/Supabase, merge o deploy autorizzati da questa decisione.
 - **Changelog append-only:** `CASHUP-20261230-UNIVERSAL-SECURITY-019`.
+
+
+## Addendum 2026-12-30 — audit read-only sicurezza live
+
+- Audit puntuale del progetto Supabase live `fzcricigqqpzcujrenkf` (PostgreSQL 17) registrato in `security/CASHUP_LIVE_SECURITY_AUDIT_2026-12-30.md`.
+- Evidenze: RLS ownership non impedisce la falsificazione dei propri dati se il client ha policy INSERT/UPDATE/DELETE; `player_game_progress` espone scritture client su livello/punteggio/progress; `cashup_daily_steps` consente scrittura client dei passi. Questi dati non devono autorizzare premi/competizioni senza una pipeline di verifica server-side.
+- Supabase Security Issues: leaked-password protection disabled; tre funzioni SECURITY DEFINER eseguibili da authenticated (`cashup_claim_verified_ad_reward`, `cashup_claim_verified_mission`, `cashup_record_app_visit`). I corpi ispezionati verificano auth.uid e ownership delle righe premio/missione, ma grants/schema/search_path vanno riesaminati e testati.
+- Edge Function `cashup-ad-reward-verify`: ACTIVE, `verify_jwt=false`; richiede HMAC con segreto provider e scrive con service role. Endpoint potenzialmente corretto per callback provider, ma necessita verifica del protocollo provider, timestamp/expiry, binding utente/placement/reward, unique event e replay protection. Non disabilitare alla cieca callback provider.
+- Quattro tabelle hanno RLS senza FORCE RLS; valutare ownership/grants e compatibilità prima di intervenire.
+- Nessun ledger di pagamenti/acquisti/subscription/entitlements è stato identificato nelle tabelle public esaminate; non è prova di assenza altrove, ma richiede inventario dedicato.
+- **Stato:** solo audit read-only; nessuna correzione, modifica Auth, migrazione, deploy, chiave/provider, spesa o operazione live effettuata. Findings ancora aperti. Non dichiarare CASHUP inviolabile o security-ready.
+- **Changelog:** `CASHUP-20261230-LIVE-SECURITY-AUDIT-021`.
