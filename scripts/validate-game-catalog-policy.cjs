@@ -14,6 +14,34 @@ const indexLevelPolicy = catalogIndex.universalLevelProgression;
 if (!fs.existsSync(path.join(root, "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"))) failures.push("universal level progression standard document missing");
 if (!levelPolicy || levelPolicy.standardPath !== "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md" || levelPolicy.minimumPlayableProgressionUnitsPerGame !== 500000000 || levelPolicy.appliesTo !== "every-individual-game-including-mini-games" || levelPolicy.continuousExpansion !== true || levelPolicy.fixedFinalLevel !== false || levelPolicy.proceduralContentRequiresValidation !== true) failures.push("universal per-game 500-million progression policy missing or stale");
 if (!indexLevelPolicy || JSON.stringify(indexLevelPolicy) !== JSON.stringify(levelPolicy)) failures.push("catalogue index progression policy does not match the canonical policy");
+
+const productsRoot = path.join(root, "games/products");
+function findGameManifests(directory) {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) return findGameManifests(fullPath);
+    return entry.isFile() && entry.name === "game.json" ? [fullPath] : [];
+  });
+}
+const productGameManifests = findGameManifests(productsRoot);
+if (productGameManifests.length === 0) failures.push("no product game manifests found for per-title progression validation");
+for (const manifestPath of productGameManifests) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    const progression = manifest.progressionPlan;
+    if (!progression || progression.standardPath !== "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md" || progression.minimumPlayableProgressionUnitsPerGame !== 500000000 || progression.continuousExpansion !== true || progression.fixedFinalLevel !== false) {
+      failures.push("per-game 500-million progression declaration missing or stale: " + path.relative(root, manifestPath));
+    }
+    const counts = progression?.counts;
+    if (!counts || ["designed","generated","validated","playable","releaseApproved","live"].some((key) => !Number.isInteger(counts[key]) || counts[key] < 0)) {
+      failures.push("per-game progression evidence counters missing or invalid: " + path.relative(root, manifestPath));
+    }
+  } catch (error) {
+    failures.push("invalid game manifest " + path.relative(root, manifestPath) + ": " + error.message);
+  }
+}
+
 const evolutionPolicy = policy.continuousEvolutionStandard;
 const indexEvolutionPolicy = catalogIndex.continuousEvolutionStandard;
 if (!evolutionPolicy || evolutionPolicy.standardPath !== "ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md" || evolutionPolicy.weeklyBacklogReview !== true || evolutionPolicy.monthlyReleaseReadinessReview !== true || evolutionPolicy.quarterlyProductHealthReview !== true || evolutionPolicy.criticalFixesOutOfCycle !== true || evolutionPolicy.productionReleaseRequiresQualityGatesAndApproval !== true) failures.push("continuous product evolution policy missing or stale");
@@ -55,4 +83,4 @@ if (failures.length) {
   console.error(failures.join("\\n"));
   process.exit(1);
 }
-console.log(JSON.stringify({perGameMinimumProgressionUnits: levelPolicy.minimumPlayableProgressionUnitsPerGame, progressionAppliesToMiniGames: true, progressionStandard: levelPolicy.standardPath, families: families.count, familyTaxonomyCategories: categories.size, discoveryCategoryRecords: catalogIndex.categories.length, discoveryCategoryStatusCounts: categoryStatusCounts, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainReleaseVerifiedTargetByDeadline: policy.mainCatalog.requiredReleaseVerifiedByDeadline,\n  currentReleaseVerifiedMainGames: policy.mainCatalog.currentReleaseVerifiedCount, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameReleaseVerifiedTargetByDeadline: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGamePrototypes: policy.miniGames.currentPlayablePrototypeCount, releaseVerifiedMiniGames: policy.miniGames.currentReleaseVerifiedCount, miniGamesSeparate: true, result: "PASS"}, null, 2));
+console.log(JSON.stringify({perGameMinimumProgressionUnits: levelPolicy.minimumPlayableProgressionUnitsPerGame, productGameManifestsValidated: productGameManifests.length, progressionAppliesToMiniGames: true, progressionStandard: levelPolicy.standardPath, families: families.count, familyTaxonomyCategories: categories.size, discoveryCategoryRecords: catalogIndex.categories.length, discoveryCategoryStatusCounts: categoryStatusCounts, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainReleaseVerifiedTargetByDeadline: policy.mainCatalog.requiredReleaseVerifiedByDeadline,\n  currentReleaseVerifiedMainGames: policy.mainCatalog.currentReleaseVerifiedCount, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameReleaseVerifiedTargetByDeadline: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGamePrototypes: policy.miniGames.currentPlayablePrototypeCount, releaseVerifiedMiniGames: policy.miniGames.currentReleaseVerifiedCount, miniGamesSeparate: true, result: "PASS"}, null, 2));
