@@ -750,3 +750,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Conteggi verificati correnti: main 20.000 concept / 16 prototipi / 0 release-verified; mini 20.000 concept indicizzati / 5 prototipi documentati / 0 release-verified. Mancano 5.000 concept mini da creare e validare; non creare placeholder.
 - Fonte decisionale e regole: CASHUP-GAMES-DECISIONS-2026-12-24.md, CASHUP_CHANGELOG_APPEND_ONLY.md, games/catalog-policy.json, games/catalog-index.json, games/mini-games/catalog.json e board ecosystem/33-division-execution-board-2027-01-31.json.
 - La CI più recente sul branch ha workflow cross-platform-check e product-workspaces in FAILURE senza job visibili via API; non dichiarare i test superati finché non è disponibile evidenza completa.
+
+## Addendum 2026-12-30 — standard universale milioni di livelli
+
+Nuova decisione utente approvata: ogni singolo gioco CASHUP, inclusi tutti i mini-giochi e ogni genere/categoria, deve offrire milioni di livelli/progressioni significative e durare potenzialmente anni. Baseline di progettazione: almeno 1.000.000 di unità giocabili per titolo, con progressione continua e nessun livello finale fisso. Per generi non lineari sono ammessi equivalenti significativi (stagioni, tornei, scenari, missioni, contratti, mastery, percorsi formativi). Non contare seed teorici, reskin, semplici numeri o contenuti non validati. Specifica canonica: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`. Requisito documentato; nessun gioco o livello è automaticamente considerato implementato/verificato.
