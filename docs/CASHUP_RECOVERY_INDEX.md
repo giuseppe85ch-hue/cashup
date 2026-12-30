@@ -655,3 +655,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - **Policy aggiornata:** games/catalog-policy.json registra la decisione utente di produzione immediata; games/mini-games/README.md, games/FACTORY.md e games/PLAYABLE_GAMES.md ricevono addendum append-only che superano il precedente blocco all'espansione.
 - **CI:** aggiunto lo script npm test:rally-frontier e il relativo step a cross-platform-check.yml. Non è stato osservato un run con job/test eseguiti sul commit finale; i test restano da eseguire e non sono dichiarati superati.
 - **Commit più recente al momento della registrazione:** 7b36d72d9d88a89910d56c812947b679afd05feb.
+
+
+
+## 30/12/2026 — Incremento mini-game Parcel Dash
+- Creato `games/mini-games/parcel-dash.html`: mini-game originale a tre corsie, consegna pacchi, ostacoli, round da 45 secondi, punteggio e record locale; controlli touch/tastiera e stato accessibile.
+- Creato `scripts/test-parcel-dash.cjs`; registrato `npm run test:parcel-dash` e aggiunto il controllo al workflow `cross-platform-check.yml`.
+- Aggiornati `games/catalog-policy.json`, `games/mini-games/catalog.json` e validator per distinguere cinque prototipi giocabili da zero mini-games release-verified. I quattro candidati iniziali restano invariati; Parcel Dash è un prototipo aggiuntivo della produzione in corso.
+- Stato: implementazione e test source-level aggiunti al branch; browser runtime, device QA e CI del commit finale ancora da verificare. Nessun titolo dichiarato pronto per release.
