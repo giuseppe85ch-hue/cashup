@@ -26,7 +26,7 @@
     },
     {
       "date": "2027-01-07",
-      "gate": "evidence-based acceptance and release decision"
+      "gate": "evidence-based acceptance and release decision for all 33 divisions, plus 30,000,000 release-verified distinct complete main games and 25,000 release-verified mini-games; separate counts, continuously expandable catalogs; no false completion claims."
     }
   ],
   "divisions": [
@@ -657,5 +657,25 @@
         "cost_and_external_dependency_status"
       ]
     }
-  ]
+  ],
+  "gameCatalogAcceptance": {
+    "deadline": "2027-01-07",
+    "parallelWithAll33Divisions": true,
+    "mainGames": {
+      "requiredReleaseVerified": 30000000,
+      "currentReleaseVerified": 0,
+      "upperLimit": null,
+      "expandable": true
+    },
+    "miniGames": {
+      "requiredReleaseVerified": 25000,
+      "currentIndexedConcepts": 20000,
+      "currentReleaseVerified": 0,
+      "upperLimit": null,
+      "expandable": true,
+      "excludedFromMainCount": true
+    },
+    "acceptanceRule": "Only distinct complete original games that independently pass gameplay, asset-rights, accessibility, runtime/device, security where applicable, regression and release-approval gates count. Concepts, prototypes, procedural variants and reskins do not count.",
+    "status": "required-targets-unmet; evidence-based acceptance only"
+  }
 }
