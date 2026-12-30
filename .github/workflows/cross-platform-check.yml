@@ -81,10 +81,10 @@ jobs:
         run: npm run test:merge-2048
       - name: Validate Arcade favorites and recent games
         run: npm run test:arcade-favorites
-      - name: Validate expanded full-game taxonomy and separate mini-game cap
+      - name: Validate expanded full-game taxonomy and separate mini-game milestone
         run: node scripts/validate-game-catalog-policy.cjs
       # Catalogue taxonomy expansion remains advisory; actual game production is active and has its own mandatory per-title regression gates.
-      - name: Advisory (deferred GAMES): validate discovery taxonomy and mini-game cap
+      - name: Validate discovery taxonomy and January 7 game milestones
         continue-on-error: true
         run: npm run test:game-taxonomy-expansion
       - name: Validate product excellence register and governance safeguards
