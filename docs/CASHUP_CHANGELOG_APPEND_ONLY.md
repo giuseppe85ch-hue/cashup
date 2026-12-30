@@ -1441,3 +1441,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Il checkpoint 31/12 e quello 02/01 sono rimossi dal calendario futuro e consolidati nel checkpoint odierno. Nessuna attività viene considerata conclusa per il solo fatto di averla ripianificata: occorrono commit, file, esiti di test e prove verificabili.
 - Restano: vertical slice 04/01, integrazione/regressione 05/01, feature freeze 06/01, accettazione 07/01. Scadenza complessiva 07/01/2027 e tutte le 33 divisioni in parallelo.
 - Se un deliverable non può essere verificato oggi, va segnalato come residuo/bloccato con causa e dipendenza, senza dichiararlo completato. Gate di sicurezza, QA, compliance, approvazioni e vincoli economici invariati.
+
+
+## CASHUP-20261230-ACCELERATION-002 — anticipazione vertical slice (30/12/2026)
+- Decisione utente: anticipare al 31/12/2026 il lavoro previsto per il 04/01/2027.
+- Aggiornato `ecosystem/33-division-execution-board-2027-01-31.json`: checkpoint vertical slice spostato al 31/12/2026 e `verticalSliceDeadline` aggiornato su tutte le 33 divisioni.
+- Perimetro invariato: 33/33 divisioni; nessuna divisione rimossa o accorpata.
+- Stato: pianificazione aggiornata; le vertical slice non sono dichiarate completate. Richieste evidenze per ciascuna divisione (commit/file, test, CI, QA pertinente, sicurezza/privacy/compliance, costi e dipendenze).
+- Scadenza obiettivo generale invariata: 07/01/2027.
+- Vincoli: nessun merge, deploy, mutazione live, spesa, contratto o attivazione provider senza approvazione specifica.
+- Fonte: decisione utente in conversazione del 30/12/2026; board commit c976a506c281c3231ba959b94f46e19fc45380e6.
