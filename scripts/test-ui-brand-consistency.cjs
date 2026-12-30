@@ -24,7 +24,7 @@ assert.equal(modules.moduleCount, modules.modules.length, "Ecosystem registry co
 const svgIconPath = asset("assets/cashup-app-icon.svg");
 const svgIcon = fs.readFileSync(svgIconPath, "utf8");
 assert.ok(svgIcon.startsWith("<svg"), "Committed CASHUP brand source must be SVG");
-assert.equal(app.expo.icon, "assets/cashup-app-icon.png", "Native app icon must use the build-generated PNG");
+assert.equal(String(app.expo.icon).replace(/^\.\//, ""), "assets/cashup-app-icon.png", "Native app icon must use the build-generated PNG");
 assert.equal(manifest.icons[0].src, "/assets/cashup-app-icon.svg", "PWA must use the committed scalable brand source");
 assert.equal(manifest.icons[0].sizes, "any", "SVG PWA icon must declare scalable dimensions");
 assert.equal(app.expo.splash.image, app.expo.icon, "Splash must use the approved CASHUP brand asset");
