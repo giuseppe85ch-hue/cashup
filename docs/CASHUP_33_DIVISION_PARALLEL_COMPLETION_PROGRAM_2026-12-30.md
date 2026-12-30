@@ -90,3 +90,7 @@ Può essere dichiarata **economicamente validata** solo con ricavi/incassi osser
 - Ogni avanzamento deve riportare file/commit, test eseguiti, risultati, problemi aperti, costo verificato o ancora ignoto, approvazioni mancanti e gate residui.
 - Aggiornamenti successivi append-only: non sovrascrivere cronologia, decisioni o target precedenti; correggere i conteggi solo con una nuova evidenza versionata.
 - Prima di dichiarare completata una divisione, allegare una checklist di accettazione specifica e link alle prove.
+
+
+## Aggiornamento append-only — nuova scadenza 28/02/2027 (30/12/2026)
+Il target complessivo del programma è anticipato al 28 febbraio 2027. La precedente scadenza del 30 giugno 2027 è mantenuta solo come cronologia. Da questa data tutte le 33 divisioni devono avanzare in parallelo con implementazione e produzione effettive immediate. Per checkpoint, milestone, reporting e limiti di fattibilità fa fede la direttiva versionata `docs/CASHUP_ACCELERATED_COMPLETION_DIRECTIVE_2026-12-30.md`. Il perimetro e i target dei cataloghi non vengono ridotti. La scadenza è un obiettivo, non una garanzia; nessun componente è dichiarato completato senza evidenze e gate superati.
