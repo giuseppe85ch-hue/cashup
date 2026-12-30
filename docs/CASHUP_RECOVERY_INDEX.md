@@ -693,3 +693,11 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Esecuzione richiesta: simultanea su tutte le 33 divisioni, senza concentrare il lavoro su un singolo prodotto e senza eliminare/accorpare divisioni.
 - Board operativo: `ecosystem/33-division-execution-board-2027-01-31.json`; validatore: `scripts/test-33-division-deadline.cjs`; comando `npm run test:33-division-deadline`; CI `cross-platform-check.yml`.
 - Il board assegna a ciascuna divisione vertical slice entro 14/01, integrazione entro 21/01, feature freeze entro 27/01 e obiettivo di accettazione entro 31/01. È un piano di controllo, non prova di implementazione o completamento.
+
+
+## 30/12/2026 — Gate CI trasversale per tutte le suite CASHUP
+- Verificato che `package.json` registra 140 script `test:*` e che `scripts/run-cashup-quality-suite.cjs` li esegue con concorrenza limitata a quattro processi e timeout per suite.
+- Collegato il comando `npm run test:quality-suite` come job CI indipendente `quality-suite` nel workflow `.github/workflows/native-app-check.yml`; il job `android-release` ora dipende sia da `expo-check` sia da `quality-suite`.
+- Obiettivo: far emergere regressioni anche nelle divisioni e nei workspace non inclusi nei controlli nativi essenziali, prima di produrre l'APK di release.
+- La modifica è sul branch di lavoro e richiede un nuovo run GitHub Actions; nessun esito PASS viene anticipato. La suite automatica non sostituisce QA manuale/device, controlli provider, sicurezza operativa o approvazione al rilascio.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live.
