@@ -20,7 +20,7 @@
     }
   },
   "commercialPrinciples": [
-    "All 84 registered modules are represented; no module is silently omitted.",
+    "All 89 registered modules are represented; no module is silently omitted.",
     "A catalog entry is a commercial planning record, not proof of intellectual-property ownership, product readiness, market demand or permission to sell.",
     "CASHUP retains rights it owns; customers receive only documented usage rights. Third-party and open-source components remain subject to their own terms.",
     "No prices, percentages, revenue forecasts or guaranteed returns are invented here.",
@@ -1616,8 +1616,8 @@
       "category": "learning",
       "productPath": "/education",
       "productRegistryStatus": "planned",
-      "economicDivisionId": "division-17",
-      "economicDivisionName": "Simulation & education",
+      "economicDivisionId": "division-23",
+      "economicDivisionName": "Education & skills",
       "existingRevenueModelDescription": "subscriptions, course/licensing, B2B",
       "candidateRevenueFamilies": [
         "subscription",
