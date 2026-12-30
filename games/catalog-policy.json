@@ -549,12 +549,11 @@
     "requiredMainGamesByDeadline": 30000000,
     "requiredMiniGamesByDeadline": 25000,
     "continuousCatalogExpansion": true
-  }
-,
+  },
   "universalLevelProgression": {
     "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
     "appliesTo": "every-individual-game-including-mini-games",
-    "minimumPlayableProgressionUnitsPerGame": 1000000,
+    "minimumPlayableProgressionUnitsPerGame": 30000000,
     "minimumUnitType": "meaningful-playable-level-or-genre-equivalent",
     "continuousExpansion": true,
     "fixedFinalLevel": false,
@@ -580,5 +579,16 @@
     },
     "status": "approved-requirement-documentation-added-implementation-and-per-game-verification-pending",
     "decisionDate": "2026-12-30"
+  },
+  "continuousEvolutionStandard": {
+    "standardPath": "ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md",
+    "appliesTo": "all-33-divisions-and-all-CASHUP-products-apps-games-services-and-platforms",
+    "weeklyBacklogReview": true,
+    "monthlyReleaseReadinessReview": true,
+    "quarterlyProductHealthReview": true,
+    "continuousMonitoringWhereAvailable": true,
+    "criticalFixesOutOfCycle": true,
+    "productionReleaseRequiresQualityGatesAndApproval": true,
+    "status": "approved-governance-requirement-implementation-and-per-product-evidence-pending"
   }
 }
