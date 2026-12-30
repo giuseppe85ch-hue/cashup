@@ -136,6 +136,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm ci
+      - name: Generate required PNG branding asset for independent quality job
+        run: npx --yes sharp-cli -i assets/cashup-app-icon.svg -o assets/cashup-app-icon.png resize 1024 1024
       - name: Run all registered CASHUP quality suites (bounded parallelism)
         run: npm run test:quality-suite
 
