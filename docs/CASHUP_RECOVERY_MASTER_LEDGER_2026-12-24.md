@@ -1102,3 +1102,14 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - Nessun ledger di pagamenti/acquisti/subscription/entitlements è stato identificato nelle tabelle public esaminate; non è prova di assenza altrove, ma richiede inventario dedicato.
 - **Stato:** solo audit read-only; nessuna correzione, modifica Auth, migrazione, deploy, chiave/provider, spesa o operazione live effettuata. Findings ancora aperti. Non dichiarare CASHUP inviolabile o security-ready.
 - **Changelog:** `CASHUP-20261230-LIVE-SECURITY-AUDIT-021`.
+
+
+## Addendum 2026-12-30 — correzione test UI/brand pipeline (PR #47)
+
+- Il test `scripts/test-ui-brand-consistency.cjs` falliva perché assumeva che il PNG nativo `assets/cashup-app-icon.png` fosse già versionato nel checkout.
+- La pipeline Android genera quel PNG dalla sorgente SVG `assets/cashup-app-icon.svg`; il controllo web/PWA viene eseguito prima e non deve richiedere l'artefatto generato.
+- Corretto il test: verifica la sorgente SVG, il path PNG configurato in `app.json` e la dichiarazione SVG del manifest PWA. La generazione/validazione del PNG resta nel workflow nativo.
+- Commit `5ac9d6b360ac18d1498458c507a130779e68650b` sul branch PR #47.
+- La nuova CI è partita ma non era conclusa al momento di questo addendum. Non dichiarare la correzione verificata finché il job Web/PWA non termina con SUCCESS.
+- Nessun merge, deploy di produzione, modifica Supabase live, pagamento, provider o spesa.
+
