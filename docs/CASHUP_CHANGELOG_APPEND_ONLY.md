@@ -1401,3 +1401,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Il controllo source-level verifica struttura delle tre corsie, round da 45 secondi, raccolta pacchi, ostacoli, clamp corsie, punteggio, record locale, controlli tastiera/touch, stato accessibile e replay. Non sostituisce test runtime/browser/device.
 - Workflow cross-platform per il commit `771695649913ea66bf824183f3608d56d3b6d641`: GitHub segnala `failure` ma l'endpoint Jobs restituisce zero job, quindi non è disponibile un risultato di test eseguibile; non classificato come fallimento del codice né come pass. Workflow native app validation `52645571201` risultava ancora in corso al controllo.
 - PR #47 resta aperta, draft e non unita. Nessun deploy o merge effettuato.
+
+
+## Incremento verificabile — Rally Frontier edge-case test wave (30/12/2026)
+- Esteso `games/products/rally-frontier/test/engine.test.mjs` con cinque regressioni: clamp del delta temporale, progressione checkpoint, blocco dopo wreck, completamento e limite a 1.600 m, input temporale negativo/NaN.
+- File aggiornato con commit `cca123b4bb225d0cb1a3ccf07822890ba87a4a61` sul branch di lavoro.
+- I test sono stati aggiunti al sorgente, ma non è stata eseguita qui la suite Node né osservato un risultato CI per questo commit. Stato: test aggiunti, esecuzione pendente; Rally Frontier resta prototipo, non release-ready.
+- Nessuna modifica a Supabase live, nessun deploy, merge, spesa o attivazione provider.
