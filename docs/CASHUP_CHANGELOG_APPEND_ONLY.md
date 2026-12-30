@@ -1605,3 +1605,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Gate:** nessun prodotto è security-ready senza threat model, controlli server-side testati, segreti assenti dai client, test di abuso/replay, logging/alerting e recovery operativi, vulnerabilità critiche/alte chiuse o formalmente accettate con scadenza, prove collegate alla versione.
 - **Stato:** requisito e standard documentati; audit, implementazione, test e verifica indipendente per ciascun componente ancora da eseguire. Il documento non certifica la sicurezza del sistema live.
 - **Vincoli:** nessuna spesa, contratto, servizio security a pagamento, modifica Supabase/produzione, merge su branch di produzione, deploy o attivazione provider autorizzati automaticamente. Tutte le 33 divisioni restano integre.
+
+
+## 2026-12-30 — CASHUP-20261230-SECURITY-CI-COVERAGE-020
+
+- **Modifica:** ampliato `.github/workflows/dependency-security-verification.yml`: il controllo `npm audit` viene ora attivato su tutte le pull request, sui push a main/feature/fix/integration e manualmente; aggiunta concurrency per evitare run duplicati e cache npm.
+- **Motivazione:** la configurazione precedente era limitata alle PR verso main che modificavano `package-lock.json`, lasciando fuori le PR verso branch intermedi e le modifiche di codice che non toccavano il lockfile.
+- **Commit:** `61ce4135d741f176f095c9f5cbab8c9c84cc7563`.
+- **Stato:** workflow aggiornato nel branch; l'esecuzione sul nuovo commit e il suo esito restano da verificare. Il controllo riguarda le dipendenze npm e non sostituisce SAST, secret scanning, test applicativi, penetration test o protezione branch.
+- **Limite infrastrutturale osservato:** il branch di lavoro risulta non protetto e senza required status checks; nessuna modifica alle impostazioni di protezione è stata eseguita.
