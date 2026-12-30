@@ -979,3 +979,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Push finale documentale `928b90c545993f9e8c7e7e8b685ba815cd5d89d4`: `cross-platform-check.yml` run `52646968525` e `product-workspaces.yml` run `52646967142` risultano `completed/failure` nell'API Actions.
 - La consultazione dei job per entrambi i run ha restituito zero job. Non è quindi possibile attribuire il fallimento a uno specifico test, né dichiarare superato il nuovo test `test:33-division-deadline`.
 - Stato: esecuzione CI non verificabile / anomala, da ripristinare e rieseguire; nessun PASS dichiarato. I workflow restano il gate per l'accettazione tecnica.
+
+
+## Incremento CI multi-divisione — quality suite trasversale (30/12/2026)
+- **Ispezione:** `package.json` contiene 140 script con prefisso `test:`; `scripts/run-cashup-quality-suite.cjs` li raccoglie automaticamente, li esegue con concorrenza massima 4 e timeout configurabile per singola suite.
+- **Modifica:** aggiunto il job indipendente `quality-suite` al workflow `.github/workflows/native-app-check.yml`, con installazione pulita e comando `npm run test:quality-suite`.
+- **Gate:** `android-release` dipende ora da `expo-check` e `quality-suite`, così la generazione dell'APK attende i controlli trasversali su tutti i test registrati.
+- **Stato:** modifica committata sul branch; risultato del nuovo run ancora pendente. Non si dichiara che 140 suite siano superate fino alla conclusione del run con job e log consultabili.
+- **Perimetro:** tutte le 33 divisioni restano intatte; la suite non attiva servizi esterni e non autorizza spese, contratti, merge, deploy o modifiche ai dati Supabase live.
