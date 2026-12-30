@@ -1003,3 +1003,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Corretto il validator: il target main di lancio deve restare `null`; il conteggio attuale di giochi main release-verified viene confrontato separatamente con `currentReleaseVerifiedCount`.
 - Il target di lancio resta non numerico; il conteggio effettivo attuale resta 0. Nessun gioco è dichiarato pronto per la release da questa correzione.
 - Il nuovo run CI deve confermare il fix; nessun PASS anticipato.
+
+
+## 30/12/2026 — Anticipo scadenza CASHUP al 10/01/2027
+- Nuova scadenza obiettivo richiesta dall'utente: **10 gennaio 2027**, che sostituisce il 31 gennaio 2027 (e le precedenti date storiche restano documentate nella cronologia).
+- Modalità invariata: avanzamento parallelo su tutte le 33 divisioni, senza eliminare o accorpare ambiti approvati.
+- Checkpoint accelerati: 31/12 inventario e blocchi; 02/01 contratti condivisi e harness; 05/01 vertical slice; 07/01 integrazione; 09/01 feature freeze e prove release candidate; 10/01 decisione di accettazione basata su evidenze.
+- Aggiornati il board e il test automatico affinché controllino la nuova data e i checkpoint. La scadenza è un obiettivo molto aggressivo, non una garanzia: restano obbligatori test, QA, sicurezza, compliance e approvazioni effettive; nessun completamento viene dichiarato senza prove.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live autorizzati da questo aggiornamento.
