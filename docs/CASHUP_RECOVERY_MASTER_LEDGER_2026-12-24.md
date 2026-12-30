@@ -1028,3 +1028,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Board aggiornato per tutte le 33 divisioni e validatore `test:33-division-deadline` riallineato alla nuova data.
 - La data è un obiettivo estremamente aggressivo, non una garanzia. Test, QA, sicurezza, compliance, costi e approvazioni restano obbligatori; nessun completamento viene dichiarato senza evidenze.
 - Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live autorizzati da questo aggiornamento.
+
+
+## 30/12/2026 — Compressione immediata del lavoro previsto entro il 02/01
+- Su richiesta dell'utente, le attività previste tra oggi e il 2 gennaio vengono anticipate e assegnate alla giornata odierna, 30/12/2026: inventario completo 33/33, mappa owner/workstream, dipendenze e blocker, contratti condivisi, harness/pipeline di test, criteri di accettazione e gate di sicurezza/costi.
+- Il checkpoint 31/12 e quello 02/01 sono rimossi dal calendario futuro e consolidati nel checkpoint odierno. Nessuna attività viene considerata conclusa per il solo fatto di averla ripianificata: occorrono commit, file, esiti di test e prove verificabili.
+- Restano: vertical slice 04/01, integrazione/regressione 05/01, feature freeze 06/01, accettazione 07/01. Scadenza complessiva 07/01/2027 e tutte le 33 divisioni in parallelo.
+- Se un deliverable non può essere verificato oggi, va segnalato come residuo/bloccato con causa e dipendenza, senza dichiararlo completato. Gate di sicurezza, QA, compliance, approvazioni e vincoli economici invariati.
