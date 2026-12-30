@@ -225,3 +225,8 @@ The expansion themes are informed by current industry reporting on casual, puzzl
 ## Completion boundary
 
 This register records ideas and requirements only. It does not claim that 90 million main games, 500,000 mini-games or 100 billion playable units per title have been produced. Current evidence counters remain unchanged until a fresh, reproducible inventory and QA evidence are recorded.
+
+
+## Addendum 2 — 150 additional category candidates (2026-12-30)
+
+See `games/CASHUP_GAMES_EXPANSION_BACKLOG_ADDENDUM_2026-12-30.md` for 30 new candidate umbrella sections and 150 category ideas, plus cross-catalogue mechanics and product-system proposals. These 150 candidates are backlog-only and not yet indexed or approved. Taxonomy accounting is now: 600 approved-plan categories; 650 unapproved proposals (400 historical + 100 indexed + 150 backlog-only); discovery index remains 1,100 records until the new backlog candidates pass review and are intentionally assigned IDs. Existing 345 family records remain unchanged.
