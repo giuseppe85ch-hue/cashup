@@ -30,7 +30,7 @@ assert.equal(expansion.totalPlannedCategoryCount, 1000);
 assert.equal(index.targets.mainCatalogTotalCompleteGames, null);
 assert.equal(index.targets.mainCatalogMinimumCompleteGames, 25000001);
 assert.equal(index.targets.mainCatalogHasUpperLimit, null, "exact total and upper ceiling remain unspecified");
-assert.equal(index.targets.mainCatalogLaunchReadyGames, null);
+assert.equal(index.targets.mainCatalogLaunchReadyGames, 0, "current release-ready count must remain evidence-based");
 assert.equal(index.targets.miniGamesLaunchReady, 20000);
 assert.equal(mini.targetCount, 20000);
 assert.equal(mini.requiredLaunchReadyCount, 20000);
