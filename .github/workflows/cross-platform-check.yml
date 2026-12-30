@@ -81,7 +81,7 @@ jobs:
         run: npm run test:arcade-favorites
       - name: Validate expanded full-game taxonomy and separate mini-game cap
         run: node scripts/validate-game-catalog-policy.cjs
-      # CASHUP GAMES is frozen outside the launch sprint. Keep this regression visible, but do not let deferred game taxonomy work block the core release.
+      # Catalogue taxonomy expansion remains advisory; actual game production is active and has its own mandatory per-title regression gates.
       - name: Advisory (deferred GAMES): validate discovery taxonomy and mini-game cap
         continue-on-error: true
         run: npm run test:game-taxonomy-expansion
@@ -89,6 +89,8 @@ jobs:
         run: npm run test:product-excellence-register
       - name: Test internal game package factory
         run: npm run test:game-factory
+      - name: Test CASHUP Rally Frontier production engine
+        run: npm run test:rally-frontier
       - name: Validate 200 new ecosystem opportunity ideas
         run: npm run test:opportunity-backlog
       - name: Validate 160 international revenue opportunities
