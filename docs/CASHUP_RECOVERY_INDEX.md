@@ -679,3 +679,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - La data è un obiettivo, non una garanzia; target giochi invariati (>25.000.000 main distinti completi e 20.000 mini-games distinti). Conteggi separati per concept/prototipo/completo/QA/release.
 - Reporting basato su commit, test realmente eseguiti, CI, QA manuale, blocker e costi; nessun falso completamento.
 - Restano invariati i gate: nessuna spesa, contratto, attivazione esterna, migrazione live, merge o deploy di produzione senza approvazione specifica.
+
+
+## Incremento verificabile — Rally Frontier edge-case test wave (30/12/2026)
+- Esteso `games/products/rally-frontier/test/engine.test.mjs` con cinque regressioni: clamp del delta temporale, progressione checkpoint, blocco dopo wreck, completamento e limite a 1.600 m, input temporale negativo/NaN.
+- File aggiornato con commit `cca123b4bb225d0cb1a3ccf07822890ba87a4a61` sul branch di lavoro.
+- I test sono stati aggiunti al sorgente, ma non è stata eseguita qui la suite Node né osservato un risultato CI per questo commit. Stato: test aggiunti, esecuzione pendente; Rally Frontier resta prototipo, non release-ready.
+- Nessuna modifica a Supabase live, nessun deploy, merge, spesa o attivazione provider.
