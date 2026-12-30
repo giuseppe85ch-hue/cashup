@@ -1586,3 +1586,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Stato repository:** lo standard e i campi universalLevelProgression in games/catalog-policy.json e games/catalog-index.json riportano già 500.000.000; il validator scripts/validate-game-catalog-policy.cjs verifica già questa soglia. Questa voce riallinea il registro storico alla decisione più recente.
 - **Stato prodotto:** nessun gioco è per questo dichiarato dotato di 500 milioni di livelli implementati, validati, giocabili o live. La conformità per titolo resta da realizzare e dimostrare.
 - **Vincoli:** nessun merge, deploy, spesa, contratto, attivazione provider, pubblicazione o modifica live è autorizzato da questa voce.
+
+
+## 2026-12-30 — CASHUP-20261230-500M-MANIFEST-GATE-018
+
+- **Applicazione per titolo:** aggiornato `games/products/rally-frontier/game.json` da 1.000.000 a 500.000.000 unità minime; aggiornato il README del gioco alla stessa soglia. Il titolo resta `in_development`, non giocabile/certificato e con tutti i conteggi di progressione a zero.
+- **Controllo automatico:** `scripts/validate-game-catalog-policy.cjs` ora cerca ricorsivamente i manifest `games/products/**/game.json` e verifica per ogni titolo la soglia 500.000.000, espansione continua, assenza di livello finale fisso e contatori di evidenza validi.
+- **Limite della verifica:** la modifica è committata; esecuzione del validator e test CI sul nuovo commit restano in attesa. Il controllo non dimostra l'esistenza di 500 milioni di livelli giocabili.
+- **Nessun rilascio:** nessun merge, deploy di produzione, spesa o pubblicazione effettuati.
