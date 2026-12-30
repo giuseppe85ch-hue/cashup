@@ -118,7 +118,7 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
-      - name: Validate CASHUP Games launch scope: four existing mini-games only; 20K long-term catalogue preserved
+      - name: Validate CASHUP game catalogue: 30M main-game and 25K mini-game milestones, with evidence-based current counts
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
