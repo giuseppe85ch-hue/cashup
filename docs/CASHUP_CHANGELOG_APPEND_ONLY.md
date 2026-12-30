@@ -1460,3 +1460,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Commit della correzione: `50d9d87480b0e1cc26e3b3118e51c4782b97231f`.
 - Run CI avviate/associate al commit: cross-platform `52649678833` FAILURE; product-workspaces `52649677439` FAILURE; native app validation `52649680557` QUEUED. I wrapper GitHub non hanno restituito job/log per i due run falliti (jobs API restituisce total_count 0), quindi le cause restano da diagnosticare; non si attribuisce il failure al test corretto senza log.
 - Stato: correzione committata, esecuzione locale non disponibile in questo ambiente; CI non verde.
+
+
+## CASHUP-20261230-QUALITY-RECOVERY-004 — correzione di due regressioni CI (30/12/2026)
+- Analizzati i log del job `quality-suite` nel run 52649752844: 137/139 suite PASS; fallivano soltanto `test:game-taxonomy-expansion` e `test:ui-brand-consistency`.
+- Causa 1: il test confondeva il target di catalogo a lungo termine di 20.000 mini-giochi con il gate iniziale di 4 giochi; inoltre si aspettava 4 prototipi mentre il catalogo registra 5. Aggiornate le asserzioni per distinguere target (20.000), gate iniziale (4), prototipi (5) e release-verified (0), senza modificare/incrementare artificialmente il catalogo. Commit: `b35b33c2bd44e8284a89507c5dada3391f37e157`.
+- Causa 2: `app.json` splash image puntava a un file `file_...` non tracciato e differente dall'asset PNG di brand approvato. Allineato lo splash a `./assets/cashup-app-icon.png`, già configurato come icona app/adaptive icon; nessuna nuova icona introdotta. Commit: `0aa7a5ac807a984ca02824dd738137f55c060e95`.
+- Verifica strutturale successiva: target mini 20.000, gate 4, prototipi 5, release-verified 0; target main games >25.000. Splash e app icon puntano allo stesso asset tracciato. Tutti gli 8 controlli locali via contenuto repository risultano coerenti; esecuzione CI successiva ancora necessaria.
+- Nessun merge, pubblicazione store, modifica Supabase live o spesa autorizzata/eseguita.
