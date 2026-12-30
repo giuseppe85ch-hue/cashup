@@ -57,3 +57,13 @@ The initial CASHUP release is limited to these four existing standalone mini-gam
 ## Append-only decision — immediate production resumes (2026-12-30)
 
 The 2026-12-26 pause on additional mini-game development is superseded by the user's explicit 2026-12-30 instruction to accelerate CASHUP and begin real game production immediately, in parallel with all 33 divisions. Mini-game production may now proceed in separate verified batches. The 20,000 mini-game target remains separate from the main-game count. The four existing standalone implementations remain prototypes until all runtime, device, accessibility and regression gates pass. No concept or generated variant counts as a completed mini-game.
+
+
+
+## Immediate production batch — Parcel Dash (2026-12-30)
+
+- File: `parcel-dash.html`.
+- Original lane-switching courier game: 45-second rounds, three lanes, collectible parcels, obstacle avoidance, score and local best record.
+- Controls: accessible touch buttons and keyboard arrows/A/D.
+- Verification: `npm run test:parcel-dash` checks the gameplay structure, controls, persistence and accessibility markers. This is a source-level regression check, not a substitute for browser runtime, real-device or release QA.
+- Status: additional fifth playable prototype in the ongoing production batch; the original four remain the initial launch candidates. It is not release-verified and is not included in the initial four-game launch gate.
