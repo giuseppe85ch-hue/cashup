@@ -1624,3 +1624,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Evidenza:** `security/CASHUP_LIVE_SECURITY_AUDIT_2026-12-30.md`.
 - **Stato:** findings documentati, remediation non ancora applicata. Nessuna modifica live, nessuna migrazione, nessun deploy, nessun provider o spesa.
 - **Priorità:** bloccare l'uso di progressi e passi client-controllati come fonte di premi; introdurre validazione server-authoritative; poi hardening RPC, callback provider, Auth e payment entitlement.
+## 2026-12-30 — CASHUP-20261230-UI-BRAND-CI-FIX-022
+
+- **Fonte:** audit dei workflow sul branch PR #47, head `9e0f2a35cf8d02479d856db0fe75bed3f75cf870`.
+- **Finding:** il job `Web and PWA validation` falliva perché `scripts/test-ui-brand-consistency.cjs` richiedeva `assets/cashup-app-icon.png` già presente nel checkout; il PNG è invece generato durante la build nativa a partire dalla sorgente SVG versionata.
+- **Correzione:** il test ora verifica la sorgente `assets/cashup-app-icon.svg`, controlla che `app.json` punti al PNG generato e conserva i controlli PWA SVG; la validazione del PNG effettivo resta nel workflow Android che lo genera e lo incorpora nell'APK.
+- **Commit:** `5ac9d6b360ac18d1498458c507a130779e68650b` sul branch `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29` (PR #47).
+- **Stato CI:** nuova esecuzione avviata sul commit; i job risultano queued/in progress al momento della registrazione. Nessun PASS attribuito finché i risultati non terminano.
+- **Limiti:** questa correzione risolve un test che assumeva un artefatto non ancora generato; non certifica la resa visiva su dispositivo fisico, l'intera app o il rilascio. Nessun merge, modifica Supabase live o pubblicazione di produzione.
+
