@@ -788,3 +788,12 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - CI sul nuovo commit avviata, esito ancora da verificare. Nessuna dichiarazione di test superato, nessun merge o deploy produzione.
 - Changelog append-only: `CASHUP-20261230-UI-BRAND-CI-FIX-022`.
 
+
+
+## 30/12/2026 — follow-up pipeline icona iOS e hardening npm
+- Normalizzato il path `./assets/cashup-app-icon.png` nel test UI/brand e aggiunta generazione PNG dall'SVG prima del prebuild iOS.
+- Aggiornati override e lockfile: `tar@8.2.3`, `minimatch@11.0.25`, per rimuovere i range vulnerabili rilevati dall'audit senza forzare major upgrade Expo/React Native.
+- Commit finale di questo gruppo: `13104150faf2ae06ae4993b77a6f62769e9b1ccd`.
+- CI sul commit finale queued/in progress; esito da verificare. Nessuna dichiarazione di sicurezza completa, nessun merge o deploy produzione.
+- Changelog append-only: `CASHUP-20261230-CI-ICON-DEPENDENCY-023`.
+
