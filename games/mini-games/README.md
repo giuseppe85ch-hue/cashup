@@ -101,3 +101,14 @@ The latest direct user decision supersedes the earlier 25,000 mini-game mileston
 Every individual mini-game must also support at least **2,000,000,000 meaningful playable progression levels or genre-equivalent units**. This is a per-title requirement, not a combined catalogue total.
 
 Current evidence remains 20,000 indexed concepts, five documented playable prototypes and zero release-verified mini-games, unless a newer evidence-backed inventory is recorded. Do not invent the additional 40,000 concepts, inflate completion counters or count scaffolds, variants, reskins or prototypes as complete releases. Apply the full per-title QA, accessibility, security, anti-cheat, runtime, device and release-approval gates.
+
+
+## Latest superseding mini-game milestone — 500,000 titles and 100 billion progression units — 2026-12-30
+
+The user's latest direct decision supersedes the earlier 60,000 mini-game milestone: **500,000 distinct, complete, genuinely playable and independently release-verified mini-games are required by 2027-01-07**. The mini-game catalogue remains separate from and excluded from the main-game count, and continues expanding without a fixed upper limit.
+
+Every individual mini-game must support at least **100,000,000,000 (100 billion) meaningful playable progression levels or genre-equivalent units**. This is a per-title requirement, not a pooled total. The same target applies to each main-catalogue title.
+
+The main catalogue has a separate milestone of **90,000,000 distinct complete games by 2027-01-07**, also with no fixed upper limit. Current evidence remains 20,000 indexed mini-game concepts, five documented playable prototypes and zero release-verified mini-games unless a newer reproducible inventory proves otherwise. Do not invent missing concepts, inflate completion counters or count scaffolds, variants, reskins or prototypes as complete games. All titles require automated, runtime, device, accessibility, regression, security, anti-cheat and release-approval evidence.
+
+The 100 newly proposed category ideas and 20 proposed umbrella sections are registered in `games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md`; they are proposals pending taxonomy approval and do not alter the approved 600-category plan.
