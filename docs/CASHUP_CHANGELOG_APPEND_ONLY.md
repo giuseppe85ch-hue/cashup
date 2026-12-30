@@ -1614,3 +1614,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Commit:** `61ce4135d741f176f095c9f5cbab8c9c84cc7563`.
 - **Stato:** workflow aggiornato nel branch; l'esecuzione sul nuovo commit e il suo esito restano da verificare. Il controllo riguarda le dipendenze npm e non sostituisce SAST, secret scanning, test applicativi, penetration test o protezione branch.
 - **Limite infrastrutturale osservato:** il branch di lavoro risulta non protetto e senza required status checks; nessuna modifica alle impostazioni di protezione è stata eseguita.
+
+
+## 2026-12-30 — CASHUP-20261230-LIVE-SECURITY-AUDIT-021
+
+- **Audit:** sola lettura del progetto Supabase live `fzcricigqqpzcujrenkf`, PostgreSQL 17, tabelle pubbliche, RLS/policy, RPC selezionate e Edge Function premi pubblicitari.
+- **Risultati principali:** `player_game_progress` consente al proprietario di scrivere/modificare/cancellare direttamente score/livello/progress; `cashup_daily_steps` consente al proprietario di inserire/modificare i propri conteggi; Supabase segnala leaked-password protection disabilitata e tre RPC SECURITY DEFINER eseguibili da authenticated; `cashup-ad-reward-verify` è configurata con verify_jwt=false e dipende da HMAC provider; quattro tabelle hanno RLS ma non FORCE RLS.
+- **Gap:** nel public schema esaminato non è emerso un ledger completo di pagamenti/acquisti/subscription/entitlements; inventario end-to-end ancora necessario.
+- **Evidenza:** `security/CASHUP_LIVE_SECURITY_AUDIT_2026-12-30.md`.
+- **Stato:** findings documentati, remediation non ancora applicata. Nessuna modifica live, nessuna migrazione, nessun deploy, nessun provider o spesa.
+- **Priorità:** bloccare l'uso di progressi e passi client-controllati come fonte di premi; introdurre validazione server-authoritative; poi hardening RPC, callback provider, Auth e payment entitlement.
