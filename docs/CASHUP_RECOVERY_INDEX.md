@@ -710,3 +710,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - **Test:** sostituiti i conteggi fissi 84 con controlli dinamici basati sul registro moduli e aggiunti controlli di coerenza dei contatori sorgente.
 - **Stato:** fix committati sul branch; nuovo run CI richiesto tramite aggiornamento PR. Non si anticipa il risultato dei test.
 - Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live.
+
+
+## 30/12/2026 — Allineamento semantica target giochi e conteggio verificato
+- Il primo run con i tre fix precedenti ha mostrato che `validate-games.mjs` confrontava il campo `launch_target_complete_games` (target di lancio, non definito) con `launchReadyGames` (conteggio corrente), producendo un conflitto semantico.
+- Corretto il validator: il target main di lancio deve restare `null`; il conteggio attuale di giochi main release-verified viene confrontato separatamente con `currentReleaseVerifiedCount`.
+- Il target di lancio resta non numerico; il conteggio effettivo attuale resta 0. Nessun gioco è dichiarato pronto per la release da questa correzione.
+- Il nuovo run CI deve confermare il fix; nessun PASS anticipato.
