@@ -1054,3 +1054,13 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - **Specifica:** `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`; applicazione alla Factory, al registro playable e al README mini-giochi.
 - **Stato:** requisito documentato; implementazione e verifica per ciascun titolo restano da eseguire. Non attribuire milioni di livelli ai prototipi attuali senza evidenza.
 - **Relazione con milestone catalogo:** nessuna modifica ai target distinti 30.000.000 giochi principali e 25.000 mini-giochi entro 07/01/2027.
+
+## Addendum decisionale 2026-12-30 — 30 milioni di livelli per ogni gioco e ciclo permanente di aggiornamenti
+
+- **Fonte:** istruzione esplicita più recente dell'utente del 30/12/2026.
+- **Progressione:** ogni singolo gioco CASHUP, mini-giochi inclusi, deve offrire almeno 30.000.000 di livelli o unità di progressione significative e verificabili; target per titolo, non aggregato. Il precedente valore di 1.000.000 è superseded. Espansione continua senza limite finale fisso.
+- **Aggiornamenti:** tutte le 33 divisioni e ogni gioco, app, prodotto, servizio, piattaforma, API e strumento CASHUP devono avere evoluzione continua e aggiornamenti periodici: nuove funzionalità/contenuti, miglioramenti, correzioni, sicurezza/privacy, compatibilità, accessibilità, prestazioni e manutenzione.
+- **Cadenza:** monitoraggio continuo dove disponibile; triage/backlog settimanale; release-readiness mensile; product-health review trimestrale; fix critici fuori ciclo in base al rischio.
+- **Specifiche canoniche:** `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`; `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
+- **Implementazione:** policy/catalog-index, validator e board 33 divisioni aggiornati; documentazione Factory, registro playable, mini-giochi, decisioni e recovery allineata.
+- **Stato:** decisione e governance documentate; contenuti, implementazioni, verifiche e rilasci effettivi restano da eseguire e provare. Non attribuire livelli o aggiornamenti non eseguiti. Nessun deploy/merge/spesa/pubblicazione autorizzato automaticamente.
