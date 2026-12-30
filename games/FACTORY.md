@@ -118,3 +118,11 @@ The user's explicit 2026-12-30 instruction establishes a mandatory rule for **ev
 A level-equivalent must be a real playable objective appropriate to the genre. Sports, board/card, sandbox, management, simulation, creative and educational titles may use seasons, tournaments, scenarios, contracts, expeditions, mastery tiers or learning challenges rather than forced numbered stages. Generated content counts only after solvability, fairness, difficulty, duplication, runtime and regression validation. Seeds, theoretical combinations, cosmetic changes, number increments and unplayable records do not count.
 
 Every game package must document its progression model, per-title target, ID/versioning, generation or authoring pipeline, anti-duplication, difficulty/pacing, milestones, persistence, accessibility, localization, QA evidence and long-term operations. Keep designed/generated/validated/playable/release-approved/live counts separate. A target declaration is not proof of implementation. Full requirements: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Addendum 2026-12-30 — 30 million progression units per game
+
+The user's latest instruction supersedes the earlier one-million baseline: **every individual CASHUP game, including every mini-game, must target at least 30,000,000 meaningful playable progression units**, with continuous expansion beyond that milestone and no fixed final level. This is not a pooled catalogue count. The canonical acceptance rules and evidence requirements are in `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Addendum 2026-12-30 — permanent product evolution
+
+Every game and every other CASHUP product must be maintained through recurring feature/content development, fixes, security and compatibility work, accessibility, performance and reliability improvements. Apply the ecosystem-wide lifecycle and governance cadence in `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`: continuous monitoring where available, weekly backlog review, monthly release-readiness review, quarterly product-health review and urgent out-of-cycle critical fixes. Production releases remain gated by tests, risk review and explicit approvals.
