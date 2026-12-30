@@ -7,6 +7,7 @@ assert.equal(board.executionMode,"parallel-all-33-divisions");
 assert.equal(board.noFalseCompletionClaims,true);
 assert.equal(matrix.divisions.length,33);
 assert.equal(board.divisions.length,33);
+assert.ok(board.checkpoints.some(c=>c.date==="2026-12-31"&&c.gate.includes("TUTTE LE 33 DIVISIONI")),"missing Dec 31 vertical-slice checkpoint");
 const expected=new Set(matrix.divisions.map(d=>d.id));
 const seen=new Set();
 for(const d of board.divisions){
@@ -14,7 +15,7 @@ for(const d of board.divisions){
  assert.ok(!seen.has(d.divisionId),"duplicate division "+d.divisionId);
  seen.add(d.divisionId);
  assert.equal(d.deliveryDeadline,board.deadline);
- assert.equal(d.verticalSliceDeadline,"2027-01-04");
+ assert.equal(d.verticalSliceDeadline,"2026-12-31");
  assert.equal(d.integrationDeadline,"2027-01-05");
  assert.equal(d.featureFreezeDeadline,"2027-01-06");
  assert.ok(d.workPackage.length>30,"missing work package "+d.divisionId);
