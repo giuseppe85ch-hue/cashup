@@ -34,7 +34,7 @@
     ],
     "icon": "./assets/cashup-app-icon.png",
     "splash": {
-      "image": "./file_00000000e4d0820ab6aea49d5c5ae3db.png",
+      "image": "./assets/cashup-app-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#07130F"
     }
