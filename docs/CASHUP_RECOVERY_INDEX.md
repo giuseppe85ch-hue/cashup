@@ -780,3 +780,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Evidenza read-only: `security/CASHUP_LIVE_SECURITY_AUDIT_2026-12-30.md`.
 - Finding prioritari: scrittura client dei propri progressi gioco e conteggi passi; protezione password compromesse disabilitata; tre SECURITY DEFINER RPC eseguibili da authenticated; callback ad-reward pubblica a livello JWT e dipendente da HMAC; quattro tabelle senza FORCE RLS; payment/entitlement ledger non identificato nel public schema esaminato.
 - Remediation pendente; nessuna modifica live. Changelog `CASHUP-20261230-LIVE-SECURITY-AUDIT-021`.
+
+
+## 30/12/2026 — correzione del test UI/brand su PR #47
+- Finding CI sul commit `9e0f2a35cf8d02479d856db0fe75bed3f75cf870`: il test web/PWA richiedeva il PNG dell'icona nativa prima che la pipeline Android lo generasse dalla sorgente SVG.
+- Corretto `scripts/test-ui-brand-consistency.cjs` nel commit `5ac9d6b360ac18d1498458c507a130779e68650b`; il test controlla la sorgente SVG e la configurazione del PNG generato, mentre la build nativa verifica l'artefatto PNG effettivo.
+- CI sul nuovo commit avviata, esito ancora da verificare. Nessuna dichiarazione di test superato, nessun merge o deploy produzione.
+- Changelog append-only: `CASHUP-20261230-UI-BRAND-CI-FIX-022`.
+
