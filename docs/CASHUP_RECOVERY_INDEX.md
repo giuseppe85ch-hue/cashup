@@ -828,3 +828,13 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Corretto il test ai target correnti 45M main e 60K mini, mantenendo distinti i conteggi attuali verificati dai target di consegna.
 - Dependency security verification PASS; native expo-check PASS; quality-suite FAIL per la sola asserzione tassonomia obsoleta; android-release SKIPPED per dipendenza dalla quality-suite. Cross-platform ancora pending al checkpoint; product-workspaces FAILURE senza job visibili, causa non determinata.
 - Nuovo run richiesto dal push della correzione; nessun PASS anticipato e nessun gioco/livello dichiarato completato.
+
+
+## Latest CASHUP GAMES expansion — 30/12/2026
+- **Active targets:** 90,000,000 distinct complete main games; 500,000 distinct complete mini-games in a separate catalogue; 100,000,000,000 meaningful playable progression units for every individual title, including mini-games. No fixed ceilings. The recorded target date remains 2027-01-07; it is an objective, not proof of completion.
+- **Supersession:** these values replace the prior 45M / 60K / 2B operational targets; all historical decisions remain in the append-only changelog and master ledger.
+- **Taxonomy:** 345 families retained; approved plan remains 600 categories (100 authored + 500 planned); 400 historical unapproved proposals retained; 100 new proposals (IDs 1001–1100) added. The discovery index now has 1,100 records: 600 approved-plan records + 500 unapproved proposals. New candidates are not silently approved or implemented.
+- **Expansion register:** `games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md` contains 20 proposed umbrella sections, 100 new candidate categories, cross-cutting systems and the 100-billion progression architecture.
+- **Current evidence:** main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 concepts / 5 prototypes / 0 release-verified. No counter is inflated.
+- **Repository:** PR #47 remains the working PR; verify its current head and CI before further work. This update makes no merge, deployment, live DB change, spend or provider activation.
+- **Source of chronology:** `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`, event `CASHUP-20261230-GAME-90M-500K-100B-028`; master ledger updated append-only.
