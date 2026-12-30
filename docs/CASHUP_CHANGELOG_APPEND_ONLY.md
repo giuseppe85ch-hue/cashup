@@ -1492,3 +1492,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Job `android-release` ha superato setup SDK/Java, attesa preview corrispondente, installazione dipendenze, generazione progetto Android e bundle JS standalone. Al controllo delle 01:00 CET era ancora in corso `Build release APK`; verifica bundle, artifact APK e installazione/emulatore non ancora eseguiti. Nessun APK dichiarato pronto.
 - I run push `52650375514` (cross-platform) e `52650374336` (product-workspaces) risultano FAILURE ma l'API GitHub restituisce zero job per entrambi; non è disponibile una causa verificabile. Non attribuire il failure a test specifici.
 - Il branch/PR non è stato integrato su main; nessun deploy produzione, migration Supabase live, pagamento, provider, contratto o spesa eseguiti.
+
+
+## CASHUP-20261230-CI-STABILITY-008 — prevenzione cancellazione build (30/12/2026)
+- Diagnosi del run Android `52650381362`: `expo-check` e `quality-suite` SUCCESS, ma `android-release` CANCELLED durante `Build release APK`; il run era stato interrotto prima dei passaggi di verifica APK, upload artifact ed emulator install/launch.
+- Causa operativa individuata nella configurazione workflow: `concurrency.cancel-in-progress: true` in `.github/workflows/native-app-check.yml` consentiva ai nuovi commit sullo stesso ref/evento di cancellare la build Android lunga. Lo stesso rischio era presente in `.github/workflows/cross-platform-check.yml`.
+- Impostato `cancel-in-progress: false` in entrambi i workflow per permettere il completamento delle verifiche già avviate; product-workspaces aveva già questa protezione.
+- Commit native workflow: `7c02a0fde8e4b664343f339e56624fd310ffbb93`; cross-platform workflow: `35d6c973f1dabfa96a5c790ce774a157c50165e7`.
+- Nuove esecuzioni osservate: push native run `52651174811` avviato con Expo e quality suite in corso; PR native run `52651181295` in coda sul commit aggiornato, che è il percorso che include il job Android release. Non dichiarare APK disponibile finché build, artifact e test emulator non risultano PASS.
+- I run push cross-platform/product-workspaces sui commit di sola modifica workflow sono stati segnalati come failure senza job esposti dal connettore; nessuna causa attribuita. PR #47 resta draft/open; nessun merge o deploy produzione.
