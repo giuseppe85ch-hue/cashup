@@ -18,13 +18,14 @@
     "games/mini-games/catalog-10.json"
   ],
   "excludedFromMainGamesTarget": true,
-  "completionPolicy": "Long-term catalogue target remains 20,000 distinct mini-games, separately counted. The 2026-12-30 user decision authorizes immediate ongoing production in verified batches. Four existing games remain the initial launch candidates; Parcel Dash is an additional production-batch prototype, not added to the initial four-game gate. All releases require automated, runtime, device, accessibility and regression QA.",
-  "status": "Immediate production active; four initial launch candidates plus additional in-development prototypes; zero release-verified.",
+  "completionPolicy": "User deadline 2027-01-07: all 20,000 distinct mini-games must be independently complete, playable, runtime/device/accessibility/regression QA-passed and release-approved. This catalogue is separate from main games. Four previous launch candidates and five documented prototypes are historical progress only; zero are currently release-verified. Concepts, variants and index records never count.",
+  "status": "Immediate production active; deadline target 20,000 release-verified mini-games by 2027-01-07; current release-verified count remains zero.",
   "currentIndexedConceptCount": 20000,
   "currentPlayableCount": 0,
-  "requiredLaunchReadyCount": 4,
+  "requiredLaunchReadyCount": 20000,
   "currentPlayablePrototypeCount": 5,
   "currentReleaseVerifiedCount": 0,
-  "statusClarification": "20,000 indexed concepts; five standalone playable prototypes documented; four initial launch candidates; zero release-verified.",
-  "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target."
+  "statusClarification": "20,000 indexed concepts; five standalone playable prototypes documented; zero release-verified. Required release-verified target by 2027-01-07: 20,000.",
+  "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target.",
+  "releaseDeadline": "2027-01-07"
 }
