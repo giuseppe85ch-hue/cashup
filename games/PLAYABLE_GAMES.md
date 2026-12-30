@@ -54,3 +54,8 @@ The four implementations are prototypes/playable builds, not production-approved
 | motorsport-world | CASHUP Motorsport World | Standalone responsive garage with 24 fictional vehicle entries, search/filter, vehicle selection, local tuning upgrades and virtual credits; includes a local drag timing exercise and a separate 3-lap Circuit Sprint with touch/keyboard driving, bot rival and local best-lap record. Mounted at `/games/motorsport/`. | Production driving physics, complete vehicle assets/audio, further distinct race disciplines, server persistence, real multiplayer/matchmaking/lobbies, friends/clubs/chat, moderation, authoritative results, tournaments, cross-device sync, accessibility/localization/performance and real-device QA. |
 
 This is an additional product prototype and is not included in the 16-prototype arcade count above. Its Online & Club tab is a roadmap description only; it is not connected to online services. Local race results and virtual credits are not cash, cashback, redeemable rewards or verified competitive results. See `games/motorsport/README.md` and `docs/CASHUP-MOTORSPORT-WORLD-PRODUCT-SPEC-2026-12-27.md`.
+
+
+## Main-catalogue production started — 2026-12-30
+
+CASHUP Rally Frontier is the first active main-catalogue vertical-slice package at games/products/rally-frontier/. It contains an initial deterministic driving engine, responsive canvas presentation and keyboard/touch controls, with a small regression test file. It is not included in the 16 arcade prototype count above, is not yet integrated into the CASHUP Games navigation/cloud progress, and is not release-verified or counted as a complete main game. See its README and game.json for remaining gates.
