@@ -5193,11 +5193,27 @@
     }
   ],
   "catalogPolicy": {
-    "mainGamesTarget": 60000000,
-    "miniGamesMaximum": 20000,
+    "mainGamesTarget": 90000000,
+    "miniGamesMaximum": null,
     "miniGamesCountedSeparately": true,
     "mainCatalogExcludesMiniGames": true,
     "qualityRule": "A catalogue entry is not a completed playable game until its own gameplay, content, rights, accessibility, device QA and anti-cheat/release gates pass.",
-    "noProceduralReskinAsCompleteGame": true
+    "noProceduralReskinAsCompleteGame": true,
+    "miniGamesTarget": 500000,
+    "progressionTargetPerGame": 100000000000
+  },
+  "expansionProposal": {
+    "date": "2026-12-30",
+    "existingFamilyCount": 345,
+    "existingFamilyCountPreserved": true,
+    "approvedDetailedCategoryPlan": 600,
+    "authoredCategories": 100,
+    "plannedCategories": 500,
+    "previousUnapprovedProposals": 400,
+    "newUnapprovedProposals": 100,
+    "totalUnapprovedProposals": 500,
+    "indexedCategoryRecords": 1100,
+    "register": "games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md",
+    "status": "new-ideas-integrated-as-proposals-pending-approval"
   }
 }
