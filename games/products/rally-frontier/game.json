@@ -10,24 +10,46 @@
   "productionReady": false,
   "miniGame": false,
   "design": {
-    "coreMechanics": ["navigation", "terrain", "vehicle-setup", "time-trial", "checkpoint"],
-    "modes": ["solo", "stage", "campaign"],
+    "coreMechanics": [
+      "navigation",
+      "terrain",
+      "vehicle-setup",
+      "time-trial",
+      "checkpoint"
+    ],
+    "modes": [
+      "solo",
+      "stage",
+      "campaign"
+    ],
     "input": "touch-and-keyboard",
     "uniqueHook": "Original top-down rally stage with responsive vehicle handling, route checkpoints, terrain penalties and setup-sensitive driving.",
     "rules": "Complete the stage by driving through all checkpoints while managing speed, steering and vehicle condition. Leaving the road costs time and damages the vehicle.",
     "winCondition": "Reach the finish checkpoint with remaining vehicle condition.",
     "lossCondition": "Vehicle condition reaches zero or the stage timer expires.",
     "progression": "Stage medals and unlockable stages are planned; no paid power advantage.",
-    "contentPlan": ["original rally stage layouts", "terrain and weather variants", "vehicle handling profiles", "checkpoint and time-trial challenges"]
+    "contentPlan": [
+      "original rally stage layouts",
+      "terrain and weather variants",
+      "vehicle handling profiles",
+      "checkpoint and time-trial challenges"
+    ]
   },
   "implementation": {
     "entryPoint": "src/index.js",
-    "assets": ["procedural vector track and vehicle artwork; original asset pack pending"],
-    "audio": ["audio design and original sound assets pending"],
+    "assets": [
+      "procedural vector track and vehicle artwork; original asset pack pending"
+    ],
+    "audio": [
+      "audio design and original sound assets pending"
+    ],
     "saveSchema": "local prototype record; cloud persistence not connected",
     "multiplayer": null,
     "antiCheat": null,
-    "localization": ["it-IT", "en-US"]
+    "localization": [
+      "it-IT",
+      "en-US"
+    ]
   },
   "qualityGates": {
     "gameplayLoop": false,
@@ -43,5 +65,37 @@
   "counting": {
     "countsTowardMainCatalog": false,
     "reason": "In active development; does not count until complete gameplay, content, assets, accessibility, security, device QA, regression and release approval are evidenced."
+  },
+  "progressionPlan": {
+    "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
+    "status": "design-required-not-implemented-or-verified",
+    "minimumPlayableProgressionUnitsPerGame": 1000000,
+    "continuousExpansion": true,
+    "fixedFinalLevel": false,
+    "levelEquivalent": "distinct rally events, stages, route contracts, championship rounds, terrain/weather trials, vehicle mastery challenges and rival series",
+    "longHorizonTracks": [
+      "progressive rally championships and regional tours",
+      "route and terrain mastery with authored challenge objectives",
+      "vehicle setup and class-specific driving trials",
+      "weather and surface condition challenges with fairness validation",
+      "rival series, time trials and skill-based mastery milestones"
+    ],
+    "generationValidationRequired": [
+      "stable level IDs and versioning",
+      "route completion and checkpoint solvability",
+      "difficulty and fairness calibration",
+      "near-duplicate route and objective detection",
+      "runtime performance and regression validation",
+      "save compatibility and progression recovery"
+    ],
+    "counts": {
+      "designed": 0,
+      "generated": 0,
+      "validated": 0,
+      "playable": 0,
+      "releaseApproved": 0,
+      "live": 0
+    },
+    "note": "These are acceptance targets and planned tracks, not evidence that any levels have already been implemented."
   }
 }
