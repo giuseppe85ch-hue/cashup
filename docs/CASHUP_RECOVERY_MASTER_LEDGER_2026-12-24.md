@@ -1113,3 +1113,14 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - La nuova CI è partita ma non era conclusa al momento di questo addendum. Non dichiarare la correzione verificata finché il job Web/PWA non termina con SUCCESS.
 - Nessun merge, deploy di produzione, modifica Supabase live, pagamento, provider o spesa.
 
+
+
+## Addendum 2026-12-30 — follow-up CI icona nativa e dipendenze
+
+- Il test UI/brand è stato corretto ulteriormente per normalizzare `./` nel path dell'icona Expo.
+- Il workflow cross-platform genera ora `assets/cashup-app-icon.png` dalla sorgente SVG prima del prebuild iOS; il job Android aveva già una fase equivalente.
+- Audit npm del 30/12: vulnerabilità moderate nei pacchetti transitivi `tar` (<=8.2.0) e `minimatch` (<=11.0.24). Override e lockfile aggiornati rispettivamente a `tar@8.2.3` e `minimatch@11.0.25`, evitando un upgrade major forzato dell'intero stack Expo/React Native.
+- Commit: `1a88a99de87c67cef3e7d8ee5caf0f720a5645b8`, `7eaff564cbbd6745c7c54bc991354b193c97d98a`, `f63aab4d74a124b02f3d4c7ff19aaa0ee9f39c74`, `13104150faf2ae06ae4993b77a6f62769e9b1ccd`.
+- CI sul commit finale era queued/in progress; nessun PASS dichiarato. Verificare installazione pulita, audit, suite completa e build iOS/Android.
+- Nessun merge, deploy produzione o intervento Supabase live.
+
