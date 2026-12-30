@@ -665,7 +665,9 @@
       "requiredReleaseVerified": 30000000,
       "currentReleaseVerified": 0,
       "upperLimit": null,
-      "expandable": true
+      "expandable": true,
+      "currentIndexedConcepts": 20000,
+      "currentPlayablePrototypes": 16
     },
     "miniGames": {
       "requiredReleaseVerified": 25000,
@@ -673,7 +675,9 @@
       "currentReleaseVerified": 0,
       "upperLimit": null,
       "expandable": true,
-      "excludedFromMainCount": true
+      "excludedFromMainCount": true,
+      "currentPlayablePrototypes": 5,
+      "additionalConceptsToIndex": 5000
     },
     "acceptanceRule": "Only distinct complete original games that independently pass gameplay, asset-rights, accessibility, runtime/device, security where applicable, regression and release-approval gates count. Concepts, prototypes, procedural variants and reskins do not count.",
     "status": "required-targets-unmet; evidence-based acceptance only"
