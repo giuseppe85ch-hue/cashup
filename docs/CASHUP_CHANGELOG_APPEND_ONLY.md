@@ -1682,3 +1682,16 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Correction:** aligned scripts/test-game-taxonomy-expansion.cjs with the current 45,000,000 main-game and 60,000 separate mini-game targets. Current verified counts remain unchanged and evidence-based.
 - **Other CI evidence:** dependency security verification SUCCESS; native expo-check SUCCESS; native quality-suite FAILURE due solely to the stale taxonomy assertions; android-release SKIPPED because it depends on quality-suite. Cross-platform check pending at the time of this record. Product-workspaces workflow reported FAILURE with no jobs exposed through the available API; cause not determined.
 - **Status:** correction committed to the PR branch; a new CI run must confirm it. No games or progression units are thereby marked complete. No merge, production deploy, Supabase live change, spending or provider activation.
+
+
+## 2026-12-30 — CASHUP-20261230-GAME-90M-500K-100B-028
+
+- **Source:** latest explicit user decision dated 2026-12-30; supersedes event 025 (45M main / 60K mini / 2B per title) for current operations. Prior targets remain preserved as historical chronology.
+- **Main catalogue:** 90,000,000 distinct complete, genuinely playable and independently release-verified games; separate from mini-games; no fixed upper ceiling.
+- **Mini-game catalogue:** 500,000 distinct complete, genuinely playable and independently release-verified mini-games; separate and excluded from the main count; no fixed upper ceiling.
+- **Per-title progression:** 100,000,000,000 meaningful, genuinely playable progression levels or genre-equivalent units for every individual main game and every mini-game; not a pooled total and not a ceiling.
+- **Taxonomy:** preserve 345 families and the approved 600-category plan (100 authored + 500 planned). Preserve the previous 400 unapproved proposals and add 100 new candidate categories (IDs 1001–1100), yielding 1,100 indexed category records: 600 approved-plan records + 500 proposals. The new 100 remain proposed/pending approval, not authored or approved categories.
+- **Expansion artifact:** `games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md` records 20 candidate umbrella sections, 100 candidate categories and cross-cutting game-system concepts.
+- **Evidence boundary:** current documented inventory remains main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 indexed concepts / 5 prototypes / 0 release-verified. No count is inflated by target changes.
+- **Deadline:** the existing 2027-01-07 target date remains the recorded milestone; this is an objective, not a feasibility guarantee or completion claim.
+- **Governance:** append-only history retained. No merge, production deploy, live DB change, spend, contract or provider activation performed by this update.
