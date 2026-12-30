@@ -686,3 +686,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - File aggiornato con commit `cca123b4bb225d0cb1a3ccf07822890ba87a4a61` sul branch di lavoro.
 - I test sono stati aggiunti al sorgente, ma non è stata eseguita qui la suite Node né osservato un risultato CI per questo commit. Stato: test aggiunti, esecuzione pendente; Rally Frontier resta prototipo, non release-ready.
 - Nessuna modifica a Supabase live, nessun deploy, merge, spesa o attivazione provider.
+
+
+## Aggiornamento direttiva — 30 dicembre 2026
+- Nuova scadenza-obiettivo complessiva CASHUP: **31 gennaio 2027**, che sostituisce il target 28 febbraio 2027 (a sua volta successivo al 30 giugno 2027). Le date precedenti restano nella cronologia.
+- Esecuzione richiesta: simultanea su tutte le 33 divisioni, senza concentrare il lavoro su un singolo prodotto e senza eliminare/accorpare divisioni.
+- Board operativo: `ecosystem/33-division-execution-board-2027-01-31.json`; validatore: `scripts/test-33-division-deadline.cjs`; comando `npm run test:33-division-deadline`; CI `cross-platform-check.yml`.
+- Il board assegna a ciascuna divisione vertical slice entro 14/01, integrazione entro 21/01, feature freeze entro 27/01 e obiettivo di accettazione entro 31/01. È un piano di controllo, non prova di implementazione o completamento.
