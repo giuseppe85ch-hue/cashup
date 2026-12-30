@@ -93,3 +93,11 @@ Mini-games also follow the permanent update lifecycle required of every CASHUP p
 ## Superseding mini-game progression target — 2026-12-30 — 500 million
 
 Each individual CASHUP mini-game must target at least **500,000,000 meaningful playable progression units or genre-equivalent challenges**, continuously expandable beyond that milestone. This supersedes the earlier one-million and 30-million targets per mini-game. Short play sessions remain compatible with deep, varied, persistent progression over years. This does not change the separate catalogue count of 25,000 mini-games and does not mean any current mini-game has implemented or verified this progression. Count only evidence-backed playable content. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Latest superseding mini-game decision — 60,000 titles and 2 billion progression units — 2026-12-30
+
+The latest direct user decision supersedes the earlier 25,000 mini-game milestone: **60,000 distinct, complete, genuinely playable and independently release-verified mini-games are required by 2027-01-07**. The mini-game catalogue remains separate from and excluded from the main-game count, and continues expanding without a fixed upper limit.
+
+Every individual mini-game must also support at least **2,000,000,000 meaningful playable progression levels or genre-equivalent units**. This is a per-title requirement, not a combined catalogue total.
+
+Current evidence remains 20,000 indexed concepts, five documented playable prototypes and zero release-verified mini-games, unless a newer evidence-backed inventory is recorded. Do not invent the additional 40,000 concepts, inflate completion counters or count scaffolds, variants, reskins or prototypes as complete releases. Apply the full per-title QA, accessibility, security, anti-cheat, runtime, device and release-approval gates.
