@@ -1416,3 +1416,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Added `scripts/test-33-division-deadline.cjs`, registered `test:33-division-deadline` in `package.json`, and wired the test into `.github/workflows/cross-platform-check.yml`.
 - Updated accelerated completion directive and appended this decision to the recovery index/master ledger and 33-division programme.
 - Validation boundary: source artifacts added; test execution and CI result not yet observed. Board status does not imply implementation completion. No merge, production deployment, live Supabase change, provider activation, spending or contract.
+
+
+## 30/12/2026 — Correzioni mirate quality suite e riallineamento commerciale
+- Analizzato il log completo del job `quality-suite` del run 52648245853: 135/139 suite superate; quattro failure erano test non riallineati ai dati correnti.
+- `test-game-taxonomy-expansion`: corretto l'assert del conteggio corrente release-ready a 0 (il target di lancio resta non numerico/null).
+- `test-ui-brand-consistency`: separata la verifica dell'icona PNG nativa generata in CI dalla PWA SVG sorgente già committata; mantenute entrambe le verifiche, senza cambiare il design approvato.
+- `ecosystem/unified-product-commercial-catalog.json`: corretto CASHUP Education da `division-17` a `division-23` (Education & skills), coerente con la tassonomia economica delle 33 divisioni; descrizione aggiornata a 89 moduli.
+- `test-commercial-offer-blueprints`: aggiornato il controllo da 84 a 89 moduli registrati.
+- Commit sequenziali sul branch: `07efd482`, `36ebd965`, `72ce250e`, `9d623f31`. I commit hanno avviato nuovi controlli CI; esito ancora da verificare. Nessun merge, deploy, spesa, contratto o modifica Supabase live.
