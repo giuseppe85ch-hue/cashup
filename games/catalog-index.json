@@ -6143,4 +6143,35 @@
   "release_deadline": "2027-01-07",
   "catalog_expandable": true,
   "catalog_expansion_mode": "continuous-no-fixed-upper-limit"
+,
+  "universalLevelProgression": {
+    "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
+    "appliesTo": "every-individual-game-including-mini-games",
+    "minimumPlayableProgressionUnitsPerGame": 1000000,
+    "minimumUnitType": "meaningful-playable-level-or-genre-equivalent",
+    "continuousExpansion": true,
+    "fixedFinalLevel": false,
+    "longHorizonDesign": "years",
+    "proceduralContentRequiresValidation": true,
+    "countingPolicy": {
+      "separateCounts": [
+        "designed",
+        "generated",
+        "validated",
+        "playable",
+        "releaseApproved",
+        "live"
+      ],
+      "exclude": [
+        "theoretical-combinations",
+        "unvalidated-seeds",
+        "reskins",
+        "cosmetic-variants",
+        "numeric-increments",
+        "unplayable-index-records"
+      ]
+    },
+    "status": "approved-requirement-documentation-added-implementation-and-per-game-verification-pending",
+    "decisionDate": "2026-12-30"
+  }
 }
