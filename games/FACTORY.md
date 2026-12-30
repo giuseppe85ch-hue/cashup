@@ -90,3 +90,9 @@ This correction is append-only: the earlier wording is preserved for audit histo
 ## Append-only decision — production starts immediately (2026-12-30)
 
 The user's 2026-12-30 decision supersedes any earlier pause on catalogue expansion. CASHUP-owned main games and mini-games must enter actual production immediately and in parallel with the other divisions. This authorizes internal production work, not external spend, third-party game purchases, paid contractors, release approval or relaxed QA. Keep the main-game target (>25,000,000 distinct complete games) and separate mini-game target (20,000) unchanged. Count each title only after its individual acceptance gates pass. First active vertical-slice package: games/products/rally-frontier/ (CASHUP Rally Frontier, in development; not yet counted or release-approved).
+
+
+
+## Immediate production batch addendum — 2026-12-30
+
+The user's instruction on 2026-12-30 authorizes real main-game and mini-game production immediately, in parallel with all 33 CASHUP divisions. This supersedes older statements above that further mini-game development is paused. Active quantitative source of truth is `games/catalog-policy.json`: more than 25,000,000 distinct complete main games, with no fixed upper ceiling; 20,000 distinct mini-games in a separate catalogue. Four existing mini-games remain the initial launch candidates; additional games may be developed now in separate production batches without silently changing that initial launch gate. Current mini-game prototype register: five (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit, Parcel Dash); zero release-verified. Parcel Dash is documented at `games/mini-games/parcel-dash.html`. The original numeric launch gate for main games remains zero; no count of concepts or procedural variants is a completed game. The stale 6,500,000 mini-game text above is historical and not an active target.
