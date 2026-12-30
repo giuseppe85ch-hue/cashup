@@ -120,13 +120,13 @@ if (plan.categories?.length !== 600) throw new Error("Historical snapshot must p
 if (policy.taxonomy?.currentCategoryCount !== 100 || policy.taxonomy?.categoryTarget !== 100) {
   throw new Error("Broad family taxonomy must remain at 100 categories");
 }
-if (policy.taxonomy?.catalogDiscovery?.indexedCategoryRecords !== 1000) {
-  throw new Error("Discovery taxonomy must declare 1,000 indexed records");
+if (policy.taxonomy?.catalogDiscovery?.indexedCategoryRecords !== 1100) {
+  throw new Error("Discovery taxonomy must declare 1,100 indexed records");
 }
 if (policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories !== 600 ||
     policy.taxonomy.catalogDiscovery.plannedAdditionalCategories !== 500 ||
-    policy.taxonomy.catalogDiscovery.additionalProposedCategories !== 400) {
-  throw new Error("Discovery taxonomy must distinguish 600 plan records from 400 proposals");
+    policy.taxonomy.catalogDiscovery.additionalProposedCategories !== 500) {
+  throw new Error("Discovery taxonomy must distinguish the approved 600-category plan from 500 indexed unapproved proposals");
 }
 const categoryStatusCounts = index.categories.reduce((counts, item) => {
   counts[item.status] = (counts[item.status] || 0) + 1;
