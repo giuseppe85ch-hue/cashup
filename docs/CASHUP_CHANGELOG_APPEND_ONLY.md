@@ -1575,3 +1575,14 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Integrazioni:** aggiornati catalog-policy, catalog-index, validatore, board delle 33 divisioni, Games Factory, registro playable, README mini-giochi e decision log.
 - **Stato:** requisiti e policy documentati; implementazione per ogni prodotto e conteggi effettivi di livelli restano da realizzare/verificare. Nessun livello, gioco o aggiornamento viene contato come completato per effetto della sola decisione.
 - **Vincoli:** test, sicurezza, privacy, compliance, approvazioni e rollback restano obbligatori; nessun deploy, merge, spesa o pubblicazione impliciti.
+
+
+## 2026-12-30 — CASHUP-20261230-500M-LEVELS-017
+
+- **Fonte:** istruzione esplicita e ripetuta dell'utente: «Facciamo 500 milioni di livelli e progressione per ogni singolo gioco».
+- **Decisione corrente:** minimo di **500.000.000 livelli o unità equivalenti di progressione significative per ciascun gioco**, mini-giochi inclusi, in ogni genere e categoria. Questo valore sostituisce le precedenti soglie per titolo di 1.000.000 e 30.000.000; non modifica i target separati del numero di giochi nel catalogo.
+- **Regola di conteggio:** un'unità conta solo se identificabile/versionata, effettivamente giocabile, coerente con il genere, validata per solvibilità/fairness/difficoltà, controllata contro duplicati e verificata per runtime, accessibilità e regressione. Conteggi distinti: designed, generated, validated, playable, releaseApproved e live.
+- **Evoluzione permanente:** confermato il ciclo periodico per ogni gioco, app, prodotto, servizio, piattaforma, API, strumento e divisione CASHUP: nuove funzioni/contenuti, correzioni, miglioramenti, sicurezza/privacy, compatibilità, accessibilità, prestazioni e manutenzione. Cadenza e gate restano quelli di ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md.
+- **Stato repository:** lo standard e i campi universalLevelProgression in games/catalog-policy.json e games/catalog-index.json riportano già 500.000.000; il validator scripts/validate-game-catalog-policy.cjs verifica già questa soglia. Questa voce riallinea il registro storico alla decisione più recente.
+- **Stato prodotto:** nessun gioco è per questo dichiarato dotato di 500 milioni di livelli implementati, validati, giocabili o live. La conformità per titolo resta da realizzare e dimostrare.
+- **Vincoli:** nessun merge, deploy, spesa, contratto, attivazione provider, pubblicazione o modifica live è autorizzato da questa voce.
