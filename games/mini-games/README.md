@@ -67,3 +67,12 @@ The 2026-12-26 pause on additional mini-game development is superseded by the us
 - Controls: accessible touch buttons and keyboard arrows/A/D.
 - Verification: `npm run test:parcel-dash` checks the gameplay structure, controls, persistence and accessibility markers. This is a source-level regression check, not a substitute for browser runtime, real-device or release QA.
 - Status: additional fifth playable prototype in the ongoing production batch; the original four remain the initial launch candidates. It is not release-verified and is not included in the initial four-game launch gate.
+
+
+## Decision superseding previous catalogue milestones — 2026-12-30
+
+The user's latest decision raises the CASHUP Mini-Games milestone to **25,000 distinct complete mini-games by 2027-01-07**. The target is a milestone, not a maximum: the catalogue must remain continuously expandable beyond 25,000 without a fixed upper limit. Mini-games remain a separate catalogue and are excluded from the main-game total.
+
+Current evidence remains unchanged: 20,000 indexed concepts, five documented playable prototypes, and zero release-verified mini-games. The 5,000-record difference is not filled with placeholder entries. Each mini-game must have its own implemented gameplay and pass automated, runtime, device, accessibility, regression and release-approval checks before it counts.
+
+The main catalogue has a separate milestone of **30,000,000 distinct complete games by 2027-01-07**, also with no fixed upper limit. All game production remains parallel to all 33 CASHUP divisions. The 2026-12-26 four-game launch scope and 2026-12-30 20,000-mini milestone are historical decisions superseded by this dated update; they are retained above for chronology and are no longer the active targets.
