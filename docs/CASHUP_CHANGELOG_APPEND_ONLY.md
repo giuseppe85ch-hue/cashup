@@ -1716,3 +1716,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - The 150 candidates are not approved categories or implemented games. No production, prototype, release-verified or progression counters were increased.
 - Active targets remain 90M main games, 500K separate mini-games, 100B meaningful playable progression units per individual title; no fixed ceilings.
 - No merge, deploy, live DB change, spend, external license, contract, provider activation or store publication.
+
+
+## 2026-12-30 — CASHUP-20261230-GAME-TAXONOMY-VALIDATOR-031
+
+- Latest CI quality-suite run for the preceding expansion commit reported 138/139 PASS; the only failure was `test:game-catalog`.
+- Root cause: `scripts/validate-games.mjs` still asserted 1,000 indexed records and 400 proposals, while the canonical policy/index specify 1,100 indexed records, 600 approved-plan records and 500 indexed unapproved proposals.
+- Updated the validator assertions and diagnostic messages to 1,100 / 600 / 500. The 150 new backlog-only ideas remain outside the index and are not included in the 500 indexed proposals.
+- Fix committed as `07aa66a3d7e8a6c1ca5b8ef06ae4b32ef19d8021`. A CI run for this exact commit has not yet been observed; do not report the suite as passing until a matching run completes.
+- No catalogue completion counters changed. No merge, deploy, live DB change, spend, contract or provider activation.
