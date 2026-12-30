@@ -1044,3 +1044,13 @@ La decisione utente più recente supera i precedenti target di 25.000.001 main g
 Conteggi attuali verificati al branch: main 20.000 concept, 16 prototipi, 0 release-verified; mini 20.000 concept indicizzati, 5 prototipi documentati, 0 release-verified. I 5.000 mini-concept aggiuntivi non sono ancora indicizzati; non generare placeholder. Le varianti del catalogo procedurale non contano come giochi completi. Nessuna dichiarazione di fattibilità o completamento è autorizzata senza prove QA indipendenti. La voce append-only di dettaglio è CASHUP-20261230-GAME-MILESTONES-012 in docs/CASHUP_CHANGELOG_APPEND_ONLY.md.
 
 Stato CI del commit corrente: cross-platform-check e product-workspaces risultano FAILURE, ma la lettura API non restituisce job; causa non determinata. Nessun merge, deploy, spesa o pubblicazione eseguiti.
+
+## Addendum decisionale 2026-12-30 — progressione di milioni di livelli per ogni gioco
+
+- **Fonte:** istruzione esplicita dell'utente del 30/12/2026, confermata con autorizzazione ad applicarla.
+- **Requisito:** ogni singolo gioco di ogni genere e categoria, mini-giochi inclusi, deve offrire milioni di livelli e progressione di lungo periodo per anni.
+- **Soglia di progettazione:** almeno 1.000.000 di unità di progressione giocabili e significative per ciascun titolo; espansione continua senza livello finale fisso. Nei generi non lineari usare equivalenti autentici come stagioni, tornei, scenari, missioni, contratti, leghe, mastery o percorsi educativi.
+- **Prova:** separare conteggi designed/generated/validated/playable/release-approved/live. Le combinazioni teoriche, i seed non validati, i reskin e i cambi numerici non sono livelli verificati.
+- **Specifica:** `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`; applicazione alla Factory, al registro playable e al README mini-giochi.
+- **Stato:** requisito documentato; implementazione e verifica per ciascun titolo restano da eseguire. Non attribuire milioni di livelli ai prototipi attuali senza evidenza.
+- **Relazione con milestone catalogo:** nessuna modifica ai target distinti 30.000.000 giochi principali e 25.000 mini-giochi entro 07/01/2027.
