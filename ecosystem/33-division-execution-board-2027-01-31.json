@@ -9,12 +9,8 @@
   "noFalseCompletionClaims": true,
   "checkpoints": [
     {
-      "date": "2026-12-31",
-      "gate": "33/33 inventory, blockers and ownership"
-    },
-    {
-      "date": "2027-01-02",
-      "gate": "shared contracts, test harnesses and cost gates"
+      "date": "2026-12-30",
+      "gate": "COMPLETARE OGGI: inventario 33/33, owner/workstream, dipendenze, blocker, contratti condivisi, harness di test, criteri di accettazione e gate costi/sicurezza"
     },
     {
       "date": "2027-01-04",
