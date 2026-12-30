@@ -1075,3 +1075,18 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - La soglia è già riportata nello standard games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md, nella policy e nell'indice catalogo; il validator controlla la soglia. La realizzazione e la verifica per ciascun gioco restano da eseguire: nessun titolo è automaticamente dichiarato conforme.
 - Changelog append-only: CASHUP-20261230-500M-LEVELS-017.
 - Nessun merge, deploy, spesa, contratto, provider activation o modifica Supabase live autorizzati.
+
+
+## Addendum 2026-12-30 — sicurezza universale e anti-manomissione
+
+- **Decisione utente:** l'intero ecosistema CASHUP deve essere progettato e mantenuto per resistere a hacking, accessi non autorizzati, manomissioni, cheating, pirateria/copia non autorizzata, frodi, manipolazione di premi e aggiramento delle funzioni a pagamento.
+- **Copertura:** tutte le 33 divisioni, app, giochi e mini-giochi, siti, API, piattaforme, servizi, database, account, pagamenti, wallet/entitlements, strumenti interni, build e infrastruttura. La sicurezza non autorizza riduzione o accorpamento dello scope.
+- **Fonte normativa corrente:** `security/CASHUP_UNIVERSAL_SECURITY_AND_ANTI_TAMPER_STANDARD_2026-12-30.md`.
+- **Principi non negoziabili:** client considerato potenzialmente ostile; server autorevole per identità, autorizzazioni, saldi, acquisti, premi, punteggi, classifiche e progressione; validazione server-side e idempotenza/replay protection; verifica provider per pagamenti; least privilege/deny-by-default; RLS e isolamento tenant; segreti fuori dai client; hardening API e supply chain; logging protetto, alerting, backup cifrati, restore testato e incident response.
+- **Giochi:** controlli anti-cheat e anti-bot proporzionati, controlli di plausibilità/tempi/sequenze, anti-duplicazione e audit trail; revisione umana e appello per sanzioni rilevanti; niente sorveglianza invasiva non necessaria.
+- **Pagamenti e contenuti premium:** nessun flag client o ricevuta non verificata sblocca funzioni; grant/revoke da record server verificati; controlli su refund/chargeback, ledger e riconciliazione; fail-closed per entitlement ad alto valore quando la verifica non è disponibile.
+- **Copia/IP:** firma, cifratura, obfuscation e anti-debug sono difese supplementari, non impediscono il reverse engineering; applicare controllo accessi, licenze, provenienza, watermark dove appropriato e tutela legale.
+- **Assurance:** impossibile promettere invulnerabilità assoluta. Distinguere specificato, implementato, testato, valutato indipendentemente, approvato al rilascio e live. Critiche/alte bloccano il rilascio salvo accettazione formale autorizzata, motivata e con scadenza.
+- **Stato al momento della registrazione:** standard documentato; audit e implementazione per componente non ancora completati. L'audit Supabase storico del 24/12 resta evidenza datata, non attestazione attuale; tra i punti da rivalutare: quattro tabelle RLS senza FORCE RLS, protezione password compromesse, webhook replay/timestamp e divergenza migrazioni live/branch. Nessuna modifica live eseguita.
+- **Governance e limiti:** monitoraggio dove tecnicamente/legittimamente disponibile; revisione settimanale vulnerabilità/incidenti; readiness mensile; revisione architettura/rischio trimestrale; fix critici fuori ciclo. Nessuna spesa, contratto, provider security, modifica produzione/Supabase, merge o deploy autorizzati da questa decisione.
+- **Changelog append-only:** `CASHUP-20261230-UNIVERSAL-SECURITY-019`.
