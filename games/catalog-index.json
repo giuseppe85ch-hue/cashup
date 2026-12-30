@@ -6130,7 +6130,7 @@
     "totalApprovedPlanCategories": 600,
     "additionalProposedCategories": 400,
     "plannedAdditionalCategories": 500,
-    "initialLaunchGameScope": "By 2027-01-07, at least 25,000,001 distinct complete main-catalogue games and all 20,000 distinct mini-games must be independently release-verified. Mini-games remain excluded from the main-catalogue total. Concepts, prototypes, procedural variants, reskins and index records do not count.",
+    "initialLaunchGameScope": "User-required milestone by 2027-01-07: at least 30,000,000 distinct complete main-catalogue games and 25,000 distinct complete mini-games, each independently release-verified. Mini-games are separate and excluded from the main total. Both catalogues remain continuously expandable without a fixed upper limit. Concepts, prototypes, procedural variants, reskins and index records do not count.",
     "requiredMainGamesByDeadline": 30000000,
     "requiredMiniGamesByDeadline": 25000,
     "releaseDeadline": "2027-01-07",
