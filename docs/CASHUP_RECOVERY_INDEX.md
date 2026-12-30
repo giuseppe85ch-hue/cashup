@@ -838,3 +838,13 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - **Current evidence:** main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 concepts / 5 prototypes / 0 release-verified. No counter is inflated.
 - **Repository:** PR #47 remains the working PR; verify its current head and CI before further work. This update makes no merge, deployment, live DB change, spend or provider activation.
 - **Source of chronology:** `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`, event `CASHUP-20261230-GAME-90M-500K-100B-028`; master ledger updated append-only.
+
+
+## 30/12/2026 — ampliamento continuo CASHUP GAMES (150 nuove idee)
+
+- Creato `games/CASHUP_GAMES_EXPANSION_BACKLOG_ADDENDUM_2026-12-30.md`: 30 nuove sezioni candidate e 150 idee di categoria, più sistemi trasversali per gameplay, accessibilità, sicurezza competitiva, creator tools, localizzazione, live operations e continuità.
+- Aggiornato il registro di espansione principale con il riferimento all'addendum.
+- Governance tassonomia: 345 famiglie esistenti conservate; piano approvato 600 (100 definite + 500 pianificate); proposte non approvate 650 (400 storiche + 100 già indicizzate + 150 backlog-only). L'indice resta 1.100 record finché le 150 nuove proposte non saranno revisionate, approvate per l'indicizzazione e assegnate a ID stabili.
+- I 150 candidati non sono nuove famiglie, categorie approvate o giochi implementati. Nessun contatore di produzione o release-verification è stato aumentato.
+- Target attivi invariati: 90M giochi principali completi, 500K mini-giochi separati, 100B unità di progressione significative per titolo. La data 2027-01-07 resta un obiettivo, non una garanzia.
+- Nessun merge, deploy, modifica DB live, spesa, contratto o provider activation.
