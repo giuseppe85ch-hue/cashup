@@ -553,7 +553,7 @@
   "universalLevelProgression": {
     "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
     "appliesTo": "every-individual-game-including-mini-games",
-    "minimumPlayableProgressionUnitsPerGame": 30000000,
+    "minimumPlayableProgressionUnitsPerGame": 500000000,
     "minimumUnitType": "meaningful-playable-level-or-genre-equivalent",
     "continuousExpansion": true,
     "fixedFinalLevel": false,
