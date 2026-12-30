@@ -948,3 +948,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Il controllo source-level verifica struttura delle tre corsie, round da 45 secondi, raccolta pacchi, ostacoli, clamp corsie, punteggio, record locale, controlli tastiera/touch, stato accessibile e replay. Non sostituisce test runtime/browser/device.
 - Workflow cross-platform per il commit `771695649913ea66bf824183f3608d56d3b6d641`: GitHub segnala `failure` ma l'endpoint Jobs restituisce zero job, quindi non è disponibile un risultato di test eseguibile; non classificato come fallimento del codice né come pass. Workflow native app validation `52645571201` risultava ancora in corso al controllo.
 - PR #47 resta aperta, draft e non unita. Nessun deploy o merge effettuato.
+
+
+## 30/12/2026 — Accelerazione straordinaria e nuova scadenza
+- Il fondatore anticipa il target complessivo CASHUP dal 30/06/2027 al 28/02/2027. Il vecchio target resta storico.
+- Tutte le 33 divisioni restano integralmente approvate e devono avanzare in parallelo; implementazione reale e produzione contenuti partono subito.
+- Nuova direttiva versionata: `docs/CASHUP_ACCELERATED_COMPLETION_DIRECTIVE_2026-12-30.md`, con checkpoint 31/12, 07/01, 14/01, 31/01, 14/02, 21/02 e 28/02.
+- La data è un obiettivo, non una garanzia; target giochi invariati (>25.000.000 main distinti completi e 20.000 mini-games distinti). Conteggi separati per concept/prototipo/completo/QA/release.
+- Reporting basato su commit, test realmente eseguiti, CI, QA manuale, blocker e costi; nessun falso completamento.
+- Restano invariati i gate: nessuna spesa, contratto, attivazione esterna, migrazione live, merge o deploy di produzione senza approvazione specifica.
