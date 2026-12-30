@@ -308,6 +308,10 @@ jobs:
         run: npm ci
       - name: Check Expo dependencies
         run: npx expo install --check
+      - name: Generate native CASHUP brand PNG for iOS prebuild
+        run: |
+          npx --yes sharp-cli -i assets/cashup-app-icon.svg -o assets/cashup-app-icon.png resize 1024 1024
+          test -s assets/cashup-app-icon.png
       - name: Generate iOS native project
         run: CI=1 npx expo prebuild --platform ios --non-interactive
       - name: Bundle JavaScript for iOS
