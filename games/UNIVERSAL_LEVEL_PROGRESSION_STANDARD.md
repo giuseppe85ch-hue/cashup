@@ -1,0 +1,86 @@
+# CASHUP GAMES — Universal Long-Horizon Level Progression Standard
+
+**Decision source:** explicit user instruction, 2026-12-30.  
+**Status:** approved mandatory design requirement; implementation and per-game verification remain outstanding until evidenced.
+
+## 1. Universal requirement
+
+Every CASHUP game, in every genre, category, mode and audience segment—including main games and mini-games—must be designed for **millions of playable progression levels** and sustained engagement over years. A short fixed campaign, a handful of stages, or a game reasonably exhausted in a day does not satisfy this standard.
+
+The progression is intended to be continuously extensible. There is no fixed final level or upper ceiling in the design. “Millions” is a minimum scale requirement for each individual game, not a pooled total across the catalogue.
+
+## 2. What qualifies as a level
+
+A level must be a playable, addressable challenge or meaningful progression unit with:
+- a clear objective, rules, entry conditions and completion/failure conditions;
+- a defined challenge state and measurable difficulty/complexity;
+- a meaningful gameplay decision, skill test, scenario, mission, puzzle, race, match, task or simulation objective appropriate to the genre;
+- a validated reward/progression outcome and persistent progress handling where applicable;
+- uniqueness or meaningful authored variation in gameplay, not only a changed label, number, colour, seed or cosmetic arrangement.
+
+For genres that do not naturally use numbered stages (sports leagues, sandbox, management, social/creative, board/card, simulation and endless arcade), implement equivalent progression units such as seasons, tournaments, leagues, contracts, expeditions, scenarios, campaigns, mastery tiers, missions, ranked divisions or evolving world objectives. Do not force an unsuitable linear level structure onto a genre; the equivalent progression must still meet the millions-scale requirement.
+
+## 3. Long-term progression quality
+
+Each game's progression system must combine, as appropriate:
+- gradual difficulty and skill progression with fair pacing;
+- new mechanics, objectives, opponents, environments, constraints and strategic choices over time;
+- multiple progression tracks and optional challenges, not one monotonous ladder;
+- meaningful milestones, mastery, collections, unlocks and long-term goals;
+- daily/weekly/seasonal or live-content structures only where operationally supportable;
+- replayability, adaptive challenge and anti-repetition safeguards;
+- save/resume, cloud synchronization and recovery from interrupted sessions where applicable;
+- accessible difficulty, input, sensory and cognitive options, with age-appropriate design.
+
+Progression must remain engaging without manipulative retention, pay-to-win, forced spending, or unfair competitive advantage. Purchases must not be required to access the core progression or to compete fairly.
+
+## 4. Procedural and authored content
+
+Procedural generation, templates, seeds and rulesets may help create a large level supply, but a generated level counts only after:
+1. deterministic or reproducible identification/versioning;
+2. validation that its objective is solvable and its rules are coherent;
+3. difficulty and fairness checks appropriate to the genre;
+4. duplicate/near-duplicate and repetition checks;
+5. runtime, performance, accessibility and regression tests;
+6. human review or a documented risk-based approval process proportionate to the content and audience.
+
+A theoretical combination count, random seed range, configuration, reskin, numerical increment or unplayable index entry is not evidence of millions of playable levels. Store the distinction between authored, generated, validated, playable, released and currently available levels.
+
+## 5. Per-game acceptance evidence
+
+Every game package must declare:
+- progression model and level-equivalent definition;
+- level ID/version schema and content provenance;
+- target scale of at least 1,000,000 playable progression units for that individual game;
+- generation/authoring pipeline, validation rules and anti-duplication method;
+- difficulty curve, pacing and milestone/reward model;
+- save-state compatibility and migration strategy;
+- accessibility, localization, age-suitability and device coverage;
+- automated tests, runtime sampling, edge-case tests, regression evidence and real-device QA;
+- operational plan for content refresh, monitoring, rollback and long-term support.
+
+A game's target declaration is not a completion claim. Do not report a level count as playable/released until the corresponding evidence exists. Report counts separately for designed, generated, validated, playable, release-approved and live levels.
+
+## 6. Genre adaptation
+
+Examples of valid level-equivalents:
+- racing/motorsport: events, stages, championships, track challenges, rival series and driving contracts;
+- adventure/RPG: quests, chapters, dungeons, encounters, exploration objectives and boss challenges;
+- puzzle/logic/word/number: individually validated puzzles and progressive rule combinations;
+- strategy/board/card: scenarios, opponents, tournaments, campaigns, leagues and mastery objectives;
+- sports: fixtures, matches, seasons, tournaments, divisions and skill challenges;
+- simulation/management: contracts, operational scenarios, milestones, evolving systems and sandbox objectives;
+- arcade/action/platform: stages, waves, missions, boss patterns and skill trials;
+- creative/educational/family: guided projects, learning paths, competency challenges and age-appropriate activities.
+
+These are examples, not an exhaustive taxonomy. Every family must define its own meaningful progression vocabulary.
+
+## 7. Release gate and truthful reporting
+
+No game may pass its progression gate solely because it declares one million levels. Evidence must demonstrate the pipeline, playable content, validation quality, persistent progression and representative runtime/device performance. If the full long-horizon content is generated on demand, the generator and its validation system must themselves pass the gate before the game is described as meeting the millions-level requirement.
+
+This standard does not relax any existing game-completion, IP, privacy, security, anti-cheat, accessibility, localization, QA or release-approval requirement. It does not imply that any current CASHUP game already has millions of implemented or verified levels.
+
+## 8. Scope
+
+Applies to every current and future CASHUP game, all main catalogue titles, all mini-games, every game family and every platform. The per-game million-level requirement is separate from catalogue milestones (30,000,000 main games and 25,000 mini-games by 2027-01-07); neither target substitutes for the other.
