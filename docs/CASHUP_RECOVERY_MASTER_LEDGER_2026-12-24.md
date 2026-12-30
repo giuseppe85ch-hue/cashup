@@ -1166,3 +1166,15 @@ The user's latest explicit instruction supersedes the operational targets record
 - Requirements and documentation have been aligned in `games/catalog-policy.json`, `games/catalog-index.json`, `games/families.json`, `games/mini-games/catalog.json`, `games/mini-games/README.md` and `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
 - Security, accessibility, rights, privacy, anti-cheat, runtime/device QA and release approval gates remain mandatory. No merge, deployment, production change, Supabase live change, spend, contract or provider activation is authorized by this update.
 - Changelog event: `CASHUP-20261230-GAME-90M-500K-100B-028`.
+
+
+## 2026-12-30 — ampliamento CASHUP GAMES: 150 ulteriori proposte
+
+L'utente ha confermato di procedere con l'ampliamento e il miglioramento continuo dell'ecosistema, preservando integralmente le 33 divisioni e il piano approvato.
+
+- Creato `games/CASHUP_GAMES_EXPANSION_BACKLOG_ADDENDUM_2026-12-30.md` con 30 sezioni ombrello candidate e 150 idee di categoria originali; aggiunti anche sistemi trasversali per registry di regole, provenienza asset, calibrazione difficoltà, accessibilità, progressione offline con riconciliazione server, tornei verificabili, creator tools, localizzazione, live operations e dashboard di qualità.
+- Aggiornato `games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md` con il puntatore append-only all'addendum.
+- Conteggi separati e corretti: 345 famiglie conservate; piano approvato 600 (100 definite + 500 pianificate); 650 proposte non approvate (400 storiche + 100 già indicizzate + 150 backlog-only). L'indice tassonomico rimane 1.100 finché i 150 candidati non superano revisione e indicizzazione esplicita.
+- Le idee aggiuntive non diventano automaticamente categorie approvate, famiglie, giochi o progressione giocabile.
+- Restano attivi 90M giochi principali, 500K mini-giochi separati e 100B unità significative per ciascun titolo. Contatori release-verified non modificati.
+- Nessuna spesa, licenza esterna, contratto, merge, deploy, modifica Supabase live, attivazione provider o pubblicazione autorizzata.
