@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "project": "CASHUP",
+  "id": "rally-frontier",
+  "title": "CASHUP Rally Frontier",
+  "familyId": "rally-raid",
+  "category": "motorsport",
+  "status": "in_development",
+  "playable": false,
+  "productionReady": false,
+  "miniGame": false,
+  "design": {
+    "coreMechanics": ["navigation", "terrain", "vehicle-setup", "time-trial", "checkpoint"],
+    "modes": ["solo", "stage", "campaign"],
+    "input": "touch-and-keyboard",
+    "uniqueHook": "Original top-down rally stage with responsive vehicle handling, route checkpoints, terrain penalties and setup-sensitive driving.",
+    "rules": "Complete the stage by driving through all checkpoints while managing speed, steering and vehicle condition. Leaving the road costs time and damages the vehicle.",
+    "winCondition": "Reach the finish checkpoint with remaining vehicle condition.",
+    "lossCondition": "Vehicle condition reaches zero or the stage timer expires.",
+    "progression": "Stage medals and unlockable stages are planned; no paid power advantage.",
+    "contentPlan": ["original rally stage layouts", "terrain and weather variants", "vehicle handling profiles", "checkpoint and time-trial challenges"]
+  },
+  "implementation": {
+    "entryPoint": "src/index.js",
+    "assets": ["procedural vector track and vehicle artwork; original asset pack pending"],
+    "audio": ["audio design and original sound assets pending"],
+    "saveSchema": "local prototype record; cloud persistence not connected",
+    "multiplayer": null,
+    "antiCheat": null,
+    "localization": ["it-IT", "en-US"]
+  },
+  "qualityGates": {
+    "gameplayLoop": false,
+    "controls": false,
+    "accessibility": false,
+    "saveLoad": false,
+    "offlineBehavior": false,
+    "securityReview": false,
+    "deviceQA": false,
+    "regressionTests": false,
+    "releaseApproval": false
+  },
+  "counting": {
+    "countsTowardMainCatalog": false,
+    "reason": "In active development; does not count until complete gameplay, content, assets, accessibility, security, device QA, regression and release approval are evidenced."
+  }
+}
