@@ -85,3 +85,8 @@ Active requirements:
 - Current inventory remains 20,000 main concepts, 16 playable main prototypes, 20,000 mini-game concepts, four playable mini-game prototypes, and zero release-verified games in either catalogue, as recorded in the source-of-truth documents. Never count concepts or prototypes as release-ready games.
 
 This correction is append-only: the earlier wording is preserved for audit history, but the explicit supersession above governs all future work.
+
+
+## Append-only decision — production starts immediately (2026-12-30)
+
+The user's 2026-12-30 decision supersedes any earlier pause on catalogue expansion. CASHUP-owned main games and mini-games must enter actual production immediately and in parallel with the other divisions. This authorizes internal production work, not external spend, third-party game purchases, paid contractors, release approval or relaxed QA. Keep the main-game target (>25,000,000 distinct complete games) and separate mini-game target (20,000) unchanged. Count each title only after its individual acceptance gates pass. First active vertical-slice package: games/products/rally-frontier/ (CASHUP Rally Frontier, in development; not yet counted or release-approved).
