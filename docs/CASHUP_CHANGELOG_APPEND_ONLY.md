@@ -1705,3 +1705,14 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - The 100 new category candidates remain proposals. No game or progression unit is thereby marked complete.
 - Validation must be confirmed on the exact final commit by GitHub Actions; earlier CI runs do not validate later commits.
 - No merge, production deployment, live database change, spend, contract or provider activation.
+
+
+## 2026-12-30 — CASHUP-20261230-GAME-EXPANSION-150-IDEAS-030
+
+- **Source:** user confirmation to proceed with broad ecosystem expansion and improvement.
+- Added `games/CASHUP_GAMES_EXPANSION_BACKLOG_ADDENDUM_2026-12-30.md`: 30 candidate umbrella sections, 150 category ideas and cross-catalogue system proposals.
+- Appended a pointer to the primary expansion register and updated recovery index/master ledger.
+- Taxonomy accounting: 345 existing families preserved; approved category plan remains 600 (100 authored + 500 planned); unapproved proposals now 650 (400 historical + 100 previously indexed + 150 backlog-only). Indexed discovery total remains 1,100 until backlog candidates pass review and receive stable IDs.
+- The 150 candidates are not approved categories or implemented games. No production, prototype, release-verified or progression counters were increased.
+- Active targets remain 90M main games, 500K separate mini-games, 100B meaningful playable progression units per individual title; no fixed ceilings.
+- No merge, deploy, live DB change, spend, external license, contract, provider activation or store publication.
