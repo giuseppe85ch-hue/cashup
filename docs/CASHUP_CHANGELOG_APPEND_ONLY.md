@@ -1468,3 +1468,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Causa 2: `app.json` splash image puntava a un file `file_...` non tracciato e differente dall'asset PNG di brand approvato. Allineato lo splash a `./assets/cashup-app-icon.png`, già configurato come icona app/adaptive icon; nessuna nuova icona introdotta. Commit: `0aa7a5ac807a984ca02824dd738137f55c060e95`.
 - Verifica strutturale successiva: target mini 20.000, gate 4, prototipi 5, release-verified 0; target main games >25.000. Splash e app icon puntano allo stesso asset tracciato. Tutti gli 8 controlli locali via contenuto repository risultano coerenti; esecuzione CI successiva ancora necessaria.
 - Nessun merge, pubblicazione store, modifica Supabase live o spesa autorizzata/eseguita.
+
+
+## CASHUP-20261230-QUALITY-RECOVERY-005 — sincronizzazione conteggio aree (30/12/2026)
+- La nuova CI dopo le due correzioni precedenti ha raggiunto 138/139 suite PASS; unico errore residuo `test:ui-brand-consistency`: il registro `ecosystem/modules.json` contiene 89 moduli, mentre le etichette statiche di Home e Readiness riportavano ancora 84.
+- Aggiornata l'etichetta Home in `index.html` da 84 a 89 e l'etichetta Readiness in `ecosystem/readiness.html` da 84 a 89. Nessun modulo aggiunto/rimosso; il testo ora corrisponde al registro esistente.
+- Commit Home: `ca285629613c48f05ae65d82fd541d659e96a9c4`; commit Readiness: `855fc3d44cdf23e5129f59d2d27f142f7e8c4829`.
+- I precedenti errori di taxonomy e splash risultano superati nella suite: `test:game-taxonomy-expansion` PASS; il test UI ha superato i controlli splash e si è fermato solo sul conteggio aree.
+- Verifica finale CI ancora da attendere dopo questa sincronizzazione.
