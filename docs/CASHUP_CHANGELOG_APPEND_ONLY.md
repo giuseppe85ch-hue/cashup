@@ -1554,3 +1554,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **CI:** per il commit `9a397a75b4b283e09888d98248c527f96cc879f9`, `product-workspaces` è FAILURE con zero job restituiti dall'API; `cross-platform-check` e `native-app-check` risultavano pending al momento dell'ultima lettura, anch'essi senza job visibili. I precedenti run falliti senza job non sono ripetibili via API (403). La causa non è determinata e i test non vengono dichiarati PASS. Il clone locale non è stato possibile per indisponibilità DNS verso GitHub nell'ambiente di verifica.
 - **Conteggi correnti invariati:** main 20.000 concept, 16 prototipi, 0 release-verified; mini 20.000 concept indicizzati, 5 prototipi documentati, 0 release-verified; 5.000 concept mini aggiuntivi ancora da creare/indicizzare. Tutte le 33 divisioni restano nel piano parallelo con scadenza 2027-01-07.
 - **Stato:** file aggiornati nel branch; nessuna certificazione di giochi, nessun merge, nessun deploy di produzione, nessuna spesa o pubblicazione.
+
+## 2026-12-30 — CASHUP-20261230-LEVEL-PROGRESSION-015
+
+- **Origine:** istruzione esplicita dell'utente in conversazione del 2026-12-30, successivamente confermata con «Procediamo e applica questa linea guida».
+- **Decisione:** ogni gioco CASHUP di ogni genere/categoria, inclusi tutti i mini-giochi, deve offrire milioni di livelli e progressione sostanziale per anni. Requisito per singolo titolo, non cumulativo.
+- **Standard tecnico:** almeno 1.000.000 di unità di progressione giocabili e significative per gioco, con espansione continua; per generi senza livelli numerati sono ammessi equivalenti coerenti (stagioni, tornei, missioni, scenari, contratti, leghe, mastery e percorsi didattici).
+- **Qualità:** vietati livelli fittizi, semplici incrementi numerici, reskin e combinazioni teoriche non validate come prova di contenuto. Generazione procedurale ammessa solo con identificazione/versioning, solvibilità, fairness, difficoltà, anti-duplicazione, runtime, accessibilità e regressione verificati.
+- **File:** aggiunto `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`; addenda a `games/FACTORY.md`, `games/PLAYABLE_GAMES.md`, `games/mini-games/README.md` e `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`.
+- **Stato:** requisito approvato e documentato; implementazione per gioco e conteggi di livelli non ancora verificati. Nessun prototipo viene promosso e nessun conteggio di giochi/livelli viene incrementato da questa decisione.
+- **Cataloghi:** restano separati e invariati: 30.000.000 main games e 25.000 mini-games come milestone al 2027-01-07, senza tetto massimo.
