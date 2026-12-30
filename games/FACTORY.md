@@ -126,3 +126,8 @@ The user's latest instruction supersedes the earlier one-million baseline: **eve
 ## Addendum 2026-12-30 — permanent product evolution
 
 Every game and every other CASHUP product must be maintained through recurring feature/content development, fixes, security and compatibility work, accessibility, performance and reliability improvements. Apply the ecosystem-wide lifecycle and governance cadence in `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`: continuous monitoring where available, weekly backlog review, monthly release-readiness review, quarterly product-health review and urgent out-of-cycle critical fixes. Production releases remain gated by tests, risk review and explicit approvals.
+
+
+## Superseding decision — 500 million progression units per game — 2026-12-30
+
+The user's latest decision supersedes both previous per-title targets: **every individual CASHUP game, including each mini-game, must target at least 500,000,000 meaningful playable progression units**, with continuous expansion beyond that milestone and no fixed final level. This is separate from the catalogue counts of 30,000,000 main games and 25,000 mini-games. The 500-million target is not evidence of implementation; all level counts remain evidence-based and separately tracked. Canonical rules: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
