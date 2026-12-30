@@ -110,3 +110,11 @@ The quantitative targets in earlier sections and the 2026-12-26/earlier 2026-12-
 - Procedural configurations, reskins, cosmetic variations and generated variants never count as distinct complete games.
 
 Machine-readable authority: `games/catalog-policy.json`, `games/catalog-index.json`, `games/mini-games/catalog.json`; execution deadline: `ecosystem/33-division-execution-board-2027-01-31.json`.
+
+## Append-only universal progression requirement — 2026-12-30
+
+The user's explicit 2026-12-30 instruction establishes a mandatory rule for **every CASHUP game, including mini-games**: each individual title must support millions of meaningful, playable progression levels (minimum design target: 1,000,000 level-equivalent units per game) and long-horizon play over years. This is not a pooled catalogue count and is independent of the 30,000,000 main-game / 25,000 mini-game catalogue milestones.
+
+A level-equivalent must be a real playable objective appropriate to the genre. Sports, board/card, sandbox, management, simulation, creative and educational titles may use seasons, tournaments, scenarios, contracts, expeditions, mastery tiers or learning challenges rather than forced numbered stages. Generated content counts only after solvability, fairness, difficulty, duplication, runtime and regression validation. Seeds, theoretical combinations, cosmetic changes, number increments and unplayable records do not count.
+
+Every game package must document its progression model, per-title target, ID/versioning, generation or authoring pipeline, anti-duplication, difficulty/pacing, milestones, persistence, accessibility, localization, QA evidence and long-term operations. Keep designed/generated/validated/playable/release-approved/live counts separate. A target declaration is not proof of implementation. Full requirements: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
