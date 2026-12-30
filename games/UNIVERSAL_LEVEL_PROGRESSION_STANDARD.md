@@ -94,3 +94,13 @@ Following the user's subsequent explicit instruction, the minimum target is **50
 ## 10. Updated target — 2026-12-30 — 500 million per game
 
 The user's latest explicit decision raises the minimum to **500,000,000 meaningful playable progression units for every individual CASHUP game**, including every mini-game and every genre. This supersedes both the earlier 1,000,000 and 30,000,000 per-title targets. It is a minimum design and acceptance target, not a pooled catalogue count or an upper limit; every title remains continuously expandable beyond it. The evidence rules in this standard remain mandatory: no theoretical combinations, cosmetic variants, duplicated content or unvalidated generated levels may be represented as playable or released. No current title is deemed to meet this target until independently evidenced.
+
+## 11. Superseding decision — 2 billion progression units per game — 2026-12-30
+
+The user's latest explicit decision raises the minimum for **every individual CASHUP game, including every mini-game, to 2,000,000,000 (two billion) meaningful, genuinely playable progression levels or genre-equivalent units**. This supersedes all earlier per-title progression targets, including 1,000,000, 30,000,000 and 500,000,000. The target applies independently to each title; it is not pooled across games or catalogues and is a minimum milestone, not a final ceiling. Continuous expansion remains required.
+
+The 2-billion target does not permit fake level counts, numeric increments, duplicated stages, cosmetic reskins, theoretical combinations, unvalidated seeds or inaccessible/unplayable content. Each unit must have a meaningful objective, coherent rules, measurable challenge, validated progression outcome, stable identity/version, anti-duplication checks, fairness/solvability validation, runtime and regression evidence, accessibility and persistence appropriate to the genre.
+
+The current catalogue milestones are separately updated to 45,000,000 complete main games and 60,000 complete mini-games by 2027-01-07; mini-games remain a separate count. Catalogue count, per-title progression and release readiness are independent acceptance dimensions.
+
+**Current implementation status:** this requirement is documented, but no title is deemed to contain 2 billion playable progression units until its own pipeline and content evidence are independently verified. Existing zero/known counters must not be inflated to match the target.
