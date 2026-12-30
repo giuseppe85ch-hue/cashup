@@ -1178,3 +1178,11 @@ L'utente ha confermato di procedere con l'ampliamento e il miglioramento continu
 - Le idee aggiuntive non diventano automaticamente categorie approvate, famiglie, giochi o progressione giocabile.
 - Restano attivi 90M giochi principali, 500K mini-giochi separati e 100B unità significative per ciascun titolo. Contatori release-verified non modificati.
 - Nessuna spesa, licenza esterna, contratto, merge, deploy, modifica Supabase live, attivazione provider o pubblicazione autorizzata.
+
+
+## 2026-12-30 — validatore catalogo non allineato e correzione
+
+- Il quality-suite run sul commit prima della correzione ha avuto 138/139 test PASS; `test:game-catalog` è fallito perché `scripts/validate-games.mjs` asseriva ancora 1.000 record e 400 proposte.
+- La policy e l'indice correnti dichiarano 1.100 record, 600 record nel piano approvato e 500 proposte indicizzate. Le ulteriori 150 idee del nuovo backlog sono backlog-only, non indicizzate.
+- Corretto il validatore nel commit `07aa66a3d7e8a6c1ca5b8ef06ae4b32ef19d8021`. Nessun PASS CI per il commit correttivo viene anticipato o presunto.
+- Nessun contatore giochi/livelli modificato; nessun merge, deploy o intervento live.
