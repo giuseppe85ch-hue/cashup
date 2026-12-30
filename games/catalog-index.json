@@ -6114,7 +6114,7 @@
   "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
   "planned_categories": 500,
-  "launch_target_complete_games": 0,
+  "launch_target_complete_games": null,
   "currently_complete_games": 0,
   "currently_playable_prototypes": 16,
   "category_target_distribution": null,
