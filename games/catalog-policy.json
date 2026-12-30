@@ -8,7 +8,7 @@
     "qualityStandard": "A title counts only after its own implemented gameplay loop, controls, progression, content, original or licensed assets, audio, save state, accessibility, multiplayer/security where applicable, device QA and release approval are complete.",
     "generationPolicy": "Procedural seeds, reskins, difficulty changes, map rotations, rule presets and cosmetic variations never count as separate complete games.",
     "currentStatus": "Latest direct user requirement recovered: more than 25,000,000 distinct complete main-catalogue games; the fixed 25,000,000 target was explicitly rejected as insufficient. Exact final total/ceiling not specified. No numeric launch gate recovered.",
-    "launchReleasePolicy": "User decision dated 2026-12-26 supersedes the former three-main-game launch gate: no main-catalogue game is required for the initial launch. The initial game offering is limited to the four existing standalone mini-games. Long-term main-catalogue ambition remains more than 25,000,000 distinct complete games; no catalogue expansion work is in scope now.",
+    "launchReleasePolicy": "Initial launch still has no numeric main-catalogue count gate. User decision dated 2026-12-30 explicitly authorizes immediate ongoing production of original main-catalogue games in parallel with the wider ecosystem. The long-term target remains more than 25,000,000 distinct complete games; each title must independently pass all quality gates before counting or release.",
     "minimumCompleteGames": 25000001,
     "hasUpperLimit": null,
     "launchReadyGames": 0,
@@ -18,7 +18,9 @@
     "statusClarification": "20,000 indexed concepts, 16 playable prototypes, zero release-verified main games. Initial launch does not require main-catalogue games; only four existing mini-games are selected.",
     "growthCeilingStatus": "No fixed upper ceiling or exact final total recovered. User's wording is more than 25,000,000; do not convert this to exactly 25,000,000 or claim unlimited growth.",
     "minimumCompleteGamesMeaning": "More than 25,000,000 distinct complete main-catalogue games; fixed exact total and upper ceiling not specified.",
-    "launchGate": "Initial release gate: four existing standalone mini-games only; no main-catalogue game launch gate. Long-term requirement remains more than 25,000,000 distinct complete main-catalogue games."
+    "launchGate": "Initial release gate: four existing standalone mini-games only; no main-catalogue game launch gate. Long-term requirement remains more than 25,000,000 distinct complete main-catalogue games.",
+    "productionStatus": "active",
+    "productionStartDate": "2026-12-30"
   },
   "miniGames": {
     "separateCatalog": true,
@@ -29,10 +31,10 @@
     "targetCount": 20000,
     "requiredLaunchReadyCount": 4,
     "currentIndexedConceptCount": 20000,
-    "currentPlayableCount": 0,
+    "currentPlayableCount": 4,
     "maximum": null,
-    "status": "Long-term catalogue target: 20,000 distinct mini-games in a separate section. Initial launch scope: the four existing standalone mini-games only; further game development paused.",
-    "completionPolicy": "Maintain the long-term 20,000-mini-game catalogue target separately from main games. User decision dated 2026-12-26 supersedes the previous 20-game initial launch gate: use only the four existing standalone mini-games. No additional games or variants are in scope now. Do not mark the four release-verified until runtime, device, accessibility and regression QA pass.",
+    "status": "Immediate production authorized from 2026-12-30; four standalone playable prototypes documented, none release-verified. Maintain the separate 20,000 distinct mini-game long-term target and build in verified batches.",
+    "completionPolicy": "Maintain the long-term 20,000-mini-game catalogue target separately from main games. User decision dated 2026-12-30 authorizes immediate ongoing production of new mini-games in parallel; the initial four existing standalone prototypes remain first QA candidates. No mini-game is release-verified until runtime, device, accessibility and regression QA pass.",
     "currentReleaseVerifiedCount": 0,
     "statusClarification": "20,000 indexed concepts; four standalone playable prototypes; zero release-verified mini-games. The four existing prototypes are the only initial launch candidates; QA gates remain.",
     "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target.",
@@ -524,5 +526,17 @@
       "Marine rescue is a fictional coordination and logistics simulation."
     ]
   },
-  "decisionRecord": "docs/CASHUP-GAMES-DECISIONS-2026-12-24.md"
+  "decisionRecord": "docs/CASHUP-GAMES-DECISIONS-2026-12-24.md",
+  "productionDecision": {
+    "date": "2026-12-30",
+    "status": "user-approved-immediate-production",
+    "parallelWithAll33Divisions": true,
+    "dedicatedGamesProgram": true,
+    "mainCatalogueProduction": true,
+    "miniGameProduction": true,
+    "countsRemainSeparate": true,
+    "spendAuthorizationEur": 0,
+    "releaseVerifiedMainGames": 0,
+    "releaseVerifiedMiniGames": 0
+  }
 }
