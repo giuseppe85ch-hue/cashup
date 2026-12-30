@@ -1011,3 +1011,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Checkpoint accelerati: 31/12 inventario e blocchi; 02/01 contratti condivisi e harness; 05/01 vertical slice; 07/01 integrazione; 09/01 feature freeze e prove release candidate; 10/01 decisione di accettazione basata su evidenze.
 - Aggiornati il board e il test automatico affinché controllino la nuova data e i checkpoint. La scadenza è un obiettivo molto aggressivo, non una garanzia: restano obbligatori test, QA, sicurezza, compliance e approvazioni effettive; nessun completamento viene dichiarato senza prove.
 - Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live autorizzati da questo aggiornamento.
+
+
+## 30/12/2026 — Audit e correzione failure quality suite
+- Run verificato: `52648245853` (PR #47, SHA `b2b7add097b078146f6d07ebf439a67c08e38039`), job `expo-check` PASS; `quality-suite` FAIL con 135/139; `android-release` SKIPPED perché dipende dalla quality suite.
+- Cause esatte: test taxonomy attendeva `null` mentre il conteggio corrente verificato è 0; test UI confondeva icona nativa PNG generata in CI con icona PWA SVG; catalogo CASHUP Education aveva divisione economica non coerente; test offerte commerciali fissava ancora il vecchio conteggio 84 anziché 89.
+- Applicati fix mirati ai quattro contratti e al record commerciale, senza disattivare test e senza cambiare le icone visive.
+- Commit: `07efd482837dea363bac8b901ca9be95c44a7a5f`, `36ebd965275bbe5309b8be74068bd74bbf3cc402`, `72ce250e063c21e443cbf8836e5f2d51413e400d`, `9d623f3173d9f4eb938f983a3f0b1ca8190314a0`.
+- Nuova CI richiesta automaticamente dal push finale; risultato non ancora verificato. Il target operativo resta 10/01/2027 su tutte le 33 divisioni.
