@@ -5,9 +5,9 @@
 
 ## 1. Universal requirement
 
-Every CASHUP game, in every genre, category, mode and audience segment—including main games and mini-games—must be designed for **millions of playable progression levels** and sustained engagement over years. A short fixed campaign, a handful of stages, or a game reasonably exhausted in a day does not satisfy this standard.
+Every CASHUP game, in every genre, category, mode and audience segment—including main games and mini-games—must be designed for **30,000,000 meaningful playable progression levels** and sustained engagement over years. A short fixed campaign, a handful of stages, or a game reasonably exhausted in a day does not satisfy this standard.
 
-The progression is intended to be continuously extensible. There is no fixed final level or upper ceiling in the design. “Millions” is a minimum scale requirement for each individual game, not a pooled total across the catalogue.
+The progression is intended to be continuously extensible. There is no fixed final level or upper ceiling in the design. 30,000,000 is the minimum scale requirement for each individual game, not a pooled total across the catalogue.
 
 ## 2. What qualifies as a level
 
@@ -51,7 +51,7 @@ A theoretical combination count, random seed range, configuration, reskin, numer
 Every game package must declare:
 - progression model and level-equivalent definition;
 - level ID/version schema and content provenance;
-- target scale of at least 1,000,000 playable progression units for that individual game;
+- target scale of at least 30,000,000 playable progression units for that individual game;
 - generation/authoring pipeline, validation rules and anti-duplication method;
 - difficulty curve, pacing and milestone/reward model;
 - save-state compatibility and migration strategy;
@@ -84,3 +84,8 @@ This standard does not relax any existing game-completion, IP, privacy, security
 ## 8. Scope
 
 Applies to every current and future CASHUP game, all main catalogue titles, all mini-games, every game family and every platform. The per-game million-level requirement is separate from catalogue milestones (30,000,000 main games and 25,000 mini-games by 2027-01-07); neither target substitutes for the other.
+
+
+## 9. Updated target — 2026-12-30
+
+Following the user's subsequent explicit instruction, the minimum target is **30,000,000 meaningful playable progression units for each individual game**, including every mini-game. This supersedes the earlier one-million-per-title baseline. It is not a pooled total and is not a maximum: every title must remain continuously expandable beyond the 30-million milestone. The same evidence rules remain in force; theoretical combinations and unvalidated generated content do not count as playable or released levels.
