@@ -21,15 +21,12 @@ function asset(relative) {
 }
 
 assert.equal(modules.moduleCount, modules.modules.length, "Ecosystem registry count mismatch");
-const iconPath = asset(app.expo.icon);
-const png = fs.readFileSync(iconPath);
-assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a", "App icon must be a PNG");
-const width = png.readUInt32BE(16);
-const height = png.readUInt32BE(20);
-assert.equal(width, height, "App icon must be square");
+const svgIconPath = asset("assets/cashup-app-icon.svg");
+const svgIcon = fs.readFileSync(svgIconPath, "utf8");
+assert.ok(svgIcon.startsWith("<svg"), "Committed CASHUP brand source must be SVG");
+assert.equal(app.expo.icon, "assets/cashup-app-icon.png", "Native app icon must use the build-generated PNG");
 assert.equal(manifest.icons[0].src, "/assets/cashup-app-icon.svg", "PWA must use the committed scalable brand source");
 assert.equal(manifest.icons[0].sizes, "any", "SVG PWA icon must declare scalable dimensions");
-assert.ok(fs.existsSync(path.join(root, "assets/cashup-app-icon.svg")), "PWA SVG icon source missing");
 assert.equal(app.expo.splash.image, app.expo.icon, "Splash must use the approved CASHUP brand asset");
 assert.equal(app.expo.android.adaptiveIcon.foregroundImage, app.expo.icon, "Android adaptive icon must use the approved brand asset");
 assert.ok(home.includes('rel="manifest" href="/manifest.webmanifest"'), "PWA manifest link missing");
@@ -82,4 +79,4 @@ assert.ok(iconUses.length >= 20, "Home screen still relies on an incomplete emoj
 for (const id of iconUses) assert.ok(symbolIds.includes(id), "Missing SVG icon symbol: " + id);
 
 console.log("CASHUP UI and brand consistency: PASS");
-console.log(JSON.stringify({ modules: modules.modules.length, homePreviewAreas: 20, icon: width + "x" + height, arcadePrototypes: 3 + 6 + 7 }, null, 2));
+console.log(JSON.stringify({ modules: modules.modules.length, homePreviewAreas: 20, iconSource: "SVG", nativeIcon: app.expo.icon, arcadePrototypes: 3 + 6 + 7 }, null, 2));
