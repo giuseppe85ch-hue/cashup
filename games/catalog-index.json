@@ -6122,18 +6122,21 @@
     "mainCatalogMinimumCompleteGames": 25000001,
     "mainCatalogTotalCompleteGames": null,
     "mainCatalogHasUpperLimit": null,
-    "mainCatalogLaunchReadyGames": 25000001,
-    "miniGamesLaunchReady": 20000,
+    "mainCatalogLaunchReadyGames": 0,
+    "miniGamesLaunchReady": 0,
     "miniGamesExcludedFromMainTarget": true,
     "categoryExpansionPath": "games/catalog-expansion-2026-12-21.json",
     "totalIndexedCategoryRecords": 1000,
     "totalApprovedPlanCategories": 600,
     "additionalProposedCategories": 400,
     "plannedAdditionalCategories": 500,
-    "initialLaunchGameScope": "By 2027-01-07, at least 25,000,001 distinct complete main-catalogue games and all 20,000 distinct mini-games must be independently release-verified. Mini-games remain excluded from the main-catalogue total. Concepts, prototypes, procedural variants, reskins and index records do not count."
+    "initialLaunchGameScope": "By 2027-01-07, at least 25,000,001 distinct complete main-catalogue games and all 20,000 distinct mini-games must be independently release-verified. Mini-games remain excluded from the main-catalogue total. Concepts, prototypes, procedural variants, reskins and index records do not count.",
+    "requiredMainGamesByDeadline": 25000001,
+    "requiredMiniGamesByDeadline": 20000,
+    "releaseDeadline": "2027-01-07"
   },
   "indexed_category_records": 1000,
   "main_catalog_target_description": "More than 25,000,000 distinct complete games; exact total and upper ceiling not specified.",
-  "launch_gate_description": "User deadline 2027-01-07: at least 25,000,001 release-verified distinct complete main games and 20,000 release-verified distinct mini-games in a separate catalogue. Current verified counts remain zero; target is unmet until evidence exists.",
+  "launch_gate_description": "User deadline 2027-01-07: required targets are at least 25,000,001 release-verified distinct complete main games and 20,000 release-verified distinct mini-games in a separate catalogue. Current release-verified counts are zero for both catalogues; targets are unmet until evidence exists.",
   "release_deadline": "2027-01-07"
 }
