@@ -24,3 +24,7 @@ In development. The game is not yet certified as a complete playable title or pr
 7. Release approval.
 
 No cash prizes, redeemable rewards, paid entry or pay-to-win upgrades are implemented.
+
+## Long-horizon progression requirement — 2026-12-30
+
+Rally Frontier must support at least 1,000,000 meaningful playable progression units for this individual title, continuously expandable without a fixed final level. The design uses rally events, stages, route contracts, championship rounds, terrain/weather trials, vehicle mastery challenges and rival series as level-equivalents. Route generation must validate completion, checkpoint solvability, difficulty/fairness, near-duplicates, runtime performance, save compatibility and regression. These are design targets only: current implemented/validated/playable/release-approved/live progression counts remain zero until evidenced. See `game.json` and `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
