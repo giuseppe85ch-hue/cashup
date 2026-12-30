@@ -131,3 +131,16 @@ Every game and every other CASHUP product must be maintained through recurring f
 ## Superseding decision — 500 million progression units per game — 2026-12-30
 
 The user's latest decision supersedes both previous per-title targets: **every individual CASHUP game, including each mini-game, must target at least 500,000,000 meaningful playable progression units**, with continuous expansion beyond that milestone and no fixed final level. This is separate from the catalogue counts of 30,000,000 main games and 25,000 mini-games. The 500-million target is not evidence of implementation; all level counts remain evidence-based and separately tracked. Canonical rules: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Latest superseding decision — 45 million main games, 60,000 mini-games and 2 billion progression units — 2026-12-30
+
+This addendum supersedes every earlier active numerical target in this document; older values above remain only as historical audit text.
+
+- Main catalogue: **45,000,000 distinct, complete, CASHUP-owned, release-verified games by 2027-01-07**.
+- Separate mini-game catalogue: **60,000 distinct, complete, CASHUP-owned, release-verified mini-games by 2027-01-07**; excluded from the main total.
+- Every individual main game and every individual mini-game: **at least 2,000,000,000 meaningful, genuinely playable progression levels or genre-equivalent units**, continuously expandable beyond that minimum.
+- Both catalogues remain expandable without a fixed upper limit.
+- Each title must independently pass its own gameplay, content/IP, assets, save/load, accessibility, localization, device QA, security/anti-cheat, regression and release-approval gates.
+- Existing evidence remains unchanged unless supported by a fresh inventory: main 20,000 concepts, 16 prototypes, 0 release-verified; mini 20,000 concepts, 5 prototypes documented, 0 release-verified.
+- The target is a user requirement, not evidence of feasibility or completion. Never convert concepts, prototypes, generated variants or scaffolds into complete-game counts.
+- Canonical machine-readable sources: games/catalog-policy.json, games/catalog-index.json and games/mini-games/catalog.json. Per-title progression standard: games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md.
