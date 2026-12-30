@@ -754,3 +754,9 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 ## Addendum 2026-12-30 — standard universale milioni di livelli
 
 Nuova decisione utente approvata: ogni singolo gioco CASHUP, inclusi tutti i mini-giochi e ogni genere/categoria, deve offrire milioni di livelli/progressioni significative e durare potenzialmente anni. Baseline di progettazione: almeno 1.000.000 di unità giocabili per titolo, con progressione continua e nessun livello finale fisso. Per generi non lineari sono ammessi equivalenti significativi (stagioni, tornei, scenari, missioni, contratti, mastery, percorsi formativi). Non contare seed teorici, reskin, semplici numeri o contenuti non validati. Specifica canonica: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`. Requisito documentato; nessun gioco o livello è automaticamente considerato implementato/verificato.
+
+## Addendum 2026-12-30 — 30 milioni di livelli per gioco e aggiornamenti permanenti
+
+Decisione più recente: target minimo **30.000.000 di livelli/unità di progressione significative per ciascun gioco individuale**, mini-giochi inclusi; supera il precedente target di 1 milione per titolo. Progressione continuamente espandibile, senza livello finale fisso. Specifica: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e piattaforma CASHUP segue un ciclo permanente di evoluzione e aggiornamenti periodici. Governance: `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md` (monitoraggio continuo ove disponibile, backlog settimanale, readiness mensile, health review trimestrale, fix critici fuori ciclo, gate e approvazioni per i rilasci). Requisiti registrati; implementazione e prove per ciascun prodotto restano pendenti.
