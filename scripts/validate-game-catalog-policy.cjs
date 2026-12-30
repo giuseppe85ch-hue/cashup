@@ -12,7 +12,7 @@ const failures = [];
 const levelPolicy = policy.universalLevelProgression;
 const indexLevelPolicy = catalogIndex.universalLevelProgression;
 if (!fs.existsSync(path.join(root, "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"))) failures.push("universal level progression standard document missing");
-if (!levelPolicy || levelPolicy.standardPath !== "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md" || levelPolicy.minimumPlayableProgressionUnitsPerGame !== 30000000 || levelPolicy.appliesTo !== "every-individual-game-including-mini-games" || levelPolicy.continuousExpansion !== true || levelPolicy.fixedFinalLevel !== false || levelPolicy.proceduralContentRequiresValidation !== true) failures.push("universal per-game 30-million progression policy missing or stale");
+if (!levelPolicy || levelPolicy.standardPath !== "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md" || levelPolicy.minimumPlayableProgressionUnitsPerGame !== 500000000 || levelPolicy.appliesTo !== "every-individual-game-including-mini-games" || levelPolicy.continuousExpansion !== true || levelPolicy.fixedFinalLevel !== false || levelPolicy.proceduralContentRequiresValidation !== true) failures.push("universal per-game 500-million progression policy missing or stale");
 if (!indexLevelPolicy || JSON.stringify(indexLevelPolicy) !== JSON.stringify(levelPolicy)) failures.push("catalogue index progression policy does not match the canonical policy");
 const evolutionPolicy = policy.continuousEvolutionStandard;
 const indexEvolutionPolicy = catalogIndex.continuousEvolutionStandard;
