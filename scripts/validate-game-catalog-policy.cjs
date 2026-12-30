@@ -9,6 +9,11 @@ const required = ["board-games","cards","dice-games","bocce","hunting","animal-t
 const categories = new Set(families.families.map((x) => x.category));
 const hunting = families.families.filter((x) => ["hunting","animal-training","animal-care"].includes(x.category));
 const failures = [];
+const levelPolicy = policy.universalLevelProgression;
+const indexLevelPolicy = catalogIndex.universalLevelProgression;
+if (!fs.existsSync(path.join(root, "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"))) failures.push("universal level progression standard document missing");
+if (!levelPolicy || levelPolicy.standardPath !== "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md" || levelPolicy.minimumPlayableProgressionUnitsPerGame !== 1000000 || levelPolicy.appliesTo !== "every-individual-game-including-mini-games" || levelPolicy.continuousExpansion !== true || levelPolicy.fixedFinalLevel !== false || levelPolicy.proceduralContentRequiresValidation !== true) failures.push("universal per-game million-level progression policy missing or stale");
+if (!indexLevelPolicy || JSON.stringify(indexLevelPolicy) !== JSON.stringify(levelPolicy)) failures.push("catalogue index progression policy does not match the canonical policy");
 if (families.count !== families.families.length) failures.push("family count mismatch");
 if (families.count !== 345) failures.push("taxonomy must contain 345 game families");
 if (categories.size !== 100) failures.push("taxonomy must contain 100 unique categories");
@@ -45,4 +50,4 @@ if (failures.length) {
   console.error(failures.join("\\n"));
   process.exit(1);
 }
-console.log(JSON.stringify({families: families.count, familyTaxonomyCategories: categories.size, discoveryCategoryRecords: catalogIndex.categories.length, discoveryCategoryStatusCounts: categoryStatusCounts, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainReleaseVerifiedTargetByDeadline: policy.mainCatalog.requiredReleaseVerifiedByDeadline,\n  currentReleaseVerifiedMainGames: policy.mainCatalog.currentReleaseVerifiedCount, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameReleaseVerifiedTargetByDeadline: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGamePrototypes: policy.miniGames.currentPlayablePrototypeCount, releaseVerifiedMiniGames: policy.miniGames.currentReleaseVerifiedCount, miniGamesSeparate: true, result: "PASS"}, null, 2));
+console.log(JSON.stringify({perGameMinimumProgressionUnits: levelPolicy.minimumPlayableProgressionUnitsPerGame, progressionAppliesToMiniGames: true, progressionStandard: levelPolicy.standardPath, families: families.count, familyTaxonomyCategories: categories.size, discoveryCategoryRecords: catalogIndex.categories.length, discoveryCategoryStatusCounts: categoryStatusCounts, huntingAndAnimalTrainingFamilies: hunting.length, mainMinimumCompleteGames: policy.mainCatalog.minimumCompleteGames, mainReleaseVerifiedTargetByDeadline: policy.mainCatalog.requiredReleaseVerifiedByDeadline,\n  currentReleaseVerifiedMainGames: policy.mainCatalog.currentReleaseVerifiedCount, mainHasUpperLimit: policy.mainCatalog.hasUpperLimit, miniGameReleaseVerifiedTargetByDeadline: policy.miniGames.requiredLaunchReadyCount, currentPlayableMiniGamePrototypes: policy.miniGames.currentPlayablePrototypeCount, releaseVerifiedMiniGames: policy.miniGames.currentReleaseVerifiedCount, miniGamesSeparate: true, result: "PASS"}, null, 2));
