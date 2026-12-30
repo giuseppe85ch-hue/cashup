@@ -8,11 +8,11 @@
   "sourceRegistries": {
     "productModules": {
       "path": "ecosystem/modules.json",
-      "moduleCount": 84
+      "moduleCount": 89
     },
     "moduleEconomicTraceability": {
       "path": "ecosystem/module-economic-traceability.json",
-      "mappingCount": 84
+      "mappingCount": 89
     },
     "divisionMonetizationMap": {
       "path": "ecosystem/division-monetization-map.json",
@@ -2715,6 +2715,165 @@
       "proposedOfferConfigurations": [],
       "rightsVerification": "not_verified_by_catalog",
       "readinessAndComplianceGate": "regulated activity boundary, licensing, AML/KYC, no custody without approval",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "mini-games-catalogue",
+      "name": "CASHUP Mini-Games",
+      "category": "games",
+      "productPath": "/mini-games",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-05",
+      "economicDivisionName": "Mini-games — separate catalogue",
+      "existingRevenueModelDescription": "ads, rewarded ads, sponsored challenges (candidate only; no provider activated)",
+      "candidateRevenueFamilies": [
+        "advertising",
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "separate count and per-title QA; child safety, accessibility and invalid-traffic controls",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "competition-network",
+      "name": "CASHUP Competition Network",
+      "category": "sports",
+      "productPath": "/competition",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-06",
+      "economicDivisionName": "Arcade, tournaments & Competition Network",
+      "existingRevenueModelDescription": "sponsors, ads, premium cosmetics; entry-fee model requires separate legal review",
+      "candidateRevenueFamilies": [
+        "partner_or_sponsorship",
+        "advertising",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "fairness, anti-cheat, rules, prize funding and dispute handling; no entry fees or prizes activated",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "machines-mobility-world",
+      "name": "CASHUP Machines & Mobility World",
+      "category": "mobility",
+      "productPath": "/machines",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-25",
+      "economicDivisionName": "Machines & Mobility World",
+      "existingRevenueModelDescription": "licensing, B2B simulation, sponsorship and premium tools (candidate only)",
+      "candidateRevenueFamilies": [
+        "software_license_or_royalty",
+        "partner_or_sponsorship",
+        "paid_feature_or_service"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "real-world safety, IP, export/sanctions where relevant; concepts are not playable products",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "electric-motors-powertrain",
+      "name": "CASHUP Electric Motors & Powertrain",
+      "category": "technology",
+      "productPath": "/electric-mobility",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-27",
+      "economicDivisionName": "Electric Motors & Powertrain",
+      "existingRevenueModelDescription": "B2B tools, licensing, affiliate and sponsorship (candidate only)",
+      "candidateRevenueFamilies": [
+        "software_license_or_royalty",
+        "affiliate",
+        "partner_or_sponsorship"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "battery safety, standards, technical claims and IP validation",
+      "costStatus": {
+        "setup": "not-quoted-no-approved-spend",
+        "recurring": "not-audited-not-assumed-free",
+        "variableNote": "Da misurare per utente, ordine, transazione o contenuto prima del pilot; non stimato senza dati."
+      },
+      "sourceRefs": [
+        "ecosystem/modules.json",
+        "ecosystem/module-economic-traceability.json",
+        "ecosystem/revenue-rights-licensing-policy.json"
+      ]
+    },
+    {
+      "moduleId": "universal-customization-workshop",
+      "name": "CASHUP Universal Customization Workshop",
+      "category": "creator",
+      "productPath": "/customize",
+      "productRegistryStatus": "planned",
+      "economicDivisionId": "division-32",
+      "economicDivisionName": "Universal customization & creator workshop",
+      "existingRevenueModelDescription": "premium tools, creator marketplace commission and licensing (candidate only)",
+      "candidateRevenueFamilies": [
+        "paid_feature_or_service",
+        "transaction_commission",
+        "software_license_or_royalty"
+      ],
+      "commercializationRole": "product_or_partner_revenue_candidate",
+      "licenseTrack": "consumer_service_terms_or_b2b_usage_license_review",
+      "offerStatus": "draft",
+      "priceStatus": "unset",
+      "proposedOfferConfigurations": [],
+      "rightsVerification": "not_verified_by_catalog",
+      "readinessAndComplianceGate": "safety, interoperability, IP, sandbox isolation and test evidence",
       "costStatus": {
         "setup": "not-quoted-no-approved-spend",
         "recurring": "not-audited-not-assumed-free",
