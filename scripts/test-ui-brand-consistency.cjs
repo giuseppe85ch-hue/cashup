@@ -27,8 +27,9 @@ assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a", "App icon must be a 
 const width = png.readUInt32BE(16);
 const height = png.readUInt32BE(20);
 assert.equal(width, height, "App icon must be square");
-assert.equal(manifest.icons[0].src, "/" + path.relative(root, iconPath).replace(/\\/g, "/"));
-assert.equal(manifest.icons[0].sizes, width + "x" + height, "PWA icon dimensions must match the PNG");
+assert.equal(manifest.icons[0].src, "/assets/cashup-app-icon.svg", "PWA must use the committed scalable brand source");
+assert.equal(manifest.icons[0].sizes, "any", "SVG PWA icon must declare scalable dimensions");
+assert.ok(fs.existsSync(path.join(root, "assets/cashup-app-icon.svg")), "PWA SVG icon source missing");
 assert.equal(app.expo.splash.image, app.expo.icon, "Splash must use the approved CASHUP brand asset");
 assert.equal(app.expo.android.adaptiveIcon.foregroundImage, app.expo.icon, "Android adaptive icon must use the approved brand asset");
 assert.ok(home.includes('rel="manifest" href="/manifest.webmanifest"'), "PWA manifest link missing");
