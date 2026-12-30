@@ -643,3 +643,7 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Aggiunto `scripts/test-module-completion-contracts.cjs`, registrato come `npm run test:module-completion-contracts` e inserito nella pipeline `native-app-check.yml`.
 - Il controllo verifica corrispondenza uno-a-uno con il registro e i mapping economici, completezza dei workspace e presenza dei criteri/evidenze per tutti i moduli.
 - Stato dichiarato esplicitamente: acceptance criteria definiti; implementazione e QA non certificati. Nessun gate economico o di rilascio viene rimosso; nessuna spesa o attivazione viene autorizzata.
+
+
+## 30/12/2026 — Piano accelerato V2 e produzione Games immediata
+- CASHUP_ACCELERATED_33_DIVISION_AND_GAMES_PRODUCTION_PLAN_2026-12-30_V2.md: calendario accelerato per 33 divisioni, decorrenza immediata 30/12, target anticipati, milestone verificabili e produzione reale Games avviata subito. Supera il precedente stop all'espansione Games senza dichiarare giochi già prodotti o test superati.
