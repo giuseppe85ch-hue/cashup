@@ -701,3 +701,12 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Obiettivo: far emergere regressioni anche nelle divisioni e nei workspace non inclusi nei controlli nativi essenziali, prima di produrre l'APK di release.
 - La modifica è sul branch di lavoro e richiede un nuovo run GitHub Actions; nessun esito PASS viene anticipato. La suite automatica non sostituisce QA manuale/device, controlli provider, sicurezza operativa o approvazione al rilascio.
 - Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live.
+
+
+## 30/12/2026 — Correzione regressioni emerse dalla quality suite (136/139)
+- **Tassonomia giochi:** il test ha evidenziato che `games/catalog-index.json` riportava `launch_target_complete_games: 0`, in contrasto con la regola documentata di non fissare un numero di giochi main richiesto per il lancio. Corretto il campo a `null`; il conteggio effettivo `mainCatalogLaunchReadyGames: 0` resta distinto e non viene alterato.
+- **Asset grafico CI:** il job `quality-suite` è isolato dal job nativo che genera il PNG; aggiunto il passaggio di generazione del medesimo asset da SVG prima dei test, senza cambiare il design o il controllo di qualità.
+- **Catalogo commerciale:** riallineato il registro ai 89 moduli e alle 89 mappature economiche; aggiunti i cinque record mancanti: CASHUP Mini-Games, Competition Network, Machines & Mobility World, Electric Motors & Powertrain e Universal Customization Workshop. Tutti restano draft, senza prezzi, offerte pubblicate o attivazioni; diritti e costi non sono dichiarati verificati.
+- **Test:** sostituiti i conteggi fissi 84 con controlli dinamici basati sul registro moduli e aggiunti controlli di coerenza dei contatori sorgente.
+- **Stato:** fix committati sul branch; nuovo run CI richiesto tramite aggiornamento PR. Non si anticipa il risultato dei test.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live.
