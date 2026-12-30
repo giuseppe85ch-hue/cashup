@@ -941,3 +941,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Creato `scripts/test-parcel-dash.cjs`; registrato `npm run test:parcel-dash` e aggiunto il controllo al workflow `cross-platform-check.yml`.
 - Aggiornati `games/catalog-policy.json`, `games/mini-games/catalog.json` e validator per distinguere cinque prototipi giocabili da zero mini-games release-verified. I quattro candidati iniziali restano invariati; Parcel Dash è un prototipo aggiuntivo della produzione in corso.
 - Stato: implementazione e test source-level aggiunti al branch; browser runtime, device QA e CI del commit finale ancora da verificare. Nessun titolo dichiarato pronto per release.
+
+
+## 30/12/2026 — Verifica Parcel Dash e stato CI
+- Ripetuti 11 controlli source-level sul file `games/mini-games/parcel-dash.html`: tutti 11 superati dopo la correzione della dichiarazione del timer.
+- Il controllo source-level verifica struttura delle tre corsie, round da 45 secondi, raccolta pacchi, ostacoli, clamp corsie, punteggio, record locale, controlli tastiera/touch, stato accessibile e replay. Non sostituisce test runtime/browser/device.
+- Workflow cross-platform per il commit `771695649913ea66bf824183f3608d56d3b6d641`: GitHub segnala `failure` ma l'endpoint Jobs restituisce zero job, quindi non è disponibile un risultato di test eseguibile; non classificato come fallimento del codice né come pass. Workflow native app validation `52645571201` risultava ancora in corso al controllo.
+- PR #47 resta aperta, draft e non unita. Nessun deploy o merge effettuato.
