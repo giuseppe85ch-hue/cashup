@@ -12,7 +12,7 @@ assert.equal(historicalPlan.target_concepts, null, "historical 2M target must no
 assert.equal(historicalPlan.launch_target_complete_games, null, "historical 1,000-game launch target must not remain active");
 assert.equal(historicalPlan.categories.length, 600, "historical plan must retain its 600 records");
 assert.equal(index.target_concepts, null, "obsolete fixed 2M concept target must be retired");
-assert.equal(index.launch_target_complete_games, 30000000, "January 7 main-game milestone must be 30 million");
+assert.equal(index.launch_target_complete_games, 45000000, "January 7 main-game milestone must be 45 million");
 assert.equal(index.indexed_category_records, 1000);
 assert.equal(index.targets.totalIndexedCategoryRecords, 1000);
 assert.equal(index.targets.totalApprovedPlanCategories, 600);
@@ -28,15 +28,15 @@ assert.equal(expansion.categories.length, 400, "expansion must add 400 categorie
 assert.deepEqual(expansion.categories.map(x => x.category_id), Array.from({length:400},(_,i)=>String(601+i).padStart(3,"0")));
 assert.equal(expansion.totalPlannedCategoryCount, 1000);
 assert.equal(index.targets.mainCatalogTotalCompleteGames, null);
-assert.equal(index.targets.mainCatalogMinimumCompleteGames, 30000000);
+assert.equal(index.targets.mainCatalogMinimumCompleteGames, 45000000);
 assert.equal(index.targets.mainCatalogHasUpperLimit, false, "catalogue must remain expandable without a fixed upper limit");
 assert.equal(index.targets.mainCatalogLaunchReadyGames, 0, "current release-ready count must remain evidence-based");
 assert.equal(index.targets.miniGamesLaunchReady, 0, "current release-verified mini-game count remains evidence-based");
-assert.equal(index.targets.requiredMainGamesByDeadline, 30000000);
-assert.equal(index.targets.requiredMiniGamesByDeadline, 25000);
+assert.equal(index.targets.requiredMainGamesByDeadline, 45000000);
+assert.equal(index.targets.requiredMiniGamesByDeadline, 60000);
 assert.equal(index.targets.catalogExpandable, true);
-assert.equal(mini.targetCount, 25000);
-assert.equal(mini.requiredLaunchReadyCount, 25000, "January 7 mini-game milestone must be 25,000");
+assert.equal(mini.targetCount, 60000);
+assert.equal(mini.requiredLaunchReadyCount, 60000, "January 7 mini-game milestone must be 60,000");
 assert.equal(mini.currentIndexedConceptCount, 20000);
 assert.equal(mini.currentPlayableCount, 0);
 assert.equal(mini.currentPlayablePrototypeCount, 5, "playable prototypes must be counted separately from release-ready mini-games");
@@ -44,4 +44,4 @@ assert.equal(mini.count, 20000, "current indexed concept count must not be infla
 assert.equal(mini.currentReleaseVerifiedCount, 0);
 assert.equal(mini.catalogExpandable, true);
 assert.equal(mini.excludedFromMainGamesTarget, true);
-console.log("PASS: taxonomy integrity; 30M main-game and 25K mini-game milestones; continuous expansion; current release-verified counts remain evidence-based.");
+console.log("PASS: taxonomy integrity; 45M main-game and 60K mini-game milestones; continuous expansion; current release-verified counts remain evidence-based.");

@@ -1142,3 +1142,10 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - Game progression, scores, rewards and competition results must be server-authoritative or independently server-verifiable. Client-controlled state cannot directly award money, points, premium access or rankings.
 - Security readiness is evidenced per component and exact version. Critical/high findings block release unless fixed or formally risk-accepted by an authorized decision-maker. Never promise absolute invulnerability.
 - The universal security standard has a new reinforcement addendum. The read-only Supabase audit findings remain open; no production remediation is claimed by this documentation update.
+
+
+## 30/12/2026 — CI finding e correzione test taxonomy sui nuovi target
+- Sul commit 1052ffd8d64fb67e0b8b990eafd552d8f83a4ffc, la quality suite ha registrato 138/139 test PASS. Il solo FAIL era test:game-taxonomy-expansion: asserzioni hardcoded 30.000.000 main e 25.000 mini, ormai superate dai target utente 45.000.000 e 60.000.
+- Aggiornato scripts/test-game-taxonomy-expansion.cjs per confrontare i nuovi target; i conteggi correnti (main 0 release-verified, mini 0 release-verified) restano distinti e invariati.
+- Dependency security verification PASS; expo-check PASS; quality-suite FAIL per il test tassonomia; android-release SKIPPED perché dipende dalla quality suite. Cross-platform pending; product-workspaces FAILURE con zero job esposti, causa non determinata.
+- Correzione in branch; nuova CI da verificare. Nessun merge, deploy, modifica Supabase live, spesa o attivazione provider.

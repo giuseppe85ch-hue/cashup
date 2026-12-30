@@ -821,3 +821,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Security: universal standard applies to every section of all 33 divisions; threat models, server authority, least privilege, RLS/tenant isolation, secrets protection, anti-cheat/fraud/replay, payment/entitlement verification, supply-chain security, logging, alerting, backup/restore and incident response are mandatory. Never promise invulnerability.
 - 30/12 Supabase audit findings: client-writable game progress and step counts, leaked-password protection disabled, three SECURITY DEFINER RPCs requiring review, public-JWT ad-reward callback requiring HMAC/timestamp/replay verification, four tables without FORCE RLS, and payment/entitlement ledger not identified in the public schema examined. Audit was read-only; remediation remains pending; no live changes were made.
 - Governance remains append-only. Distinguish user decisions, assistant proposals, implemented, tested, verified, release-approved and live. No merge, deployment, publication, payment, provider activation, spending, contract or live database change without specific approval.
+
+
+## 30/12/2026 — riallineamento test tassonomia ai target Games correnti
+- Run quality suite sul commit 1052ffd8d64fb67e0b8b990eafd552d8f83a4ffc: 138/139 test superati; l'unico errore era test:game-taxonomy-expansion, che manteneva aspettative obsolete di 30M main e 25K mini.
+- Corretto il test ai target correnti 45M main e 60K mini, mantenendo distinti i conteggi attuali verificati dai target di consegna.
+- Dependency security verification PASS; native expo-check PASS; quality-suite FAIL per la sola asserzione tassonomia obsoleta; android-release SKIPPED per dipendenza dalla quality-suite. Cross-platform ancora pending al checkpoint; product-workspaces FAILURE senza job visibili, causa non determinata.
+- Nuovo run richiesto dal push della correzione; nessun PASS anticipato e nessun gioco/livello dichiarato completato.

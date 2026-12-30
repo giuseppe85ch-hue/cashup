@@ -1674,3 +1674,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Alignment: add a binding reinforcement addendum to the universal security standard, covering per-component controls, defense in depth, server authority, anti-cheat/fraud/replay, identity and secrets protection, supply chain, monitoring, backups, incident response and security gates.
 - Status: directives and standards documented; remediation and evidence remain pending per component. Existing findings from the 30/12 read-only Supabase audit remain open, including client-writable game progress/steps, disabled leaked-password protection, SECURITY DEFINER RPC review, reward callback verification and tables without FORCE RLS.
 - Governance: no live Supabase changes, spending, contracts, paid services, production merges or deployments authorized by this addendum.
+
+
+## 2026-12-30 — CASHUP-20261230-GAME-TAXONOMY-VALIDATOR-027
+
+- **CI finding:** run 52759559193 executed the quality suite on commit 1052ffd8d64fb67e0b8b990eafd552d8f83a4ffc. 138/139 suites passed; test:game-taxonomy-expansion failed because its assertions still expected the superseded 30,000,000 main-game and 25,000 mini-game milestones.
+- **Correction:** aligned scripts/test-game-taxonomy-expansion.cjs with the current 45,000,000 main-game and 60,000 separate mini-game targets. Current verified counts remain unchanged and evidence-based.
+- **Other CI evidence:** dependency security verification SUCCESS; native expo-check SUCCESS; native quality-suite FAILURE due solely to the stale taxonomy assertions; android-release SKIPPED because it depends on quality-suite. Cross-platform check pending at the time of this record. Product-workspaces workflow reported FAILURE with no jobs exposed through the available API; cause not determined.
+- **Status:** correction committed to the PR branch; a new CI run must confirm it. No games or progression units are thereby marked complete. No merge, production deploy, Supabase live change, spending or provider activation.
