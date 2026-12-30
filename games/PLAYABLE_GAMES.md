@@ -72,3 +72,9 @@ This dated decision supersedes all earlier numeric targets in this register, inc
 - Current counts remain 0 release-verified main games and 0 release-verified mini-games. Concepts and prototypes listed above are not production releases.
 
 No title may be counted until its individual implementation, rights, accessibility, runtime/device QA, regression and release-approval evidence is recorded. The 25,000 mini target requires 5,000 additional concepts to be authored/indexed beyond the current 20,000; no filler records are permitted.
+
+## Universal million-level progression rule — 2026-12-30
+
+Every CASHUP game, including every mini-game, must be designed for at least 1,000,000 meaningful playable progression units per individual title, with continuous extensibility and a long-horizon experience intended to remain engaging for years. Genre-equivalent units (seasons, tournaments, missions, scenarios, contracts, mastery tiers, etc.) are acceptable where numbered levels do not fit the game.
+
+This is a design/acceptance requirement, **not a statement that any currently listed prototype already contains or has verified millions of levels**. Record designed, generated, validated, playable, release-approved and live level counts separately. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
