@@ -848,3 +848,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - I 150 candidati non sono nuove famiglie, categorie approvate o giochi implementati. Nessun contatore di produzione o release-verification è stato aumentato.
 - Target attivi invariati: 90M giochi principali completi, 500K mini-giochi separati, 100B unità di progressione significative per titolo. La data 2027-01-07 resta un obiettivo, non una garanzia.
 - Nessun merge, deploy, modifica DB live, spesa, contratto o provider activation.
+
+
+## 30/12/2026 — correzione validatore tassonomia
+
+- CI quality suite sul commit precedente all'ultima correzione: 138/139 PASS; unico FAIL `test:game-catalog`.
+- Causa: `scripts/validate-games.mjs` manteneva assert obsoleti 1.000 record indicizzati / 400 proposte, mentre policy e indice correnti sono 1.100 record / 600 approvati nel piano / 500 proposte indicizzate.
+- Corretto il validatore nel commit `07aa66a3d7e8a6c1ca5b8ef06ae4b32ef19d8021`. CI per questo commit non ancora osservata al checkpoint.
+- Le 150 nuove idee backlog-only non sono comprese nei 500 record proposti indicizzati; restano non approvate e non indicizzate.
