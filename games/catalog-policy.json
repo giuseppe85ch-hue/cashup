@@ -33,12 +33,12 @@
     "currentIndexedConceptCount": 20000,
     "currentPlayableCount": 4,
     "maximum": null,
-    "status": "Immediate production authorized from 2026-12-30; four standalone playable prototypes documented, none release-verified. Maintain the separate 20,000 distinct mini-game long-term target and build in verified batches.",
-    "completionPolicy": "Maintain the long-term 20,000-mini-game catalogue target separately from main games. User decision dated 2026-12-30 authorizes immediate ongoing production of new mini-games in parallel; the initial four existing standalone prototypes remain first QA candidates. No mini-game is release-verified until runtime, device, accessibility and regression QA pass.",
+    "status": "Immediate production active from 2026-12-30; five standalone playable prototypes documented, none release-verified. The first four remain the initial launch candidates; Parcel Dash is an additional production-batch prototype. Maintain the separate 20,000 distinct mini-game long-term target.",
+    "completionPolicy": "Maintain the long-term 20,000-mini-game catalogue target separately from main games. User decision dated 2026-12-30 authorizes immediate ongoing production of new mini-games in parallel. Four existing games remain initial launch candidates; Parcel Dash is a fifth production-batch prototype and is not added to the four-game initial launch gate. No mini-game is release-verified until runtime, device, accessibility and regression QA pass.",
     "currentReleaseVerifiedCount": 0,
-    "statusClarification": "20,000 indexed concepts; four standalone playable prototypes; zero release-verified mini-games. The four existing prototypes are the only initial launch candidates; QA gates remain.",
+    "statusClarification": "20,000 indexed concepts; five standalone playable prototypes; zero release-verified mini-games. Four remain initial launch candidates; Parcel Dash is an additional in-development prototype.",
     "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target.",
-    "currentPlayablePrototypeCount": 4,
+    "currentPlayablePrototypeCount": 5,
     "launchTargetCount": 4
   },
   "taxonomy": {
