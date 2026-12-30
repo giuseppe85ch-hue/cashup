@@ -767,3 +767,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Requisito corrente: 500.000.000 di livelli/unità equivalenti giocabili per ogni singolo gioco CASHUP, mini-giochi inclusi. Fonte canonica: games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md; policy/index JSON e validator devono restare allineati.
 - Aggiornamenti periodici permanenti per ogni divisione e prodotto CASHUP: ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md.
 - Registro append-only: CASHUP-20261230-500M-LEVELS-017 in docs/CASHUP_CHANGELOG_APPEND_ONLY.md; dettagli nel registro maestro.
+
+
+## 30/12/2026 — Standard universale sicurezza e anti-manomissione
+- Standard obbligatorio per tutte le 33 divisioni e l'intero ecosistema: `security/CASHUP_UNIVERSAL_SECURITY_AND_ANTI_TAMPER_STANDARD_2026-12-30.md`.
+- Include server-authority, anti-cheat, integrità di giochi/progressi/premi, verifica pagamenti ed entitlements lato server, identità/API/database, segreti, supply chain, IP, monitoraggio, incident response e recovery.
+- Requisito documentato; implementazione e prove per componente restano pendenti. Nessuna garanzia di invulnerabilità assoluta e nessun prodotto dichiarato security-ready senza evidenze.
+- Changelog: `CASHUP-20261230-UNIVERSAL-SECURITY-019`.
