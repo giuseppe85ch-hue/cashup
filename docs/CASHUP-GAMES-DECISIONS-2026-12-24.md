@@ -71,3 +71,11 @@ Preservare giochi da tavolo e carte (dama, bocce, dadi, scacchi, domino, mahjong
 - **Counting rule:** only independently implemented, distinct, complete and release-approved games count. Concepts, prototypes, procedural variants, reskins and index entries do not count.
 - **Current evidence at decision time:** main catalogue 20,000 concepts, 16 prototypes, 0 release-verified; mini catalogue 20,000 concepts, 5 documented prototypes, 0 release-verified. The mini catalogue remains indexed at 20,000 until 5,000 additional distinct concepts are actually authored and validated; no placeholder records are to be fabricated.
 - **Status:** requirement approved; targets unmet; feasibility not guaranteed; all QA and release gates remain mandatory.
+
+## Decision addendum — millions of levels in every game — 2026-12-30
+
+The user explicitly requires every CASHUP game of every genre and category, including mini-games, to provide **millions of levels** and progression designed to sustain play for years. This is a per-title requirement, not a combined catalogue total. The engineering acceptance baseline is at least 1,000,000 meaningful playable level-equivalent units per individual game, continuously expandable without a fixed final level.
+
+For genres without conventional levels, meaningful equivalents include seasons, tournaments, missions, scenarios, contracts, expeditions, mastery tiers, leagues and learning challenges. Content must add genuine gameplay variation and progression; simple number increments, reskins, cosmetic changes, unvalidated random combinations or theoretical seeds do not count. The generator/content pipeline must validate solvability, fairness, difficulty, duplication, persistence, accessibility and runtime quality.
+
+This requirement is independent of catalogue milestones (30,000,000 main games and 25,000 mini-games by 2027-01-07). It is a design and release-acceptance requirement, not evidence that current games already meet it. Canonical technical standard: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
