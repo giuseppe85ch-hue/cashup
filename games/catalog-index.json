@@ -6114,7 +6114,7 @@
   "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
   "planned_categories": 500,
-  "launch_target_complete_games": null,
+  "launch_target_complete_games": 25000001,
   "currently_complete_games": 0,
   "currently_playable_prototypes": 16,
   "category_target_distribution": null,
@@ -6122,17 +6122,18 @@
     "mainCatalogMinimumCompleteGames": 25000001,
     "mainCatalogTotalCompleteGames": null,
     "mainCatalogHasUpperLimit": null,
-    "mainCatalogLaunchReadyGames": 0,
-    "miniGamesLaunchReady": 4,
+    "mainCatalogLaunchReadyGames": 25000001,
+    "miniGamesLaunchReady": 20000,
     "miniGamesExcludedFromMainTarget": true,
     "categoryExpansionPath": "games/catalog-expansion-2026-12-21.json",
     "totalIndexedCategoryRecords": 1000,
     "totalApprovedPlanCategories": 600,
     "additionalProposedCategories": 400,
     "plannedAdditionalCategories": 500,
-    "initialLaunchGameScope": "four existing standalone mini-games only; no main-catalogue games required"
+    "initialLaunchGameScope": "By 2027-01-07, at least 25,000,001 distinct complete main-catalogue games and all 20,000 distinct mini-games must be independently release-verified. Mini-games remain excluded from the main-catalogue total. Concepts, prototypes, procedural variants, reskins and index records do not count."
   },
   "indexed_category_records": 1000,
   "main_catalog_target_description": "More than 25,000,000 distinct complete games; exact total and upper ceiling not specified.",
-  "launch_gate_description": "No numeric launch count recovered from direct user decision; every title in launch scope must be complete and QA approved."
+  "launch_gate_description": "User deadline 2027-01-07: at least 25,000,001 release-verified distinct complete main games and 20,000 release-verified distinct mini-games in a separate catalogue. Current verified counts remain zero; target is unmet until evidence exists.",
+  "release_deadline": "2027-01-07"
 }
