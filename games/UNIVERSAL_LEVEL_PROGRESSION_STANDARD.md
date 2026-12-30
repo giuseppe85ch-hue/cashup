@@ -104,3 +104,12 @@ The 2-billion target does not permit fake level counts, numeric increments, dupl
 The current catalogue milestones are separately updated to 45,000,000 complete main games and 60,000 complete mini-games by 2027-01-07; mini-games remain a separate count. Catalogue count, per-title progression and release readiness are independent acceptance dimensions.
 
 **Current implementation status:** this requirement is documented, but no title is deemed to contain 2 billion playable progression units until its own pipeline and content evidence are independently verified. Existing zero/known counters must not be inflated to match the target.
+
+
+## 12. Latest superseding decision — 100 billion progression units per title — 2026-12-30
+
+The user's latest explicit decision raises the minimum for **every individual CASHUP game, including every mini-game and every genre, to 100,000,000,000 (100 billion) meaningful, genuinely playable progression levels or genre-equivalent units**. This supersedes all earlier per-title targets, including 1,000,000, 30,000,000, 500,000,000 and 2,000,000,000. It is an independent minimum for each title, not a pooled total and not an upper ceiling. Continuous expansion remains required.
+
+The separate catalogue milestones are now **90,000,000 complete main games** and **500,000 complete mini-games** by 2027-01-07; mini-games remain excluded from the main total. The family taxonomy remains 345 families. The approved detailed category plan remains 600 (100 authored + 500 planned); 500 additional proposals are separately indexed, including 100 new candidates, and are not promoted into the approved plan.
+
+The evidence rules remain mandatory. Every counted unit must have a meaningful objective, coherent rules, measurable outcome, stable identity/version, appropriate difficulty and accessibility, persistence, anti-duplication checks and validation evidence. Numeric increments, cosmetic variants, theoretical combinations, unvalidated seeds and unplayable index records do not count. No current title is deemed to meet the 100-billion requirement until its own pipeline and content evidence are independently verified.
