@@ -1370,3 +1370,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Aggiunto `scripts/test-module-completion-contracts.cjs`, registrato come `npm run test:module-completion-contracts` e inserito nella pipeline `native-app-check.yml`.
 - Il controllo verifica corrispondenza uno-a-uno con il registro e i mapping economici, completezza dei workspace e presenza dei criteri/evidenze per tutti i moduli.
 - Stato dichiarato esplicitamente: acceptance criteria definiti; implementazione e QA non certificati. Nessun gate economico o di rilascio viene rimosso; nessuna spesa o attivazione viene autorizzata.
+
+
+## 2026-12-30 — CASHUP-20261230-ACCELERATION-001
+- **Origine:** istruzione esplicita dell'utente: accelerare al massimo, avviare immediatamente costruzione di tutte le divisioni e produzione reale dei giochi.
+- **Tipo:** decisione di pianificazione e priorità; supera il precedente stop Games all'espansione catalogo.
+- **Decisione:** 33 divisioni in parallelo, Games con programma dedicato e produzione effettiva da subito; obiettivo globale 30/06/2027.
+- **Artefatto:** docs/CASHUP_ACCELERATED_33_DIVISION_AND_GAMES_PRODUCTION_PLAN_2026-12-30_V2.md con calendario V2 e milestone verificabili.
+- **Stato:** decisione e piano registrati nel branch di lavoro. Nessuna attività produttiva è dichiarata completata senza evidenza; nessuna spesa, attivazione esterna, merge o deploy autorizzata da questa decisione generale.
