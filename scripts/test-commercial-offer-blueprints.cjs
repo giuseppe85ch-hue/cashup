@@ -24,6 +24,6 @@ for(const right of ['reseller_rights','white_label_rights','sublicensing'])asser
 assert.ok(b.requiredOfferApproval.includes('unit_economics_and_cost_floor_approved'));
 assert.ok(b.forbiddenImplicitGrants.includes('ownership_assignment'));
 assert.ok(b.activationBoundary.includes('do not create'));
-assert.equal(c.products.length,84);
+assert.equal(c.products.length,89);
 assert.ok(p.licenseGrant.optionalGrantOnlyBySeparateApproval.includes('sublicensing'));
 console.log(JSON.stringify({result:'PASS',offerTemplates:b.offerTemplates.length,pricedTemplates:b.offerTemplates.filter(x=>x.price!==null||x.rate!==null).length,productsCoveredByCatalog:c.products.length,activeOffers:0},null,2));
