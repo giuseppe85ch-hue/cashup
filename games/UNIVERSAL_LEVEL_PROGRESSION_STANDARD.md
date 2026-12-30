@@ -113,3 +113,12 @@ The user's latest explicit decision raises the minimum for **every individual CA
 The separate catalogue milestones are now **90,000,000 complete main games** and **500,000 complete mini-games** by 2027-01-07; mini-games remain excluded from the main total. The family taxonomy remains 345 families. The approved detailed category plan remains 600 (100 authored + 500 planned); 500 additional proposals are separately indexed, including 100 new candidates, and are not promoted into the approved plan.
 
 The evidence rules remain mandatory. Every counted unit must have a meaningful objective, coherent rules, measurable outcome, stable identity/version, appropriate difficulty and accessibility, persistence, anti-duplication checks and validation evidence. Numeric increments, cosmetic variants, theoretical combinations, unvalidated seeds and unplayable index records do not count. No current title is deemed to meet the 100-billion requirement until its own pipeline and content evidence are independently verified.
+
+
+## 13. Content-scale architecture and quality gates — 2026-12-30
+
+To support the 100-billion per-title requirement without treating a large number as content, each title must use a genre-appropriate content architecture with deterministic identifiers, versioned rules, validated generation, reproducible seeds, content provenance and auditable acceptance evidence. Where procedural generation is used, generation is a production method—not a waiver of design, playability, fairness, accessibility, rights or QA.
+
+Required pipeline states remain distinct: designed → generated → structurally validated → playable → balance/fairness validated → accessibility reviewed → persistence/replay tested → release-approved → live. Each transition requires evidence. Duplicate detection must compare mechanics, objectives, topology and content signatures, not only filenames or seed values. A title may expose long-horizon progression through meaningful campaigns, mastery tracks, scenario systems or other genre-equivalent units, but may not multiply counts through cosmetic variants, trivial parameter changes or arbitrary numeric increments.
+
+The shared platform should support deterministic replay, content rollback, compatibility/version migration, offline queue reconciliation, server-authoritative competitive outcomes, privacy-preserving telemetry, and per-title dashboards. The required per-title 100,000,000,000 meaningful playable units remains an acceptance target; no title is credited until its own content and runtime evidence passes review.
