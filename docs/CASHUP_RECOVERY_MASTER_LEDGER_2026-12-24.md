@@ -1019,3 +1019,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Applicati fix mirati ai quattro contratti e al record commerciale, senza disattivare test e senza cambiare le icone visive.
 - Commit: `07efd482837dea363bac8b901ca9be95c44a7a5f`, `36ebd965275bbe5309b8be74068bd74bbf3cc402`, `72ce250e063c21e443cbf8836e5f2d51413e400d`, `9d623f3173d9f4eb938f983a3f0b1ca8190314a0`.
 - Nuova CI richiesta automaticamente dal push finale; risultato non ancora verificato. Il target operativo resta 10/01/2027 su tutte le 33 divisioni.
+
+
+## 30/12/2026 — Anticipo scadenza CASHUP al 07/01/2027
+- Nuova scadenza-obiettivo complessiva richiesta dall'utente: **7 gennaio 2027**, che sostituisce il target 10 gennaio 2027. Tutte le date precedenti restano nella cronologia come target superati.
+- Restano integralmente confermate tutte le 33 divisioni e la modalità di lavoro parallelo; nessuna divisione eliminata, accorpata o ridotta.
+- Checkpoint compressi: 31/12 inventario; 02/01 contratti e harness; 04/01 vertical slice; 05/01 integrazione e regressione; 06/01 feature freeze e dossier; 07/01 accettazione basata su prove.
+- Board aggiornato per tutte le 33 divisioni e validatore `test:33-division-deadline` riallineato alla nuova data.
+- La data è un obiettivo estremamente aggressivo, non una garanzia. Test, QA, sicurezza, compliance, costi e approvazioni restano obbligatori; nessun completamento viene dichiarato senza evidenze.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live autorizzati da questo aggiornamento.
