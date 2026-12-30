@@ -774,3 +774,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Include server-authority, anti-cheat, integrità di giochi/progressi/premi, verifica pagamenti ed entitlements lato server, identità/API/database, segreti, supply chain, IP, monitoraggio, incident response e recovery.
 - Requisito documentato; implementazione e prove per componente restano pendenti. Nessuna garanzia di invulnerabilità assoluta e nessun prodotto dichiarato security-ready senza evidenze.
 - Changelog: `CASHUP-20261230-UNIVERSAL-SECURITY-019`.
+
+
+## 30/12/2026 — Audit sicurezza live Supabase
+- Evidenza read-only: `security/CASHUP_LIVE_SECURITY_AUDIT_2026-12-30.md`.
+- Finding prioritari: scrittura client dei propri progressi gioco e conteggi passi; protezione password compromesse disabilitata; tre SECURITY DEFINER RPC eseguibili da authenticated; callback ad-reward pubblica a livello JWT e dipendente da HMAC; quattro tabelle senza FORCE RLS; payment/entitlement ledger non identificato nel public schema esaminato.
+- Remediation pendente; nessuna modifica live. Changelog `CASHUP-20261230-LIVE-SECURITY-AUDIT-021`.
