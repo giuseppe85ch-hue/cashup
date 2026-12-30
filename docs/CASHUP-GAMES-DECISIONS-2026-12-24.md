@@ -59,3 +59,15 @@ Preservare giochi da tavolo e carte (dama, bocce, dadi, scacchi, domino, mahjong
 - Non sviluppare altri giochi, non aggiungere varianti e non investire altro tempo nell'espansione del catalogo finché non sarà completato il resto dell'ecosistema CASHUP.
 - La modifica riguarda il perimetro del lancio e la priorità temporale; non cancella la visione di lungo periodo dei cataloghi. I precedenti target restano nella cronologia, ma non sono gate attivi del lancio corrente.
 - Stato tecnico: i quattro HTML sono stati rifiniti con fallback per storage locale e correzioni di input/tastiera. Restano necessari test automatici eseguiti, prova runtime, verifica su dispositivi reali, accessibilità e regressione. Non dichiarare i giochi release-verified prima delle evidenze.
+
+
+## Addendum — expanded 2027-01-07 milestones and continuous growth (2026-12-30)
+
+- **Source:** explicit latest user decision in conversation on 2026-12-30.
+- **Main games:** at least **30,000,000 distinct complete games** release-verified by 2027-01-07.
+- **Mini-games:** at least **25,000 distinct complete mini-games** release-verified by 2027-01-07, in a separate catalogue excluded from the main-game total.
+- **Expansion:** both catalogues remain continuously expandable without a fixed upper limit. The 30M and 25K values are milestones, not ceilings.
+- **Parallel execution:** game production and QA run in parallel with all 33 CASHUP divisions; the shared acceptance deadline remains 2027-01-07.
+- **Counting rule:** only independently implemented, distinct, complete and release-approved games count. Concepts, prototypes, procedural variants, reskins and index entries do not count.
+- **Current evidence at decision time:** main catalogue 20,000 concepts, 16 prototypes, 0 release-verified; mini catalogue 20,000 concepts, 5 documented prototypes, 0 release-verified. The mini catalogue remains indexed at 20,000 until 5,000 additional distinct concepts are actually authored and validated; no placeholder records are to be fabricated.
+- **Status:** requirement approved; targets unmet; feasibility not guaranteed; all QA and release gates remain mandatory.
