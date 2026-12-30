@@ -69,7 +69,7 @@
   "progressionPlan": {
     "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
     "status": "design-required-not-implemented-or-verified",
-    "minimumPlayableProgressionUnitsPerGame": 500000000,
+    "minimumPlayableProgressionUnitsPerGame": 2000000000,
     "continuousExpansion": true,
     "fixedFinalLevel": false,
     "levelEquivalent": "distinct rally events, stages, route contracts, championship rounds, terrain/weather trials, vehicle mastery challenges and rival series",
@@ -96,6 +96,6 @@
       "releaseApproved": 0,
       "live": 0
     },
-    "note": "500,000,000 is the per-title minimum acceptance target, not evidence of completed content. Current designed/generated/validated/playable/release-approved/live counts remain zero until independently evidenced."
+    "note": "2,000,000,000 is the current per-title minimum acceptance target, not evidence of completed content. Current designed/generated/validated/playable/release-approved/live counts remain zero until independently evidenced."
   }
 }
