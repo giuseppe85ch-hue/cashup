@@ -1520,3 +1520,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Conteggi correnti invariati:** main 20.000 concept, 16 prototipi, 0 release-verified; mini 20.000 record indicizzati, 5 prototipi documentati, 0 release-verified.
 - **Interpretazione QA:** il target è un gate richiesto, non una dichiarazione di fattibilità o completamento. Nessun concept, prototipo, reskin, variante procedurale o record d'indice conta come gioco completo. I test runtime/device e le approvazioni restano obbligatori.
 - **Stato:** policy allineata nel branch; obiettivi quantitativi non raggiunti; nessun merge, deploy, spesa o pubblicazione eseguiti.
+
+
+## 2026-12-30 — CASHUP-20261230-GAMES-COUNTS-CLARIFICATION-011
+- **Origine:** controllo di coerenza successivo all'allineamento dei gate giochi del 2027-01-07.
+- **Correzione:** i campi che rappresentano giochi attualmente pronti/verificati restano a zero; i target richiesti sono registrati in campi separati. In particolare `games/catalog-index.json` mantiene `mainCatalogLaunchReadyGames=0` e `miniGamesLaunchReady=0`, mentre registra separatamente i target 25.000.001 e 20.000 entro il 2027-01-07. `games/catalog-policy.json` chiarisce anche che il conteggio attuale mini giocabili è zero e che i cinque prototipi documentati non sono release-verified.
+- **Commit:** policy `7309812534902e5d4c1ac95875a7e98f1e4bb5b6`; index `506989e4ae9a4e66194b3b8bf119d3d5251cde5c`.
+- **Stato:** distinzione tra target e risultato corrente resa esplicita; conteggi release-verified invariati a zero; nessuna certificazione simulata.
