@@ -88,3 +88,8 @@ Mini-game brevity refers to session length, not a small total content supply. A 
 The latest user decision supersedes the earlier one-million baseline: **each individual mini-game must target at least 30,000,000 meaningful playable progression units or genre-equivalent challenges**, continuously expandable beyond the target. Short session length is compatible with a very deep long-term progression system. This does not change the separate mini-game catalogue count of 25,000, nor does it mean any current mini-game has implemented or verified this progression. Count only evidence-backed playable content. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
 
 Mini-games also follow the permanent update lifecycle required of every CASHUP product: recurring content/features, bug fixes, security, compatibility, accessibility and performance updates under `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
+
+
+## Superseding mini-game progression target — 2026-12-30 — 500 million
+
+Each individual CASHUP mini-game must target at least **500,000,000 meaningful playable progression units or genre-equivalent challenges**, continuously expandable beyond that milestone. This supersedes the earlier one-million and 30-million targets per mini-game. Short play sessions remain compatible with deep, varied, persistent progression over years. This does not change the separate catalogue count of 25,000 mini-games and does not mean any current mini-game has implemented or verified this progression. Count only evidence-backed playable content. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
