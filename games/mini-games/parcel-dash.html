@@ -36,7 +36,8 @@ button:focus-visible{outline:3px solid #ffd76b;outline-offset:3px}button.primary
 (() => {
   const canvas=document.getElementById("road"),ctx=canvas.getContext("2d");
   const scoreNode=document.getElementById("score"),timeNode=document.getElementById("time"),bestNode=document.getElementById("best"),status=document.getElementById("status");
-  const LANES=[210,360,510],DURATION=45;
+  const LANES=[210,360,510];
+  const DURATION=45;
   let state,raf=0,last=0,spawn=0,remaining=DURATION,objects=[],running=false;
   let best=0;try{best=Number(localStorage.getItem("cashup_parcel_dash_best")||0)||0;}catch{}
   bestNode.textContent=String(best);
