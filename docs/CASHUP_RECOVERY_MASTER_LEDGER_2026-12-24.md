@@ -987,3 +987,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Gate:** `android-release` dipende ora da `expo-check` e `quality-suite`, così la generazione dell'APK attende i controlli trasversali su tutti i test registrati.
 - **Stato:** modifica committata sul branch; risultato del nuovo run ancora pendente. Non si dichiara che 140 suite siano superate fino alla conclusione del run con job e log consultabili.
 - **Perimetro:** tutte le 33 divisioni restano intatte; la suite non attiva servizi esterni e non autorizza spese, contratti, merge, deploy o modifiche ai dati Supabase live.
+
+
+## 30/12/2026 — Correzione regressioni emerse dalla quality suite (136/139)
+- **Tassonomia giochi:** il test ha evidenziato che `games/catalog-index.json` riportava `launch_target_complete_games: 0`, in contrasto con la regola documentata di non fissare un numero di giochi main richiesto per il lancio. Corretto il campo a `null`; il conteggio effettivo `mainCatalogLaunchReadyGames: 0` resta distinto e non viene alterato.
+- **Asset grafico CI:** il job `quality-suite` è isolato dal job nativo che genera il PNG; aggiunto il passaggio di generazione del medesimo asset da SVG prima dei test, senza cambiare il design o il controllo di qualità.
+- **Catalogo commerciale:** riallineato il registro ai 89 moduli e alle 89 mappature economiche; aggiunti i cinque record mancanti: CASHUP Mini-Games, Competition Network, Machines & Mobility World, Electric Motors & Powertrain e Universal Customization Workshop. Tutti restano draft, senza prezzi, offerte pubblicate o attivazioni; diritti e costi non sono dichiarati verificati.
+- **Test:** sostituiti i conteggi fissi 84 con controlli dinamici basati sul registro moduli e aggiunti controlli di coerenza dei contatori sorgente.
+- **Stato:** fix committati sul branch; nuovo run CI richiesto tramite aggiornamento PR. Non si anticipa il risultato dei test.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live.
