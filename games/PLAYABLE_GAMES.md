@@ -78,3 +78,9 @@ No title may be counted until its individual implementation, rights, accessibili
 Every CASHUP game, including every mini-game, must be designed for at least 1,000,000 meaningful playable progression units per individual title, with continuous extensibility and a long-horizon experience intended to remain engaging for years. Genre-equivalent units (seasons, tournaments, missions, scenarios, contracts, mastery tiers, etc.) are acceptable where numbered levels do not fit the game.
 
 This is a design/acceptance requirement, **not a statement that any currently listed prototype already contains or has verified millions of levels**. Record designed, generated, validated, playable, release-approved and live level counts separately. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Superseding progression target — 2026-12-30
+
+The latest user decision raises the minimum from 1,000,000 to **30,000,000 meaningful playable progression units per individual game**, including mini-games. Progression must remain continuously expandable beyond the target. This is a per-title design and acceptance requirement, not evidence that any listed game already meets it. Maintain separate evidence-backed counts for designed, generated, validated, playable, release-approved and live content.
+
+All CASHUP games must also follow the permanent evolution/update lifecycle in `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
