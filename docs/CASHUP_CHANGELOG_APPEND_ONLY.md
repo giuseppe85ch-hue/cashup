@@ -1425,3 +1425,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - `ecosystem/unified-product-commercial-catalog.json`: corretto CASHUP Education da `division-17` a `division-23` (Education & skills), coerente con la tassonomia economica delle 33 divisioni; descrizione aggiornata a 89 moduli.
 - `test-commercial-offer-blueprints`: aggiornato il controllo da 84 a 89 moduli registrati.
 - Commit sequenziali sul branch: `07efd482`, `36ebd965`, `72ce250e`, `9d623f31`. I commit hanno avviato nuovi controlli CI; esito ancora da verificare. Nessun merge, deploy, spesa, contratto o modifica Supabase live.
+
+
+## 30/12/2026 — Anticipo scadenza CASHUP al 07/01/2027
+- Nuova scadenza-obiettivo complessiva richiesta dall'utente: **7 gennaio 2027**, che sostituisce il target 10 gennaio 2027. Tutte le date precedenti restano nella cronologia come target superati.
+- Restano integralmente confermate tutte le 33 divisioni e la modalità di lavoro parallelo; nessuna divisione eliminata, accorpata o ridotta.
+- Checkpoint compressi: 31/12 inventario; 02/01 contratti e harness; 04/01 vertical slice; 05/01 integrazione e regressione; 06/01 feature freeze e dossier; 07/01 accettazione basata su prove.
+- Board aggiornato per tutte le 33 divisioni e validatore `test:33-division-deadline` riallineato alla nuova data.
+- La data è un obiettivo estremamente aggressivo, non una garanzia. Test, QA, sicurezza, compliance, costi e approvazioni restano obbligatori; nessun completamento viene dichiarato senza evidenze.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live autorizzati da questo aggiornamento.
