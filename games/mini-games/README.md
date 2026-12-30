@@ -76,3 +76,9 @@ The user's latest decision raises the CASHUP Mini-Games milestone to **25,000 di
 Current evidence remains unchanged: 20,000 indexed concepts, five documented playable prototypes, and zero release-verified mini-games. The 5,000-record difference is not filled with placeholder entries. Each mini-game must have its own implemented gameplay and pass automated, runtime, device, accessibility, regression and release-approval checks before it counts.
 
 The main catalogue has a separate milestone of **30,000,000 distinct complete games by 2027-01-07**, also with no fixed upper limit. All game production remains parallel to all 33 CASHUP divisions. The 2026-12-26 four-game launch scope and 2026-12-30 20,000-mini milestone are historical decisions superseded by this dated update; they are retained above for chronology and are no longer the active targets.
+
+## Universal progression requirement — 2026-12-30
+
+The user requires the same long-horizon progression standard for **all mini-games** as for every other CASHUP game: millions of meaningful playable progression units per individual mini-game (minimum design target 1,000,000), or suitable genre-equivalent challenges, with continuous expansion and replay value over years. Short one-day experiences or a few fixed stages do not comply.
+
+Mini-game brevity refers to session length, not a small total content supply. A mini-game can offer short rounds while retaining deep, varied, persistent long-term progression. Procedural levels count only after validation; theoretical combinations and cosmetic variants do not. This requirement does not change mini-game catalogue counts or release status. Full standard: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
