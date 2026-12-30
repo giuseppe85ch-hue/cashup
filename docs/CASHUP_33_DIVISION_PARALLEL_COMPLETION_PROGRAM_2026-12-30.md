@@ -94,3 +94,11 @@ Può essere dichiarata **economicamente validata** solo con ricavi/incassi osser
 
 ## Aggiornamento append-only — nuova scadenza 28/02/2027 (30/12/2026)
 Il target complessivo del programma è anticipato al 28 febbraio 2027. La precedente scadenza del 30 giugno 2027 è mantenuta solo come cronologia. Da questa data tutte le 33 divisioni devono avanzare in parallelo con implementazione e produzione effettive immediate. Per checkpoint, milestone, reporting e limiti di fattibilità fa fede la direttiva versionata `docs/CASHUP_ACCELERATED_COMPLETION_DIRECTIVE_2026-12-30.md`. Il perimetro e i target dei cataloghi non vengono ridotti. La scadenza è un obiettivo, non una garanzia; nessun componente è dichiarato completato senza evidenze e gate superati.
+
+
+## Addendum vincolante — scadenza anticipata al 31 gennaio 2027 (30/12/2026)
+La precedente scadenza del 28/02/2027 è superata. La nuova data-obiettivo è **31/01/2027**. Tutte le 33 divisioni devono avanzare contemporaneamente: nessun workstream viene messo in attesa perché un altro è prioritario. Il registro operativo per divisione è `ecosystem/33-division-execution-board-2027-01-31.json`; il relativo controllo è `npm run test:33-division-deadline`, inserito in `cross-platform-check.yml`.
+
+Checkpoint compressi: 31/12 baseline e dipendenze; 07/01 contratti e harness condivisi; 14/01 vertical slice per ogni divisione; 21/01 integrazione cross-divisione; 27/01 feature freeze/RC candidati; 31/01 accettazione per evidenza e decisione rilascio. Ogni divisione ha work package, gate e prove obbligatorie nel board. Stato iniziale registrato come non ancora riverificato nel nuovo ciclo: non equivale a completato.
+
+Il termine del 31/01 è un obiettivo estremamente aggressivo e non una garanzia. Cataloghi di milioni di giochi, servizi globali, certificazioni, store e attivazioni esterne non possono essere dichiarati completati senza implementazione, risorse, QA e approvazioni effettive. Nessuna riduzione dello scope approvato; nessun test o rilascio simulato.
