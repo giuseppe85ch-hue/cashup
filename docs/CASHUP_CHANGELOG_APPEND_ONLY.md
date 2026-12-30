@@ -1378,3 +1378,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Decisione:** 33 divisioni in parallelo, Games con programma dedicato e produzione effettiva da subito; obiettivo globale 30/06/2027.
 - **Artefatto:** docs/CASHUP_ACCELERATED_33_DIVISION_AND_GAMES_PRODUCTION_PLAN_2026-12-30_V2.md con calendario V2 e milestone verificabili.
 - **Stato:** decisione e piano registrati nel branch di lavoro. Nessuna attività produttiva è dichiarata completata senza evidenza; nessuna spesa, attivazione esterna, merge o deploy autorizzata da questa decisione generale.
+
+
+## 30/12/2026 — Primo incremento di produzione Games
+- **Evidenza repository:** creato il pacchetto proprietario games/products/rally-frontier/ con game.json, README, motore iniziale src/index.js e test/engine.test.mjs. Il gioco usa un motore deterministico di guida rally, accelerazione/frenata/sterzo, danni fuori pista, checkpoint, punteggio e interfaccia canvas responsive con controlli touch/tastiera.
+- **Stato corretto:** in_development; non ancora integrato nella navigazione CASHUP, nel cloud save o nei tornei; non release-verified e non conteggiato come gioco completo.
+- **Policy aggiornata:** games/catalog-policy.json registra la decisione utente di produzione immediata; games/mini-games/README.md, games/FACTORY.md e games/PLAYABLE_GAMES.md ricevono addendum append-only che superano il precedente blocco all'espansione.
+- **CI:** aggiunto lo script npm test:rally-frontier e il relativo step a cross-platform-check.yml. Non è stato osservato un run con job/test eseguiti sul commit finale; i test restano da eseguire e non sono dichiarati superati.
+- **Commit più recente al momento della registrazione:** 7b36d72d9d88a89910d56c812947b679afd05feb.
