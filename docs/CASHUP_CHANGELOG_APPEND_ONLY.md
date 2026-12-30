@@ -1564,3 +1564,14 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **File:** aggiunto `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`; addenda a `games/FACTORY.md`, `games/PLAYABLE_GAMES.md`, `games/mini-games/README.md` e `docs/CASHUP-GAMES-DECISIONS-2026-12-24.md`.
 - **Stato:** requisito approvato e documentato; implementazione per gioco e conteggi di livelli non ancora verificati. Nessun prototipo viene promosso e nessun conteggio di giochi/livelli viene incrementato da questa decisione.
 - **Cataloghi:** restano separati e invariati: 30.000.000 main games e 25.000 mini-games come milestone al 2027-01-07, senza tetto massimo.
+
+## 2026-12-30 — CASHUP-20261230-30M-LEVELS-CONTINUOUS-EVOLUTION-016
+
+- **Fonte:** istruzione esplicita dell'utente del 30/12/2026: «Fai 30 milioni di livelli e progressione a tutto» e richiesta di aggiornamenti periodici continui per giochi, app e ogni altro prodotto.
+- **Progressione:** il precedente target di 1.000.000 per titolo è superato. Nuovo minimo: **30.000.000 di livelli o unità di progressione significative per ogni singolo gioco**, mini-giochi inclusi, con espansione continua oltre la soglia.
+- **Ecosistema:** ogni divisione, gioco, app, servizio, prodotto, piattaforma, API e strumento CASHUP deve avere un ciclo permanente di nuove funzionalità/contenuti, miglioramenti, correzioni, sicurezza, privacy, compatibilità, accessibilità, prestazioni e manutenzione.
+- **Cadenza governance:** monitoraggio continuo ove disponibile; revisione settimanale backlog/incidenti; revisione mensile readiness al rilascio; revisione trimestrale della salute prodotto; fix critici fuori ciclo in base alla severità. La cadenza non promette deploy automatici o rilascio senza gate.
+- **Specifiche:** `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`; `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
+- **Integrazioni:** aggiornati catalog-policy, catalog-index, validatore, board delle 33 divisioni, Games Factory, registro playable, README mini-giochi e decision log.
+- **Stato:** requisiti e policy documentati; implementazione per ogni prodotto e conteggi effettivi di livelli restano da realizzare/verificare. Nessun livello, gioco o aggiornamento viene contato come completato per effetto della sola decisione.
+- **Vincoli:** test, sicurezza, privacy, compliance, approvazioni e rollback restano obbligatori; nessun deploy, merge, spesa o pubblicazione impliciti.
