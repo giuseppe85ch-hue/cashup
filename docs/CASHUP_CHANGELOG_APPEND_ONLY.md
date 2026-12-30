@@ -1476,3 +1476,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Commit Home: `ca285629613c48f05ae65d82fd541d659e96a9c4`; commit Readiness: `855fc3d44cdf23e5129f59d2d27f142f7e8c4829`.
 - I precedenti errori di taxonomy e splash risultano superati nella suite: `test:game-taxonomy-expansion` PASS; il test UI ha superato i controlli splash e si è fermato solo sul conteggio aree.
 - Verifica finale CI ancora da attendere dopo questa sincronizzazione.
+
+
+## CASHUP-20261230-QUALITY-RECOVERY-006 — completamento copertura visual system pagine gioco (30/12/2026)
+- La suite dopo il conteggio aree 89/89 ha superato i controlli precedenti ma ha segnalato tre pagine HTML prive del foglio condiviso: `games/mini-games/parcel-dash.html`, `games/motorsport/circuit.html`, `games/motorsport/index.html`.
+- Aggiunto a ciascuna pagina il link a `/assets/cashup-visual-system.css`, senza rimuovere i fogli/stili specifici delle pagine.
+- Commit: Parcel Dash `adc6e29e9da9a3442df6737a10c22b8c0df39f83`; Circuit Sprint `db2951d139b9f7ce6de3ff51f95be2523ae9cbf9`; Motorsport World `fe271cdd2b211390d284ab8197e9824868ef332d`.
+- Ultima esecuzione quality suite prima di questa modifica: 138/139 PASS, con unico errore sulla copertura del visual system. Verifica CI dopo l'aggiunta ancora da attendere.
+- Nessun rilascio, merge o modifica ai servizi live eseguiti.
