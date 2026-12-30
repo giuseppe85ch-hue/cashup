@@ -1695,3 +1695,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Evidence boundary:** current documented inventory remains main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 indexed concepts / 5 prototypes / 0 release-verified. No count is inflated by target changes.
 - **Deadline:** the existing 2027-01-07 target date remains the recorded milestone; this is an objective, not a feasibility guarantee or completion claim.
 - **Governance:** append-only history retained. No merge, production deploy, live DB change, spend, contract or provider activation performed by this update.
+
+
+## 2026-12-30 — CASHUP-20261230-GAME-EXPANSION-VALIDATORS-029
+
+- Aligned `scripts/test-game-taxonomy-expansion.cjs` with the active 90M main / 500K mini milestones, 100B per-title progression and 1,100-record taxonomy index (100 authored, 500 planned, 500 proposed).
+- Aligned `scripts/validate-game-catalog-policy.cjs` with the same canonical policy, preserving the 345 family count, 600 approved-plan categories and evidence-based zero release-verified counts.
+- Updated `games/products/rally-frontier/game.json` to declare the latest 100B per-title requirement; its progression evidence counters remain zero and its release gates remain false.
+- The 100 new category candidates remain proposals. No game or progression unit is thereby marked complete.
+- Validation must be confirmed on the exact final commit by GitHub Actions; earlier CI runs do not validate later commits.
+- No merge, production deployment, live database change, spend, contract or provider activation.
