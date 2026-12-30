@@ -1644,3 +1644,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **CI:** nuova esecuzione sul commit `13104150faf2ae06ae4993b77a6f62769e9b1ccd` avviata; i controlli erano queued/in progress al momento dell'aggiornamento. `npm ci`, `npm audit`, UI/PWA, iOS prebuild e le regressioni devono terminare con esito verificato prima di considerare risolti i findings.
 - **Limiti:** l'aggiornamento delle dipendenze non equivale a security certification; restano da verificare compatibilità runtime e vulnerabilità residue. Nessun merge, produzione, Supabase live, pagamento o provider attivato.
 
+
+
+## 2026-12-30 — CASHUP-20261230-GAME-VALIDATOR-SYNTAX-024
+
+- **Finding CI:** il workflow cross-platform ha raggiunto `scripts/validate-game-catalog-policy.cjs` e si è fermato con `SyntaxError: Invalid or unexpected token` nella stampa finale del riepilogo. La riga conteneva i caratteri letterali `\\n` fuori da una stringa JavaScript, invece di un vero ritorno a capo nel sorgente.
+- **Correzione:** sostituita la sequenza letterale con una separazione di riga valida nel literal object/console output. Non sono stati modificati target, conteggi, tassonomie o stati dei giochi.
+- **Commit:** `1c8b8fd94587bf453a96088ea4c26bb1fdb59b8a` sul branch PR #47.
+- **Stato:** la correzione deve ancora essere confermata dal nuovo `node scripts/validate-game-catalog-policy.cjs` e dalla CI successiva. I test statici dei prototipi arcade e mini-game osservati prima del validator risultavano PASS; questo non certifica giochi completi o release-ready.
+- **Nessun rilascio:** nessun merge, produzione, pagamento o modifica Supabase live.
+
