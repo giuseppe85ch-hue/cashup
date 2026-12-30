@@ -44,3 +44,7 @@ Ogni aggiornamento deve riportare: divisione, deliverable, commit/file, test eff
 
 ## Aggiornamento del 30 dicembre 2026 — scadenza anticipata al 7 gennaio 2027
 La nuova scadenza-obiettivo complessiva è il **7 gennaio 2027**. Il board operativo assegna vertical slice entro il 4 gennaio, integrazione entro il 5 gennaio, feature freeze entro il 6 gennaio e decisione finale basata su evidenze il 7 gennaio. Tutte le 33 divisioni restano nel perimetro e devono avanzare in parallelo. La data non sostituisce i gate di sicurezza, QA, compliance, costi e approvazione; non costituisce garanzia di completamento.
+
+
+## Accelerazione ulteriore — 30 dicembre 2026
+Su richiesta del fondatore, l'intero lavoro pianificato tra il 30 dicembre e il 2 gennaio viene compresso nella giornata del 30 dicembre: inventario 33/33, ownership e dipendenze, blocker, contratti condivisi, test harness/pipeline, criteri di accettazione e gate economici/sicurezza. I checkpoint 31/12 e 02/01 sono soppressi come date future. Il 04/01 resta il target per i vertical slice, il 05/01 per integrazione/regressione, il 06/01 per feature freeze e il 07/01 per l'accettazione. La ripianificazione non equivale a completamento: ogni risultato richiede evidenza tecnica. Tutte le 33 divisioni restano in perimetro.
