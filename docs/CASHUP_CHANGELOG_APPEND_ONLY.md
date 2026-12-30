@@ -1594,3 +1594,14 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Controllo automatico:** `scripts/validate-game-catalog-policy.cjs` ora cerca ricorsivamente i manifest `games/products/**/game.json` e verifica per ogni titolo la soglia 500.000.000, espansione continua, assenza di livello finale fisso e contatori di evidenza validi.
 - **Limite della verifica:** la modifica è committata; esecuzione del validator e test CI sul nuovo commit restano in attesa. Il controllo non dimostra l'esistenza di 500 milioni di livelli giocabili.
 - **Nessun rilascio:** nessun merge, deploy di produzione, spesa o pubblicazione effettuati.
+
+
+## 2026-12-30 — CASHUP-20261230-UNIVERSAL-SECURITY-019
+
+- **Fonte:** richiesta esplicita dell'utente: rendere l'intero ecosistema CASHUP resistente a hacking, manomissioni, copie/redistribuzione non autorizzate, cheating, frodi, bypass dei pagamenti e accessi abusivi; conferma operativa «Procediamo».
+- **Ambito obbligatorio:** tutte le 33 divisioni e ogni app, gioco, mini-gioco, sito, API, piattaforma, servizio, database, flusso di pagamento/premio, tool e sistema operativo CASHUP.
+- **Standard canonico:** `security/CASHUP_UNIVERSAL_SECURITY_AND_ANTI_TAMPER_STANDARD_2026-12-30.md`. Introduce difesa a più livelli, server-authority, anti-cheat, verifica server-side di acquisti/entitlements, hardening identità/API/database, protezione segreti e supply chain, monitoraggio, incident response, backup/restore, test indipendenti e protezione IP.
+- **Limite dichiarato:** nessun software può essere garantito inviolabile o non copiabile. Obiettivo: prevenire, rilevare, contenere, recuperare e ridurre continuamente il rischio. Offuscamento, firma e anti-debug sono solo difese supplementari.
+- **Gate:** nessun prodotto è security-ready senza threat model, controlli server-side testati, segreti assenti dai client, test di abuso/replay, logging/alerting e recovery operativi, vulnerabilità critiche/alte chiuse o formalmente accettate con scadenza, prove collegate alla versione.
+- **Stato:** requisito e standard documentati; audit, implementazione, test e verifica indipendente per ciascun componente ancora da eseguire. Il documento non certifica la sicurezza del sistema live.
+- **Vincoli:** nessuna spesa, contratto, servizio security a pagamento, modifica Supabase/produzione, merge su branch di produzione, deploy o attivazione provider autorizzati automaticamente. Tutte le 33 divisioni restano integre.
