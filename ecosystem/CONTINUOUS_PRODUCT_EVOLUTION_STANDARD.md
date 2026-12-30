@@ -72,3 +72,14 @@ The separate game progression standard requires **500,000,000 meaningful playabl
 ## 8. Latest per-game progression target — 2026-12-30
 
 The latest CASHUP Games requirement is **500,000,000 meaningful playable progression units per individual game**, including mini-games. This supersedes earlier thresholds and remains separate from the permanent-update lifecycle in this document. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+
+## 9. Superseding CASHUP Games progression and catalogue targets — 2026-12-30
+
+The latest explicit user decision sets the current delivery milestones to **45,000,000 distinct, complete main-catalogue games** and **60,000 distinct, complete mini-games** by **2027-01-07**. Mini-games remain a separate catalogue and are excluded from the main-game count. Both catalogues are continuously expandable; neither figure is a maximum.
+
+Every individual main game and every individual mini-game must provide at least **2,000,000,000 meaningful, genuinely playable progression levels or genre-equivalent units**. This is a per-title requirement, not an aggregate catalogue total. It supersedes the earlier 500,000,000 progression threshold recorded above.
+
+The 2-billion requirement, the catalogue delivery counts and each product's release readiness are independent acceptance dimensions. Concepts, prototypes, procedural seeds, cosmetic variants, numeric increments and unvalidated content do not count as complete games or playable progression. The current evidence counts remain those in the canonical game policy until changed by an evidence-backed inventory.
+
+Security, privacy, anti-cheat, anti-fraud, accessibility, localization, runtime/device QA and release approval remain mandatory for every title. Continuous evolution must never bypass the universal security standard at security/CASHUP_UNIVERSAL_SECURITY_AND_ANTI_TAMPER_STANDARD_2026-12-30.md.

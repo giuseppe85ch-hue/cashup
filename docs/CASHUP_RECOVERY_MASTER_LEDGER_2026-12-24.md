@@ -1124,3 +1124,21 @@ Stato CI del commit corrente: cross-platform-check e product-workspaces risultan
 - CI sul commit finale era queued/in progress; nessun PASS dichiarato. Verificare installazione pulita, audit, suite completa e build iOS/Android.
 - Nessun merge, deploy produzione o intervento Supabase live.
 
+
+
+## 30/12/2026 — Superseding Games targets and universal security reinforcement
+
+### Latest user decision
+- Main catalogue: **45,000,000 distinct, complete, genuinely playable and release-verified games by 2027-01-07**.
+- Separate mini-game catalogue: **60,000 distinct, complete, genuinely playable and release-verified mini-games by 2027-01-07**, excluded from the main total.
+- Every individual main game and every mini-game: at least **2,000,000,000 meaningful, validated and genuinely playable progression levels or genre-equivalent units**. This is a per-title requirement, not a pooled total.
+- Both catalogues remain continuously expandable without a fixed upper ceiling. The new targets supersede 30M/25K and 500M per title for current operations; historical values remain preserved above.
+- The main validator's hardcoded 30,000,000 comparison must be aligned with the canonical policy. Do not inflate current production counts.
+- Last documented inventory: main 20,000 concepts, 16 prototypes, 0 release-verified; mini 20,000 indexed concepts, 5 prototypes, 0 release-verified. These are historical evidence counts pending a fresh inventory.
+
+### Universal security reinforcement
+- Protection and security are foundational, highest-priority requirements across every section and all 33 divisions.
+- Apply secure-by-design/default, defense in depth, least privilege, deny-by-default, strong authentication/session controls, tenant isolation, secret management, encryption, server-side authorization, anti-cheat/anti-bot/anti-tamper, anti-fraud/anti-replay, verified payment and entitlement ledgers, supply-chain/build security, protected logs, monitoring/alerts, encrypted backups, restore tests and incident response.
+- Game progression, scores, rewards and competition results must be server-authoritative or independently server-verifiable. Client-controlled state cannot directly award money, points, premium access or rankings.
+- Security readiness is evidenced per component and exact version. Critical/high findings block release unless fixed or formally risk-accepted by an authorized decision-maker. Never promise absolute invulnerability.
+- The universal security standard has a new reinforcement addendum. The read-only Supabase audit findings remain open; no production remediation is claimed by this documentation update.

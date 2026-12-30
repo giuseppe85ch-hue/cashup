@@ -1654,3 +1654,23 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Stato:** la correzione deve ancora essere confermata dal nuovo `node scripts/validate-game-catalog-policy.cjs` e dalla CI successiva. I test statici dei prototipi arcade e mini-game osservati prima del validator risultavano PASS; questo non certifica giochi completi o release-ready.
 - **Nessun rilascio:** nessun merge, produzione, pagamento o modifica Supabase live.
 
+
+
+## 2026-12-30 — CASHUP-20261230-GAME-45M-60K-2B-025
+
+- Source: latest explicit user instruction, subsequent to the earlier 30/12 targets.
+- Main games: 45,000,000 distinct, complete, genuinely playable and release-verified titles by 2027-01-07.
+- Mini-games: 60,000 distinct, complete, genuinely playable and release-verified titles by 2027-01-07; separate catalogue, excluded from the main-game count.
+- Per-title progression: at least 2,000,000,000 meaningful, genuinely playable progression levels or genre-equivalent units for every main game and every mini-game.
+- Both catalogues remain continuously expandable without a fixed upper limit; targets are delivery milestones, not ceilings.
+- Alignment: correct the operational policy wording and the main-catalogue validator that still compared against a hardcoded 30,000,000; append superseding decisions to the recovery index, master ledger and evolution standard.
+- Evidence counts are not inflated: last documented inventory is main 20,000 concepts, 16 prototypes, 0 release-verified; mini 20,000 indexed concepts, 5 prototypes documented, 0 release-verified. A new inventory requires evidence.
+- Updating requirements does not create games or levels. CI and validators must run on the new commit before claiming validation.
+
+## 2026-12-30 — CASHUP-20261230-SECURITY-ALL-DIVISIONS-026
+
+- Source: latest explicit user confirmation that protection and security are fundamental and must be reinforced to the maximum across every section of the ecosystem.
+- Scope: all 33 divisions, apps, games, mini-games, websites, APIs, services, AI, accounts, databases, infrastructure, marketplace, payments, wallet, rewards, content, IP, internal tools and development/release pipelines.
+- Alignment: add a binding reinforcement addendum to the universal security standard, covering per-component controls, defense in depth, server authority, anti-cheat/fraud/replay, identity and secrets protection, supply chain, monitoring, backups, incident response and security gates.
+- Status: directives and standards documented; remediation and evidence remain pending per component. Existing findings from the 30/12 read-only Supabase audit remain open, including client-writable game progress/steps, disabled leaked-password protection, SECURITY DEFINER RPC review, reward callback verification and tables without FORCE RLS.
+- Governance: no live Supabase changes, spending, contracts, paid services, production merges or deployments authorized by this addendum.

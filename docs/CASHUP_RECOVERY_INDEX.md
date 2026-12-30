@@ -797,3 +797,27 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - CI sul commit finale queued/in progress; esito da verificare. Nessuna dichiarazione di sicurezza completa, nessun merge o deploy produzione.
 - Changelog append-only: `CASHUP-20261230-CI-ICON-DEPENDENCY-023`.
 
+
+
+## Current superseding decision — CASHUP Games 45M / 60K / 2B — 2026-12-30
+
+- Main-game target: **45,000,000 distinct, complete, genuinely playable and release-verified games by 2027-01-07**.
+- Mini-game target: **60,000 distinct, complete, genuinely playable and release-verified mini-games by 2027-01-07**, in a separate catalogue excluded from the main count.
+- Per-title progression: at least **2,000,000,000 meaningful and genuinely playable levels or genre-equivalent progression units** for every main game and every mini-game.
+- Both catalogues remain expandable without a fixed upper limit. These targets supersede 30M/25K and 500M per title for current operations; previous values remain historical.
+- Production status must remain evidence-based: last documented inventory main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 indexed concepts / 5 prototypes / 0 release-verified. The current inventory must be refreshed before reporting progress.
+- Canonical sources: games/catalog-policy.json, games/catalog-index.json, games/mini-games/catalog.json, games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md, games/FACTORY.md and the catalogue validators.
+
+## Additional recovery — 29–30 December: divisions, UX, taxonomy and security
+
+- All 33 divisions and the complete ecosystem remain approved and must not be reduced, removed or merged. W0–W9 are workstream groupings, not a reduction in division count.
+- The 29/12 checkpoint reports 89 modules and 33/33 divisions covered; a later snapshot records 1 active, 10 beta and 78 planned. Registry/specification coverage is not proof of implementation or live functionality.
+- Games taxonomy snapshot: 345 game families; approved discovery plan of 600 categories (100 authored plus 500 planned); a further 400 indexed records were proposals only, not approved categories. Keep authored, planned and proposed counts separate.
+- 29/12 Xiaomi APK: build 1.0.1 and emulator/CI smoke checks did not constitute physical acceptance. The user rejected the installed UI, launcher icon and step counter; arm movement still produced false steps. Do not treat the icon as final; points/rewards remain disabled until physical accuracy and server-side anti-fraud are demonstrated.
+- Brand: comparison remains open; 3D premium/mix direction, no final approval. Discussed visual elements (3D C, emerald/gold/deep-blue palette, icon without globe/text, splash with globe and “IL MOVIMENTO PREMIA”) are directions, not approval of a final asset.
+- Supabase: a promotional credit of USD 75 was mentioned with 2026-12-31 expiry; the user deferred redemption. Development must not stop because of the credit. No spending or live changes without authorization.
+- Workstreams: W0 repository/governance; W1 design; W2 account/security/privacy; W3 Steps/Wallet/Rewards; W4 marketplace/sellers/deals/auctions; W5 advertising/affiliate/partners; W6 Games/Motorsport; W7 BRAIN/AI/creator/media; W8 vertical products/internationalization; W9 operations/continuity.
+- Timeline history includes 30/06, 28/02, 31/01, 10/01 and 07/01. The recovery index records 07/01 as the accelerated overall target; the 33-division vertical-slice work was subsequently brought forward to 31/12. Dates are objectives, not proof of completion.
+- Security: universal standard applies to every section of all 33 divisions; threat models, server authority, least privilege, RLS/tenant isolation, secrets protection, anti-cheat/fraud/replay, payment/entitlement verification, supply-chain security, logging, alerting, backup/restore and incident response are mandatory. Never promise invulnerability.
+- 30/12 Supabase audit findings: client-writable game progress and step counts, leaked-password protection disabled, three SECURITY DEFINER RPCs requiring review, public-JWT ad-reward callback requiring HMAC/timestamp/replay verification, four tables without FORCE RLS, and payment/entitlement ledger not identified in the public schema examined. Audit was read-only; remediation remains pending; no live changes were made.
+- Governance remains append-only. Distinguish user decisions, assistant proposals, implemented, tested, verified, release-approved and live. No merge, deployment, publication, payment, provider activation, spending, contract or live database change without specific approval.

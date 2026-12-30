@@ -72,3 +72,20 @@ Every product/module must have: (1) asset and data inventory; (2) threat model a
 ## 10. Minimum acceptance criteria
 
 A component is not security-ready until its critical trust boundaries are documented; server-side authorization is tested; secrets are absent from client/public artifacts; abuse and replay paths are tested; sensitive data is protected; logs/alerts and recovery are operational; critical/high findings are closed or formally risk-accepted; and evidence is linked to the exact version being released.
+
+
+## 11. Reinforced universal protection priority — 2026-12-30
+
+By the user's latest instruction, protection and security are foundational, highest-priority requirements across **every section of all 33 CASHUP divisions**, not a Games-only or pre-release checklist. Apply this standard to existing and future applications, game engines/content pipelines, AI agents and models, websites, APIs, customer workspaces, internal tools, identity systems, data stores, payment/reward systems, marketplaces, advertising/affiliate integrations, build/release systems and infrastructure.
+
+For each component, maintain an explicit asset inventory, data classification, threat model, trust-boundary map, owner, control register, security tests, open findings, evidence and review date. Apply secure-by-design/default, least privilege, deny-by-default, strong identity/session protection, tenant isolation, secrets management, encryption, input/output validation, abuse/rate controls, secure dependency and build provenance, server-side authorization, tamper-evident audit records, monitoring, alerting, encrypted backups, restore drills and incident response.
+
+Mandatory high-risk controls:
+- Game state, progression, score, inventory, leaderboard, rewards and competition outcomes must be server-authoritative or independently server-verifiable. Client-controlled values must never directly grant points, prizes, money or competitive standing.
+- Payment, subscription, licence and premium entitlements must derive only from verified server-side provider/business records, with idempotency, replay resistance, refund/chargeback revocation and reconciliation.
+- Every API, database operation, administrative action, AI tool action and cross-division integration must enforce authorization at the point of use; hiding a UI control is not authorization.
+- Apply anti-cheat, anti-bot, anti-automation, anti-tamper, anti-fraud, anti-copy/IP controls and abuse monitoring proportionately, with privacy-preserving signals and human review/appeal for consequential sanctions.
+- Scan and test relevant code, dependencies, secrets, artifacts, permissions and infrastructure continuously where available; critical/high findings block release until fixed or formally risk-accepted by an authorized person.
+- Maintain tested recovery, rollback, incident containment and evidence-preservation procedures.
+
+Security acceptance is per component and exact version: specified, implemented, tested, independently assessed where risk requires, release-approved and live are distinct states. A policy, source-code presence, static check or successful build is not proof of effective protection. No absolute invulnerability or impossibility of copying is promised. This addendum does not authorize paid security services, contracts, production changes, provider activation, merges or deployments; existing approval gates remain in force.

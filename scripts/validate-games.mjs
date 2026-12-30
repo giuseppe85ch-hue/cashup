@@ -70,7 +70,7 @@ const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-poli
 if (index.target_concepts !== null ||
     index.target_categories !== policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories ||
     index.planned_categories !== policy.taxonomy.catalogDiscovery.plannedAdditionalCategories ||
-    index.launch_target_complete_games !== 30000000 ||
+    index.launch_target_complete_games !== policy.mainCatalog.minimumCompleteGames ||
     index.targets?.mainCatalogMinimumCompleteGames !== policy.mainCatalog.minimumCompleteGames ||
     index.targets?.mainCatalogLaunchReadyGames !== policy.mainCatalog.currentReleaseVerifiedCount ||
     index.targets?.miniGamesLaunchReady !== policy.miniGames.currentReleaseVerifiedCount ||
