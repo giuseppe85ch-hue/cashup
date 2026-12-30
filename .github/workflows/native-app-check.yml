@@ -125,9 +125,23 @@ jobs:
       - name: Run Expo Doctor
         run: npx expo-doctor
 
+  # Run all registered test:* scripts across product, ecosystem, commerce, safety and platform workstreams.
+  quality-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Run all registered CASHUP quality suites (bounded parallelism)
+        run: npm run test:quality-suite
+
   android-release:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
-    needs: expo-check
+    needs: [expo-check, quality-suite]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
