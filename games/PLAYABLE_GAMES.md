@@ -59,3 +59,16 @@ This is an additional product prototype and is not included in the 16-prototype 
 ## Main-catalogue production started — 2026-12-30
 
 CASHUP Rally Frontier is the first active main-catalogue vertical-slice package at games/products/rally-frontier/. It contains an initial deterministic driving engine, responsive canvas presentation and keyboard/touch controls, with a small regression test file. It is not included in the 16 arcade prototype count above, is not yet integrated into the CASHUP Games navigation/cloud progress, and is not release-verified or counted as a complete main game. See its README and game.json for remaining gates.
+
+
+## Latest catalogue milestone — 2026-12-30
+
+This dated decision supersedes all earlier numeric targets in this register, including the 20,000 mini-game target and the previous 25M+ main-game wording:
+
+- Main games: 30,000,000 distinct complete games, individually release-verified by 2027-01-07.
+- Mini-games: 25,000 distinct complete mini-games, individually release-verified by 2027-01-07, in a separate catalogue excluded from the main total.
+- Both catalogues have no fixed upper limit and remain continuously expandable beyond the milestone.
+- Execution is parallel with all 33 CASHUP divisions, same 2027-01-07 deadline.
+- Current counts remain 0 release-verified main games and 0 release-verified mini-games. Concepts and prototypes listed above are not production releases.
+
+No title may be counted until its individual implementation, rights, accessibility, runtime/device QA, regression and release-approval evidence is recorded. The 25,000 mini target requires 5,000 additional concepts to be authored/indexed beyond the current 20,000; no filler records are permitted.
