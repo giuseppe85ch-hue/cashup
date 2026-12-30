@@ -1,7 +1,7 @@
 # CASHUP — Accelerazione straordinaria e nuova scadenza complessiva (30/12/2026)
 
 ## Decisione aggiornata
-La scadenza-obiettivo complessiva richiesta dal fondatore è anticipata dal 28 febbraio 2027 al **31 gennaio 2027**. La data del 28 febbraio 2027 e quella del 30 giugno 2027 restano nella cronologia come target superati, non vanno cancellate né presentate come vigenti.
+La scadenza-obiettivo complessiva vigente, aggiornata il 30/12/2026, è **7 gennaio 2027**. Questa data sostituisce i precedenti target 10 gennaio, 31 gennaio, 28 febbraio e 30 giugno 2027, che restano nella cronologia come versioni superate. La data del 28 febbraio 2027 e quella del 30 giugno 2027 restano nella cronologia come target superati, non vanno cancellate né presentate come vigenti.
 
 ## Regole di esecuzione dal 30 dicembre 2026
 1. Tutte le 33 divisioni restano nel perimetro integrale: nessuna eliminazione, fusione o riduzione.
@@ -40,3 +40,7 @@ Ogni aggiornamento deve riportare: divisione, deliverable, commit/file, test eff
 - Questa direttiva aggiorna il target temporale precedente del 30/06/2027; non modifica i target di catalogo, il perimetro delle 33 divisioni o i gate di sicurezza e approvazione.
 
 - 30/12/2026: il fondatore anticipa nuovamente la scadenza-obiettivo al **31/01/2027** e richiede lavoro concreto simultaneo su tutti i fronti, non concentrato su un singolo programma. La data del 28/02/2027 è superata e resta soltanto come decisione storica.
+
+
+## Aggiornamento del 30 dicembre 2026 — scadenza anticipata al 7 gennaio 2027
+La nuova scadenza-obiettivo complessiva è il **7 gennaio 2027**. Il board operativo assegna vertical slice entro il 4 gennaio, integrazione entro il 5 gennaio, feature freeze entro il 6 gennaio e decisione finale basata su evidenze il 7 gennaio. Tutte le 33 divisioni restano nel perimetro e devono avanzare in parallelo. La data non sostituisce i gate di sicurezza, QA, compliance, costi e approvazione; non costituisce garanzia di completamento.
