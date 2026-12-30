@@ -66,4 +66,9 @@ For each product distinguish planned, in progress, implemented, tested, approved
 
 ## 7. Relationship to game progression
 
-The separate game progression standard requires **30,000,000 meaningful playable progression units per individual game**, including mini-games, with continuous expansion beyond that milestone. This update standard applies to the whole ecosystem, not only games. Canonical game rule: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+The separate game progression standard requires **500,000,000 meaningful playable progression units per individual game**, including mini-games, with continuous expansion beyond that milestone. This update standard applies to the whole ecosystem, not only games. Canonical game rule: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+
+## 8. Latest per-game progression target — 2026-12-30
+
+The latest CASHUP Games requirement is **500,000,000 meaningful playable progression units per individual game**, including mini-games. This supersedes earlier thresholds and remains separate from the permanent-update lifecycle in this document. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
