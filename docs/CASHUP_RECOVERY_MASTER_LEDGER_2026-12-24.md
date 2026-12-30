@@ -1035,3 +1035,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Il checkpoint 31/12 e quello 02/01 sono rimossi dal calendario futuro e consolidati nel checkpoint odierno. Nessuna attività viene considerata conclusa per il solo fatto di averla ripianificata: occorrono commit, file, esiti di test e prove verificabili.
 - Restano: vertical slice 04/01, integrazione/regressione 05/01, feature freeze 06/01, accettazione 07/01. Scadenza complessiva 07/01/2027 e tutte le 33 divisioni in parallelo.
 - Se un deliverable non può essere verificato oggi, va segnalato come residuo/bloccato con causa e dipendenza, senza dichiararlo completato. Gate di sicurezza, QA, compliance, approvazioni e vincoli economici invariati.
+
+
+## Addendum corrente — CASHUP game milestones 2026-12-30
+
+La decisione utente più recente supera i precedenti target di 25.000.001 main games / 20.000 mini-games registrati nelle voci immediatamente precedenti. Target attivo al 2027-01-07: 30.000.000 giochi principali distinti, completi e release-verified; 25.000 mini-giochi distinti, completi e release-verified, in catalogo separato. Entrambi i cataloghi restano espandibili senza limite massimo prestabilito. La produzione procede in parallelo a tutte le 33 divisioni.
+
+Conteggi attuali verificati al branch: main 20.000 concept, 16 prototipi, 0 release-verified; mini 20.000 concept indicizzati, 5 prototipi documentati, 0 release-verified. I 5.000 mini-concept aggiuntivi non sono ancora indicizzati; non generare placeholder. Le varianti del catalogo procedurale non contano come giochi completi. Nessuna dichiarazione di fattibilità o completamento è autorizzata senza prove QA indipendenti. La voce append-only di dettaglio è CASHUP-20261230-GAME-MILESTONES-012 in docs/CASHUP_CHANGELOG_APPEND_ONLY.md.
+
+Stato CI del commit corrente: cross-platform-check e product-workspaces risultano FAILURE, ma la lettura API non restituisce job; causa non determinata. Nessun merge, deploy, spesa o pubblicazione eseguiti.
