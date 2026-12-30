@@ -916,3 +916,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Aggiunto `scripts/test-module-completion-contracts.cjs`, registrato come `npm run test:module-completion-contracts` e inserito nella pipeline `native-app-check.yml`.
 - Il controllo verifica corrispondenza uno-a-uno con il registro e i mapping economici, completezza dei workspace e presenza dei criteri/evidenze per tutti i moduli.
 - Stato dichiarato esplicitamente: acceptance criteria definiti; implementazione e QA non certificati. Nessun gate economico o di rilascio viene rimosso; nessuna spesa o attivazione viene autorizzata.
+
+
+## Addendum 30/12/2026 — Decisione accelerazione massima e avvio immediato Games
+- **Origine:** approvazione e istruzione esplicita dell'utente in conversazione 30/12/2026.
+- **Decisione:** organizzazione parallela delle 33 divisioni, orizzonte sei mesi con obiettivo 30/06/2027; accelerazione massima e avvio immediato della costruzione di tutte le divisioni e della produzione effettiva dei giochi.
+- **Effetto Games:** supera la precedente decisione che sospendeva l'espansione catalogo fino al completamento del resto dell'ecosistema. Produzione di titoli principali e mini-games autorizzata subito, con conteggi separati.
+- **Piano versionato:** docs/CASHUP_ACCELERATED_33_DIVISION_AND_GAMES_PRODUCTION_PLAN_2026-12-30_V2.md contiene scadenze V2, milestone, criteri di prova e limiti. Le date sono target, non risultati già ottenuti.
+- **Vincoli invariati:** nessuna spesa/contratto/provider/merge/deploy/pubblicazione senza approvazione specifica; nessun cashback a carico CASHUP; nessun gioco conteggiato completo senza QA; nessun costo sconosciuto assunto zero.
+- **Stato:** decisione e piano persistiti. L'effettivo avvio dei task richiede commit, PR, build, test o altra evidenza; questo addendum non dichiara attività di produzione già eseguite.
