@@ -636,3 +636,10 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Aggiunto `scripts/test-33-division-commercial-coverage.cjs`, registrato come `npm run test:33-division-commercial-coverage` e inserito nel gate CI `native-app-check.yml`.
 - Il controllo confronta ID e nomi con `cost-funding-matrix.json`, richiede copertura esattamente una volta di ciascuna divisione, riferimenti validi e non attivazione della monetizzazione live.
 - La classificazione è un crosswalk commerciale preliminare: non prova che i modelli siano attivati, che esistano contratti/partner o che generino ricavi; nessun costo o attivazione è autorizzato.
+
+
+## Addendum 30/12/2026 — contratti di completamento per 89 moduli / 445 workspace
+- Esteso `ecosystem/module-specifications.json`: ciascuno degli 89 moduli ora contiene un contratto di accettazione per ognuno dei 445 workspace, criteri di completamento del modulo, evidenze obbligatorie e regole che impediscono di confondere specifica con implementazione.
+- Aggiunto `scripts/test-module-completion-contracts.cjs`, registrato come `npm run test:module-completion-contracts` e inserito nella pipeline `native-app-check.yml`.
+- Il controllo verifica corrispondenza uno-a-uno con il registro e i mapping economici, completezza dei workspace e presenza dei criteri/evidenze per tutti i moduli.
+- Stato dichiarato esplicitamente: acceptance criteria definiti; implementazione e QA non certificati. Nessun gate economico o di rilascio viene rimosso; nessuna spesa o attivazione viene autorizzata.
