@@ -1451,3 +1451,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Scadenza obiettivo generale invariata: 07/01/2027.
 - Vincoli: nessun merge, deploy, mutazione live, spesa, contratto o attivazione provider senza approvazione specifica.
 - Fonte: decisione utente in conversazione del 30/12/2026; board commit c976a506c281c3231ba959b94f46e19fc45380e6.
+
+
+## CASHUP-20261230-ACCELERATION-003 — allineamento test automatico al 31/12 (30/12/2026)
+- Rilevata incongruenza: il board aveva `verticalSliceDeadline=2026-12-31`, ma `scripts/test-33-division-deadline.cjs` verificava ancora la data superata `2027-01-04`.
+- Corretto il test: richiede il checkpoint del 31/12 per tutte le 33 divisioni e verifica `verticalSliceDeadline=2026-12-31` per ogni divisione.
+- Il test è già collegato a `npm run test:33-division-deadline` e al workflow `.github/workflows/cross-platform-check.yml` (step rilevato al ramo).
+- Commit della correzione: `50d9d87480b0e1cc26e3b3118e51c4782b97231f`.
+- Run CI avviate/associate al commit: cross-platform `52649678833` FAILURE; product-workspaces `52649677439` FAILURE; native app validation `52649680557` QUEUED. I wrapper GitHub non hanno restituito job/log per i due run falliti (jobs API restituisce total_count 0), quindi le cause restano da diagnosticare; non si attribuisce il failure al test corretto senza log.
+- Stato: correzione committata, esecuzione locale non disponibile in questo ambiente; CI non verde.
