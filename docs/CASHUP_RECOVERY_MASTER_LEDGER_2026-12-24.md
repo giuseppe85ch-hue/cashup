@@ -925,3 +925,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Piano versionato:** docs/CASHUP_ACCELERATED_33_DIVISION_AND_GAMES_PRODUCTION_PLAN_2026-12-30_V2.md contiene scadenze V2, milestone, criteri di prova e limiti. Le date sono target, non risultati già ottenuti.
 - **Vincoli invariati:** nessuna spesa/contratto/provider/merge/deploy/pubblicazione senza approvazione specifica; nessun cashback a carico CASHUP; nessun gioco conteggiato completo senza QA; nessun costo sconosciuto assunto zero.
 - **Stato:** decisione e piano persistiti. L'effettivo avvio dei task richiede commit, PR, build, test o altra evidenza; questo addendum non dichiara attività di produzione già eseguite.
+
+
+## 30/12/2026 — Primo incremento di produzione Games
+- **Evidenza repository:** creato il pacchetto proprietario games/products/rally-frontier/ con game.json, README, motore iniziale src/index.js e test/engine.test.mjs. Il gioco usa un motore deterministico di guida rally, accelerazione/frenata/sterzo, danni fuori pista, checkpoint, punteggio e interfaccia canvas responsive con controlli touch/tastiera.
+- **Stato corretto:** in_development; non ancora integrato nella navigazione CASHUP, nel cloud save o nei tornei; non release-verified e non conteggiato come gioco completo.
+- **Policy aggiornata:** games/catalog-policy.json registra la decisione utente di produzione immediata; games/mini-games/README.md, games/FACTORY.md e games/PLAYABLE_GAMES.md ricevono addendum append-only che superano il precedente blocco all'espansione.
+- **CI:** aggiunto lo script npm test:rally-frontier e il relativo step a cross-platform-check.yml. Non è stato osservato un run con job/test eseguiti sul commit finale; i test restano da eseguire e non sono dichiarati superati.
+- **Commit più recente al momento della registrazione:** 7b36d72d9d88a89910d56c812947b679afd05feb.
