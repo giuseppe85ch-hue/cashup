@@ -681,5 +681,26 @@
     },
     "acceptanceRule": "Only distinct complete original games that independently pass gameplay, asset-rights, accessibility, runtime/device, security where applicable, regression and release-approval gates count. Concepts, prototypes, procedural variants and reskins do not count.",
     "status": "required-targets-unmet; evidence-based acceptance only"
+  },
+  "continuousEvolution": {
+    "standardPath": "ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md",
+    "appliesToAll33Divisions": true,
+    "appliesToAllGamesAppsProductsServicesAndPlatforms": true,
+    "weeklyBacklogReview": true,
+    "monthlyReleaseReadinessReview": true,
+    "quarterlyProductHealthReview": true,
+    "continuousMonitoringWhereAvailable": true,
+    "criticalFixesOutOfCycle": true,
+    "releaseGatesMandatory": true,
+    "productionReleaseRequiresSpecificApproval": true,
+    "status": "approved-policy-not-proof-of-implementation"
+  },
+  "gameProgressionAcceptance": {
+    "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
+    "minimumPlayableProgressionUnitsPerIndividualGame": 30000000,
+    "includesMiniGames": true,
+    "continuousExpansion": true,
+    "verifiedCurrentCountNotInferred": true,
+    "status": "approved-target-implementation-and-verification-pending"
   }
 }
