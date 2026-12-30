@@ -84,3 +84,8 @@ This is a design/acceptance requirement, **not a statement that any currently li
 The latest user decision raises the minimum from 1,000,000 to **30,000,000 meaningful playable progression units per individual game**, including mini-games. Progression must remain continuously expandable beyond the target. This is a per-title design and acceptance requirement, not evidence that any listed game already meets it. Maintain separate evidence-backed counts for designed, generated, validated, playable, release-approved and live content.
 
 All CASHUP games must also follow the permanent evolution/update lifecycle in `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
+
+
+## Superseding progression target — 2026-12-30 — 500 million
+
+The latest user decision raises the minimum to **500,000,000 meaningful playable progression units per individual game**, including mini-games, for every genre and category. This supersedes the earlier one-million and 30-million targets per title. Progression must remain continuously expandable beyond the milestone. This target does not claim that any current game has implemented or verified the levels; maintain separate evidence-backed counts for designed, generated, validated, playable, release-approved and live content. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
