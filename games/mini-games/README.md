@@ -82,3 +82,9 @@ The main catalogue has a separate milestone of **30,000,000 distinct complete ga
 The user requires the same long-horizon progression standard for **all mini-games** as for every other CASHUP game: millions of meaningful playable progression units per individual mini-game (minimum design target 1,000,000), or suitable genre-equivalent challenges, with continuous expansion and replay value over years. Short one-day experiences or a few fixed stages do not comply.
 
 Mini-game brevity refers to session length, not a small total content supply. A mini-game can offer short rounds while retaining deep, varied, persistent long-term progression. Procedural levels count only after validation; theoretical combinations and cosmetic variants do not. This requirement does not change mini-game catalogue counts or release status. Full standard: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Superseding target — 2026-12-30
+
+The latest user decision supersedes the earlier one-million baseline: **each individual mini-game must target at least 30,000,000 meaningful playable progression units or genre-equivalent challenges**, continuously expandable beyond the target. Short session length is compatible with a very deep long-term progression system. This does not change the separate mini-game catalogue count of 25,000, nor does it mean any current mini-game has implemented or verified this progression. Count only evidence-backed playable content. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+Mini-games also follow the permanent update lifecycle required of every CASHUP product: recurring content/features, bug fixes, security, compatibility, accessibility and performance updates under `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
