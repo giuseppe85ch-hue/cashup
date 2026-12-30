@@ -52,3 +52,8 @@ The four mini-games listed above have implemented standalone gameplay. Do not ma
 ## Initial release scope — user decision 2026-12-26
 
 The initial CASHUP release is limited to these four existing standalone mini-games: **Memory Grid, Reflex Arena, Number Sprint and Brick Orbit**. No additional games, variants or catalogue expansion are in scope until the rest of the CASHUP ecosystem is completed. This supersedes the previous 20-mini-game launch gate without deleting the long-term 20,000-entry catalogue ambition. The four games remain prototypes until automated tests, browser runtime checks, real-device checks, accessibility review and regression QA are recorded as passed. The repository changes improve local-storage resilience and keyboard/input handling; they do not by themselves certify release readiness.
+
+
+## Append-only decision — immediate production resumes (2026-12-30)
+
+The 2026-12-26 pause on additional mini-game development is superseded by the user's explicit 2026-12-30 instruction to accelerate CASHUP and begin real game production immediately, in parallel with all 33 divisions. Mini-game production may now proceed in separate verified batches. The 20,000 mini-game target remains separate from the main-game count. The four existing standalone implementations remain prototypes until all runtime, device, accessibility and regression gates pass. No concept or generated variant counts as a completed mini-game.
