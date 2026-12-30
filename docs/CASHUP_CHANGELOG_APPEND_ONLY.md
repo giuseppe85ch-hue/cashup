@@ -1633,3 +1633,14 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Stato CI:** nuova esecuzione avviata sul commit; i job risultano queued/in progress al momento della registrazione. Nessun PASS attribuito finché i risultati non terminano.
 - **Limiti:** questa correzione risolve un test che assumeva un artefatto non ancora generato; non certifica la resa visiva su dispositivo fisico, l'intera app o il rilascio. Nessun merge, modifica Supabase live o pubblicazione di produzione.
 
+
+
+## 2026-12-30 — CASHUP-20261230-CI-ICON-DEPENDENCY-023
+
+- **Follow-up al finding UI/brand:** il primo fix aveva rimosso la dipendenza dal PNG non versionato, ma la CI ha evidenziato anche il prefisso `./` nel path di `app.json` e l'assenza di generazione PNG nel job iOS.
+- **Correzioni aggiuntive:** `scripts/test-ui-brand-consistency.cjs` normalizza il prefisso `./`; `.github/workflows/cross-platform-check.yml` genera il PNG dall'SVG prima di `expo prebuild --platform ios`, come già avviene nel flusso Android.
+- **Hardening dipendenze:** il run `npm audit` del 30/12 ha rilevato `tar` vulnerabile fino a 8.2.0 e `minimatch` vulnerabile fino a 11.0.24. Aggiornati gli override e i corrispondenti record lockfile a `tar@8.2.3` e `minimatch@11.0.25`, senza forzare l'upgrade major Expo/React Native proposto dall'audit.
+- **Commit:** `1a88a99de87c67cef3e7d8ee5caf0f720a5645b8` (test path), `7eaff564cbbd6745c7c54bc991354b193c97d98a` (iOS icon generation), `f63aab4d74a124b02f3d4c7ff19aaa0ee9f39c74` (overrides), `13104150faf2ae06ae4993b77a6f62769e9b1ccd` (lockfile).
+- **CI:** nuova esecuzione sul commit `13104150faf2ae06ae4993b77a6f62769e9b1ccd` avviata; i controlli erano queued/in progress al momento dell'aggiornamento. `npm ci`, `npm audit`, UI/PWA, iOS prebuild e le regressioni devono terminare con esito verificato prima di considerare risolti i findings.
+- **Limiti:** l'aggiornamento delle dipendenze non equivale a security certification; restano da verificare compatibilità runtime e vulnerabilità residue. Nessun merge, produzione, Supabase live, pagamento o provider attivato.
+
