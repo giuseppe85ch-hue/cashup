@@ -70,10 +70,13 @@ const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-poli
 if (index.target_concepts !== null ||
     index.target_categories !== policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories ||
     index.planned_categories !== policy.taxonomy.catalogDiscovery.plannedAdditionalCategories ||
-    index.launch_target_complete_games !== null ||
+    index.launch_target_complete_games !== 30000000 ||
     index.targets?.mainCatalogMinimumCompleteGames !== policy.mainCatalog.minimumCompleteGames ||
     index.targets?.mainCatalogLaunchReadyGames !== policy.mainCatalog.currentReleaseVerifiedCount ||
-    index.targets?.miniGamesLaunchReady !== policy.miniGames.requiredLaunchReadyCount ||
+    index.targets?.miniGamesLaunchReady !== policy.miniGames.currentReleaseVerifiedCount ||
+    index.targets?.requiredMainGamesByDeadline !== policy.mainCatalog.requiredReleaseVerifiedByDeadline ||
+    index.targets?.requiredMiniGamesByDeadline !== policy.miniGames.requiredLaunchReadyCount ||
+    index.targets?.catalogExpandable !== true ||
     index.targets?.totalIndexedCategoryRecords !== policy.taxonomy.catalogDiscovery.indexedCategoryRecords) {
   throw new Error("Catalog index targets do not match the authoritative game catalog policy");
 }
