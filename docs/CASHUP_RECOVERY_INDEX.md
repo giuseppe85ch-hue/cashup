@@ -760,3 +760,10 @@ Nuova decisione utente approvata: ogni singolo gioco CASHUP, inclusi tutti i min
 Decisione più recente: target minimo **30.000.000 di livelli/unità di progressione significative per ciascun gioco individuale**, mini-giochi inclusi; supera il precedente target di 1 milione per titolo. Progressione continuamente espandibile, senza livello finale fisso. Specifica: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
 
 Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e piattaforma CASHUP segue un ciclo permanente di evoluzione e aggiornamenti periodici. Governance: `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md` (monitoraggio continuo ove disponibile, backlog settimanale, readiness mensile, health review trimestrale, fix critici fuori ciclo, gate e approvazioni per i rilasci). Requisiti registrati; implementazione e prove per ciascun prodotto restano pendenti.
+
+
+## Decisione aggiornata 30/12/2026 — progressione 500M per titolo
+
+- Requisito corrente: 500.000.000 di livelli/unità equivalenti giocabili per ogni singolo gioco CASHUP, mini-giochi inclusi. Fonte canonica: games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md; policy/index JSON e validator devono restare allineati.
+- Aggiornamenti periodici permanenti per ogni divisione e prodotto CASHUP: ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md.
+- Registro append-only: CASHUP-20261230-500M-LEVELS-017 in docs/CASHUP_CHANGELOG_APPEND_ONLY.md; dettagli nel registro maestro.
