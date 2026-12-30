@@ -83,7 +83,7 @@ This standard does not relax any existing game-completion, IP, privacy, security
 
 ## 8. Scope
 
-Applies to every current and future CASHUP game, all main catalogue titles, all mini-games, every game family and every platform. The per-game million-level requirement is separate from catalogue milestones (500,000,000 main games and 25,000 mini-games by 2027-01-07); neither target substitutes for the other.
+Applies to every current and future CASHUP game, all main catalogue titles, all mini-games, every game family and every platform. The per-game million-level requirement is separate from catalogue milestones (30,000,000 main games and 25,000 mini-games by 2027-01-07); neither target substitutes for the other.
 
 
 ## 9. Updated target — 2026-12-30
