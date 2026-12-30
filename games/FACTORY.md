@@ -96,3 +96,17 @@ The user's 2026-12-30 decision supersedes any earlier pause on catalogue expansi
 ## Immediate production batch addendum — 2026-12-30
 
 The user's instruction on 2026-12-30 authorizes real main-game and mini-game production immediately, in parallel with all 33 CASHUP divisions. This supersedes older statements above that further mini-game development is paused. Active quantitative source of truth is `games/catalog-policy.json`: more than 25,000,000 distinct complete main games, with no fixed upper ceiling; 20,000 distinct mini-games in a separate catalogue. Four existing mini-games remain the initial launch candidates; additional games may be developed now in separate production batches without silently changing that initial launch gate. Current mini-game prototype register: five (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit, Parcel Dash); zero release-verified. Parcel Dash is documented at `games/mini-games/parcel-dash.html`. The original numeric launch gate for main games remains zero; no count of concepts or procedural variants is a completed game. The stale 6,500,000 mini-game text above is historical and not an active target.
+
+
+## Active milestone supersession — 2026-12-30 (latest user decision)
+
+The quantitative targets in earlier sections and the 2026-12-26/earlier 2026-12-30 corrections above are historical. The latest direct user decision sets the active milestones:
+
+- Main catalogue: **30,000,000 distinct complete, release-verified games by 2027-01-07**.
+- Separate mini-game catalogue: **25,000 distinct complete, release-verified mini-games by 2027-01-07**, excluded from the main total.
+- Both catalogues are **continuously expandable with no fixed upper limit**. These numbers are milestones, not caps.
+- Production and QA proceed in parallel with all 33 CASHUP divisions; shared deadline remains 2027-01-07.
+- Current evidence: 20,000 main concepts, 16 main prototypes, 0 verified main games; 20,000 mini concepts, 5 documented mini prototypes, 0 verified mini-games. 5,000 additional mini concepts are not yet indexed. Do not invent placeholders or promote concepts/prototypes to completed games.
+- Procedural configurations, reskins, cosmetic variations and generated variants never count as distinct complete games.
+
+Machine-readable authority: `games/catalog-policy.json`, `games/catalog-index.json`, `games/mini-games/catalog.json`; execution deadline: `ecosystem/33-division-execution-board-2027-01-31.json`.
