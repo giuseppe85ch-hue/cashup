@@ -964,3 +964,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - File aggiornato con commit `cca123b4bb225d0cb1a3ccf07822890ba87a4a61` sul branch di lavoro.
 - I test sono stati aggiunti al sorgente, ma non è stata eseguita qui la suite Node né osservato un risultato CI per questo commit. Stato: test aggiunti, esecuzione pendente; Rally Frontier resta prototipo, non release-ready.
 - Nessuna modifica a Supabase live, nessun deploy, merge, spesa o attivazione provider.
+
+
+## Decisione fondatore — accelerazione finale al 31 gennaio 2027 (30/12/2026)
+- Autorità: decisione esplicita dell'utente nella conversazione del 30/12/2026.
+- La nuova scadenza-obiettivo è **31/01/2027**; il precedente target 28/02/2027 è superato ma conservato come storico, così come il precedente 30/06/2027.
+- Richiesta: massima velocità e lavoro sostanziale simultaneo su tutti i fronti, tutte le 33 divisioni; non concentrare l'esecuzione su un singolo programma.
+- Artefatto: `ecosystem/33-division-execution-board-2027-01-31.json` con 33 work package distinti, deliverable, gate e prove; test `scripts/test-33-division-deadline.cjs`; comando `npm run test:33-division-deadline`; CI `cross-platform-check.yml`.
+- Stato: board e controllo CI aggiunti al branch; il test non è ancora stato eseguito/validato da un run CI osservato. Nessuna divisione viene dichiarata completata da questa modifica.
+- Limite: il termine è un obiettivo, non garanzia di fattibilità; non si falsificano giochi completi, test, ricavi, compliance o release. Nessun merge, deploy, spesa, contratto o modifica Supabase live.
