@@ -1510,3 +1510,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Fotografia del codice consultato su questo branch: catalogo principale 20.000 concept, 16 prototipi giocabili registrati e 0 giochi principali release-verified; mini-catalogo 20.000 record indicizzati, cinque prototipi standalone descritti (conteggio da riconciliare tra i metadati) e 0 mini-giochi release-verified. Il generatore principale produce varianti non giocabili e non costituisce 25 milioni di giochi completi.
 - Conseguenza operativa: target di consegna richiesto = 20.000 mini-giochi release-verified + almeno 25.000.001 giochi principali release-verified entro il 2027-01-07. Stato iniziale documentato: target non raggiunti; non attribuire completamento o fattibilità garantita. Nessuna sostituzione del criterio qualità con generazione massiva di schede/varianti.
 - Le 33 divisioni e il resto dell'ecosistema rimangono in parallelo e senza riduzioni. Ogni aggiornamento dei conteggi deve essere accompagnato da inventario per-ID, commit, test e prove QA; conservare questo record append-only.
+
+
+## 2026-12-30 — CASHUP-20261230-GAMES-GATE-ALIGNMENT-010
+- **Origine:** richiesta esplicita dell'utente «Procedi» per continuare il lavoro dopo aver richiesto 20.000 mini-giochi e oltre 25 milioni di giochi completi pronti entro il 2027-01-07.
+- **Tipo:** allineamento policy/cataloghi alla decisione utente già registrata in CASHUP-20261230-GAMES-DEADLINE-009.
+- **Modifiche:** `games/catalog-policy.json` ora richiede almeno 25.000.001 giochi principali release-verified e 20.000 mini-giochi release-verified entro il 2027-01-07; `games/mini-games/catalog.json` porta il gate mini-giochi da 4 a 20.000; `games/catalog-index.json` è allineato ai due target e alla separazione dei conteggi.
+- **Commit:** policy `b70e1ed5fcaf3c2ed1200b422f01c6994d413b64`; mini catalog `b4c9adc6c45abb5d367d65b65ed4c001cfc780f8`; catalog index `cf915e572bbb18fa07c352cd11a2b622863469cf`.
+- **Conteggi correnti invariati:** main 20.000 concept, 16 prototipi, 0 release-verified; mini 20.000 record indicizzati, 5 prototipi documentati, 0 release-verified.
+- **Interpretazione QA:** il target è un gate richiesto, non una dichiarazione di fattibilità o completamento. Nessun concept, prototipo, reskin, variante procedurale o record d'indice conta come gioco completo. I test runtime/device e le approvazioni restano obbligatori.
+- **Stato:** policy allineata nel branch; obiettivi quantitativi non raggiunti; nessun merge, deploy, spesa o pubblicazione eseguiti.
