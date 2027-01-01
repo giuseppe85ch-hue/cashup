@@ -84,7 +84,7 @@ assert.equal(fotric.outreachStatus,"submitted","FOTRIC outreach status must matc
 const easun=registry.prospects.find(p=>p.id==="CASHUP-EASUNPOWER-ENERGY-0064");
 assert.equal(easun.stage,"contacted","EASUNPOWER stage must reflect the sent enquiry");
 assert.equal(easun.outreachStatus,"submitted","EASUNPOWER outreach status must match the verified Gmail send");
-for(const id of requiredExpansionIds.filter(id=>id!=="CASHUP-FOTRIC-INDUSTRIAL-0059")){
+for(const id of requiredExpansionIds.filter(id=>!["CASHUP-FOTRIC-INDUSTRIAL-0059","CASHUP-EASUNPOWER-ENERGY-0064"].includes(id))){
  const p=registry.prospects.find(x=>x.id===id);
  assert.equal(p.stage,"researched",id+" must remain researched until contacted");
  assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
