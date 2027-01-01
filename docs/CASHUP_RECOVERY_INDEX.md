@@ -934,3 +934,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Verified 33/33 division mapping, 89/89 unique module mappings, 89 specifications, 445 workspaces; registry states 1 active / 10 beta / 78 planned. No release-completion claim.
 - Games release-verified counts remain zero for main and mini catalogs; targets unmet.
 - Event: `CASHUP-20270101-33-DIVISION-EVIDENCE-SNAPSHOT-046`.
+
+
+## Security hardening rebased onto latest PR #47 — 2027-01-01
+- New branch `security/dependency-hardening-2027-01-01-v2` based on current PR #47 head.
+- Ported patched package manifest/lockfile, game validator and read-only workflow; old self-committing workflow removed.
+- Prior branch validation run 53079618330 passed all security and quality gates; fresh run required on v2.
+- Event: `CASHUP-20270101-SECURITY-REBASE-047`.
