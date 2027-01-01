@@ -1837,3 +1837,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Corretto il movimento di Brick Orbit: prima la fisica avanzava di una quantità fissa per callback `requestAnimationFrame`, rendendo la velocità dipendente dal refresh rate del dispositivo. Ora posizione e traiettoria sono scalate dal delta temporale normalizzato a 60 Hz, con delta limitato per evitare salti eccessivi dopo frame lenti; il riferimento temporale viene azzerato all'avvio e alla ripresa dalla pausa.
 - Aggiunti controlli statici in `scripts/test-brick-orbit.cjs` per normalizzazione, limite del delta e ripresa. Verifica CI sul nuovo head ancora da acquisire; Brick Orbit resta prototipo, non release-verified.
 - Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-MEMORY-GRID-FLASH-CLEANUP-141
+- Verifica approfondita di Memory Grid: individuata una protezione incompleta nella funzione asincrona `flash()`. Il token veniva controllato prima di aggiungere l'evidenziazione, ma non dopo l'attesa di 430 ms; una callback della vecchia partita poteva quindi rimuovere l'evidenziazione della nuova sessione sulla stessa casella. Aggiunto il controllo `token===run` anche dopo l'attesa e prima della rimozione della classe.
+- Aggiunta asserzione di regressione in `scripts/test-memory-grid-mini-game.cjs`. Verifica CI sul nuovo head ancora da acquisire; Memory Grid resta prototipo, non release-verified.
+- Parcel Dash: revisione del flusso timer/pause completata a livello di codice; il countdown usa tempo trascorso reale e il delta fisico resta limitato. Nessuna modifica in questa sessione. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
