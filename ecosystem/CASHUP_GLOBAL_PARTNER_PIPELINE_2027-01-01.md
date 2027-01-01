@@ -147,3 +147,11 @@ Only platform research, support-ticket acknowledgements and documentation are ev
 
 ### CI observation clarification — 2027-01-01
 The previous `product-workspaces.yml` run IDs 53077798177–53077829796 are marked failed, but the corresponding Jobs API calls returned an empty job list. A separate commit-level check-runs query for commit 86c5ddb3ae864fea4cd4ccbbea48676f1f913405 showed five checks: Cloudflare Pages completed successfully with preview deployment, while `quality-suite` and `expo-check` were in progress at query time; another check was in progress. This means the earlier zero-job workflow-run records do not establish that the overall commit checks failed. The new documentation commit 5ae4143db5e1e5ac19fe2423497a6bbdcf5b8a89 had audit, quality-suite and expo-check queued, and Cloudflare Pages building at the time of this observation. Final outcomes must be polled before declaring green.
+
+### New non-binding enquiries sent and verified — 2027-01-01
+| Partner | Official published contact | Purpose | Verified Gmail thread |
+|---|---|---|---|
+| Musement | business@musement.com | Affiliate eligibility, app/PWA, API/white-label, commissions, thresholds, fees, minimums and incentivized traffic restrictions | https://mail.google.com/mail/u/0/#all/thread-f:1886148824123920208 |
+| Trainline | affiliates@thetrainline.com | Publisher eligibility, app/PWA, affiliate terms, API/white-label, commissions, fees, minimums and loyalty/cashback restrictions | https://mail.google.com/mail/u/0/#all/thread-f:1886148825219624833 |
+
+Both messages were verified in Gmail as sent on 2027-01-01 at 02:48 UTC. They are information requests only; no application, contract, paid integration, exclusivity or provider approval has been made.
