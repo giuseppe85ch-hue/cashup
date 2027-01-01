@@ -77,6 +77,7 @@ const requiredExpansionIds=[
  "CASHUP-OPEQ-SOFTWARE-REFERRAL-0063","CASHUP-EASUNPOWER-ENERGY-0064"
 ];
 for(const id of requiredExpansionIds)assert.ok(ids.has(id),"missing event-090 global prospect "+id);
+assert.ok(registry.prospects.length>=64,"global revenue registry must retain at least 64 distinct prospects");
 const fotric=registry.prospects.find(p=>p.id==="CASHUP-FOTRIC-INDUSTRIAL-0059");
 assert.equal(fotric.stage,"contacted","FOTRIC stage must reflect the sent enquiry");
 assert.equal(fotric.outreachStatus,"submitted","FOTRIC outreach status must match the verified Gmail send");
