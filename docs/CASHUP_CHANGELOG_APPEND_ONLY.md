@@ -1858,3 +1858,9 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Game validator correction:** `scripts/validate-games.mjs` now matches the authoritative 1,100-record index (100 existing / 500 planned / 500 proposed) and policy. The complete suite passes after this correction.
 - **Lockfile publication safeguard:** workflow updated to commit the generated `package-lock.json` to this isolated security branch only after all audit, clean install, dependency tree, Expo config and quality gates succeed. This step is being validated by run 53078884383, queued at the last observation.
 - **PR #48:** remains draft/open/unmerged and stacked on PR #47's branch. No merge, production deployment, live DB change, provider activation or financial commitment.
+
+## 2027-01-01 — CASHUP-20270101-DEPENDENCY-LOCKFILE-COMMITTED-045
+- **Final hardening run 53078970834:** all gates passed: `npm audit` zero findings; `npm ci` clean install success; dependency tree assertion success; Expo config success; CASHUP quality suite 139/139 PASS; final audit gate success.
+- **Lockfile committed by the gated workflow:** commit `eb047720d4c0ad02ecbc37b3e6b79fb8e57f355d`; `package-lock.json` fetched back from GitHub and inspected. Verified entries: ws 6.2.9 (React Native/dev middleware/React DevTools), ws 7.5.16 (Metro), ws 8.23.4 (Expo), glob 15.0.14, minimatch 11.0.26, @isaacs/nonrecursive-glob-match 1.1.11.
+- **PR #48:** open, draft, unmerged, mergeable; stacked on the PR #47 working branch. The branch comparison is ahead 19 / behind 0. No production merge/deploy or live changes.
+- A fresh pull-request dependency-security verification is expected from this GitHub-connector documentation commit; record its outcome separately. The successful hardening run itself already validates the committed lockfile contents because it generated, audited, clean-installed, tested and committed that exact lockfile before completing.
