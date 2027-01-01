@@ -1,15 +1,17 @@
 (() => {
   "use strict";
   const root = document.getElementById("cashup-arcade-expansion");
-  if (!root || !window.CashupMerge2048) return;
+  if (!root || !window.CashupMerge2048 || !window.CashupMerge2048Challenges) return;
   const game = document.createElement("div");
   game.className = "gamebox";
   root.append(game);
   const engine = window.CashupMerge2048;
-  game.innerHTML = '<span class="pill">NUOVO PROTOTIPO GIOCABILE</span><h3>🧩 Fondi le tessere</h3><p class="muted">Unisci tessere uguali, pianifica le mosse e raggiungi 2048. Usa frecce, pulsanti o scorri sulla griglia.</p><div class="stats"><div class="stat"><b id="merge-score">0</b><span>Punteggio</span></div><div class="stat"><b id="merge-best">0</b><span>Migliore</span></div></div><div id="merge-board" role="grid" aria-label="Griglia Fondi le tessere" tabindex="0" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:360px;margin:14px auto;touch-action:none"></div><div class="math-controls"><button type="button" data-move="up" class="secondary">↑</button></div><div class="math-controls"><button type="button" data-move="left" class="secondary">←</button><button type="button" data-move="down" class="secondary">↓</button><button type="button" data-move="right" class="secondary">→</button></div><p id="merge-status" class="muted" aria-live="polite">Unisci le tessere fino a 2048.</p><div class="math-controls"><button id="merge-undo" type="button" class="secondary" disabled>Annulla ultima mossa</button><button id="merge-new" type="button">Nuova partita</button></div>';
+  const challengePack = window.CashupMerge2048Challenges;
+  challengePack.validateChallengePack();
+  game.innerHTML = '<span class="pill">NUOVO PROTOTIPO GIOCABILE</span><h3>🧩 Fondi le tessere</h3><p class="muted">Unisci tessere uguali, pianifica le mosse e raggiungi 2048. Usa frecce, pulsanti o scorri sulla griglia.</p><div class="stats"><div class="stat"><b id="merge-score">0</b><span>Punteggio</span></div><div class="stat"><b id="merge-best">0</b><span>Migliore</span></div></div><div id="merge-board" role="grid" aria-label="Griglia Fondi le tessere" tabindex="0" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:360px;margin:14px auto;touch-action:none"></div><div class="math-controls"><button type="button" data-move="up" class="secondary">↑</button></div><div class="math-controls"><button type="button" data-move="left" class="secondary">←</button><button type="button" data-move="down" class="secondary">↓</button><button type="button" data-move="right" class="secondary">→</button></div><div class="math-controls"><button id="merge-challenges-toggle" type="button" class="secondary">Sfide guidate (5)</button></div><div id="merge-challenges" class="gamebox" hidden aria-label="Sfide guidate CASHUP"></div><p id="merge-status" class="muted" aria-live="polite">Unisci le tessere fino a 2048.</p><div class="math-controls"><button id="merge-undo" type="button" class="secondary" disabled>Annulla ultima mossa</button><button id="merge-new" type="button">Nuova partita</button></div>';
   const $ = id => game.querySelector("#" + id);
   const boardEl = $("merge-board");
-  let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null, undoState = null;
+  let board = Array(16).fill(0), score = 0, ended = false, recorded = false, touchStart = null, undoState = null, activeChallenge = null, challengeMoves = 0;
   const bestKey = "cashup_game_best_merge-2048", playsKey = "cashup_game_plays_merge-2048", stateKey = "cashup_game_state_merge-2048";
   function readStored(key, fallback = null) {
     try { return localStorage.getItem(key); } catch (_) { return fallback; }
@@ -77,13 +79,23 @@
     const result=engine.move(board,direction);
     if (!result.changed) return;
     undoState = { board: board.slice(), score };
-    board=result.board; score+=result.score; spawn();
+    board=result.board; score+=result.score;
+    if (activeChallenge) {
+      challengeMoves++;
+      if (board.includes(activeChallenge.targetTile)) { finish("Sfida completata: "+activeChallenge.title+"!"); return; }
+      if (challengeMoves >= activeChallenge.maxMoves) { finish("Limite di mosse raggiunto. Riprova la sfida."); return; }
+      $("merge-status").textContent = activeChallenge.objective+" · Mossa "+challengeMoves+" / "+activeChallenge.maxMoves;
+      render(); boardEl.focus({preventScroll:true});
+      return;
+    }
+    spawn();
     if (board.includes(2048)) { finish("Hai raggiunto 2048!"); return; }
     if (!engine.hasMoves(board)) { finish("Nessuna mossa disponibile."); return; }
     $("merge-status").textContent="Continua: unisci le tessere uguali.";
     render(); boardEl.focus({preventScroll:true});
   }
   function start() {
+    activeChallenge=null; challengeMoves=0;
     board=Array(16).fill(0); score=0; ended=false; recorded=false; undoState=null;
     spawn(); spawn(); $("merge-status").textContent="Nuova partita: raggiungi 2048.";
     render(); boardEl.focus({preventScroll:true});
@@ -107,6 +119,20 @@
     render(); boardEl.focus({preventScroll:true});
   });
   $("merge-new").addEventListener("click",start);
+  const challengeList = $("merge-challenges");
+  challengePack.challenges.forEach(challenge => {
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "secondary";
+    button.textContent = challenge.title+" · "+challenge.objective+" ("+challenge.maxMoves+" mosse)";
+    button.addEventListener("click", () => {
+      activeChallenge = challenge; challengeMoves = 0; board = challenge.initialBoard.slice();
+      score = 0; ended = false; recorded = false; undoState = null;
+      $("merge-status").textContent = challenge.objective+" · 0 / "+challenge.maxMoves+" mosse";
+      render(); boardEl.focus({preventScroll:true});
+    });
+    challengeList.append(button);
+  });
+  $("merge-challenges-toggle").addEventListener("click", () => { challengeList.hidden = !challengeList.hidden; });
   if (restoreState()) {
     $("merge-status").textContent = ended ? "Partita conclusa. Avvia una nuova partita per ricominciare." : "Partita ripristinata: continua da dove eri rimasto.";
     render();
