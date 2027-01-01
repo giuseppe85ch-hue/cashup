@@ -34,15 +34,30 @@ jobs:
       - name: Reconcile npm install tree and lock metadata
         run: npm install --no-fund
       - name: Verify clean reproducible install from regenerated lockfile
-        run: npm ci --no-fund
+        id: clean_install
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          npm ci --no-fund
+          code=$?
+          echo "$code" > npm-ci.exit
+          exit "$code"
+      - name: Restore install tree for compatibility tests if clean install fails
+        id: fallback_install
+        if: steps.clean_install.outcome == 'failure'
+        continue-on-error: true
+        run: npm install --no-fund
       - name: Verify resolved security-sensitive dependency tree
         shell: bash
         run: |
           npm ls --all ws glob minimatch @isaacs/nonrecursive-glob-match | tee dependency-tree.txt
           node -e "const fs=require('fs');const t=fs.readFileSync('dependency-tree.txt','utf8');for(const v of ['ws@6.2.9','ws@7.5.16','ws@8.23.4','glob@15.0.14','minimatch@11.0.26','@isaacs/nonrecursive-glob-match@1.1.11'])if(!t.includes(v))throw new Error('Missing expected patched dependency: '+v)"
       - name: Validate Expo configuration
+        if: steps.clean_install.outcome == 'success' || steps.fallback_install.outcome == 'success'
         run: npx expo config --type public > expo-config.json
       - name: Run CASHUP quality suite
+        if: steps.clean_install.outcome == 'success' || steps.fallback_install.outcome == 'success'
         run: npm run test:quality-suite
       - name: Upload regenerated lockfile and audit evidence
         if: always()
@@ -53,6 +68,7 @@ jobs:
             package-lock.json
             npm-audit.json
             npm-audit.exit
+            npm-ci.exit
             dependency-tree.txt
             expo-config.json
           if-no-files-found: warn
@@ -67,5 +83,9 @@ jobs:
           code=$(cat npm-audit.exit)
           if [ "$code" != "0" ]; then
             echo "npm audit still reports vulnerabilities; see npm-audit.json artifact"
+            exit 1
+          fi
+          if [ ! -f npm-ci.exit ] || [ "$(cat npm-ci.exit)" != "0" ]; then
+            echo "Clean npm ci did not pass; lockfile must not be accepted yet"
             exit 1
           fi
