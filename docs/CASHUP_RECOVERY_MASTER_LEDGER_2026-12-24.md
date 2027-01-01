@@ -1813,3 +1813,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Corretto il timer di Parcel Dash: il conto alla rovescia dei 45 secondi usa ora il tempo realmente trascorso tra i frame, mentre il delta fisico resta limitato per mantenere stabile il movimento. In precedenza, frame lenti o saltati riducevano anche il tempo sottratto al timer, allungando la durata reale della partita.
 - Aggiunta un'asserzione di regressione in `scripts/test-parcel-dash.cjs` per il countdown basato su `elapsed`. Codice e test aggiornati nel branch; verifica CI sul nuovo head da acquisire. Il gioco resta un prototipo, non release-verified.
 - Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-MEMORY-GRID-RESTART-RACE-137
+- Corretta una race condition in Memory Grid: i timeout di avanzamento, replay e pulizia degli indicatori visivi creati da una partita precedente potevano intervenire dopo un riavvio e interferire con la nuova sessione. Ora ogni callback differita verifica il token della sessione prima di modificare il gioco.
+- Esteso `scripts/test-memory-grid-mini-game.cjs` con regressioni per i callback di successo/errore e la pulizia delle evidenziazioni. Verifica CI sul nuovo head ancora da acquisire; Memory Grid resta prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
