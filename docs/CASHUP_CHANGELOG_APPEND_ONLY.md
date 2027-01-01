@@ -1909,3 +1909,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Limite:** il mapping è classificazione e non prova implementazione. Il documento non dichiara completate divisioni, prodotti, giochi, integrazioni, QA o release.
 - **Commit documento:** `27fddab62e307c6d30ea3a00852f813e7485c983`; **commit indice:** `67fd9146bb21ac7b787696746a099bb07a6e1ace`.
 - **Nessuna azione live:** nessun merge, deploy, migrazione Supabase, provider activation, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-ECOSYSTEM-READINESS-CI-GATE-057
+- **Origine:** prosecuzione richiesta dall'utente su tutte le 33 divisioni e le relative espansioni.
+- **Gap rilevato:** `scripts/test-ecosystem-readiness.cjs` esisteva e controllava la dashboard di readiness, la presenza dei registri e la sintassi JavaScript, ma il workflow `.github/workflows/product-workspaces.yml` non eseguiva il test e i path filter non lo attivavano quando cambiavano dashboard/registri.
+- **Modifica:** aggiunto `npm run test:ecosystem-readiness` al workflow product-workspaces e aggiunti ai filtri pull_request/push i file `ecosystem/readiness.html`, `ecosystem/index.html`, `ecosystem/modules.json`, `ecosystem/module-specifications.json`, `ecosystem/module-economic-traceability.json`, `ecosystem/cost-funding-matrix.json` e `scripts/test-ecosystem-readiness.cjs`.
+- **Commit workflow:** `66f07646a04c6353c5a8df421158e6cc19594901`.
+- **Verifica:** modifica salvata tramite GitHub Contents API; nessun workflow run associato al commit push è stato ancora restituito al momento della registrazione. Il test non è quindi dichiarato PASS; occorre osservare CI sul nuovo head.
+- **Limite:** il test è un controllo statico della dashboard/registri, non prova l'implementazione end-to-end delle 33 divisioni o degli 89 moduli.
+- **Governance:** nessuna modifica al database live, merge, deploy produzione, pagamento, provider, spesa o impegno commerciale. PR resta da revisionare.
