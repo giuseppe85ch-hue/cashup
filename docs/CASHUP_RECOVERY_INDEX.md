@@ -1112,3 +1112,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 ## 2027-01-01 — guided challenge negative-test fixture correction (event 071)
 - Actions exposed a faulty negative fixture: moving right merges the first challenge's two tiles and correctly completes it. Updated the test to use an upward no-op, which does not complete the objective. Commit `ca20692b6c00f71735fa34947e506e815cd557b2`.
 - Run `53084641683` failed at the incorrect assertion; post-fix CI not yet verified.
+
+
+## 2027-01-01 — Finanza, banche e pagamenti: outreach non vincolante (evento 072)
+- Nuova pipeline di prospect finance/fintech: financeAds International, Performoney, Raisin Italia, TF Bank, SumUp, Wallester e Fabrick. Fonti ufficiali e recapiti sono nel changelog evento `CASHUP-20270101-FINANCIAL-PARTNER-OUTREACH-072`.
+- Inviati 8 messaggi a 7 organizzazioni (financeAds ha ricevuto due versioni linguistiche della stessa richiesta); inviata anche una risposta di chiarimento a Surfshark. Nessuna approvazione, registrazione, contratto, spesa o ricavo.
+- PR #50 al momento della registrazione: open/draft/unmerged, mergeable; head `3e12ce8168043ad9d156aa4de84a021477e7cfca`. L'header storico del documento non è riscritto: questo addendum è il riferimento di continuità più recente.
