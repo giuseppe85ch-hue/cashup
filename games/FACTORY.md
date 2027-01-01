@@ -144,3 +144,18 @@ This addendum supersedes every earlier active numerical target in this document;
 - Existing evidence remains unchanged unless supported by a fresh inventory: main 20,000 concepts, 16 prototypes, 0 release-verified; mini 20,000 concepts, 5 prototypes documented, 0 release-verified.
 - The target is a user requirement, not evidence of feasibility or completion. Never convert concepts, prototypes, generated variants or scaffolds into complete-game counts.
 - Canonical machine-readable sources: games/catalog-policy.json, games/catalog-index.json and games/mini-games/catalog.json. Per-title progression standard: games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md.
+
+
+## Latest superseding decision — 90 million main games, 500,000 mini-games and 100 billion progression units — 2027-01-01
+
+This addendum records the latest user-approved quantitative baseline and supersedes every earlier numerical target in this file, including the 45M/60K/2B addendum above. Historical text is retained for audit chronology only.
+
+- Main catalogue: **90,000,000 distinct, complete, CASHUP-owned main games** as the current milestone; no fixed upper ceiling.
+- Separate mini-game catalogue: **500,000 distinct, complete, CASHUP-owned mini-games**, excluded from the main-game count; no fixed upper ceiling.
+- Per-title progression: **100,000,000,000 meaningful, genuinely playable progression levels or genre-equivalent units for every individual main game and every individual mini-game**. This is a per-title requirement, not a pooled catalogue total and not a ceiling.
+- The 2027-01-07 milestone remains the date recorded by the current policy. It is an objective, not a feasibility guarantee or evidence of completion.
+- Existing inventory evidence remains unchanged unless a fresh, reproducible inventory proves otherwise: 20,000 indexed main concepts / 16 playable main prototypes / 0 release-verified main games; 20,000 indexed mini concepts / 5 documented playable mini prototypes / 0 release-verified mini-games.
+- No concepts, scaffolds, procedural seeds, reskins, cosmetic variants, unvalidated generated content or index records count as complete games or playable progression units.
+- The approved taxonomy baseline remains 345 families and 600 planned categories (100 defined + 500 planned); proposals remain separate and unapproved until explicitly promoted.
+- Canonical machine-readable policy: `games/catalog-policy.json`; supporting inventory: `games/catalog-index.json` and `games/mini-games/catalog.json`.
+- Each title must independently pass its complete gameplay, content/IP, save/load, accessibility, localization, device QA, security/anti-cheat, regression and release-approval gates. Targets are requirements, not proof of feasibility or implementation.
