@@ -964,3 +964,12 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Security hardening run 53080460582: npm audit zero vulnerabilities, clean npm ci, dependency tree, Expo config, quality suite 139/139, final gate PASS.
 - PR #50 remains draft/open/unmerged; 8 ahead / 0 behind PR #47 working branch. Older PR #48/#49 closed unmerged.
 - Event: `CASHUP-20270101-PR50-FINAL-HEAD-CHECKS-052`.
+
+
+## 2027-01-01 — fix callback scope diagnostica Steps
+- Durante la revisione del ramo PR #50 è stato rilevato un riferimento fuori scope a `detectorEvidence` nel callback `Sensor.TYPE_STEP_DETECTOR`; il simbolo è locale a `recordStepCounter` e non è visibile nel callback.
+- Corretto il callback usando l'accumulatore membro `detectorEventsSinceCounter`; aggiunto un test statico che richiede il riferimento corretto e vieta `detectorEvidence` nel ramo detector.
+- Commit: `c3dd29dd3303b17f5914d7ff3c1169034338e809` (servizio) e `a82ec5b74a9cf10ebb0b314d64b8e7d452ce1f26` (test).
+- Verifica GitHub Actions sul nuovo head: security verification run `53081106227` success; product-workspaces run `53081106151` job success. La finalizzazione del run e l'eventuale build Kotlin/Android vanno verificati separatamente; nessun test fisico su dispositivo eseguito.
+- PR #50 resta open/draft/unmerged; nessun merge, deploy, modifica DB live, attivazione premi o spesa.
+- Evento append-only: `CASHUP-20270101-STEPS-CALLBACK-SCOPE-FIX-053`.
