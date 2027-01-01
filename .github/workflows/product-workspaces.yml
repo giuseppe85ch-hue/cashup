@@ -39,6 +39,11 @@ on:
       - "scripts/test-number-sprint.cjs"
       - "games/mini-games/brick-orbit.html"
       - "scripts/test-brick-orbit.cjs"
+      - "plugins/native/CashupStepCounterService.kt"
+      - "plugins/native/CashupStepCounterModule.kt"
+      - "scripts/test-native-step-diagnostics.cjs"
+      - "App.js"
+      - "index.html"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
@@ -76,6 +81,11 @@ on:
       - "scripts/test-brick-orbit.cjs"
       - "games/mini-games/memory-grid.html"
       - "scripts/test-memory-grid-mini-game.cjs"
+      - "plugins/native/CashupStepCounterService.kt"
+      - "plugins/native/CashupStepCounterModule.kt"
+      - "scripts/test-native-step-diagnostics.cjs"
+      - "App.js"
+      - "index.html"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
 permissions:
@@ -126,3 +136,5 @@ jobs:
         run: npm run test:motorsport-world
       - name: Validate CASHUP Motorsport social security contract
         run: npm run test:motorsport-social-contract
+      - name: Validate CASHUP native step-counter diagnostics
+        run: npm run test:native-steps
