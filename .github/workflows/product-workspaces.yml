@@ -118,7 +118,7 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
-      - name: Validate CASHUP game catalogue: 30M main-game and 25K mini-game milestones, with evidence-based current counts
+      - name: Validate CASHUP game catalogue: 90M main-game and 500K separate mini-game milestones; 100B playable progression units per title; evidence-based current counts
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
