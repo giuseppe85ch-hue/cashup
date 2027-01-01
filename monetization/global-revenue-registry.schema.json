@@ -3974,6 +3974,293 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-SHOPIFY-COMMERCE-0070",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Shopify Affiliate Program",
+      "officialWebsite": "https://www.shopify.com/it/affiliati",
+      "country": "Global; Italian programme page",
+      "region": "north_america",
+      "sector": "retail_ecommerce",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed referrals to Shopify for merchants seeking ecommerce store creation, migration, education and commerce tools in CASHUP business workspace.",
+      "revenueModels": [
+        "cpa",
+        "lead_generation"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.shopify.com/it/affiliati",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Free affiliate programme; commission for eligible new merchants who purchase full-priced Basic, Grow or Advanced plans.",
+        "Italian official page advertises up to USD 150 per eligible referral; actual amount varies by referral location and terms.",
+        "Ideal publisher should own an active website, established merchant audience and original commerce/entrepreneurship content; approval is selective.",
+        "Tracking and payouts via Impact; Italian payout and tax details to confirm."
+      ],
+      "payoutTerms": {
+        "model": "Commission per eligible new merchant paid-plan referral",
+        "currency": "USD",
+        "rateOrFormula": "Up to USD 150 advertised; actual rate varies by referred merchant location",
+        "attribution": "Impact tracking; exact window and attribution terms to confirm",
+        "threshold": "Impact minimum USD 10 or local equivalent stated by Shopify help",
+        "schedule": "Withdraw when threshold reached or choose biweekly payout, per Shopify help; confirm Italy availability",
+        "reversalTerms": "Confirm plan cancellation, refunds, merchant eligibility and clawbacks"
+      },
+      "costs": {
+        "upfront": "Free signup advertised; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity, invoicing, VAT/withholding and Impact payout settings.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.shopify.com/it/affiliati",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-HOSTINGER-WEBHOST-0071",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Hostinger Affiliate Program",
+      "officialWebsite": "https://www.hostinger.com/legal/affiliate-program-agreement",
+      "country": "Global programme; eligible markets to confirm",
+      "region": "europe_eea",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed hosting, domains, VPS and AI website-builder referrals for CASHUP developers, merchants and small-business website creators.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.hostinger.com/legal/affiliate-program-agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official agreement states applications are reviewed within five business days; acceptance is discretionary.",
+        "Advertised up to 40% commission on qualifying hosting/cloud/VPS and selected services; up to 60% on selected AI Builder offers.",
+        "Commission applies to initial purchase only and only qualifying purchase terms; one-month hosting, renewals and upgrades excluded.",
+        "Support page indicates affiliate programme expects established website/high-quality traffic or significant social audience focused on hosting/site building; early-stage publishers may be directed to referral programme."
+      ],
+      "payoutTerms": {
+        "model": "CPA on qualifying first-time purchase",
+        "currency": "USD",
+        "rateOrFormula": "Up to 40% standard qualifying plans; up to 60% on selected AI Builder offers; maximum USD 300 per revenue-share sale stated",
+        "attribution": "Cookie up to 30 days",
+        "threshold": "Not stated",
+        "schedule": "Confirm payout schedule, methods and minimum directly",
+        "reversalTerms": "Confirm refund, chargeback, fraud, eligibility and attribution overwrite rules"
+      },
+      "costs": {
+        "upfront": "No spend authorised; application terms to confirm",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian affiliate tax forms, invoicing, VAT/withholding and payout currency/provider.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.hostinger.com/legal/affiliate-program-agreement; https://www.hostinger.com/support/1583642-how-to-join-the-hostinger-affiliate-program/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-NORDVPN-SECURITY-0072",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "NordVPN Affiliate Program",
+      "officialWebsite": "https://nordvpn.com/it/affiliate/",
+      "country": "Global campaigns advertised",
+      "region": "north_america",
+      "sector": "cybersecurity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed privacy and cybersecurity education/referral placements for CASHUP users, developers and businesses; no security claims beyond provider documentation.",
+      "revenueModels": [
+        "cpa",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://nordvpn.com/it/affiliate/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official Italian page advertises global campaigns and affiliate signup.",
+        "Advertised new-signup commissions vary by plan: up to 100% for one-month offer and 40% for one-/two-year offers; 30% revenue share on renewals.",
+        "Official page states 30-day referral cookie and says a website/blog is not required; social and YouTube traffic may be used.",
+        "Specific publisher approval, permitted traffic types, cashback/incentive rules, refund validation and payout conditions require confirmation."
+      ],
+      "payoutTerms": {
+        "model": "CPA for new subscription plus recurring revenue share on renewals",
+        "currency": "USD",
+        "rateOrFormula": "Advertised 40%-100% new subscription commission depending on plan; 30% renewal revenue share",
+        "attribution": "30-day cookie stated",
+        "threshold": "Not stated",
+        "schedule": "Commission paid after 30 days if referred subscription remains active; payout schedule/method to confirm",
+        "reversalTerms": "Refund during 30-day validation period means no commission; other chargeback/fraud rules to confirm"
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any network or account fees",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, VAT/withholding and USD settlement/payment fees.",
+      "privacyReview": "required",
+      "contactRoute": "https://nordvpn.com/it/affiliate/; affiliate@nordvpnmedia.com",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-FIVERR-MARKETPLACE-0073",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Fiverr Affiliate Program",
+      "officialWebsite": "https://www.fiverr.com/partnerships/affiliates",
+      "country": "Global; publisher eligibility to confirm",
+      "region": "middle_east",
+      "sector": "business_professional_services",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed referrals for freelance services and creative/business tasks within CASHUP business services and creator marketplace discovery.",
+      "revenueModels": [
+        "cpa",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.fiverr.com/partnerships/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official commission support page states commissions apply to first-time buyers' first-ever order only.",
+        "Fiverr Marketplace plan: 25% of first-time buyer amount plus 10% revenue share on other orders for 12 months; Logo Maker: USD 30 CPA plus 10% revenue share on other orders for 12 months.",
+        "Official programme page supports promotion via websites, blogs, social platforms, podcasts and email; publisher approval and promotional rules to confirm."
+      ],
+      "payoutTerms": {
+        "model": "First-time buyer CPA plus time-limited revenue share",
+        "currency": "USD",
+        "rateOrFormula": "Marketplace 25% FTB amount + 10% other orders for 12 months; Logo Maker USD 30 CPA + 10% other orders for 12 months",
+        "attribution": "Confirm tracking window and attribution terms",
+        "threshold": "USD 100 balance before payment can be claimed",
+        "schedule": "Monthly on invoice, net 30 from start of following month",
+        "reversalTerms": "Confirm cancellations, refunds, fraud, duplicate buyer and commission reversal terms"
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm application/network costs",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher legal/tax status, invoicing, VAT/withholding and USD payout fees.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.fiverr.com/partnerships/affiliates; https://help-partnerships.fiverr.com/hc/en-us/articles/12994521796113-Commission-plans",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-UDEMY-LEARNING-0074",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Udemy Affiliate Program",
+      "officialWebsite": "https://www.udemy.com/affiliate/",
+      "country": "Global programme; market and publisher acceptance to confirm",
+      "region": "north_america",
+      "sector": "education_training",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed course referrals and learning pathways for CASHUP users, professionals and creators across technology, business and skills categories.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.udemy.com/affiliate/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme offers affiliate tracking links and promotional assets for websites, blogs, social media and newsletters.",
+        "Official support page states baseline 10% commission on valid affiliate sales, with performance increases possible.",
+        "Attribution cookie lasts seven days; free courses, purchases with free coupon codes and subscriptions are non-commissionable.",
+        "Official programme page says applications are reviewed within three to four business days."
+      ],
+      "payoutTerms": {
+        "model": "Commission on valid paid course purchases",
+        "currency": "USD",
+        "rateOrFormula": "10% baseline; higher rates may be offered based on performance",
+        "attribution": "7-day cookie",
+        "threshold": "Not stated",
+        "schedule": "Network payout terms to confirm",
+        "reversalTerms": "Free courses, free-coupon purchases and subscription purchases excluded; confirm refunds and chargeback rules"
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any network/account costs",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, tax forms, invoicing, VAT/withholding and payout provider/currency.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.udemy.com/affiliate/; https://partnersuccess.udemy.com/s/article/360049412813?language=en_US",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
