@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 1,
+  "program": "CASHUP all-fronts accelerated execution",
+  "createdAt": "2026-12-30",
+  "supersedesTarget": "2027-01-10",
+  "deadline": "2027-01-07",
+  "executionMode": "parallel-all-33-divisions",
+  "scopePolicy": "preserve-all-33-divisions-and-approved-product-scope",
+  "noFalseCompletionClaims": true,
+  "checkpoints": [
+    {
+      "date": "2026-12-30",
+      "gate": "COMPLETARE OGGI: inventario 33/33, owner/workstream, dipendenze, blocker, contratti condivisi, harness di test, criteri di accettazione e gate costi/sicurezza"
+    },
+    {
+      "date": "2026-12-31",
+      "gate": "VERTICAL SLICE CONCRETE SU TUTTE LE 33 DIVISIONI: evidenze per workstream, test minimi, dipendenze e blocchi; completamento da attestare solo con prove"
+    },
+    {
+      "date": "2027-01-05",
+      "gate": "cross-division integration and regression"
+    },
+    {
+      "date": "2027-01-06",
+      "gate": "feature freeze and release-candidate evidence"
+    },
+    {
+      "date": "2027-01-07",
+      "gate": "evidence-based acceptance and release decision for all 33 divisions, plus 90,000,000 release-verified distinct complete main games and 500,000 release-verified mini-games in a separate catalogue; every individual title requires 100,000,000,000 meaningful playable progression units; separate evidence-based counts, continuously expandable catalogues; no false completion claims."
+    }
+  ],
+  "divisions": [
+    {
+      "divisionId": "division-01",
+      "name": "Core platform, accounts & identity",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Account/session/profile recovery, consent, deletion/export and web+device smoke tests",
+      "acceptanceGate": "Identity/security/privacy regression; recovery and deletion behavior verified",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-02",
+      "name": "Steps, movement & health integrations",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Sensor source arbitration, false-positive rejection, permission/background handling and diagnostic trace",
+      "acceptanceGate": "Stationary/arm-swing/real-step device protocol; accuracy within approved tolerance",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-03",
+      "name": "Rewards, wallet & loyalty",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Append-only points ledger contract, idempotent earn/reverse, partner-fund segregation and wallet read model",
+      "acceptanceGate": "Owner isolation, replay/refund/reconciliation tests; no unfunded payout",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-04",
+      "name": "Games — main catalogue",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Original game production pipeline, build templates, asset rights, per-title QA and catalogue metadata",
+      "acceptanceGate": "Each counted title independently playable, tested, accessible and release-approved; per-title progression evidence for 100,000,000,000 meaningful playable units.",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-05",
+      "name": "Mini-games — separate catalogue",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Playable mini-game batches, shared input/accessibility harness and independent catalogue validation",
+      "acceptanceGate": "Each counted mini-game independently playable and release-approved; per-title progression evidence for 100,000,000,000 meaningful playable units.",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-06",
+      "name": "Arcade, tournaments & Competition Network",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Server-authoritative score contract, event lifecycle, anti-cheat and dispute workflow",
+      "acceptanceGate": "Replay/ownership/ranking integrity tests; no pay-to-win",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-07",
+      "name": "Market, Seller, Deals & Auctions",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Listing/order state machine, seller ownership, stock/price validation and cancellation/refund flows",
+      "acceptanceGate": "Order invariants, seller isolation, audit trail and checkout sandbox tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-08",
+      "name": "Luxury & collectibles",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Provenance evidence model, authenticity claims, curated listing and dispute process",
+      "acceptanceGate": "No unverified authenticity claims; ownership and evidence traceability",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-09",
+      "name": "Live, events & experiences",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Event creation, discovery, capacity, ticket/refund state and organizer controls",
+      "acceptanceGate": "Capacity race, cancellation and permission tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-10",
+      "name": "Social, Community & messaging",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Follow/block/report, visibility, moderation, membership and message safety boundaries",
+      "acceptanceGate": "RLS isolation, block propagation, appeal and abuse-case regression",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-11",
+      "name": "Creator, Media & publishing",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Asset upload contract, creator rights, publishing lifecycle and takedown workflow",
+      "acceptanceGate": "Rights metadata, access control, moderation and deletion tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-12",
+      "name": "AI, Brain, Labs, Studio, Translate & Agents",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Model/provider abstraction, consent, quota/cost controls, agent profiles and audit log",
+      "acceptanceGate": "Prompt/data isolation, spend ceilings, provider failure and safety tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-13",
+      "name": "Motor, Auto & Motorsports",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Garage/vehicle profile, maintenance/service records and simulation modes",
+      "acceptanceGate": "Vehicle data validation, simulation separation and domain-specific tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-14",
+      "name": "Fishing & Outdoor",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Local rule/season content model, location privacy and activity planning",
+      "acceptanceGate": "Source freshness, location permission and protected-species safeguards",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-15",
+      "name": "Kids & Family",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Parent/guardian controls, age-appropriate experience and restricted monetization",
+      "acceptanceGate": "Age/consent checks, no behavioral targeting, parental control tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-16",
+      "name": "Sports & Performance",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Activity/session tracking, performance metrics and safe challenge rules",
+      "acceptanceGate": "Data provenance, metric correctness and no medical-claim overreach",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-17",
+      "name": "Simulation & education",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Scenario engine, progression, learning objectives and assessment records",
+      "acceptanceGate": "Deterministic scenario tests and clear simulation-vs-real-world labeling",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-18",
+      "name": "Travel & Local services",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Provider listing, availability, booking intent, cancellation and location-aware discovery",
+      "acceptanceGate": "Availability truthfulness, provider ownership and cancellation tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-19",
+      "name": "Food & restaurants",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Restaurant discovery, menus/offers and booking/provider integration boundaries",
+      "acceptanceGate": "Current availability source, allergen/source provenance and order correctness",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-20",
+      "name": "Home, living & energy",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Product/service catalogues, quote requests and savings/energy estimate controls",
+      "acceptanceGate": "Transparent assumptions, unit tests and no guaranteed savings claims",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-21",
+      "name": "Jobs & opportunities",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Employer/job record, application workflow and fraud reporting",
+      "acceptanceGate": "Employer identity, listing expiry, privacy and application access tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-22",
+      "name": "Finance & payments",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Payment provider abstraction, ledger/reconciliation, refunds and compliance boundaries",
+      "acceptanceGate": "Sandbox-only payment tests, idempotency, reconciliation and no live funds without approval",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-23",
+      "name": "Education & skills",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Course/content records, enrollment, progress and credential evidence",
+      "acceptanceGate": "Progress integrity, accessibility and credential verification",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-24",
+      "name": "Fragrance & daily-use products",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Product catalogue, ingredients/claims, merchant fulfilment and affiliate disclosure",
+      "acceptanceGate": "Product identity, claims evidence and fulfilment responsibility",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-25",
+      "name": "Machines & Mobility World",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Equipment profiles, operating modes, maintenance and specialist simulation models",
+      "acceptanceGate": "Domain-specific physics/data models; no car-engine reuse for unrelated machines",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-26",
+      "name": "Electronics & Technology",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Device catalogue, compatibility, warranty and comparison tools",
+      "acceptanceGate": "Spec provenance, compatibility tests and merchant disclosure",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-27",
+      "name": "Electric Motors & Powertrain",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "EV/powertrain model, battery/charging data and simulation/education flows",
+      "acceptanceGate": "Unit correctness, safety boundaries and model-specific tests",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-28",
+      "name": "Advertising & publisher network",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Inventory/placement contract, consent, frequency, measurement and publisher reconciliation",
+      "acceptanceGate": "Labeling, consent, age restrictions and auditable impression/click events",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-29",
+      "name": "Affiliate & partner commerce",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Partner offer registry, eligibility, attribution, commission and reversal lifecycle",
+      "acceptanceGate": "Terms/geo verification, disclosure and reconciliation evidence",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-30",
+      "name": "Internationalization & localization",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Locale/currency/timezone formatting, translation lifecycle and RTL readiness",
+      "acceptanceGate": "Locale regression, currency precision and no implicit FX assumptions",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-31",
+      "name": "Trust, safety, legal & operations",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Report/appeal, audit log, incident response, retention and operational runbooks",
+      "acceptanceGate": "Human review, evidence retention, access controls and jurisdictional review",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-32",
+      "name": "Universal customization & creator workshop",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Theme/layout/configuration schema, validation, versioning and rollback",
+      "acceptanceGate": "Schema validation, safe defaults, rollback and accessibility regression",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    },
+    {
+      "divisionId": "division-33",
+      "name": "Maps, discovery & recommendations",
+      "deliveryDeadline": "2027-01-07",
+      "verticalSliceDeadline": "2026-12-31",
+      "integrationDeadline": "2027-01-05",
+      "featureFreezeDeadline": "2027-01-06",
+      "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
+      "workPackage": "Geo query contracts, ranking explainability, privacy and recommendation feedback",
+      "acceptanceGate": "Location minimization, relevance tests and no unsupported ranking claims",
+      "evidenceRequired": [
+        "commit_or_file_reference",
+        "automated_test_result",
+        "CI_run_or_explicit_pending",
+        "manual_or_device_QA_where_applicable",
+        "security_privacy_compliance_review",
+        "cost_and_external_dependency_status"
+      ]
+    }
+  ],
+  "gameCatalogAcceptance": {
+    "deadline": "2027-01-07",
+    "parallelWithAll33Divisions": true,
+    "mainGames": {
+      "requiredReleaseVerified": 90000000,
+      "currentReleaseVerified": 0,
+      "upperLimit": null,
+      "expandable": true,
+      "currentIndexedConcepts": 20000,
+      "currentPlayablePrototypes": 16
+    },
+    "miniGames": {
+      "requiredReleaseVerified": 500000,
+      "currentIndexedConcepts": 20000,
+      "currentReleaseVerified": 0,
+      "upperLimit": null,
+      "expandable": true,
+      "excludedFromMainCount": true,
+      "currentPlayablePrototypes": 5,
+      "additionalConceptsToIndex": 5000
+    },
+    "acceptanceRule": "Only distinct complete original games that independently pass gameplay, asset-rights, accessibility, runtime/device, security where applicable, regression and release-approval gates count. Concepts, prototypes, procedural variants and reskins do not count.",
+    "status": "required-targets-unmet; evidence-based acceptance only"
+  },
+  "continuousEvolution": {
+    "standardPath": "ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md",
+    "appliesToAll33Divisions": true,
+    "appliesToAllGamesAppsProductsServicesAndPlatforms": true,
+    "weeklyBacklogReview": true,
+    "monthlyReleaseReadinessReview": true,
+    "quarterlyProductHealthReview": true,
+    "continuousMonitoringWhereAvailable": true,
+    "criticalFixesOutOfCycle": true,
+    "releaseGatesMandatory": true,
+    "productionReleaseRequiresSpecificApproval": true,
+    "status": "approved-policy-not-proof-of-implementation"
+  },
+  "gameProgressionAcceptance": {
+    "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
+    "minimumPlayableProgressionUnitsPerIndividualGame": 100000000000,
+    "includesMiniGames": true,
+    "continuousExpansion": true,
+    "verifiedCurrentCountNotInferred": true,
+    "status": "approved-target-implementation-and-verification-pending"
+  },
+  "gameCatalogMilestones": {
+    "mainGames": 90000000,
+    "miniGames": 500000,
+    "miniGamesSeparate": true,
+    "perTitleProgressionUnits": 100000000000,
+    "evidenceStatus": "target-only; inventory counters unchanged; zero release-verified titles"
+  },
+  "deadlineStatus": "fixed-user-confirmed",
+  "deadlineConfirmedAt": "2027-01-01",
+  "deadlineAcceptanceRule": "Evidence-based acceptance and release decision across all 33 divisions; incomplete or unverified work remains pending/blocked and is not marked complete solely because the deadline arrives."
+}

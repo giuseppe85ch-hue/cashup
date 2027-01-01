@@ -85,3 +85,77 @@ Active requirements:
 - Current inventory remains 20,000 main concepts, 16 playable main prototypes, 20,000 mini-game concepts, four playable mini-game prototypes, and zero release-verified games in either catalogue, as recorded in the source-of-truth documents. Never count concepts or prototypes as release-ready games.
 
 This correction is append-only: the earlier wording is preserved for audit history, but the explicit supersession above governs all future work.
+
+
+## Append-only decision — production starts immediately (2026-12-30)
+
+The user's 2026-12-30 decision supersedes any earlier pause on catalogue expansion. CASHUP-owned main games and mini-games must enter actual production immediately and in parallel with the other divisions. This authorizes internal production work, not external spend, third-party game purchases, paid contractors, release approval or relaxed QA. Keep the main-game target (>25,000,000 distinct complete games) and separate mini-game target (20,000) unchanged. Count each title only after its individual acceptance gates pass. First active vertical-slice package: games/products/rally-frontier/ (CASHUP Rally Frontier, in development; not yet counted or release-approved).
+
+
+
+## Immediate production batch addendum — 2026-12-30
+
+The user's instruction on 2026-12-30 authorizes real main-game and mini-game production immediately, in parallel with all 33 CASHUP divisions. This supersedes older statements above that further mini-game development is paused. Active quantitative source of truth is `games/catalog-policy.json`: more than 25,000,000 distinct complete main games, with no fixed upper ceiling; 20,000 distinct mini-games in a separate catalogue. Four existing mini-games remain the initial launch candidates; additional games may be developed now in separate production batches without silently changing that initial launch gate. Current mini-game prototype register: five (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit, Parcel Dash); zero release-verified. Parcel Dash is documented at `games/mini-games/parcel-dash.html`. The original numeric launch gate for main games remains zero; no count of concepts or procedural variants is a completed game. The stale 6,500,000 mini-game text above is historical and not an active target.
+
+
+## Active milestone supersession — 2026-12-30 (latest user decision)
+
+The quantitative targets in earlier sections and the 2026-12-26/earlier 2026-12-30 corrections above are historical. The latest direct user decision sets the active milestones:
+
+- Main catalogue: **30,000,000 distinct complete, release-verified games by 2027-01-07**.
+- Separate mini-game catalogue: **25,000 distinct complete, release-verified mini-games by 2027-01-07**, excluded from the main total.
+- Both catalogues are **continuously expandable with no fixed upper limit**. These numbers are milestones, not caps.
+- Production and QA proceed in parallel with all 33 CASHUP divisions; shared deadline remains 2027-01-07.
+- Current evidence: 20,000 main concepts, 16 main prototypes, 0 verified main games; 20,000 mini concepts, 5 documented mini prototypes, 0 verified mini-games. 5,000 additional mini concepts are not yet indexed. Do not invent placeholders or promote concepts/prototypes to completed games.
+- Procedural configurations, reskins, cosmetic variations and generated variants never count as distinct complete games.
+
+Machine-readable authority: `games/catalog-policy.json`, `games/catalog-index.json`, `games/mini-games/catalog.json`; execution deadline: `ecosystem/33-division-execution-board-2027-01-31.json`.
+
+## Append-only universal progression requirement — 2026-12-30
+
+The user's explicit 2026-12-30 instruction establishes a mandatory rule for **every CASHUP game, including mini-games**: each individual title must support millions of meaningful, playable progression levels (minimum design target: 1,000,000 level-equivalent units per game) and long-horizon play over years. This is not a pooled catalogue count and is independent of the 30,000,000 main-game / 25,000 mini-game catalogue milestones.
+
+A level-equivalent must be a real playable objective appropriate to the genre. Sports, board/card, sandbox, management, simulation, creative and educational titles may use seasons, tournaments, scenarios, contracts, expeditions, mastery tiers or learning challenges rather than forced numbered stages. Generated content counts only after solvability, fairness, difficulty, duplication, runtime and regression validation. Seeds, theoretical combinations, cosmetic changes, number increments and unplayable records do not count.
+
+Every game package must document its progression model, per-title target, ID/versioning, generation or authoring pipeline, anti-duplication, difficulty/pacing, milestones, persistence, accessibility, localization, QA evidence and long-term operations. Keep designed/generated/validated/playable/release-approved/live counts separate. A target declaration is not proof of implementation. Full requirements: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Addendum 2026-12-30 — 30 million progression units per game
+
+The user's latest instruction supersedes the earlier one-million baseline: **every individual CASHUP game, including every mini-game, must target at least 30,000,000 meaningful playable progression units**, with continuous expansion beyond that milestone and no fixed final level. This is not a pooled catalogue count. The canonical acceptance rules and evidence requirements are in `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Addendum 2026-12-30 — permanent product evolution
+
+Every game and every other CASHUP product must be maintained through recurring feature/content development, fixes, security and compatibility work, accessibility, performance and reliability improvements. Apply the ecosystem-wide lifecycle and governance cadence in `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`: continuous monitoring where available, weekly backlog review, monthly release-readiness review, quarterly product-health review and urgent out-of-cycle critical fixes. Production releases remain gated by tests, risk review and explicit approvals.
+
+
+## Superseding decision — 500 million progression units per game — 2026-12-30
+
+The user's latest decision supersedes both previous per-title targets: **every individual CASHUP game, including each mini-game, must target at least 500,000,000 meaningful playable progression units**, with continuous expansion beyond that milestone and no fixed final level. This is separate from the catalogue counts of 30,000,000 main games and 25,000 mini-games. The 500-million target is not evidence of implementation; all level counts remain evidence-based and separately tracked. Canonical rules: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Latest superseding decision — 45 million main games, 60,000 mini-games and 2 billion progression units — 2026-12-30
+
+This addendum supersedes every earlier active numerical target in this document; older values above remain only as historical audit text.
+
+- Main catalogue: **45,000,000 distinct, complete, CASHUP-owned, release-verified games by 2027-01-07**.
+- Separate mini-game catalogue: **60,000 distinct, complete, CASHUP-owned, release-verified mini-games by 2027-01-07**; excluded from the main total.
+- Every individual main game and every individual mini-game: **at least 2,000,000,000 meaningful, genuinely playable progression levels or genre-equivalent units**, continuously expandable beyond that minimum.
+- Both catalogues remain expandable without a fixed upper limit.
+- Each title must independently pass its own gameplay, content/IP, assets, save/load, accessibility, localization, device QA, security/anti-cheat, regression and release-approval gates.
+- Existing evidence remains unchanged unless supported by a fresh inventory: main 20,000 concepts, 16 prototypes, 0 release-verified; mini 20,000 concepts, 5 prototypes documented, 0 release-verified.
+- The target is a user requirement, not evidence of feasibility or completion. Never convert concepts, prototypes, generated variants or scaffolds into complete-game counts.
+- Canonical machine-readable sources: games/catalog-policy.json, games/catalog-index.json and games/mini-games/catalog.json. Per-title progression standard: games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md.
+
+
+## Latest superseding decision — 90 million main games, 500,000 mini-games and 100 billion progression units — 2027-01-01
+
+This addendum records the latest user-approved quantitative baseline and supersedes every earlier numerical target in this file, including the 45M/60K/2B addendum above. Historical text is retained for audit chronology only.
+
+- Main catalogue: **90,000,000 distinct, complete, CASHUP-owned main games** as the current milestone; no fixed upper ceiling.
+- Separate mini-game catalogue: **500,000 distinct, complete, CASHUP-owned mini-games**, excluded from the main-game count; no fixed upper ceiling.
+- Per-title progression: **100,000,000,000 meaningful, genuinely playable progression levels or genre-equivalent units for every individual main game and every individual mini-game**. This is a per-title requirement, not a pooled catalogue total and not a ceiling.
+- The 2027-01-07 milestone remains the date recorded by the current policy. It is an objective, not a feasibility guarantee or evidence of completion.
+- Existing inventory evidence remains unchanged unless a fresh, reproducible inventory proves otherwise: 20,000 indexed main concepts / 16 playable main prototypes / 0 release-verified main games; 20,000 indexed mini concepts / 5 documented playable mini prototypes / 0 release-verified mini-games.
+- No concepts, scaffolds, procedural seeds, reskins, cosmetic variants, unvalidated generated content or index records count as complete games or playable progression units.
+- The approved taxonomy baseline remains 345 families and 600 planned categories (100 defined + 500 planned); proposals remain separate and unapproved until explicitly promoted.
+- Canonical machine-readable policy: `games/catalog-policy.json`; supporting inventory: `games/catalog-index.json` and `games/mini-games/catalog.json`.
+- Each title must independently pass its complete gameplay, content/IP, save/load, accessibility, localization, device QA, security/anti-cheat, regression and release-approval gates. Targets are requirements, not proof of feasibility or implementation.

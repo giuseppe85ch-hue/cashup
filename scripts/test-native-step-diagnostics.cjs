@@ -20,10 +20,14 @@ for (const token of [
 
 for (const token of [
   "stepDetectorAvailable",
+  "stepDetectorRegistered",
+  "detectorEventsSinceCounter",
   "accelerometerAvailable",
   "detectorEventsToday",
   "accelerometerSamplesToday",
   "lastRawCounterDelta",
+  "lastDetectorDelta",
+  "rejectedCounterStepsToday",
   "lastCounterIntervalSeconds",
   "maxLinearAcceleration",
   "CASHUP_STEP_PERMISSION",
@@ -32,7 +36,22 @@ for (const token of [
 assert.match(service, /Sensor\.TYPE_STEP_COUNTER\s*->\s*recordStepCounter\(sample\)/);
 assert.match(service, /Sensor\.TYPE_STEP_DETECTOR\s*->/);
 assert.match(service, /Sensor\.TYPE_ACCELEROMETER\s*->/);
-assert.match(service, /if \(delta <= maximumPlausibleDelta\) todayTotal \+= delta/);
+assert.match(service, /MAX_PLAUSIBLE_STEPS_PER_SECOND = 3\.2/);
+assert.match(service, /MAX_COUNTER_DELTA_GRACE = 2L/);
+assert.match(service, /DETECTOR_CORROBORATION_GRACE = 1L/);
+assert.match(service, /delta <= detectorEvidence \+ DETECTOR_CORROBORATION_GRACE/);
+assert.match(service, /detectorRegistered && delta <= detectorEvidence \+ DETECTOR_CORROBORATION_GRACE/);
+assert.match(service, /detectorRegistered && rawTotal <= detectorEvidence \+ DETECTOR_CORROBORATION_GRACE/);
+assert.doesNotMatch(service, /!detectorRegistered \|\|/);
+assert.match(service, /Fail closed: never convert raw counter deltas into trusted steps/);
+assert.match(service, /putBoolean\("step_detector_registered", detectorRegistered\)/);
+assert.match(service, /putLong\("rejected_counter_steps_today", 0L\)/);
+assert.match(service, /detectorEventsSinceCounter \+= 1L/);
+assert.match(service, /putLong\("detector_events_since_counter", detectorEvidence\)/,
+  "Persist the detector events actually consumed by the last counter interval");
+assert.doesNotMatch(service, /secondsSinceBoot \* 4\.0\)\.toLong\(\) \+ 30L/);
+assert.match(service, /if \(delta <= maximumPlausibleDelta && detectorCorroborates\)/);
+assert.doesNotMatch(service, /elapsedSeconds \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.doesNotMatch(service, /todayTotal\s*\+=\s*preferences\.getLong\("detector_events_today"/);
 
 // Detector and accelerometer are diagnostic-only: only TYPE_STEP_COUNTER

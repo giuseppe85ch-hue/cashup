@@ -1,15 +1,15 @@
 name: CASHUP cross-platform checks
 
 concurrency:
-  group: cashup-cross-platform-${{ github.ref }}
-  cancel-in-progress: true
+  group: cashup-cross-platform-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
 
 on:
   workflow_dispatch:
   push:
-    branches: [main, "integration/**", "feature/**"]
+    branches: [main, "integration/**", "feature/**", "fix/**"]
   pull_request:
-    branches: [main, "integration/**"]
+    branches: [main, "integration/**", "feature/**"]
     paths:
       - "App.js"
       - "app.json"
@@ -75,20 +75,22 @@ jobs:
         run: npm run test:game-catalog
       - name: Validate new playable arcade prototypes
         run: npm run test:arcade-expansion
+      - name: Validate CASHUP Parcel Dash mini-game
+        run: npm run test:parcel-dash
       - name: Validate CASHUP tile-merging game and scoring rules
         run: npm run test:merge-2048
       - name: Validate Arcade favorites and recent games
         run: npm run test:arcade-favorites
-      - name: Validate expanded full-game taxonomy and separate mini-game cap
+      - name: Validate expanded full-game taxonomy and separate mini-game milestone
         run: node scripts/validate-game-catalog-policy.cjs
-      # CASHUP GAMES is frozen outside the launch sprint. Keep this regression visible, but do not let deferred game taxonomy work block the core release.
-      - name: Advisory (deferred GAMES): validate discovery taxonomy and mini-game cap
-        continue-on-error: true
+      - name: Validate discovery taxonomy and January 7 game milestones
         run: npm run test:game-taxonomy-expansion
       - name: Validate product excellence register and governance safeguards
         run: npm run test:product-excellence-register
       - name: Test internal game package factory
         run: npm run test:game-factory
+      - name: Test CASHUP Rally Frontier production engine
+        run: npm run test:rally-frontier
       - name: Validate 200 new ecosystem opportunity ideas
         run: npm run test:opportunity-backlog
       - name: Validate 160 international revenue opportunities
@@ -251,6 +253,8 @@ jobs:
         run: npm run test:capital-protection-policy
       - name: Validate full ecosystem cost and funding matrix without reducing scope
         run: npm run test:cost-funding-matrix
+      - name: Validate all 33 division work packages and January 31 deadline
+        run: npm run test:33-division-deadline
       - name: Validate every ecosystem module maps to economic cost and revenue controls
         run: npm run test:module-economic-traceability
       - name: Validate current services and public billing reference register
@@ -304,6 +308,10 @@ jobs:
         run: npm ci
       - name: Check Expo dependencies
         run: npx expo install --check
+      - name: Generate native CASHUP brand PNG for iOS prebuild
+        run: |
+          npx --yes sharp-cli -i assets/cashup-app-icon.svg -o assets/cashup-app-icon.png resize 1024 1024
+          test -s assets/cashup-app-icon.png
       - name: Generate iOS native project
         run: CI=1 npx expo prebuild --platform ios --non-interactive
       - name: Bundle JavaScript for iOS

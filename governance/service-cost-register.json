@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "CASHUP",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-29",
   "purpose": "Public price reference plus owner-side account billing audit; public prices are not proof of actual account charges.",
   "controls": {
     "new_spend_authorized_eur": 0,
@@ -27,16 +27,16 @@
       "account_plan": "not-verified",
       "public_price_snapshot": {
         "currency": "USD",
-        "free_static_assets": "$0; static asset requests are free and unlimited",
-        "workers_paid_minimum": "$5/month per account if Workers Paid is selected; Pages Functions billed as Workers",
-        "workers_free_allowance": "100,000 requests/day on Workers Free"
+        "free": "Workers Free: 100,000 requests/day; static assets free and unlimited; 10 ms CPU per invocation",
+        "paid": "Workers Paid starts at $5/month/account; 10M requests/month and 30M CPU ms included; overages apply",
+        "note": "Pages Functions are billed as Workers; static Pages hosting alone does not establish total bill."
       },
       "billing_status": "unknown-for-this-account",
-      "risk": "Functions, Workers, storage/bindings or plan selection may create charges; static hosting alone does not establish total account bill.",
+      "risk": "Pages Functions are billed as Workers; paid Workers, KV, Durable Objects, R2 or other bindings may create charges. Static assets alone are free.",
       "action": "Inspect Cloudflare dashboard Billing, Workers & Pages usage, invoices and payment methods; confirm Pages Functions/Workers usage.",
       "source_urls": [
-        "https://developers.cloudflare.com/pages/functions/pricing/",
-        "https://developers.cloudflare.com/workers/platform/pricing/"
+        "https://developers.cloudflare.com/workers/platform/pricing/",
+        "https://www.cloudflare.com/it-it/plans/developer-platform/"
       ]
     },
     {
@@ -47,11 +47,11 @@
       "account_plan": "Free plan previously reported; current organization billing must be reconfirmed",
       "public_price_snapshot": {
         "currency": "USD",
-        "free": "$0/month; 2 active projects per Free organization; 500 MB database, 5 GB egress, 1 GB file storage; inactivity pause after 1 week",
-        "pro": "from $25/month; usage overages and additional projects may add costs"
+        "free": "$0/month; 2 active projects per Free organization; 500 MB database/project, 5 GB egress, 1 GB file storage, 50,000 MAU; Free projects pause after 1 week inactivity; 500,000 Edge Function invocations included",
+        "pro": "from $25/month; usage overages and additional compute/projects can add costs; Pro spend cap enabled by default"
       },
       "billing_status": "likely-free-but-reconfirm-current-billing-page",
-      "risk": "Usage limits, project organization, custom domains, paid compute and add-ons can change bill; Free project may pause.",
+      "risk": "Usage limits, project organization, custom domains, paid compute and add-ons can change bill; Free project may pause. Do not redeem promotional credit or upgrade without explicit approval.",
       "action": "Open Supabase organization Billing for plan, payment method, invoices, usage and project count; verify the project belongs to the expected Free organization.",
       "source_urls": [
         "https://supabase.com/pricing",
@@ -66,14 +66,14 @@
       "account_plan": "Free plan previously reported; reconfirm account billing",
       "public_price_snapshot": {
         "currency": "USD",
-        "free": "GitHub Free includes $12/month of eligible compute usage and 500 MB artifact storage; limits and eligible products apply"
+        "free": "GitHub Free includes $12/month eligible compute usage and 500 MB artifact storage; standard GitHub-hosted runners are free for public repositories; additional eligible usage may be billed after allowance"
       },
       "billing_status": "likely-free-but-reconfirm-current-billing-page",
-      "risk": "Metered Actions/Packages/LFS/other usage can incur charges after included allowance; budgets and stop-usage controls should be checked.",
+      "risk": "Private/internal runner compute and artifact/cache storage can consume allowances or incur charges; public standard runners remain free. Check usage and enable stop-usage budget controls where available.",
       "action": "Inspect Settings > Billing & licensing > Usage, budgets, payment methods and Actions storage; set spend limit/stop usage where available.",
       "source_urls": [
-        "https://docs.github.com/en/billing/reference/product-usage-included",
-        "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+        "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "https://docs.github.com/en/billing/reference/product-usage-included"
       ]
     },
     {
@@ -84,11 +84,11 @@
       "account_plan": "not-verified",
       "public_price_snapshot": {
         "currency": "USD",
-        "free": "$0/month; 15 Android + 15 iOS builds and 60 CI/CD workflow minutes per month",
-        "starter": "$19/month plus additional usage"
+        "free": "$0/month; 15 Android + 15 iOS builds; low-priority queue; 60 CI/CD workflow minutes; updates for 1,000 MAUs",
+        "starter": "$19/month plus additional usage; $45 build credit; high-priority queue; updates for 3,000 MAUs"
       },
       "billing_status": "unknown-no-paid-plan-authorized",
-      "risk": "Cloud builds, updates and higher usage can consume plan allowance or incur paid subscription/usage.",
+      "risk": "Cloud builds, updates and higher usage can consume plan allowance or incur paid subscription/usage. Verify account usage; do not upgrade.",
       "action": "Verify whether an Expo account/EAS project is connected, inspect plan, build usage, invoices and payment method; do not upgrade.",
       "source_urls": [
         "https://expo.dev/pricing"

@@ -3,7 +3,7 @@
   "systemId": "cashup-competition-network",
   "title": "CASHUP Competition Network",
   "status": "approved-product-specification",
-  "implementationStatus": "specification-only-no-live-tournaments-or-matchmaking-activated",
+  "implementationStatus": "local-deterministic-domain-engine-implemented-no-live-tournaments-or-matchmaking-activated",
   "principle": "Players can join many kinds of competitions, individually or together, across supported games and disciplines, with participation modes appropriate to each event.",
   "participationModes": [
     "solo",
@@ -323,5 +323,23 @@
     "affiliateAndSponsors": "Disclosed affiliate offers and partner-funded sponsored events may be offered separately from competitive scoring; sponsor money cannot buy hidden performance advantage.",
     "noPayToWin": true,
     "livePaymentsOrCampaignsActivated": false
-  }
+  },
+  "domainEngineRef": "games/competition-network-core.js",
+  "domainEngineCapabilities": [
+    "validated event creation and publication gates",
+    "ten-state lifecycle transition guard",
+    "consent, age, region, capacity and roster checks",
+    "participant check-in and immutable roster snapshot",
+    "idempotent score submission",
+    "moderator-only result review and self-review prevention",
+    "deterministic leaderboard ordering",
+    "participant-owned appeals and audit log",
+    "scheduled roster-lock, pre-start check-in and event result windows",
+    "explicit deterministic tie-breaker handling",
+    "configurable appeal deadline and archive gate",
+    "moderated appeal resolution with uphold/overturn decisions and leaderboard recomputation",
+    "appeal decisions restricted to a moderator different from the original result reviewer",
+    "publication rejected when attempted at or after the scheduled event start"
+  ],
+  "domainEngineBoundary": "Local pure domain logic only. No database, authentication, trusted server clock, anti-cheat evidence verification, live matchmaking, network API, team roster/scoring engine, payments, paid entry, cash prizes or production operations. Supplied actor roles, ages, consent and scores are untrusted until independently verified by a trusted backend."
 }

@@ -6099,40 +6099,693 @@
       "name": "Accessibilità e nuovi formati — Intergenerazionali",
       "count": 0,
       "status": "proposed_category"
+    },
+    {
+      "category_id": "1001",
+      "name": "Climate, weather and living systems — Climate adaptation city-builder",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1002",
+      "name": "Climate, weather and living systems — Microclimate exploration and forecasting puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1003",
+      "name": "Climate, weather and living systems — Forest restoration and biodiversity networks",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1004",
+      "name": "Climate, weather and living systems — Wetland and watershed stewardship",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1005",
+      "name": "Climate, weather and living systems — Wildfire prevention strategy simulation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1006",
+      "name": "Precision agriculture and food systems — Regenerative farm planning",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1007",
+      "name": "Precision agriculture and food systems — Greenhouse automation and crop science",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1008",
+      "name": "Precision agriculture and food systems — Orchard, vineyard and olive-grove management",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1009",
+      "name": "Precision agriculture and food systems — Pollinator and soil biodiversity missions",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1010",
+      "name": "Precision agriculture and food systems — Farm-to-market cold-chain logistics",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1011",
+      "name": "Circular economy and materials — Repair, reuse and upcycling workshop",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1012",
+      "name": "Circular economy and materials — Materials sorting and recycling plant strategy",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1013",
+      "name": "Circular economy and materials — Circular product design challenges",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1014",
+      "name": "Circular economy and materials — Water reuse and desalination management",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1015",
+      "name": "Circular economy and materials — Sustainable packaging and supply-chain puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1016",
+      "name": "Blue economy and ocean discovery — Coral reef restoration expeditions",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1017",
+      "name": "Blue economy and ocean discovery — Marine habitat mapping and species observation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1018",
+      "name": "Blue economy and ocean discovery — Port and harbor ecosystem management",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1019",
+      "name": "Blue economy and ocean discovery — Ocean current and buoy data puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1020",
+      "name": "Blue economy and ocean discovery — Coastal erosion and shoreline planning",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1021",
+      "name": "Science laboratories and discovery — Microscopy and cell-pattern discovery",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1022",
+      "name": "Science laboratories and discovery — Chemistry reaction logic (safe fictionalized)",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1023",
+      "name": "Science laboratories and discovery — Physics sandbox and engineering experiments",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1024",
+      "name": "Science laboratories and discovery — Paleontology dig-site reconstruction",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1025",
+      "name": "Science laboratories and discovery — Forensic evidence and scientific method puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1026",
+      "name": "Robotics and automation — Modular robot construction challenges",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1027",
+      "name": "Robotics and automation — Warehouse robot fleet coordination",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1028",
+      "name": "Robotics and automation — Assistive robotics design studio",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1029",
+      "name": "Robotics and automation — Industrial process optimization puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1030",
+      "name": "Robotics and automation — Swarm robotics cooperative missions",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1031",
+      "name": "Space science and exploration — Planetary geology expeditions",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1032",
+      "name": "Space science and exploration — Satellite constellation management",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1033",
+      "name": "Space science and exploration — Space habitat life-support planning",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1034",
+      "name": "Space science and exploration — Asteroid resource strategy (fictional)",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1035",
+      "name": "Space science and exploration — Deep-space signal and astronomy puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1036",
+      "name": "Smart cities and infrastructure — Public transit network optimization",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1037",
+      "name": "Smart cities and infrastructure — Accessible city route design",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1038",
+      "name": "Smart cities and infrastructure — Bridge and tunnel maintenance planning",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1039",
+      "name": "Smart cities and infrastructure — Smart-grid demand balancing",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1040",
+      "name": "Smart cities and infrastructure — Urban heat and green-roof planning",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1041",
+      "name": "Logistics and mobility networks — Rail freight dispatch simulation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1042",
+      "name": "Logistics and mobility networks — Airport ground operations management",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1043",
+      "name": "Logistics and mobility networks — Last-mile delivery route puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1044",
+      "name": "Logistics and mobility networks — Intermodal port logistics",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1045",
+      "name": "Logistics and mobility networks — Emergency supply-chain coordination (fictional)",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1046",
+      "name": "Visual arts and design studios — Digital sculpture and 3D form challenges",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1047",
+      "name": "Visual arts and design studios — Interior lighting and acoustic design",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1048",
+      "name": "Visual arts and design studios — Fashion materials and sustainable couture",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1049",
+      "name": "Visual arts and design studios — Comic panel storytelling studio",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1050",
+      "name": "Visual arts and design studios — Product design and prototype iteration",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1051",
+      "name": "Music and sound creation — Rhythm composition and arrangement puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1052",
+      "name": "Music and sound creation — Soundscape ecology creation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1053",
+      "name": "Music and sound creation — Virtual instrument ensemble coordination",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1054",
+      "name": "Music and sound creation — Audio mixing and mastering challenges",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1055",
+      "name": "Music and sound creation — Music history and world-instrument discovery",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1056",
+      "name": "Global culinary craft — Regional bread and fermentation craft",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1057",
+      "name": "Global culinary craft — Plant-based cuisine creation challenges",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1058",
+      "name": "Global culinary craft — Food science and texture experiments",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1059",
+      "name": "Global culinary craft — Zero-waste kitchen management",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1060",
+      "name": "Global culinary craft — World street-food market simulation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1061",
+      "name": "Languages and cultural exchange — Multilingual word-origin quests",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1062",
+      "name": "Languages and cultural exchange — Translation and interpretation puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1063",
+      "name": "Languages and cultural exchange — World folklore and oral-history journeys",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1064",
+      "name": "Languages and cultural exchange — Museum curation and artifact storytelling",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1065",
+      "name": "Languages and cultural exchange — Cultural festival planning simulation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1066",
+      "name": "Crafts, trades and professions — Woodworking joinery and furniture design",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1067",
+      "name": "Crafts, trades and professions — Textile weaving and pattern engineering",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1068",
+      "name": "Crafts, trades and professions — Ceramics and kiln scheduling simulation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1069",
+      "name": "Crafts, trades and professions — Electrical systems logic (fictional/safe)",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1070",
+      "name": "Crafts, trades and professions — Construction project sequencing",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1071",
+      "name": "Community resilience and fictional response — Community preparedness resource planning",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1072",
+      "name": "Community resilience and fictional response — Fictional search-and-rescue coordination",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1073",
+      "name": "Community resilience and fictional response — Disaster recovery town rebuilding",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1074",
+      "name": "Community resilience and fictional response — Wildlife rescue center management",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1075",
+      "name": "Community resilience and fictional response — Accessible evacuation route puzzles (abstract)",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1076",
+      "name": "Adaptive and inclusive play — One-switch and single-input adventures",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1077",
+      "name": "Adaptive and inclusive play — Audio-first navigation and memory worlds",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1078",
+      "name": "Adaptive and inclusive play — Caption-led rhythm and dialogue games",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1079",
+      "name": "Adaptive and inclusive play — Customizable sensory-load puzzle worlds",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1080",
+      "name": "Adaptive and inclusive play — Cooperative roles with asymmetric controls",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1081",
+      "name": "Family and intergenerational play — Grandparent-grandchild cooperative quests",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1082",
+      "name": "Family and intergenerational play — Family history and memory-building games",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1083",
+      "name": "Family and intergenerational play — Cross-generation skill exchange challenges",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1084",
+      "name": "Family and intergenerational play — Shared garden and neighborhood stories",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1085",
+      "name": "Family and intergenerational play — Cooperative household planning puzzles",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1086",
+      "name": "Social cooperation and creator worlds — Asymmetric team problem-solving worlds",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1087",
+      "name": "Social cooperation and creator worlds — Community-built puzzle exchange",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1088",
+      "name": "Social cooperation and creator worlds — Player-authored story branching studio",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1089",
+      "name": "Social cooperation and creator worlds — Cooperative world restoration campaigns",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1090",
+      "name": "Social cooperation and creator worlds — Guild-run festivals and maker fairs",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1091",
+      "name": "Competitive mastery and esports formats — Precision puzzle league formats",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1092",
+      "name": "Competitive mastery and esports formats — Team strategy draft and counterplay",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1093",
+      "name": "Competitive mastery and esports formats — Asynchronous global relay championships",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1094",
+      "name": "Competitive mastery and esports formats — Replay analysis and skill-improvement arenas",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1095",
+      "name": "Competitive mastery and esports formats — Cross-genre seasonal mastery circuits",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1096",
+      "name": "Cozy, mindful and everyday worlds — Slow travel and virtual nature journals",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1097",
+      "name": "Cozy, mindful and everyday worlds — Aquarium and habitat care stories",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1098",
+      "name": "Cozy, mindful and everyday worlds — Quiet maker studio progression",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1099",
+      "name": "Cozy, mindful and everyday worlds — Neighborhood café and community hub simulation",
+      "count": 0,
+      "status": "proposed_category"
+    },
+    {
+      "category_id": "1100",
+      "name": "Cozy, mindful and everyday worlds — Seasonal collecting and restoration journeys",
+      "count": 0,
+      "status": "proposed_category"
     }
   ],
   "notes": [
-    "The main catalogue currently contains 20,000 authored concepts, not 20,000 complete games.",
-    "The main-game catalogue requirement is more than 25,000,000 distinct complete original CASHUP games; the exact final total and upper ceiling are unspecified. No numeric main-catalogue launch count has been recovered from a direct user decision; every title actually included at launch must be complete, playable, tested and approved.",
-    "Mini-games are a separate catalogue with a user-requested target of 20,000 distinct titles, excluded from the main-game count. The section target is not evidence that 20,000 are implemented or release-ready; all titles included in launch scope must be complete and QA-approved.",
-    "The broad family taxonomy has 100 categories across 345 game families.",
-    "The detailed discovery index has 1,000 records: 100 existing/authored, 500 planned within the approved 600-record plan, and 400 proposals not yet approved or authored.",
-    "Concepts, prototypes, complete games and release-ready games must never be counted as interchangeable."
+    "The main catalogue currently contains 20,000 authored concepts, 16 playable prototypes and 0 release-verified complete games; these evidence counters are unchanged by target updates.",
+    "Latest user milestone by 2027-01-07: at least 90,000,000 distinct complete main-catalogue games, independently release-verified; no fixed upper ceiling.",
+    "Mini-games are separate and excluded from the main-game count. Latest user milestone by 2027-01-07: 500,000 distinct complete, release-verified mini-games. Current evidence: 20,000 indexed concepts, five documented playable prototypes, zero release-verified.",
+    "The broad family taxonomy remains 345 families. The detailed approved discovery plan remains 600 categories: 100 authored/defined plus 500 planned.",
+    "The expanded discovery index now has 1,100 records: 100 authored, 500 planned within the approved plan, and 500 proposals not approved (400 historical plus 100 new candidates in CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md).",
+    "Concepts, prototypes, complete games and release-ready games are not interchangeable. Procedural variants, reskins and cosmetic changes do not count as distinct complete games.",
+    "Every individual main game and mini-game must target at least 100,000,000,000 meaningful, genuinely playable progression units; this is a per-title requirement, not an aggregate. No title is credited without evidence."
   ],
   "target_concepts": null,
   "target_categories": 600,
   "currently_authored_concepts": 20000,
   "currently_authored_categories": 100,
   "planned_categories": 500,
-  "launch_target_complete_games": 0,
+  "launch_target_complete_games": 90000000,
   "currently_complete_games": 0,
   "currently_playable_prototypes": 16,
   "category_target_distribution": null,
   "targets": {
-    "mainCatalogMinimumCompleteGames": 25000001,
+    "mainCatalogMinimumCompleteGames": 90000000,
     "mainCatalogTotalCompleteGames": null,
-    "mainCatalogHasUpperLimit": null,
+    "mainCatalogHasUpperLimit": false,
     "mainCatalogLaunchReadyGames": 0,
-    "miniGamesLaunchReady": 4,
+    "miniGamesLaunchReady": 0,
     "miniGamesExcludedFromMainTarget": true,
     "categoryExpansionPath": "games/catalog-expansion-2026-12-21.json",
-    "totalIndexedCategoryRecords": 1000,
+    "totalIndexedCategoryRecords": 1100,
     "totalApprovedPlanCategories": 600,
-    "additionalProposedCategories": 400,
+    "additionalProposedCategories": 500,
     "plannedAdditionalCategories": 500,
-    "initialLaunchGameScope": "four existing standalone mini-games only; no main-catalogue games required"
+    "initialLaunchGameScope": "User-required milestone by 2027-01-07: at least 90,000,000 distinct complete main games and 500,000 distinct complete mini-games in a separate catalogue, each independently release-verified. Every individual title must target 100,000,000,000 meaningful playable progression units. Both catalogues and progression remain expandable without fixed upper limits. Concepts, prototypes, variants, reskins and index records do not count.",
+    "requiredMainGamesByDeadline": 90000000,
+    "requiredMiniGamesByDeadline": 500000,
+    "releaseDeadline": "2027-01-07",
+    "catalogExpandable": true,
+    "expansionMode": "continuous-no-fixed-upper-limit",
+    "expansionProposalRegister": "games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md",
+    "expansionProposalStatus": "100 newly proposed category ideas; pending approval; not added to approved 600 plan"
   },
-  "indexed_category_records": 1000,
-  "main_catalog_target_description": "More than 25,000,000 distinct complete games; exact total and upper ceiling not specified.",
-  "launch_gate_description": "No numeric launch count recovered from direct user decision; every title in launch scope must be complete and QA approved."
+  "indexed_category_records": 1100,
+  "main_catalog_target_description": "At least 90,000,000 distinct complete main-catalogue games are required by 2027-01-07; no fixed upper ceiling.",
+  "launch_gate_description": "User milestone 2027-01-07: 90,000,000 release-verified main games and 500,000 release-verified mini-games in a separate catalogue. Current release-verified counts remain zero pending evidence.",
+  "release_deadline": "2027-01-07",
+  "catalog_expandable": true,
+  "catalog_expansion_mode": "continuous-no-fixed-upper-limit",
+  "universalLevelProgression": {
+    "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
+    "appliesTo": "every-individual-game-including-mini-games",
+    "minimumPlayableProgressionUnitsPerGame": 100000000000,
+    "minimumUnitType": "meaningful-playable-level-or-genre-equivalent",
+    "continuousExpansion": true,
+    "fixedFinalLevel": false,
+    "longHorizonDesign": "years",
+    "proceduralContentRequiresValidation": true,
+    "countingPolicy": {
+      "separateCounts": [
+        "designed",
+        "generated",
+        "validated",
+        "playable",
+        "releaseApproved",
+        "live"
+      ],
+      "exclude": [
+        "theoretical-combinations",
+        "unvalidated-seeds",
+        "reskins",
+        "cosmetic-variants",
+        "numeric-increments",
+        "unplayable-index-records"
+      ]
+    },
+    "status": "approved-requirement-documentation-updated-implementation-and-per-game-verification-pending",
+    "decisionDate": "2026-12-30"
+  },
+  "continuousEvolutionStandard": {
+    "standardPath": "ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md",
+    "appliesTo": "all-33-divisions-and-all-CASHUP-products-apps-games-services-and-platforms",
+    "weeklyBacklogReview": true,
+    "monthlyReleaseReadinessReview": true,
+    "quarterlyProductHealthReview": true,
+    "continuousMonitoringWhereAvailable": true,
+    "criticalFixesOutOfCycle": true,
+    "productionReleaseRequiresQualityGatesAndApproval": true,
+    "status": "approved-governance-requirement-implementation-and-per-product-evidence-pending"
+  },
+  "newExpansionRegister": "games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md"
 }

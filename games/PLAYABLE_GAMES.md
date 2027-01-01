@@ -54,3 +54,38 @@ The four implementations are prototypes/playable builds, not production-approved
 | motorsport-world | CASHUP Motorsport World | Standalone responsive garage with 24 fictional vehicle entries, search/filter, vehicle selection, local tuning upgrades and virtual credits; includes a local drag timing exercise and a separate 3-lap Circuit Sprint with touch/keyboard driving, bot rival and local best-lap record. Mounted at `/games/motorsport/`. | Production driving physics, complete vehicle assets/audio, further distinct race disciplines, server persistence, real multiplayer/matchmaking/lobbies, friends/clubs/chat, moderation, authoritative results, tournaments, cross-device sync, accessibility/localization/performance and real-device QA. |
 
 This is an additional product prototype and is not included in the 16-prototype arcade count above. Its Online & Club tab is a roadmap description only; it is not connected to online services. Local race results and virtual credits are not cash, cashback, redeemable rewards or verified competitive results. See `games/motorsport/README.md` and `docs/CASHUP-MOTORSPORT-WORLD-PRODUCT-SPEC-2026-12-27.md`.
+
+
+## Main-catalogue production started — 2026-12-30
+
+CASHUP Rally Frontier is the first active main-catalogue vertical-slice package at games/products/rally-frontier/. It contains an initial deterministic driving engine, responsive canvas presentation and keyboard/touch controls, with a small regression test file. It is not included in the 16 arcade prototype count above, is not yet integrated into the CASHUP Games navigation/cloud progress, and is not release-verified or counted as a complete main game. See its README and game.json for remaining gates.
+
+
+## Latest catalogue milestone — 2026-12-30
+
+This dated decision supersedes all earlier numeric targets in this register, including the 20,000 mini-game target and the previous 25M+ main-game wording:
+
+- Main games: 30,000,000 distinct complete games, individually release-verified by 2027-01-07.
+- Mini-games: 25,000 distinct complete mini-games, individually release-verified by 2027-01-07, in a separate catalogue excluded from the main total.
+- Both catalogues have no fixed upper limit and remain continuously expandable beyond the milestone.
+- Execution is parallel with all 33 CASHUP divisions, same 2027-01-07 deadline.
+- Current counts remain 0 release-verified main games and 0 release-verified mini-games. Concepts and prototypes listed above are not production releases.
+
+No title may be counted until its individual implementation, rights, accessibility, runtime/device QA, regression and release-approval evidence is recorded. The 25,000 mini target requires 5,000 additional concepts to be authored/indexed beyond the current 20,000; no filler records are permitted.
+
+## Universal million-level progression rule — 2026-12-30
+
+Every CASHUP game, including every mini-game, must be designed for at least 1,000,000 meaningful playable progression units per individual title, with continuous extensibility and a long-horizon experience intended to remain engaging for years. Genre-equivalent units (seasons, tournaments, missions, scenarios, contracts, mastery tiers, etc.) are acceptable where numbered levels do not fit the game.
+
+This is a design/acceptance requirement, **not a statement that any currently listed prototype already contains or has verified millions of levels**. Record designed, generated, validated, playable, release-approved and live level counts separately. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Superseding progression target — 2026-12-30
+
+The latest user decision raises the minimum from 1,000,000 to **30,000,000 meaningful playable progression units per individual game**, including mini-games. Progression must remain continuously expandable beyond the target. This is a per-title design and acceptance requirement, not evidence that any listed game already meets it. Maintain separate evidence-backed counts for designed, generated, validated, playable, release-approved and live content.
+
+All CASHUP games must also follow the permanent evolution/update lifecycle in `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`.
+
+
+## Superseding progression target — 2026-12-30 — 500 million
+
+The latest user decision raises the minimum to **500,000,000 meaningful playable progression units per individual game**, including mini-games, for every genre and category. This supersedes the earlier one-million and 30-million targets per title. Progression must remain continuously expandable beyond the milestone. This target does not claim that any current game has implemented or verified the levels; maintain separate evidence-backed counts for designed, generated, validated, playable, release-approved and live content. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.

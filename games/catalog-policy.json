@@ -2,23 +2,29 @@
   "schemaVersion": 3,
   "catalogName": "CASHUP Main Games",
   "mainCatalog": {
-    "targetFullGames": null,
+    "targetFullGames": 90000000,
     "countIncludesMiniGames": false,
     "unit": "distinct complete game products",
     "qualityStandard": "A title counts only after its own implemented gameplay loop, controls, progression, content, original or licensed assets, audio, save state, accessibility, multiplayer/security where applicable, device QA and release approval are complete.",
     "generationPolicy": "Procedural seeds, reskins, difficulty changes, map rotations, rule presets and cosmetic variations never count as separate complete games.",
-    "currentStatus": "Latest direct user requirement recovered: more than 25,000,000 distinct complete main-catalogue games; the fixed 25,000,000 target was explicitly rejected as insufficient. Exact final total/ceiling not specified. No numeric launch gate recovered.",
-    "launchReleasePolicy": "User decision dated 2026-12-26 supersedes the former three-main-game launch gate: no main-catalogue game is required for the initial launch. The initial game offering is limited to the four existing standalone mini-games. Long-term main-catalogue ambition remains more than 25,000,000 distinct complete games; no catalogue expansion work is in scope now.",
-    "minimumCompleteGames": 25000001,
-    "hasUpperLimit": null,
+    "currentStatus": "20,000 indexed concepts, 16 playable prototypes, zero release-verified main games. User-required milestone: 90,000,000 distinct complete main games by 2027-01-07; target unmet.",
+    "launchReleasePolicy": "By 2027-01-07, user requires at least 90,000,000 distinct complete main-catalogue games independently release-verified, alongside 500,000 separate mini-games. This is a target, not a claim of feasibility or readiness.",
+    "minimumCompleteGames": 90000000,
+    "hasUpperLimit": false,
     "launchReadyGames": 0,
     "currentIndexedConceptCount": 20000,
     "currentPlayablePrototypeCount": 16,
     "currentReleaseVerifiedCount": 0,
-    "statusClarification": "20,000 indexed concepts, 16 playable prototypes, zero release-verified main games. Initial launch does not require main-catalogue games; only four existing mini-games are selected.",
-    "growthCeilingStatus": "No fixed upper ceiling or exact final total recovered. User's wording is more than 25,000,000; do not convert this to exactly 25,000,000 or claim unlimited growth.",
-    "minimumCompleteGamesMeaning": "More than 25,000,000 distinct complete main-catalogue games; fixed exact total and upper ceiling not specified.",
-    "launchGate": "Initial release gate: four existing standalone mini-games only; no main-catalogue game launch gate. Long-term requirement remains more than 25,000,000 distinct complete main-catalogue games."
+    "statusClarification": "Current: 20,000 indexed concepts, 16 playable prototypes, 0 release-verified main games. Active milestone: 90,000,000 release-verified main games by 2027-01-07.",
+    "growthCeilingStatus": "No maximum catalogue size. The 90,000,000 figure is the January 7, 2027 delivery milestone, not a ceiling; continuous expansion remains enabled.",
+    "minimumCompleteGamesMeaning": "At least 90,000,000 distinct complete main-catalogue games are required for the 2027-01-07 milestone; the catalogue has no fixed upper limit.",
+    "launchGate": "By 2027-01-07: 90,000,000 distinct complete main-catalogue games release-verified. No concept, prototype, reskin, procedural variant or index record counts.",
+    "productionStatus": "active",
+    "productionStartDate": "2026-12-30",
+    "requiredReleaseVerifiedByDeadline": 90000000,
+    "releaseDeadline": "2027-01-07",
+    "catalogExpandable": true,
+    "expansionMode": "continuous-no-fixed-upper-limit"
   },
   "miniGames": {
     "separateCatalog": true,
@@ -26,18 +32,21 @@
     "catalogPath": "games/mini-games/catalog.json",
     "sectionTitle": "CASHUP Mini-Games",
     "sectionIsSeparate": true,
-    "targetCount": 20000,
-    "requiredLaunchReadyCount": 4,
+    "targetCount": 500000,
+    "requiredLaunchReadyCount": 500000,
     "currentIndexedConceptCount": 20000,
     "currentPlayableCount": 0,
     "maximum": null,
-    "status": "Long-term catalogue target: 20,000 distinct mini-games in a separate section. Initial launch scope: the four existing standalone mini-games only; further game development paused.",
-    "completionPolicy": "Maintain the long-term 20,000-mini-game catalogue target separately from main games. User decision dated 2026-12-26 supersedes the previous 20-game initial launch gate: use only the four existing standalone mini-games. No additional games or variants are in scope now. Do not mark the four release-verified until runtime, device, accessibility and regression QA pass.",
+    "status": "User-required milestone: 500,000 distinct mini-games release-verified by 2027-01-07. Current: 20,000 indexed concepts, 5 prototypes documented, 0 release-verified. Catalogue remains expandable without a fixed upper limit.",
+    "completionPolicy": "By 2027-01-07, all 500,000 distinct mini-games must independently pass gameplay, automated, runtime, device, accessibility, localization as applicable, regression and release-approval gates. This is a milestone, not a cap. Concepts, variants and index records never count as completed games.",
     "currentReleaseVerifiedCount": 0,
-    "statusClarification": "20,000 indexed concepts; four standalone playable prototypes; zero release-verified mini-games. The four existing prototypes are the only initial launch candidates; QA gates remain.",
-    "targetProvenance": "User requirement recorded in recent conversation context: 20,000 mini-games in a separate section, not counted in the main game total. The previously documented 6,500,000 value came from assistant-generated reconstruction and is not an approved user target.",
-    "currentPlayablePrototypeCount": 4,
-    "launchTargetCount": 4
+    "statusClarification": "Current: 20,000 indexed concepts, five standalone playable prototypes documented, zero release-verified. Active milestone: 500,000 release-verified mini-games; current evidence remains unchanged.",
+    "targetProvenance": "User decision dated 2026-12-30: supersede the 60,000 mini-game milestone with 500,000 by 2027-01-07; the separate catalogue remains expandable without a fixed upper limit.",
+    "currentPlayablePrototypeCount": 5,
+    "launchTargetCount": 500000,
+    "releaseDeadline": "2027-01-07",
+    "catalogExpandable": true,
+    "expansionMode": "continuous-no-fixed-upper-limit"
   },
   "taxonomy": {
     "currentFamilyCount": 345,
@@ -225,22 +234,24 @@
     "currentCategoryCount": 100,
     "categoryTarget": 100,
     "catalogDiscovery": {
-      "indexedCategoryRecords": 1000,
+      "indexedCategoryRecords": 1100,
       "currentlyAuthoredCategories": 100,
-      "additionalProposedCategories": 400,
+      "additionalProposedCategories": 500,
       "statusMeaning": {
         "existing_category": "100 categories currently represented in the authored catalogue",
         "planned_category": "500 additional categories included in the approved 600-category discovery plan (100 authored + 500 planned).",
-        "proposed_category": "400 further discovery categories; proposals only, not approved or authored"
+        "proposed_category": "500 further discovery categories: the previous 400 unapproved proposals plus 100 new candidate categories in games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md. All remain proposals, not approved or authored."
       },
-      "relationshipToFamilyTaxonomy": "The 100 family-taxonomy categories are the broad classification layer. The approved detailed discovery plan contains 600 categories total: 100 already authored and 500 additional planned categories. The 1,000 indexed records comprise those 600 approved-plan records plus 400 proposals; proposals are not approved or authored.",
+      "relationshipToFamilyTaxonomy": "The 100 family-taxonomy categories are the broad classification layer. The approved detailed discovery plan remains 600 categories total: 100 authored and 500 planned. The expanded 1,100-record index comprises those 600 approved-plan records plus 500 unapproved proposals (400 historical + 100 newly proposed).",
       "authoritativeSources": [
         "games/families.json",
         "games/catalog-index.json",
-        "games/catalog-350-categories-plan.json"
+        "games/catalog-350-categories-plan.json",
+        "games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md"
       ],
       "approvedPlanTotalCategories": 600,
-      "plannedAdditionalCategories": 500
+      "plannedAdditionalCategories": 500,
+      "newProposalRegister": "games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md"
     },
     "approvedPlanTotalCategories": 600,
     "plannedAdditionalCategories": 500
@@ -524,5 +535,68 @@
       "Marine rescue is a fictional coordination and logistics simulation."
     ]
   },
-  "decisionRecord": "docs/CASHUP-GAMES-DECISIONS-2026-12-24.md"
+  "decisionRecord": "docs/CASHUP-GAMES-DECISIONS-2026-12-24.md",
+  "productionDecision": {
+    "date": "2026-12-30",
+    "status": "user-approved-immediate-production",
+    "parallelWithAll33Divisions": true,
+    "dedicatedGamesProgram": true,
+    "mainCatalogueProduction": true,
+    "miniGameProduction": true,
+    "countsRemainSeparate": true,
+    "spendAuthorizationEur": 0,
+    "releaseVerifiedMainGames": 0,
+    "releaseVerifiedMiniGames": 0,
+    "releaseDeadline": "2027-01-07",
+    "requiredMainGamesByDeadline": 90000000,
+    "requiredMiniGamesByDeadline": 500000,
+    "continuousCatalogExpansion": true,
+    "supersedes": [
+      "45,000,000 main games",
+      "60,000 mini-games",
+      "2,000,000,000 progression units per individual title"
+    ],
+    "newExpansionRegister": "games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md"
+  },
+  "universalLevelProgression": {
+    "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
+    "appliesTo": "every-individual-game-including-mini-games",
+    "minimumPlayableProgressionUnitsPerGame": 100000000000,
+    "minimumUnitType": "meaningful-playable-level-or-genre-equivalent",
+    "continuousExpansion": true,
+    "fixedFinalLevel": false,
+    "longHorizonDesign": "years",
+    "proceduralContentRequiresValidation": true,
+    "countingPolicy": {
+      "separateCounts": [
+        "designed",
+        "generated",
+        "validated",
+        "playable",
+        "releaseApproved",
+        "live"
+      ],
+      "exclude": [
+        "theoretical-combinations",
+        "unvalidated-seeds",
+        "reskins",
+        "cosmetic-variants",
+        "numeric-increments",
+        "unplayable-index-records"
+      ]
+    },
+    "status": "approved-requirement-documentation-updated-implementation-and-per-game-verification-pending",
+    "decisionDate": "2026-12-30"
+  },
+  "continuousEvolutionStandard": {
+    "standardPath": "ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md",
+    "appliesTo": "all-33-divisions-and-all-CASHUP-products-apps-games-services-and-platforms",
+    "weeklyBacklogReview": true,
+    "monthlyReleaseReadinessReview": true,
+    "quarterlyProductHealthReview": true,
+    "continuousMonitoringWhereAvailable": true,
+    "criticalFixesOutOfCycle": true,
+    "productionReleaseRequiresQualityGatesAndApproval": true,
+    "status": "approved-governance-requirement-implementation-and-per-product-evidence-pending"
+  }
 }

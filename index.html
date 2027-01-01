@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08110c">
 <meta name="cashup-native-steps-bridge" content="v2">
  <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" href="/file_00000000e4d0820ab6aea49d5c5ae3db.png">
+<link rel="icon" type="image/svg+xml" href="/assets/cashup-app-icon.svg">
 <link rel="apple-touch-icon" href="/file_00000000e4d0820ab6aea49d5c5ae3db.png">
 <title>CASHUP</title>
 <style>
@@ -42,6 +42,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 #step-start:disabled,#step-pause:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-1">
+<link rel="stylesheet" href="/assets/cashup-mobile-premium.css?v=20261229-1">
 </head>
 <body>
 <header><div class="logo">CASH<span>UP</span></div><small>IL MOVIMENTO PREMIA</small></header>
@@ -62,7 +63,7 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 </div>
 <section class="section" id="ecosystem">
 <h2>Esplora l'ecosistema CASHUP</h2>
-<div class="actions"><a class="primary" href="/ecosystem/" style="display:inline-block;text-decoration:none">Esplora tutte le 84 aree CASHUP</a></div>
+<div class="actions"><a class="primary" href="/ecosystem/" style="display:inline-block;text-decoration:none">Esplora tutte le 89 aree CASHUP</a></div>
 <p class="muted">Un unico accesso alle aree del progetto. Le sezioni non ancora collegate a servizi reali sono indicate chiaramente come in preparazione.</p>
 <label for="ecosystem-search">Cerca un'area</label>
 <input id="ecosystem-search" type="search" placeholder="Es. viaggi, negozi, sport, AI…" autocomplete="off">
@@ -725,6 +726,10 @@ if ("serviceWorker" in navigator) {
     detail.textContent=[
      'Servizio attivo: '+(diagnostics.trackingActive?'sì':'no'),
      'Sensore step detector: '+(diagnostics.stepDetectorAvailable?'disponibile':'non disponibile'),
+     'Step detector registrato: '+(diagnostics.stepDetectorRegistered?'sì':'no'),
+     'Eventi detector dall’ultimo campione contatore: '+Math.round(diagnostics.detectorEventsSinceCounter||0),
+     'Ultimo delta detector corroborante: '+Math.round(diagnostics.lastDetectorDelta||0),
+     'Passi scartati dal filtro: '+Math.round(diagnostics.rejectedCounterStepsToday||0),
      'Accelerometro: '+(diagnostics.accelerometerAvailable?'disponibile':'non disponibile'),
      'Eventi step detector oggi: '+Math.round(diagnostics.detectorEventsToday||0),
      'Campioni accelerometro oggi: '+Math.round(diagnostics.accelerometerSamplesToday||0),

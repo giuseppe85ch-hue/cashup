@@ -1,9 +1,9 @@
 # CASHUP — indice permanente del recupero
 
-**Registro principale aggiornato:** 24 dicembre 2026  
-**Repository:** `giuseppe85ch-hue/cashup`  
-**Branch di lavoro:** `integration/cashup-main-sync-2026-12-24`  
-**PR:** #32 (open, draft, non merged alla verifica).
+**Snapshot di continuità aggiornato:** 29 dicembre 2026  
+**Repository:** `github.com/giuseppe85ch-hue/cashup`  
+**Branch di lavoro verificato:** `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`  
+**PR corrente:** #47 (open, draft, non merged; base `feature/cashup-motorsport-world-foundation-2026-12-27`). La PR #32 resta aperta/draft verso `main`; consultare il changelog per snapshot e dipendenze.
 
 ## Punto di ingresso obbligatorio
 - **Registro maestro corrente:** [CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md](CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md)
@@ -506,3 +506,438 @@ Audit provider/payment/settlement: `payment-provider.ts` è interfaccia provider
 - Cloudflare Pages branch preview sul medesimo head: SUCCESS, `https://feature-cashup-motorsport-wo.cashup-859.pages.dev`; non è deploy di produzione.
 - I workflow `cross-platform-check.yml` run `52143763805` e `product-workspaces.yml` run `52143762570` risultano ancora run-level FAILURE con zero job registrati. I file YAML sono stati recuperati e i trigger/job appaiono presenti, ma non è stata individuata una causa certa; non dichiarare eseguiti i test di quei workflow e non applicare correzioni speculative.
 - PR #46 resta open/draft/non-merged. Nessuna modifica Supabase live, merge o deploy produzione.
+
+
+## Addendum 29/12/2026 — feedback build installata: UX e accuratezza Steps
+- L'utente ha installato l'APK Android e conferma che l'app si avvia, ma giudica l'interfaccia interna anonima, brutta e poco intuitiva (sezioni, colori e gerarchia visiva). La UI attuale non va trattata come livello grafico finale; è stata aperta una linea di revisione visuale dedicata.
+- Nuovo difetto contapassi riprodotto dall'utente: da fermo, seduto o sdraiato, muovendo il braccio, vengono registrati circa 20–30 passi. Accuratezza non accettabile; punti e premi restano sospesi.
+- È stato individuato un gate di plausibilità troppo permissivo (`4 passi/s + 30`) e introdotta una prima soglia più stretta (`3,2 passi/s + 2`) su branch separato. Non è una soluzione certificata: serve classificazione e collaudo fisico sullo Xiaomi.
+- Branch di lavoro: `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`; PR non ancora creata; nessun merge, deploy produzione o intervento Supabase live.
+
+
+## Addendum 29/12/2026 — revisione visuale premium e nuova icona launcher
+- L'utente chiede un salto visivo sostanziale: CASHUP deve apparire professionale, futuristica e riconoscibile; l'icona Android installata è giudicata inadeguata.
+- Nuova identità visiva: smeraldo luminoso, oro, ciano e grafite profonda; più profondità, gerarchia e superfici premium nella dashboard mobile, nel saldo, nelle card e nella navigazione.
+- Creato il marchio vettoriale originale `assets/cashup-app-icon.svg`: segno geometrico smeraldo con accento oro/ciano, senza testo e senza globo. Il sorgente è usato come favicon e icona del manifest web.
+- `app.json` ora punta a `assets/cashup-app-icon.png` per l'icona Expo e l'Android adaptive foreground. Il workflow nativo genera il PNG 1024×1024 dal sorgente SVG con sharp-cli prima di Expo prebuild; il PNG è un output di build, non un file sorgente già committato.
+- `assets/cashup-mobile-premium.css` rafforza l'identità della dashboard mobile. È un primo passaggio di sistema, non la riprogettazione certificata di tutte le 84 aree.
+- PR #47 aggiornata: `https://github.com/giuseppe85ch-hue/cashup/pull/47`, ancora open/draft/non-merged. Head al checkpoint: `892bb43ebd437e11bab11a97686afdea38b2f4ee`.
+- Workflow native run `52573378015` avviato sul nuovo head; al controllo il job expo-check era in corso. Il precedente run `52572026419` aveva expo-check SUCCESS ma android-release CANCELLED durante Build release APK; nessun APK nuovo verificato.
+- L'accesso web alla preview Cloudflare non è stato possibile tramite il controllo browser; non dichiarare l'anteprima verificata visivamente.
+- Nessun merge, deploy produzione, modifica Supabase live, spesa o attivazione partner.
+
+
+## Addendum 29/12/2026 — correzione pipeline icona
+- Native run `52573378015`: Expo Doctor ha rilevato che il PNG launcher viene generato soltanto nel job Android, mentre expo-check valida prima i campi asset di `app.json`. Il job expo-check è fallito su `icon` e `android.adaptiveIcon.foregroundImage`; Android release è stato skipped. Tutti gli altri controlli visibili in expo-check sono passati.
+- Aggiunta generazione PNG SVG→PNG dopo npm ci anche nel job expo-check, con controllo che il file esista; mantenuta la generazione indipendente nel job Android.
+- Il risultato non è un APK verificato. Nuova CI richiesta dalla modifica e ancora da eseguire.
+
+
+## Addendum 29/12/2026 — audit causale dopo il rifiuto dell'APK 1.0.1
+- `CASHUP_DEVICE_QA_REJECTION_AND_REWORK_2026-12-29.md`: esito QA fisico FAIL per UI e Steps; icona installata rifiutata; gate di riapertura.
+- `CASHUP_STEPS_WEBVIEW_AND_VISUAL_CASCADE_ROOT_CAUSE_AUDIT_2026-12-29.md`: diagnosi codice del falso positivo (counter unico aggregato, detector solo diagnostico e fallback permissivo, accelerometro non classificante) e della cascata UI (stili inline + due CSS + WebView remota/cache).
+- Decisione corrente: non distribuire un altro APK sulla sola base della CI. Prima identificare il contenuto remoto effettivamente caricato, consolidare la UI core, raccogliere tracce temporali sensori e completare test fisici. Icona corrente non approvata; nessun marchio definitivo senza consenso.
+- PR #47 resta draft/open/non-merged. Punti/premi sospesi; nessun deploy produzione o modifica Supabase live.
+
+
+## 29/12/2026 — programma operativo ecosistema completo
+- `CASHUP_FULL_ECOSYSTEM_EXECUTION_CHECKPOINT_2026-12-29.md`: workstream W0–W9 per governance, UX/core, sicurezza, Steps/Wallet/Rewards, commerce, monetizzazione, Games/Motorsport, BRAIN/AI, verticali/globalizzazione e operations. Include inventario 84 moduli/33 divisioni/26 superfici commerciali e criteri di uscita. È un checkpoint operativo, non dichiarazione di completamento.
+- Changelog append-only: evento `CASHUP-20261229-ECOSYSTEM-EXECUTION-001`.
+
+- `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`: vincolo economico permanente di autofinanziamento, copertura di cassa, dossier per divisione, evidenza degli incassi e gate per spesa/pilot/scala; policy documentale, non certificazione di redditività.
+
+- **Decisione 2026-12-29:** tutte le divisioni restano approvate; applicare la disciplina economica trovando una via sostenibile specifica per ciascuna, senza cancellazioni o riduzioni: vedere `CASHUP_ECONOMIC_SELF_FUNDING_AND_MARGIN_PROTECTION_2026-12-29.md`.
+
+
+## 29/12/2026 — protocollo di ricerca e collaudo per ogni divisione e sezione
+- `CASHUP_DIVISION_AND_SECTION_ROUTE_DISCOVERY_PROTOCOL_2026-12-29.md`: inventario integrale dello scope approvato, ricerca fonti/mercato/concorrenti/modelli/partner, confronto di strategie, approvazione specifica, prototipo, collaudo, pilota e verifica di margine. Non dichiara ricerche o test già eseguiti e non autorizza spese/attivazioni.
+- Tutte le divisioni e sezioni approvate restano approvate; la priorità operativa non riduce lo scope. La strategia va trovata elemento per elemento.
+
+- `CASHUP_33_DIVISION_ROUTE_REGISTER_2026-12-29.md`: registro iniziale di tutte le 33 divisioni economiche, con scope, stato sorgente, mapping ai moduli, ipotesi ricavi/percorso e campi di ricerca/collaudo. Distingue chiaramente ipotesi da strategie validate; evidenzia 6 divisioni senza mapping modulo nel crosswalk corrente. Il mapping delle 26 superfici monetizzazione usa ID funzionali e richiede crosswalk semantico, non join per ID.
+
+- `CASHUP_33_DIVISION_ROUTE_STRATEGY_CANDIDATES_2026-12-29.md`: prima ipotesi candidata di percorso commerciale, esperimento minimo e gate per tutte le 33 divisioni. Ipotesi non validate, nessuna attivazione autorizzata.
+- `CASHUP_PULL_REQUEST_DEPENDENCY_AND_CI_AUDIT_2026-12-29.md`: snapshot topologia PR #32, #41–#47, sovrapposizioni/dipendenze e CI sul head #47; PR dirty e failure documentati senza merge.
+
+- `CASHUP_UNIT_ECONOMICS_AND_CASH_GATES_2026-12-29.md`: formule e gate economici per tutte le 33 divisioni, KPI unitari, break-even, CAC, TCO e stop/go; include esempio PSP basato su prezzi pubblici non vincolante.
+- `CASHUP_26_TO_33_MONETIZATION_CROSSWALK_2026-12-29.md`: crosswalk semantico many-to-many fra le 26 superfici di monetizzazione e tutte le 33 divisioni, con overlay trasversali e cautele contro doppi conteggi.
+- `CASHUP_EU_ITALY_COMPLIANCE_GATES_2026-12-29.md`: baseline preliminare UE/Italia su minori, pubblicità, DSA, AI Act, pagamenti, affiliazioni e gate per piloti live; non è parere legale.
+
+- `CASHUP_EU_ITALY_COMPLIANCE_GATES_2026-12-29.md`: baseline preliminare UE/Italia su minori, pubblicità, DSA, AI Act, pagamenti, affiliazioni e gate per piloti live; non è parere legale.
+
+- `CASHUP_MARKET_VALIDATION_REPUTAAI_AUTOCARE_2026-12-29.md`: benchmark preliminare dei prezzi pubblici di concorrenti per ReputaAI Hospitality e AutoCare AI; verifica prerequisiti Google Business Profile API e percorsi MVP a costo zero. Nessuna intervista o attivazione eseguita.
+
+- `CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md`: snapshot storico iniziale degli 84 moduli e 6 gap; superseduto dall'aggiornamento del 29/12 a 89 moduli e 33/33 divisioni coperte (cinque nuovi moduli planned).
+
+- `CASHUP_ADS_AFFILIATE_PAYOUT_POLICY_RESEARCH_2026-12-29.md`: ricerca su Awin publisher vs advertiser, Amazon payout, soglia AdMob €70 e policy Rewarded Ads; vietato collegare rewarded ads a denaro/cashback/gift card o punti convertibili.
+
+- `governance/service-cost-register.json`: aggiornato snapshot prezzi pubblici al 2026-12-29 per Cloudflare Workers/Pages, Supabase, GitHub Actions ed Expo EAS; billing effettivo degli account resta da verificare read-only.
+
+- `games/flexible-monetization-policy.json` + `scripts/test-flexible-monetization-policy.cjs`: introdotto e testato il vincolo AdMob Rewarded Ads: niente denaro/cashback/gift card/crediti convertibili; solo premi interni non trasferibili, separando cashback partner-funded dal flusso ads.
+
+- `CASHUP_VERTICAL_WORKSPACES_READINESS_2026-12-29.md`: audit del codice e test di ReputaAI Business, AutoCare AI e LocalPost; chiarisce che sono prototipi locali, non SaaS/AI/integrations pronte; registra hardening del calcolo pieno-pieno AutoCare.
+
+- `.github/workflows/{product-workspaces,cross-platform-check,native-app-check}.yml`: corretti i trigger CI per includere branch `fix/**` nei push e `feature/**` come base delle PR stacked, così i test di prodotto/piattaforma possono coprire PR #47 e le correzioni sui branch fix.
+
+- `.github/workflows/native-app-check.yml`: aggiunto step CI per eseguire test ReputaAI, AutoCare, LocalPost, policy monetizzazione, pricing/unit economics, capital protection, cost/funding matrix, service cost register, division mapping, traceability e revenue reconciliation.
+
+- `package.json` + `package-lock.json`: pin transitive `node-forge` to patched 1.5.0 (was 1.4.5) using a root npm override; generated lock candidate verified in CI with `npm audit` reporting 0 vulnerabilities.
+- `.github/workflows/native-app-check.yml`: dependency audit now lists `node-forge` and fails the gate on high/critical advisories.
+
+- `.github/workflows/native-app-check.yml` e `.github/workflows/cross-platform-check.yml`: concurrency group distinto per push e pull_request per evitare che eventi differenti sullo stesso branch si cancellino a vicenda.
+
+- `CASHUP_MARKET_VALIDATION_MARKETPLACE_MAPS_2026-12-29.md`: benchmark fee Etsy/eBay/Shopify e costi Google Maps Platform; propone test SaaS seller, affiliate link-out e directory/mappe a basso costo prima del marketplace transazionale.
+
+- `.github/workflows/native-app-check.yml`: limitato il trigger push ai rami main/integration/feature e ai percorsi di codice; i branch fix vengono validati dalla PR. La generazione APK Android è ora manuale tramite `workflow_dispatch`, non automatica su ogni commit.
+
+- **CI verificata:** run `52585323026` attempt 2 sul commit codice `1ae7b9957caae31f0c945aa3eb86ab11b79f31ef` — `expo-check` SUCCESS, 17 step; npm audit 0 vulnerabilità; `node-forge@1.5.0`; suite verticali/economiche e Expo Doctor 18/18 PASS. Android APK job manual-only/skipped.
+
+
+## 29/12/2026 — audit delle sei divisioni senza modulo dedicato
+- `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md`: audit storico iniziale delle sei lacune, con addendum successivo che riallinea Education e registra cinque moduli dedicati. Stato corrente: 89 moduli, 33/33 divisioni coperte; cinque moduli nuovi restano planned e non implementati.
+
+- `scripts/test-division-module-coverage.cjs` + `npm run test:division-module-coverage`: aggiunto guard automatizzato, poi esteso da 84 a 89 moduli per verificare 89 mapping univoci e 33/33 divisioni coperte. Integrato in `.github/workflows/native-app-check.yml`. La logica è stata verificata anche in CI native: run `52591421019`, commit codice `952746edb90e34103372bf03db6d315203c7d3fb`, `expo-check` SUCCESS e `test:division-module-coverage` PASS; Android release SKIPPED perché manual-only. `product-workspaces` e `cross-platform-check` restano failure con zero job esposti, causa non determinata.
+
+- **Riallineamento successivo:** `education-courses` / CASHUP Education è stato spostato dalla divisione-17 alla divisione-23 in traceability e crosswalk perché lo scope coincide con Education & skills. Copertura aggiornata: 28/33; restano cinque divisioni senza modulo dedicato (05, 06, 25, 27, 32). Nessun modulo nuovo o duplicato; test CI aggiornato in attesa di esito.
+
+- **CI del riallineamento Education:** run `52591919814` sul commit `e4b0072737b1af5f713b1074127a59c73e27e111`: `expo-check` SUCCESS; `test:module-economic-traceability` e `test:division-module-coverage` PASS; 28/33 divisioni coperte, 5 gap espliciti. Android release SKIPPED (manual-only). `product-workspaces` e `cross-platform-check` restano non risolti: failure senza job esposti.
+
+- **Copertura moduli completata a livello di registry/specification:** aggiunti cinque moduli dedicati per divisioni 05, 06, 25, 27 e 32. Conteggio aggiornato a 89 moduli, 89 specifiche e 89 mapping; 33/33 divisioni coperte. Tutti i cinque nuovi moduli restano `planned`: non equivalgono a implementazione software o funzionalità live. Audit dettagliato in `CASHUP_SIX_UNMAPPED_DIVISIONS_MODULE_GAP_AUDIT_2026-12-29.md`; nuovo test esteso verificato in CI run `52594257104` (PASS).
+
+- **CI finale 89 moduli:** run `52594253801` (push) e `52594257104` (pull_request), commit `0fdf05c5bb5eb2e15ca30a5fccf775d3c630ce6b`, entrambi SUCCESS. `test:module-economic-traceability` e `test:division-module-coverage` PASS: 89/89 moduli mappati, 33/33 divisioni coperte, zero gap. Expo Doctor 18/18. Android release SKIPPED (manual-only). `cross-platform-check` e `product-workspaces` restano failure senza job esposti, non inclusi nel PASS.
+
+- **CASHUP Competition Network — primo motore locale:** `games/competition-network-core.js` + `scripts/test-competition-network-core.cjs`, comando `npm run test:competition-network-core`, aggiunto alla CI native. Implementa lifecycle a 10 stati, iscrizioni/eleggibilità, roster, check-in programmato, risultati idempotenti, review moderata, classifica/tie-breaker, ricorsi con scadenza e audit. È solo logica locale: nessun backend, database, auth, matchmaking, team scoring o servizio live. Paid entry e premi cash/redeemable sono bloccati. Specifica tecnica in `games/COMPETITION_NETWORK_CORE.md`; CI esatta da verificare sul commit corrente.
+
+- **Competition Network engine — CI PASS:** run native push `52624886486`, commit `619ad4c14b60d8ccf488557257b84cfb82bab094`, SUCCESS. `test:competition-network-core` e `test:competition-network` PASS. Il core ora include risoluzione moderata dei ricorsi (upheld/overturned), ricalcolo classifica e blocco archiviazione con ricorsi pendenti. Nessuna funzione live o backend attivato. Dettagli in `games/COMPETITION_NETWORK_CORE.md` e changelog append-only.
+
+- **Riconciliazione aggiornata 29/12/2026:** `CASHUP_DIVISION_MODULE_TRACEABILITY_RECONCILIATION_2026-12-29.md`. Snapshot dei registri canonici: 89 moduli (1 active, 10 beta, 78 planned), 89 mapping unici e tutte le 33 divisioni coperte. Supera il precedente audit snapshot da 84 moduli/6 divisioni senza mapping; i moduli restano classificazioni, non prove di prodotto completo.
+
+- **Competition Network domain engine — deadline guard:** `games/competition-network-core.js` rifiuta ora anche `draft → published` quando la pubblicazione avviene all'inizio programmato o dopo. Regressione in `scripts/test-competition-network-core.cjs`; policy e specifica aggiornate. Il push CI del commit codice `0e01ce3308c622490dd60d2f8c0c06e871b9e83b` è SUCCESS (native app validation); il gate Android release resta manual-only/skipped. Le run `cross-platform-check` e `product-workspaces` continuano a terminare FAILURE con zero job restituiti dall'API, causa non diagnosticata: non dichiararle superate.
+
+- **CI confermata per il gate di pubblicazione gare:** PR run `52627161734` sul commit `9e0b946513801eda6bb42a6fad052c16044a7ac3` SUCCESS; log espliciti `test:division-module-coverage`, `test:competition-network-core` e `test:competition-network` tutti PASS. Android release SKIPPED/manual-only. Il commit include il controllo che impedisce la pubblicazione tardiva di una gara.
+
+
+- **Checkpoint 30/12/2026 — latest head c60c412:** `docs/CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md` e `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` contengono il recheck della PR #47: native CI PASS ma Android release SKIPPED; product-workspaces e cross-platform FAILURE senza job visibili; branch preview SUCCESS; QA fisico Steps e approvazione UI/icona ancora pendenti.
+
+- **Addendum 30/12/2026 — Steps daily diagnostics:** `CASHUP_CHANGELOG_APPEND_ONLY.md` and `CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md` record the daily reset for rejected counter-step diagnostics and its regression assertion. Native CI run `52639694473` must be checked before claiming validation.
+
+- **Reconciliation 30/12/2026:** latest structural check confirms 89 modules = 89 specifications = 89 unique traceability mappings across all 33 divisions; status 1 active / 10 beta / 78 planned. Registry completeness does not imply implementation or release readiness. See `CASHUP_ECOSYSTEM_READINESS_AUDIT_2026-12-29.md` and `CASHUP_33_DIVISION_ROUTE_REGISTER_2026-12-29.md`.
+
+
+## Addendum 30/12/2026 — programma integrato di completamento simultaneo delle 33 divisioni
+- Creato `docs/CASHUP_33_DIVISION_PARALLEL_COMPLETION_PROGRAM_2026-12-30.md` con una matrice individuale per tutte le 33 divisioni, moduli collegati e relativi stati, attività specifiche, gate di uscita, dipendenze condivise, regole economiche e Definition of Done.
+- Il programma mantiene tutte le divisioni e lo scope approvato; le ondate sono dipendenze d'integrazione, non sospensioni o cancellazioni delle altre divisioni.
+- La matrice è derivata dai 33 record di `ecosystem/cost-funding-matrix.json` e dagli 89 mapping di `ecosystem/module-economic-traceability.json`; non presenta come implementati lavori ancora da fare e non inventa preventivi, partner, clienti o ricavi.
+- Stato di partenza: 89 mapping, 1 modulo `active`, 10 `beta`, 78 `planned`; setup non quotato e costi ricorrenti non auditati. Margini e readiness restano da dimostrare con prove.
+- Guardrail: nessuna spesa, provider a pagamento, contratto, campagna o pubblicazione senza approvazione; cashback/reward monetari solo con fondi partner coperti e riconciliati.
+
+
+## Addendum 30/12/2026 — crosswalk commerciale per tutte le 33 divisioni
+- Esteso `ecosystem/division-monetization-map.json` con `economicDivisionCoverage`: una riga per ciascuna delle 33 divisioni economiche, riferimenti ai modelli commerciali già classificati e flag `classificationOnly`.
+- Aggiunto `scripts/test-33-division-commercial-coverage.cjs`, registrato come `npm run test:33-division-commercial-coverage` e inserito nel gate CI `native-app-check.yml`.
+- Il controllo confronta ID e nomi con `cost-funding-matrix.json`, richiede copertura esattamente una volta di ciascuna divisione, riferimenti validi e non attivazione della monetizzazione live.
+- La classificazione è un crosswalk commerciale preliminare: non prova che i modelli siano attivati, che esistano contratti/partner o che generino ricavi; nessun costo o attivazione è autorizzato.
+
+
+## Addendum 30/12/2026 — contratti di completamento per 89 moduli / 445 workspace
+- Esteso `ecosystem/module-specifications.json`: ciascuno degli 89 moduli ora contiene un contratto di accettazione per ognuno dei 445 workspace, criteri di completamento del modulo, evidenze obbligatorie e regole che impediscono di confondere specifica con implementazione.
+- Aggiunto `scripts/test-module-completion-contracts.cjs`, registrato come `npm run test:module-completion-contracts` e inserito nella pipeline `native-app-check.yml`.
+- Il controllo verifica corrispondenza uno-a-uno con il registro e i mapping economici, completezza dei workspace e presenza dei criteri/evidenze per tutti i moduli.
+- Stato dichiarato esplicitamente: acceptance criteria definiti; implementazione e QA non certificati. Nessun gate economico o di rilascio viene rimosso; nessuna spesa o attivazione viene autorizzata.
+
+
+## 30/12/2026 — Piano accelerato V2 e produzione Games immediata
+- CASHUP_ACCELERATED_33_DIVISION_AND_GAMES_PRODUCTION_PLAN_2026-12-30_V2.md: calendario accelerato per 33 divisioni, decorrenza immediata 30/12, target anticipati, milestone verificabili e produzione reale Games avviata subito. Supera il precedente stop all'espansione Games senza dichiarare giochi già prodotti o test superati.
+
+
+## 30/12/2026 — Primo incremento di produzione Games
+- **Evidenza repository:** creato il pacchetto proprietario games/products/rally-frontier/ con game.json, README, motore iniziale src/index.js e test/engine.test.mjs. Il gioco usa un motore deterministico di guida rally, accelerazione/frenata/sterzo, danni fuori pista, checkpoint, punteggio e interfaccia canvas responsive con controlli touch/tastiera.
+- **Stato corretto:** in_development; non ancora integrato nella navigazione CASHUP, nel cloud save o nei tornei; non release-verified e non conteggiato come gioco completo.
+- **Policy aggiornata:** games/catalog-policy.json registra la decisione utente di produzione immediata; games/mini-games/README.md, games/FACTORY.md e games/PLAYABLE_GAMES.md ricevono addendum append-only che superano il precedente blocco all'espansione.
+- **CI:** aggiunto lo script npm test:rally-frontier e il relativo step a cross-platform-check.yml. Non è stato osservato un run con job/test eseguiti sul commit finale; i test restano da eseguire e non sono dichiarati superati.
+- **Commit più recente al momento della registrazione:** 7b36d72d9d88a89910d56c812947b679afd05feb.
+
+
+
+## 30/12/2026 — Incremento mini-game Parcel Dash
+- Creato `games/mini-games/parcel-dash.html`: mini-game originale a tre corsie, consegna pacchi, ostacoli, round da 45 secondi, punteggio e record locale; controlli touch/tastiera e stato accessibile.
+- Creato `scripts/test-parcel-dash.cjs`; registrato `npm run test:parcel-dash` e aggiunto il controllo al workflow `cross-platform-check.yml`.
+- Aggiornati `games/catalog-policy.json`, `games/mini-games/catalog.json` e validator per distinguere cinque prototipi giocabili da zero mini-games release-verified. I quattro candidati iniziali restano invariati; Parcel Dash è un prototipo aggiuntivo della produzione in corso.
+- Stato: implementazione e test source-level aggiunti al branch; browser runtime, device QA e CI del commit finale ancora da verificare. Nessun titolo dichiarato pronto per release.
+
+
+## 30/12/2026 — Verifica Parcel Dash e stato CI
+- Ripetuti 11 controlli source-level sul file `games/mini-games/parcel-dash.html`: tutti 11 superati dopo la correzione della dichiarazione del timer.
+- Il controllo source-level verifica struttura delle tre corsie, round da 45 secondi, raccolta pacchi, ostacoli, clamp corsie, punteggio, record locale, controlli tastiera/touch, stato accessibile e replay. Non sostituisce test runtime/browser/device.
+- Workflow cross-platform per il commit `771695649913ea66bf824183f3608d56d3b6d641`: GitHub segnala `failure` ma l'endpoint Jobs restituisce zero job, quindi non è disponibile un risultato di test eseguibile; non classificato come fallimento del codice né come pass. Workflow native app validation `52645571201` risultava ancora in corso al controllo.
+- PR #47 resta aperta, draft e non unita. Nessun deploy o merge effettuato.
+
+
+## 30/12/2026 — Accelerazione straordinaria e nuova scadenza
+- Il fondatore anticipa il target complessivo CASHUP dal 30/06/2027 al 28/02/2027. Il vecchio target resta storico.
+- Tutte le 33 divisioni restano integralmente approvate e devono avanzare in parallelo; implementazione reale e produzione contenuti partono subito.
+- Nuova direttiva versionata: `docs/CASHUP_ACCELERATED_COMPLETION_DIRECTIVE_2026-12-30.md`, con checkpoint 31/12, 07/01, 14/01, 31/01, 14/02, 21/02 e 28/02.
+- La data è un obiettivo, non una garanzia; target giochi invariati (>25.000.000 main distinti completi e 20.000 mini-games distinti). Conteggi separati per concept/prototipo/completo/QA/release.
+- Reporting basato su commit, test realmente eseguiti, CI, QA manuale, blocker e costi; nessun falso completamento.
+- Restano invariati i gate: nessuna spesa, contratto, attivazione esterna, migrazione live, merge o deploy di produzione senza approvazione specifica.
+
+
+## Incremento verificabile — Rally Frontier edge-case test wave (30/12/2026)
+- Esteso `games/products/rally-frontier/test/engine.test.mjs` con cinque regressioni: clamp del delta temporale, progressione checkpoint, blocco dopo wreck, completamento e limite a 1.600 m, input temporale negativo/NaN.
+- File aggiornato con commit `cca123b4bb225d0cb1a3ccf07822890ba87a4a61` sul branch di lavoro.
+- I test sono stati aggiunti al sorgente, ma non è stata eseguita qui la suite Node né osservato un risultato CI per questo commit. Stato: test aggiunti, esecuzione pendente; Rally Frontier resta prototipo, non release-ready.
+- Nessuna modifica a Supabase live, nessun deploy, merge, spesa o attivazione provider.
+
+
+## Aggiornamento direttiva — 30 dicembre 2026
+- Nuova scadenza-obiettivo complessiva CASHUP: **31 gennaio 2027**, che sostituisce il target 28 febbraio 2027 (a sua volta successivo al 30 giugno 2027). Le date precedenti restano nella cronologia.
+- Esecuzione richiesta: simultanea su tutte le 33 divisioni, senza concentrare il lavoro su un singolo prodotto e senza eliminare/accorpare divisioni.
+- Board operativo: `ecosystem/33-division-execution-board-2027-01-31.json`; validatore: `scripts/test-33-division-deadline.cjs`; comando `npm run test:33-division-deadline`; CI `cross-platform-check.yml`.
+- Il board assegna a ciascuna divisione vertical slice entro 14/01, integrazione entro 21/01, feature freeze entro 27/01 e obiettivo di accettazione entro 31/01. È un piano di controllo, non prova di implementazione o completamento.
+
+
+## 30/12/2026 — Gate CI trasversale per tutte le suite CASHUP
+- Verificato che `package.json` registra 140 script `test:*` e che `scripts/run-cashup-quality-suite.cjs` li esegue con concorrenza limitata a quattro processi e timeout per suite.
+- Collegato il comando `npm run test:quality-suite` come job CI indipendente `quality-suite` nel workflow `.github/workflows/native-app-check.yml`; il job `android-release` ora dipende sia da `expo-check` sia da `quality-suite`.
+- Obiettivo: far emergere regressioni anche nelle divisioni e nei workspace non inclusi nei controlli nativi essenziali, prima di produrre l'APK di release.
+- La modifica è sul branch di lavoro e richiede un nuovo run GitHub Actions; nessun esito PASS viene anticipato. La suite automatica non sostituisce QA manuale/device, controlli provider, sicurezza operativa o approvazione al rilascio.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live.
+
+
+## 30/12/2026 — Correzione regressioni emerse dalla quality suite (136/139)
+- **Tassonomia giochi:** il test ha evidenziato che `games/catalog-index.json` riportava `launch_target_complete_games: 0`, in contrasto con la regola documentata di non fissare un numero di giochi main richiesto per il lancio. Corretto il campo a `null`; il conteggio effettivo `mainCatalogLaunchReadyGames: 0` resta distinto e non viene alterato.
+- **Asset grafico CI:** il job `quality-suite` è isolato dal job nativo che genera il PNG; aggiunto il passaggio di generazione del medesimo asset da SVG prima dei test, senza cambiare il design o il controllo di qualità.
+- **Catalogo commerciale:** riallineato il registro ai 89 moduli e alle 89 mappature economiche; aggiunti i cinque record mancanti: CASHUP Mini-Games, Competition Network, Machines & Mobility World, Electric Motors & Powertrain e Universal Customization Workshop. Tutti restano draft, senza prezzi, offerte pubblicate o attivazioni; diritti e costi non sono dichiarati verificati.
+- **Test:** sostituiti i conteggi fissi 84 con controlli dinamici basati sul registro moduli e aggiunti controlli di coerenza dei contatori sorgente.
+- **Stato:** fix committati sul branch; nuovo run CI richiesto tramite aggiornamento PR. Non si anticipa il risultato dei test.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live.
+
+
+## 30/12/2026 — Allineamento semantica target giochi e conteggio verificato
+- Il primo run con i tre fix precedenti ha mostrato che `validate-games.mjs` confrontava il campo `launch_target_complete_games` (target di lancio, non definito) con `launchReadyGames` (conteggio corrente), producendo un conflitto semantico.
+- Corretto il validator: il target main di lancio deve restare `null`; il conteggio attuale di giochi main release-verified viene confrontato separatamente con `currentReleaseVerifiedCount`.
+- Il target di lancio resta non numerico; il conteggio effettivo attuale resta 0. Nessun gioco è dichiarato pronto per la release da questa correzione.
+- Il nuovo run CI deve confermare il fix; nessun PASS anticipato.
+
+
+## 30/12/2026 — Anticipo scadenza CASHUP al 10/01/2027
+- Nuova scadenza obiettivo richiesta dall'utente: **10 gennaio 2027**, che sostituisce il 31 gennaio 2027 (e le precedenti date storiche restano documentate nella cronologia).
+- Modalità invariata: avanzamento parallelo su tutte le 33 divisioni, senza eliminare o accorpare ambiti approvati.
+- Checkpoint accelerati: 31/12 inventario e blocchi; 02/01 contratti condivisi e harness; 05/01 vertical slice; 07/01 integrazione; 09/01 feature freeze e prove release candidate; 10/01 decisione di accettazione basata su evidenze.
+- Aggiornati il board e il test automatico affinché controllino la nuova data e i checkpoint. La scadenza è un obiettivo molto aggressivo, non una garanzia: restano obbligatori test, QA, sicurezza, compliance e approvazioni effettive; nessun completamento viene dichiarato senza prove.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live autorizzati da questo aggiornamento.
+
+
+## 30/12/2026 — Anticipo scadenza CASHUP al 07/01/2027
+- Nuova scadenza-obiettivo complessiva richiesta dall'utente: **7 gennaio 2027**, che sostituisce il target 10 gennaio 2027. Tutte le date precedenti restano nella cronologia come target superati.
+- Restano integralmente confermate tutte le 33 divisioni e la modalità di lavoro parallelo; nessuna divisione eliminata, accorpata o ridotta.
+- Checkpoint compressi: 31/12 inventario; 02/01 contratti e harness; 04/01 vertical slice; 05/01 integrazione e regressione; 06/01 feature freeze e dossier; 07/01 accettazione basata su prove.
+- Board aggiornato per tutte le 33 divisioni e validatore `test:33-division-deadline` riallineato alla nuova data.
+- La data è un obiettivo estremamente aggressivo, non una garanzia. Test, QA, sicurezza, compliance, costi e approvazioni restano obbligatori; nessun completamento viene dichiarato senza evidenze.
+- Nessun merge, deploy, spesa, contratto, attivazione provider o modifica Supabase live autorizzati da questo aggiornamento.
+
+
+## 30/12/2026 — Compressione immediata del lavoro previsto entro il 02/01
+- Su richiesta dell'utente, le attività previste tra oggi e il 2 gennaio vengono anticipate e assegnate alla giornata odierna, 30/12/2026: inventario completo 33/33, mappa owner/workstream, dipendenze e blocker, contratti condivisi, harness/pipeline di test, criteri di accettazione e gate di sicurezza/costi.
+- Il checkpoint 31/12 e quello 02/01 sono rimossi dal calendario futuro e consolidati nel checkpoint odierno. Nessuna attività viene considerata conclusa per il solo fatto di averla ripianificata: occorrono commit, file, esiti di test e prove verificabili.
+- Restano: vertical slice 04/01, integrazione/regressione 05/01, feature freeze 06/01, accettazione 07/01. Scadenza complessiva 07/01/2027 e tutte le 33 divisioni in parallelo.
+- Se un deliverable non può essere verificato oggi, va segnalato come residuo/bloccato con causa e dipendenza, senza dichiararlo completato. Gate di sicurezza, QA, compliance, approvazioni e vincoli economici invariati.
+
+
+## Stato corrente giochi — decisione 30/12/2026
+- Target entro il 2027-01-07: **30.000.000 giochi principali completi e release-verified** + **25.000 mini-giochi completi e release-verified**, conteggiati separatamente.
+- Entrambi i cataloghi sono continuamente espandibili senza limite massimo prestabilito; i target sono milestone, non tetti.
+- Esecuzione in parallelo con tutte le 33 divisioni, deadline generale 2027-01-07.
+- Conteggi verificati correnti: main 20.000 concept / 16 prototipi / 0 release-verified; mini 20.000 concept indicizzati / 5 prototipi documentati / 0 release-verified. Mancano 5.000 concept mini da creare e validare; non creare placeholder.
+- Fonte decisionale e regole: CASHUP-GAMES-DECISIONS-2026-12-24.md, CASHUP_CHANGELOG_APPEND_ONLY.md, games/catalog-policy.json, games/catalog-index.json, games/mini-games/catalog.json e board ecosystem/33-division-execution-board-2027-01-31.json.
+- La CI più recente sul branch ha workflow cross-platform-check e product-workspaces in FAILURE senza job visibili via API; non dichiarare i test superati finché non è disponibile evidenza completa.
+
+## Addendum 2026-12-30 — standard universale milioni di livelli
+
+Nuova decisione utente approvata: ogni singolo gioco CASHUP, inclusi tutti i mini-giochi e ogni genere/categoria, deve offrire milioni di livelli/progressioni significative e durare potenzialmente anni. Baseline di progettazione: almeno 1.000.000 di unità giocabili per titolo, con progressione continua e nessun livello finale fisso. Per generi non lineari sono ammessi equivalenti significativi (stagioni, tornei, scenari, missioni, contratti, mastery, percorsi formativi). Non contare seed teorici, reskin, semplici numeri o contenuti non validati. Specifica canonica: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`. Requisito documentato; nessun gioco o livello è automaticamente considerato implementato/verificato.
+
+## Addendum 2026-12-30 — 30 milioni di livelli per gioco e aggiornamenti permanenti
+
+Decisione più recente: target minimo **30.000.000 di livelli/unità di progressione significative per ciascun gioco individuale**, mini-giochi inclusi; supera il precedente target di 1 milione per titolo. Progressione continuamente espandibile, senza livello finale fisso. Specifica: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e piattaforma CASHUP segue un ciclo permanente di evoluzione e aggiornamenti periodici. Governance: `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md` (monitoraggio continuo ove disponibile, backlog settimanale, readiness mensile, health review trimestrale, fix critici fuori ciclo, gate e approvazioni per i rilasci). Requisiti registrati; implementazione e prove per ciascun prodotto restano pendenti.
+
+
+## Decisione aggiornata 30/12/2026 — progressione 500M per titolo
+
+- Requisito corrente: 500.000.000 di livelli/unità equivalenti giocabili per ogni singolo gioco CASHUP, mini-giochi inclusi. Fonte canonica: games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md; policy/index JSON e validator devono restare allineati.
+- Aggiornamenti periodici permanenti per ogni divisione e prodotto CASHUP: ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md.
+- Registro append-only: CASHUP-20261230-500M-LEVELS-017 in docs/CASHUP_CHANGELOG_APPEND_ONLY.md; dettagli nel registro maestro.
+
+
+## 30/12/2026 — Standard universale sicurezza e anti-manomissione
+- Standard obbligatorio per tutte le 33 divisioni e l'intero ecosistema: `security/CASHUP_UNIVERSAL_SECURITY_AND_ANTI_TAMPER_STANDARD_2026-12-30.md`.
+- Include server-authority, anti-cheat, integrità di giochi/progressi/premi, verifica pagamenti ed entitlements lato server, identità/API/database, segreti, supply chain, IP, monitoraggio, incident response e recovery.
+- Requisito documentato; implementazione e prove per componente restano pendenti. Nessuna garanzia di invulnerabilità assoluta e nessun prodotto dichiarato security-ready senza evidenze.
+- Changelog: `CASHUP-20261230-UNIVERSAL-SECURITY-019`.
+
+
+## 30/12/2026 — Audit sicurezza live Supabase
+- Evidenza read-only: `security/CASHUP_LIVE_SECURITY_AUDIT_2026-12-30.md`.
+- Finding prioritari: scrittura client dei propri progressi gioco e conteggi passi; protezione password compromesse disabilitata; tre SECURITY DEFINER RPC eseguibili da authenticated; callback ad-reward pubblica a livello JWT e dipendente da HMAC; quattro tabelle senza FORCE RLS; payment/entitlement ledger non identificato nel public schema esaminato.
+- Remediation pendente; nessuna modifica live. Changelog `CASHUP-20261230-LIVE-SECURITY-AUDIT-021`.
+
+
+## 30/12/2026 — correzione del test UI/brand su PR #47
+- Finding CI sul commit `9e0f2a35cf8d02479d856db0fe75bed3f75cf870`: il test web/PWA richiedeva il PNG dell'icona nativa prima che la pipeline Android lo generasse dalla sorgente SVG.
+- Corretto `scripts/test-ui-brand-consistency.cjs` nel commit `5ac9d6b360ac18d1498458c507a130779e68650b`; il test controlla la sorgente SVG e la configurazione del PNG generato, mentre la build nativa verifica l'artefatto PNG effettivo.
+- CI sul nuovo commit avviata, esito ancora da verificare. Nessuna dichiarazione di test superato, nessun merge o deploy produzione.
+- Changelog append-only: `CASHUP-20261230-UI-BRAND-CI-FIX-022`.
+
+
+
+## 30/12/2026 — follow-up pipeline icona iOS e hardening npm
+- Normalizzato il path `./assets/cashup-app-icon.png` nel test UI/brand e aggiunta generazione PNG dall'SVG prima del prebuild iOS.
+- Aggiornati override e lockfile: `tar@8.2.3`, `minimatch@11.0.25`, per rimuovere i range vulnerabili rilevati dall'audit senza forzare major upgrade Expo/React Native.
+- Commit finale di questo gruppo: `13104150faf2ae06ae4993b77a6f62769e9b1ccd`.
+- CI sul commit finale queued/in progress; esito da verificare. Nessuna dichiarazione di sicurezza completa, nessun merge o deploy produzione.
+- Changelog append-only: `CASHUP-20261230-CI-ICON-DEPENDENCY-023`.
+
+
+
+## Current superseding decision — CASHUP Games 45M / 60K / 2B — 2026-12-30
+
+- Main-game target: **45,000,000 distinct, complete, genuinely playable and release-verified games by 2027-01-07**.
+- Mini-game target: **60,000 distinct, complete, genuinely playable and release-verified mini-games by 2027-01-07**, in a separate catalogue excluded from the main count.
+- Per-title progression: at least **2,000,000,000 meaningful and genuinely playable levels or genre-equivalent progression units** for every main game and every mini-game.
+- Both catalogues remain expandable without a fixed upper limit. These targets supersede 30M/25K and 500M per title for current operations; previous values remain historical.
+- Production status must remain evidence-based: last documented inventory main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 indexed concepts / 5 prototypes / 0 release-verified. The current inventory must be refreshed before reporting progress.
+- Canonical sources: games/catalog-policy.json, games/catalog-index.json, games/mini-games/catalog.json, games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md, games/FACTORY.md and the catalogue validators.
+
+## Additional recovery — 29–30 December: divisions, UX, taxonomy and security
+
+- All 33 divisions and the complete ecosystem remain approved and must not be reduced, removed or merged. W0–W9 are workstream groupings, not a reduction in division count.
+- The 29/12 checkpoint reports 89 modules and 33/33 divisions covered; a later snapshot records 1 active, 10 beta and 78 planned. Registry/specification coverage is not proof of implementation or live functionality.
+- Games taxonomy snapshot: 345 game families; approved discovery plan of 600 categories (100 authored plus 500 planned); a further 400 indexed records were proposals only, not approved categories. Keep authored, planned and proposed counts separate.
+- 29/12 Xiaomi APK: build 1.0.1 and emulator/CI smoke checks did not constitute physical acceptance. The user rejected the installed UI, launcher icon and step counter; arm movement still produced false steps. Do not treat the icon as final; points/rewards remain disabled until physical accuracy and server-side anti-fraud are demonstrated.
+- Brand: comparison remains open; 3D premium/mix direction, no final approval. Discussed visual elements (3D C, emerald/gold/deep-blue palette, icon without globe/text, splash with globe and “IL MOVIMENTO PREMIA”) are directions, not approval of a final asset.
+- Supabase: a promotional credit of USD 75 was mentioned with 2026-12-31 expiry; the user deferred redemption. Development must not stop because of the credit. No spending or live changes without authorization.
+- Workstreams: W0 repository/governance; W1 design; W2 account/security/privacy; W3 Steps/Wallet/Rewards; W4 marketplace/sellers/deals/auctions; W5 advertising/affiliate/partners; W6 Games/Motorsport; W7 BRAIN/AI/creator/media; W8 vertical products/internationalization; W9 operations/continuity.
+- Timeline history includes 30/06, 28/02, 31/01, 10/01 and 07/01. The recovery index records 07/01 as the accelerated overall target; the 33-division vertical-slice work was subsequently brought forward to 31/12. Dates are objectives, not proof of completion.
+- Security: universal standard applies to every section of all 33 divisions; threat models, server authority, least privilege, RLS/tenant isolation, secrets protection, anti-cheat/fraud/replay, payment/entitlement verification, supply-chain security, logging, alerting, backup/restore and incident response are mandatory. Never promise invulnerability.
+- 30/12 Supabase audit findings: client-writable game progress and step counts, leaked-password protection disabled, three SECURITY DEFINER RPCs requiring review, public-JWT ad-reward callback requiring HMAC/timestamp/replay verification, four tables without FORCE RLS, and payment/entitlement ledger not identified in the public schema examined. Audit was read-only; remediation remains pending; no live changes were made.
+- Governance remains append-only. Distinguish user decisions, assistant proposals, implemented, tested, verified, release-approved and live. No merge, deployment, publication, payment, provider activation, spending, contract or live database change without specific approval.
+
+
+## 30/12/2026 — riallineamento test tassonomia ai target Games correnti
+- Run quality suite sul commit 1052ffd8d64fb67e0b8b990eafd552d8f83a4ffc: 138/139 test superati; l'unico errore era test:game-taxonomy-expansion, che manteneva aspettative obsolete di 30M main e 25K mini.
+- Corretto il test ai target correnti 45M main e 60K mini, mantenendo distinti i conteggi attuali verificati dai target di consegna.
+- Dependency security verification PASS; native expo-check PASS; quality-suite FAIL per la sola asserzione tassonomia obsoleta; android-release SKIPPED per dipendenza dalla quality-suite. Cross-platform ancora pending al checkpoint; product-workspaces FAILURE senza job visibili, causa non determinata.
+- Nuovo run richiesto dal push della correzione; nessun PASS anticipato e nessun gioco/livello dichiarato completato.
+
+
+## Latest CASHUP GAMES expansion — 30/12/2026
+- **Active targets:** 90,000,000 distinct complete main games; 500,000 distinct complete mini-games in a separate catalogue; 100,000,000,000 meaningful playable progression units for every individual title, including mini-games. No fixed ceilings. The recorded target date remains 2027-01-07; it is an objective, not proof of completion.
+- **Supersession:** these values replace the prior 45M / 60K / 2B operational targets; all historical decisions remain in the append-only changelog and master ledger.
+- **Taxonomy:** 345 families retained; approved plan remains 600 categories (100 authored + 500 planned); 400 historical unapproved proposals retained; 100 new proposals (IDs 1001–1100) added. The discovery index now has 1,100 records: 600 approved-plan records + 500 unapproved proposals. New candidates are not silently approved or implemented.
+- **Expansion register:** `games/CASHUP_GAMES_EXPANSION_REGISTER_2026-12-30.md` contains 20 proposed umbrella sections, 100 new candidate categories, cross-cutting systems and the 100-billion progression architecture.
+- **Current evidence:** main 20,000 concepts / 16 prototypes / 0 release-verified; mini 20,000 concepts / 5 prototypes / 0 release-verified. No counter is inflated.
+- **Repository:** PR #47 remains the working PR; verify its current head and CI before further work. This update makes no merge, deployment, live DB change, spend or provider activation.
+- **Source of chronology:** `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`, event `CASHUP-20261230-GAME-90M-500K-100B-028`; master ledger updated append-only.
+
+
+## 30/12/2026 — ampliamento continuo CASHUP GAMES (150 nuove idee)
+
+- Creato `games/CASHUP_GAMES_EXPANSION_BACKLOG_ADDENDUM_2026-12-30.md`: 30 nuove sezioni candidate e 150 idee di categoria, più sistemi trasversali per gameplay, accessibilità, sicurezza competitiva, creator tools, localizzazione, live operations e continuità.
+- Aggiornato il registro di espansione principale con il riferimento all'addendum.
+- Governance tassonomia: 345 famiglie esistenti conservate; piano approvato 600 (100 definite + 500 pianificate); proposte non approvate 650 (400 storiche + 100 già indicizzate + 150 backlog-only). L'indice resta 1.100 record finché le 150 nuove proposte non saranno revisionate, approvate per l'indicizzazione e assegnate a ID stabili.
+- I 150 candidati non sono nuove famiglie, categorie approvate o giochi implementati. Nessun contatore di produzione o release-verification è stato aumentato.
+- Target attivi invariati: 90M giochi principali completi, 500K mini-giochi separati, 100B unità di progressione significative per titolo. La data 2027-01-07 resta un obiettivo, non una garanzia.
+- Nessun merge, deploy, modifica DB live, spesa, contratto o provider activation.
+
+
+## 30/12/2026 — correzione validatore tassonomia
+
+- CI quality suite sul commit precedente all'ultima correzione: 138/139 PASS; unico FAIL `test:game-catalog`.
+- Causa: `scripts/validate-games.mjs` manteneva assert obsoleti 1.000 record indicizzati / 400 proposte, mentre policy e indice correnti sono 1.100 record / 600 approvati nel piano / 500 proposte indicizzate.
+- Corretto il validatore nel commit `07aa66a3d7e8a6c1ca5b8ef06ae4b32ef19d8021`. CI per questo commit non ancora osservata al checkpoint.
+- Le 150 nuove idee backlog-only non sono comprese nei 500 record proposti indicizzati; restano non approvate e non indicizzate.
+
+
+## 2027-01-01 — Ampliamento integrale delle 33 divisioni
+- Programma di espansione: `ecosystem/CASHUP_33_DIVISIONS_EXPANSION_PROGRAM_2027-01-01.md`.
+- Include proposte e iniziative per ciascuna delle 33 divisioni, piattaforma condivisa, modelli economici da validare, standard universali di sicurezza/qualità e sequenza operativa.
+- Approvazione utente: procedere con ideazione e integrazione documentale su tutte le divisioni; ogni nuova idea resta proposta fino a promozione esplicita.
+- Non autorizza spese, contratti, pagamenti, attivazioni provider, modifiche DB live, merge, deploy o pubblicazioni esterne.
+- Consultare anche `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` evento `CASHUP-20270101-ALL-33-DIVISIONS-EXPANSION-030` e l'appendice più recente del Master Ledger.
+
+
+## 2027-01-01 — riallineamento documentale dei target CASHUP GAMES
+- `games/FACTORY.md`: aggiunto addendum append-only che riallinea il factory document ai target più recenti: 90.000.000 giochi principali completi, 500.000 mini-giochi completi separati e 100.000.000.000 unità di progressione significative per ciascun titolo.
+- Le formulazioni precedenti nel factory restano conservate come cronologia, ma sono esplicitamente superate dall'ultimo addendum.
+- Inventario documentato invariato: 20.000 concept main / 16 prototipi main / 0 release-verified; 20.000 concept mini / 5 prototipi mini / 0 release-verified. Nessun conteggio di completamento è stato incrementato.
+- La tassonomia resta 345 famiglie e piano di 600 categorie (100 definite + 500 pianificate); proposte non approvate restano separate.
+- L'aggiornamento è documentale; nessun gioco viene dichiarato completo, nessuna CI viene dichiarata superata senza run sul commit esatto.
+
+
+## 2027-01-01 — aggiornamento standard progressione e execution board
+- `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`: aggiunta Sezione 12 append-only che stabilisce 100.000.000.000 unità di progressione significative e realmente giocabili per ogni singolo titolo, principale o mini; i valori precedenti sono conservati come storico e superati.
+- `ecosystem/33-division-execution-board-2027-01-31.json`: allineati checkpoint del 7 gennaio e gate delle divisioni Games ai target 90M main / 500K mini separati / 100B per titolo.
+- Nessun conteggio di giochi o livelli è stato incrementato; l'inventario documentato resta 0 release-verified per entrambi i cataloghi.
+- Aggiornamento documentale soltanto; CI, fattibilità e completamento non dichiarati.
+
+
+## 2027-01-01 — fix diagnostica detector Steps
+- Corretto il salvataggio del numero di eventi detector effettivamente consumati nell'ultimo intervallo in `plugins/native/CashupStepCounterService.kt`.
+- Aggiunto controllo statico di regressione in `scripts/test-native-step-diagnostics.cjs`.
+- Aggiornato con appendice l'audit Steps del 29 dicembre: il fallback permissivo descritto nel testo originale è storico e non rappresenta il codice attuale; restano da eseguire prove fisiche e runtime.
+- Nessuna riattivazione di punti/premi e nessuna dichiarazione di test fisico superato.
+
+
+## 2027-01-01 — scadenza CASHUP fissata al 7 gennaio
+- Conferma utente: **7 gennaio 2027** è la data fissata per l'accettazione basata su prove e la decisione di rilascio di tutte le 33 divisioni.
+- Board aggiornata: `ecosystem/33-division-execution-board-2027-01-31.json` con `deadlineStatus=fixed-user-confirmed`, conferma del 1/1 e regola di accettazione evidence-based.
+- Registro decisione: evento `CASHUP-20270101-DEADLINE-RECONFIRMATION-034` nel changelog e nel master ledger.
+- La data è un obiettivo operativo, non una garanzia di completamento. Componenti non provate restano pending/blocked; nessuna riduzione delle 33 divisioni e nessuna autorizzazione implicita a operazioni finanziarie o di produzione.
+
+
+### 2027-01-01 — Fixed deadline and Games target reconciliation
+- Authoritative execution board: `ecosystem/33-division-execution-board-2027-01-31.json` (deadline 2027-01-07; all 33 divisions; Games milestones 90M main / 500K separate mini / 100B progression units per title).
+- Append-only history: `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`, event `CASHUP-20270101-DEADLINE-AND-GAME-BOARD-034`.
+- Status: planning board reconciled and JSON parsed; 33 divisions confirmed. Release-verified game counts remain zero and all stated Games targets remain unmet until independently evidenced. No product completion claim.
+
+
+## Ricerca commerciale internazionale — 2027-01-01
+- Registro pipeline globale, canali ufficiali, audit invii e vincoli di contatto: `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+- Aggiornamento append-only: `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`, evento `CASHUP-20270101-GLOBAL-PARTNER-PIPELINE-036`.
+- La scadenza-obiettivo 2027-01-07 resta un gate basato su evidenze; nessuna partnership o divisione si considera completata senza prova.
+
+
+## Partner e CI audit — 2027-01-01
+- Opportunità, canali ufficiali, ricevute ticket e stato invii: `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+- Audit workflow: run `product-workspaces.yml` falliti, jobs API vuota, root cause non determinata; non dichiarare CI superata.
+- Evento append-only: `CASHUP-20270101-PARTNER-AND-CI-AUDIT-038`.
+
+
+## Nuova ricerca partner e verifica CI — 2027-01-01
+- Opportunità travel, wellness, audio guide, outdoor, affiliate/offerwall e restrizioni: `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+- Audit CI: i run con Jobs API vuota non sono prova di fallimento dei test; commit 86c5... ha Cloudflare Pages success e check rimanenti in corso; commit 5ae4143... check in coda/in corso al momento della lettura.
+- Evento append-only: `CASHUP-20270101-PARTNER-RESEARCH-AND-CHECKS-039`.
+
+
+## Contatti Musement e Trainline — 2027-01-01
+- Due richieste commerciali non vincolanti inviate e verificate Gmail; dettagli e thread nel registro `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+- Evento append-only: `CASHUP-20270101-PARTNER-ENQUIRIES-040`.
+
+
+## Security audit root cause and new partner contacts — 2027-01-01
+- Audit CI failure root cause: npm audit detects 26 vulnerabilities including vulnerable ws/glob/minimatch dependency versions; exact Actions log findings and safe remediation requirements in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` event `CASHUP-20270101-SECURITY-AUDIT-ROOT-CAUSE-041`.
+- Partner pipeline expanded with Vynk, KKday, Seyyah Mobile and additional current routes; two non-binding enquiries verified as sent. Details in `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+
+
+## 33-division evidence snapshot — 2027-01-01
+- Full matrix appended to `ecosystem/CASHUP_33_DIVISIONS_EXPANSION_PROGRAM_2027-01-01.md`.
+- Verified 33/33 division mapping, 89/89 unique module mappings, 89 specifications, 445 workspaces; registry states 1 active / 10 beta / 78 planned. No release-completion claim.
+- Games release-verified counts remain zero for main and mini catalogs; targets unmet.
+- Event: `CASHUP-20270101-33-DIVISION-EVIDENCE-SNAPSHOT-046`.
+
+
+## Partner response audit — 2027-01-01
+- ConnectedYou sales handoff confirmed; Tradedoubler PS-2972, Adscend 459283, Partnerize 719578 acknowledged and pending review.
+- PIA, Decathlon, CJ Affiliate, Roambit, Simfare delivery failures; Holafly B2B mailbox unattended.
+- Pipeline updated with verified evidence and next actions; no approval/contract/revenue claimed.
+- Event: `CASHUP-20270101-PARTNER-REPLY-AUDIT-048`.

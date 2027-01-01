@@ -1,15 +1,13 @@
 name: CASHUP native app validation
 
 concurrency:
-  group: cashup-native-${{ github.ref }}
-  cancel-in-progress: true
+  group: cashup-native-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
 
 on:
   workflow_dispatch:
   push:
-    branches: [main, "feature/**", cashup-native-steps, fix/android-embedded-js-bundle]
-  pull_request:
-    branches: [main]
+    branches: [main, "integration/**", "feature/**", "fix/**"]
     paths:
       - "App.js"
       - "app.json"
@@ -23,6 +21,37 @@ on:
       - "scripts/**"
       - "sw.js"
       - "globalization.js"
+      - "assets/**"
+      - "autocare/**"
+      - "reputai/**"
+      - "localpost/**"
+      - "shared/**"
+      - "ecosystem/**"
+      - "governance/**"
+      - ".github/workflows/native-app-check.yml"
+  pull_request:
+    branches: [main, "integration/**", "feature/**"]
+    paths:
+      - "App.js"
+      - "app.json"
+      - "index.js"
+      - "package.json"
+      - "package-lock.json"
+      - "index.html"
+      - "NATIVE_STEPS.md"
+      - "plugins/**"
+      - "games/**"
+      - "scripts/**"
+      - "sw.js"
+      - "globalization.js"
+      - "assets/**"
+      - "autocare/**"
+      - "reputai/**"
+      - "localpost/**"
+      - "shared/**"
+      - "ecosystem/**"
+      - "governance/**"
+      - "docs/CASHUP-VISUAL-SYSTEM-2026-12-24.md"
       - ".github/workflows/native-app-check.yml"
 
 jobs:
@@ -35,7 +64,46 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm ci
+      - name: Verify dependency audit and patched node-forge
+        run: |
+          npm ls node-forge
+          npm audit --json > "$RUNNER_TEMP/cashup-npm-audit.json" || true
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/cashup-npm-audit.json", "utf8"));
+          const entries = Object.entries(report.vulnerabilities || {});
+          console.log("Dependency vulnerability count:", entries.length);
+          for (const [name, item] of entries) {
+            console.log(JSON.stringify({name, severity:item.severity, isDirect:item.isDirect, range:item.range, fixAvailable:item.fixAvailable, via:item.via}));
+          }
+          if (entries.some(([, item]) => item.severity === "high" || item.severity === "critical")) {
+            process.exitCode = 1;
+          }
+          NODE
+      - name: Validate vertical workspaces and economic safeguards
+        run: |
+          npm run test:reputaai
+          npm run test:autocare
+          npm run test:localpost
+          npm run test:flexible-monetization
+          npm run test:pricing-unit-economics
+          npm run test:capital-protection-policy
+          npm run test:cost-funding-matrix
+          npm run test:service-cost-register
+          npm run test:division-monetization-map
+          npm run test:33-division-commercial-coverage
+          npm run test:module-economic-traceability
+          npm run test:module-completion-contracts
+          npm run test:division-module-coverage
+          npm run test:competition-network-core
+          npm run test:competition-network
+          npm run test:revenue-reconciliation
       # Validates all indexed main-game shards and their authoritative index; concepts are not release-ready games.
+      - name: Generate and validate premium CASHUP launcher icon
+        run: |
+          npx --yes sharp-cli -i assets/cashup-app-icon.svg -o assets/cashup-app-icon.png resize 1024 1024
+          test -s assets/cashup-app-icon.png
+          file assets/cashup-app-icon.png
       - name: Validate CASHUP Games catalog
         run: node scripts/validate-games.mjs
       - name: Check native step-counter config plugin syntax
@@ -57,13 +125,30 @@ jobs:
       - name: Run Expo Doctor
         run: npx expo-doctor
 
+  # Run all registered test:* scripts across product, ecosystem, commerce, safety and platform workstreams.
+  quality-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate required PNG branding asset for independent quality job
+        run: npx --yes sharp-cli -i assets/cashup-app-icon.svg -o assets/cashup-app-icon.png resize 1024 1024
+      - name: Run all registered CASHUP quality suites (bounded parallelism)
+        run: npm run test:quality-suite
+
   android-release:
-    needs: expo-check
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    needs: [expo-check, quality-suite]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       # CI device tests must exercise the matching PR preview, not the old production page.
-      EXPO_PUBLIC_CASHUP_URL: https://integration-cashup-main-sync.cashup-859.pages.dev/
+      EXPO_PUBLIC_CASHUP_URL: https://fix-cashup-steps-accuracy-an.cashup-859.pages.dev/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -93,6 +178,8 @@ jobs:
           exit 1
       - name: Install dependencies
         run: npm ci
+      - name: Generate premium CASHUP launcher icon
+        run: npx --yes sharp-cli -i assets/cashup-app-icon.svg -o assets/cashup-app-icon.png resize 1024 1024
       - name: Generate Android native project
         run: CI=1 npx expo prebuild --platform android --non-interactive
       - name: Use the preinstalled JDK without the Foojay resolver plugin

@@ -45,3 +45,11 @@ I punti, cashback, denaro e premi basati sui passi restano sospesi finché accur
 
 ## Correzione del 26/12/2026 — chiarimento dell'utente
 L'utente conferma che nella prova sul POCO M7 4G i passi CASHUP erano corretti: era il conteggio manuale dell'utente a essere sbagliato. Il precedente confronto annotato come 20 passi reali / 38 conteggi NON costituisce quindi un'anomalia tecnica confermata e non va usato come evidenza di sovracontaggio. La prova più recente dell'utente è stata giudicata corretta. Restano valide le evidenze CI/build Android riportate sopra. Non è richiesta una correzione algoritmica sulla base del vecchio confronto. La verifica su dispositivo reale è considerata positiva secondo la conferma dell'utente, pur senza un log numerico indipendente.
+
+
+## Addendum 29/12/2026 — nuova segnalazione fisica: contatore non affidabile
+- L'utente segnala che, nella build installata, il contapassi registra circa 20–30 passi anche senza camminare, semplicemente muovendo il braccio da seduto o sdraiato. Il problema è confermato dall'uso reale e riapre il collaudo fisico; la precedente correzione del 26/12 che qualificava positivamente una prova non vale come chiusura del difetto attuale.
+- È stata individuata e ristretta la soglia permissiva del delta: da `4 passi/s + 30` a `3,2 passi/s + 2` di tolleranza. Il cambiamento è solo una prima protezione contro incrementi implausibili e deve ancora passare test automatici e fisici.
+- Nuovo criterio: 15 minuti fermo (0 passi), 100 oscillazioni braccio senza camminare (massimo 2 falsi), 100 e 1.000 passi reali (obiettivo entro ±5%), ripetendo telefono in mano/tasca e app in background.
+- L'utente segnala anche che l'interfaccia installata appare anonima, poco intuitiva e visivamente scadente. È stata iniziata una revisione visiva condivisa per home e catalogo ecosistema; non è ancora una revisione completa di tutte le 84 aree.
+- Nessun premio attivato; nessun deploy produzione o modifica Supabase live.

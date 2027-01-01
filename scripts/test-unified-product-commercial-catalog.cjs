@@ -10,9 +10,11 @@ const trace=read('ecosystem/module-economic-traceability.json');
 const policy=read('ecosystem/revenue-rights-licensing-policy.json');
 assert.equal(catalog.catalogId,'cashup-unified-product-commercial-catalog');
 assert.equal(catalog.products.length,modules.modules.length);
-assert.equal(catalog.products.length,84);
-assert.equal(new Set(catalog.products.map(x=>x.moduleId)).size,84);
-assert.equal(trace.mappings.length,84);
+assert.equal(catalog.products.length,modules.modules.length);
+assert.equal(new Set(catalog.products.map(x=>x.moduleId)).size,modules.modules.length);
+assert.equal(trace.mappings.length,modules.modules.length);
+assert.equal(catalog.sourceRegistries.productModules.moduleCount,modules.modules.length);
+assert.equal(catalog.sourceRegistries.moduleEconomicTraceability.mappingCount,trace.mappings.length);
 for(const module of modules.modules){
  const item=catalog.products.find(x=>x.moduleId===module.id);
  const mapping=trace.mappings.find(x=>x.module_id===module.id);

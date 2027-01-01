@@ -59,3 +59,34 @@ Preservare giochi da tavolo e carte (dama, bocce, dadi, scacchi, domino, mahjong
 - Non sviluppare altri giochi, non aggiungere varianti e non investire altro tempo nell'espansione del catalogo finché non sarà completato il resto dell'ecosistema CASHUP.
 - La modifica riguarda il perimetro del lancio e la priorità temporale; non cancella la visione di lungo periodo dei cataloghi. I precedenti target restano nella cronologia, ma non sono gate attivi del lancio corrente.
 - Stato tecnico: i quattro HTML sono stati rifiniti con fallback per storage locale e correzioni di input/tastiera. Restano necessari test automatici eseguiti, prova runtime, verifica su dispositivi reali, accessibilità e regressione. Non dichiarare i giochi release-verified prima delle evidenze.
+
+
+## Addendum — expanded 2027-01-07 milestones and continuous growth (2026-12-30)
+
+- **Source:** explicit latest user decision in conversation on 2026-12-30.
+- **Main games:** at least **30,000,000 distinct complete games** release-verified by 2027-01-07.
+- **Mini-games:** at least **25,000 distinct complete mini-games** release-verified by 2027-01-07, in a separate catalogue excluded from the main-game total.
+- **Expansion:** both catalogues remain continuously expandable without a fixed upper limit. The 30M and 25K values are milestones, not ceilings.
+- **Parallel execution:** game production and QA run in parallel with all 33 CASHUP divisions; the shared acceptance deadline remains 2027-01-07.
+- **Counting rule:** only independently implemented, distinct, complete and release-approved games count. Concepts, prototypes, procedural variants, reskins and index entries do not count.
+- **Current evidence at decision time:** main catalogue 20,000 concepts, 16 prototypes, 0 release-verified; mini catalogue 20,000 concepts, 5 documented prototypes, 0 release-verified. The mini catalogue remains indexed at 20,000 until 5,000 additional distinct concepts are actually authored and validated; no placeholder records are to be fabricated.
+- **Status:** requirement approved; targets unmet; feasibility not guaranteed; all QA and release gates remain mandatory.
+
+## Decision addendum — millions of levels in every game — 2026-12-30
+
+The user explicitly requires every CASHUP game of every genre and category, including mini-games, to provide **millions of levels** and progression designed to sustain play for years. This is a per-title requirement, not a combined catalogue total. The engineering acceptance baseline is at least 1,000,000 meaningful playable level-equivalent units per individual game, continuously expandable without a fixed final level.
+
+For genres without conventional levels, meaningful equivalents include seasons, tournaments, missions, scenarios, contracts, expeditions, mastery tiers, leagues and learning challenges. Content must add genuine gameplay variation and progression; simple number increments, reskins, cosmetic changes, unvalidated random combinations or theoretical seeds do not count. The generator/content pipeline must validate solvability, fairness, difficulty, duplication, persistence, accessibility and runtime quality.
+
+This requirement is independent of catalogue milestones (30,000,000 main games and 25,000 mini-games by 2027-01-07). It is a design and release-acceptance requirement, not evidence that current games already meet it. Canonical technical standard: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+## Superseding decision addendum — 30 million levels per game and continuous evolution — 2026-12-30
+
+The user's latest explicit instruction supersedes the earlier one-million-per-title baseline: every individual CASHUP game of every genre and category, including each mini-game, must target **at least 30,000,000 meaningful playable progression units**. This is per title, not a catalogue aggregate, and remains continuously expandable beyond 30 million. The full technical definition, genre-equivalent units, validation and evidence rules are in `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+The user also requires permanent periodic evolution for every CASHUP game, app, product, service, platform and division: new features and content, implementations, corrections, security/privacy, compatibility, accessibility, performance and maintenance. Governance and release cadence are defined in `ecosystem/CONTINUOUS_PRODUCT_EVOLUTION_STANDARD.md`. Planned work must be distinguished from implemented, tested, approved and released work; production releases require their applicable gates and approvals.
+
+
+## Superseding decision addendum — 500 million levels per game — 2026-12-30
+
+The user's latest explicit instruction raises the target to **500,000,000 meaningful playable progression units for every individual CASHUP game**, across every genre and category, including every mini-game. This supersedes the earlier per-title targets of 1,000,000 and 30,000,000. It is not a pooled total and is not an upper ceiling: progression remains continuously expandable beyond 500 million. The target is independent of catalogue milestones (30,000,000 main games and 25,000 mini-games). No title is considered compliant until actual content or a validated generation pipeline demonstrates the required playable progression. Canonical standard: `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.

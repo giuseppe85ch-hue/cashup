@@ -1,7 +1,8 @@
 name: CASHUP product workspace checks
 on:
+  workflow_dispatch:
   pull_request:
-    branches: [main, "integration/**"]
+    branches: [main, "integration/**", "feature/**"]
     paths:
       - "games/motorsport/**"
       - "scripts/test-motorsport-world.cjs"
@@ -41,7 +42,7 @@ on:
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
-    branches: ["integration/**", "feature/**"]
+    branches: ["integration/**", "feature/**", "fix/**"]
     paths:
       - "games/motorsport/**"
       - "scripts/test-motorsport-world.cjs"
@@ -117,7 +118,7 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
-      - name: Validate CASHUP Games launch scope: four existing mini-games only; 20K long-term catalogue preserved
+      - name: Validate CASHUP game catalogue: 90M main-game and 500K separate mini-game milestones; 100B playable progression units per title; evidence-based current counts
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
