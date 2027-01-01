@@ -5881,6 +5881,457 @@
         "Do not apply or promote until a live application route, Italy eligibility, attribution, approved promotional methods and written terms are confirmed."
       ],
       "contactRoute": "https://partnercommerce.com/offers/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Fixed or percentage commission on a referred student's first lesson purchase.",
+        "currency": "EUR",
+        "rateOrFormula": "Variable fixed amount or percentage; individual offer visible after approval.",
+        "attribution": "Tracked referral link; cookie window not stated on reviewed page.",
+        "threshold": "Not confirmed",
+        "schedule": "Monthly by the 10th for previous month's earnings, per programme page.",
+        "reversalTerms": "Confirm cancellations, refunds and invalid referrals."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-PREPLY-LANGUAGE-LEARNING-0108",
+      "brand": "Preply Affiliate Program",
+      "officialWebsite": "https://preply.com",
+      "country": "Global (territory acceptance to confirm)",
+      "region": "global",
+      "sector": "education_training",
+      "commercialRoute": "direct_affiliate",
+      "proposedPlacement": "Language learning and tutor marketplace recommendations in CASHUP internationalization, education, travel preparation and skills-learning areas.",
+      "revenueModels": [
+        "cpa",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://lp.preply.com/affiliate/",
+      "publisherRequirements": [
+        "Application with publisher/contact details and intended promotional channels; approval required before tracking links are issued.",
+        "Commission is a fixed amount or percentage of the first lesson purchase; higher referral volume may affect commission.",
+        "Payment is described as monthly by the 10th for prior-month earnings; confirm payout method, threshold and country eligibility."
+      ],
+      "contactRoute": "https://lp.preply.com/affiliate/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Commission on eligible course/package sales.",
+        "currency": "USD",
+        "rateOrFormula": "20% rebate/coupon/PPC; 40% content-led; up to 60% top tier, subject to eligibility and approval.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm refunds, cancellations, chargebacks and attribution reversals."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-ROCKETLANGUAGES-AFFILIATE-0109",
+      "brand": "Rocket Languages Partner Program",
+      "officialWebsite": "https://www.rocketlanguages.com",
+      "country": "Global (publisher and territory acceptance to confirm)",
+      "region": "global",
+      "sector": "education_training",
+      "commercialRoute": "direct_affiliate",
+      "proposedPlacement": "Language-learning courses and travel/culture learning recommendations in CASHUP language, travel, education and international community experiences.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.rocketlanguages.com/partner-program",
+      "publisherRequirements": [
+        "Programme advertises 20% for rebate/coupon and PPC partners, 40% for content-led partners and 60% for selected top-performing partners.",
+        "For initial 40% content tier, programme asks for a website with more than 10 pages or an established social following above 1,000.",
+        "Confirm Italy availability, attribution, product exclusions, payment threshold and tier approval."
+      ],
+      "contactRoute": "https://www.rocketlanguages.com/partner-program"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Commission on qualifying product purchases.",
+        "currency": "USD",
+        "rateOrFormula": "Average 6% advertised; actual campaign/product terms to confirm.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm returns, refunds, cancelled orders and commission reversals."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-RENOGY-SOLAR-AFFILIATE-0110",
+      "brand": "Renogy Solar Affiliate Program",
+      "officialWebsite": "https://www.renogy.com",
+      "country": "Global availability to confirm; reviewed programme site US-oriented",
+      "region": "north_america",
+      "sector": "energy_sustainability",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Solar, off-grid energy, portable power and energy-resilience product recommendations in CASHUP home, mobility, outdoor and sustainability content; only where products and local warranties are appropriate.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.renogy.com/pages/affiliate-program",
+      "publisherRequirements": [
+        "Apply through Impact; approval required before affiliate promotion.",
+        "Programme advertises average 6% commission on qualifying purchases; actual product and campaign rates may vary.",
+        "Confirm Italian shipping, product availability, warranty, returns, VAT and local compliance before recommending."
+      ],
+      "contactRoute": "https://www.renogy.com/pages/affiliate-program"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Commission on eligible new-customer travel insurance policy base premium.",
+        "currency": "GBP",
+        "rateOrFormula": "Up to 12% of base premium excluding IPT for qualifying policies; exclusions apply.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm cancellations, cooling-off refunds, claims-related restrictions and clawbacks."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-INSUREANDGO-TRAVEL-INSURANCE-0111",
+      "brand": "InsureandGo Affiliate Program",
+      "officialWebsite": "https://www.insureandgo.com",
+      "country": "United Kingdom (Italy publisher and customer eligibility to confirm)",
+      "region": "europe_eea",
+      "sector": "insurance",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Travel insurance information and quote referrals only in relevant travel-planning flows, with clear disclosures and no advice, underwriting or policy intermediation by CASHUP.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.insureandgo.com/affiliates/",
+      "publisherRequirements": [
+        "Affiliate network application and advertiser approval required.",
+        "Advertises up to 12% commission on eligible new-customer policy base premium excluding Insurance Premium Tax; medical-condition cover and optional extras excluded from the stated calculation.",
+        "UK product and regulated distribution; confirm Italian publisher and customer territorial eligibility and regulatory boundaries before any placement."
+      ],
+      "contactRoute": "https://www.insureandgo.com/affiliates/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Commission on eligible referred service sales.",
+        "currency": "USD",
+        "rateOrFormula": "30% advertised; programme terms and current rate to confirm.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm cancellations, refunds and invalid referrals."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-DROPS-LANGUAGE-APP-0112",
+      "brand": "Drops Language Learning Affiliate Program",
+      "officialWebsite": "https://languagedrops.com",
+      "country": "Global eligibility to confirm",
+      "region": "global",
+      "sector": "education_training",
+      "commercialRoute": "direct_affiliate",
+      "proposedPlacement": "Language-learning app recommendations for CASHUP Kids, travel, education and multilingual experiences; age-appropriate promotion and parental safeguards required for children.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.languagedrops.com/affiliates",
+      "publisherRequirements": [
+        "Publisher should have a website, vlog or social accounts related to travel, language learning, education or parenting.",
+        "Minimum audience/subscriber requirement is referenced but exact threshold must be confirmed.",
+        "Programme advertises 30% commission on referred service sales; terms reserve right to change rates with advance notice."
+      ],
+      "contactRoute": "https://www.languagedrops.com/affiliates"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Commission on confirmed eligible sales.",
+        "currency": "USD",
+        "rateOrFormula": "50% advertised; verify basis, product scope and tier terms.",
+        "attribution": "Extended cookie is advertised; exact duration not confirmed in reviewed page.",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm refund, cancellation and chargeback rules."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-PROMOVA-LANGUAGE-LEARNING-0113",
+      "brand": "Promova Affiliate Program",
+      "officialWebsite": "https://promova.com",
+      "country": "Global eligibility to confirm",
+      "region": "global",
+      "sector": "education_training",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Language-learning subscriptions and education content within CASHUP multilingual, travel and everyday-learning divisions.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://promova.com/online/affiliate",
+      "publisherRequirements": [
+        "Application and personalized review; promotional assets and tracking links are supplied after approval.",
+        "Programme advertises 50% commission on confirmed sales; tier rules and eligible products require confirmation.",
+        "No public proof of Italy acceptance or incentivized/cashback traffic permission reviewed."
+      ],
+      "contactRoute": "https://promova.com/online/affiliate"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Commission per eligible app subscription or Babbel Live subscription sale.",
+        "currency": "EUR",
+        "rateOrFormula": "Up to €75 per app subscription and €80 per Babbel Live subscription advertised on UK page; confirm current market-specific amounts.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm refunds, cancellations and chargebacks."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-BABBEL-PARTNER-PROGRAM-0114",
+      "brand": "Babbel Partner Program",
+      "officialWebsite": "https://www.babbel.com",
+      "country": "United Kingdom page; other territories to confirm",
+      "region": "europe_eea",
+      "sector": "education_training",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Language-learning subscriptions and Babbel Live education recommendations in CASHUP multilingual learning and travel preparation.",
+      "revenueModels": [
+        "cpa",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://uk.babbel.com/babbel-partner-program",
+      "publisherRequirements": [
+        "Affiliate publisher application and acceptance required.",
+        "UK programme page advertises up to €75 per app subscription sale and €80 per Babbel Live subscription; rates, currency and territory-specific eligibility may differ.",
+        "Confirm Italy availability, payout currency, approved promotional channels and restrictions before activation."
+      ],
+      "contactRoute": "https://uk.babbel.com/babbel-partner-program"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Recurring referral commission plus conditional performance tiers/bonuses.",
+        "currency": "USD",
+        "rateOrFormula": "25% recurring for one year advertised; promotional tier up to 125% per sale, conditions require written confirmation.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm subscription cancellations, refunds, chargebacks and tier clawbacks."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-HELIUM10-ECOMMERCE-SAAS-0115",
+      "brand": "Helium 10 Affiliate Program",
+      "officialWebsite": "https://www.helium10.com",
+      "country": "Global eligibility to confirm",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "direct_affiliate",
+      "proposedPlacement": "E-commerce seller research, marketplace analytics and seller-operations software recommendations in CASHUP merchant, seller and commerce workspaces.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.helium10.com/affiliate-program/",
+      "publisherRequirements": [
+        "Affiliate application and approval required; programme is oriented toward ecommerce educators, creators and seller communities.",
+        "Advertises 25% recurring commission for one year and tiered commissions up to 125% per sale; verify what the 125% promotion applies to and whether it is time-limited or conditional.",
+        "Confirm attribution, tier thresholds, payout terms and Italian publisher eligibility."
+      ],
+      "contactRoute": "https://www.helium10.com/affiliate-program/"
     }
   ]
 }
