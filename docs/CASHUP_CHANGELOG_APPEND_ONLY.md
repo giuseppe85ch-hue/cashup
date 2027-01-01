@@ -2509,3 +2509,8 @@ undefined
 - Esteso il test `scripts/test-merge-2048.cjs` con due asserzioni di regressione. Commit UI `6cab4f1e2436dfc7b516e219ff74c4526b240815`; commit test `0d58c3195c7bb33b2002547afdf7bf9a7307e56a`. Il test resta in attesa di verifica CI sull'head esatto.
 - Stato: implementato nel branch, non ancora CI-verificato; Merge 2048 resta prototipo e non release-verified. Nessun conteggio di giochi completi modificato.
 - Nessun merge/deploy, modifica live, attivazione premi/pagamenti, spesa o accordo commerciale.
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-RUNTIME-RESTORE-REGRESSIONS-132
+- Rafforzato il test di Merge 2048 con due casi runtime tramite VM/browser mock: un salvataggio standard con contatore challenge-only nello snapshot undo e una sfida con snapshot undo oltre il limite mosse devono essere scartati al ripristino.
+- Test aggiornato in `scripts/test-merge-2048.cjs`; commit codice/test: `61785f1bfa532acaaedc971c88957c3b36a9764c`. La verifica CI sul nuovo commit è in attesa; nessun esito PASS viene anticipato.
+- Merge 2048 resta prototipo; nessun conteggio di giochi completi o release-verified cambia. Nessun merge, deploy, attivazione live, spesa o impegno commerciale.
