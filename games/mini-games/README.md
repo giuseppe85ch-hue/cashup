@@ -63,7 +63,7 @@ The 2026-12-26 pause on additional mini-game development is superseded by the us
 ## Immediate production batch — Parcel Dash (2026-12-30)
 
 - File: `parcel-dash.html`.
-- Original lane-switching courier game: 45-second rounds, three lanes, collectible parcels, obstacle avoidance, score and local best record.
+- Original lane-switching courier game: 45-second rounds, three lanes, collectible parcels, obstacle avoidance, score and local best record. Added a pause/resume control (also Spacebar) and a delivery-combo multiplier that rises to 5× after consecutive parcel pickups and resets on obstacle collisions.
 - Controls: accessible touch buttons and keyboard arrows/A/D.
 - Verification: `npm run test:parcel-dash` checks the gameplay structure, controls, persistence and accessibility markers. This is a source-level regression check, not a substitute for browser runtime, real-device or release QA.
 - Status: additional fifth playable prototype in the ongoing production batch; the original four remain the initial launch candidates. It is not release-verified and is not included in the initial four-game launch gate.
