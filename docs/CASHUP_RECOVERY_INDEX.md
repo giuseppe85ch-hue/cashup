@@ -1296,3 +1296,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Reconciled the prospect to the verified non-binding email sent to avy@easunpower.com on 2027-01-01: stage contacted, outreachStatus submitted, responseStatus none, approval not applied, agreement none.
 - Extended scripts/test-global-revenue-prospects.cjs to require the EASUNPOWER record and its actual sent-email status. Registry total is now 64 unique records.
 - No account, approval, campaign, agreement, purchase, integration, spend or revenue is claimed.
+
+ 
+## 2027-01-01 — 64-prospect registry CI threshold (event 096; CASHUP-20270101-64-PROSPECT-CI-THRESHOLD-096)
+- Added a regression assertion that the global revenue registry retains at least 64 distinct prospects, including the seven event-090 IDs and EASUNPOWER event-095 contact status.
+- This is a minimum coverage gate, not a revenue or partner-approval claim. All entries remain subject to the existing schema, evidence, approval, agreement, cashback permission and payout reconciliation checks.
+- Verify the CI run on the resulting test commit before treating the 64-prospect registry as CI-validated.
