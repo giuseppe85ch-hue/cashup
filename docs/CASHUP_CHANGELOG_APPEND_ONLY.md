@@ -1787,3 +1787,14 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Static cross-check confirmed every `npm run` command referenced by this workflow exists in the branch's `package.json` scripts (16 unique commands; no missing script names).
 - The prior workflow run `53076169866` remains failed; the connected GitHub API returned no visible job records, so the failing step/root cause cannot be established from available evidence. This label correction does not claim to fix that failure or prove CI passing.
 - No test suite executed in this session; no merge, deploy, production mutation, spending or provider activation.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-PARTNER-PIPELINE-036
+- **Origine:** autorizzazione esplicita dell'utente a estendere la ricerca internazionale e svolgere contatti commerciali non vincolanti; conferma della scadenza-obiettivo 2027-01-07.
+- **Tipo:** direttiva operativa + evidenza di ricerca commerciale + audit Gmail.
+- **Esito:** creato `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md` con canali ufficiali impact.com, Airalo, Nomad, Roamify, Vynk, CJ, Roamless e GigSky; inclusi link ai 10 destinatari unici della nuova batch e le eccezioni duplicate/bounce.
+- **Verifica Gmail:** ricerca `after:2026/12/31 from:me` ha restituito 39 thread, includendo messaggi precedenti, duplicati e invii non consegnati; il numero non rappresenta nuovi contatti validi. Nessun accordo, risposta, approvazione partner o ricavo provato.
+- **Conformità:** non effettuare invii promozionali massivi a indirizzi pubblici/scraped; il Garante ha ribadito art. 130 e necessità del consenso. Preferire portali ufficiali e canali opt-in.
+- **Limiti:** nessuna iscrizione o accettazione di termini, spesa, contratto, esclusiva, attivazione provider o integrazione eseguita.
+- **Scadenza:** 2027-01-07 resta obiettivo di pianificazione e gate di evidenza, non garanzia di completamento.
+- **Stato:** documented; research pipeline created; external partnership status unchanged.
