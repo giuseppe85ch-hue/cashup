@@ -2124,3 +2124,9 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Pond5 public payout page reviewed: 30% non-exclusive video, 40% exclusive video, 30% other listed media, 20% dataset earnings; published payout date is the 15th monthly. Minimum threshold still requires confirmation.
 - Canva official Italian help page reviewed: usage-based monthly royalty pool; template applications require portfolio and are beta; element creator signups currently paused. Payout thresholds depend on method. No claim of open signup for every category.
 - Rights gate: submit only CASHUP-owned original assets with cleared rights; review contributor licence scope, exclusivity, AI/content rules, tax and payout terms before any submission. No licensing transfer or account activation is authorised by this record.
+
+
+## 2027-01-01 — CASHUP-20270101-CREATOR-RECORD-FIX-080
+- CI on the 10-prospect registry correctly detected malformed creator prospect records: the `publisherRequirements` fields had been written as strings instead of arrays, and the proposed placement/contact route fields were not sufficiently separated.
+- Corrected Adobe Stock, Pond5 and Canva Creator records: requirements are now arrays, placement descriptions are explicit, and contact routes point to the official contributor pages/help route. Their statuses remain researched only.
+- This correction is driven by the failing test evidence; re-run CI against the corrected registry before treating the 10-record pipeline as validated.
