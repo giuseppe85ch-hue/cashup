@@ -44,6 +44,7 @@ function validate(p){
      if(!(f in v))continue;const x=v[f];
      if(fd.enum&&!fd.enum.includes(x))errors.push(k+"."+f+": invalid enum");
      if(fd.type==="string"&&typeof x!=="string")errors.push(k+"."+f+": must be string");
+     if(fd.pattern&&typeof x==="string"&&!new RegExp(fd.pattern).test(x))errors.push(k+"."+f+": pattern mismatch");
      if(Array.isArray(fd.type)&&!fd.type.some(t=>t==="null"?x===null:typeof x===t))errors.push(k+"."+f+": invalid type");
      if(fd.type==="boolean"&&typeof x!=="boolean")errors.push(k+"."+f+": must be boolean");
      if(fd.format==="uri"&&typeof x==="string"){try{const u=new URL(x);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{errors.push(k+"."+f+": invalid URL")}}
