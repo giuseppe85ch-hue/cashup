@@ -27,7 +27,21 @@ for(const key of ["official_source_url","checked_at","territory_eligibility","pu
  assert.ok(registry.requiredEvidence.includes(key),"missing evidence field "+key);
 for(const key of ["no_unapproved_spend","no_unlicensed_financial_intermediation","no_cashback_without_partner_funding_and_written_permission","no_personal_data_resale","no_revenue_claim_without_reconciled_payout","no_mass_unsolicited_email"])
  assert.equal(registry.guardrails[key],true,"missing commercial guardrail "+key);
-assert.deepEqual(registry.prospects,[],"registry seed must not fabricate prospects");
+assert.ok(Array.isArray(registry.prospects)&&registry.prospects.length>0,"sourced prospect registry must be populated");
+const prospectIds=new Set();
+for(const prospect of registry.prospects){
+ assert.ok(prospect.id&&typeof prospect.id==="string","each prospect needs a stable ID");
+ assert.ok(!prospectIds.has(prospect.id),"duplicate prospect ID: "+prospect.id);
+ prospectIds.add(prospect.id);
+ assert.ok(/^https:\/\//.test(prospect.officialSourceUrl),"each prospect needs an official HTTPS source");
+ assert.ok(/^2027-01-01$/.test(prospect.checkedAt),"each prospect needs a dated research check");
+ assert.ok(["researched","contacted"].includes(prospect.stage),"seed prospects must remain research/contact stage");
+ assert.notEqual(prospect.approvalStatus,"approved","no unverified approval may be recorded");
+ assert.notEqual(prospect.agreementStatus,"signed","no unverified agreement may be recorded");
+ assert.notEqual(prospect.permissions.cashback,"permitted","cashback requires separate written approval");
+ assert.equal(prospect.evidence.reconciledPayout,false,"no payout may be claimed without reconciliation");
+}
+assert.ok(registry.prospects.some(p=>p.brand==="Awin"&&p.stage==="contacted"&&p.outreachStatus==="submitted"),"existing Awin enquiry must retain its evidenced outreach status");
 for(const phrase of ["Direct media sales","Programmatic media","Affiliate commerce","CASHUP SaaS/IP","Digital asset licensing","Regional expansion","Launch gates"])
  assert.ok(strategy.includes(phrase),"strategy missing section "+phrase);
-console.log(JSON.stringify({result:"PASS",revenueModels:registry.revenueModels.length,regions:registry.regions.length,sectors:registry.sectors.length,prospects:registry.prospects.length,liveMonetizationActivated:false},null,2));
+console.log(JSON.stringify({result:"PASS",revenueModels:registry.revenueModels.length,regions:registry.regions.length,sectors:registry.sectors.length,prospects:registry.prospects.length,uniqueProspectIds:prospectIds.size,liveMonetizationActivated:false},null,2));
