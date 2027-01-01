@@ -62,6 +62,10 @@ const counterStart = service.indexOf("Sensor.TYPE_STEP_COUNTER -> recordStepCoun
 assert.ok(detectorStart >= 0 && accelerometerStart > detectorStart && counterStart > accelerometerStart,
   "Sensor event branches must remain ordered and explicit");
 const detectorBranch = service.slice(detectorStart, accelerometerStart);
+assert.match(detectorBranch, /putLong\("detector_events_since_counter", detectorEventsSinceCounter\)/,
+  "Persist the in-scope detector event accumulator");
+assert.doesNotMatch(detectorBranch, /detectorEvidence/,
+  "The counter-interval local must not leak into the detector callback scope");
 const accelerometerBranch = service.slice(accelerometerStart, counterStart);
 for (const [name, branch] of [["step detector", detectorBranch], ["accelerometer", accelerometerBranch]]) {
   assert.doesNotMatch(branch, /todayTotal|today_steps|recordStepCounter/,
