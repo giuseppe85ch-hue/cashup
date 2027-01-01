@@ -3,4 +3,4 @@ assert.match(h,/if\(playing&&token===run\)next\(\)/,"stale success timers must n
 assert.match(h,/if\(playing&&token===run\)replay\(\)/,"stale error timers must not replay a restarted game");
 assert.match(h,/if\(token===run\)b\.classList\.remove\('good'\)/,"stale success highlight cleanup must not alter a new run");
 assert.match(h,/if\(token===run\)b\.classList\.remove\('bad'\)/,"stale error highlight cleanup must not alter a new run");
-console.log('PASS: Memory Grid gameplay structure and accessibility checks.');
+assert.match(h,/await wait\\(430\\);if\\(token===run\\)cells\\[i\\]\\.classList\\.remove\\('flash'\\)/,"stale async flash cleanup must not remove a new run's highlight");\nconsole.log('PASS: Memory Grid gameplay structure and accessibility checks.');
