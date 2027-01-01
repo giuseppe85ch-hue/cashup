@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CASHUP Global Revenue Prospect",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "legalEntity",
+    "brand",
+    "officialWebsite",
+    "country",
+    "region",
+    "sector",
+    "commercialRoute",
+    "proposedPlacement",
+    "revenueModels",
+    "stage",
+    "officialSourceUrl",
+    "checkedAt",
+    "territoryEligibility",
+    "publisherRequirements",
+    "payoutTerms",
+    "costs",
+    "permissions",
+    "taxRequirements",
+    "privacyReview",
+    "contactRoute",
+    "outreachStatus",
+    "responseStatus",
+    "approvalStatus",
+    "agreementStatus",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CASHUP-[A-Z0-9-]{6,}$"
+    },
+    "legalEntity": {
+      "type": "string",
+      "minLength": 2
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 2
+    },
+    "officialWebsite": {
+      "type": "string",
+      "format": "uri"
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2
+    },
+    "region": {
+      "enum": [
+        "europe_eea",
+        "united_kingdom",
+        "north_america",
+        "latin_america",
+        "middle_east",
+        "east_asia",
+        "south_asia",
+        "southeast_asia",
+        "oceania",
+        "africa"
+      ]
+    },
+    "sector": {
+      "enum": [
+        "banking_finance",
+        "payments_bnpl",
+        "retail_ecommerce",
+        "travel_hospitality",
+        "software_cloud_ai",
+        "cybersecurity",
+        "telecom_connectivity",
+        "energy_utilities",
+        "automotive_mobility",
+        "insurance_protection",
+        "education_training",
+        "health_wellness",
+        "gaming_entertainment",
+        "home_property",
+        "industrial_logistics",
+        "agriculture_food",
+        "business_professional_services",
+        "events_food_service",
+        "digital_content_ip"
+      ]
+    },
+    "commercialRoute": {
+      "enum": [
+        "direct_advertiser",
+        "affiliate_network",
+        "payment_partner",
+        "bank_partner",
+        "software_partner",
+        "reseller",
+        "marketplace",
+        "licensing_platform",
+        "ad_network",
+        "offerwall"
+      ]
+    },
+    "proposedPlacement": {
+      "type": "string",
+      "minLength": 10
+    },
+    "revenueModels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "direct_fixed_campaign",
+          "cpm",
+          "cpc",
+          "cpa",
+          "cpl",
+          "cps",
+          "recurring_affiliate",
+          "merchant_referral",
+          "transaction_revenue_share",
+          "programmatic_ads",
+          "rewarded_ads",
+          "offerwall",
+          "sponsorship",
+          "paid_listing",
+          "lead_generation",
+          "subscription",
+          "api_usage",
+          "white_label_license",
+          "enterprise_license",
+          "reseller_margin",
+          "marketplace_take_rate",
+          "digital_asset_royalty",
+          "analytics_subscription",
+          "course_sales"
+        ]
+      }
+    },
+    "stage": {
+      "enum": [
+        "researched",
+        "qualified",
+        "contact_ready",
+        "contacted",
+        "response_received",
+        "due_diligence",
+        "approved",
+        "contracted",
+        "integrated",
+        "live",
+        "first_payout_verified"
+      ]
+    },
+    "officialSourceUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "checkedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "territoryEligibility": {
+      "enum": [
+        "unknown",
+        "eligible_confirmed",
+        "ineligible",
+        "restricted_review_required"
+      ]
+    },
+    "publisherRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "payoutTerms": {
+      "type": "object",
+      "required": [
+        "model",
+        "currency",
+        "rateOrFormula",
+        "attribution",
+        "threshold",
+        "schedule",
+        "reversalTerms"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "rateOrFormula": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": "string"
+        },
+        "schedule": {
+          "type": "string"
+        },
+        "reversalTerms": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "costs": {
+      "type": "object",
+      "required": [
+        "upfront",
+        "recurringMonthly",
+        "minimumCommitment"
+      ],
+      "properties": {
+        "upfront": {
+          "type": "string"
+        },
+        "recurringMonthly": {
+          "type": "string"
+        },
+        "minimumCommitment": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "incentivizedTraffic",
+        "cashback",
+        "writtenEvidenceUrl"
+      ],
+      "properties": {
+        "incentivizedTraffic": {
+          "enum": [
+            "unknown",
+            "permitted",
+            "prohibited"
+          ]
+        },
+        "cashback": {
+          "enum": [
+            "unknown",
+            "permitted",
+            "prohibited"
+          ]
+        },
+        "writtenEvidenceUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "taxRequirements": {
+      "type": "string",
+      "minLength": 5
+    },
+    "privacyReview": {
+      "enum": [
+        "not_started",
+        "required",
+        "passed",
+        "not_applicable_with_reason"
+      ]
+    },
+    "contactRoute": {
+      "type": "string",
+      "minLength": 5
+    },
+    "outreachStatus": {
+      "enum": [
+        "not_contacted",
+        "submitted",
+        "acknowledged",
+        "human_response",
+        "closed"
+      ]
+    },
+    "responseStatus": {
+      "enum": [
+        "none",
+        "automated",
+        "routed",
+        "human",
+        "declined"
+      ]
+    },
+    "approvalStatus": {
+      "enum": [
+        "not_applied",
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "agreementStatus": {
+      "enum": [
+        "none",
+        "draft",
+        "signed",
+        "terminated"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "approvalUrl",
+        "agreementUrl",
+        "integrationEvidenceUrl",
+        "payoutEvidenceUrl",
+        "reconciledPayout"
+      ],
+      "properties": {
+        "approvalUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agreementUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "integrationEvidenceUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payoutEvidenceUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reconciledPayout": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
