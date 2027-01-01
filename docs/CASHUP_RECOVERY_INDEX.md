@@ -1495,3 +1495,13 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - PR #50 remains open, draft, unmerged and mergeable. No production deployment, merge, live DB/payment/reward activation, spend, application, agreement or contract.
 - The dependency-security workflow on this code commit was cancelled by the branch's workflow concurrency; the immediately preceding observed PR head `5c863e2b90e6ea4e3383ac8d038582b5bdb6da51` had a completed successful dependency-security verification (run `53183978173`). Event 118/119 changed only the monetization registry and its tests, not dependency manifests or lockfiles.
 - Green CI verifies automated contracts only; it does not certify all divisions/workspaces as implemented, device QA, legal compliance, partner acceptance or launch readiness.
+
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-CHALLENGE-STATE-PERSISTENCE-121
+- Fixed a challenge-mode state integrity defect in the Merge 2048 prototype: saved sessions now retain the active challenge ID and move counter, and reload restores the corresponding challenge context and status instead of silently resuming as a standard game.
+- Undo snapshots now include the challenge move counter; undo restores board, score and remaining challenge progress together. This prevents a user from losing a move on undo or bypassing the challenge limit through reload.
+- Restore rejects unknown challenge IDs and impossible move counters. Existing standard-game saves and older undo snapshots remain compatible through defaulted optional fields.
+- Extended scripts/test-merge-2048.cjs with regression assertions for challenge ID/move persistence, challenge counter restoration and invalid restored challenge state.
+- UI commit: 00f69d373140bbc1c501a2bba22c20b6c54b5adf; test commit: 05c63cc5ad8293c7455d39d03ed57c31b629bd0a.
+- Pull request #50 remains open, draft, unmerged and mergeable. CI runs for the new head were not yet visible when this event was recorded; automated verification is pending.
+- No production deploy, release certification, cash/points/reward integration, external spend or partner activation occurred. This change is limited to the Merge 2048 guided-challenge prototype.
