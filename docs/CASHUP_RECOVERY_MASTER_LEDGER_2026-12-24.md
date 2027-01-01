@@ -1321,3 +1321,7 @@ The 2048 challenge pack is now surfaced in the playable game UI: users can selec
 
 ## Append-only — 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-QA-FIX-070
 GitHub Actions identified that the 2048 UI test harness did not provide the newly required guided-challenge module global, causing the deterministic fake-DOM test to exit before rendering. Updated `scripts/test-merge-2048.cjs` to import the challenge pack, expose it on the fake window, and provide challenge panel DOM nodes. Commit `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`. The failing run is `53084574903`; no post-fix CI result is available yet. Do not mark the fix passed until Actions verifies it.
+
+
+## Append-only — 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-NEGATIVE-TEST-FIX-071
+The challenge-pack CI test used an invalid negative fixture: the first challenge board has two equal tiles in its top row, so moving either left or right validly merges them. Changed the deliberately non-completing solution to move up, which leaves that board unchanged. Commit `ca20692b6c00f71735fa34947e506e815cd557b2`. CI run `53084641683` had failed at the incorrect expected-exception assertion; a post-fix CI result is still pending. No release status changed.
