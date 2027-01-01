@@ -1884,3 +1884,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Commit:** servizio `c3dd29dd3303b17f5914d7ff3c1169034338e809`; test `a82ec5b74a9cf10ebb0b314d64b8e7d452ce1f26`.
 - **CI:** security verification run `53081106227` success; job `product-workspaces` del run `53081106151` success nei dettagli job. Stato finale del workflow da ricontrollare dopo l'ultimo aggiornamento documentale. Nessuna prova fisica o conferma di accuratezza; build Kotlin/Android separata non attestata.
 - **Limiti:** PR #50 resta draft/open/unmerged; nessun merge, deploy produzione, modifica Supabase live, attivazione premi, spesa o contatto commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-STEPS-CI-GATE-054
+- Modificato `.github/workflows/product-workspaces.yml` per includere i file del contapassi Android nei path filter pull-request/push.
+- Aggiunto `npm run test:native-steps` come step esplicito del workflow product-workspaces.
+- Commit: `df490e1fe3d7b1775bbc08adcb502ec4c8e3a862`; run `53081266648` queued al momento dell'append.
+- Il gate verifica il contratto statico/diagnostico; non è una compilazione Kotlin/Android e non sostituisce le prove su dispositivo.
