@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const game = require("../games/merge-2048-engine.js");
+const challengePack = require("../games/merge-2048-challenges.js");
 const fs = require("node:fs");
 const ui = fs.readFileSync("games/merge-2048.js", "utf8");
 const board = (rows) => rows.flat();
@@ -34,7 +35,7 @@ class FakeElement {
   setAttribute() {}
   focus() {}
 }
-const ids = ["merge-score","merge-best","merge-board","merge-status","merge-new","merge-undo"];
+const ids = ["merge-score","merge-best","merge-board","merge-status","merge-new","merge-undo","merge-challenges-toggle","merge-challenges"];
 const nodes = Object.fromEntries(ids.map(id=>["#"+id,new FakeElement()]));
 const moveButtons = ["up","left","down","right"].map(direction=>{const b=new FakeElement();b.dataset.move=direction;return b;});
 const gameNode = new FakeElement();
@@ -48,7 +49,7 @@ const document = {
 };
 const stored = new Map();
 const localStorage = { getItem(key) { return stored.has(key) ? stored.get(key) : null; }, setItem(key,value) { stored.set(key,String(value)); } };
-const window = { dispatchEvent() {}, CashupMerge2048: game };
+const window = { dispatchEvent() {}, CashupMerge2048: game, CashupMerge2048Challenges: challengePack };
 const deterministicMath = Object.create(Math);
 deterministicMath.random = () => 0;
 vm.runInNewContext(ui, {
