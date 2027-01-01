@@ -1781,3 +1781,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - I valori precedenti (inclusi 25.000, 60.000, 30 milioni e 2 miliardi) restano conservati come cronologia, ma non sono target correnti. L'evidenza mini-game resta cinque prototipi giocabili documentati e zero release-verified; nessun concept/prototipo è riclassificato come gioco completo.
 - Verificati sul commit precedente `4b45e199423e3d539ba7f82b7e413e4753d6a06e` i workflow pull_request product-workspace (`53192797682`) e dependency-security (`53192797737`): entrambi completed/success. La verifica CI riguarda i contratti automatici e la sicurezza, non QA runtime/device o release dell'intero ecosistema.
 - Nessun merge, deploy, attivazione live, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-INVALID-UNDO-STATE-131
+- Rafforzata la validazione di ripristino Merge 2048: le sessioni standard non possono ripristinare contatori di mosse challenge-only e gli snapshot di undo non possono contenere contatori oltre il massimo della sfida attiva.
+- Aggiunte asserzioni in `scripts/test-merge-2048.cjs`. Verifica CI sul commit esatto ancora da acquisire; nessuna dichiarazione di pass o release.
+- Nessun cambiamento ai conteggi dei giochi completi o release-verified. Nessun deploy, merge, attivazione live, spesa o impegno commerciale.
