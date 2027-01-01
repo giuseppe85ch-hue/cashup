@@ -1209,3 +1209,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Payoneer is a tiered B2B referral/integration partnership, not a simple consumer affiliate; Feather involves insurance distribution and target-market checks; Sage rates and Italy product availability require confirmation. Records explicitly retain unknowns and restrictions.
 - All 9 records remain researched/not contacted/not applied; no account, application, contact, contract, spend, integration, production activation or payout occurred.
 - Registry and prospect-validation CI must pass on the code commit; PR #50 remains draft and unmerged.
+
+
+## 2027-01-01 — Agriculture, health, travel and professional services expansion (event 084; CASHUP-20270101-AGRICULTURE-HEALTH-TRAVEL-PRO-SERVICES-084)
+- Expanded `monetization/global-revenue-registry.schema.json` from 40 to 48 official-source prospect records (+8): AGRIVI, AgriEuro, iHerb, Accor ALL, Trip.com, Tripadvisor, Multiplier and Patagonia EMEA.
+- New sector coverage: agriculture/agri-food software and machinery; health/wellness retail; hotel, flight, train and activity bookings; global hiring/payroll referrals; outdoor retail content.
+- Commercial distinctions preserved: AGRIVI is a qualification-led B2B technology partner, not an open affiliate; AgriEuro publishes up to 16% with €80 minimum and monthly+30-day payout after month end; iHerb advertises up to 25% but network/product/country terms apply; Accor pays by net room nights with market-specific terms; Trip.com advertises up to 7% and 30-day web cookie; Tripadvisor's minimum 50% is a share of Tripadvisor's hotel-partner commission, not booking value; Multiplier offers USD 3,000 flat or 15–30% recurring revenue for eligible professional referrers; Patagonia EMEA lists Italy and a 0.16 CPC base whose currency/current rate must be confirmed.
+- All 8 records remain researched/not contacted/not applied; no publisher account, application, contact, contract, spend, integration, production activation or payout occurred. Territory, incentive/cashback permissions and legal suitability remain subject to review.
+- Validate registry and prospect tests on the code commit; PR #50 remains draft and unmerged.
