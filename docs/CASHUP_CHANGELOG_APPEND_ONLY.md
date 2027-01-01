@@ -2046,3 +2046,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Corrective change: the merge-2048 UI test harness now imports `games/merge-2048-challenges.js`, exposes it as `window.CashupMerge2048Challenges`, and includes the new challenge selector/list elements in its fake DOM. Commit: `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`.
 - Earlier CI run `53084574903` product-workspaces and ecosystem-expanded-contracts failed only when `test:merge-2048` reached the deterministic UI harness; earlier arcade expansion and game-progress RPC checks in the same job passed. Security job `53084574924` was cancelled. No Actions run has yet been returned for the corrective head; do not mark the fix verified.
 - PR #50 remains open, draft, unmerged; latest observed head `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`, mergeable true.
+
+
+## 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-NEGATIVE-TEST-FIX-071
+- The next GitHub Actions run confirmed the fake-DOM harness correction, then exposed a bad negative-test fixture: the test expected a move to the right not to complete the first two-tile puzzle, but right is a valid merge just like left. This was an incorrect test expectation, not a game-engine defect.
+- Corrected the negative fixture to use `up`, which is a no-op on the initial top-row board and therefore cannot satisfy the objective. Commit: `ca20692b6c00f71735fa34947e506e815cd557b2`.
+- CI run `53084641683` failed at this assertion in the guided challenge pack test; all previous test stages before this assertion completed as logged. A post-fix run is not yet confirmed.
+- PR #50 remains open, draft, unmerged; branch unchanged. No production deployment or release approval.
