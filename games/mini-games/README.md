@@ -117,3 +117,8 @@ The 100 newly proposed category ideas and 20 proposed umbrella sections are regi
 ## Stato normativo corrente — riconciliazione 2027-01-01
 
 Le decisioni datate riportate sopra sono conservate integralmente come cronologia. Per evitare che i vecchi valori presenti nei blocchi storici vengano letti come target attivi, lo standard corrente è quello registrato in `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md` e nel registro giochi aggiornato: **90.000.000 giochi principali completi**, **500.000 mini-giochi completi distinti** (catalogo separato) e **100.000.000.000 unità di progressione significative per ciascun titolo**. Nessun tetto massimo oltre questi traguardi. I valori 25.000, 60.000, 30 milioni, 2 miliardi e altri numeri precedenti in questo documento sono decisioni storiche superate, non obiettivi correnti. Evidenza attuale invariata: 20.000 concept mini-game indicizzati, cinque prototipi giocabili documentati, zero mini-game release-verified. Il superamento dei test CI automatici non equivale a QA runtime/device o approvazione release.
+
+
+## Merge 2048 — validazione difensiva stato sfide — 2027-01-01
+
+Il ripristino delle sessioni ora rifiuta anche snapshot di annullamento incoerenti: un salvataggio standard non può contenere contatori di mosse da sfida e uno snapshot di undo non può superare il limite della sfida attiva né introdurre contatori in una partita standard. I vecchi salvataggi validi restano compatibili. Controlli di regressione statici aggiunti; esito CI/runtime da verificare sul commit esatto. Merge 2048 resta un prototipo, non release-verified.
