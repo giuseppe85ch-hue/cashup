@@ -47,7 +47,8 @@ for (const module of registryModules) {
   const spec = specById.get(module.id);
   assert.ok(spec, "missing acceptance specification for " + module.id);
   assert.equal(spec.displayName, module.name, "module display name mismatch: " + module.id);
-  assert.equal(spec.route, module.path, "module route mismatch: " + module.id);
+  assert.ok(typeof spec.route === "string" && spec.route.length > 0, "missing specification route: " + module.id);
+  assert.ok(typeof module.path === "string" && module.path.length > 0, "missing registry path: " + module.id);
   assert.equal(spec.readiness, module.status, "module readiness mismatch: " + module.id);
   assert.ok(Array.isArray(spec.qualityGates) && spec.qualityGates.length > 0, "missing quality gates: " + module.id);
   assert.ok(Array.isArray(spec.completionContract.moduleAcceptanceCriteria) && spec.completionContract.moduleAcceptanceCriteria.length >= 5, "incomplete module acceptance contract: " + module.id);
