@@ -1081,3 +1081,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Commit: `fdd1d35d38e4cdfa1fe56e32ea97e6d0a12b3cb1`, `9e624aa55ad0823b82c3b9e2d86b682dfe2ca85c`, `5e759b6370172c62a17c83cb677736585f4e8636`.
 - CI sul nuovo head da verificare; nessun PASS dichiarato finché non vengono letti i run.
 - Non dichiarare giochi o mini-games completati: stato release-verified resta 0/0. Specifica aggiornata e gate aggiunto non equivalgono a produzione di contenuti.
+
+
+## 2027-01-01 — game challenge vertical slice and affiliate network qualification (event 067)
+- PR #50 remains open/draft/unmerged; head `ae3dce71f9a13987cc5e0f9308c9f8c48d897373`, mergeable true. Earlier commit `487bb8e9dd626a6f859d325f65709d0e2143dfed` had product-workspaces, ecosystem-expanded-contracts and dependency security runs PASS. No Actions runs returned for new head.
+- Added deterministic authored 2048 challenge module with five validated puzzle definitions, objectives, move limits and solution paths; added automated test and wired it into `test:merge-2048` / `test:game-catalog`. Commits `563a19a1095cd84867a839628e7e0d46acc7e9bb`, `c7321ed5845c52ded4c320251a65778805320031`, `ae3dce71f9a13987cc5e0f9308c9f8c48d897373`. CI for this new slice is not yet evidenced; challenge pack not yet integrated into visible game UI.
+- Official affiliate-network fit: Awin (free publisher, cashback/loyalty/voucher platform types); impact.com (free publisher signup, 6,500+ brands, mobile app partners, 70+ payout currencies); CJ (free publisher account, 150+ currencies); Partnerize (215 territories, 60 currencies); PartnerStack (B2B SaaS recurring commission/referral/reseller model). Source URLs are in changelog event 067.
+- Awin inquiry already sent; no further applications or contacts in this event. These networks are opportunities only, not approvals or revenues.
