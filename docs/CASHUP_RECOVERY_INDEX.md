@@ -1088,3 +1088,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Added deterministic authored 2048 challenge module with five validated puzzle definitions, objectives, move limits and solution paths; added automated test and wired it into `test:merge-2048` / `test:game-catalog`. Commits `563a19a1095cd84867a839628e7e0d46acc7e9bb`, `c7321ed5845c52ded4c320251a65778805320031`, `ae3dce71f9a13987cc5e0f9308c9f8c48d897373`. CI for this new slice is not yet evidenced; challenge pack not yet integrated into visible game UI.
 - Official affiliate-network fit: Awin (free publisher, cashback/loyalty/voucher platform types); impact.com (free publisher signup, 6,500+ brands, mobile app partners, 70+ payout currencies); CJ (free publisher account, 150+ currencies); Partnerize (215 territories, 60 currencies); PartnerStack (B2B SaaS recurring commission/referral/reseller model). Source URLs are in changelog event 067.
 - Awin inquiry already sent; no further applications or contacts in this event. These networks are opportunities only, not approvals or revenues.
+
+
+## 2027-01-01 — partner and funding opportunity wave (event 068)
+- Awin official publisher eligibility explicitly includes cashback/loyalty/rewards; publisher signup is free with no setup/ongoing platform fee, subject to individual advertiser approvals and terms.
+- Additional potential networks: impact.com (free publisher signup, mobile app partners, 70+ payout currencies); CJ (free publisher account, 150+ currencies); Partnerize (215 territories, 60 currencies); PartnerStack (B2B SaaS recurring referral/reseller partnerships).
+- Cost reduction: AWS Activate Founders $1,000 initial credit, selected applicants up to $5,000; company website, self-funded, age-of-company, new-to-Activate and paid-tier AWS requirements apply; credits are not cash and usage can still cost money.
+- Italian funding filter: Smart&Start allows pre-formation teams but needs €100k–€1.5M eligible spend; ON closed and restricted; Autoimpiego Centro-Nord age-limited. EIC 2027 dates and TRL 6–9 requirements are recorded in event 068.
+- No new accounts, applications or contacts in this wave; no credits or revenue awarded. Source URLs in changelog.
