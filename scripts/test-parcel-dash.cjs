@@ -12,6 +12,11 @@ for(const [name,pattern] of Object.entries({
  'keyboard controls':/ArrowLeft.*ArrowRight/,
  'touch-friendly buttons':/touch-action:manipulation/,
  'accessible live status':/aria-live="polite"/,
- 'replay control':/addEventListener\("click",reset\)/
+ 'replay control':/addEventListener\("click",reset\)/,
+ 'combo multiplier':/Math\.min\(5,1\+Math\.floor\(\(state\.combo-1\)\/3\)\)/,
+ 'combo resets on obstacle':/state\.collisions\+\+;state\.combo=0/,
+ 'pause state':/function togglePause\(\)/,
+ 'pause button control':/pauseButton\.addEventListener\("click",togglePause\)/,
+ 'keyboard pause shortcut':/if\(e\.key===" "\)\{e\.preventDefault\(\);togglePause\(\)/
 })) assert.match(h,pattern,name);
 console.log('PASS: Parcel Dash gameplay structure, controls, persistence and accessibility checks.');
