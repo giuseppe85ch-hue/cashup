@@ -168,7 +168,7 @@ for(const id of requiredEvent105Ids){
 assert.ok(registry.prospects.length>=91,"global revenue registry must retain at least 91 distinct prospects");
 
 
-const requiredEvent107Ids=["CASHUP-TRIPCOM-TRAVEL-0098","CASHUP-DATABOX-ANALYTICS-0099"];
+const requiredEvent107Ids=["CASHUP-TICKETMASTER-GLOBAL-0098","CASHUP-WISE-WEBSITE-PARTNERS-0099"];
 for(const id of requiredEvent107Ids){
  assert.ok(ids.has(id),"missing event-107 global prospect "+id);
  const p=registry.prospects.find(x=>x.id===id);
@@ -179,6 +179,7 @@ for(const id of requiredEvent107Ids){
  assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
 }
 assert.ok(registry.prospects.length>=99,"global revenue registry must retain at least 99 distinct prospects");
+assert.equal(new Set(registry.prospects.map(p=>p.brand.toLowerCase().replace(/[^a-z0-9]/g,""))).size,registry.prospects.length,"duplicate normalized brand/programme records must not inflate the prospect count");
 
 const requiredEvent106Ids=["CASHUP-TRYHACKME-CYBER-0092","CASHUP-ECCOUNCIL-LEARNING-0093","CASHUP-SENSIBO-SMART-HOME-0094","CASHUP-PIPEDRIVE-AFFILIATE-0095","CASHUP-AVOCA-HOME-SERVICES-0096","CASHUP-HARK-IIOT-0097"];
 for(const id of requiredEvent106Ids){
