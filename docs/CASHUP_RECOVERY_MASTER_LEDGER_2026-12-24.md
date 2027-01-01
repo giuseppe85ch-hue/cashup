@@ -1488,3 +1488,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Reconciled prospect CASHUP-FOTRIC-INDUSTRIAL-0059 to the verified Gmail send: the official programme email enquiry to cs.gl@fotric.com was sent successfully on 2027-01-01.
 - Registry stage remains contacted and outreachStatus is now submitted; no response, application approval, agreement, campaign, integration or payout is recorded.
 - This is a data-quality correction only; no commercial status was advanced beyond the actual sent message.
+
+ 
+## 2027-01-01 — Global prospect expansion regression coverage (event 092; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-TEST-092)
+- Extended scripts/test-global-revenue-prospects.cjs to require the seven event-090 partner IDs and verify their evidence-based workflow states.
+- The regression test explicitly checks FOTRIC as contacted/submitted after the verified sent email, while the other six event-090 records remain researched/not_contacted. Existing schema, unique-ID, approval, agreement, cashback-permission and payout-evidence gates remain active.
+- This change makes the 63-record global prospect registry and its event-090 contact states part of the CI contract; exact workflow results must be checked before calling the expansion CI-verified.
