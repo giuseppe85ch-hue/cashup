@@ -1150,3 +1150,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Added `test:global-revenue-registry` to `package.json` and wired it into `.github/workflows/product-workspaces.yml`; workflow path filters now include `monetization/**` and the new test file.
 - The suite verifies the commercial strategy includes direct media, programmatic, affiliate, CASHUP SaaS/IP, digital asset licensing, regional expansion and launch gates. It does not activate monetization or establish partner eligibility.
 - Code/CI wiring only. CI result must be read from the actual workflow run; no local execution or CI pass is claimed here. No new outreach, account activation, spend, contract, production deployment, PR merge or revenue.
+
+
+## 2027-01-01 — Global prospect evidence gates (event 076)
+- Added `monetization/global-revenue-prospect.schema.json` to define a structured global prospect record: legal entity/brand, official source, territory, sector, commercial route, revenue model, eligibility, payout/cost terms, cashback/incentive permissions, tax/privacy review, outreach/approval/agreement status and evidence.
+- Added `scripts/test-global-revenue-prospects.cjs` and `test:global-revenue-prospects`; validation rejects missing source evidence, unsupported stage advancement, cashback permission without written evidence and unsubstantiated first-payout claims. It also checks unique prospect IDs and validates every actual registry prospect.
+- Wired the test into `.github/workflows/product-workspaces.yml`; the existing registry currently contains zero prospects, so no company is represented as qualified/contacted/approved by this change.
+- No partner contact, account activation, spend, contract, integration, production deployment, PR merge or revenue occurred in this step. CI outcome must be checked against the exact resulting commit.
