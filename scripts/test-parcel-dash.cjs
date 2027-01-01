@@ -4,6 +4,7 @@ const h=fs.readFileSync('games/mini-games/parcel-dash.html','utf8');
 for(const [name,pattern] of Object.entries({
  'three lane controls':/const LANES=\[210,360,510\]/,
  'time-limited round':/const DURATION=45/,
+ 'wall-clock round timing':/remaining=Math\.max\(0,remaining-elapsed\)/,
  'collectible parcels':/o\.kind==="parcel"/,
  'obstacle collision':/state\.collisions\+\+/,
  'lane movement clamp':/Math\.max\(0,Math\.min\(2,state\.lane\+delta\)\)/,
