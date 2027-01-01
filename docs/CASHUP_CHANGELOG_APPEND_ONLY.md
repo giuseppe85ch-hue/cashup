@@ -2253,3 +2253,9 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Corrected the global prospect regression assertion so both FOTRIC (0059) and EASUNPOWER (0064) are excluded from the researched/not-contacted subset and are instead explicitly checked as contacted/submitted.
 - The previous assertion contradicted the verified EASUNPOWER sent-email record; this is a test-only correction and does not change any partner approval, agreement, cashback permission, integration, spend or revenue state.
 - The 64-record registry had passed manual schema-equivalent preflight, but the corrected test and 64-record threshold still require a fresh CI run on the resulting code commit.
+
+
+## 2027-01-01 — Step-counter false-positive trace regression coverage (event 098; CASHUP-20270101-STEP-TRACE-GUARDS-098)
+- Extended the native step-counter diagnostic test with representative acceptance-gate traces: counter-only increments without detector corroboration are rejected; an implausibly fast burst is rejected even with detector events; a plausible corroborated interval is accepted; an unavailable detector fails closed; and a zero-duration burst is rejected.
+- The scenario checks mirror the Kotlin acceptance formula and are coupled to static assertions for the implementation constants/guard expressions. They are deterministic CI regression coverage, not physical-device sensor certification.
+- Hardware validation remains necessary, especially on the user's Xiaomi Poco M7 4G, to assess vendor sensor behavior, callback ordering, arm-motion false positives and real-walking undercount. No sensor calibration claim or release-readiness claim is made.
