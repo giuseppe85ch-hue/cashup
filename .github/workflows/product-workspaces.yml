@@ -103,6 +103,106 @@ concurrency:
   group: cashup-product-workspaces-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  ecosystem-expanded-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run additional CASHUP ecosystem contract suites
+        run: |
+          set -e
+          npm run test:arcade-expansion
+          npm run test:arcade-favorites
+          npm run test:merge-2048
+          npm run test:game-factory
+          npm run test:ad-webhook
+          npm run test:account-deletion
+          npm run test:commerce-desk
+          npm run test:global-sector-expansion
+          npm run test:profit-focused-opportunities
+          npm run test:merchant-studio
+          npm run test:commerce-control-center
+          npm run test:shared-commerce-core
+          npm run test:commerce-review-edge
+          npm run test:commerce-orders
+          npm run test:commerce-cart-quotes
+          npm run test:commerce-reservation-expiry
+          npm run test:payment-provider-contract
+          npm run test:frontier-expansion
+          npm run test:international-ad-affiliate-expansion
+          npm run test:ad-affiliate-500
+          npm run test:ad-affiliate-detailed
+          npm run test:ad-affiliate-portfolio
+          npm run test:campaign-measurement-studio
+          npm run test:affiliate-operations-hub
+          npm run test:sponsored-placement-manager
+          npm run test:merchant-feed-optimizer
+          npm run test:publisher-revenue-dashboard
+          npm run test:partner-sales-pipeline
+          npm run test:creator-rights-revenue
+          npm run test:business-operations-center
+          npm run test:business-operations-contract
+          npm run test:business-operations-cloud-import
+          npm run test:international-vertical-atlas
+          npm run test:new-monetization-opportunities
+          npm run test:direct-advertising-ratecard
+          npm run test:advertising-revenue-estimator
+          npm run test:affiliate-prospect-priorities
+          npm run test:direct-brand-sponsorship-prospects
+          npm run test:direct-sponsorship-sales-pipeline
+          npm run test:direct-sponsorship-sales-pipeline-ui
+          npm run test:media-kit-builder
+          npm run test:commercial-controls-desk
+          npm run test:fiscal-admin-control-desk
+          npm run test:operations-asset-control-desk
+          npm run test:security-continuity-desk
+          npm run test:international-compliance-readiness
+          npm run test:notice-appeals-desk
+          npm run test:anti-fraud-reward-protection
+          npm run test:product-excellence-register
+          npm run test:machines-mobility
+          npm run test:competition-network
+          npm run test:electronics-technology
+          npm run test:electric-motors
+          npm run test:universal-customization
+          npm run test:flexible-monetization
+          npm run test:division-monetization-map
+          npm run test:monetization-control-center
+          npm run test:revenue-reconciliation
+          npm run test:pricing-unit-economics
+          npm run test:financial-commerce-reconciliation
+          npm run test:capital-protection-policy
+          npm run test:cost-funding-matrix
+          npm run test:service-cost-register
+          npm run test:ui-brand-consistency
+          npm run test:module-economic-traceability
+          npm run test:native-bridge-origin
+          npm run test:cloud-progress-isolation
+          npm run test:mini-game-variants
+          npm run test:mini-memory-grid
+          npm run test:reflex-arena
+          npm run test:number-sprint
+          npm run test:brick-orbit
+          npm run test:reputai-business
+          npm run test:revenue-rights-licensing
+          npm run test:unified-product-commercial-catalog
+          npm run test:commercial-offer-blueprints
+          npm run test:business-record-store
+          npm run test:vertical-business-suite
+          npm run test:supabase-migration-drift
+          npm run test:division-module-coverage
+          npm run test:competition-network-core
+          npm run test:33-division-commercial-coverage
+          npm run test:module-completion-contracts
+          npm run test:rally-frontier
+          npm run test:parcel-dash
+          npm run test:33-division-deadline
   product-workspaces:
     runs-on: ubuntu-latest
     timeout-minutes: 10
