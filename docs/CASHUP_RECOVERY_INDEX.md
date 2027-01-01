@@ -872,3 +872,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Inventario documentato invariato: 20.000 concept main / 16 prototipi main / 0 release-verified; 20.000 concept mini / 5 prototipi mini / 0 release-verified. Nessun conteggio di completamento è stato incrementato.
 - La tassonomia resta 345 famiglie e piano di 600 categorie (100 definite + 500 pianificate); proposte non approvate restano separate.
 - L'aggiornamento è documentale; nessun gioco viene dichiarato completo, nessuna CI viene dichiarata superata senza run sul commit esatto.
+
+
+## 2027-01-01 — aggiornamento standard progressione e execution board
+- `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`: aggiunta Sezione 12 append-only che stabilisce 100.000.000.000 unità di progressione significative e realmente giocabili per ogni singolo titolo, principale o mini; i valori precedenti sono conservati come storico e superati.
+- `ecosystem/33-division-execution-board-2027-01-31.json`: allineati checkpoint del 7 gennaio e gate delle divisioni Games ai target 90M main / 500K mini separati / 100B per titolo.
+- Nessun conteggio di giochi o livelli è stato incrementato; l'inventario documentato resta 0 release-verified per entrambi i cataloghi.
+- Aggiornamento documentale soltanto; CI, fattibilità e completamento non dichiarati.
