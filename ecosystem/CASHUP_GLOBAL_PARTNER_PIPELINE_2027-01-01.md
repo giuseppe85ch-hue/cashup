@@ -120,3 +120,27 @@ Awin's 30,000+ figure is a network-wide brand count, not 30,000 guaranteed or ap
 
 ### Status discipline
 Only platform research, support-ticket acknowledgements and documentation are evidenced in this update. No application was submitted to TryRewards, Fever, Roamless, Wego, Airalo or impact.com in this session. No partner agreement or division release gate is complete on the basis of these actions.
+
+### Additional official partner opportunities — 2027-01-01 research batch
+| Partner | Verified offer / integration | Official application or information route | CASHUP status |
+|---|---|---|---|
+| Musement | 55,000 travel experiences; affiliate commission starts at 8%; free signup/no setup fees; API, white-label and widgets also offered | https://partnerhub.musement.com/en/landing | Researched; not applied |
+| YouGuide | Affiliate, reseller, white-label, API/widgets, eSIM distribution and enterprise data licensing; expressly invites travel, telecom, reseller, publisher and technology platforms | https://www.youguide.com/partner-program | Researched; no form submitted |
+| TravelUp | Flights, hotels, cars, transfers and packages; links, widgets, white-label and API; publisher signup through CJ | https://www.travelup.com/en-gb/company/affiliate-programme | Researched; no signup/terms accepted |
+| Trainline | Affiliate links/widgets, global rail/coach distribution API, white-label and brand partnerships; fee-free affiliate route described | https://www.thetrainline.com/about-us/partnerships | Researched; not contacted in this batch |
+| ClassPass | Publisher and influencer affiliate applications; app covers workouts, spa and beauty bookings; regional network route varies | https://classpass.com/try/affiliate-program | Researched; not applied |
+| Headout | Affiliate for travel platforms, agencies and OTAs; links, widgets and API; 10,000+ experiences across 80+ countries advertised | https://partner.headout.com/affiliate/ | Researched; not applied |
+| FareHarbor | Affiliate distribution network with 180,000+ experiences; API for 250,000+ global experiences for qualifying partners | https://marketing.fareharbor.com/about/partners/ | Researched; not applied |
+| Expedia Group | Rapid API, white-label travel platform, TAAP, co-brand/loyalty and travel creator programme | https://partner.expediagroup.com/en-gb/join-us | Researched; not applied |
+| izi.TRAVEL | Affiliate/tour sales commission model; enterprise audio-guide widget and white-label API; enterprise monthly pricing published from €100–€1,000 | https://izi.travel/it/partner-with-izi-travel | Researched; paid enterprise option excluded pending approval |
+| Tripaneer | Affiliate access to 17,500+ themed travel experiences; widgets and banners; also a separate business partner route for organizers | https://www.tripaneer.com/affiliates | Researched; not applied |
+| Suunto | Fitness/outdoor affiliate; official English programme states 10% base and up to 15% for top performers, 30-day cookie and free signup | https://www.suunto.com/en-gb/suunto-affiliate-program/ | Researched; eligibility/region to confirm |
+| Zwift | Affiliate route for cycling/fitness audience through Impact; EU programme and global network mentioned | https://www.zwift.com/eu-it/partner-with-zwift | Researched; not applied |
+| CPAlead | Publisher links, offers API and offerwall; performance approval requires existing traffic and a $25 earning target within 14 days; alternative Pro option asks for $100 deposit | https://www.cpalead.com/en/publishers | Researched; do not apply to deposit route; suitability/traffic and incentivized-offer rules require review |
+
+### Fit and restrictions
+- The strongest low-upfront-cost routes in this batch are Musement affiliate, Trainline affiliate, YouGuide partnership enquiry, TravelUp publisher route, Headout, FareHarbor affiliate network, Tripaneer affiliate and Suunto affiliate, subject to eligibility and programme approval.
+- API, enterprise, white-label and distribution models can involve minimum volumes, implementation costs, commercial negotiations or monthly fees; no such commitments accepted.
+- CASHUP's rewards/cashback architecture must not assume that affiliate/offerwall providers permit incentivized traffic. Check each programme's terms before integrating; exclude any offer where points, cashback, rewards or paid missions are prohibited.
+- CPAlead's optional $100 Publisher Pro deposit is explicitly excluded from the no-upfront-cost shortlist. Its performance approval route has an earning threshold and potential forfeiture consequences; do not apply until current traffic and terms are reviewed.
+- Programme/network inventory counts are not guaranteed accessible brands, approved programmes, unique CASHUP opportunities or expected revenue.
