@@ -981,3 +981,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Commit workflow: `df490e1fe3d7b1775bbc08adcb502ec4c8e3a862`; run product-workspaces `53081266648` queued al checkpoint.
 - Nessuna build Android/Kotlin e nessuna prova fisica dichiarate; PR #50 resta draft/open/unmerged.
 - Evento append-only: `CASHUP-20270101-STEPS-CI-GATE-054`.
+
+
+## 2027-01-01 — CI verde per il fix diagnostica Steps
+- Sul commit `d69c86ef873d6846eb97a4154f0028b82b6ca203`, il nuovo step `Validate CASHUP native step-counter diagnostics` è PASS nel run product-workspaces `53081354882`.
+- Sullo stesso head: `audit` PASS (run `53081354824`), `product-workspaces` PASS (run `53081354882`) e Cloudflare Pages PASS come branch preview. I job dettagliati confermano il test native-step completato con success.
+- Il workflow contiene ora il gate statico per le modifiche a servizio/bridge/app e UI Steps. Non è una build Kotlin/Android né una prova fisica del contapassi.
+- PR #50 resta open/draft/unmerged, 24 commits ahead / 0 behind rispetto al ramo di lavoro PR #47; nessun deploy produzione, DB live, premi o spese.
+- Evento append-only: `CASHUP-20270101-STEPS-CI-PASS-055`.
