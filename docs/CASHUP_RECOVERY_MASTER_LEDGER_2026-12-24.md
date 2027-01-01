@@ -1855,3 +1855,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Ulteriore controllo sul riavvio di Memory Grid: dopo aver invalidato le callback asincrone della sessione precedente, le classi visive `flash`, `good` e `bad` potevano restare sulle celle perché le callback obsolete, correttamente bloccate dal token, non le avrebbero più rimosse. Aggiunta `clearHighlights()` e richiamata in modo sincrono all'avvio di una nuova sessione e alla fine della partita.
 - Aggiunte due regressioni statiche per pulizia immediata al restart e rimozione di tutti e tre gli stati temporanei. CI sul nuovo head da verificare; nessuna certificazione runtime/device. Memory Grid resta prototipo.
 - Nessun deploy, merge, spesa o attivazione di pagamenti/premi.
+
+
+## 2027-01-02 — CASHUP-20270102-REFLEX-ARENA-STORAGE-RESILIENCE-144
+- Corretto un problema di resilienza in Reflex Arena: l'accesso diretto a `localStorage` durante il caricamento e il salvataggio del record poteva interrompere il gioco quando lo storage è bloccato o non disponibile (ad esempio in alcune modalità privacy). Aggiunti helper protetti `readBest()` e `saveBest()` con fallback sicuro: la partita continua anche senza persistenza locale.
+- Aggiunte due regressioni statiche per lettura e scrittura in caso di eccezione. Esecuzione CI sul nuovo head da verificare; nessuna prova runtime/device in questa tranche. Reflex Arena resta prototipo.
+- Nessun deploy, merge, spesa o attivazione di pagamenti/premi.
