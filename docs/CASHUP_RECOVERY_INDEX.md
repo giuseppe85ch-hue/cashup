@@ -1527,3 +1527,8 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Added a current authoritative snapshot: 20,000 indexed main concepts, 16 playable arcade prototypes, 0 release-verified main games; 20,000 indexed mini-game concepts, 5 standalone playable mini-game prototypes, 0 release-verified mini-games. Motorsport World and Rally Frontier remain separate prototypes/vertical slices and are not folded into the 16 arcade count.
 - Reaffirmed current milestones: 90,000,000 complete main games; 500,000 separate complete mini-games; 100,000,000,000 meaningful progression units per individual title. Earlier dated values remain historical only.
 - No new game was counted as complete or release-approved; no release or production deployment occurred. CI for the documentation-only head remains to be checked.
+
+
+## 2027-01-01 — CASHUP-20270101-MINI-GAME-COUNT-CORRECTION-125
+- Corrected two remaining stale statements in `games/PLAYABLE_GAMES.md`: the five standalone mini-game implementations are prototypes (not four), and the current completion milestone is 500,000 distinct mini-games; 20,000 is the indexed concept count, not the completion target.
+- The correction preserves historical decision entries and does not change any implementation or release-verified counter.
