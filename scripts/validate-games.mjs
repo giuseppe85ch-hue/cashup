@@ -67,6 +67,22 @@ if (JSON.stringify(categoryCountMismatches) !== JSON.stringify(auditedMismatches
   throw new Error("Game category count mismatches differ from the audited source data");
 }
 const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-policy.json"), "utf8"));
+const progressionStandard = fs.readFileSync(path.join(root, "games", "UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"), "utf8");
+const miniCatalog = JSON.parse(fs.readFileSync(path.join(root, "games", "mini-games", "catalog.json"), "utf8"));
+if (policy.mainCatalog.progressionTargetPerGame !== 100000000000 ||
+    policy.miniGames.progressionTargetPerGame !== 100000000000 ||
+    miniCatalog.progressionTargetPerGame !== 100000000000 ||
+    !progressionStandard.includes("100,000,000,000") ||
+    progressionStandard.includes("500,000,000")) {
+  throw new Error("Every main game and mini-game must use the current 100-billion meaningful progression-unit standard");
+}
+if (miniCatalog.targetCount !== policy.miniGames.targetCount ||
+    miniCatalog.count !== policy.miniGames.currentIndexedConceptCount ||
+    miniCatalog.requiredLaunchReadyCount !== policy.miniGames.requiredLaunchReadyCount ||
+    miniCatalog.currentReleaseVerifiedCount !== policy.miniGames.currentReleaseVerifiedCount ||
+    miniCatalog.excludedFromMainGamesTarget !== true) {
+  throw new Error("Separate mini-game catalog counts or release status drifted from the authoritative policy");
+}
 if (index.target_concepts !== null ||
     index.target_categories !== policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories ||
     index.planned_categories !== policy.taxonomy.catalogDiscovery.plannedAdditionalCategories ||
