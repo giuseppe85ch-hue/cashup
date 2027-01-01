@@ -1846,3 +1846,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Game policy remains 0 release-verified main games and 0 release-verified mini-games; approved targets remain unmet.
 - Appended the full per-division module/status matrix and open gates to `ecosystem/CASHUP_33_DIVISIONS_EXPANSION_PROGRAM_2027-01-01.md`.
 - No scope reduction, spend, contract, provider activation, live DB change, merge or production deployment.
+
+## 2027-01-01 — CASHUP-20270101-SECURITY-REBASE-047
+- PR #48's validated security changes were ported onto a fresh branch based on the latest PR #47 head after the 33-division evidence snapshot advanced that base.
+- Ported patched `package.json`, exact regenerated `package-lock.json`, `scripts/validate-games.mjs`, and the least-privilege dependency workflow. The workflow now uses `contents: read`; its previous self-committing write-permission step was removed after the lockfile had already been validated and committed.
+- Prior Actions evidence on the original security branch: run 53079618330 completed successfully after this least-privilege workflow revision; npm audit zero vulnerabilities, clean `npm ci`, dependency-tree checks, Expo config and quality suite all passed.
+- New branch: `security/dependency-hardening-2027-01-01-v2`, based on current PR #47 working branch. Fresh validation on this rebased branch is required before accepting the port.
+- The previous PR #48 branch is now behind its updated base; do not merge it. No production merge/deploy, live DB change, provider activation or financial action.
