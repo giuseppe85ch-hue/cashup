@@ -74,12 +74,15 @@ for(const [label,sample] of invalid)assert.ok(validate(sample).length>0,label+" 
 const requiredExpansionIds=[
  "CASHUP-CUMULOCITY-IIOT-0057","CASHUP-SENSFLO-INDUSTRIAL-0058","CASHUP-FOTRIC-INDUSTRIAL-0059",
  "CASHUP-OVERVIS-INDUSTRIAL-0060","CASHUP-SENSIBO-SMART-HOME-0061","CASHUP-SENDCLOUD-LOGISTICS-0062",
- "CASHUP-OPEQ-SOFTWARE-REFERRAL-0063"
+ "CASHUP-OPEQ-SOFTWARE-REFERRAL-0063","CASHUP-EASUNPOWER-ENERGY-0064"
 ];
 for(const id of requiredExpansionIds)assert.ok(ids.has(id),"missing event-090 global prospect "+id);
 const fotric=registry.prospects.find(p=>p.id==="CASHUP-FOTRIC-INDUSTRIAL-0059");
 assert.equal(fotric.stage,"contacted","FOTRIC stage must reflect the sent enquiry");
 assert.equal(fotric.outreachStatus,"submitted","FOTRIC outreach status must match the verified Gmail send");
+const easun=registry.prospects.find(p=>p.id==="CASHUP-EASUNPOWER-ENERGY-0064");
+assert.equal(easun.stage,"contacted","EASUNPOWER stage must reflect the sent enquiry");
+assert.equal(easun.outreachStatus,"submitted","EASUNPOWER outreach status must match the verified Gmail send");
 for(const id of requiredExpansionIds.filter(id=>id!=="CASHUP-FOTRIC-INDUSTRIAL-0059")){
  const p=registry.prospects.find(x=>x.id===id);
  assert.equal(p.stage,"researched",id+" must remain researched until contacted");
