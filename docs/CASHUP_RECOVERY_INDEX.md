@@ -886,3 +886,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Aggiunto controllo statico di regressione in `scripts/test-native-step-diagnostics.cjs`.
 - Aggiornato con appendice l'audit Steps del 29 dicembre: il fallback permissivo descritto nel testo originale è storico e non rappresenta il codice attuale; restano da eseguire prove fisiche e runtime.
 - Nessuna riattivazione di punti/premi e nessuna dichiarazione di test fisico superato.
+
+
+## 2027-01-01 — scadenza CASHUP fissata al 7 gennaio
+- Conferma utente: **7 gennaio 2027** è la data fissata per l'accettazione basata su prove e la decisione di rilascio di tutte le 33 divisioni.
+- Board aggiornata: `ecosystem/33-division-execution-board-2027-01-31.json` con `deadlineStatus=fixed-user-confirmed`, conferma del 1/1 e regola di accettazione evidence-based.
+- Registro decisione: evento `CASHUP-20270101-DEADLINE-RECONFIRMATION-034` nel changelog e nel master ledger.
+- La data è un obiettivo operativo, non una garanzia di completamento. Componenti non provate restano pending/blocked; nessuna riduzione delle 33 divisioni e nessuna autorizzazione implicita a operazioni finanziarie o di produzione.
