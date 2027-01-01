@@ -2247,3 +2247,9 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Added a regression assertion that the global revenue registry retains at least 64 distinct prospects, including the seven event-090 IDs and EASUNPOWER event-095 contact status.
 - This is a minimum coverage gate, not a revenue or partner-approval claim. All entries remain subject to the existing schema, evidence, approval, agreement, cashback permission and payout reconciliation checks.
 - Verify the CI run on the resulting test commit before treating the 64-prospect registry as CI-validated.
+
+
+## 2027-01-01 — Global prospect outreach-state regression correction (event 097; CASHUP-20270101-PROSPECT-OUTREACH-REGRESSION-097)
+- Corrected the global prospect regression assertion so both FOTRIC (0059) and EASUNPOWER (0064) are excluded from the researched/not-contacted subset and are instead explicitly checked as contacted/submitted.
+- The previous assertion contradicted the verified EASUNPOWER sent-email record; this is a test-only correction and does not change any partner approval, agreement, cashback permission, integration, spend or revenue state.
+- The 64-record registry had passed manual schema-equivalent preflight, but the corrected test and 64-record threshold still require a fresh CI run on the resulting code commit.
