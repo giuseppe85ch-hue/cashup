@@ -856,3 +856,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Causa: `scripts/validate-games.mjs` manteneva assert obsoleti 1.000 record indicizzati / 400 proposte, mentre policy e indice correnti sono 1.100 record / 600 approvati nel piano / 500 proposte indicizzate.
 - Corretto il validatore nel commit `07aa66a3d7e8a6c1ca5b8ef06ae4b32ef19d8021`. CI per questo commit non ancora osservata al checkpoint.
 - Le 150 nuove idee backlog-only non sono comprese nei 500 record proposti indicizzati; restano non approvate e non indicizzate.
+
+
+## 2027-01-01 — Ampliamento integrale delle 33 divisioni
+- Programma di espansione: `ecosystem/CASHUP_33_DIVISIONS_EXPANSION_PROGRAM_2027-01-01.md`.
+- Include proposte e iniziative per ciascuna delle 33 divisioni, piattaforma condivisa, modelli economici da validare, standard universali di sicurezza/qualità e sequenza operativa.
+- Approvazione utente: procedere con ideazione e integrazione documentale su tutte le divisioni; ogni nuova idea resta proposta fino a promozione esplicita.
+- Non autorizza spese, contratti, pagamenti, attivazioni provider, modifiche DB live, merge, deploy o pubblicazioni esterne.
+- Consultare anche `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` evento `CASHUP-20270101-ALL-33-DIVISIONS-EXPANSION-030` e l'appendice più recente del Master Ledger.
