@@ -1879,3 +1879,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Verified PR #50 head `8198cf47246dca9393027cec5f4d204e1edd2bb5` through GitHub Actions (`pull_request`): `CASHUP dependency security verification`, run `53215842865`, job `audit` completed `success`; `CASHUP product workspace checks`, run `53215842863`, jobs `ecosystem-expanded-contracts` and `product-workspaces` completed `success`.
 - The `product-workspaces` job also completed the CI test-coverage guard, 33-division/89-module readiness registry checks, cross-division acceptance suites, LocalPost AI, ReputaAI Hospitality, AutoCare AI and other listed product workspaces, evidence-based game-catalogue validation, Motorsport World and native step-counter diagnostics.
 - This confirms automated suites passed on the stated commit; it is not manual device QA, release certification, or proof that every division and game catalogue is functionally complete. PR #50 remains open, draft and unmerged. No deployment, reward/payment activation, spending or commercial commitment.
+
+
+## 2027-01-02 — CASHUP-20270102-PARCEL-DASH-LIVES-148
+- Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
+- Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
+- Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
