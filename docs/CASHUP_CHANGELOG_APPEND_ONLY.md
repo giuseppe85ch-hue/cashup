@@ -2529,3 +2529,9 @@ undefined
 - Migliorato il controllo Pausa/Riprendi di Parcel Dash con nome accessibile descrittivo e stato iniziale esplicito `aria-pressed=false`; aggiunta asserzione nel test `scripts/test-parcel-dash.cjs`.
 - Codice e test: `88bfa1c9f56439ee5ff0ef7bb45973224bfc2101` (commit HTML precedente `25de46e7de4e408431dae6314e7eaf5011036ecf`). CI sul commit di test da acquisire; il precedente run aveva individuato e permesso di correggere un'asserzione troppo rigida.
 - Parcel Dash resta prototipo, non release-verified. Nessun conteggio titoli completi modificato e nessun deploy/merge/attivazione/spesa.
+
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-WALL-CLOCK-TIMER-136
+- Corretto il timer di Parcel Dash: il conto alla rovescia dei 45 secondi usa ora il tempo realmente trascorso tra i frame, mentre il delta fisico resta limitato per mantenere stabile il movimento. In precedenza, frame lenti o saltati riducevano anche il tempo sottratto al timer, allungando la durata reale della partita.
+- Aggiunta un'asserzione di regressione in `scripts/test-parcel-dash.cjs` per il countdown basato su `elapsed`. Codice e test aggiornati nel branch; verifica CI sul nuovo head da acquisire. Il gioco resta un prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
