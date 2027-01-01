@@ -170,3 +170,20 @@ Both messages were verified in Gmail as sent on 2027-01-01 at 02:48 UTC. They ar
 | Awin | https://www.awin.com/gb/publishers/other-partner-types | Explicit publisher types include cashback, loyalty and rewards; 30,000+ brands advertised | Previously researched; application/individual brand approvals remain separate |
 
 All advertised rates/inventory are provider claims, not guaranteed CASHUP revenue. For Seyyah, prepaid balance is a cash commitment and is not approved; do not fund it. For Vynk/Roamify/API routes, verify fees, reserves, payout terms, incentivized traffic and legal entity eligibility before applying or integrating.
+
+ 
+### Verified partner responses and delivery outcomes — 2027-01-01 03:10 UTC
+| Partner / recipient | Evidence | Current status | Next step / restriction |
+|---|---|---|---|
+| ConnectedYou | Reply from Addie Blake at `esim@connectedyou.io`; sales head Mr. Velipekka copied in and will take the discussion forward; holiday delay flagged. Gmail thread: https://mail.google.com/mail/u/0/#all/thread-f:1886148534884872413 | **Human handoff to sales; awaiting substantive commercial response.** Not approval. | Wait for sales response; then verify individual founder eligibility, app/PWA, API/reseller terms, fees, minimums, payouts and incentivized traffic. |
+| Tradedoubler | Publisher Support acknowledgement, ticket **PS-2972**, target response up to 5 working days. Gmail thread: https://mail.google.com/mail/u/0/#all/thread-f:1886148516129267459 | **Ticket opened; under review.** Not publisher approval. | Wait; do not send repeated messages that reset queue. |
+| Adscend Media | Support acknowledgement, request **459283**, review pending. Gmail thread: https://mail.google.com/mail/u/0/#all/thread-f:1886148254764154989 | **Ticket opened; under review.** Not offerwall approval. | Wait for eligibility and rewarded-traffic policy details. |
+| Partnerize | Support acknowledgement, request **719578**, review pending. Gmail thread: https://mail.google.com/mail/u/0/#all/thread-f:1886148250627615360 | **Ticket opened; under review.** Not advertiser marketplace approval. | Wait for publisher requirements, app/PWA and payout terms. |
+| Holafly | Automated unattended-mailbox response directs B2B support to https://partners.holafly.com/support-holafly-b2b/ | **No substantive response.** | Use official B2B support route if needed; no duplicate email to unattended mailbox. |
+| Private Internet Access | Email to `affiliates@pia.com` returned blocked/delivery failure. | **Not delivered.** | Do not retry the same address; find official partner portal if worth pursuing. |
+| Decathlon | `affiliazione@decathlon.com` returned SMTP 550 5.1.1 address not found/unavailable. | **Not delivered.** | Use official affiliate/partner channel only. |
+| CJ Affiliate | `publisher@cj.com` rejected because the group accepts messages only from permitted senders. | **Not delivered.** | Use the official publisher signup route; no repeated email. |
+| Roambit | `partnership@roambit.io` returned address-not-found. | **Not delivered.** | Use official partner portal instead of guessed address. |
+| Simfare | `partners@simfare.com` returned delivery failure due remote server configuration. | **Not delivered / uncertain endpoint.** | Find official partner form before retrying. |
+
+No positive programme approval, accepted application, signed agreement, live integration, payout or revenue is evidenced. Do not count automated acknowledgements as partner acceptance. All existing no-cost/no-obligation gates remain in force.
