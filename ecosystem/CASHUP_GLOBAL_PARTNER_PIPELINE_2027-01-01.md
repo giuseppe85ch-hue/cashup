@@ -79,3 +79,16 @@ Exceptions:
 
 ### Evidence state
 Research captured; no portal signup, legal terms acceptance, paid activation, integration, or partnership approval performed by this record. The 7 January target remains open and evidence-gated.
+
+### Additional official opportunities discovered — 2027-01-01 (research only)
+| Channel | Verified public information | Official route | Status |
+|---|---|---|---|
+| Awin | Advertises 30,000+ brands and 1M+ approved partners; publisher/affiliate partner signup is free, while technology-partner integration can have a one-time fee | https://www.awin.com/gb/getting-started | Existing enquiry sent; signup/terms not accepted; technology fee must be checked |
+| KAYAK Affiliate Network | Partner form for flights, hotels, cars, travel data and ads APIs; sandbox can be requested before production approval | https://affiliates.kayak.com/apis | Researched; no application submitted |
+| Priceline Partner Solutions | API and private-label travel commerce covering hotels, cars, flights and trip protection; partner eligibility/terms apply | https://www.travelweb.com/ | Researched; no application submitted |
+| Expedia Group | Rapid lodging API, white-label travel platform, co-brand/loyalty and travel creator routes | https://partner.expediagroup.com/en-gb/join-us | Researched; no application submitted |
+| Wego | Travel affiliate programme supports API and non-API partners; payouts vary by booking journey | https://company.wego.com/affiliate-program | Researched; no application submitted |
+| Travala | Affiliate programme advertises up to 5.5% per eligible booking across flights, hotels, rentals and activities | https://www.travala.com/affiliate-program | Researched; no application submitted |
+| IATICO | Explicit application routes for white-label, API, supplier, airline and technology partners | https://iatico.com/become-a-partner | Researched; no application submitted |
+
+Awin's 30,000+ figure is a network-wide brand count, not 30,000 guaranteed or approved CASHUP opportunities. Individual programme availability, geographic eligibility, traffic requirements, incentive restrictions, fees and approval must be checked in-platform. Likewise, API and white-label providers may require technical, commercial, legal and financial due diligence before any integration.
