@@ -48,6 +48,7 @@ for (const module of registryModules) {
   assert.ok(spec, "missing acceptance specification for " + module.id);
   assert.equal(spec.displayName, module.name, "module display name mismatch: " + module.id);
   assert.ok(typeof spec.route === "string" && spec.route.length > 0, "missing specification route: " + module.id);
+  assert.equal(spec.readiness, module.status, "module readiness mismatch: " + module.id);
   assert.ok(typeof module.path === "string" && module.path.length > 0, "missing registry path: " + module.id);
   assert.equal(spec.readiness, module.status, "module readiness mismatch: " + module.id);
   assert.ok(Array.isArray(spec.qualityGates) && spec.qualityGates.length > 0, "missing quality gates: " + module.id);
@@ -70,6 +71,7 @@ for (const mapping of mappings) {
   const division = divisionById.get(mapping.economic_division_id);
   assert.ok(division, "economic mapping references unknown division: " + mapping.economic_division_id);
   assert.equal(mapping.module_name, registryById.get(mapping.module_id).name, "economic mapping module name mismatch: " + mapping.module_id);
+  assert.equal(mapping.registry_status, registryById.get(mapping.module_id).status, "economic mapping readiness mismatch: " + mapping.module_id);
   assert.equal(mapping.economic_division_name, division.name, "economic mapping division name mismatch: " + mapping.module_id);
   assert.ok(mapping.activation_gates && mapping.setup_cost_status && mapping.recurring_cost_status, "economic mapping missing cost/gate controls: " + mapping.module_id);
 }
