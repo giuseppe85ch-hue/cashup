@@ -1071,3 +1071,13 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Primo contatto non vincolante effettivamente inviato ad Awin Network Quality: `approvals@awin.com`, thread `1a2cf561100b4f04`; risposta non ancora ricevuta.
 - Fonti ufficiali da ricontrollare: AWS Activate, Microsoft for Startups, Google Cloud Start, EIC 2027, Digital Europe cybersecurity, Invitalia Smart&Start e reti Awin/CJ/Partnerize/PartnerStack. Requisiti, deadline e fit sono dettagliati nell'evento 065.
 - Non dichiarare crediti, grant, partnership o ricavi prima di conferma formale e incasso/attribuzione. Nessuna candidatura, contratto, spesa o attivazione finanziaria effettuata.
+
+
+## 2027-01-01 — CASHUP GAMES progression target aligned (event 066)
+- Direttiva utente: sviluppare CASHUP GAMES in parallelo e mantenere il checkpoint obiettivo 7 gennaio 2027.
+- Audit baseline: 20.000 main concepts indicizzati, 16 prototipi main, 0 main release-verified; mini-games 20.000 concepts, 5 prototipi, 0 release-verified.
+- Corretto il disallineamento dello standard universale che indicava 500 milioni invece del target aggiornato a 100 miliardi di unità significative per ogni gioco e mini-gioco.
+- Aggiornati `games/catalog-policy.json`, `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md` e `scripts/validate-games.mjs`; aggiunto gate per parità target main/mini/standard e coerenza catalogo mini separato.
+- Commit: `fdd1d35d38e4cdfa1fe56e32ea97e6d0a12b3cb1`, `9e624aa55ad0823b82c3b9e2d86b682dfe2ca85c`, `5e759b6370172c62a17c83cb677736585f4e8636`.
+- CI sul nuovo head da verificare; nessun PASS dichiarato finché non vengono letti i run.
+- Non dichiarare giochi o mini-games completati: stato release-verified resta 0/0. Specifica aggiornata e gate aggiunto non equivalgono a produzione di contenuti.
