@@ -1876,3 +1876,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Product-workspaces latest run completed the full set: shared helpers, LocalPost, ReputaAI, AutoCare, Auctions, Seller Catalog, Orders & Returns, Customer CRM, Booking Desk, game catalog validator, Motorsport World and social contract.
 - Security hardening validation on this branch (run 53080460582) had already passed npm audit (0 vulnerabilities), clean `npm ci`, patched dependency tree, Expo config, quality suite 139/139 and final audit gate; current-head audit also passes.
 - PR #50 remains draft/open/unmerged. It is 8 commits ahead / 0 behind the current PR #47 working branch. PR #48 and #49 remain closed unmerged as superseded.
+
+
+## 2027-01-01 — CASHUP-20270101-STEPS-CALLBACK-SCOPE-FIX-053
+- **Rilevamento:** revisione del codice nativo su PR #50 ha trovato `detectorEvidence` usato nel callback `Sensor.TYPE_STEP_DETECTOR`, fuori dallo scope in cui è dichiarato (locale a `recordStepCounter`).
+- **Correzione:** sostituito il riferimento con `detectorEventsSinceCounter`, accumulatore membro; aggiornato `scripts/test-native-step-diagnostics.cjs` per verificare il riferimento valido e impedire la regressione di scope.
+- **Commit:** servizio `c3dd29dd3303b17f5914d7ff3c1169034338e809`; test `a82ec5b74a9cf10ebb0b314d64b8e7d452ce1f26`.
+- **CI:** security verification run `53081106227` success; job `product-workspaces` del run `53081106151` success nei dettagli job. Stato finale del workflow da ricontrollare dopo l'ultimo aggiornamento documentale. Nessuna prova fisica o conferma di accuratezza; build Kotlin/Android separata non attestata.
+- **Limiti:** PR #50 resta draft/open/unmerged; nessun merge, deploy produzione, modifica Supabase live, attivazione premi, spesa o contatto commerciale.
