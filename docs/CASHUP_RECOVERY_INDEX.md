@@ -905,3 +905,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Registro pipeline globale, canali ufficiali, audit invii e vincoli di contatto: `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
 - Aggiornamento append-only: `docs/CASHUP_CHANGELOG_APPEND_ONLY.md`, evento `CASHUP-20270101-GLOBAL-PARTNER-PIPELINE-036`.
 - La scadenza-obiettivo 2027-01-07 resta un gate basato su evidenze; nessuna partnership o divisione si considera completata senza prova.
+
+
+## Partner e CI audit — 2027-01-01
+- Opportunità, canali ufficiali, ricevute ticket e stato invii: `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+- Audit workflow: run `product-workspaces.yml` falliti, jobs API vuota, root cause non determinata; non dichiarare CI superata.
+- Evento append-only: `CASHUP-20270101-PARTNER-AND-CI-AUDIT-038`.
