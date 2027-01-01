@@ -997,3 +997,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Il nuovo inventario conserva tutte le divisioni e rende esplicite le espansioni di prodotto, app, servizi e funzioni trasversali, con tranche di completamento e gate.
 - È una baseline di lavoro e non certifica che i moduli o le divisioni siano operativi.
 - Commit iniziale documento: `27fddab62e307c6d30ea3a00852f813e7485c983`; gli aggiornamenti di indice e changelog seguono in questa tranche.
+
+
+## 2027-01-01 — Ecosystem readiness CI gate
+- Workflow: `.github/workflows/product-workspaces.yml` ora include `npm run test:ecosystem-readiness`.
+- Path filters coprono la dashboard readiness, il catalogo moduli, le specifiche, la tracciabilità economica, la matrice delle 33 divisioni e il test stesso.
+- Commit workflow: `66f07646a04c6353c5a8df421158e6cc19594901`.
+- Esito CI sul nuovo head: non ancora disponibile alla registrazione; non dichiarare il test superato finché non è osservato.
+- Changelog append-only: evento `CASHUP-20270101-ECOSYSTEM-READINESS-CI-GATE-057`.
