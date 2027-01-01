@@ -155,3 +155,18 @@ The previous `product-workspaces.yml` run IDs 53077798177–53077829796 are mark
 | Trainline | affiliates@thetrainline.com | Publisher eligibility, app/PWA, affiliate terms, API/white-label, commissions, fees, minimums and loyalty/cashback restrictions | https://mail.google.com/mail/u/0/#all/thread-f:1886148825219624833 |
 
 Both messages were verified in Gmail as sent on 2027-01-01 at 02:48 UTC. They are information requests only; no application, contract, paid integration, exclusivity or provider approval has been made.
+
+### Additional official partner channels researched and contacted — 2027-01-01
+| Partner | Official programme | Publicly stated features | CASHUP status |
+|---|---|---|---|
+| KKday / KKpartners | https://kkpartners.kkday.com/ | Media sites, brands, airlines, reward-point ecosystems and corporate partners; selected partners can request API/product feeds | Non-binding enquiry sent to kkpartners@kkday.com; Gmail thread https://mail.google.com/mail/u/0/#all/thread-f:1886148876335180051 |
+| Seyyah Mobile | https://seyyahmobile.com/partners | eSIM reseller/white-label/REST API, no setup or monthly fee, no minimum volume/exclusivity; reseller orders funded by prepaid USD wallet | Non-binding enquiry sent to support@seyyahmobile.com; asked eligibility and wallet minimum/refunds; Gmail thread https://mail.google.com/mail/u/0/#all/thread-f:1886148878470396565 |
+| Vynk Partners | https://partners.vynknetwork.com/ | eSIM API/SDK, reseller/white-label and affiliate; advertised up to 25% recurring partner margin or up to 20% consumer referral commission, 30-day cookie, 190+ countries | Researched; not contacted |
+| Roamify | https://partner.getroamify.com/en/ | eSIM affiliate/reseller/white-label/API, 200+ countries, 54 languages, webhooks | Previously researched; no duplicate contact |
+| Airalo Partners | https://partners.airalo.com/solutions/affiliates | 10% standard commission, 200+ destinations, $15 payout threshold, monthly payout stated | Previously contacted; terms still require approval and restrictions review |
+| ClassPass | https://classpass.com/try/affiliate-program | Publisher/influencer programme; workouts, spa and beauty bookings; UK/France/Germany/Netherlands/Spain via Tradedoubler, other regions incl. Middle East via Impact | Researched; not applied |
+| Headout | https://partner.headout.com/affiliate/ | Links, widgets and API; 10,000+ experiences across 80+ countries; accepts qualifying travel platforms/OTAs | Researched; not applied |
+| TravelUp | https://www.travelup.com/en-gb/company/affiliate-programme | Flights, hotels, cars, transfers and packages; links, widgets, white-label/API; publisher signup through CJ | Researched; not applied |
+| Awin | https://www.awin.com/gb/publishers/other-partner-types | Explicit publisher types include cashback, loyalty and rewards; 30,000+ brands advertised | Previously researched; application/individual brand approvals remain separate |
+
+All advertised rates/inventory are provider claims, not guaranteed CASHUP revenue. For Seyyah, prepaid balance is a cash commitment and is not approved; do not fund it. For Vynk/Roamify/API routes, verify fees, reserves, payout terms, incentivized traffic and legal entity eligibility before applying or integrating.
