@@ -1843,3 +1843,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Verifica approfondita di Memory Grid: individuata una protezione incompleta nella funzione asincrona `flash()`. Il token veniva controllato prima di aggiungere l'evidenziazione, ma non dopo l'attesa di 430 ms; una callback della vecchia partita poteva quindi rimuovere l'evidenziazione della nuova sessione sulla stessa casella. Aggiunto il controllo `token===run` anche dopo l'attesa e prima della rimozione della classe.
 - Aggiunta asserzione di regressione in `scripts/test-memory-grid-mini-game.cjs`. Verifica CI sul nuovo head ancora da acquisire; Memory Grid resta prototipo, non release-verified.
 - Parcel Dash: revisione del flusso timer/pause completata a livello di codice; il countdown usa tempo trascorso reale e il delta fisico resta limitato. Nessuna modifica in questa sessione. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-NUMBER-SPRINT-TEST-SYNTAX-142
+- Durante la verifica coordinata dei mini-giochi è emerso che `scripts/test-number-sprint.cjs` conteneva sequenze `\\n` letterali nel mezzo dell'oggetto dei controlli e pattern regex eccessivamente escapati: il file non era JavaScript valido, quindi il test non poteva essere eseguito correttamente. Riscritto il test con righe reali e regex corrette per cronometro, deadline wall-clock a 60 secondi, progressione, input e record.
+- Correzione del test registrata nel branch. L'esecuzione CI sul nuovo head è da acquisire; non si dichiara il test superato. Number Sprint resta prototipo, non release-verified.
+- Nessuna modifica al gameplay, nessun incremento dei conteggi di giochi completi. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
