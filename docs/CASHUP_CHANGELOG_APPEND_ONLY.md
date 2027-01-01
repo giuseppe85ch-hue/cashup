@@ -2281,3 +2281,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Added regression assertions for the five stable IDs and their non-contacted/non-approved status, with a 74-record minimum.
 - Sources checked 2027-01-01: Shopify `https://www.shopify.com/it/affiliati`; Hostinger `https://www.hostinger.com/legal/affiliate-program-agreement`; NordVPN `https://nordvpn.com/it/affiliate/`; Fiverr `https://www.fiverr.com/partnerships/affiliates` and its official commission help; Udemy `https://www.udemy.com/affiliate/` and its official commission help.
 - No applications, outreach, spend, approvals, integrations or agreements were initiated.
+
+
+## 2027-01-01 — Global creator, SaaS and digital productivity expansion (event 102; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-102)
+- Added five source-backed prospects: Envato (creative assets and subscriptions), HubSpot (CRM/marketing SaaS), Semrush (SEO/search visibility), monday.com (work management) and Adobe (creative/document productivity), taking the registry from 74 to 79 unique records.
+- Captured published commission, cookie and payout information only where stated; unconfirmed terms remain marked for confirmation. All five remain researched, not contacted, not applied, without approval, agreement, integration or realised revenue.
+- Semrush's published channel restrictions are recorded explicitly: cashback/incentivized placements prohibited and mobile-app/coupon/deal channels generally not approved. This prospect must not be used for CASHUP app reward/cashback placement.
+- Added regression assertions for all five IDs, non-contacted/non-approved state and Semrush restrictions. Canva was reviewed but not added as an active prospect because its official Help Center states the Canvassador route is currently closed to applications.
+- Sources checked 2027-01-01: Envato `https://help.elements.envato.com/hc/en-us/articles/11880595894297-Envato-Affiliate-Program`; HubSpot `https://www.hubspot.com/partners/affiliates`; Semrush `https://www.semrush.com/lp/affiliate-program/en/`; monday.com `https://monday.com/affiliate-program`; Adobe `https://www.adobe.com/it/affiliates.html`; Canva status `https://www.canva.com/it_it/help/canva-affiliate-marketing-program/`.
+- No applications, outreach, spend, approvals, integrations or agreements were initiated.
