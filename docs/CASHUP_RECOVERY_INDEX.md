@@ -948,3 +948,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Ported patched dependency manifest/lockfile, current catalog validator, security workflow (v3 branch filter), and quoted product-workspaces step name.
 - V2 evidence: npm audit 0 vulnerabilities; clean npm ci; Expo; 139/139 quality suite; product-workspaces 18/18 steps. V3 still requires its own CI verification.
 - Event: `CASHUP-20270101-SECURITY-V3-LATEST-BASE-050`.
+
+
+## Security v3 — all current-head checks green — 2027-01-01
+- PR #50 head `8a56a3db20ddd38bf842dc6e99550be3e186e6ab`; 8 commits ahead / 0 behind latest PR #47 base.
+- Hardening run 53080460582: npm audit zero vulnerabilities; clean npm ci; dependency tree; Expo config; quality suite 139/139; final gate all passed.
+- Current-head checks: audit PASS, product-workspaces PASS (all 18 steps), Cloudflare Pages branch preview PASS.
+- PR #48 and #49 closed unmerged as superseded; PR #50 remains draft/open/unmerged.
+- Event: `CASHUP-20270101-SECURITY-V3-CI-GREEN-051`.
