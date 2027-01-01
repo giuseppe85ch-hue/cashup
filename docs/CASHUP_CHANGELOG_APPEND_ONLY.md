@@ -1929,3 +1929,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Verifica statica:** workflow riletto dal branch e presenza del gate confermata. Al momento della registrazione non è stato restituito alcun run GitHub Actions associato al commit push; esito test non ancora noto e non dichiarato PASS.
 - **Limite:** gli script verificano solo i comportamenti coperti dai rispettivi test; non attestano che tutte le 33 divisioni e tutti gli 89 moduli siano completi o release-ready. Nessun nuovo prodotto viene dichiarato operativo sulla sola base di questo wiring CI.
 - **Governance:** nessun merge, deploy produzione, modifica DB live, pagamento, attivazione provider, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-EXPANDED-PARALLEL-CI-059
+- **Origine:** richiesta utente di procedere in parallelo su tutto l'ecosistema.
+- **Gap:** 140 script `test:*` definiti in `package.json`; prima dell'intervento 52 erano richiamati dal workflow product-workspaces e 88 non erano direttamente invocati da quel workflow.
+- **Modifica:** aggiunto il job indipendente `ecosystem-expanded-contracts` al workflow `.github/workflows/product-workspaces.yml`, parallelo al job product-workspaces. Esegue `npm ci` e 86 test aggiuntivi; sono esclusi `test:supabase-live-baseline` perché dipende da un ambiente live e `test:quality-suite` perché già coperto dal workflow di security verification.
+- **Commit workflow:** `6e84d1d0c27db75af7be98c77214d842de048aa8`.
+- **Copertura nominale:** 52 test precedentemente richiamati + 86 aggiuntivi = 138 dei 140 script test; due esclusioni motivate sopra. Alcuni test possono invocare sotto-suite ulteriori, perciò il numero indica gli script direttamente mappati, non il numero di asserzioni.
+- **Verifica:** commit e contenuto workflow salvati tramite GitHub Contents API; nessun workflow run associato al commit push restituito al momento della registrazione. Non dichiarare PASS finché Actions non termina.
+- **Limite:** test automatizzati non sostituiscono QA su dispositivi, revisione sicurezza indipendente, verifica compliance o test di flussi live. Nessuna modifica DB live, merge, deploy produzione, pagamento, provider activation, spesa o impegno commerciale.
