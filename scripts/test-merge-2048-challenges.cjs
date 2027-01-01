@@ -10,7 +10,7 @@ for (const challenge of pack.challenges) {
   assert.equal(result.completed, true, challenge.id + " solution should meet its objective");
   assert.ok(challenge.solution.length <= challenge.maxMoves);
 }
-const invalid = {...pack.challenges[0], solution:["right"]};
+const invalid = {...pack.challenges[0], solution:["up"]};
 assert.throws(() => pack.validateChallengePack([invalid]), /does not complete/);
 const duplicate = [pack.challenges[0], {...pack.challenges[0]}];
 assert.throws(() => pack.validateChallengePack(duplicate), /duplicate/);
