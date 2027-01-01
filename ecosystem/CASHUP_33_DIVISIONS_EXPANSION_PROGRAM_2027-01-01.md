@@ -293,3 +293,10 @@ Per ogni iniziativa predisporre una scheda con cliente, problema, proposta di va
 - Le idee di questo addendum restano proposte fino a una decisione esplicita di promozione per singola area o batch chiaramente identificato.
 - L'approvazione generale non autorizza spese, contratti, pagamenti, pubblicazioni, merge, deploy, modifiche live o attivazioni di terzi.
 - Il presente documento integra, non sostituisce, i registri storici e le specifiche precedenti.
+
+
+## Addendum append-only — scadenza fissata al 7 gennaio 2027
+
+Conferma esplicita dell'utente del 1 gennaio 2027: **la data CASHUP fissata è il 7 gennaio 2027**. Il termine resta il checkpoint di accettazione e decisione di rilascio per tutte le 33 divisioni. Il lavoro va accelerato in parallelo senza eliminare, accorpare o ridurre divisioni o scope approvato.
+
+La scadenza non trasforma automaticamente proposte o componenti incomplete in risultati finiti. Ogni deliverable deve conservare prove di codice/artefatto, test, CI, QA manuale o su dispositivo ove necessario, sicurezza/privacy, costi e dipendenze esterne. Gli elementi senza prove sufficienti al 7 gennaio rimangono pending/blocked e non possono essere dichiarati release-ready. Nessuna autorizzazione aggiuntiva a spese, contratti, pagamenti, provider, modifiche live, merge, deploy o pubblicazioni esterne.
