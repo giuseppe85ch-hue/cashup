@@ -911,3 +911,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Opportunità, canali ufficiali, ricevute ticket e stato invii: `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
 - Audit workflow: run `product-workspaces.yml` falliti, jobs API vuota, root cause non determinata; non dichiarare CI superata.
 - Evento append-only: `CASHUP-20270101-PARTNER-AND-CI-AUDIT-038`.
+
+
+## Nuova ricerca partner e verifica CI — 2027-01-01
+- Opportunità travel, wellness, audio guide, outdoor, affiliate/offerwall e restrizioni: `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+- Audit CI: i run con Jobs API vuota non sono prova di fallimento dei test; commit 86c5... ha Cloudflare Pages success e check rimanenti in corso; commit 5ae4143... check in coda/in corso al momento della lettura.
+- Evento append-only: `CASHUP-20270101-PARTNER-RESEARCH-AND-CHECKS-039`.
