@@ -23,12 +23,12 @@ button:focus-visible{outline:3px solid #ffd76b;outline-offset:3px}button.primary
 <h1>Parcel Dash</h1>
 <p>Consegna i pacchi, evita gli ostacoli e cambia corsia al momento giusto. Hai 45 secondi per ottenere il punteggio più alto.</p>
 <div class="stats" aria-label="Statistiche partita">
-<div class="stat">Punteggio<b id="score">0</b></div><div class="stat">Tempo<b id="time">45</b></div><div class="stat">Record<b id="best">0</b></div>
+<div class="stat">Punteggio<b id="score">0</b></div><div class="stat">Tempo<b id="time">45</b></div><div class="stat">Record<b id="best">0</b></div><div class="stat">Combo<b id="combo">0</b></div>
 </div>
 <canvas id="road" width="720" height="405" aria-label="Campo di gioco a tre corsie. Usa i pulsanti per spostarti e raccogliere pacchi evitando gli ostacoli."></canvas>
 <div class="controls">
 <button type="button" data-move="-1" aria-label="Sposta a sinistra">◀ Sinistra</button>
-<button type="button" class="primary" id="start">Inizia / Riprova</button>
+<button type="button" class="primary" id="start">Inizia / Riprova</button><button type="button" id="pause" disabled>Pausa</button>
 <button type="button" data-move="1" aria-label="Sposta a destra">Destra ▶</button>
 </div>
 <p id="status" role="status" aria-live="polite">Premi Inizia per cominciare. Tastiera: frecce sinistra/destra oppure A/D.</p>
@@ -36,15 +36,16 @@ button:focus-visible{outline:3px solid #ffd76b;outline-offset:3px}button.primary
 <script>
 (() => {
   const canvas=document.getElementById("road"),ctx=canvas.getContext("2d");
-  const scoreNode=document.getElementById("score"),timeNode=document.getElementById("time"),bestNode=document.getElementById("best"),status=document.getElementById("status");
+  const scoreNode=document.getElementById("score"),timeNode=document.getElementById("time"),bestNode=document.getElementById("best"),comboNode=document.getElementById("combo"),pauseButton=document.getElementById("pause"),status=document.getElementById("status");
   const LANES=[210,360,510];
   const DURATION=45;
-  let state,raf=0,last=0,spawn=0,remaining=DURATION,objects=[],running=false;
+  let state,raf=0,last=0,spawn=0,remaining=DURATION,objects=[],running=false,paused=false;
   let best=0;try{best=Number(localStorage.getItem("cashup_parcel_dash_best")||0)||0;}catch{}
   bestNode.textContent=String(best);
-  function reset(){state={lane:1,score:0,collisions:0};remaining=DURATION;objects=[];spawn=0;scoreNode.textContent="0";timeNode.textContent=String(DURATION);running=true;last=0;status.textContent="Partita in corso: raccogli i pacchi dorati ed evita i blocchi rossi.";cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
-  function move(delta){if(!running)return;state.lane=Math.max(0,Math.min(2,state.lane+delta));draw();}
-  function finish(){running=false;cancelAnimationFrame(raf);const result=state.score;status.textContent="Tempo scaduto! Punteggio "+result+". Premi Inizia / Riprova per giocare ancora.";if(result>best){best=result;bestNode.textContent=String(best);try{localStorage.setItem("cashup_parcel_dash_best",String(best));}catch{}}}
+  function reset(){state={lane:1,score:0,collisions:0,combo:0};remaining=DURATION;objects=[];spawn=0;scoreNode.textContent="0";comboNode.textContent="0";timeNode.textContent=String(DURATION);running=true;paused=false;pauseButton.disabled=false;pauseButton.textContent="Pausa";last=0;status.textContent="Partita in corso: concatena le consegne per aumentare il moltiplicatore. Evita i blocchi.";cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
+  function togglePause(){if(!running)return;paused=!paused;pauseButton.textContent=paused?"Riprendi":"Pausa";status.textContent=paused?"Partita in pausa. Premi Riprendi o Spazio per continuare.":"Partita ripresa: continua la tua serie di consegne.";if(paused){cancelAnimationFrame(raf);}else{last=0;raf=requestAnimationFrame(frame);}}
+  function move(delta){if(!running||paused)return;state.lane=Math.max(0,Math.min(2,state.lane+delta));draw();}
+  function finish(){running=false;paused=false;pauseButton.disabled=true;pauseButton.textContent="Pausa";cancelAnimationFrame(raf);const result=state.score;status.textContent="Partita terminata! Punteggio "+result+". Premi Inizia / Riprova per giocare ancora.";if(result>best){best=result;bestNode.textContent=String(best);try{localStorage.setItem("cashup_parcel_dash_best",String(best));}catch{}}}
   function draw(){
     ctx.clearRect(0,0,720,405);ctx.fillStyle="#1d5138";ctx.fillRect(0,0,720,405);
     ctx.fillStyle="#343c3c";ctx.fillRect(150,0,420,405);
@@ -52,17 +53,17 @@ button:focus-visible{outline:3px solid #ffd76b;outline-offset:3px}button.primary
     for(const o of objects){ctx.fillStyle=o.kind==="parcel"?"#f5c451":"#d75b4b";ctx.fillRect(LANES[o.lane]-18,o.y-18,36,36);ctx.fillStyle="#1b2921";ctx.font="bold 20px system-ui";ctx.textAlign="center";ctx.fillText(o.kind==="parcel"?"＋":"!",LANES[o.lane],o.y+7);}
     ctx.fillStyle="#e9f3df";ctx.fillRect(LANES[state?.lane??1]-22,326,44,54);ctx.fillStyle="#24583d";ctx.fillRect(LANES[state?.lane??1]-14,335,28,17);ctx.textAlign="left";
   }
-  function frame(now){if(!running)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;remaining=Math.max(0,remaining-dt);spawn-=dt;
+  function frame(now){if(!running||paused)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;remaining=Math.max(0,remaining-dt);spawn-=dt;
     if(spawn<=0){objects.push({lane:Math.floor(Math.random()*3),y:-20,kind:Math.random()<.66?"parcel":"block"});spawn=Math.max(.38,1.05-state.score/220);}
     for(const o of objects)o.y+=220*dt+state.score*.06*dt;
     const playerY=350;
-    for(let i=objects.length-1;i>=0;i--){const o=objects[i];if(o.lane===state.lane&&o.y>playerY-25&&o.y<playerY+25){if(o.kind==="parcel"){state.score+=10;}else{state.score=Math.max(0,state.score-5);state.collisions++;}objects.splice(i,1);}else if(o.y>430)objects.splice(i,1);}
-    scoreNode.textContent=String(state.score);timeNode.textContent=String(Math.ceil(remaining));draw();
+    for(let i=objects.length-1;i>=0;i--){const o=objects[i];if(o.lane===state.lane&&o.y>playerY-25&&o.y<playerY+25){if(o.kind==="parcel"){state.combo++;const multiplier=Math.min(5,1+Math.floor((state.combo-1)/3));state.score+=10*multiplier;}else{state.score=Math.max(0,state.score-5);state.collisions++;state.combo=0;}objects.splice(i,1);}else if(o.y>430)objects.splice(i,1);}
+    scoreNode.textContent=String(state.score);comboNode.textContent=String(state.combo);timeNode.textContent=String(Math.ceil(remaining));draw();
     if(remaining<=0){finish();draw();return;}raf=requestAnimationFrame(frame);
   }
   document.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click",()=>move(Number(b.dataset.move))));
-  document.getElementById("start").addEventListener("click",reset);
-  window.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","a","A","d","D"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"?-1:1);}});
+  document.getElementById("start").addEventListener("click",reset);pauseButton.addEventListener("click",togglePause);
+  window.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();togglePause();return;}if(["ArrowLeft","ArrowRight","a","A","d","D"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"?-1:1);}});
   draw();
 })();
 </script>
