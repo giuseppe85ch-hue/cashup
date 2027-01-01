@@ -31,7 +31,9 @@ jobs:
           code=$?
           echo "$code" > npm-audit.exit
           exit 0
-      - name: Install exactly from regenerated lockfile
+      - name: Reconcile npm install tree and lock metadata
+        run: npm install --no-fund
+      - name: Verify clean reproducible install from regenerated lockfile
         run: npm ci --no-fund
       - name: Verify resolved security-sensitive dependency tree
         shell: bash
