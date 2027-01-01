@@ -922,3 +922,8 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 ## Contatti Musement e Trainline — 2027-01-01
 - Due richieste commerciali non vincolanti inviate e verificate Gmail; dettagli e thread nel registro `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
 - Evento append-only: `CASHUP-20270101-PARTNER-ENQUIRIES-040`.
+
+
+## Security audit root cause and new partner contacts — 2027-01-01
+- Audit CI failure root cause: npm audit detects 26 vulnerabilities including vulnerable ws/glob/minimatch dependency versions; exact Actions log findings and safe remediation requirements in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` event `CASHUP-20270101-SECURITY-AUDIT-ROOT-CAUSE-041`.
+- Partner pipeline expanded with Vynk, KKday, Seyyah Mobile and additional current routes; two non-binding enquiries verified as sent. Details in `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
