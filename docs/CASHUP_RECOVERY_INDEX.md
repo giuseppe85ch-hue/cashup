@@ -1277,3 +1277,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Extended scripts/test-global-revenue-prospects.cjs to require the seven event-090 partner IDs and verify their evidence-based workflow states.
 - The regression test explicitly checks FOTRIC as contacted/submitted after the verified sent email, while the other six event-090 records remain researched/not_contacted. Existing schema, unique-ID, approval, agreement, cashback-permission and payout-evidence gates remain active.
 - This change makes the 63-record global prospect registry and its event-090 contact states part of the CI contract; exact workflow results must be checked before calling the expansion CI-verified.
+
+ 
+## 2027-01-01 — Required contact-route field correction (event 093; CASHUP-20270101-CONTACT-ROUTE-FIELD-FIX-093)
+- A schema-equivalent preflight identified that the seven event-090 records lacked the required contactRoute property, despite their officialSourceUrl fields being present.
+- Added the official partner/application route for Cumulocity, SensFlo, FOTRIC, Overvis, Sensibo, Sendcloud and OPEQ. FOTRIC's contact route also records the official programme support email used for the submitted enquiry.
+- No commercial stage, approval, agreement, cashback permission, integration or payout status was changed. The 63-record registry must pass the complete prospect validator and fresh CI before being called validated.
