@@ -2832,7 +2832,8 @@
         "The programme targets hotel/property professionals and hospitality-related audiences; CASHUP has not established such an audience."
       ],
       "contactRoute": "affiliate@amenitiz.com; official programme https://amenitiz.com/en/affiliate-program",
-      "outreachStatus": "submitted"
+      "outreachStatus": "submitted",
+      "officialSourceUrl": "https://amenitiz.com/en/affiliate-program"
     },
     {
       "legalEntity": "Contracting legal entity to confirm before application or agreement",
@@ -2888,7 +2889,8 @@
         "The form requests role, company, profile/site URL and intended promotion; CASHUP has no verified property-manager audience or traffic figures."
       ],
       "contactRoute": "https://www.smoobu.com/en/ambassador/",
-      "outreachStatus": "not_contacted"
+      "outreachStatus": "not_contacted",
+      "officialSourceUrl": "https://www.smoobu.com/en/ambassador/"
     },
     {
       "legalEntity": "Contracting legal entity to confirm before application or agreement",
@@ -2945,7 +2947,8 @@
         "CASHUP has not demonstrated an existing professional host network; eligibility must be confirmed."
       ],
       "contactRoute": "sales@mauriceassistant.com; official programme https://mauriceassistant.com/en/partner-program/",
-      "outreachStatus": "submitted"
+      "outreachStatus": "submitted",
+      "officialSourceUrl": "https://mauriceassistant.com/en/partner-program/"
     },
     {
       "legalEntity": "Contracting legal entity to confirm before application or agreement",
@@ -3001,7 +3004,8 @@
         "Official page directs questions to info@icnea.com."
       ],
       "contactRoute": "info@icnea.com; official programme https://icnea.it/programma-di-riferimento",
-      "outreachStatus": "submitted"
+      "outreachStatus": "submitted",
+      "officialSourceUrl": "https://icnea.it/programma-di-riferimento"
     },
     {
       "legalEntity": "Contracting legal entity to confirm before application or agreement",
@@ -3058,7 +3062,8 @@
         "Country availability, Italian publisher acceptance and non-US referred-customer eligibility require confirmation."
       ],
       "contactRoute": "Apply via Impact from https://www.buildium.com/affiliate-program/",
-      "outreachStatus": "not_contacted"
+      "outreachStatus": "not_contacted",
+      "officialSourceUrl": "https://www.buildium.com/affiliate-program/"
     },
     {
       "legalEntity": "Contracting legal entity to confirm before application or agreement",
@@ -3114,7 +3119,8 @@
         "Country eligibility, app/PWA placement and incentive restrictions require confirmation."
       ],
       "contactRoute": "https://www.hostaway.com/affiliate-program",
-      "outreachStatus": "not_contacted"
+      "outreachStatus": "not_contacted",
+      "officialSourceUrl": "https://www.hostaway.com/affiliate-program"
     },
     {
       "legalEntity": "Contracting legal entity to confirm before application or agreement",
@@ -3171,7 +3177,8 @@
         "No established business audience or lead volume is claimed by CASHUP."
       ],
       "contactRoute": "https://www.deel.com/partner/affiliates/",
-      "outreachStatus": "not_contacted"
+      "outreachStatus": "not_contacted",
+      "officialSourceUrl": "https://www.deel.com/partner/affiliates/"
     },
     {
       "legalEntity": "Contracting legal entity to confirm before application or agreement",
@@ -3227,7 +3234,8 @@
         "Eligibility for an Italian individual publisher and app/PWA placement remains unconfirmed."
       ],
       "contactRoute": "https://getpropuls.com/partenaires?lang=en",
-      "outreachStatus": "not_contacted"
+      "outreachStatus": "not_contacted",
+      "officialSourceUrl": "https://getpropuls.com/partenaires?lang=en"
     }
   ]
 }
