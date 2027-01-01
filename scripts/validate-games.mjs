@@ -132,11 +132,11 @@ const categoryStatusCounts = index.categories.reduce((counts, item) => {
   counts[item.status] = (counts[item.status] || 0) + 1;
   return counts;
 }, {});
-if (index.categories.length !== 1000 ||
+if (index.categories.length !== 1100 ||
     categoryStatusCounts.existing_category !== 100 ||
     categoryStatusCounts.planned_category !== 500 ||
-    categoryStatusCounts.proposed_category !== 400) {
-  throw new Error("Discovery index must contain 100 authored, 500 planned and 400 proposed records");
+    categoryStatusCounts.proposed_category !== 500) {
+  throw new Error("Discovery index must contain 100 authored, 500 planned and 500 proposed records");
 }
 const discoveryIds = new Set();
 const discoveryNames = new Set();
@@ -149,10 +149,10 @@ for (const category of index.categories) {
   discoveryIds.add(String(category.category_id));
   discoveryNames.add(String(category.name).trim().toLocaleLowerCase("it"));
 }
-if (index.targets?.totalIndexedCategoryRecords !== 1000 ||
+if (index.targets?.totalIndexedCategoryRecords !== 1100 ||
     index.targets?.totalApprovedPlanCategories !== 600 ||
     index.targets?.plannedAdditionalCategories !== 500 ||
-    index.targets?.additionalProposedCategories !== 400) {
+    index.targets?.additionalProposedCategories !== 500) {
   throw new Error("Discovery index summary does not match category records");
 }
 console.log("CASHUP GAMES catalog OK:", total, "unique concepts;", categoryCounts.size, "source category labels;", missingCategoryLabels.length, "labels missing from discovery taxonomy;", categoryCountMismatches.length, "taxonomy usage-count mismatches; source audit matches all 19 shards.");
