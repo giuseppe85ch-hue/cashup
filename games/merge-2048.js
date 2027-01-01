@@ -20,7 +20,7 @@
     try { localStorage.setItem(key, String(value)); return true; } catch (_) { return false; }
   }
   function saveState() {
-    writeStored(stateKey, JSON.stringify({board,score,ended,recorded,undoState}));
+    writeStored(stateKey, JSON.stringify({board,score,ended,recorded,undoState,challengeId:activeChallenge?activeChallenge.id:null,challengeMoves}));
   }
   function restoreState() {
     try {
@@ -31,9 +31,16 @@
           typeof saved.ended !== "boolean" || typeof saved.recorded !== "boolean" ||
           !(saved.undoState === null || (saved.undoState && Array.isArray(saved.undoState.board) && saved.undoState.board.length === 16 &&
             saved.undoState.board.every(v => Number.isInteger(v) && (v === 0 || (v >= 2 && (v & (v - 1)) === 0))) &&
-            Number.isSafeInteger(saved.undoState.score) && saved.undoState.score >= 0))) return false;
+            Number.isSafeInteger(saved.undoState.score) && saved.undoState.score >= 0 &&
+            (saved.undoState.challengeMoves === undefined || (Number.isSafeInteger(saved.undoState.challengeMoves) && saved.undoState.challengeMoves >= 0)))) ||
+          (saved.challengeId !== undefined && saved.challengeId !== null && typeof saved.challengeId !== "string") ||
+          (saved.challengeMoves !== undefined && (!Number.isSafeInteger(saved.challengeMoves) || saved.challengeMoves < 0))) return false;
+      const restoredChallenge = saved.challengeId ? challengePack.challenges.find(item => item.id === saved.challengeId) : null;
+      if (saved.challengeId && (!restoredChallenge || saved.challengeMoves > restoredChallenge.maxMoves)) return false;
       board = saved.board.slice(); score = saved.score; ended = saved.ended; recorded = saved.recorded;
-      undoState = saved.undoState ? {board:saved.undoState.board.slice(),score:saved.undoState.score} : null;
+      activeChallenge = restoredChallenge;
+      challengeMoves = saved.challengeMoves || 0;
+      undoState = saved.undoState ? {board:saved.undoState.board.slice(),score:saved.undoState.score,challengeMoves:saved.undoState.challengeMoves || 0} : null;
       return true;
     } catch (_) { return false; }
   }
@@ -78,7 +85,7 @@
     if (ended) return;
     const result=engine.move(board,direction);
     if (!result.changed) return;
-    undoState = { board: board.slice(), score };
+    undoState = { board: board.slice(), score, challengeMoves };
     board=result.board; score+=result.score;
     if (activeChallenge) {
       challengeMoves++;
@@ -114,7 +121,7 @@
   });
   $("merge-undo").addEventListener("click",()=>{
     if(ended || !undoState) return;
-    board=undoState.board; score=undoState.score; undoState=null;
+    board=undoState.board; score=undoState.score; challengeMoves=undoState.challengeMoves || 0; undoState=null;
     $("merge-status").textContent="Ultima mossa annullata. Puoi scegliere una nuova direzione.";
     render(); boardEl.focus({preventScroll:true});
   });
@@ -134,7 +141,7 @@
   });
   $("merge-challenges-toggle").addEventListener("click", () => { challengeList.hidden = !challengeList.hidden; });
   if (restoreState()) {
-    $("merge-status").textContent = ended ? "Partita conclusa. Avvia una nuova partita per ricominciare." : "Partita ripristinata: continua da dove eri rimasto.";
+    $("merge-status").textContent = activeChallenge ? (ended ? "Sfida conclusa: "+activeChallenge.title+"." : activeChallenge.objective+" · Mossa "+challengeMoves+" / "+activeChallenge.maxMoves+" · Sfida ripristinata.") : (ended ? "Partita conclusa. Avvia una nuova partita per ricominciare." : "Partita ripristinata: continua da dove eri rimasto.");
     render();
   } else {
     start();
