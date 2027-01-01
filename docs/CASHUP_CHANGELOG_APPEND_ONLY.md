@@ -2483,3 +2483,8 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Extended `scripts/test-merge-2048.cjs` to instantiate a fresh game UI using the persisted storage after a guided challenge move, assert that the active challenge and its 1/3 move counter restore, then invoke undo and assert the counter returns to 0/3 and is persisted.
 - Code commit: `bddf8125ea4c2d99fd28125665b644e585d7682b`.
 - The new test is committed but is not yet reported as passed; CI for the exact updated head must be checked before claiming verification. No production release or game completion counter changes.
+
+
+## 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-UNDO-STATUS-127
+- While extending the reload regression, identified that undo restored the guided challenge move counter internally but the status message omitted challenge context. Updated `games/merge-2048.js` so undo within an active challenge displays its objective and restored move counter; ordinary-game undo messaging is unchanged.
+- Code commit: `adcdb18d6362bae5005a418bc4f69cf10be092ec`. The new reload/undo regression from event 126 asserts the visible restored counter. CI/runtime execution for the resulting head is still pending; no pass is claimed.
