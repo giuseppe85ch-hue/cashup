@@ -1855,3 +1855,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Delivery failures confirmed: PIA, Decathlon, CJ Affiliate, Roambit and Simfare. Holafly B2B mailbox is unattended and points to its official support portal.
 - Appended exact evidence, thread links, status distinctions and safe next actions to `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
 - No partner approval, application acceptance, contract, spend, paid wallet, exclusivity, integration or revenue claim.
+
+## 2027-01-01 — CASHUP-20270101-SECURITY-V3-LATEST-BASE-050
+- Created isolated branch `security/dependency-hardening-2027-01-01-v3` directly from the latest PR #47 working branch head `4c6216831ceeab0219ce6a023f0d7106b88a25f2`, avoiding the four-commit lag identified in PR #49.
+- Ported the validated `package.json`, `package-lock.json` and `scripts/validate-games.mjs`; added the dependency-hardening workflow with branch filter updated for v3; ported the product-workspaces workflow YAML correction (quoted game-catalog step name).
+- Prior exact validation on v2: npm audit zero vulnerabilities; clean npm ci; dependency tree; Expo config; quality suite 139/139; final audit gate passed (run 53080028754).
+- Prior product-workspaces full job passed 18/18 steps on v2 after workflow correction (run 53080284833). V3 is a new base branch and must receive its own fresh CI run before it is considered validated.
+- PR #50 created draft/open/unmerged against latest PR #47 working branch. No merge or production deploy.
