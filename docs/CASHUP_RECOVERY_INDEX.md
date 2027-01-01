@@ -934,3 +934,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Verified 33/33 division mapping, 89/89 unique module mappings, 89 specifications, 445 workspaces; registry states 1 active / 10 beta / 78 planned. No release-completion claim.
 - Games release-verified counts remain zero for main and mini catalogs; targets unmet.
 - Event: `CASHUP-20270101-33-DIVISION-EVIDENCE-SNAPSHOT-046`.
+
+
+## Partner response audit — 2027-01-01
+- ConnectedYou sales handoff confirmed; Tradedoubler PS-2972, Adscend 459283, Partnerize 719578 acknowledged and pending review.
+- PIA, Decathlon, CJ Affiliate, Roambit, Simfare delivery failures; Holafly B2B mailbox unattended.
+- Pipeline updated with verified evidence and next actions; no approval/contract/revenue claimed.
+- Event: `CASHUP-20270101-PARTNER-REPLY-AUDIT-048`.
