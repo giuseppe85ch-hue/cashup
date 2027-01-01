@@ -186,3 +186,8 @@ Il ripristino delle sessioni ora rifiuta anche snapshot di annullamento incoeren
 ## 2027-01-02 — Brick Orbit: collisioni ai bordi
 - La pallina viene ora riportata dentro il campo prima del rimbalzo sui bordi laterali e superiore; la velocità cambia direzione solo se il movimento è diretto verso l'esterno.
 - Aggiunti due controlli statici per il clamp e il rimbalzo direzionale. CI sul nuovo head e QA runtime/device ancora da verificare. Il gioco resta un prototipo, non release-verified.
+
+
+## 2027-01-02 — CI verificata sul commit corrente
+- Sul commit `2d0f04107d493bed4b992a0296253797ed3475b` della PR #50 risultano superati i workflow `CASHUP dependency security verification` (run 53215472615) e `CASHUP product workspace checks` (run 53215472619). Entrambi i job `ecosystem-expanded-contracts` e `product-workspaces` sono conclusi con successo; la suite include `test:brick-orbit`.
+- CI superata sul commit indicato; non equivale a QA fisica su dispositivi né a certificazione release del gioco.
