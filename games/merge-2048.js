@@ -122,7 +122,7 @@
   $("merge-undo").addEventListener("click",()=>{
     if(ended || !undoState) return;
     board=undoState.board; score=undoState.score; challengeMoves=undoState.challengeMoves || 0; undoState=null;
-    $("merge-status").textContent="Ultima mossa annullata. Puoi scegliere una nuova direzione.";
+    $("merge-status").textContent = activeChallenge ? (activeChallenge.objective+" · Mossa "+challengeMoves+" / "+activeChallenge.maxMoves+" · Ultima mossa annullata.") : "Ultima mossa annullata. Puoi scegliere una nuova direzione.";
     render(); boardEl.focus({preventScroll:true});
   });
   $("merge-new").addEventListener("click",start);
