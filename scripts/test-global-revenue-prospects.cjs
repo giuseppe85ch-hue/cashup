@@ -168,6 +168,18 @@ for(const id of requiredEvent105Ids){
 assert.ok(registry.prospects.length>=91,"global revenue registry must retain at least 91 distinct prospects");
 
 
+const requiredEvent107Ids=["CASHUP-TRIPCOM-TRAVEL-0098","CASHUP-DATABOX-ANALYTICS-0099"];
+for(const id of requiredEvent107Ids){
+ assert.ok(ids.has(id),"missing event-107 global prospect "+id);
+ const p=registry.prospects.find(x=>x.id===id);
+ assert.equal(p.stage,"researched",id+" must remain researched until contacted");
+ assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
+ assert.equal(p.approvalStatus,"not_applied",id+" must not imply programme approval");
+ assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
+ assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
+}
+assert.ok(registry.prospects.length>=99,"global revenue registry must retain at least 99 distinct prospects");
+
 const requiredEvent106Ids=["CASHUP-TRYHACKME-CYBER-0092","CASHUP-ECCOUNCIL-LEARNING-0093","CASHUP-SENSIBO-SMART-HOME-0094","CASHUP-PIPEDRIVE-AFFILIATE-0095","CASHUP-AVOCA-HOME-SERVICES-0096","CASHUP-HARK-IIOT-0097"];
 for(const id of requiredEvent106Ids){
  assert.ok(ids.has(id),"missing event-106 global prospect "+id);
