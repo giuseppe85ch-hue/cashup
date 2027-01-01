@@ -1200,3 +1200,12 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Public commission figures are programme descriptions only (e.g. Wallester plan options, CFI up to 15%, EcoFlow minimum 5%, EUROCOC up to €20, Exelot up to 6%). They are not CASHUP offers, approvals or guaranteed income. Where terms are not public, the record says so.
 - All 14 new prospects remain researched/not contacted/not applied; territory, cashback and incentivized traffic permissions remain unknown unless explicitly constrained. No accounts, applications, contacts, contracts, spending, integrations, production activation or payouts were made.
 - Registry and prospect-validation CI must pass on the code commit; the PR remains draft and unmerged.
+
+
+## 2027-01-01 — SaaS, payments, insurance and education expansion (event 083; CASHUP-20270101-SaaS-PAYMENTS-INSURANCE-EXPANSION-083)
+- Expanded `monetization/global-revenue-registry.schema.json` from 31 to 40 official-source prospect records (+9): Payoneer, iubenda, Usercentrics, Databox, Sage, BusinessinCloud, Feather, Wiply and AskField.
+- Added routes for global payment referrals/API, privacy SaaS, consent management, business analytics, accounting/payroll software, online education platforms, insurance referrals and SaaS referral/reseller/technology partnerships.
+- Public commission statements are not guaranteed CASHUP earnings: iubenda up to 40%; Usercentrics 30% first-year; BusinessinCloud 25% (lifetime recurring claim requires confirmation); Wiply registered tier 15% referral/consulting and 20% reseller discount; AskField 20% recurring referral and up to 40% reseller margin. Databox and Sage rates remain unspecified in reviewed source extracts.
+- Payoneer is a tiered B2B referral/integration partnership, not a simple consumer affiliate; Feather involves insurance distribution and target-market checks; Sage rates and Italy product availability require confirmation. Records explicitly retain unknowns and restrictions.
+- All 9 records remain researched/not contacted/not applied; no account, application, contact, contract, spend, integration, production activation or payout occurred.
+- Registry and prospect-validation CI must pass on the code commit; PR #50 remains draft and unmerged.
