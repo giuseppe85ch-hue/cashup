@@ -5600,6 +5600,119 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-TRIPCOM-TRAVEL-0098",
+      "legalEntity": "Trip.com contracting entity to confirm",
+      "brand": "Trip.com Affiliate Program",
+      "officialWebsite": "https://www.trip.com/partners/index",
+      "country": "Global; programme states no geographic publisher restriction, subject to acceptance",
+      "region": "east_asia",
+      "sector": "travel_hospitality",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP Travel discovery: accommodation, flights, rail, tours and tickets with clear affiliate disclosure; no cashback until written approval.",
+      "revenueModels": [
+        "cpa",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.trip.com/partners/index",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page says applications are free and open to individuals, companies, developers and publishers; no website required.",
+        "Programme lists up to 7% maximum basic commission, 30-day website cookie, coverage across 39 countries/regions, 24 languages and 35 payout currencies; actual rate varies by eligible product and agreement.",
+        "Published minimum payout US$200/HKD 1,500; bank transfer settlement initiated around the 25th, with stated 40–60 business-day deposit timeframe; confirm current country-specific terms."
+      ],
+      "payoutTerms": {
+        "model": "Commission on eligible completed travel bookings",
+        "currency": "USD/HKD; 35 currencies advertised across programme",
+        "rateOrFormula": "Up to 7% maximum basic commission advertised; not a guaranteed rate and product-specific schedules must be confirmed",
+        "attribution": "30-day website cookie and 7-day app cookie stated; confirm cross-device and cancellation attribution",
+        "threshold": "US$200 / HKD 1,500 published minimum; verify payout-country applicability",
+        "schedule": "Previous-month settlement initiated around the 25th; 40–60 business days to bank deposit stated; verify current terms",
+        "reversalTerms": "Confirm cancellations, refunds, no-shows, partial fulfilment, fraud and commission reversal rules."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italy publisher onboarding, VAT/invoicing, tax forms, currency conversion, consumer travel-advertising disclosures and GDPR consent requirements.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.trip.com/partners/index",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-DATABOX-ANALYTICS-0099",
+      "legalEntity": "Databox contracting entity to confirm",
+      "brand": "Databox Affiliate Program",
+      "officialWebsite": "https://databox.com/affiliate-program",
+      "country": "Global; official FAQ states affiliates may be based anywhere",
+      "region": "north_america",
+      "sector": "business_professional_services",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "CASHUP Business Suite and BI/analytics software discovery for SMEs, agencies and professional users; contextual content and transparent referral links.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://databox.com/affiliate-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises 20% recurring commission for 12 months on each paying customer; subject to programme policy and eligible conversion.",
+        "Official FAQ states worldwide affiliate eligibility, no joining fee, monthly PayPal payouts in USD and a 90-day cookie; minimum payout and Italian tax treatment must be confirmed.",
+        "Programme welcomes business-focused creators, SaaS reviewers, consultants, newsletters and communities; no follower minimum stated, but audience relevance and content quality matter."
+      ],
+      "payoutTerms": {
+        "model": "Recurring commission on referred paying customers",
+        "currency": "USD",
+        "rateOrFormula": "20% recurring commission for up to 12 months advertised; validate qualifying subscription base, discounts and exclusions",
+        "attribution": "90-day cookie stated; FirstPromoter tracking; attribution and self-referral restrictions apply",
+        "threshold": "Not stated on programme page; confirm before activation",
+        "schedule": "Monthly PayPal payout stated; exact settlement date and eligibility to confirm",
+        "reversalTerms": "Confirm refunds, cancellations, chargebacks, tax, customer churn and commission clawbacks; self-referrals prohibited."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, PayPal availability, USD conversion, VAT/invoicing, income reporting, GDPR and marketing disclosure requirements.",
+      "privacyReview": "required",
+      "contactRoute": "https://databox.com/affiliate-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
