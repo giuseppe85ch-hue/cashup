@@ -92,5 +92,385 @@
     "no_revenue_claim_without_reconciled_payout": true,
     "no_mass_unsolicited_email": true
   },
-  "prospects": []
+  "prospects": [
+    {
+      "id": "CASHUP-AWIN-ITALY-0001",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Awin",
+      "officialWebsite": "https://www.awin.com/it",
+      "country": "Italy",
+      "region": "europe_eea",
+      "sector": "retail_ecommerce",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Cashback, loyalty and shopping partner placements with transparent attribution.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "contacted",
+      "officialSourceUrl": "https://www.awin.com/it/faq",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Publisher application and digital property review; advertiser programmes require separate acceptance."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate commission per advertiser programme",
+        "currency": "EUR",
+        "rateOrFormula": "Not confirmed",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal and chargeback rules in programme terms."
+      },
+      "costs": {
+        "upfront": "Not confirmed; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT requirements before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.awin.com/it/faq",
+      "outreachStatus": "submitted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-IMPACT-GLOBAL-0002",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "impact.com",
+      "officialWebsite": "https://impact.com",
+      "country": "Global",
+      "region": "north_america",
+      "sector": "retail_ecommerce",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "App and web publisher placements across relevant advertiser programmes.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://impact.com/partners/affiliate-partners/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Free publisher signup; connect media properties; individual brand programme applications and eligibility checks."
+      ],
+      "payoutTerms": {
+        "model": "Not publicly confirmed for CASHUP; obtain written terms",
+        "currency": "EUR",
+        "rateOrFormula": "Not confirmed",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal and chargeback rules in programme terms."
+      },
+      "costs": {
+        "upfront": "Not confirmed; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT requirements before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://impact.com/partners/affiliate-partners/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-CJ-GLOBAL-0003",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "CJ Affiliate",
+      "officialWebsite": "https://www.cj.com",
+      "country": "Global",
+      "region": "north_america",
+      "sector": "retail_ecommerce",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Localized product discovery, content, commerce and sponsored brand campaigns.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.cj.com/publisher",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Publisher application, profile and brand-specific programme approvals."
+      ],
+      "payoutTerms": {
+        "model": "Not publicly confirmed for CASHUP; obtain written terms",
+        "currency": "EUR",
+        "rateOrFormula": "Not confirmed",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal and chargeback rules in programme terms."
+      },
+      "costs": {
+        "upfront": "Not confirmed; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT requirements before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.cj.com/publisher",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-ADMITAD-GLOBAL-0004",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Admitad",
+      "officialWebsite": "https://www.admitad.com",
+      "country": "Global",
+      "region": "europe_eea",
+      "sector": "retail_ecommerce",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Performance affiliate links, cashback/loyalty and selected mobile/app offers.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.admitad.com/affiliates/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Publisher onboarding and individual advertiser approval; verify available tracking model and market."
+      ],
+      "payoutTerms": {
+        "model": "Not publicly confirmed for CASHUP; obtain written terms",
+        "currency": "EUR",
+        "rateOrFormula": "Not confirmed",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal and chargeback rules in programme terms."
+      },
+      "costs": {
+        "upfront": "Not confirmed; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT requirements before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.admitad.com/affiliates/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-HUBSPOT-GLOBAL-0005",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "HubSpot Affiliate Program",
+      "officialWebsite": "https://www.hubspot.com",
+      "country": "United States",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "B2B software referrals through CASHUP business tools, education and professional content.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.hubspot.com/partners/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Designed for software reviewers, creators, educators and business solutions integrating with HubSpot; application reviewed."
+      ],
+      "payoutTerms": {
+        "model": "Recurring affiliate commission",
+        "currency": "EUR",
+        "rateOrFormula": "30% recurring commission for up to one year at Starter tier, subject to programme policies and accepted referrals.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal and chargeback rules in programme terms."
+      },
+      "costs": {
+        "upfront": "Not confirmed; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT requirements before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.hubspot.com/partners/affiliates",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-ADSCEND-GLOBAL-0006",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Adscend Media",
+      "officialWebsite": "https://adscendmedia.com",
+      "country": "Global",
+      "region": "north_america",
+      "sector": "gaming_entertainment",
+      "commercialRoute": "offerwall",
+      "proposedPlacement": "Opt-in rewarded offerwall missions on CASHUP web/app surfaces, subject to reward integrity and policy review.",
+      "revenueModels": [
+        "offerwall"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://adscendmedia.com/publishers/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Publisher approval; confirm app/web eligibility, geography, SDK/API integration, offer categories and incentivized traffic terms."
+      ],
+      "payoutTerms": {
+        "model": "Not publicly confirmed for CASHUP; obtain written terms",
+        "currency": "EUR",
+        "rateOrFormula": "Not confirmed",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal and chargeback rules in programme terms."
+      },
+      "costs": {
+        "upfront": "Not confirmed; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT requirements before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://adscendmedia.com/publishers/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-ADPOPCORN-ASIA-0007",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "AdPopcorn Offerwall",
+      "officialWebsite": "https://www.adpopcorn.com",
+      "country": "South Korea",
+      "region": "east_asia",
+      "sector": "gaming_entertainment",
+      "commercialRoute": "offerwall",
+      "proposedPlacement": "Rewarded offerwall and native offer missions localized for eligible Asian markets.",
+      "revenueModels": [
+        "offerwall"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.adpopcorn.com/en/publishers/offerwall",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Publisher onboarding and confirmation of country coverage, app/web eligibility, integration requirements and reward rules.",
+        "Written approval required before any CASHUP reward or cashback is offered."
+      ],
+      "payoutTerms": {
+        "model": "Not publicly confirmed for CASHUP; obtain written terms",
+        "currency": "EUR",
+        "rateOrFormula": "Not confirmed",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal and chargeback rules in programme terms."
+      },
+      "costs": {
+        "upfront": "Not confirmed; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT requirements before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.adpopcorn.com/en/publishers/offerwall",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    }
+  ]
 }
