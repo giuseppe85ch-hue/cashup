@@ -941,3 +941,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - PIA, Decathlon, CJ Affiliate, Roambit, Simfare delivery failures; Holafly B2B mailbox unattended.
 - Pipeline updated with verified evidence and next actions; no approval/contract/revenue claimed.
 - Event: `CASHUP-20270101-PARTNER-REPLY-AUDIT-048`.
+
+
+## Security v3 latest-base integration — 2027-01-01
+- PR #50 branch `security/dependency-hardening-2027-01-01-v3` created from latest PR #47 head `4c6216831ceeab0219ce6a023f0d7106b88a25f2`; no behind commits at creation.
+- Ported patched dependency manifest/lockfile, current catalog validator, security workflow (v3 branch filter), and quoted product-workspaces step name.
+- V2 evidence: npm audit 0 vulnerabilities; clean npm ci; Expo; 139/139 quality suite; product-workspaces 18/18 steps. V3 still requires its own CI verification.
+- Event: `CASHUP-20270101-SECURITY-V3-LATEST-BASE-050`.
