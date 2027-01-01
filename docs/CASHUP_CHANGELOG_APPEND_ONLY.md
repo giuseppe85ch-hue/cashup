@@ -1968,3 +1968,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Security run:** `53082541939` completed/success; job `audit` e tutti i suoi step success.
 - PR #50 head successivo di soli aggiornamenti documentali: `22571d21fc427e49b8329fadd7421afadfc0dee8`; PR open/draft/unmerged, mergeable true al checkpoint.
 - **Limite:** il PASS copre i test automatici, non certifica l'implementazione completa delle 33 divisioni, QA manuale, build Kotlin/Android o prova fisica del contapassi. Nessun merge, deploy produzione, DB live, pagamento, provider activation, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-REGISTRY-INTEGRITY-HARDENING-063
+- **Gap:** il test readiness precedente controllava soprattutto la presenza dei file e la sintassi della dashboard; non verificava unicità e coerenza dei registri 33 divisioni / 89 moduli / 445 workspace.
+- **Modifica test:** esteso `scripts/test-ecosystem-readiness.cjs` per controllare conteggi, ID univoci, copertura divisioni, riferimenti modulo↔specifica↔mappatura economica, conteggi e ordine workspace, criteri di accettazione, quality gates, prove di rilascio e campi economici.
+- **Drift rilevato e corretto:** otto specifiche avevano readiness `planned` mentre `ecosystem/modules.json` e la mappatura economica riportavano `beta`: `security-continuity-desk`, `international-compliance-readiness`, `notice-appeals-desk`, `anti-fraud-reward-protection`, `monetization-control-center`, `revenue-settlement-reconciliation`, `pricing-unit-economics`, `financial-commerce-reconciliation`. Allineato `ecosystem/module-specifications.json` al registro moduli, senza elevare il livello di implementazione.
+- **Commit:** specifiche allineate `5942d32a4707f19a6a29ccc1950e071d99ad5f38`; test con controlli rafforzati `61c71be14d862bde766f7209a9c55623faf419c8`.
+- **Esiti intermedi:** il primo run del test rafforzato ha individuato una differenza legittima tra route di registro e route workspace; il test è stato corretto per verificare la presenza di entrambe senza imporre uguaglianza. Il run successivo ha individuato il drift di readiness sopra riportato; le otto specifiche sono state allineate e il controllo di parità è stato mantenuto.
+- **CI sul codice aggiornato:** pull-request product-workspaces run `53082942285` pending e security verification run `53082942178` queued/in progress al checkpoint; non dichiarare PASS finché gli step aggiornati non terminano.
+- **Limite:** i registri restano requisiti e mappature; la loro coerenza non prova che i 445 workspace siano implementati o release-ready. Nessun merge, deploy, modifica DB live, pagamento, provider activation, spesa o impegno commerciale.
