@@ -5924,7 +5924,7 @@
       "country": "Global (territory acceptance to confirm)",
       "region": "north_america",
       "sector": "education_training",
-      "commercialRoute": "direct_affiliate",
+      "commercialRoute": "affiliate_network",
       "proposedPlacement": "Language learning and tutor marketplace recommendations in CASHUP internationalization, education, travel preparation and skills-learning areas.",
       "revenueModels": [
         "cpa",
@@ -5981,7 +5981,7 @@
       "country": "Global (publisher and territory acceptance to confirm)",
       "region": "oceania",
       "sector": "education_training",
-      "commercialRoute": "direct_affiliate",
+      "commercialRoute": "affiliate_network",
       "proposedPlacement": "Language-learning courses and travel/culture learning recommendations in CASHUP language, travel, education and international community experiences.",
       "revenueModels": [
         "cps"
@@ -6149,7 +6149,7 @@
       "country": "Global eligibility to confirm",
       "region": "north_america",
       "sector": "education_training",
-      "commercialRoute": "direct_affiliate",
+      "commercialRoute": "affiliate_network",
       "proposedPlacement": "Language-learning app recommendations for CASHUP Kids, travel, education and multilingual experiences; age-appropriate promotion and parental safeguards required for children.",
       "revenueModels": [
         "cps"
@@ -6318,7 +6318,7 @@
       "country": "Global eligibility to confirm",
       "region": "north_america",
       "sector": "software_cloud_ai",
-      "commercialRoute": "direct_affiliate",
+      "commercialRoute": "affiliate_network",
       "proposedPlacement": "E-commerce seller research, marketplace analytics and seller-operations software recommendations in CASHUP merchant, seller and commerce workspaces.",
       "revenueModels": [
         "recurring_affiliate",
