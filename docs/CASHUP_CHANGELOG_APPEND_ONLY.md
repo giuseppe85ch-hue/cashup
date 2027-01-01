@@ -1798,3 +1798,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Limiti:** nessuna iscrizione o accettazione di termini, spesa, contratto, esclusiva, attivazione provider o integrazione eseguita.
 - **Scadenza:** 2027-01-07 resta obiettivo di pianificazione e gate di evidenza, non garanzia di completamento.
 - **Stato:** documented; research pipeline created; external partnership status unchanged.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-PARTNER-PIPELINE-037
+- **Origine:** ulteriore ricerca web su programmi e API partner ufficiali.
+- **Tipo:** opportunità commerciali documentate; non approvazione né candidatura.
+- **Esito:** aggiunti al registro `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md` Awin (30K+ brand dichiarati), KAYAK APIs, Priceline Partner Solutions, Expedia Group, Wego, Travala e IATICO.
+- **Distinzione:** i conteggi delle reti affiliate non equivalgono a opportunità uniche, idoneità CASHUP, approvazioni o ricavi. Le condizioni, le commissioni, le restrizioni di traffico incentivato e gli eventuali costi vanno verificati individualmente.
+- **Stato:** researched; no applications submitted through these newly identified routes; no legal terms accepted.
