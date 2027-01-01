@@ -102,6 +102,20 @@ assert.equal(restoredNodes["#merge-undo"].disabled, false, "reload must preserve
 restoredNodes["#merge-undo"].click();
 assert.deepEqual(restoredNodes["#merge-board"].children.slice(0,2).map(cell=>cell.textContent), ["2","2"], "undo must still restore the prior board after reload");
 assert.equal(restoredNodes["#merge-score"].textContent, "0", "undo after reload must restore the prior score");
+assert.equal(restoredNodes["#merge-score"].textContent, "0", "undo after reload must restore the prior score");
+
+// Guided challenge state survives reload and undo restores its move counter.
+const challengeButton = nodes["#merge-challenges"].children[2];
+assert.ok(challengeButton, "third guided challenge must be available");
+challengeButton.click();
+assert.match(nodes["#merge-status"].textContent, /0 \/ 3 mosse/, "starting a challenge must reset its move counter");
+moveButtons.find(button=>button.dataset.move==="left").click();
+assert.match(nodes["#merge-status"].textContent, /1 \/ 3/, "a valid challenge move must increment its counter");
+let challengeSave = JSON.parse(stored.get("cashup_game_state_merge-2048"));
+assert.equal(challengeSave.challengeId, "CU2048-C03", "active challenge ID must persist");
+assert.equal(challengeSave.challengeMoves, 1, "active challenge move count must persist");
+assert.equal(challengeSave.undoState.challengeMoves, 0, "undo snapshot must retain the previous challenge move count");
+
 
 
 
