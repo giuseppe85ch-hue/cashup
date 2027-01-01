@@ -2519,3 +2519,8 @@ undefined
 - Parcel Dash ora sospende automaticamente una partita attiva quando il documento passa in background; il ritorno in primo piano richiede una ripresa esplicita dell'utente. Il pulsante Pausa espone lo stato con `aria-pressed`.
 - Aggiunte regressioni in `scripts/test-parcel-dash.cjs` per la sospensione background e lo stato accessibile. Codice: `b3f4b4fcff9a821eed46e1e966371dee7787d95f`; test: `71d45887324b6a83c0653faed67c9255011a2231`. Esito CI sul nuovo head non ancora verificato.
 - Parcel Dash resta un prototipo mini-game, non release-verified. Il conteggio resta cinque prototipi giocabili e zero mini-giochi approvati al rilascio. Nessun deploy, merge, pagamento, premio, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-CI-ASSERTION-FIX-134
+- Il primo job `ecosystem-expanded-contracts` sul test Parcel Dash ha rilevato un'asserzione regex troppo rigida nel test sorgente (non un errore del gameplay). Il test è stato corretto per verificare la presenza del comportamento di pausa in background senza imporre una forma sintattica fragile.
+- Correzione test: `bb1c49e3c18a7fa1f2fba9769d5d7471fb27aab7`. Il nuovo CI sul commit aggiornato è in attesa; il precedente job `product-workspaces` era PASS, mentre `ecosystem-expanded-contracts` era FAIL per questa asserzione. Nessuna dichiarazione di suite verde fino alla nuova esecuzione.
+- Parcel Dash resta prototipo, cinque mini-game giocabili documentati e zero release-verified. Nessun deploy, merge, attivazione, spesa o impegno commerciale.
