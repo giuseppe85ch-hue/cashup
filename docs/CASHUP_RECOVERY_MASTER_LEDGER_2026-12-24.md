@@ -1539,3 +1539,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Wego's published restriction against incentivized traffic/coupons is explicitly recorded as `prohibited`; cashback permission remains `unknown`. No CASHUP rewards/cashback placement may be assumed for Wego.
 - Added regression coverage for all five IDs, their non-contacted/non-approved state and Wego's incentive restriction. No applications, outreach, spend, integrations or agreements were initiated.
 - Sources checked 2027-01-01: Fever `https://business.feverup.com/en/partner-programs/affiliate-program/`; Travala `https://www.travala.com/affiliate-program`; Trip.com `https://www.trip.com/partners/index?locale=en-GB`; Databox `https://databox.com/affiliate-program`; Wego `https://company.wego.com/affiliate-program`.
+
+
+## 2027-01-01 — Prospect schema preflight correction (event 100; CASHUP-20270101-PROSPECT-SCHEMA-PREFLIGHT-100)
+- Corrected the five event-099 records to conform to the existing prospect schema: territory eligibility remains `unknown` pending direct confirmation; payout currency fields use valid ISO currency codes for reporting while the actual settlement currency remains expressly unconfirmed where not published.
+- Re-ran a schema-equivalent structural preflight across all 69 records: 69 unique IDs, zero structural/enum/pattern errors; all five new prospects remain researched/not contacted/not applied/no agreement. Wego remains incentivized traffic prohibited and cashback unknown.
+- This manual preflight is not a substitute for the pending GitHub Actions run. The updated prospect regression test and full workflow still require CI confirmation. No applications, outreach, spend, approvals, integrations or revenue are claimed.
