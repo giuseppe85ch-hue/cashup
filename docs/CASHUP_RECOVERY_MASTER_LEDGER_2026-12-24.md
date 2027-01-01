@@ -1774,3 +1774,10 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Extended `scripts/test-parcel-dash.cjs` with source-regression assertions for multiplier calculation, combo reset and pause controls. The test is already wired into the mini-game test script; no CI pass is claimed until a run for this exact head completes.
 - Updated the mini-game register description. Parcel Dash remains a prototype; current evidence remains five playable mini-game prototypes and zero release-verified mini-games. Runtime/browser/device/accessibility QA is still required.
 - No production release, deployment, partner activation, spending or financial commitment occurred.
+
+
+## 2027-01-01 — CASHUP-20270101-GAME-TARGET-NORMATIVE-CLARIFICATION-130
+- Aggiunto un addendum esplicito al registro mini-games per distinguere le decisioni storiche superate dal target normativo corrente: 90.000.000 giochi principali completi; 500.000 mini-giochi completi distinti e separati; 100.000.000.000 unità di progressione significative per ciascun titolo, senza tetto massimo.
+- I valori precedenti (inclusi 25.000, 60.000, 30 milioni e 2 miliardi) restano conservati come cronologia, ma non sono target correnti. L'evidenza mini-game resta cinque prototipi giocabili documentati e zero release-verified; nessun concept/prototipo è riclassificato come gioco completo.
+- Verificati sul commit precedente `4b45e199423e3d539ba7f82b7e413e4753d6a06e` i workflow pull_request product-workspace (`53192797682`) e dependency-security (`53192797737`): entrambi completed/success. La verifica CI riguarda i contratti automatici e la sicurezza, non QA runtime/device o release dell'intero ecosistema.
+- Nessun merge, deploy, attivazione live, spesa o impegno commerciale.
