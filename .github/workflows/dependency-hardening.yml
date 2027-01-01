@@ -5,6 +5,7 @@ on:
       - security/dependency-hardening-2027-01-01
     paths:
       - package.json
+      - scripts/validate-games.mjs
       - .github/workflows/dependency-hardening.yml
 permissions:
   contents: read
