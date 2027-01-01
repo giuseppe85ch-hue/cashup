@@ -21,4 +21,5 @@ for(const [name,pattern] of Object.entries({
 })) assert.match(h,pattern,name);
 assert.match(h,/visibilitychange[^\n]*document\.hidden&&running&&!paused/,"backgrounding the app must pause an active run");
 assert.match(h,/pauseButton\.setAttribute\("aria-pressed",String\(paused\)\)/,"pause state must be exposed to assistive technology");
+assert.match(h,/aria-label="Pausa o riprendi la partita" aria-pressed="false"/,"pause control must have a descriptive accessible name and initial state");
 console.log('PASS: Parcel Dash gameplay structure, controls, persistence and accessibility checks.');
