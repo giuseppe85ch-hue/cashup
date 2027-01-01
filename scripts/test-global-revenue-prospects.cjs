@@ -70,4 +70,20 @@ p=structuredClone(valid);p.stage="approved";invalid.push(["unapproved stage",p])
 p=structuredClone(valid);p.permissions.cashback="permitted";invalid.push(["cashback without written proof",p]);
 p=structuredClone(valid);p.stage="first_payout_verified";p.approvalStatus="approved";p.evidence.approvalUrl="https://example.com/approval";p.agreementStatus="signed";p.evidence.agreementUrl="https://example.com/agreement";p.evidence.integrationEvidenceUrl="https://example.com/integration";invalid.push(["fake payout",p]);
 for(const [label,sample] of invalid)assert.ok(validate(sample).length>0,label+" must be rejected");
+
+const requiredExpansionIds=[
+ "CASHUP-CUMULOCITY-IIOT-0057","CASHUP-SENSFLO-INDUSTRIAL-0058","CASHUP-FOTRIC-INDUSTRIAL-0059",
+ "CASHUP-OVERVIS-INDUSTRIAL-0060","CASHUP-SENSIBO-SMART-HOME-0061","CASHUP-SENDCLOUD-LOGISTICS-0062",
+ "CASHUP-OPEQ-SOFTWARE-REFERRAL-0063"
+];
+for(const id of requiredExpansionIds)assert.ok(ids.has(id),"missing event-090 global prospect "+id);
+const fotric=registry.prospects.find(p=>p.id==="CASHUP-FOTRIC-INDUSTRIAL-0059");
+assert.equal(fotric.stage,"contacted","FOTRIC stage must reflect the sent enquiry");
+assert.equal(fotric.outreachStatus,"submitted","FOTRIC outreach status must match the verified Gmail send");
+for(const id of requiredExpansionIds.filter(id=>id!=="CASHUP-FOTRIC-INDUSTRIAL-0059")){
+ const p=registry.prospects.find(x=>x.id===id);
+ assert.equal(p.stage,"researched",id+" must remain researched until contacted");
+ assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
+}
+
 console.log(JSON.stringify({result:"PASS",registeredProspects:ids.size,validFixture:true,rejectedCases:invalid.length,liveMonetizationActivated:false},null,2));
