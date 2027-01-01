@@ -14,6 +14,8 @@ const checks=[
 ['stato accessibile',s.includes('aria-live="polite"')],
 ['fisica normalizzata al frame rate',/ball\.x\+=ball\.vx\*dt;ball\.y\+=ball\.vy\*dt;/.test(s)],
 ['delta frame limitato',/Math\.min\(2,Math\.max\(0,\(timestamp-lastFrame\)\/16\.667\)\)/.test(s)],
+['collisione bordo sinistro/destra con clamp e riflessione direzionale',/if\(ball\.x<ball\.r\)\{ball\.x=ball\.r;if\(ball\.vx<0\)ball\.vx=Math\.abs\(ball\.vx\)\}else if\(ball\.x>W-ball\.r\)\{ball\.x=W-ball\.r;if\(ball\.vx>0\)ball\.vx=-Math\.abs\(ball\.vx\)\}/.test(s)],
+['collisione bordo superiore con clamp e riflessione direzionale',/if\(ball\.y<ball\.r\)\{ball\.y=ball\.r;if\(ball\.vy<0\)ball\.vy=Math\.abs\(ball\.vy\)\}/.test(s)],
 ['timer frame azzerato al resume',/lastFrame=0;status\('Partita ripresa!'\)/.test(s)]
 ];
 let failed=0;for(const [name,ok] of checks){console.log((ok?'PASS':'FAIL')+' '+name);if(!ok)failed++}
