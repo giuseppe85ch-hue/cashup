@@ -1054,3 +1054,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Commit: specifiche `5942d32a4707f19a6a29ccc1950e071d99ad5f38`; test `61c71be14d862bde766f7209a9c55623faf419c8`.
 - CI aggiornata ancora pending/queued al checkpoint; esito non dichiarato.
 - Evento append-only: `CASHUP-20270101-REGISTRY-INTEGRITY-HARDENING-063`.
+
+
+## 2027-01-01 — Registry integrity CI PASS
+- PR run `53082942285`, commit codice `61c71be14d862bde766f7209a9c55623faf419c8`: job `product-workspaces` completed/success; nuovo gate readiness/integrità registry PASS e tutti gli altri step del job success.
+- Security verification `53082942178` completed/success.
+- Job parallelo `ecosystem-expanded-contracts` ancora in progress al checkpoint; non dichiarato PASS.
+- La verifica riguarda la coerenza dei registri, non l'implementazione completa dei workspace.
+- Evento append-only: `CASHUP-20270101-REGISTRY-INTEGRITY-CI-PASS-064`.
