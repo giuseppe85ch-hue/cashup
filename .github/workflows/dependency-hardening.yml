@@ -1,0 +1,92 @@
+name: CASHUP dependency hardening validation
+on:
+  push:
+    branches:
+      - security/dependency-hardening-2027-01-01-v3
+    paths:
+      - package.json
+      - scripts/validate-games.mjs
+      - .github/workflows/dependency-hardening.yml
+permissions:
+  contents: read
+concurrency:
+  group: cashup-dependency-hardening-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regenerate-audit-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile from pinned patched dependency overrides
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Record complete npm audit result without suppressing the final gate
+        shell: bash
+        run: |
+          set +e
+          npm audit --audit-level=moderate --json > npm-audit.json
+          code=$?
+          echo "$code" > npm-audit.exit
+          exit 0
+      - name: Reconcile npm install tree and lock metadata
+        run: npm install --no-fund
+      - name: Verify clean reproducible install from regenerated lockfile
+        id: clean_install
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          npm ci --no-fund
+          code=$?
+          echo "$code" > npm-ci.exit
+          exit "$code"
+      - name: Restore install tree for compatibility tests if clean install fails
+        id: fallback_install
+        if: steps.clean_install.outcome == 'failure'
+        continue-on-error: true
+        run: npm install --no-fund
+      - name: Verify resolved security-sensitive dependency tree
+        shell: bash
+        run: |
+          npm ls --all ws glob minimatch @isaacs/nonrecursive-glob-match | tee dependency-tree.txt
+          node -e "const fs=require('fs');const t=fs.readFileSync('dependency-tree.txt','utf8');for(const v of ['ws@6.2.9','ws@7.5.16','ws@8.23.4','glob@15.0.14','minimatch@11.0.26','@isaacs/nonrecursive-glob-match@1.1.11'])if(!t.includes(v))throw new Error('Missing expected patched dependency: '+v)"
+      - name: Validate Expo configuration
+        if: steps.clean_install.outcome == 'success' || steps.fallback_install.outcome == 'success'
+        run: npx expo config --type public > expo-config.json
+      - name: Run CASHUP quality suite
+        if: steps.clean_install.outcome == 'success' || steps.fallback_install.outcome == 'success'
+        run: npm run test:quality-suite
+      - name: Upload regenerated lockfile and audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cashup-dependency-hardening-evidence
+          path: |
+            package-lock.json
+            npm-audit.json
+            npm-audit.exit
+            npm-ci.exit
+            dependency-tree.txt
+            expo-config.json
+          if-no-files-found: warn
+      - name: Enforce dependency audit gate
+        if: always()
+        shell: bash
+        run: |
+          if [ ! -f npm-audit.exit ]; then
+            echo "npm audit did not produce an exit-code record"
+            exit 1
+          fi
+          code=$(cat npm-audit.exit)
+          if [ "$code" != "0" ]; then
+            echo "npm audit still reports vulnerabilities; see npm-audit.json artifact"
+            exit 1
+          fi
+          if [ ! -f npm-ci.exit ] || [ "$(cat npm-ci.exit)" != "0" ]; then
+            echo "Clean npm ci did not pass; lockfile must not be accepted yet"
+            exit 1
+          fi
