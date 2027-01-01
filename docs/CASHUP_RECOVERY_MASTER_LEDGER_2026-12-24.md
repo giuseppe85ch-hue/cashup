@@ -1382,3 +1382,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Each record includes official programme source/contact route, proposed CASHUP placement, sector/region, revenue model, research date, unknown eligibility where not confirmed, and explicit unknown payout/cost/incentive permissions where not published. HubSpot's public Starter commission description is recorded as programme-published information, not an accepted CASHUP offer.
 - Six are research-stage leads; Awin remains contacted/submitted based on the prior actual enquiry. No prospect is marked qualified, approved, contracted, integrated or live. Cashback/incentive permission remains unknown for all records.
 - CI must validate every record on the exact commit. No new applications, outreach, spend, agreement, partner approval, payout or revenue were created by this registry update.
+
+
+## Append-only — 2027-01-01 — CASHUP-20270101-REGISTRY-POPULATION-TEST-FIX-078
+- The first CI run after adding the seven sourced prospects exposed an obsolete assertion in `test-global-revenue-registry.cjs` that required the prospects array to remain empty. The registry was correctly populated; the test was stale.
+- Updated the test to require stable unique IDs, official HTTPS source URLs, dated research, research/contact-only stages, no unverified approvals or signed agreements, no cashback permission without written evidence and no unreconciled payout claims. It also checks the existing Awin enquiry remains marked submitted/contacted.
+- This is a test correction, not a change to partner status. The failed run is retained in history; a new CI run must pass on the corrected commit.
