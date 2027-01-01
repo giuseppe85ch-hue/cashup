@@ -2354,3 +2354,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Follow-up QA corrected the two replacement records' currency fields to the schema's ISO currency-code format (EUR as the provisional reporting currency; actual payout currency remains unconfirmed and must be checked in programme terms).
 - Updated the global prospect regression minimum to 94, matching the verified deduplicated registry. The registry-wide normalized brand check remains mandatory.
 - The preceding event-110 count of 94 distinct normalized programmes is unchanged. No contact, application, spend, approval, agreement, payout or production activation occurred.
+
+
+## 2027-01-01 — CASHUP-20270101-ACCELERATED-ALL-ECOSYSTEM-DAY-112
+- **Origine:** direttiva esplicita dell'utente del 1 gennaio 2027.
+- **Decisione:** concentrare nella giornata del 1 gennaio il lavoro pianificato fino al 5 gennaio, avanzando in parallelo su tutte le 33 divisioni e sulle espansioni dell'intero ecosistema; mantenere il 7 gennaio come checkpoint generale già stabilito.
+- **Tipo:** priorità operativa e compressione temporale; non modifica i requisiti funzionali, i target di prodotto o i gate di sicurezza/compliance.
+- **Regola di esecuzione:** anticipare tutte le attività tecniche eseguibili oggi; dare precedenza a integrazione, test automatici, correzioni e documentazione; tracciare separatamente dipendenze esterne, approvazioni, attività fisiche/device QA e operazioni che richiedono approvazione specifica.
+- **Criterio di verità:** la direttiva è un obiettivo di accelerazione, non prova di completamento. Nessuna divisione, workspace, gioco, livello, partner, pagamento o rilascio può essere dichiarato completo senza evidenza specifica e verifica.
+- **Baseline verificata all'avvio:** PR #50 open/draft/unmerged; head `4d2cca7ac74dc0c3053d0b4c51f04270616417c7`; product-workspaces e ecosystem-expanded-contracts PASS (PR run `53176507197`); dependency security audit PASS (PR run `53176507189`). Nessun merge o deploy produzione autorizzato.
