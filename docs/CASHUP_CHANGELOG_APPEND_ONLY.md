@@ -2172,3 +2172,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Added scripts/test-steps-arena.cjs, package script test:steps-arena, and wired the test into the product-workspaces CI job. The UI and safety guardrails must pass CI on the exact commit.
 - Separately, replied to ConnectedYou's sales lead in the existing email thread with a non-binding, no-volume-forecast overview of CASHUP and asked for affiliate attribution, commission basis, payout and incentivised-traffic rules. No contract, account, API, reseller order, prepaid wallet, fee or commitment was accepted.
 - Current PR #50 remains open, draft and unmerged. No production deploy, database migration, payment activation, partner approval or revenue is claimed.
+
+ 
+## 2027-01-01 — Global hospitality/property and HR SaaS partner wave (event 086; CASHUP-20270101-HOSPITALITY-HR-PARTNERS-086)
+- Expanded the official-source global revenue registry from 48 to 56 prospects (+8): Amenitiz, Smoobu, Maurice, Icnea, Buildium, Hostaway, Deel and Propuls.
+- Added hospitality/property-management referral routes and global HR/payroll SaaS. Published commissions are programme descriptions only and are not CASHUP earnings; geography, audience fit, pre-incorporation eligibility, attribution, tax and incentive/cashback permissions remain unconfirmed unless expressly stated by the provider.
+- Sent three non-binding, individually tailored enquiries to Amenitiz (affiliate@amenitiz.com), Maurice (sales@mauriceassistant.com) and Icnea (info@icnea.com). These were actual sent messages; no application, account, approval, agreement, paid service, integration, or payout occurred.
+- Smoobu, Buildium, Hostaway, Deel and Propuls remain research-stage leads; no applications or outreach were submitted to them in this event.
+- Registry records preserve unknown territory/traffic/cashback permissions and no-spend guardrails. CI must validate all 56 records on the exact commit.
+- PR #50 remains open, draft and unmerged. No production deployment, payment activation or partner revenue is claimed.
