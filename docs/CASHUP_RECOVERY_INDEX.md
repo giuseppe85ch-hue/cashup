@@ -864,3 +864,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Approvazione utente: procedere con ideazione e integrazione documentale su tutte le divisioni; ogni nuova idea resta proposta fino a promozione esplicita.
 - Non autorizza spese, contratti, pagamenti, attivazioni provider, modifiche DB live, merge, deploy o pubblicazioni esterne.
 - Consultare anche `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` evento `CASHUP-20270101-ALL-33-DIVISIONS-EXPANSION-030` e l'appendice più recente del Master Ledger.
+
+
+## 2027-01-01 — riallineamento documentale dei target CASHUP GAMES
+- `games/FACTORY.md`: aggiunto addendum append-only che riallinea il factory document ai target più recenti: 90.000.000 giochi principali completi, 500.000 mini-giochi completi separati e 100.000.000.000 unità di progressione significative per ciascun titolo.
+- Le formulazioni precedenti nel factory restano conservate come cronologia, ma sono esplicitamente superate dall'ultimo addendum.
+- Inventario documentato invariato: 20.000 concept main / 16 prototipi main / 0 release-verified; 20.000 concept mini / 5 prototipi mini / 0 release-verified. Nessun conteggio di completamento è stato incrementato.
+- La tassonomia resta 345 famiglie e piano di 600 categorie (100 definite + 500 pianificate); proposte non approvate restano separate.
+- L'aggiornamento è documentale; nessun gioco viene dichiarato completo, nessuna CI viene dichiarata superata senza run sul commit esatto.
