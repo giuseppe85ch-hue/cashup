@@ -1779,3 +1779,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Reconciled `ecosystem/33-division-execution-board-2027-01-31.json` with the latest approved Games milestones: 90,000,000 complete distinct main games; 500,000 complete mini-games in a separate catalogue; 100,000,000,000 meaningful playable progression units per individual title, including mini-games.
 - Preserved the 33-division parallel execution model and evidence-based acceptance. The board explicitly records zero release-verified titles and unmet targets; concepts/prototypes do not count.
 - Validation in this turn: parsed the board JSON, confirmed 33 division entries and reread the saved file. No product implementation or game-count increase is claimed. No merge/deploy, production mutation, spending, provider activation or external publication.
+
+
+## 2027-01-01 — CASHUP-20270101-CI-GAME-TARGET-LABEL-035
+- Static inspection of `.github/workflows/product-workspaces.yml` found its game-catalog validation step still described obsolete 30M main / 25K mini milestones, inconsistent with the current approved 90M main / 500K separate mini / 100B per-title progression targets.
+- Updated the workflow step label to the current targets. The executed commands were not changed.
+- Static cross-check confirmed every `npm run` command referenced by this workflow exists in the branch's `package.json` scripts (16 unique commands; no missing script names).
+- The prior workflow run `53076169866` remains failed; the connected GitHub API returned no visible job records, so the failing step/root cause cannot be established from available evidence. This label correction does not claim to fix that failure or prove CI passing.
+- No test suite executed in this session; no merge, deploy, production mutation, spending or provider activation.
