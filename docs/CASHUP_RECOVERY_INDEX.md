@@ -1520,3 +1520,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Reconciled stale historical wording in `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`: the current separate catalogue milestones are 90,000,000 complete main games and 500,000 complete mini-games; each individual game and mini-game has the separate 100,000,000,000 meaningful progression-unit requirement. Older milestones remain historical and do not govern current work.
 - Current game evidence remains unchanged: 20,000 indexed main-game concepts, 16 playable main-game prototypes, zero release-verified main games; 20,000 indexed mini-game concepts, five documented mini-game prototypes, zero release-verified mini-games. No concept, prototype or theoretical generation count is promoted to a complete game.
 - PR #50 compares as 330 commits ahead and zero behind its base, with 29 changed files. No merge, production deployment, live DB/payment/reward activation, external spend, partner agreement or release approval was performed.
+
+
+## 2027-01-01 — CASHUP-20270101-PLAYABLE-GAME-REGISTER-RECONCILIATION-124
+- Reconciled `games/PLAYABLE_GAMES.md` with the mini-game implementation inventory and authoritative policy: the mini-game register now includes the fifth standalone playable prototype, Parcel Dash, alongside Memory Grid, Reflex Arena, Number Sprint and Brick Orbit.
+- Added a current authoritative snapshot: 20,000 indexed main concepts, 16 playable arcade prototypes, 0 release-verified main games; 20,000 indexed mini-game concepts, 5 standalone playable mini-game prototypes, 0 release-verified mini-games. Motorsport World and Rally Frontier remain separate prototypes/vertical slices and are not folded into the 16 arcade count.
+- Reaffirmed current milestones: 90,000,000 complete main games; 500,000 separate complete mini-games; 100,000,000,000 meaningful progression units per individual title. Earlier dated values remain historical only.
+- No new game was counted as complete or release-approved; no release or production deployment occurred. CI for the documentation-only head remains to be checked.
