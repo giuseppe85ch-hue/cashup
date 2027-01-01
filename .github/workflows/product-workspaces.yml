@@ -213,6 +213,8 @@ jobs:
           node-version: 22
       - name: Check shared business-name helper
         run: npm run test:shared-business-name
+      - name: Verify every package test script is covered by CI
+        run: npm run test:ci-coverage
       - name: Validate CASHUP ecosystem readiness dashboard and 89-module acceptance registry
         run: npm run test:ecosystem-readiness
       - name: Run CASHUP cross-division acceptance suites
