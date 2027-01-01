@@ -1197,3 +1197,7 @@ La conferma autorizza il lavoro di ideazione e integrazione documentale. Non cos
 Restano invariati i target Games correnti: 90.000.000 giochi principali completi; 500.000 mini-giochi completi separati; 100.000.000.000 unità di progressione significative e realmente giocabili per ogni singolo titolo. Restano 345 famiglie e 600 categorie nel piano approvato (100 definite + 500 pianificate); le proposte sono separate e non automaticamente approvate. Tutte le 33 divisioni restano integre.
 
 Stati da non confondere: questo programma è documentazione/ideazione integrata; non prova che i prodotti siano implementati, verificati, live o redditizi. Nessun contatore di completamento è stato incrementato.
+
+
+## Addendum 2027-01-01 — riconciliazione target CASHUP GAMES
+Il documento `games/FACTORY.md` conteneva come ultima appendice numerica il target storico 45M main / 60K mini / 2B unità per titolo. Tale baseline è superata dalla decisione più recente già registrata in `games/catalog-policy.json` e nel changelog: 90M giochi principali completi, 500K mini-giochi completi separati e 100B unità di progressione significative e realmente giocabili per ogni singolo titolo, principale o mini. È stato aggiunto un addendum append-only al factory per rendere esplicita la gerarchia e impedire l'uso dei valori obsoleti. Inventario non modificato: 20K concept main / 16 prototipi / 0 release-verified; 20K concept mini / 5 prototipi / 0 release-verified. Nessuna dichiarazione di completamento, CI pass, merge o deploy è implicata.
