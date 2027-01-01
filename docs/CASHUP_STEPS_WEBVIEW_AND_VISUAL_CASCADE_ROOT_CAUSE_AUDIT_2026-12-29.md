@@ -56,3 +56,12 @@ Il problema riferito dall'utente è compatibile con l'architettura attuale: il c
 - PR #47 resta draft/open/non-merged.
 - Nessun merge, deploy produzione, modifica Supabase live, riattivazione punti/premi, spesa o attivazione provider.
 - L'ecosistema CASHUP completo resta preservato.
+
+
+## Addendum — verifica del codice dopo il fix fail-closed e diagnostica detector — 2027-01-01
+
+Questa appendice aggiorna la descrizione storica della sezione 1 senza cancellare il rilievo originario. Nel codice corrente del branch, la condizione permissiva `!detectorRegistered || ...` non è più presente: i delta del contatore vengono accettati soltanto quando il detector risulta registrato e la sua evidenza corrobora l'intervallo. Se il detector non è registrato, il delta viene rifiutato. La frase precedente che descriveva il fallback permissivo si riferisce quindi alla revisione auditata il 29 dicembre e non descrive più la condizione corrente.
+
+È stato inoltre corretto un difetto diagnostico: `detectorEventsSinceCounter` veniva azzerato prima della scrittura della preferenza `detector_events_since_counter`, facendo salvare zero invece dell'evidenza consumata per l'intervallo appena valutato. Ora viene persistito `detectorEvidence`, cioè il numero di eventi effettivamente utilizzati nel controllo. È stato aggiunto un assert statico nel test `scripts/test-native-step-diagnostics.cjs`.
+
+**Limiti invariati:** la corroborazione del detector non dimostra da sola che ogni evento sia un passo reale e non sostituisce le prove fisiche sul dispositivo. Il test aggiunto è un controllo statico della sorgente, non una prova Android runtime. Restano necessari i test sul Poco M7: immobile, oscillazioni del braccio, camminata lenta/normale/veloce, telefono in mano/tasca e background; target già registrati: 15 minuti immobile con zero passi premiabili, massimo 2 falsi eventi su 100 oscillazioni, accuratezza ±5% su 100 e 1.000 passi reali. Punti e premi restano disabilitati finché tutti i gate di accuratezza e antifrode server-side non sono superati.
