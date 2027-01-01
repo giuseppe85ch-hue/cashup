@@ -7,7 +7,7 @@ for(const [n,p] of Object.entries({
 'risposte validate':/value===correct\(\)/,
 'limite tre errori':/errors>=3/,
 'progressione difficoltà':/Math\.floor\(score\/50\)/,
-'cronometro':/setInterval\(/,
+'cronometro':/setInterval\(/,\n'countdown uses wall-clock deadline':/Math\\.ceil\\(\\(deadline-Date\\.now\\(\\)\\)\\/1000\\)/,\n'deadline is set for 60 seconds':/deadline=Date\\.now\\(\\)\\+60000/,
 'record persistente':/cashup_number_sprint_best/,
 'input numerico mobile':/inputmode="numeric"/,
 'form accessibile':/aria-label="La tua risposta"/,
