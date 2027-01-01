@@ -14,7 +14,7 @@
     "test:game-catalog": "node scripts/validate-games.mjs && node scripts/test-procedural-game-catalog.cjs && npm run test:mini-game-variants && npm run test:mini-memory-grid && npm run test:reflex-arena && npm run test:number-sprint && npm run test:brick-orbit && npm run test:arcade-expansion && npm run test:merge-2048",
     "test:arcade-expansion": "node --check games/arcade-expansion.js && node scripts/test-arcade-expansion.cjs && node scripts/test-game-progress-rpc.cjs",
     "test:arcade-favorites": "node --check games/favorites.js && node scripts/test-arcade-favorites.cjs",
-    "test:merge-2048": "node --check games/merge-2048-engine.js && node --check games/merge-2048.js && node scripts/test-merge-2048.cjs",
+    "test:merge-2048": "node --check games/merge-2048-engine.js && node --check games/merge-2048.js && node scripts/test-merge-2048.cjs && node --check games/merge-2048-challenges.js && node scripts/test-merge-2048-challenges.cjs",
     "game:scaffold": "node scripts/new-game-package.mjs",
     "test:game-factory": "node --check scripts/new-game-package.mjs && node scripts/test-game-package-factory.cjs",
     "test:ecosystem": "node scripts/test-ecosystem-catalog.cjs",
@@ -151,7 +151,11 @@
     "test:module-completion-contracts": "node scripts/test-module-completion-contracts.cjs",
     "test:rally-frontier": "node --experimental-default-type=module --test games/products/rally-frontier/test/engine.test.mjs",
     "test:parcel-dash": "node scripts/test-parcel-dash.cjs",
-    "test:33-division-deadline": "node scripts/test-33-division-deadline.cjs"
+    "test:33-division-deadline": "node scripts/test-33-division-deadline.cjs",
+    "test:ci-coverage": "node scripts/test-ci-test-coverage.cjs",
+    "test:global-revenue-registry": "node scripts/test-global-revenue-registry.cjs",
+    "test:global-revenue-prospects": "node scripts/test-global-revenue-prospects.cjs",
+    "test:steps-arena": "node scripts/test-steps-arena.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -170,9 +174,23 @@
   "overrides": {
     "image-size": "2.0.4",
     "postcss": "8.5.34",
-    "glob": "14.0.8",
-    "minimatch": "11.0.25",
+    "glob": "15.0.14",
+    "minimatch": "11.0.26",
     "tar": "8.2.3",
-    "node-forge": "1.5.0"
+    "node-forge": "1.5.0",
+    "@isaacs/nonrecursive-glob-match": "1.1.11",
+    "ws": "7.5.16",
+    "expo": {
+      "ws": "8.23.4"
+    },
+    "@react-native/dev-middleware": {
+      "ws": "6.2.9"
+    },
+    "react-native": {
+      "ws": "6.2.9"
+    },
+    "react-devtools-core": {
+      "ws": "6.2.9"
+    }
   }
 }

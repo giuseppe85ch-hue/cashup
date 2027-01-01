@@ -2,7 +2,7 @@ name: CASHUP product workspace checks
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, "integration/**", "feature/**"]
+    branches: [main, "integration/**", "feature/**", "fix/**"]
     paths:
       - "games/motorsport/**"
       - "scripts/test-motorsport-world.cjs"
@@ -39,10 +39,27 @@ on:
       - "scripts/test-number-sprint.cjs"
       - "games/mini-games/brick-orbit.html"
       - "scripts/test-brick-orbit.cjs"
+      - "plugins/native/CashupStepCounterService.kt"
+      - "plugins/native/CashupStepCounterModule.kt"
+      - "scripts/test-native-step-diagnostics.cjs"
+      - "App.js"
+      - "index.html"
+      - "ecosystem/**"
+      - "monetization/**"
+      - "scripts/test-global-revenue-prospects.cjs"
+      - "scripts/test-global-revenue-registry.cjs"
+      - "scripts/test-*.cjs"
+      - "ecosystem/readiness.html"
+      - "ecosystem/index.html"
+      - "ecosystem/modules.json"
+      - "ecosystem/module-specifications.json"
+      - "ecosystem/module-economic-traceability.json"
+      - "ecosystem/cost-funding-matrix.json"
+      - "scripts/test-ecosystem-readiness.cjs"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
-    branches: ["integration/**", "feature/**", "fix/**"]
+    branches: ["integration/**", "feature/**", "fix/**", "security/**"]
     paths:
       - "games/motorsport/**"
       - "scripts/test-motorsport-world.cjs"
@@ -76,6 +93,13 @@ on:
       - "scripts/test-brick-orbit.cjs"
       - "games/mini-games/memory-grid.html"
       - "scripts/test-memory-grid-mini-game.cjs"
+      - "plugins/native/CashupStepCounterService.kt"
+      - "plugins/native/CashupStepCounterModule.kt"
+      - "scripts/test-native-step-diagnostics.cjs"
+      - "monetization/**"
+      - "scripts/test-global-revenue-registry.cjs"
+      - "App.js"
+      - "index.html"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
 permissions:
@@ -84,6 +108,109 @@ concurrency:
   group: cashup-product-workspaces-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  ecosystem-expanded-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run additional CASHUP ecosystem contract suites
+        run: |
+          set -e
+          npm run test:arcade-expansion
+          npm run test:steps-arena
+          npm run test:arcade-favorites
+          npm run test:merge-2048
+          npm run test:game-factory
+          npm run test:ad-webhook
+          npm run test:account-deletion
+          npm run test:commerce-desk
+          npm run test:global-sector-expansion
+          npm run test:profit-focused-opportunities
+          npm run test:merchant-studio
+          npm run test:commerce-control-center
+          npm run test:shared-commerce-core
+          npm run test:commerce-review-edge
+          npm run test:commerce-orders
+          npm run test:commerce-cart-quotes
+          npm run test:commerce-reservation-expiry
+          npm run test:payment-provider-contract
+          npm run test:frontier-expansion
+          npm run test:international-ad-affiliate-expansion
+          npm run test:ad-affiliate-500
+          npm run test:ad-affiliate-detailed
+          npm run test:ad-affiliate-portfolio
+          npm run test:campaign-measurement-studio
+          npm run test:affiliate-operations-hub
+          npm run test:sponsored-placement-manager
+          npm run test:merchant-feed-optimizer
+          npm run test:publisher-revenue-dashboard
+          npm run test:partner-sales-pipeline
+          npm run test:creator-rights-revenue
+          npm run test:business-operations-center
+          npm run test:business-operations-contract
+          npm run test:business-operations-cloud-import
+          npm run test:international-vertical-atlas
+          npm run test:new-monetization-opportunities
+          npm run test:direct-advertising-ratecard
+          npm run test:advertising-revenue-estimator
+          npm run test:affiliate-prospect-priorities
+          npm run test:direct-brand-sponsorship-prospects
+          npm run test:direct-sponsorship-sales-pipeline
+          npm run test:direct-sponsorship-sales-pipeline-ui
+          npm run test:media-kit-builder
+          npm run test:commercial-controls-desk
+          npm run test:fiscal-admin-control-desk
+          npm run test:operations-asset-control-desk
+          npm run test:security-continuity-desk
+          npm run test:international-compliance-readiness
+          npm run test:notice-appeals-desk
+          npm run test:anti-fraud-reward-protection
+          npm run test:product-excellence-register
+          npm run test:machines-mobility
+          npm run test:competition-network
+          npm run test:electronics-technology
+          npm run test:electric-motors
+          npm run test:universal-customization
+          npm run test:flexible-monetization
+          npm run test:division-monetization-map
+          npm run test:monetization-control-center
+          npm run test:revenue-reconciliation
+          npm run test:pricing-unit-economics
+          npm run test:financial-commerce-reconciliation
+          npm run test:capital-protection-policy
+          npm run test:cost-funding-matrix
+          npm run test:service-cost-register
+          npm run test:ui-brand-consistency
+          npm run test:module-economic-traceability
+          npm run test:native-bridge-origin
+          npm run test:cloud-progress-isolation
+          npm run test:mini-game-variants
+          npm run test:mini-memory-grid
+          npm run test:reflex-arena
+          npm run test:number-sprint
+          npm run test:brick-orbit
+          npm run test:reputai-business
+          npm run test:revenue-rights-licensing
+          npm run test:unified-product-commercial-catalog
+          npm run test:commercial-offer-blueprints
+          npm run test:business-record-store
+          npm run test:vertical-business-suite
+          npm run test:supabase-migration-drift
+          npm run test:division-module-coverage
+          npm run test:competition-network-core
+          npm run test:33-division-commercial-coverage
+          npm run test:global-revenue-registry
+          npm run test:global-revenue-prospects
+          npm run test:module-completion-contracts
+          npm run test:rally-frontier
+          npm run test:parcel-dash
+          npm run test:33-division-deadline
   product-workspaces:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -94,6 +221,47 @@ jobs:
           node-version: 22
       - name: Check shared business-name helper
         run: npm run test:shared-business-name
+      - name: Verify every package test script is covered by CI
+        run: npm run test:ci-coverage
+      - name: Validate CASHUP ecosystem readiness dashboard and 89-module acceptance registry
+        run: npm run test:ecosystem-readiness
+      - name: Run CASHUP cross-division acceptance suites
+        run: |
+          set -e
+          npm run test:ecosystem
+          npm run test:everyday-studio
+          npm run test:creator-office-studio
+          npm run test:operations-control
+          npm run test:partner-revenue
+          npm run test:support-trust
+          npm run test:travel-local
+          npm run test:motor-mobility
+          npm run test:jobs-opportunities
+          npm run test:social-community
+          npm run test:sports-performance
+          npm run test:fishing-outdoor
+          npm run test:kids-family
+          npm run test:live-events
+          npm run test:luxury
+          npm run test:ai-agents
+          npm run test:financial-core-contract
+          npm run test:financial-core-schema
+          npm run test:seller-desk
+          npm run test:deals-desk
+          npm run test:shared-commerce-contract
+          npm run test:globalization
+          npm run test:ecosystem-hub
+          npm run test:notification-preferences
+          npm run test:ecosystem-search
+          npm run test:trust-reports
+          npm run test:content-service
+          npm run test:shared-content-contract
+          npm run test:content-archive
+          npm run test:content-governance
+          npm run test:game-taxonomy-expansion
+          npm run test:opportunity-backlog
+          npm run test:international-opportunities
+          npm run test:new-opportunity-wave
       - name: Check shared JSON download helper
         run: npm run test:shared-json-download
       - name: Check shared HTML escape helper
@@ -118,7 +286,7 @@ jobs:
         run: npm run test:customer-crm
       - name: Check CASHUP Booking Desk
         run: npm run test:booking
-      - name: Validate CASHUP game catalogue: 90M main-game and 500K separate mini-game milestones; 100B playable progression units per title; evidence-based current counts
+      - name: "Validate CASHUP game catalogue: 90M main-game and 500K separate mini-game milestones; 100B playable progression units per title; evidence-based current counts"
         run: |
           npm run test:game-catalog
           node scripts/validate-game-catalog-policy.cjs
@@ -126,3 +294,5 @@ jobs:
         run: npm run test:motorsport-world
       - name: Validate CASHUP Motorsport social security contract
         run: npm run test:motorsport-social-contract
+      - name: Validate CASHUP native step-counter diagnostics
+        run: npm run test:native-steps

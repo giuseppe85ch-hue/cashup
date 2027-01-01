@@ -47,8 +47,8 @@ assert.match(service, /Fail closed: never convert raw counter deltas into truste
 assert.match(service, /putBoolean\("step_detector_registered", detectorRegistered\)/);
 assert.match(service, /putLong\("rejected_counter_steps_today", 0L\)/);
 assert.match(service, /detectorEventsSinceCounter \+= 1L/);
-assert.match(service, /putLong\("detector_events_since_counter", detectorEvidence\)/,
-  "Persist the detector events actually consumed by the last counter interval");
+assert.match(service, /putLong\("detector_events_since_counter", detectorEventsSinceCounter\)/,
+  "Persist the in-scope detector event accumulator");
 assert.doesNotMatch(service, /secondsSinceBoot \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.match(service, /if \(delta <= maximumPlausibleDelta && detectorCorroborates\)/);
 assert.doesNotMatch(service, /elapsedSeconds \* 4\.0\)\.toLong\(\) \+ 30L/);
@@ -62,6 +62,10 @@ const counterStart = service.indexOf("Sensor.TYPE_STEP_COUNTER -> recordStepCoun
 assert.ok(detectorStart >= 0 && accelerometerStart > detectorStart && counterStart > accelerometerStart,
   "Sensor event branches must remain ordered and explicit");
 const detectorBranch = service.slice(detectorStart, accelerometerStart);
+assert.match(detectorBranch, /putLong\("detector_events_since_counter", detectorEventsSinceCounter\)/,
+  "Persist the in-scope detector event accumulator");
+assert.doesNotMatch(detectorBranch, /detectorEvidence/,
+  "The counter-interval local must not leak into the detector callback scope");
 const accelerometerBranch = service.slice(accelerometerStart, counterStart);
 for (const [name, branch] of [["step detector", detectorBranch], ["accelerometer", accelerometerBranch]]) {
   assert.doesNotMatch(branch, /todayTotal|today_steps|recordStepCounter/,
@@ -69,6 +73,26 @@ for (const [name, branch] of [["step detector", detectorBranch], ["accelerometer
 }
 assert.match(service, /Sensor.TYPE_STEP_COUNTER -> recordStepCounter\(sample\)/,
   "Only TYPE_STEP_COUNTER may update the daily step aggregate");
+// Exercise the fail-closed counter gate against representative movement traces.
+// This mirrors the Kotlin acceptance formula; static assertions above bind the
+// expected constants and guard expressions to the native implementation.
+function counterDeltaAccepted(delta, elapsedSeconds, detectorEvents, detectorIsRegistered = true) {
+  const maximumPlausibleDelta = Math.floor(elapsedSeconds * 3.2) + 2;
+  const detectorCorroborates = detectorIsRegistered && delta <= detectorEvents + 1;
+  return delta <= maximumPlausibleDelta && detectorCorroborates;
+}
+assert.equal(counterDeltaAccepted(10, 3, 0), false,
+  "Counter increments without detector corroboration must be rejected (stationary arm movement)");
+assert.equal(counterDeltaAccepted(38, 10, 38), false,
+  "An implausibly fast counter burst must be rejected even when detector events are numerous");
+assert.equal(counterDeltaAccepted(20, 10, 20), true,
+  "A plausible walking interval corroborated by the detector should be accepted");
+assert.equal(counterDeltaAccepted(20, 10, 20, false), false,
+  "Missing/unregistered detector must fail closed rather than trust the raw counter");
+assert.equal(counterDeltaAccepted(4, 0, 4), false,
+  "A zero-duration burst must not pass the plausibility ceiling");
+console.log("Native step-counter representative trace acceptance checks passed.");
+
 console.log("Native step-counter sensor diagnostics and non-double-counting checks passed.");
 
 const app = fs.readFileSync("App.js", "utf8");

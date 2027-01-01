@@ -8,6 +8,7 @@ const register = fs.readFileSync("games/PLAYABLE_GAMES.md", "utf8");
 const cloud = fs.readFileSync("games/cloud-progress.js", "utf8");
 const merge = fs.readFileSync("games/merge-2048.js", "utf8");
 const mergeEngine = fs.readFileSync("games/merge-2048-engine.js", "utf8");
+const mergeChallenges = fs.readFileSync("games/merge-2048-challenges.js", "utf8");
 const ids = ["reflex", "memory", "math", "quiz", "words", "sequence", "guess", "rps", "tic", "colors", "path-memory", "secret-word", "target-sum", "higher-lower", "number-race", "merge-2048"];
 for (const id of ids) {
   assert.ok(register.includes("| "+id+" |"), "missing playable register entry: "+id);
@@ -47,7 +48,10 @@ assert.ok(arcade.includes("Memory CASHUP") && arcade.includes("Sfida matematica"
 assert.equal((extra.match(/NUOVO PROTOTIPO/g)||[]).length,6,"expected six games in the first expansion");
 assert.equal((source.match(/NUOVO PROTOTIPO GIOCABILE/g)||[]).length,6,"expected six legacy games in the second expansion");
 assert.ok(merge.includes("Fondi le tessere"), "the seventh merge-2048 game must be mounted in the second expansion");
-assert.ok(page.includes('src="/games/merge-2048-engine.js"') && page.includes('src="/games/merge-2048.js"'), "merge-2048 engine and UI must be loaded after the six legacy expansion games");
+assert.ok(merge.includes("Sfide guidate (5)") && merge.includes("challengePack.validateChallengePack()"), "merge-2048 must expose the authored guided challenge pack");
+assert.ok(merge.includes("activeChallenge.maxMoves") && merge.includes("activeChallenge.targetTile"), "guided challenges must enforce move limits and target objectives");
+assert.ok(mergeChallenges.includes("CU2048-C05"), "the fifth authored challenge must be present");
+assert.ok(page.includes('src="/games/merge-2048-engine.js"') && page.includes('src="/games/merge-2048-challenges.js"') && page.includes('src="/games/merge-2048.js"'), "merge-2048 engine, challenge pack and UI must be loaded in dependency order after the six legacy expansion games");
 assert.match(source,/function finishReflex\(\)\{if\(!reflexActive\)return;reflexActive=false;clearInterval\(reflexTimer\)/,"reflex game must finish once and clear its timer");
 assert.match(source,/reflexDeadline=Date\.now\(\)\+30000/,"reflex game must use a 30-second deadline");
 assert.match(cloud,/\^\(reflex\|memory\|math\|quiz\|words\|sequence\|guess\|rps\|tic\|colors\|path-memory\|secret-word\|target-sum\|higher-lower\|number-race\|merge-2048\)\$/,"cloud progress must allow all sixteen playable game IDs");

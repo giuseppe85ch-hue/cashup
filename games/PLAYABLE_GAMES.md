@@ -40,11 +40,11 @@ For each prototype: open the games page on mobile and desktop; start, complete, 
 The mini-game section is separate from the main-game catalogue and never contributes to the main-game count.
 
 - Indexed mini-game concepts: 20,000 (concepts only).
-- Standalone playable implementations: 4 — Memory Grid, Reflex Arena, Number Sprint and Brick Orbit (see `games/mini-games/README.md`).
+- Standalone playable implementations: 5 — Memory Grid, Reflex Arena, Number Sprint, Brick Orbit and Parcel Dash (see `games/mini-games/README.md`).
 - Release-verified mini-games: 0 in the current repository snapshot.
-- User-approved separate mini-game target: 20,000 distinct mini-games, excluded from the main-game total. Every mini-game included in launch scope must be complete, playable, tested and approved. No 6,500,000 target is approved; that number came from an assistant-generated summary and is retired.
+- Current user-approved separate mini-game milestone: 500,000 distinct complete mini-games, excluded from the main-game total. The 20,000 figure is the current indexed concept count, not the active completion target.
 
-The four implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
+The five implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
 
 
 ## Additional product prototype — CASHUP Motorsport World
@@ -89,3 +89,12 @@ All CASHUP games must also follow the permanent evolution/update lifecycle in `e
 ## Superseding progression target — 2026-12-30 — 500 million
 
 The latest user decision raises the minimum to **500,000,000 meaningful playable progression units per individual game**, including mini-games, for every genre and category. This supersedes the earlier one-million and 30-million targets per title. Progression must remain continuously expandable beyond the milestone. This target does not claim that any current game has implemented or verified the levels; maintain separate evidence-backed counts for designed, generated, validated, playable, release-approved and live content. See `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.
+
+
+## Current authoritative game inventory — 2027-01-01
+
+This section supersedes earlier dated catalogue and progression targets in this register; the older entries above remain only as decision history. Current requirements are 90,000,000 distinct complete main games and 500,000 distinct complete mini-games in a separate catalogue, excluded from the main total. Every individual main game and mini-game must independently target 100,000,000,000 meaningful playable progression units or genre-equivalent challenges. All targets are milestones with no fixed upper ceiling; none is a completion claim.
+
+Evidence-backed implementation snapshot: 20,000 indexed main-game concepts, 16 playable arcade prototypes, and zero release-verified main games; 20,000 indexed mini-game concepts, five standalone playable mini-game prototypes (Memory Grid, Reflex Arena, Number Sprint, Brick Orbit and Parcel Dash), and zero release-verified mini-games. CASHUP Motorsport World and CASHUP Rally Frontier remain separately documented prototypes/vertical slices and are not added to the 16 arcade prototype count. Concepts, design records, generated variants, prototypes and release-approved games must remain separate counters.
+
+No game is complete or launch-ready until its own gameplay loop, content, controls, progression, save/load, accessibility, localization, rights, security/anti-cheat where applicable, automated and runtime regression, real-device QA and release approval are evidenced. The latest policy source is `games/catalog-policy.json`; the per-title progression source is `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`.

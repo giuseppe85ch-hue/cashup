@@ -1,9 +1,9 @@
 # CASHUP — indice permanente del recupero
 
-**Snapshot di continuità aggiornato:** 29 dicembre 2026  
+**Snapshot di continuità aggiornato:** 1 gennaio 2027  
 **Repository:** `github.com/giuseppe85ch-hue/cashup`  
-**Branch di lavoro verificato:** `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`  
-**PR corrente:** #47 (open, draft, non merged; base `feature/cashup-motorsport-world-foundation-2026-12-27`). La PR #32 resta aperta/draft verso `main`; consultare il changelog per snapshot e dipendenze.
+**Branch di lavoro verificato:** `security/dependency-hardening-2027-01-01-v3`  
+**PR corrente:** #50 (open, draft, non merged; ultimo controllo: mergeable true; base `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`). La PR #32 resta aperta/draft verso `main`; consultare il changelog per snapshot e dipendenze.
 
 ## Punto di ingresso obbligatorio
 - **Registro maestro corrente:** [CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md](CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md)
@@ -941,3 +941,729 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - PIA, Decathlon, CJ Affiliate, Roambit, Simfare delivery failures; Holafly B2B mailbox unattended.
 - Pipeline updated with verified evidence and next actions; no approval/contract/revenue claimed.
 - Event: `CASHUP-20270101-PARTNER-REPLY-AUDIT-048`.
+
+
+## Security v3 latest-base integration — 2027-01-01
+- PR #50 branch `security/dependency-hardening-2027-01-01-v3` created from latest PR #47 head `4c6216831ceeab0219ce6a023f0d7106b88a25f2`; no behind commits at creation.
+- Ported patched dependency manifest/lockfile, current catalog validator, security workflow (v3 branch filter), and quoted product-workspaces step name.
+- V2 evidence: npm audit 0 vulnerabilities; clean npm ci; Expo; 139/139 quality suite; product-workspaces 18/18 steps. V3 still requires its own CI verification.
+- Event: `CASHUP-20270101-SECURITY-V3-LATEST-BASE-050`.
+
+
+## Security v3 — all current-head checks green — 2027-01-01
+- PR #50 head `8a56a3db20ddd38bf842dc6e99550be3e186e6ab`; 8 commits ahead / 0 behind latest PR #47 base.
+- Hardening run 53080460582: npm audit zero vulnerabilities; clean npm ci; dependency tree; Expo config; quality suite 139/139; final gate all passed.
+- Current-head checks: audit PASS, product-workspaces PASS (all 18 steps), Cloudflare Pages branch preview PASS.
+- PR #48 and #49 closed unmerged as superseded; PR #50 remains draft/open/unmerged.
+- Event: `CASHUP-20270101-SECURITY-V3-CI-GREEN-051`.
+
+
+## PR #50 final current-head checks — 2027-01-01
+- Current head before this index-only update: `42c4adffcd72c702ce0a2a03744e54a6289d7926`.
+- Audit PASS, product-workspaces PASS (all 18 steps), Cloudflare Pages branch preview PASS.
+- Security hardening run 53080460582: npm audit zero vulnerabilities, clean npm ci, dependency tree, Expo config, quality suite 139/139, final gate PASS.
+- PR #50 remains draft/open/unmerged; 8 ahead / 0 behind PR #47 working branch. Older PR #48/#49 closed unmerged.
+- Event: `CASHUP-20270101-PR50-FINAL-HEAD-CHECKS-052`.
+
+
+## 2027-01-01 — fix callback scope diagnostica Steps
+- Durante la revisione del ramo PR #50 è stato rilevato un riferimento fuori scope a `detectorEvidence` nel callback `Sensor.TYPE_STEP_DETECTOR`; il simbolo è locale a `recordStepCounter` e non è visibile nel callback.
+- Corretto il callback usando l'accumulatore membro `detectorEventsSinceCounter`; aggiunto un test statico che richiede il riferimento corretto e vieta `detectorEvidence` nel ramo detector.
+- Commit: `c3dd29dd3303b17f5914d7ff3c1169034338e809` (servizio) e `a82ec5b74a9cf10ebb0b314d64b8e7d452ce1f26` (test).
+- Verifica GitHub Actions sul nuovo head: security verification run `53081106227` success; product-workspaces run `53081106151` job success. La finalizzazione del run e l'eventuale build Kotlin/Android vanno verificati separatamente; nessun test fisico su dispositivo eseguito.
+- PR #50 resta open/draft/unmerged; nessun merge, deploy, modifica DB live, attivazione premi o spesa.
+- Evento append-only: `CASHUP-20270101-STEPS-CALLBACK-SCOPE-FIX-053`.
+
+
+## 2027-01-01 — integrazione test nativi Steps nel CI
+- Aggiornato `.github/workflows/product-workspaces.yml`: i path filter includono il servizio Kotlin Steps, il bridge nativo, il test statico, `App.js` e `index.html`.
+- Aggiunto lo step `Validate CASHUP native step-counter diagnostics` (`npm run test:native-steps`) al workflow, così le modifiche a questi file attivano il controllo e il test viene eseguito in CI.
+- Commit workflow: `df490e1fe3d7b1775bbc08adcb502ec4c8e3a862`; run product-workspaces `53081266648` queued al checkpoint.
+- Nessuna build Android/Kotlin e nessuna prova fisica dichiarate; PR #50 resta draft/open/unmerged.
+- Evento append-only: `CASHUP-20270101-STEPS-CI-GATE-054`.
+
+
+## 2027-01-01 — CI verde per il fix diagnostica Steps
+- Sul commit `d69c86ef873d6846eb97a4154f0028b82b6ca203`, il nuovo step `Validate CASHUP native step-counter diagnostics` è PASS nel run product-workspaces `53081354882`.
+- Sullo stesso head: `audit` PASS (run `53081354824`), `product-workspaces` PASS (run `53081354882`) e Cloudflare Pages PASS come branch preview. I job dettagliati confermano il test native-step completato con success.
+- Il workflow contiene ora il gate statico per le modifiche a servizio/bridge/app e UI Steps. Non è una build Kotlin/Android né una prova fisica del contapassi.
+- PR #50 resta open/draft/unmerged, 24 commits ahead / 0 behind rispetto al ramo di lavoro PR #47; nessun deploy produzione, DB live, premi o spese.
+- Evento append-only: `CASHUP-20270101-STEPS-CI-PASS-055`.
+
+
+## 2027-01-01 — Inventario integrato 33 divisioni e 89 moduli
+- Creato `CASHUP_INTEGRATED_33_DIVISIONS_AND_EXPANSIONS_EXECUTION_2027-01-01.md`.
+- Verificati direttamente i registri del branch: 33 divisioni, 89 moduli, 89 mapping modulo→divisione, copertura 33/33; stati moduli 1 active, 10 beta, 78 planned.
+- Il nuovo inventario conserva tutte le divisioni e rende esplicite le espansioni di prodotto, app, servizi e funzioni trasversali, con tranche di completamento e gate.
+- È una baseline di lavoro e non certifica che i moduli o le divisioni siano operativi.
+- Commit iniziale documento: `27fddab62e307c6d30ea3a00852f813e7485c983`; gli aggiornamenti di indice e changelog seguono in questa tranche.
+
+
+## 2027-01-01 — Ecosystem readiness CI gate
+- Workflow: `.github/workflows/product-workspaces.yml` ora include `npm run test:ecosystem-readiness`.
+- Path filters coprono la dashboard readiness, il catalogo moduli, le specifiche, la tracciabilità economica, la matrice delle 33 divisioni e il test stesso.
+- Commit workflow: `66f07646a04c6353c5a8df421158e6cc19594901`.
+- Esito CI sul nuovo head: non ancora disponibile alla registrazione; non dichiarare il test superato finché non è osservato.
+- Changelog append-only: evento `CASHUP-20270101-ECOSYSTEM-READINESS-CI-GATE-057`.
+
+
+## 2027-01-01 — Cross-division acceptance CI suites
+- Il workflow product-workspaces esegue 34 test npm già presenti nel package.json per aree e divisioni trasversali, oltre ai gate specifici già presenti.
+- I path filter coprono ecosystem/** e scripts/test-*.cjs.
+- Commit workflow: 39276976b8b5388df9b7832b753c1a344bbcf10d.
+- CI sul nuovo commit: non ancora restituita dal servizio al checkpoint; non dichiarare i test superati finché non viene letto l'esito.
+- Changelog append-only: CASHUP-20270101-CROSS-DIVISION-CI-SUITES-058.
+
+
+## 2027-01-01 — Parallel expanded ecosystem CI
+- Workflow product-workspaces: aggiunto job parallelo `ecosystem-expanded-contracts`, che installa dipendenze locked e lancia 86 ulteriori script `test:*` già definiti nel package.json.
+- Copertura diretta: 138/140 script test; esclusi `test:supabase-live-baseline` (richiede ambiente live) e `test:quality-suite` (già nel security verification workflow).
+- Commit: `6e84d1d0c27db75af7be98c77214d842de048aa8`.
+- Stato Actions sul commit: non ancora restituito al checkpoint; nessun PASS dichiarato.
+- Evento append-only: `CASHUP-20270101-EXPANDED-PARALLEL-CI-059`.
+
+
+## 2027-01-01 — Expanded parallel CI PASS
+- Commit workflow `6e84d1d0c27db75af7be98c77214d842de048aa8`: push run `53082297663` e pull-request run `53082302102` completati success.
+- In entrambi i trigger, `ecosystem-expanded-contracts` (installazione locked e 86 suite aggiuntive) e `product-workspaces` sono PASS. Security audit PR run `53082302103` PASS.
+- Job e singoli step letti direttamente; nessun fallimento rilevato.
+- Il risultato non certifica completamento prodotto, QA manuale o verifica fisica dispositivo.
+- Evento append-only: `CASHUP-20270101-EXPANDED-PARALLEL-CI-PASS-060`.
+
+
+## 2027-01-01 — CI test coverage guard
+- Aggiunto `scripts/test-ci-test-coverage.cjs`, registrato come `test:ci-coverage` ed eseguito dal workflow product-workspaces.
+- Il guard impone che ogni script package `test:*` sia coperto dal workflow o abbia un'esclusione esplicita e motivata; rileva anche esclusioni obsolete e comandi CI inesistenti.
+- Esclusioni correnti: `test:supabase-live-baseline` (ambiente live) e `test:quality-suite` (workflow security).
+- Commit workflow: `324fe68fd258b78e6e2c356fef93f7e67b58c667`.
+- CI sul nuovo commit: push pending, PR queued, security audit in progress al checkpoint; nessun PASS dichiarato per il nuovo guard.
+- Evento append-only: `CASHUP-20270101-CI-COVERAGE-GUARD-061`.
+
+
+## 2027-01-01 — CI coverage guard PASS
+- Commit `324fe68fd258b78e6e2c356fef93f7e67b58c667`: push run `53082537612` e pull-request run `53082541930` completed/success.
+- Entrambi i job `product-workspaces` ed `ecosystem-expanded-contracts` PASS su entrambi i trigger; il nuovo step `test:ci-coverage` PASS.
+- Security audit PR run `53082541939` completed/success.
+- PR #50 resta open/draft/unmerged; nessuna attivazione live o deploy produzione.
+- Evento append-only: `CASHUP-20270101-CI-COVERAGE-GUARD-PASS-062`.
+
+
+## 2027-01-01 — Registry integrity hardening
+- Rafforzato `scripts/test-ecosystem-readiness.cjs` per validare i registri 33 divisioni, 89 moduli, 89 mapping e 445 workspace, unicità, riferimenti, criteri e prove richieste.
+- Corrette otto readiness nelle specifiche che erano `planned` mentre il registro canonico moduli e la tracciabilità economica le indicavano `beta`; nessuna promozione di stato oltre il valore già presente nel registro.
+- Commit: specifiche `5942d32a4707f19a6a29ccc1950e071d99ad5f38`; test `61c71be14d862bde766f7209a9c55623faf419c8`.
+- CI aggiornata ancora pending/queued al checkpoint; esito non dichiarato.
+- Evento append-only: `CASHUP-20270101-REGISTRY-INTEGRITY-HARDENING-063`.
+
+
+## 2027-01-01 — Registry integrity CI PASS
+- PR run `53082942285`, commit codice `61c71be14d862bde766f7209a9c55623faf419c8`: job `product-workspaces` completed/success; nuovo gate readiness/integrità registry PASS e tutti gli altri step del job success.
+- Security verification `53082942178` completed/success.
+- Job parallelo `ecosystem-expanded-contracts` ancora in progress al checkpoint; non dichiarato PASS.
+- La verifica riguarda la coerenza dei registri, non l'implementazione completa dei workspace.
+- Evento append-only: `CASHUP-20270101-REGISTRY-INTEGRITY-CI-PASS-064`.
+
+
+## 2027-01-01 — opportunità internazionali e primo contatto
+- Evento append-only: `CASHUP-20270101-INTERNATIONAL-OPPORTUNITY-OUTREACH-065` nel changelog.
+- Baseline PR #50: branch `security/dependency-hardening-2027-01-01-v3`, head `df34ee698549b4c583f27618e4f691b1ec1e0630`, open/draft/unmerged; controllare nuovamente head/CI prima di ogni modifica.
+- Portfolio: 7.230 record-occurrence storiche, non 7.230 opportunità uniche/verificate; 32 candidati partner storici non sono partnership.
+- Primo contatto non vincolante effettivamente inviato ad Awin Network Quality: `approvals@awin.com`, thread `1a2cf561100b4f04`; risposta non ancora ricevuta.
+- Fonti ufficiali da ricontrollare: AWS Activate, Microsoft for Startups, Google Cloud Start, EIC 2027, Digital Europe cybersecurity, Invitalia Smart&Start e reti Awin/CJ/Partnerize/PartnerStack. Requisiti, deadline e fit sono dettagliati nell'evento 065.
+- Non dichiarare crediti, grant, partnership o ricavi prima di conferma formale e incasso/attribuzione. Nessuna candidatura, contratto, spesa o attivazione finanziaria effettuata.
+
+
+## 2027-01-01 — CASHUP GAMES progression target aligned (event 066)
+- Direttiva utente: sviluppare CASHUP GAMES in parallelo e mantenere il checkpoint obiettivo 7 gennaio 2027.
+- Audit baseline: 20.000 main concepts indicizzati, 16 prototipi main, 0 main release-verified; mini-games 20.000 concepts, 5 prototipi, 0 release-verified.
+- Corretto il disallineamento dello standard universale che indicava 500 milioni invece del target aggiornato a 100 miliardi di unità significative per ogni gioco e mini-gioco.
+- Aggiornati `games/catalog-policy.json`, `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md` e `scripts/validate-games.mjs`; aggiunto gate per parità target main/mini/standard e coerenza catalogo mini separato.
+- Commit: `fdd1d35d38e4cdfa1fe56e32ea97e6d0a12b3cb1`, `9e624aa55ad0823b82c3b9e2d86b682dfe2ca85c`, `5e759b6370172c62a17c83cb677736585f4e8636`.
+- CI sul nuovo head da verificare; nessun PASS dichiarato finché non vengono letti i run.
+- Non dichiarare giochi o mini-games completati: stato release-verified resta 0/0. Specifica aggiornata e gate aggiunto non equivalgono a produzione di contenuti.
+
+
+## 2027-01-01 — game challenge vertical slice and affiliate network qualification (event 067)
+- PR #50 remains open/draft/unmerged; head `ae3dce71f9a13987cc5e0f9308c9f8c48d897373`, mergeable true. Earlier commit `487bb8e9dd626a6f859d325f65709d0e2143dfed` had product-workspaces, ecosystem-expanded-contracts and dependency security runs PASS. No Actions runs returned for new head.
+- Added deterministic authored 2048 challenge module with five validated puzzle definitions, objectives, move limits and solution paths; added automated test and wired it into `test:merge-2048` / `test:game-catalog`. Commits `563a19a1095cd84867a839628e7e0d46acc7e9bb`, `c7321ed5845c52ded4c320251a65778805320031`, `ae3dce71f9a13987cc5e0f9308c9f8c48d897373`. CI for this new slice is not yet evidenced; challenge pack not yet integrated into visible game UI.
+- Official affiliate-network fit: Awin (free publisher, cashback/loyalty/voucher platform types); impact.com (free publisher signup, 6,500+ brands, mobile app partners, 70+ payout currencies); CJ (free publisher account, 150+ currencies); Partnerize (215 territories, 60 currencies); PartnerStack (B2B SaaS recurring commission/referral/reseller model). Source URLs are in changelog event 067.
+- Awin inquiry already sent; no further applications or contacts in this event. These networks are opportunities only, not approvals or revenues.
+
+
+## 2027-01-01 — partner and funding opportunity wave (event 068)
+- Awin official publisher eligibility explicitly includes cashback/loyalty/rewards; publisher signup is free with no setup/ongoing platform fee, subject to individual advertiser approvals and terms.
+- Additional potential networks: impact.com (free publisher signup, mobile app partners, 70+ payout currencies); CJ (free publisher account, 150+ currencies); Partnerize (215 territories, 60 currencies); PartnerStack (B2B SaaS recurring referral/reseller partnerships).
+- Cost reduction: AWS Activate Founders $1,000 initial credit, selected applicants up to $5,000; company website, self-funded, age-of-company, new-to-Activate and paid-tier AWS requirements apply; credits are not cash and usage can still cost money.
+- Italian funding filter: Smart&Start allows pre-formation teams but needs €100k–€1.5M eligible spend; ON closed and restricted; Autoimpiego Centro-Nord age-limited. EIC 2027 dates and TRL 6–9 requirements are recorded in event 068.
+- No new accounts, applications or contacts in this wave; no credits or revenue awarded. Source URLs in changelog.
+
+
+## 2027-01-01 — guided 2048 challenge UI and partner expansion (event 069)
+- Five deterministic 2048 challenges now appear in the game UI with fixed boards, objectives, move caps and no random tile spawning while in challenge mode. Commits: `7368b2bf5ffbc3373bb16aa14411826bc589a830`, `8161e74ed5ad6f9d78ad40af085f13f7bfd99502`, `fddec8f9672214f5480b6019556e175656b7069f`. CI and device/browser runtime checks not yet confirmed; still one prototype, not five games.
+- Added official prospect qualification: Admitad (2,000+ advertisers, 300,000+ publishers, 50+ countries; cashback/loyalty, CPA/CPL/CPS and mobile OEM); Lovable affiliate (up to $450 validated referral but 10k audience threshold and recent original content required). Awin Italian FAQ confirms free publisher signup, no deposit/signup fee, a digital channel requirement, separate advertiser approvals and €20 Italian BACS payout threshold.
+- No new applications or outreach sent; Awin inquiry remains the only confirmed contact. No partner acceptance or revenue. Sources in changelog event 069.
+
+
+## 2027-01-01 — guided challenge QA harness correction (event 070)
+- CI exposed a test-harness integration issue: the 2048 UI now requires the challenge pack global, but the fake browser in `test-merge-2048.cjs` had only supplied the engine. Fixed by importing and exposing the challenge pack and adding its UI nodes. Commit `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`.
+- Prior run `53084574903` failed at `test:merge-2048` on this missing test global; game-engine logic itself was not the reported failure. No rerun evidence yet. PR #50 open/draft/unmerged, mergeable true at last check.
+
+
+## 2027-01-01 — guided challenge negative-test fixture correction (event 071)
+- Actions exposed a faulty negative fixture: moving right merges the first challenge's two tiles and correctly completes it. Updated the test to use an upward no-op, which does not complete the objective. Commit `ca20692b6c00f71735fa34947e506e815cd557b2`.
+- Run `53084641683` failed at the incorrect assertion; post-fix CI not yet verified.
+
+
+## 2027-01-01 — Finanza, banche e pagamenti: outreach non vincolante (evento 072)
+- Nuova pipeline di prospect finance/fintech: financeAds International, Performoney, Raisin Italia, TF Bank, SumUp, Wallester e Fabrick. Fonti ufficiali e recapiti sono nel changelog evento `CASHUP-20270101-FINANCIAL-PARTNER-OUTREACH-072`.
+- Inviati 8 messaggi a 7 organizzazioni (financeAds ha ricevuto due versioni linguistiche della stessa richiesta); inviata anche una risposta di chiarimento a Surfshark. Nessuna approvazione, registrazione, contratto, spesa o ricavo.
+- PR #50 al momento della registrazione: open/draft/unmerged, mergeable; head `3e12ce8168043ad9d156aa4de84a021477e7cfca`. L'header storico del documento non è riscritto: questo addendum è il riferimento di continuità più recente.
+
+
+## 2027-01-01 — Global recurring-revenue expansion (event 073)
+- User direction: broaden monetization research worldwide across all sectors; prioritise recurring, passive/semi-passive income, direct advertising sales, affiliate commissions, commercial partnerships, financial services, payment methods including Klarna, licensing, marketplaces, APIs and revenue share. Do not reduce the 33-division ecosystem.
+- Official/public research leads: impact.com marketplace (6,500+ brands, 70+ payout currencies): https://impact.com/partners/affiliate-partners/ ; Klarna platforms/partners ecosystem (Adyen, Checkout.com, J.P. Morgan Payments, Mollie, Nexi, Stripe, Worldline, Worldpay): https://www.klarna.com/international/enterprise/platforms-and-partners/ ; SumUp integration revenue share, merchant referrals, reselling and affiliate: https://www.sumup.com/en-gb/partner/ ; Stripe partner ecosystem: https://stripe.com/partners . These are distinct commercial routes; a partner directory does not prove a publisher commission.
+- Travel/protection: World Nomads CJ affiliate and sponsorship route https://www.worldnomads.com/partnerships/affiliates ; IMG travel publisher programme via Impact https://www.imglobal.com/affiliate-program . Eligibility depends on audience/category.
+- App monetization: AdMob banner/native/interstitial/video/rewarded formats and mediation https://admob.google.com/home/ ; offerwall candidates AdPopcorn https://www.adpopcorn.com/en/publishers/offerwall , Offerwall.GG https://offerwall.gg/publishers , Adscend Media https://adscendmedia.com/publishers/ , AdoMobi https://www.adomobi.com/offerwall . Offerwall/incentivised traffic requires advertiser-specific written permission and verified advertiser payout before user rewards.
+- Creator/IP royalties: Canva Creators usage-based royalties https://www.canva.com/help/canva-creators-program/ ; Adobe Stock contributor royalties https://helpx.adobe.com/stock/contributor/get-started/become-contributor/contributor-overview.html ; MotionElements per-sale and subscription share https://www.motionelements.com/contributors ; Pond5 contributor royalties https://contributor.pond5.com/getting-started/payout-overview/ ; Vecteezy download royalties https://www.vecteezy.com/contributors . These are creator asset licensing routes requiring original owned assets and separate onboarding. Envato says new author applications are currently closed: https://help.author.envato.com/hc/en-us/articles/360000470866-All-About-Envato-Authors .
+- B2B recurring software affiliate: HubSpot advertises 30% recurring commission up to one year at its entry tier, subject to eligibility and programme rules: https://www.hubspot.com/partners/affiliates .
+- Global payment method discovery map: The Paypers Global Ecommerce Report 2027 lists local payment methods by region; verify each provider's official availability and terms before selection: https://assets.thepaypers.com/Reports2026/the-paypers-global-ecommerce-report-2027.pdf .
+- CASHUP revenue taxonomy expanded: direct media sales (fixed campaign, CPM/CPC/CPA, sponsorship, annual media packages); programmatic inventory/mediation; affiliate CPA/CPL/CPS and recurring SaaS commissions; transaction revenue share and merchant referral; API/white-label/licensing/subscription; marketplace take-rate and reseller margin; original digital asset royalties; paid listings, lead generation and sponsored missions/events; aggregate analytics/reporting subscriptions subject to privacy safeguards.
+- Mailbox review: ConnectedYou routed the eSIM enquiry to its sales lead; Tradedoubler acknowledged ticket PS-2972 and stated up to five working days; Partnerize ticket #719578 is under review; Adscend request #459283 is queued and warns that extra emails reset its queue; Surfshark supplied its application URL and received a clarification follow-up about early-stage Italy publisher/app/PWA and incentivised placement eligibility. These are acknowledgements/routing, not approvals. Do not repeatedly reply to ticket queues or treat automatic replies as substantive partner acceptance.
+- Outreach status: no new cold emails sent in event 073. Event 072 financial outreach remains the confirmed set. New prospects are research leads only until contact/application is actually sent and recorded. No programme approval, contract, paid placement, commission, payout or revenue confirmed.
+- Filters: do not label contingent earnings as passive income; distinguish low-maintenance recurring revenue from active sales. Prefer no setup fees, minimum guarantees, exclusivity or upfront inventory. Verify traffic/geo/category eligibility, payout threshold/currency, tax docs, attribution window, reversals, brand safety and API/SDK requirements. No regulated financial intermediation, lending, insurance distribution, custody or handling of client money without a separately validated legal basis and authorised partner structure. Cashback/reward placements require written programme and advertiser permission.
+- Repository state at recording: PR #50 open, draft, unmerged, mergeable; branch security/dependency-hardening-2027-01-01-v3; baseline head 3e12ce8168043ad9d156aa4de84a021477e7cfca. Documentation/research only; no production deployment, live database change, account activation, spend, contract or release status change.
+
+
+## 2027-01-01 — Global revenue engine (event 074)
+- User approved broad worldwide expansion of passive/semi-passive and active commercial revenue streams while continuing the full CASHUP ecosystem. No division or product scope is reduced.
+- Added `monetization/GLOBAL_REVENUE_ENGINE_2027-01-01.md`: worldwide revenue portfolio covering direct media sales, programmatic ads, affiliate CPA/CPL/CPS, recurring software referrals, banking/payment partner referrals, merchant transaction revenue share, CASHUP SaaS/API/white-label/licensing, marketplace take-rates, paid listings, lead generation, digital asset royalties, aggregated analytics and sector marketplaces.
+- Added `monetization/global-revenue-registry.schema.json`: canonical taxonomy for stages, revenue models, regions, sectors, evidence requirements and commercial/legal guardrails. It is an empty schema/registry seed, not a count of qualified or contacted prospects.
+- Prioritisation: no-cost/no-minimum eligible programmes; direct advertisers; recurring SaaS referrals; payment/merchant revenue share; CASHUP-owned subscriptions and IP; original asset royalties; marketplace subscriptions; programmatic/offerwall only after audience and policy gates.
+- Global coverage: Europe/EEA, UK, North America, Latin America, Middle East, East/South/Southeast Asia, Oceania and Africa. Mainland China and other restricted markets require local availability, platform, data, payment and legal verification; no assumed eligibility.
+- Controls: no unapproved spend, no unlicensed financial intermediation, no cashback without written partner permission and confirmed partner funding, no personal-data resale, no mass unsolicited email, no revenue claim without reconciled payout. Directory listing/auto-reply is not approval; a commission rate is not realised revenue.
+- No new partner emails were sent in this implementation step. No partner approvals, contracts, account activations, paid campaigns, integrations, payouts or revenue were created. Existing PR #50 remains the open draft vehicle; no merge or production deployment.
+
+
+## 2027-01-01 — Global revenue registry validation (event 075)
+- Added `scripts/test-global-revenue-registry.cjs` to validate the global revenue taxonomy, uniqueness of stages/models/regions/sectors, required evidence, key legal/financial guardrails and the empty prospect seed (no fabricated partner pipeline).
+- Added `test:global-revenue-registry` to `package.json` and wired it into `.github/workflows/product-workspaces.yml`; workflow path filters now include `monetization/**` and the new test file.
+- The suite verifies the commercial strategy includes direct media, programmatic, affiliate, CASHUP SaaS/IP, digital asset licensing, regional expansion and launch gates. It does not activate monetization or establish partner eligibility.
+- Code/CI wiring only. CI result must be read from the actual workflow run; no local execution or CI pass is claimed here. No new outreach, account activation, spend, contract, production deployment, PR merge or revenue.
+
+
+## 2027-01-01 — Global prospect evidence gates (event 076)
+- Added `monetization/global-revenue-prospect.schema.json` to define a structured global prospect record: legal entity/brand, official source, territory, sector, commercial route, revenue model, eligibility, payout/cost terms, cashback/incentive permissions, tax/privacy review, outreach/approval/agreement status and evidence.
+- Added `scripts/test-global-revenue-prospects.cjs` and `test:global-revenue-prospects`; validation rejects missing source evidence, unsupported stage advancement, cashback permission without written evidence and unsubstantiated first-payout claims. It also checks unique prospect IDs and validates every actual registry prospect.
+- Wired the test into `.github/workflows/product-workspaces.yml`; the existing registry currently contains zero prospects, so no company is represented as qualified/contacted/approved by this change.
+- No partner contact, account activation, spend, contract, integration, production deployment, PR merge or revenue occurred in this step. CI outcome must be checked against the exact resulting commit.
+
+
+## 2027-01-01 — Initial sourced global monetization pipeline (event 077; CASHUP-20270101-GLOBAL-PROSPECT-SEED-077)
+- Seeded `monetization/global-revenue-registry.schema.json` with seven evidence-backed prospect records: Awin (Italy, existing enquiry submitted), impact.com, CJ Affiliate, Admitad, HubSpot Affiliate Program, Adscend Media and AdPopcorn Offerwall.
+- Each record includes official programme source/contact route, proposed CASHUP placement, sector/region, revenue model, research date, unknown eligibility where not confirmed, and explicit unknown payout/cost/incentive permissions where not published. HubSpot's public Starter commission description is recorded as programme-published information, not an accepted CASHUP offer.
+- Six are research-stage leads; Awin remains contacted/submitted based on the prior actual enquiry. No prospect is marked qualified, approved, contracted, integrated or live. Cashback/incentive permission remains unknown for all records.
+- CI must validate every record on the exact commit. No new applications, outreach, spend, agreement, partner approval, payout or revenue were created by this registry update.
+
+
+## 2027-01-01 — Registry test updated for sourced prospects (event 078; CASHUP-20270101-REGISTRY-POPULATION-TEST-FIX-078)
+- The first CI run after adding the seven sourced prospects exposed an obsolete assertion in `test-global-revenue-registry.cjs` that required the prospects array to remain empty. The registry was correctly populated; the test was stale.
+- Updated the test to require stable unique IDs, official HTTPS source URLs, dated research, research/contact-only stages, no unverified approvals or signed agreements, no cashback permission without written evidence and no unreconciled payout claims. It also checks the existing Awin enquiry remains marked submitted/contacted.
+- This is a test correction, not a change to partner status. The failed run is retained in history; a new CI run must pass on the corrected commit.
+
+
+## 2027-01-01 — Original IP royalty prospect expansion (event 079; CASHUP-20270101-IP-ROYALTY-PROSPECTS-079)
+- Added three official-source creator/licensing prospects to the global pipeline: Adobe Stock Contributor, Pond5 Contributor and Canva Creators. Each is research-stage only; no contributor account or application was created.
+- Adobe Stock public terms reviewed: standard royalties 33% for non-video assets and 35% for video; first payout requires USD 25 and 45 days after first sale, subject to country/payment-provider/tax requirements.
+- Pond5 public payout page reviewed: 30% non-exclusive video, 40% exclusive video, 30% other listed media, 20% dataset earnings; published payout date is the 15th monthly. Minimum threshold still requires confirmation.
+- Canva official Italian help page reviewed: usage-based monthly royalty pool; template applications require portfolio and are beta; element creator signups currently paused. Payout thresholds depend on method. No claim of open signup for every category.
+- Rights gate: submit only CASHUP-owned original assets with cleared rights; review contributor licence scope, exclusivity, AI/content rules, tax and payout terms before any submission. No licensing transfer or account activation is authorised by this record.
+
+
+## 2027-01-01 — Creator prospect record normalization (event 080; CASHUP-20270101-CREATOR-RECORD-FIX-080)
+- CI on the 10-prospect registry correctly detected malformed creator prospect records: the `publisherRequirements` fields had been written as strings instead of arrays, and the proposed placement/contact route fields were not sufficiently separated.
+- Corrected Adobe Stock, Pond5 and Canva Creator records: requirements are now arrays, placement descriptions are explicit, and contact routes point to the official contributor pages/help route. Their statuses remain researched only.
+- This correction is driven by the failing test evidence; re-run CI against the corrected registry before treating the 10-record pipeline as validated.
+
+
+## 2027-01-01 — Travel, telecom, insurance and B2B software pipeline expansion (event 081; CASHUP-20270101-TRAVEL-TELECOM-INSURANCE-081)
+- Expanded `monetization/global-revenue-registry.schema.json` from 10 to 17 prospect records with seven official-source leads: Airalo (travel eSIM), IMG (travel insurance), World Nomads (travel insurance), VisitorsCoverage (travel insurance marketplace), YouGuide (travel content/eSIM/API/reseller/white-label), ManageEngine (B2B software) and Seven Corners (travel insurance).
+- Records remain `researched`, not contacted/approved/contracted. Country eligibility, CASHUP-specific commission, cashback/incentivized traffic permissions and final payout terms remain unconfirmed unless a public source explicitly states a programme term. Public commission descriptions are not guaranteed CASHUP earnings.
+- World Nomads has explicit publisher-category exclusions/review gates; YouGuide requires partnership-team review; insurance referrals require legal/regulatory review before launch. No account/application, partner contact, spending, contract, integration, policy sale or payout occurred in this event.
+- Registry validation and CI must be checked on the exact code commit after this update.
+
+
+## 2027-01-01 — Finance, energy, automotive, education and logistics expansion (event 082; CASHUP-20270101-ALL-SECTOR-REVENUE-EXPANSION-082)
+- Expanded `monetization/global-revenue-registry.schema.json` from 17 to 31 official-source prospect records (+14): Qonto, WorldFirst, Wallester, Thunes, Corporate Finance Institute, ChargePoint, IC Green Power, EcoFlow Europe, EUROCOC, Euro Car Parts, Carly, Exelot, AfterShip and Teleship.
+- Commercial coverage added: SME banking, cross-border payments, card/expense fintech, payment infrastructure referrals/API, finance education, EV charging reseller, Italian solar leads, portable power products, vehicle conformity documents, automotive parts/diagnostics and cross-border logistics/fulfilment APIs.
+- Guardrails captured: Qonto excludes cashback/loyalty, promo codes, display and email absent separate approval; ChargePoint's announced initial reseller regions do not list Italy; Euro Car Parts is UK-focused; Teleship's stated target is UK-based ecommerce merchants; Thunes is a B2B/regulated integration route, not a consumer affiliate programme. These restrictions are preserved rather than hidden.
+- Public commission figures are programme descriptions only (e.g. Wallester plan options, CFI up to 15%, EcoFlow minimum 5%, EUROCOC up to €20, Exelot up to 6%). They are not CASHUP offers, approvals or guaranteed income. Where terms are not public, the record says so.
+- All 14 new prospects remain researched/not contacted/not applied; territory, cashback and incentivized traffic permissions remain unknown unless explicitly constrained. No accounts, applications, contacts, contracts, spending, integrations, production activation or payouts were made.
+- Registry and prospect-validation CI must pass on the code commit; the PR remains draft and unmerged.
+
+
+## 2027-01-01 — SaaS, payments, insurance and education expansion (event 083; CASHUP-20270101-SaaS-PAYMENTS-INSURANCE-EXPANSION-083)
+- Expanded `monetization/global-revenue-registry.schema.json` from 31 to 40 official-source prospect records (+9): Payoneer, iubenda, Usercentrics, Databox, Sage, BusinessinCloud, Feather, Wiply and AskField.
+- Added routes for global payment referrals/API, privacy SaaS, consent management, business analytics, accounting/payroll software, online education platforms, insurance referrals and SaaS referral/reseller/technology partnerships.
+- Public commission statements are not guaranteed CASHUP earnings: iubenda up to 40%; Usercentrics 30% first-year; BusinessinCloud 25% (lifetime recurring claim requires confirmation); Wiply registered tier 15% referral/consulting and 20% reseller discount; AskField 20% recurring referral and up to 40% reseller margin. Databox and Sage rates remain unspecified in reviewed source extracts.
+- Payoneer is a tiered B2B referral/integration partnership, not a simple consumer affiliate; Feather involves insurance distribution and target-market checks; Sage rates and Italy product availability require confirmation. Records explicitly retain unknowns and restrictions.
+- All 9 records remain researched/not contacted/not applied; no account, application, contact, contract, spend, integration, production activation or payout occurred.
+- Registry and prospect-validation CI must pass on the code commit; PR #50 remains draft and unmerged.
+
+
+## 2027-01-01 — Agriculture, health, travel and professional services expansion (event 084; CASHUP-20270101-AGRICULTURE-HEALTH-TRAVEL-PRO-SERVICES-084)
+- Expanded `monetization/global-revenue-registry.schema.json` from 40 to 48 official-source prospect records (+8): AGRIVI, AgriEuro, iHerb, Accor ALL, Trip.com, Tripadvisor, Multiplier and Patagonia EMEA.
+- New sector coverage: agriculture/agri-food software and machinery; health/wellness retail; hotel, flight, train and activity bookings; global hiring/payroll referrals; outdoor retail content.
+- Commercial distinctions preserved: AGRIVI is a qualification-led B2B technology partner, not an open affiliate; AgriEuro publishes up to 16% with €80 minimum and monthly+30-day payout after month end; iHerb advertises up to 25% but network/product/country terms apply; Accor pays by net room nights with market-specific terms; Trip.com advertises up to 7% and 30-day web cookie; Tripadvisor's minimum 50% is a share of Tripadvisor's hotel-partner commission, not booking value; Multiplier offers USD 3,000 flat or 15–30% recurring revenue for eligible professional referrers; Patagonia EMEA lists Italy and a 0.16 CPC base whose currency/current rate must be confirmed.
+- All 8 records remain researched/not contacted/not applied; no publisher account, application, contact, contract, spend, integration, production activation or payout occurred. Territory, incentive/cashback permissions and legal suitability remain subject to review.
+- Validate registry and prospect tests on the code commit; PR #50 remains draft and unmerged.
+
+ 
+## 2027-01-01 — CASHUP Steps Arena UX expansion (event 085; CASHUP-20270101-STEPS-ARENA-UX-085)
+- Added a more engaging Steps Arena HUD to the existing Steps screen: configurable daily goals (5K/7.5K/10K/12K/15K), progress bar, local rank tiers, estimated distance, local streak, three step milestones and a +1,000-step personal challenge.
+- The new layer uses the existing device-reported step total; it does not fabricate sensor readings, alter the Android sensor algorithm, add paid SDKs, or claim physical accuracy.
+- Daily history, selected goal and challenge progress are local-device convenience data only. No server sync, redeemable points, cashback, rewards or competition eligibility is enabled. Distance is an estimate based on a nominal 0.75 m stride and is labelled as such.
+- Added scripts/test-steps-arena.cjs, package script test:steps-arena, and wired the test into the product-workspaces CI job. The UI and safety guardrails must pass CI on the exact commit.
+- Separately, replied to ConnectedYou's sales lead in the existing email thread with a non-binding, no-volume-forecast overview of CASHUP and asked for affiliate attribution, commission basis, payout and incentivised-traffic rules. No contract, account, API, reseller order, prepaid wallet, fee or commitment was accepted.
+- Current PR #50 remains open, draft and unmerged. No production deploy, database migration, payment activation, partner approval or revenue is claimed.
+
+
+ 
+## 2027-01-01 — Global hospitality/property and HR SaaS partner wave (event 086; CASHUP-20270101-HOSPITALITY-HR-PARTNERS-086)
+- Expanded the official-source global revenue registry from 48 to 56 prospects (+8): Amenitiz, Smoobu, Maurice, Icnea, Buildium, Hostaway, Deel and Propuls.
+- Added hospitality/property-management referral routes and global HR/payroll SaaS. Published commissions are programme descriptions only and are not CASHUP earnings; geography, audience fit, pre-incorporation eligibility, attribution, tax and incentive/cashback permissions remain unconfirmed unless expressly stated by the provider.
+- Sent three non-binding, individually tailored enquiries to Amenitiz (affiliate@amenitiz.com), Maurice (sales@mauriceassistant.com) and Icnea (info@icnea.com). These were actual sent messages; no application, account, approval, agreement, paid service, integration, or payout occurred.
+- Smoobu, Buildium, Hostaway, Deel and Propuls remain research-stage leads; no applications or outreach were submitted to them in this event.
+- Registry records preserve unknown territory/traffic/cashback permissions and no-spend guardrails. CI must validate all 56 records on the exact commit.
+- PR #50 remains open, draft and unmerged. No production deployment, payment activation or partner revenue is claimed.
+
+ 
+## 2027-01-01 — CASHUP Steps Arena live-screen refresh (event 087; CASHUP-20270101-STEPS-ARENA-AUTOREFRESH-087)
+- Added a 30-second automatic refresh while the Steps screen is visible and active, reusing the existing native health bridge and request-pending guard. Hidden tabs and inactive screens do not poll.
+- The refresh updates the displayed hardware-reported total and Step Arena missions; it does not change sensor readings, create steps, sync rewards or override the existing stop-tracking control.
+- Extended the Steps Arena regression test to require the bounded visible-screen polling behaviour. CI outcome must be verified on the resulting commit.
+
+ 
+## 2027-01-01 — Registry source-field correction (event 088; CASHUP-20270101-PROSPECT-SOURCE-FIELD-FIX-088)
+- A structural preflight caught that the eight new event-086 prospect records had officialWebsite and contactRoute but omitted the schema-required officialSourceUrl field.
+- Corrected all eight records by setting officialSourceUrl to each matching official programme page. No stage, commission, permission, approval or payout status was advanced.
+- Recheck the full prospect validator and CI against the resulting registry commit; the earlier 56-record count remains 56.
+
+ 
+## 2027-01-01 — Currency-code validation and registry normalization (event 089; CASHUP-20270101-CURRENCY-ISO-CODE-FIX-089)
+- The prospect JSON schema requires a three-letter ISO-style currency code, but 38 pre-existing records used descriptive phrases such as "Not confirmed" or "EUR or provider settlement currency; confirm". This was a schema/data consistency defect, not a provider rejection.
+- Normalized the registry currency field to a valid three-letter reference code: EUR for records without a confirmed settlement currency; USD for the records with explicitly published USD commission references (ManageEngine, Corporate Finance Institute and Multiplier).
+- Preserved uncertainty in the rate/formula text: reference currency is not a provider promise; actual payout currency and method must be confirmed before application or promotion. Teleship's USD/GBP ambiguity is explicitly retained.
+- Strengthened scripts/test-global-revenue-prospects.cjs to enforce nested JSON Schema pattern constraints, including the currency code. No approval, account, agreement, payout or revenue status was advanced.
+- Re-run registry validation and CI on the exact commit before treating this normalization as fully CI-verified.
+
+ 
+## 2027-01-01 — International industrial, smart-home and logistics partner expansion (event 090; CASHUP-20270101-INDUSTRIAL-HOME-LOGISTICS-090)
+- Added seven distinct official-source prospects (IDs 0057–0063): Cumulocity, SensFlo, FOTRIC, Overvis, Sensibo, Sendcloud and OPEQ. The expansion covers industrial IoT/manufacturing, professional inspection equipment, smart-home energy efficiency, ecommerce logistics and software engineering referrals.
+- Published commission indications are recorded only where the provider explicitly states them: FOTRIC describes competitive tiers and a 30-day cookie but no exact rate on the reviewed page; Overvis advertises up to 30%; Sensibo advertises 25%; Sendcloud does not publish the rate on the reviewed page; OPEQ advertises 10–20%; Cumulocity and SensFlo do not disclose an exact referral fee on the reviewed pages.
+- FOTRIC and EASUNPOWER received individual non-binding eligibility enquiries using email addresses published on their official programme pages. No application, account, approval, campaign, agreement, purchase, integration or payment was made.
+- All seven registry entries remain researched/contacted only as applicable; territory, Italian pre-incorporation eligibility, payout details, tax treatment and cashback/incentivised-traffic permissions remain unconfirmed unless expressly stated. Cashback and incentivised placement remain disabled absent written permission.
+- Registry total is 63 records; all 7 additions have unique IDs and schema-complete evidence fields. Run the prospect validator and CI against the exact registry commit before treating the expansion as verified.
+- No production deployment, paid service, contract, exclusivity, minimum guarantee, partner revenue or first payout is claimed.
+
+ 
+## 2027-01-01 — FOTRIC outreach state reconciliation (event 091; CASHUP-20270101-FOTRIC-OUTREACH-RECONCILIATION-091)
+- Reconciled prospect CASHUP-FOTRIC-INDUSTRIAL-0059 to the verified Gmail send: the official programme email enquiry to cs.gl@fotric.com was sent successfully on 2027-01-01.
+- Registry stage remains contacted and outreachStatus is now submitted; no response, application approval, agreement, campaign, integration or payout is recorded.
+- This is a data-quality correction only; no commercial status was advanced beyond the actual sent message.
+
+ 
+## 2027-01-01 — Global prospect expansion regression coverage (event 092; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-TEST-092)
+- Extended scripts/test-global-revenue-prospects.cjs to require the seven event-090 partner IDs and verify their evidence-based workflow states.
+- The regression test explicitly checks FOTRIC as contacted/submitted after the verified sent email, while the other six event-090 records remain researched/not_contacted. Existing schema, unique-ID, approval, agreement, cashback-permission and payout-evidence gates remain active.
+- This change makes the 63-record global prospect registry and its event-090 contact states part of the CI contract; exact workflow results must be checked before calling the expansion CI-verified.
+
+ 
+## 2027-01-01 — Required contact-route field correction (event 093; CASHUP-20270101-CONTACT-ROUTE-FIELD-FIX-093)
+- A schema-equivalent preflight identified that the seven event-090 records lacked the required contactRoute property, despite their officialSourceUrl fields being present.
+- Added the official partner/application route for Cumulocity, SensFlo, FOTRIC, Overvis, Sensibo, Sendcloud and OPEQ. FOTRIC's contact route also records the official programme support email used for the submitted enquiry.
+- No commercial stage, approval, agreement, cashback permission, integration or payout status was changed. The 63-record registry must pass the complete prospect validator and fresh CI before being called validated.
+
+ 
+## 2027-01-01 — CASHUP Steps Arena personal records and weekly momentum (event 094; CASHUP-20270101-STEPS-ARENA-PERSONAL-RECORDS-094)
+- Extended the Step Arena with a rolling 35-day personal best and a seven-day step total, derived only from locally stored daily totals and the current device-reported count.
+- Kept the figures explicitly local and non-redeemable. They do not establish validated movement, verified competition results or eligibility for points/cashback.
+- Extended the Steps Arena regression suite to require the two new metrics. The index.html change is included in the product-workspaces workflow path filters; verify the resulting workflow run on its exact code commit.
+
+ 
+## 2027-01-01 — EASUNPOWER energy affiliate prospect and outreach reconciliation (event 095; CASHUP-20270101-EASUNPOWER-ENERGY-095)
+- Added CASHUP-EASUNPOWER-ENERGY-0064 from its official affiliate page. The page advertises 5% commission on confirmed orders and lists avy@easunpower.com for affiliate enquiries; Italy eligibility, tracking, payout terms and incentivised-placement permissions remain unconfirmed.
+- Reconciled the prospect to the verified non-binding email sent to avy@easunpower.com on 2027-01-01: stage contacted, outreachStatus submitted, responseStatus none, approval not applied, agreement none.
+- Extended scripts/test-global-revenue-prospects.cjs to require the EASUNPOWER record and its actual sent-email status. Registry total is now 64 unique records.
+- No account, approval, campaign, agreement, purchase, integration, spend or revenue is claimed.
+
+ 
+## 2027-01-01 — 64-prospect registry CI threshold (event 096; CASHUP-20270101-64-PROSPECT-CI-THRESHOLD-096)
+- Added a regression assertion that the global revenue registry retains at least 64 distinct prospects, including the seven event-090 IDs and EASUNPOWER event-095 contact status.
+- This is a minimum coverage gate, not a revenue or partner-approval claim. All entries remain subject to the existing schema, evidence, approval, agreement, cashback permission and payout reconciliation checks.
+- Verify the CI run on the resulting test commit before treating the 64-prospect registry as CI-validated.
+
+
+## 2027-01-01 — Global prospect outreach-state regression correction (event 097; CASHUP-20270101-PROSPECT-OUTREACH-REGRESSION-097)
+- Corrected the global prospect regression assertion so both FOTRIC (0059) and EASUNPOWER (0064) are excluded from the researched/not-contacted subset and are instead explicitly checked as contacted/submitted.
+- The previous assertion contradicted the verified EASUNPOWER sent-email record; this is a test-only correction and does not change any partner approval, agreement, cashback permission, integration, spend or revenue state.
+- The 64-record registry had passed manual schema-equivalent preflight, but the corrected test and 64-record threshold still require a fresh CI run on the resulting code commit.
+
+
+## 2027-01-01 — Step-counter false-positive trace regression coverage (event 098; CASHUP-20270101-STEP-TRACE-GUARDS-098)
+- Extended the native step-counter diagnostic test with representative acceptance-gate traces: counter-only increments without detector corroboration are rejected; an implausibly fast burst is rejected even with detector events; a plausible corroborated interval is accepted; an unavailable detector fails closed; and a zero-duration burst is rejected.
+- The scenario checks mirror the Kotlin acceptance formula and are coupled to static assertions for the implementation constants/guard expressions. They are deterministic CI regression coverage, not physical-device sensor certification.
+- Hardware validation remains necessary, especially on the user's Xiaomi Poco M7 4G, to assess vendor sensor behavior, callback ordering, arm-motion false positives and real-walking undercount. No sensor calibration claim or release-readiness claim is made.
+
+
+## 2027-01-01 — Global travel, experiences and SaaS prospect expansion (event 099; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-099)
+- Added five source-backed prospects to `monetization/global-revenue-registry.schema.json`: Fever (experiences/events), Travala and Trip.com (travel), Databox (B2B SaaS analytics), and Wego (travel search), bringing the registry from 64 to 69 distinct records.
+- Captured advertised terms only where stated by official programme pages; all unspecified rates, eligibility, attribution and payout terms remain explicitly unconfirmed. Every new record remains `researched`, `not_contacted`, `not_applied`, and without agreement or realised revenue.
+- Wego's published restriction against incentivized traffic/coupons is explicitly recorded as `prohibited`; cashback permission remains `unknown`. No CASHUP rewards/cashback placement may be assumed for Wego.
+- Added regression coverage for all five IDs, their non-contacted/non-approved state and Wego's incentive restriction. No applications, outreach, spend, integrations or agreements were initiated.
+- Sources checked 2027-01-01: Fever `https://business.feverup.com/en/partner-programs/affiliate-program/`; Travala `https://www.travala.com/affiliate-program`; Trip.com `https://www.trip.com/partners/index?locale=en-GB`; Databox `https://databox.com/affiliate-program`; Wego `https://company.wego.com/affiliate-program`.
+
+
+## 2027-01-01 — Prospect schema preflight correction (event 100; CASHUP-20270101-PROSPECT-SCHEMA-PREFLIGHT-100)
+- Corrected the five event-099 records to conform to the existing prospect schema: territory eligibility remains `unknown` pending direct confirmation; payout currency fields use valid ISO currency codes for reporting while the actual settlement currency remains expressly unconfirmed where not published.
+- Re-ran a schema-equivalent structural preflight across all 69 records: 69 unique IDs, zero structural/enum/pattern errors; all five new prospects remain researched/not contacted/not applied/no agreement. Wego remains incentivized traffic prohibited and cashback unknown.
+- This manual preflight is not a substitute for the pending GitHub Actions run. The updated prospect regression test and full workflow still require CI confirmation. No applications, outreach, spend, approvals, integrations or revenue are claimed.
+
+
+## 2027-01-01 — Global commerce, hosting, cybersecurity, services and education expansion (event 101; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-101)
+- Added five more official-source prospects: Shopify (commerce), Hostinger (hosting/cloud/AI site builder), NordVPN (cybersecurity/privacy), Fiverr (professional services marketplace) and Udemy (education), taking the registry from 69 to 74 unique records.
+- Captured published commission/payout/eligibility terms with restrictions and qualification conditions; all unconfirmed terms remain explicitly marked for confirmation. All five remain researched, not contacted, not applied, without approval, agreement, integration or realised revenue.
+- Added regression assertions for the five stable IDs and their non-contacted/non-approved status, with a 74-record minimum.
+- Sources checked 2027-01-01: Shopify `https://www.shopify.com/it/affiliati`; Hostinger `https://www.hostinger.com/legal/affiliate-program-agreement`; NordVPN `https://nordvpn.com/it/affiliate/`; Fiverr `https://www.fiverr.com/partnerships/affiliates` and its official commission help; Udemy `https://www.udemy.com/affiliate/` and its official commission help.
+- No applications, outreach, spend, approvals, integrations or agreements were initiated.
+
+
+## 2027-01-01 — Global creator, SaaS and digital productivity expansion (event 102; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-102)
+- Added five source-backed prospects: Envato (creative assets and subscriptions), HubSpot (CRM/marketing SaaS), Semrush (SEO/search visibility), monday.com (work management) and Adobe (creative/document productivity), taking the registry from 74 to 79 unique records.
+- Captured published commission, cookie and payout information only where stated; unconfirmed terms remain marked for confirmation. All five remain researched, not contacted, not applied, without approval, agreement, integration or realised revenue.
+- Semrush's published channel restrictions are recorded explicitly: cashback/incentivized placements prohibited and mobile-app/coupon/deal channels generally not approved. This prospect must not be used for CASHUP app reward/cashback placement.
+- Added regression assertions for all five IDs, non-contacted/non-approved state and Semrush restrictions. Canva was reviewed but not added as an active prospect because its official Help Center states the Canvassador route is currently closed to applications.
+- Sources checked 2027-01-01: Envato `https://help.elements.envato.com/hc/en-us/articles/11880595894297-Envato-Affiliate-Program`; HubSpot `https://www.hubspot.com/partners/affiliates`; Semrush `https://www.semrush.com/lp/affiliate-program/en/`; monday.com `https://monday.com/affiliate-program`; Adobe `https://www.adobe.com/it/affiliates.html`; Canva status `https://www.canva.com/it_it/help/canva-affiliate-marketing-program/`.
+- No applications, outreach, spend, approvals, integrations or agreements were initiated.
+
+
+## 2027-01-01 — Global connectivity and travel-insurance expansion (event 103; CASHUP-20270101-GLOBAL-CONNECTIVITY-INSURANCE-103)
+- Registry now contains 82 distinct prospects. Added three new official-source opportunities: Nomad eSIM (LotusFlare; 10% starting commission, 30-day tracking, monthly Impact payout), Vynk Partners (affiliate, API/SDK, reseller and white-label routes kept separate; published up to 20% consumer affiliate commission and 30-day tracking), and HelloSafe Atlas (up to 50% referral commission and 90-day cookie advertised; legal/territory review required before any insurance-related placement).
+- Updated existing Airalo record rather than duplicating it: official affiliate page now records 10% standard commission, $15 threshold and next-month 28th payout; cashback/incentive permission remains unknown pending written approval.
+- Updated existing World Nomads record rather than duplicating it. Official publisher eligibility excludes coupon/discount sites and non-travel industries; incentive/cashback marked prohibited. Travel creators and comparison/review sites require review. No CASHUP placement may be assumed eligible.
+- Added regression checks for all three new IDs, non-contacted/non-approved state and World Nomads restrictions. No outreach, applications, integration, spend, agreement, approval or revenue was initiated.
+- Sources checked 2027-01-01: Nomad `https://www.nomadesim.com/en/about/partner` and `https://www.nomadesim.com/en/about/us`; Vynk `https://partners.vynknetwork.com/`; HelloSafe Atlas `https://atlas.hellosafe.com/travel-insurance-affiliate-program/` and legal terms `https://hellosafe.it/note-legali/`; Airalo `https://partners.airalo.com/solutions/affiliates`; World Nomads `https://www.worldnomads.com/partnerships/affiliates`.
+- HelloSafe's regulated insurance-intermediary status and European passporting are not evidence that CASHUP itself can distribute insurance. Referral-only role and Italian legal perimeter require review; CASHUP must not provide insurance advice, negotiate, sell, bind or handle sensitive health information without authorization.
+
+
+## 2027-01-01 — APAC payments, platform partnerships and solar installer expansion (event 104; CASHUP-20270101-APAC-PAYMENTS-ENERGY-104)
+- Registry now contains 86 distinct prospects. Added UQPay (Singapore; free Impact affiliate route plus separate individually negotiated channel revenue share), Transwap (cross-border payments; recurring transaction-volume share and REST API route, with stated eligibility skew toward regulated/established businesses), Airwallex (qualified B2B affiliate referrals and separate platform route) and SolaX (Italy-listed installer/service partner programme; certification-led rewards, no public CASHUP referral rate found).
+- Updated existing WorldFirst prospect to distinguish free affiliate referral from strategic/API partner routes. Updated existing Payoneer prospect with current official referral, integration, co-marketing, tiered revenue-share and Developer API routes; no rate or access assumed.
+- Added regression checks for all four IDs, their researched/not-contacted/not-applied/no-agreement state, and the 86-record floor. No applications, outreach, integration, spend, approvals, contracts or revenue were initiated.
+- Sources checked 2027-01-01: UQPay `https://www.uqpay.com/en/partners/affiliate` and `https://www.uqpay.com/en-SG/resources/news/article-89`; Transwap `https://transwap.com/en/company/affiliates-and-partnership`; Airwallex `https://www.airwallex.com/global/partners/affiliate-programme`; WorldFirst `https://www.worldfirst.com/eu/affiliate-program/` and `https://www.worldfirst.com/sg/partners/`; Payoneer `https://www.payoneer.com/become-a-partner/`; SolaX `https://www.solaxpower.com/become-solax-installer.html`.
+- SolaX installer rewards are not treated as affiliate commission: programme is installer/service-provider focused, requires training/certification, and currently targets residential installations; separate CASHUP lead/referral economics remain unconfirmed. Financial-services integrations and promotions remain subject to entity, territory, licensing, compliance, privacy and contractual review.
+
+
+## 2027-01-01 — Global property, industrial, HR and education partner expansion (event 105; CASHUP-20270101-GLOBAL-SECTOR-PARTNERS-105)
+- Added five distinct official-source prospects, taking the global revenue registry from 86 to 91: Buildium (property-management software affiliate), SUPCON STEP (industrial automation system-integrator/channel ecosystem), WebHR (HR/payroll SaaS affiliate and partnership), Lano (international payroll/EOR referral with published illustrative per-country/per-employee economics), and British Council English Online (education CPA affiliate).
+- Captured published commercial terms as advertised, while separating maximum/illustrative amounts from guaranteed CASHUP income. SUPCON has no public commission rate; it is a qualification-led technical channel partnership, not a passive affiliate. Buildium and British Council require approval and suitable audience/channel fit; CASHUP app reward/cashback placement remains unapproved. No cashback permission is inferred.
+- Added regression checks for all five stable IDs, researched/not-contacted/not-applied/no-agreement/no-payout states, and a 91-record minimum.
+- Sources checked 2027-01-01: Buildium `https://www.buildium.com/affiliate-program/`; SUPCON `https://www.global.supcon.com/partners`; WebHR `https://web.hr/partner-with-us`; Lano `https://www.lano.io/affiliate-partner-program`; British Council `https://englishonline.britishcouncil.org/affiliate-marketing-programme/`.
+- No applications, outreach, spend, approvals, integrations, agreements, or revenue were initiated. All five prospects remain researched only; verify legal entity, Italian eligibility, tracking, payout, tax, privacy, and programme restrictions before any activation.
+
+
+## 2027-01-01 — Cybersecurity learning, smart home, SaaS and industrial IoT partner expansion (event 106; CASHUP-20270101-GLOBAL-SECTOR-PARTNERS-106)
+- Added six official-source prospects, expanding the global revenue registry from 91 to 97: TryHackMe (up to 5% tracked subscriptions), EC-Council Learning (course affiliate; public commission rate not stated), Sensibo (25% referred sales advertised; worldwide partnership statement), Pipedrive (20% entry / 30% growth revenue share for first 12 months; tier criteria apply), Avoca (home-services AI partner tiers; no public rate), and Hark Systems (industrial IoT channel ecosystem; no public passive affiliate rate).
+- Commercial terms are recorded as public programme statements, not guaranteed CASHUP income. Each prospect remains researched/not contacted/not applied/no agreement/no reconciled payout. No cashback or incentivised traffic permission is inferred.
+- Added regression assertions for six stable IDs, no premature stage progression, and a 97-record registry minimum.
+- Official sources checked 2027-01-01: TryHackMe `https://tryhackme.com/affiliates`; EC-Council `https://affiliate.eccouncil.org/become-an-affiliate`; Sensibo `https://sensibo.com/pages/sensibo-affiliates`; Pipedrive `https://www.pipedrive.com/en/affiliate-partnership`; Avoca `https://www.avoca.ai/partnership-program`; Hark `https://harksys.com/partners/`.
+- No application, contact, spending, approval, contract, integration, or production activation initiated. Before activation verify Italy eligibility, payout currency/minimum, tax/VAT, privacy, traffic restrictions and legal entity requirements. For Hark and Avoca, qualify technical/commercial fit and negotiate written terms before any integration or lead transfer.
+
+
+## 2027-01-01 — Travel commerce and business analytics affiliate expansion (event 107; CASHUP-20270101-TRAVEL-BI-AFFILIATE-107)
+- Added two distinct official-source prospects, expanding the global revenue registry from 97 to 99: Trip.com Affiliate Program (travel booking CPA/CPS; up to 7% maximum basic commission advertised, 30-day website cookie, 35 payout currencies, US$200/HKD 1,500 published minimum and stated 40–60 business-day bank deposit timing) and Databox Affiliate Program (business analytics SaaS; 20% recurring commission for up to 12 months advertised, 90-day cookie, monthly USD PayPal payout and worldwide affiliate eligibility stated).
+- Advertised maxima/rates are not guaranteed CASHUP earnings. Both prospects remain researched/not contacted/not applied/no agreement/no reconciled payout; no cashback or incentivised traffic permission is inferred. Before activation verify Italy eligibility, tax/VAT, payout terms, refunds/reversals, privacy and the current programme policies.
+- Added regression assertions for both stable IDs, stage/evidence gates and a 99-record registry minimum. No application, contact, spending, approval, contract, integration or production activation initiated.
+- Official sources checked 2027-01-01: Trip.com `https://www.trip.com/partners/index`; Databox `https://databox.com/affiliate-program`.
+
+## 2027-01-01 — CASHUP Steps persistent selectable session challenges (event 108; CASHUP-20270101-STEPS-SESSION-CHALLENGES-108)
+- Extended the local Steps Arena extra challenge with four selectable targets (500, 1,000, 2,500 and 5,000 additional device-reported steps). Challenge baseline, target and start timestamp persist locally across page reloads for the same local day; a local-day rollover clears the active challenge.
+- Progress remains display-only and is derived from the existing device step total. No streak multiplier, points, cashback, cash reward, server sync or anti-cheat trust is added. Existing warning that hardware accuracy requires physical QA remains visible.
+- Updated scripts/test-steps-arena.cjs to assert selectable targets, persistence, restoration, and day rollover cleanup. This is UI/logic contract coverage, not physical sensor validation or release certification.
+- No production deploy, database change, rewards activation or merge performed.
+
+## 2027-01-01 — Global prospect deduplication correction and event distribution expansion (event 109; CASHUP-20270101-PROSPECT-DEDUP-TICKETMASTER-WISE-109)
+- A subsequent normalized-brand audit found that the event-107 Trip.com and Databox entries duplicated programmes already present under earlier stable IDs. The two event-107 slots were corrected rather than counted as incremental unique opportunities; the historical event-107 entry remains preserved as an append-only record and is superseded by this correction.
+- Replaced those duplicate records with two distinct programmes: Ticketmaster Global Affiliate Program (actual eligible ticket-sale CPA; global markets include Italy, Saudi Arabia and UAE, subject to approval and market contracts) and Wise Website Partnerships (commission on a new user's qualifying cross-currency transaction; content-site application via Partnerize; official restrictions exclude voucher/discount-code sites, affiliate networks and paid advertising).
+- Registry remains 99 records with unique IDs and unique normalized brand/programme labels. Both new records remain researched/not contacted/not applied/no agreement/no reconciled payout. No cashback, incentivized placement, paid advertising or financial promotion permission is inferred.
+- Added a regression assertion that normalized brand/programme labels must be unique. No application, contact, spending, approval, contract, integration, or production activation initiated.
+- Official sources checked 2027-01-01: Ticketmaster `https://www.developer.ticketmaster.com/partners/distribution-partners/affiliate-sign-up/`; Wise `https://wise.com/partner/website-partnerships` and `https://wise.com/partner/guidelines/`.
+
+## 2027-01-01 — Registry-wide normalized brand deduplication (event 110; CASHUP-20270101-REGISTRY-WIDE-DEDUP-110)
+- A registry-wide audit found five further duplicate programme records (HubSpot, Databox, Trip.com, Buildium and Sensibo) under alternate IDs. Removed the duplicate occurrences from the operational registry while preserving canonical records and all earlier append-only history. The event-107 correction records remain superseded by event 109; this event corrects the wider historical record count.
+- Registry now contains 94 distinct programme records and 94 unique normalized brand/programme labels. This is the corrected unique count; prior raw counts of 99 included five duplicate records and must not be used as unique-opportunity totals.
+- Updated regression test references to canonical IDs and retained the unique-brand assertion. No contact, application, spend, agreement, approval or payout is implied by deduplication.
+- This correction prioritizes data integrity over inflated opportunity counts. Future additions must pass normalized brand/programme deduplication before they increase the unique count.
+
+## 2027-01-01 — Registry deduplication follow-up and payout-field normalization (event 111; CASHUP-20270101-REGISTRY-DEDUP-FOLLOWUP-111)
+- Follow-up QA corrected the two replacement records' currency fields to the schema's ISO currency-code format (EUR as the provisional reporting currency; actual payout currency remains unconfirmed and must be checked in programme terms).
+- Updated the global prospect regression minimum to 94, matching the verified deduplicated registry. The registry-wide normalized brand check remains mandatory.
+- The preceding event-110 count of 94 distinct normalized programmes is unchanged. No contact, application, spend, approval, agreement, payout or production activation occurred.
+
+
+## 2027-01-01 — CASHUP-20270101-ACCELERATED-ALL-ECOSYSTEM-DAY-112
+- **Origine:** direttiva esplicita dell'utente del 1 gennaio 2027.
+- **Decisione:** concentrare nella giornata del 1 gennaio il lavoro pianificato fino al 5 gennaio, avanzando in parallelo su tutte le 33 divisioni e sulle espansioni dell'intero ecosistema; mantenere il 7 gennaio come checkpoint generale già stabilito.
+- **Tipo:** priorità operativa e compressione temporale; non modifica i requisiti funzionali, i target di prodotto o i gate di sicurezza/compliance.
+- **Regola di esecuzione:** anticipare tutte le attività tecniche eseguibili oggi; dare precedenza a integrazione, test automatici, correzioni e documentazione; tracciare separatamente dipendenze esterne, approvazioni, attività fisiche/device QA e operazioni che richiedono approvazione specifica.
+- **Criterio di verità:** la direttiva è un obiettivo di accelerazione, non prova di completamento. Nessuna divisione, workspace, gioco, livello, partner, pagamento o rilascio può essere dichiarato completo senza evidenza specifica e verifica.
+- **Baseline verificata all'avvio:** PR #50 open/draft/unmerged; head `4d2cca7ac74dc0c3053d0b4c51f04270616417c7`; product-workspaces e ecosystem-expanded-contracts PASS (PR run `53176507197`); dependency security audit PASS (PR run `53176507189`). Nessun merge o deploy produzione autorizzato.
+
+
+## 2027-01-01 — CASHUP-20270101-STEPS-CHALLENGE-TIMER-PACE-113
+- **Origine:** avanzamento tecnico nell'ambito della direttiva di accelerazione dell'intero ecosistema.
+- **Modifica:** CASHUP Steps Arena mostra durante una sfida personale il tempo trascorso e il ritmo medio indicativo in passi/minuto, calcolati dai passi riportati dal dispositivo e dal timestamp locale di avvio.
+- **UI:** aggiunto indicatore accessibile `step-session-pace`; testo esplicito che i dati sono device-derived e non verificati.
+- **Test:** `scripts/test-steps-arena.cjs` esteso per verificare l'elemento UI e la logica di calcolo del tempo/ritmo.
+- **Commit codice:** UI `ed031d2ab74c81c7f9cde69c3a8668a29d480fc7`; test `980dec7e80841832a96f3256f0cfc9a1fe33c738`.
+- **Limiti:** non modifica il sensore, non corregge falsi positivi, non certifica la precisione hardware, non abilita punti/cashback/premi e non sincronizza la sfida con il server. Il ritmo è indicativo e può essere distorto da conteggi errati o intervalli senza aggiornamenti.
+- **Stato verifica:** codice aggiornato; CI sul nuovo head da attendere. Nessun deploy o rilascio effettuato.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-AFFILIATE-PROSPECTS-114
+- Added three new, source-backed global commercial prospects to `monetization/global-revenue-registry.schema.json`: Zendesk Marketing Affiliates (B2B customer-support SaaS; advertised 15% first-year commission), Kaspersky Affiliate Program (cybersecurity; advertised 20% starting commission with higher rates subject to terms), and AgencyAnalytics B2B SaaS Affiliate Program (agency analytics; advertised 15%–25% recurring commission for the first 12 months).
+- Official sources: https://www.zendesk.com/programs/affiliate-program/ ; https://www.kaspersky.com/partners/affiliate?ignoreredirects=true ; https://agencyanalytics.com/company/affiliateprogram .
+- Registry increased from 94 to 97 records; normalized-brand uniqueness remains enforced. Regression test now asserts all three stable IDs and preserves researched / not-contacted / not-applied / no-agreement / no-reconciled-payout states.
+- Eligibility, Italian territorial acceptance, CASHUP app/PWA acceptance, incentivized traffic, cashback, payout currency/timing, tax treatment and privacy requirements remain unconfirmed until written programme terms and approval. Advertised rates are not guaranteed CASHUP revenue.
+- No applications, emails, spend, contracts, approvals, integrations, cashback activation or payouts were made.
+- Code commits: registry 9f617230b5805840f133b057a91cdd96d2652704; regression test 61eb6a7bb100b68eae081bb04d2e71c15edac2ba. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-CLOUD-EDUCATION-AFFILIATES-115
+- Added three additional source-backed programmes after normalized-brand deduplication: UpCloud Affiliate Program (cloud infrastructure; advertised $100 milestone bonus when referred customer usage reaches $150 within six months, with other recurring terms to confirm), CloudTalk Affiliate Program (business communications; advertises up to 25% lifetime recurring commission and 90-day tracking), and Pearson InformIT Affiliate Program (IT books and video training; advertises 8% commission, with publisher eligibility to confirm).
+- Official sources: https://upcloud.com/global/affiliate-program/ ; https://www.cloudtalk.io/affiliate-program/ ; https://informitcore.storefront-prod.pearsondev.tech/affiliates/ .
+- Registry increased from 97 to 100 distinct normalized brand/programme records. Regression coverage asserts stable IDs and researched / not-contacted / not-applied / no-agreement / no-reconciled-payout states.
+- Important qualifications: UpCloud's additional recurring formula and payment schedule are not specified on the reviewed page; CloudTalk territory and tier-specific payout conditions require written confirmation; Pearson's page identifies eligible publisher classes and international acceptance for an Italian publisher is unconfirmed. Advertised rates/bonuses are not guaranteed CASHUP revenue.
+- No applications, outreach, spend, agreements, approvals, integrations, cashback activation or payouts were made.
+- Code commits: registry 3be87415e0ecd0fbeb9e2970993742a44228e85e; regression test ddbaea1f637c4206ff0617d2c1b1e7b9ef5311d7. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-SUPPORT-TELECOM-AFFILIATES-116
+- Added two new deduplicated global commercial prospects: Freshworks Affiliate Program (B2B SaaS/customer support; advertised 20% starting tier up to 30% of first-year revenue, recurring up to 12 months) and RingCentral PartnerCommerce affiliate lead (communications; PartnerCommerce lists RingCentral as a PartnerStack-managed offer but says application is coming soon and does not publish RingCentral-specific commission terms).
+- Official sources: https://www.freshworks.com/partners/affiliate-partner-individual/ ; https://partnercommerce.com/offers/ .
+- Registry increased from 100 to 102 normalized unique programme/brand records. Tests assert IDs and maintain researched, not-contacted, not-applied, no-agreement, no-reconciled-payout states.
+- Freshworks' final tier, payout schedule, Italy eligibility, traffic restrictions and approval remain to be confirmed. RingCentral remains a lead only: no live application route or rate verified; do not promote until written eligibility and terms are available. No revenue is guaranteed.
+- No applications, outreach, spend, contracts, approvals, integrations, cashback activation or payouts were made.
+- Code commits: registry 9090ceb864a8c6ba2a8e0557b384c629ba87ec24; regression test 664bbf9a537294afda81e4a9c3579f98ee54d319. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-STEPS-ARENA-CHALLENGE-LOCK-117
+- Fixed a Steps Arena interaction ambiguity: difficulty selectors are now disabled while a personal challenge is active and incomplete, preventing the displayed next-target selection from changing while the running challenge continues using its original target. Selectors become available again after the challenge completes.
+- Added a regression assertion for the active-challenge lock in `scripts/test-steps-arena.cjs`.
+- This is a local UI consistency safeguard only. It does not improve hardware sensor accuracy, verify physical steps, add server sync, anti-cheat certification, points, cashback or rewards.
+- No production deploy, live DB change, reward activation or device QA occurred.
+- Code commits: UI 9e2368596a2d057bd058976d791c56d9acfbeeb0; test f4e95421b213ace5901703dd5b4a96bf6e94c6ab. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-PR50-LATEST-CI-VERIFICATION-117
+- Rechecked the actual latest PR #50 head after global partner-prospect additions: `5c863e2b90e6ea4e3383ac8d038582b5bdb6da51`. PR #50 remains open, draft, unmerged and mergeable.
+- Latest pull-request CI at this head: dependency security verification run `53183978173` completed SUCCESS; product workspace checks run `53183978166` completed SUCCESS. Its `product-workspaces` job `164693897253` and `ecosystem-expanded-contracts` job `164693896914` both completed SUCCESS.
+- Re-read the international revenue registry: 102 prospect records and 102 unique normalized brand/programme labels; Freshworks and RingCentral event-116 IDs are present. This verifies registry integrity, not partner approvals or revenue.
+- Recovery index, master ledger and append-only changelog all contain event 116. This event records the final CI evidence for the latest observed PR head.
+- Cloudflare Pages reported a successful branch preview for the PR head; it is not a production release. No merge, production deployment, live database/payment/reward activation, spend, agreement or contract was performed.
+- Remaining non-CI gates include physical Android sensor QA, implementation and acceptance of all planned workspaces/divisions, legal/tax/privacy/commercial partner approvals, and release sign-off. Green CI does not mean the entire ecosystem is complete or launch-ready.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-EDUCATION-ENERGY-INSURANCE-SAAS-EXPANSION-118
+- Added eight new, normalized-unique programmes to the global revenue prospect registry: Preply (language tutoring; first-lesson commission, payout by the 10th advertised), Rocket Languages (language learning; 20%/40%/up to 60% tiers advertised subject to audience and approval), Renogy (solar/off-grid products; average 6% advertised), InsureandGo (travel insurance; up to 12% of qualifying base premium with exclusions), Drops (language app; 30% advertised), Promova (language learning; 50% advertised), Babbel (language learning; UK page advertises up to €75 per app subscription and €80 per Babbel Live subscription), and Helium 10 (ecommerce SaaS; 25% recurring for one year and promotional tier up to 125% per sale advertised, terms to confirm).
+- Official sources: https://lp.preply.com/affiliate/ ; https://www.rocketlanguages.com/partner-program ; https://www.renogy.com/pages/affiliate-program ; https://www.insureandgo.com/affiliates/ ; https://www.languagedrops.com/affiliates ; https://promova.com/online/affiliate ; https://uk.babbel.com/babbel-partner-program ; https://www.helium10.com/affiliate-program/ .
+- Registry increased from 102 to 110 records. New records have stable IDs 0108–0115 and are all researched / not-contacted / not-applied / no-agreement / no-reconciled-payout. Regression tests assert those states and validate each record against the prospect schema.
+- Eligibility, Italian publisher acceptance, country/product coverage, cookie attribution, payout thresholds/currencies, tax, privacy, insurance distribution boundaries and incentivized/cashback traffic permissions remain unconfirmed unless stated by the programme's published page. No cashback or reward traffic permission is inferred. Advertised rates are not guaranteed CASHUP revenue.
+- During validation, corrected new records to use only canonical registry enums for regions, sectors and commercial routes. This schema normalization is recorded as event 119 below.
+- No applications, outreach, spend, agreements, approvals, integrations, cashback activation or payouts were made.
+- Registry code commit: d8748d61edee5beee203ef096dc8b79082eac0d5; regression test commit: 0d2ab553a862b19902b0419a6d31787d0d0e0b16; taxonomy correction commits: e0ef4bca5119fc99db9db554c35fb20f5e349444 and 1f8b9d8b82ed391541556c10399beb471c038b5a. CI verification pending at append time.
+
+## 2027-01-01 — CASHUP-20270101-PROSPECT-ENUM-NORMALIZATION-119
+- Reconciled all eight event-118 records against `monetization/global-revenue-prospect.schema.json`: removed unsupported `global` region values, corrected energy and insurance sector enums, and normalized direct affiliate routes to the schema's `affiliate_network` value.
+- The prospect test validates every record's enums, required fields, URL/date formats, payout structure, permissions and evidence gates. All event-118 IDs remain present and no approval, agreement or payout is implied.
+- Code commit: 1f8b9d8b82ed391541556c10399beb471c038b5a. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-REVENUE-110-CI-PASS-120
+- The event-118/119 global prospect registry and schema-normalization changes passed the latest product-workspace workflow on code commit `1f8b9d8b82ed391541556c10399beb471c038b5a`: run `53184241711` completed SUCCESS; `product-workspaces` job `164694798086` SUCCESS and `ecosystem-expanded-contracts` job `164694798457` SUCCESS.
+- The prospect test validates all 110 records against the prospect schema, including canonical region/sector/commercial-route enums, required fields, URL/date formats, payout structure, permission states and approval/agreement/payout evidence gates. Registry audit: 110 records, 110 unique normalized brand/programme labels.
+- PR #50 remains open, draft, unmerged and mergeable. No production deployment, merge, live DB/payment/reward activation, spend, application, agreement or contract.
+- The dependency-security workflow on this code commit was cancelled by the branch's workflow concurrency; the immediately preceding observed PR head `5c863e2b90e6ea4e3383ac8d038582b5bdb6da51` had a completed successful dependency-security verification (run `53183978173`). Event 118/119 changed only the monetization registry and its tests, not dependency manifests or lockfiles.
+- Green CI verifies automated contracts only; it does not certify all divisions/workspaces as implemented, device QA, legal compliance, partner acceptance or launch readiness.
+
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-CHALLENGE-STATE-PERSISTENCE-121
+- Fixed a challenge-mode state integrity defect in the Merge 2048 prototype: saved sessions now retain the active challenge ID and move counter, and reload restores the corresponding challenge context and status instead of silently resuming as a standard game.
+- Undo snapshots now include the challenge move counter; undo restores board, score and remaining challenge progress together. This prevents a user from losing a move on undo or bypassing the challenge limit through reload.
+- Restore rejects unknown challenge IDs and impossible move counters. Existing standard-game saves and older undo snapshots remain compatible through defaulted optional fields.
+- Extended scripts/test-merge-2048.cjs with regression assertions for challenge ID/move persistence, challenge counter restoration and invalid restored challenge state.
+- UI commit: 00f69d373140bbc1c501a2bba22c20b6c54b5adf; test commit: 05c63cc5ad8293c7455d39d03ed57c31b629bd0a.
+- Pull request #50 remains open, draft, unmerged and mergeable. CI runs for the new head were not yet visible when this event was recorded; automated verification is pending.
+- No production deploy, release certification, cash/points/reward integration, external spend or partner activation occurred. This change is limited to the Merge 2048 guided-challenge prototype.
+
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-CHALLENGE-REGRESSION-TEST-122
+- Extended the Merge 2048 UI regression harness to exercise selection of the third guided challenge, validate the initial move counter, perform a legal move, and assert persistence of the challenge ID, current move count and undo snapshot move count.
+- Test commit: 722a68c6c2ba77ef47adf5275d29343f24d2243f.
+- CI workflow runs for this commit were not returned by the repository Actions query at the time of this entry; this additional assertion is recorded as implemented but not yet CI-verified.
+- PR #50 remains open, draft, unmerged and mergeable. No production deployment, release certification, points/cash/reward activation, external spend or partner activation occurred.
+
+
+## 2027-01-01 — CASHUP-20270101-STATE-AND-GAME-STANDARD-RECONCILIATION-123
+- Rechecked PR #50 against GitHub: it remains open, draft and unmerged; the current head is `0f83ad0097784e152deff737694ce1a16a9f9aaa`, the PR base is `4c6216831ceeab0219ce6a023f0d7106b88a25f2`, and GitHub now reports `mergeable: true` (the earlier `mergeable: false` snapshot was stale).
+- The current pull-request Actions runs for that head completed successfully: product-workspaces run `53188366596` (jobs `product-workspaces` and `ecosystem-expanded-contracts`, both SUCCESS) and dependency-security run `53188366646` (job `audit`, SUCCESS). This supersedes the pending-CI notes in events 121–122. These checks validate automated contracts and dependency audit only; they do not establish full ecosystem or game-catalogue completion.
+- Reconciled stale historical wording in `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md`: the current separate catalogue milestones are 90,000,000 complete main games and 500,000 complete mini-games; each individual game and mini-game has the separate 100,000,000,000 meaningful progression-unit requirement. Older milestones remain historical and do not govern current work.
+- Current game evidence remains unchanged: 20,000 indexed main-game concepts, 16 playable main-game prototypes, zero release-verified main games; 20,000 indexed mini-game concepts, five documented mini-game prototypes, zero release-verified mini-games. No concept, prototype or theoretical generation count is promoted to a complete game.
+- PR #50 compares as 330 commits ahead and zero behind its base, with 29 changed files. No merge, production deployment, live DB/payment/reward activation, external spend, partner agreement or release approval was performed.
+
+
+## 2027-01-01 — CASHUP-20270101-PLAYABLE-GAME-REGISTER-RECONCILIATION-124
+- Reconciled `games/PLAYABLE_GAMES.md` with the mini-game implementation inventory and authoritative policy: the mini-game register now includes the fifth standalone playable prototype, Parcel Dash, alongside Memory Grid, Reflex Arena, Number Sprint and Brick Orbit.
+- Added a current authoritative snapshot: 20,000 indexed main concepts, 16 playable arcade prototypes, 0 release-verified main games; 20,000 indexed mini-game concepts, 5 standalone playable mini-game prototypes, 0 release-verified mini-games. Motorsport World and Rally Frontier remain separate prototypes/vertical slices and are not folded into the 16 arcade count.
+- Reaffirmed current milestones: 90,000,000 complete main games; 500,000 separate complete mini-games; 100,000,000,000 meaningful progression units per individual title. Earlier dated values remain historical only.
+- No new game was counted as complete or release-approved; no release or production deployment occurred. CI for the documentation-only head remains to be checked.
+
+
+## 2027-01-01 — CASHUP-20270101-MINI-GAME-COUNT-CORRECTION-125
+- Corrected two remaining stale statements in `games/PLAYABLE_GAMES.md`: the five standalone mini-game implementations are prototypes (not four), and the current completion milestone is 500,000 distinct mini-games; 20,000 is the indexed concept count, not the completion target.
+- The correction preserves historical decision entries and does not change any implementation or release-verified counter.
+
+
+## 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-RELOAD-REGRESSION-126
+- Extended `scripts/test-merge-2048.cjs` to instantiate a fresh game UI using the persisted storage after a guided challenge move, assert that the active challenge and its 1/3 move counter restore, then invoke undo and assert the counter returns to 0/3 and is persisted.
+- Code commit: `bddf8125ea4c2d99fd28125665b644e585d7682b`.
+- The new test is committed but is not yet reported as passed; CI for the exact updated head must be checked before claiming verification. No production release or game completion counter changes.
+
+
+## 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-UNDO-STATUS-127
+- While extending the reload regression, identified that undo restored the guided challenge move counter internally but the status message omitted challenge context. Updated `games/merge-2048.js` so undo within an active challenge displays its objective and restored move counter; ordinary-game undo messaging is unchanged.
+- Code commit: `adcdb18d6362bae5005a418bc4f69cf10be092ec`. The new reload/undo regression from event 126 asserts the visible restored counter. CI/runtime execution for the resulting head is still pending; no pass is claimed.
+
+
+## 2027-01-01 — CASHUP-20270101-MINI-GAME-REGISTER-README-RECONCILIATION-128
+- Corrected the current mini-game register overview in `games/mini-games/README.md`: its opening and verification-boundary wording now consistently reflects five standalone playable prototypes, including Parcel Dash, rather than four.
+- Preserved dated historical launch-scope decisions and their chronology; no prototype was promoted to release-approved status. Current evidence remains five documented playable mini-game prototypes and zero release-verified mini-games.
+- Latest PR #50 head before this documentation change had successful product-workspaces and dependency-security workflow runs. The product-workspaces job explicitly passed its game-catalogue validation and the expanded ecosystem-contract job; this does not establish runtime/device QA or complete game releases.
+- No production deployment, release approval, partner activation, spending or financial commitment occurred.
+
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-COMBO-PAUSE-129
+- Expanded the existing Parcel Dash prototype with pause/resume (button and Spacebar) and a delivery combo multiplier capped at 5×; each obstacle collision resets the combo. The existing 45-second, three-lane delivery loop and local best-score persistence remain.
+- Extended `scripts/test-parcel-dash.cjs` with source-regression assertions for multiplier calculation, combo reset and pause controls. The test is already wired into the mini-game test script; no CI pass is claimed until a run for this exact head completes.
+- Updated the mini-game register description. Parcel Dash remains a prototype; current evidence remains five playable mini-game prototypes and zero release-verified mini-games. Runtime/browser/device/accessibility QA is still required.
+- No production release, deployment, partner activation, spending or financial commitment occurred.
+
+
+## 2027-01-01 — riconciliazione normativa target giochi
+
+Le decisioni storiche riportate nei registri restano conservate ma non devono essere interpretate come target attivi. La norma corrente è: 90.000.000 giochi principali completi; 500.000 mini-giochi completi separati; 100.000.000.000 unità di progressione significative per ogni titolo. Le cifre precedenti restano archiviate come storia. Evidenza: cinque prototipi mini-game, zero release-verified. Vedi addendum corrente in `games/mini-games/README.md` e standard universale di progressione.
+
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-INVALID-UNDO-STATE-131
+- Rafforzato `games/merge-2048.js`: `restoreState()` ora rifiuta contatori challenge-only in sessioni standard e snapshot di undo con contatori oltre il limite della sfida attiva. Previene il ripristino di uno stato incoerente tramite localStorage manomesso o corrotto.
+- Esteso `scripts/test-merge-2048.cjs` con asserzioni di regressione per entrambe le condizioni. I test sono registrati nel comando `test:merge-2048` e nel catalogo giochi; non si dichiara superamento fino all'esito CI sul commit esatto.
+- Codice e test aggiornati nel branch `security/dependency-hardening-2027-01-01-v3`. Merge 2048 resta prototipo; nessun conteggio di giochi completi o release-verified modificato.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-RUNTIME-RESTORE-REGRESSIONS-132
+- Rafforzato il test di Merge 2048 con due casi runtime tramite VM/browser mock: un salvataggio standard con contatore challenge-only nello snapshot undo e una sfida con snapshot undo oltre il limite mosse devono essere scartati al ripristino.
+- Test aggiornato in `scripts/test-merge-2048.cjs`; commit codice/test: `61785f1bfa532acaaedc971c88957c3b36a9764c`. La verifica CI sul nuovo commit è in attesa; nessun esito PASS viene anticipato.
+- Merge 2048 resta prototipo; nessun conteggio di giochi completi o release-verified cambia. Nessun merge, deploy, attivazione live, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-BACKGROUND-PAUSE-133
+- Parcel Dash ora sospende automaticamente una partita attiva quando il documento passa in background; il ritorno in primo piano richiede una ripresa esplicita dell'utente. Il pulsante Pausa espone lo stato con `aria-pressed`.
+- Aggiunte regressioni in `scripts/test-parcel-dash.cjs` per la sospensione background e lo stato accessibile. Codice: `b3f4b4fcff9a821eed46e1e966371dee7787d95f`; test: `71d45887324b6a83c0653faed67c9255011a2231`. Esito CI sul nuovo head non ancora verificato.
+- Parcel Dash resta un prototipo mini-game, non release-verified. Il conteggio resta cinque prototipi giocabili e zero mini-giochi approvati al rilascio. Nessun deploy, merge, pagamento, premio, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-CI-ASSERTION-FIX-134
+- Il primo job `ecosystem-expanded-contracts` sul test Parcel Dash ha rilevato un'asserzione regex troppo rigida nel test sorgente (non un errore del gameplay). Il test è stato corretto per verificare la presenza del comportamento di pausa in background senza imporre una forma sintattica fragile.
+- Correzione test: `bb1c49e3c18a7fa1f2fba9769d5d7471fb27aab7`. Il nuovo CI sul commit aggiornato è in attesa; il precedente job `product-workspaces` era PASS, mentre `ecosystem-expanded-contracts` era FAIL per questa asserzione. Nessuna dichiarazione di suite verde fino alla nuova esecuzione.
+- Parcel Dash resta prototipo, cinque mini-game giocabili documentati e zero release-verified. Nessun deploy, merge, attivazione, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-PAUSE-A11Y-135
+- Migliorato il controllo Pausa/Riprendi di Parcel Dash con nome accessibile descrittivo e stato iniziale esplicito `aria-pressed=false`; aggiunta asserzione nel test `scripts/test-parcel-dash.cjs`.
+- Codice e test: `88bfa1c9f56439ee5ff0ef7bb45973224bfc2101` (commit HTML precedente `25de46e7de4e408431dae6314e7eaf5011036ecf`). CI sul commit di test da acquisire; il precedente run aveva individuato e permesso di correggere un'asserzione troppo rigida.
+- Parcel Dash resta prototipo, non release-verified. Nessun conteggio titoli completi modificato e nessun deploy/merge/attivazione/spesa.
+
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-WALL-CLOCK-TIMER-136
+- Corretto il timer di Parcel Dash: il conto alla rovescia dei 45 secondi usa ora il tempo realmente trascorso tra i frame, mentre il delta fisico resta limitato per mantenere stabile il movimento. In precedenza, frame lenti o saltati riducevano anche il tempo sottratto al timer, allungando la durata reale della partita.
+- Aggiunta un'asserzione di regressione in `scripts/test-parcel-dash.cjs` per il countdown basato su `elapsed`. Codice e test aggiornati nel branch; verifica CI sul nuovo head da acquisire. Il gioco resta un prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-MEMORY-GRID-RESTART-RACE-137
+- Corretta una race condition in Memory Grid: i timeout di avanzamento, replay e pulizia degli indicatori visivi creati da una partita precedente potevano intervenire dopo un riavvio e interferire con la nuova sessione. Ora ogni callback differita verifica il token della sessione prima di modificare il gioco.
+- Esteso `scripts/test-memory-grid-mini-game.cjs` con regressioni per i callback di successo/errore e la pulizia delle evidenziazioni. Verifica CI sul nuovo head ancora da acquisire; Memory Grid resta prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-NUMBER-SPRINT-TIMER-138
+- Corretto il cronometro di Number Sprint: non sottrae più un secondo per ogni callback di `setInterval`, comportamento soggetto a ritardi/throttling del browser. Il tempo residuo è calcolato dalla deadline assoluta (`Date.now()`), aggiornato con tick frequenti e termina correttamente anche dopo sospensione o rallentamento della scheda.
+- Aggiunte asserzioni di regressione per deadline e calcolo wall-clock in `scripts/test-number-sprint.cjs`. Verifica CI sul nuovo head ancora da acquisire; Number Sprint resta prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-REFLEX-ARENA-RESTART-RACE-139
+- Corretta una race condition in Reflex Arena: il timeout che avvia il round successivo dopo un colpo poteva sopravvivere a un riavvio e interferire con la nuova partita. Introdotto un token progressivo di sessione; i timeout del bersaglio e delle transizioni verificano il token, e il riavvio invalida e cancella entrambi i timer precedenti.
+- Estesi `scripts/test-reflex-arena.cjs` con controlli per token, invalidazione al riavvio e transizioni legate alla sessione. Verifica CI sul nuovo head ancora da acquisire; Reflex Arena resta prototipo, non release-verified.
+- Brick Orbit è stato ispezionato: i controlli touch/mouse/tastiera, collisioni, vite, livelli e pausa sono presenti; in questa sessione non sono state modificate le sue meccaniche. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-BRICK-ORBIT-FRAME-RATE-140
+- Corretto il movimento di Brick Orbit: prima la fisica avanzava di una quantità fissa per callback `requestAnimationFrame`, rendendo la velocità dipendente dal refresh rate del dispositivo. Ora posizione e traiettoria sono scalate dal delta temporale normalizzato a 60 Hz, con delta limitato per evitare salti eccessivi dopo frame lenti; il riferimento temporale viene azzerato all'avvio e alla ripresa dalla pausa.
+- Aggiunti controlli statici in `scripts/test-brick-orbit.cjs` per normalizzazione, limite del delta e ripresa. Verifica CI sul nuovo head ancora da acquisire; Brick Orbit resta prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-MEMORY-GRID-FLASH-CLEANUP-141
+- Verifica approfondita di Memory Grid: individuata una protezione incompleta nella funzione asincrona `flash()`. Il token veniva controllato prima di aggiungere l'evidenziazione, ma non dopo l'attesa di 430 ms; una callback della vecchia partita poteva quindi rimuovere l'evidenziazione della nuova sessione sulla stessa casella. Aggiunto il controllo `token===run` anche dopo l'attesa e prima della rimozione della classe.
+- Aggiunta asserzione di regressione in `scripts/test-memory-grid-mini-game.cjs`. Verifica CI sul nuovo head ancora da acquisire; Memory Grid resta prototipo, non release-verified.
+- Parcel Dash: revisione del flusso timer/pause completata a livello di codice; il countdown usa tempo trascorso reale e il delta fisico resta limitato. Nessuna modifica in questa sessione. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-NUMBER-SPRINT-TEST-SYNTAX-142
+- Durante la verifica coordinata dei mini-giochi è emerso che `scripts/test-number-sprint.cjs` conteneva sequenze `\\n` letterali nel mezzo dell'oggetto dei controlli e pattern regex eccessivamente escapati: il file non era JavaScript valido, quindi il test non poteva essere eseguito correttamente. Riscritto il test con righe reali e regex corrette per cronometro, deadline wall-clock a 60 secondi, progressione, input e record.
+- Correzione del test registrata nel branch. L'esecuzione CI sul nuovo head è da acquisire; non si dichiara il test superato. Number Sprint resta prototipo, non release-verified.
+- Nessuna modifica al gameplay, nessun incremento dei conteggi di giochi completi. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-MEMORY-GRID-STALE-HIGHLIGHTS-143
+- Ulteriore controllo sul riavvio di Memory Grid: dopo aver invalidato le callback asincrone della sessione precedente, le classi visive `flash`, `good` e `bad` potevano restare sulle celle perché le callback obsolete, correttamente bloccate dal token, non le avrebbero più rimosse. Aggiunta `clearHighlights()` e richiamata in modo sincrono all'avvio di una nuova sessione e alla fine della partita.
+- Aggiunte due regressioni statiche per pulizia immediata al restart e rimozione di tutti e tre gli stati temporanei. CI sul nuovo head da verificare; nessuna certificazione runtime/device. Memory Grid resta prototipo.
+- Nessun deploy, merge, spesa o attivazione di pagamenti/premi.
+
+
+## 2027-01-02 — CASHUP-20270102-REFLEX-ARENA-STORAGE-RESILIENCE-144
+- Corretto un problema di resilienza in Reflex Arena: l'accesso diretto a `localStorage` durante il caricamento e il salvataggio del record poteva interrompere il gioco quando lo storage è bloccato o non disponibile (ad esempio in alcune modalità privacy). Aggiunti helper protetti `readBest()` e `saveBest()` con fallback sicuro: la partita continua anche senza persistenza locale.
+- Aggiunte due regressioni statiche per lettura e scrittura in caso di eccezione. Esecuzione CI sul nuovo head da verificare; nessuna prova runtime/device in questa tranche. Reflex Arena resta prototipo.
+- Nessun deploy, merge, spesa o attivazione di pagamenti/premi.
+
+
+## 2027-01-02 — CASHUP-20270102-BRICK-ORBIT-BOUNDARY-COLLISION-145
+- Corretto il rimbalzo di Brick Orbit sui bordi: la pallina viene ora ricondotta entro il campo prima del rimbalzo e la velocità viene invertita solo quando è diretta verso l'esterno. La stessa protezione è applicata al bordo superiore. Questo evita che un frame lungo/delta elevato lasci la pallina oltre il limite e causi inversioni ripetute o comportamento instabile.
+- Esteso `scripts/test-brick-orbit.cjs` con regressioni statiche per clamp e riflessione direzionale sui bordi laterali e superiore. Modifica implementata nel branch; esito CI sul nuovo head da acquisire, nessuna QA runtime/device dichiarata. Brick Orbit resta prototipo, non release-verified.
+- Nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-HEAD-CI-VERIFIED-146
+- Verifica aggiornata sul commit esatto `2d0f04107d493bed4b992a0296253797ed3475b` (head PR #50): GitHub Actions `CASHUP dependency security verification`, run `53215472615`, job `audit` concluso `success`; `CASHUP product workspace checks`, run `53215472619`, job `ecosystem-expanded-contracts` e job `product-workspaces` entrambi conclusi `success`.
+- Il workflow `product-workspaces` include la suite `test:brick-orbit` e i controlli estesi dei contratti di ecosistema; questo attesta il superamento delle suite CI eseguite su questo head, non QA manuale su dispositivi, approvazione release, completamento delle 33 divisioni o completamento del catalogo giochi.
+- PR #50 resta aperta, draft, non merged. Nessun deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-LATEST-HEAD-CI-VERIFIED-147
+- Verificato il commit head PR #50 `8198cf47246dca9393027cec5f4d204e1edd2bb5` tramite GitHub Actions, evento `pull_request`: `CASHUP dependency security verification` run `53215842865`, job `audit` concluso `success`; `CASHUP product workspace checks` run `53215842863`, job `ecosystem-expanded-contracts` e job `product-workspaces` conclusi `success`.
+- Nel job `product-workspaces` sono stati completati con esito positivo i controlli di copertura CI dei test, readiness delle 33 divisioni e registro 89 moduli, suite cross-divisione, workspace LocalPost AI, ReputaAI Hospitality, AutoCare AI e altri workspace elencati nel workflow, validazione catalogo giochi con conteggi basati su evidenze, Motorsport World e diagnostica contapassi nativo.
+- La verifica attesta il superamento delle suite automatizzate sul commit indicato; non equivale a QA manuale su dispositivi, certificazione release o completamento funzionale di tutte le divisioni e dei cataloghi giochi. PR #50 resta aperta, draft, non merged. Nessun deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-PARCEL-DASH-LIVES-148
+- Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
+- Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
+- Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.

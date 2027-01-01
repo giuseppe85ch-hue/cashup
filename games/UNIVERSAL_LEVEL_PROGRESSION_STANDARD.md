@@ -1,13 +1,13 @@
 # CASHUP GAMES — Universal Long-Horizon Level Progression Standard
 
 **Decision source:** explicit user instruction, 2026-12-30.  
-**Status:** approved mandatory design requirement; implementation and per-game verification remain outstanding until evidenced.
+**Status:** approved mandatory design requirement, updated 2027-01-01 to 100 billion progression units per individual game and mini-game; implementation and per-game verification remain outstanding until evidenced.
 
 ## 1. Universal requirement
 
-Every CASHUP game, in every genre, category, mode and audience segment—including main games and mini-games—must be designed for **500,000,000 meaningful playable progression levels** and sustained engagement over years. A short fixed campaign, a handful of stages, or a game reasonably exhausted in a day does not satisfy this standard.
+Every CASHUP game, in every genre, category, mode and audience segment—including main games and mini-games—must be designed for **100,000,000,000 meaningful playable progression levels** and sustained engagement over years. A short fixed campaign, a handful of stages, or a game reasonably exhausted in a day does not satisfy this standard.
 
-The progression is intended to be continuously extensible. There is no fixed final level or upper ceiling in the design. 500,000,000 is the minimum scale requirement for each individual game, not a pooled total across the catalogue.
+The progression is intended to be continuously extensible. There is no fixed final level or upper ceiling in the design. 100,000,000,000 is the minimum scale requirement for each individual game, not a pooled total across the catalogue.
 
 ## 2. What qualifies as a level
 
@@ -51,7 +51,7 @@ A theoretical combination count, random seed range, configuration, reskin, numer
 Every game package must declare:
 - progression model and level-equivalent definition;
 - level ID/version schema and content provenance;
-- target scale of at least 500,000,000 playable progression units for that individual game;
+- target scale of at least 100,000,000,000 playable progression units for that individual game;
 - generation/authoring pipeline, validation rules and anti-duplication method;
 - difficulty curve, pacing and milestone/reward model;
 - save-state compatibility and migration strategy;
@@ -83,21 +83,21 @@ This standard does not relax any existing game-completion, IP, privacy, security
 
 ## 8. Scope
 
-Applies to every current and future CASHUP game, all main catalogue titles, all mini-games, every game family and every platform. The per-game million-level requirement is separate from catalogue milestones (30,000,000 main games and 25,000 mini-games by 2027-01-07); neither target substitutes for the other.
+Applies to every current and future CASHUP game, all main catalogue titles, all mini-games, every game family and every platform. The per-game 100,000,000,000 progression-unit requirement is separate from the current catalogue milestones: 90,000,000 complete main games and 500,000 complete mini-games by 2027-01-07. Mini-games remain a separate catalogue and are excluded from the main-game total. These are targets, not completion claims.
 
 
 ## 9. Updated target — 2026-12-30
 
-Following the user's subsequent explicit instruction, the minimum target is **500,000,000 meaningful playable progression units for each individual game**, including every mini-game. This supersedes the earlier 30-million-per-title baseline. It is not a pooled total and is not a maximum: every title must remain continuously expandable beyond the 500-million milestone. The same evidence rules remain in force; theoretical combinations and unvalidated generated content do not count as playable or released levels.
+Historical decision entry. This 2026-12-30 target was subsequently superseded by later decisions in this document. The currently governing value is 100,000,000,000 meaningful playable progression units for each individual game, including every mini-game, as restated in the latest 2027-01-01 section. Historical values are retained for chronology only.
 
 
 ## 10. Updated target — 2026-12-30 — 500 million per game
 
-The user's latest explicit decision raises the minimum to **500,000,000 meaningful playable progression units for every individual CASHUP game**, including every mini-game and every genre. This supersedes both the earlier 1,000,000 and 30,000,000 per-title targets. It is a minimum design and acceptance target, not a pooled catalogue count or an upper limit; every title remains continuously expandable beyond it. The evidence rules in this standard remain mandatory: no theoretical combinations, cosmetic variants, duplicated content or unvalidated generated levels may be represented as playable or released. No current title is deemed to meet this target until independently evidenced.
+Historical decision entry, retained for chronology. The current governing requirement is 100,000,000,000 meaningful playable progression units per individual title, including mini-games, as restated in the latest 2027-01-01 section. No title is deemed to meet that target until independently evidenced.
 
 ## 11. Superseding decision — 2 billion progression units per game — 2026-12-30
 
-The user's latest explicit decision raises the minimum for **every individual CASHUP game, including every mini-game, to 2,000,000,000 (two billion) meaningful, genuinely playable progression levels or genre-equivalent units**. This supersedes all earlier per-title progression targets, including 1,000,000, 30,000,000 and 500,000,000. The target applies independently to each title; it is not pooled across games or catalogues and is a minimum milestone, not a final ceiling. Continuous expansion remains required.
+The user's latest explicit decision raises the minimum for **every individual CASHUP game, including every mini-game, to 2,000,000,000 (two billion) meaningful, genuinely playable progression levels or genre-equivalent units**. This supersedes all earlier per-title progression targets, including 1,000,000, 30,000,000 and 100,000,000,000. The target applies independently to each title; it is not pooled across games or catalogues and is a minimum milestone, not a final ceiling. Continuous expansion remains required.
 
 The 2-billion target does not permit fake level counts, numeric increments, duplicated stages, cosmetic reskins, theoretical combinations, unvalidated seeds or inaccessible/unplayable content. Each unit must have a meaningful objective, coherent rules, measurable challenge, validated progression outcome, stable identity/version, anti-duplication checks, fairness/solvability validation, runtime and regression evidence, accessibility and persistence appropriate to the genre.
 
@@ -108,7 +108,7 @@ The current catalogue milestones are separately updated to 45,000,000 complete m
 
 ## 12. Latest superseding decision — 100 billion progression units per title — 2026-12-30
 
-The user's latest explicit decision raises the minimum for **every individual CASHUP game, including every mini-game and every genre, to 100,000,000,000 (100 billion) meaningful, genuinely playable progression levels or genre-equivalent units**. This supersedes all earlier per-title targets, including 1,000,000, 30,000,000, 500,000,000 and 2,000,000,000. It is an independent minimum for each title, not a pooled total and not an upper ceiling. Continuous expansion remains required.
+The user's latest explicit decision raises the minimum for **every individual CASHUP game, including every mini-game and every genre, to 100,000,000,000 (100 billion) meaningful, genuinely playable progression levels or genre-equivalent units**. This supersedes all earlier per-title targets, including 1,000,000, 30,000,000, 100,000,000,000 and 2,000,000,000. It is an independent minimum for each title, not a pooled total and not an upper ceiling. Continuous expansion remains required.
 
 The separate catalogue milestones are now **90,000,000 complete main games** and **500,000 complete mini-games** by 2027-01-07; mini-games remain excluded from the main total. The family taxonomy remains 345 families. The approved detailed category plan remains 600 (100 authored + 500 planned); 500 additional proposals are separately indexed, including 100 new candidates, and are not promoted into the approved plan.
 

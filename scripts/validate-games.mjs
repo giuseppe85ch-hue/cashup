@@ -67,6 +67,22 @@ if (JSON.stringify(categoryCountMismatches) !== JSON.stringify(auditedMismatches
   throw new Error("Game category count mismatches differ from the audited source data");
 }
 const policy = JSON.parse(fs.readFileSync(path.join(root, "games", "catalog-policy.json"), "utf8"));
+const progressionStandard = fs.readFileSync(path.join(root, "games", "UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"), "utf8");
+const miniCatalog = JSON.parse(fs.readFileSync(path.join(root, "games", "mini-games", "catalog.json"), "utf8"));
+if (policy.mainCatalog.progressionTargetPerGame !== 100000000000 ||
+    policy.miniGames.progressionTargetPerGame !== 100000000000 ||
+    miniCatalog.progressionTargetPerGame !== 100000000000 ||
+    !progressionStandard.includes("100,000,000,000") ||
+    progressionStandard.includes("500,000,000")) {
+  throw new Error("Every main game and mini-game must use the current 100-billion meaningful progression-unit standard");
+}
+if (miniCatalog.targetCount !== policy.miniGames.targetCount ||
+    miniCatalog.count !== policy.miniGames.currentIndexedConceptCount ||
+    miniCatalog.requiredLaunchReadyCount !== policy.miniGames.requiredLaunchReadyCount ||
+    miniCatalog.currentReleaseVerifiedCount !== policy.miniGames.currentReleaseVerifiedCount ||
+    miniCatalog.excludedFromMainGamesTarget !== true) {
+  throw new Error("Separate mini-game catalog counts or release status drifted from the authoritative policy");
+}
 if (index.target_concepts !== null ||
     index.target_categories !== policy.taxonomy.catalogDiscovery.approvedPlanTotalCategories ||
     index.planned_categories !== policy.taxonomy.catalogDiscovery.plannedAdditionalCategories ||
@@ -132,11 +148,11 @@ const categoryStatusCounts = index.categories.reduce((counts, item) => {
   counts[item.status] = (counts[item.status] || 0) + 1;
   return counts;
 }, {});
-if (index.categories.length !== 1000 ||
+if (index.categories.length !== 1100 ||
     categoryStatusCounts.existing_category !== 100 ||
     categoryStatusCounts.planned_category !== 500 ||
-    categoryStatusCounts.proposed_category !== 400) {
-  throw new Error("Discovery index must contain 100 authored, 500 planned and 400 proposed records");
+    categoryStatusCounts.proposed_category !== 500) {
+  throw new Error("Discovery index must contain 100 authored, 500 planned and 500 proposed records");
 }
 const discoveryIds = new Set();
 const discoveryNames = new Set();
@@ -149,10 +165,10 @@ for (const category of index.categories) {
   discoveryIds.add(String(category.category_id));
   discoveryNames.add(String(category.name).trim().toLocaleLowerCase("it"));
 }
-if (index.targets?.totalIndexedCategoryRecords !== 1000 ||
+if (index.targets?.totalIndexedCategoryRecords !== 1100 ||
     index.targets?.totalApprovedPlanCategories !== 600 ||
     index.targets?.plannedAdditionalCategories !== 500 ||
-    index.targets?.additionalProposedCategories !== 400) {
+    index.targets?.additionalProposedCategories !== 500) {
   throw new Error("Discovery index summary does not match category records");
 }
 console.log("CASHUP GAMES catalog OK:", total, "unique concepts;", categoryCounts.size, "source category labels;", missingCategoryLabels.length, "labels missing from discovery taxonomy;", categoryCountMismatches.length, "taxonomy usage-count mismatches; source audit matches all 19 shards.");
