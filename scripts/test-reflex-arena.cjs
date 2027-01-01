@@ -10,7 +10,10 @@ const checks=[
 ['record locale',/cashup-reflex-arena-best-v1/.test(s)],
 ['supporto tastiera',/document\.addEventListener\('keydown'/.test(s)],
 ['layout mobile',/width=device-width,initial-scale=1/.test(s)],
-['stato accessibile',/aria-live="polite"/.test(s)]
+['stato accessibile',/aria-live="polite"/.test(s)],
+['token sessione per callback differite',/token!==run/.test(s)],
+['riavvio invalida timeout precedenti',/run\+\+;clearTimeout\(timer\);clearTimeout\(transition\)/.test(s)],
+['transizioni ritardate legate alla sessione',/transition=setTimeout\(\(\)=>next\(token\),650\)/.test(s)]
 ];
 for(const [name,ok] of checks){if(!ok)throw new Error('FAIL: '+name);console.log('PASS '+name);}
 console.log('PASS '+checks.length+' controlli statici');
