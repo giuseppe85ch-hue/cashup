@@ -1601,3 +1601,9 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Corretta una race condition in Memory Grid: i timeout di avanzamento, replay e pulizia degli indicatori visivi creati da una partita precedente potevano intervenire dopo un riavvio e interferire con la nuova sessione. Ora ogni callback differita verifica il token della sessione prima di modificare il gioco.
 - Esteso `scripts/test-memory-grid-mini-game.cjs` con regressioni per i callback di successo/errore e la pulizia delle evidenziazioni. Verifica CI sul nuovo head ancora da acquisire; Memory Grid resta prototipo, non release-verified.
 - Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-NUMBER-SPRINT-TIMER-138
+- Corretto il cronometro di Number Sprint: non sottrae più un secondo per ogni callback di `setInterval`, comportamento soggetto a ritardi/throttling del browser. Il tempo residuo è calcolato dalla deadline assoluta (`Date.now()`), aggiornato con tick frequenti e termina correttamente anche dopo sospensione o rallentamento della scheda.
+- Aggiunte asserzioni di regressione per deadline e calcolo wall-clock in `scripts/test-number-sprint.cjs`. Verifica CI sul nuovo head ancora da acquisire; Number Sprint resta prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
