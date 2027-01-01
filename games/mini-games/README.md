@@ -169,3 +169,9 @@ Il ripristino delle sessioni ora rifiuta anche snapshot di annullamento incoeren
 - Durante la verifica coordinata dei mini-giochi è emerso che `scripts/test-number-sprint.cjs` conteneva sequenze `\\n` letterali nel mezzo dell'oggetto dei controlli e pattern regex eccessivamente escapati: il file non era JavaScript valido, quindi il test non poteva essere eseguito correttamente. Riscritto il test con righe reali e regex corrette per cronometro, deadline wall-clock a 60 secondi, progressione, input e record.
 - Correzione del test registrata nel branch. L'esecuzione CI sul nuovo head è da acquisire; non si dichiara il test superato. Number Sprint resta prototipo, non release-verified.
 - Nessuna modifica al gameplay, nessun incremento dei conteggi di giochi completi. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-MEMORY-GRID-STALE-HIGHLIGHTS-143
+- Ulteriore controllo sul riavvio di Memory Grid: dopo aver invalidato le callback asincrone della sessione precedente, le classi visive `flash`, `good` e `bad` potevano restare sulle celle perché le callback obsolete, correttamente bloccate dal token, non le avrebbero più rimosse. Aggiunta `clearHighlights()` e richiamata in modo sincrono all'avvio di una nuova sessione e alla fine della partita.
+- Aggiunte due regressioni statiche per pulizia immediata al restart e rimozione di tutti e tre gli stati temporanei. CI sul nuovo head da verificare; nessuna certificazione runtime/device. Memory Grid resta prototipo.
+- Nessun deploy, merge, spesa o attivazione di pagamenti/premi.
