@@ -794,6 +794,7 @@ if ("serviceWorker" in navigator) {
  stopBtn.addEventListener('click',stopSteps);
  refreshBtn.addEventListener('click',readSteps);
  diagnosticsBtn.addEventListener('click',diagnoseSources);
+ if(refreshTimer===null)refreshTimer=setInterval(()=>{if(!document.hidden&&document.getElementById('steps')?.classList.contains('active'))readSteps();},30000);
  document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&document.getElementById('steps')?.classList.contains('active'))readSteps();
  });
