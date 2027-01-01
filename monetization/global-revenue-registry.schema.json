@@ -2325,6 +2325,458 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-AGRIVI-AGTECH-0041",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "AGRIVI Partner Program",
+      "officialWebsite": "https://www.agrivi.com/partner-program",
+      "country": "Global; partner market and capability assessment required",
+      "region": "europe_eea",
+      "sector": "agriculture_food",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Agri-food software referrals, ERP/CRM/BI/IoT integrations, implementation and training opportunities through CASHUP agriculture and SME division.",
+      "revenueModels": [
+        "merchant_referral",
+        "recurring_affiliate",
+        "api_usage",
+        "reseller_margin"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.agrivi.com/partner-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Not a simple open affiliate programme: target partners have agribusiness relationships, agriculture/technology expertise, implementation capability or systems integration capacity.",
+        "Business Development and Market Development partners introduce qualified enterprise leads; AGRIVI leads sales and contracts directly. Solution Partners resell and own customer relationship; accreditation/certification required for delivery roles.",
+        "Commercial commissions, recurring software margin, implementation and integration services depend on partner role; detailed terms are discussed during qualification."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Role-based commission, software margin and services revenue; no public rates.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Qualification/accreditation; no public monetary threshold.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.agrivi.com/partner-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-AGRIEURO-IT-0042",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "AgriEuro Affiliate Program",
+      "officialWebsite": "https://www.agrieuro.com/affiliazioni.html",
+      "country": "Italy and eligible AgriEuro shipping markets; confirm per campaign",
+      "region": "europe_eea",
+      "sector": "agriculture_food",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Agricultural machinery, gardening, workshop and food-processing product referrals in CASHUP agriculture, home and equipment catalogues.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.agrieuro.com/affiliazioni.html",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Free signup; websites, editorial portals, bloggers and video creators can apply; authentic independent traffic and relevant content expected.",
+        "Official terms list up to 16% private-label, 14% selected AgriEuro brands and 12% other third-party products; 30-day cookie.",
+        "Monthly payments 30 days after month-end; €80 minimum; returned/cancelled orders can reverse commission."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Up to 16% private-label, 14% selected house brands, 12% third-party brands, subject to attribution and product category.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "€80.",
+        "schedule": "Monthly, 30 days after end of relevant month.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.agrieuro.com/affiliazioni.html",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-IHERB-GLOBAL-0043",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "iHerb Affiliate Program",
+      "officialWebsite": "https://intl.iherb.com/info/affiliates",
+      "country": "Over 180 countries served; affiliate programme territory and product restrictions require confirmation",
+      "region": "north_america",
+      "sector": "health_wellness",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Health, personal care, nutrition and wellness retail referrals in CASHUP wellness marketplace; no medical claims or unapproved health targeting.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://intl.iherb.com/info/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme lists Partnerize, Impact, CJ and Awin routes; accepts content, coupon, loyalty and shopping comparison partners subject to network and advertiser terms.",
+        "Official page advertises up to 25% commission; actual rate varies by programme, product and partner conditions.",
+        "Country-specific product, advertising, health-claims, age and platform rules must be reviewed before promotion."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Up to 25% advertised; actual rate and product categories subject to affiliate-network terms.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Network-specific; confirm.",
+        "schedule": "Network-specific; confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://intl.iherb.com/info/affiliates",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-ACCOR-GLOBAL-0044",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Accor ALL Affiliate Program",
+      "officialWebsite": "https://all.accor.com/a/en/affiliate-program.html",
+      "country": "Italy via Kwanko; many additional countries via CJ, country list on official page",
+      "region": "europe_eea",
+      "sector": "travel_hospitality",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Hotel bookings and accommodation referrals in CASHUP travel, events, hospitality and city discovery sections.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://all.accor.com/a/en/affiliate-program.html",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Affiliate applications reviewed; relevant travel-content websites accepted subject to programme terms; unauthorised traffic and irrelevant sites rejected.",
+        "Italy is listed among markets served through Kwanko; a separate CJ route covers many additional countries.",
+        "Commission is based on net room nights booked; rate and validation rules are in market-specific programme terms."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Commission based on net number of room nights; percentage not stated on overview page.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Network-specific; confirm.",
+        "schedule": "Network-specific; confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://all.accor.com/a/en/affiliate-program.html",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-TRIPCOM-GLOBAL-0045",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Trip.com Affiliate Program",
+      "officialWebsite": "https://www.trip.com/partners/index",
+      "country": "39 countries/regions supported on programme page; verify Italian publisher access",
+      "region": "east_asia",
+      "sector": "travel_hospitality",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Hotels, flights, trains, tours and attraction tickets referrals in CASHUP international travel planner.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.trip.com/partners/index",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Free signup; affiliate programme advertises 1.7 million accommodation options, 600+ airlines, trains and tours/tickets.",
+        "Up to 7% maximum basic commission; 30-day website cookie and 7-day app cookie. Actual rates vary by product and terms.",
+        "Advertised service spans 24 languages and 35 payment currencies; application, traffic source and eligible conversions subject to programme review."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Up to 7% maximum basic commission, product-specific.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.trip.com/partners/index",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-TRIPADVISOR-GLOBAL-0046",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Tripadvisor Affiliate Program",
+      "officialWebsite": "https://www.tripadvisor.com/affiliates",
+      "country": "Global; via CJ network subject to publisher and territory eligibility",
+      "region": "north_america",
+      "sector": "travel_hospitality",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Hotel discovery and click-out referrals from CASHUP destination guides and travel comparison content.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.tripadvisor.com/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Join via CJ, then apply to Tripadvisor programme separately; network registration is free per official page.",
+        "Advertised minimum 50% refers to Tripadvisor's commission received from hotel booking partners when referred users click out; it is not 50% of booking value.",
+        "Earnings per click-out vary by booking partner, hotel, season and length of stay; content and programme eligibility review applies."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "At least 50% of Tripadvisor's received hotel-partner commission on eligible click-outs; not a booking-value percentage.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "CJ payout settings apply; confirm.",
+        "schedule": "CJ payment schedule; confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.tripadvisor.com/affiliates",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-MULTIPLIER-GLOBAL-0047",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Multiplier Referral Partner Program",
+      "officialWebsite": "https://www.usemultiplier.com/partners/referral",
+      "country": "Global hiring use cases; partner and customer country coverage to confirm",
+      "region": "southeast_asia",
+      "sector": "business_professional_services",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Global hiring, Employer of Record and payroll referrals for CASHUP business customers, consultants and cross-border teams.",
+      "revenueModels": [
+        "merchant_referral",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.usemultiplier.com/partners/referral",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Programme targets tax/accounting firms, law firms, recruitment agencies, HR consultants and talent partners; partner team call and eligibility review required.",
+        "Published choice: USD 3,000 flat fee per new customer or 15–30% share of recurring monthly revenue, tier-dependent.",
+        "Commission is paid once referred customer goes live; country-specific legal and HR suitability checks required."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "USD 3,000 flat fee per new customer or 15–30% recurring monthly revenue, subject to tier and programme agreement.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Partner qualification; no monetary minimum publicly stated.",
+        "schedule": "After referred customer goes live; exact payout cycle not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.usemultiplier.com/partners/referral",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-PATAGONIA-EMEA-0048",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Patagonia EMEA Affiliate Program",
+      "officialWebsite": "https://eu.patagonia.com/ro/en/affiliates.html",
+      "country": "Italy, Germany, France, UK and Spain listed on official EMEA page",
+      "region": "europe_eea",
+      "sector": "retail_ecommerce",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Outdoor apparel and equipment referrals in CASHUP outdoor, travel, sport and sustainability content.",
+      "revenueModels": [
+        "cpc"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://eu.patagonia.com/ro/en/affiliates.html",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Application via Impact; official EMEA programme lists Italy among eligible markets.",
+        "Published base commission for content publishers is 0.16 per click (currency and current terms to confirm in Impact); category banners, text links, product feed and affiliate manager offered.",
+        "Payment after validation through Impact schedule; brand and compliance guidelines apply."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Published base CPC 0.16 per click; currency and current rate require confirmation in Impact.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Impact payment settings apply; confirm.",
+        "schedule": "After validation, according to Impact schedule.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation; check sector-specific rules.",
+      "privacyReview": "required",
+      "contactRoute": "https://eu.patagonia.com/ro/en/affiliates.html",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
