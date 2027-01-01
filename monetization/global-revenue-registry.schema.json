@@ -2777,6 +2777,457 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "contacted",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "EUR",
+        "rateOrFormula": "Up to 25% on referred subscription; monthly recurring revenue-based formula and final amount depend on property size and subscribed products.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated or subject to programme terms; confirm.",
+        "schedule": "First payment after the referred customer completes three full months of active subscription; exact payout schedule to confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-AMENITIZ-HOSPITALITY-0049",
+      "brand": "Amenitiz Affiliate Program",
+      "officialWebsite": "https://amenitiz.com/en/affiliate-program",
+      "country": "Italy, France, Spain and Portugal stated as operating markets",
+      "region": "europe_eea",
+      "sector": "travel_hospitality",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Clearly disclosed hospitality software referrals in CASHUP travel, accommodation and ReputaAI Hospitality business-content areas.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "publisherRequirements": [
+        "Official page advertises up to 25% commission on referred subscriptions; final rate depends on customer/property and programme terms.",
+        "Referred property must be in an operating country; Italy is explicitly listed.",
+        "Affiliate applications are reviewed; first payment follows three full months of active subscription.",
+        "The programme targets hotel/property professionals and hospitality-related audiences; CASHUP has not established such an audience."
+      ],
+      "contactRoute": "affiliate@amenitiz.com; official programme https://amenitiz.com/en/affiliate-program",
+      "outreachStatus": "submitted"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "researched",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "EUR",
+        "rateOrFormula": "Published 10% recurring income per referred subscription; page also advertises up to €1,000 per referral; reconcile exact formula and caps with programme terms.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated or subject to programme terms; confirm.",
+        "schedule": "Commissions described as payable after referred customer first payment; payout cycle and threshold to confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-SMOOBU-AMBASSADOR-0050",
+      "brand": "Smoobu Ambassador Program",
+      "officialWebsite": "https://www.smoobu.com/en/ambassador/",
+      "country": "Global; official page states hosts in 120+ countries",
+      "region": "europe_eea",
+      "sector": "travel_hospitality",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed vacation-rental software referrals for property owners and hosts through CASHUP travel, local-services and hospitality content.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "publisherRequirements": [
+        "Official ambassador page advertises 10% recurring income on referred subscriptions and up to €1,000 per referral; precise qualification and calculation require confirmation.",
+        "Programme is open to audiences interested in vacation rentals, property management or SaaS; applicants are reviewed.",
+        "No joining fee is stated; dashboard access follows approval.",
+        "The form requests role, company, profile/site URL and intended promotion; CASHUP has no verified property-manager audience or traffic figures."
+      ],
+      "contactRoute": "https://www.smoobu.com/en/ambassador/",
+      "outreachStatus": "not_contacted"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "contacted",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "EUR",
+        "rateOrFormula": "Lifetime commission starting at 10% of referred subscriptions; exact rate and payment method confirmed by partner team.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated or subject to programme terms; confirm.",
+        "schedule": "To be confirmed by partner team at partner-code activation.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-MAURICE-HOSPITALITY-0051",
+      "brand": "Maurice Partner Program",
+      "officialWebsite": "https://mauriceassistant.com/en/partner-program/",
+      "country": "Italy-focused; partner programme page targets Italian short-term rental ecosystem",
+      "region": "europe_eea",
+      "sector": "travel_hospitality",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Referral of eligible Italian short-term-rental hosts and property managers from CASHUP hospitality and ReputaAI business content.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "merchant_referral"
+      ],
+      "publisherRequirements": [
+        "Official programme terms state lifetime subscription commission starting at 10%; final percentage, timing and payment method are confirmed by the team when partner code is activated.",
+        "Target partner profiles include agencies, consultants, property managers, host associations and people working with hosts/accommodation in Italy.",
+        "Billing and onboarding are handled by Maurice; partner code, demo account and marketing materials offered after activation.",
+        "CASHUP has not demonstrated an existing professional host network; eligibility must be confirmed."
+      ],
+      "contactRoute": "sales@mauriceassistant.com; official programme https://mauriceassistant.com/en/partner-program/",
+      "outreachStatus": "submitted"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "contacted",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "EUR",
+        "rateOrFormula": "Reward per successful referred contract; amount not published and must be confirmed.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Referral becomes payable after the third monthly instalment or one annual instalment; invoice required.",
+        "schedule": "After qualifying customer payment and invoice; exact payout cycle to confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-ICNEA-REFERRAL-0052",
+      "brand": "Icnea Referral Program",
+      "officialWebsite": "https://icnea.it/programma-di-riferimento",
+      "country": "Italy and other Icnea operating markets; exact territory eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "travel_hospitality",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Disclosed referrals of vacation-rental property managers to Icnea through CASHUP travel and accommodation content.",
+      "revenueModels": [
+        "merchant_referral"
+      ],
+      "publisherRequirements": [
+        "Official Italian programme says participation is not limited to existing Icnea customers and invites property managers, influencers, consultants and commercial partners.",
+        "A reward is paid for each successful referred contract; no public fixed commission amount is stated.",
+        "Commission is requested after the referred customer pays the third monthly instalment or a single annual instalment; invoicing is required.",
+        "Official page directs questions to info@icnea.com."
+      ],
+      "contactRoute": "info@icnea.com; official programme https://icnea.it/programma-di-riferimento",
+      "outreachStatus": "submitted"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "researched",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "EUR",
+        "rateOrFormula": "Qualified-lead payment plus 25% of referred monthly subscription; current eligible geography and calculation to confirm.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated or subject to programme terms; confirm.",
+        "schedule": "Via Impact payment schedule; confirm after approval.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-BUILDIUM-AFFILIATE-0053",
+      "brand": "Buildium Affiliate Program",
+      "officialWebsite": "https://www.buildium.com/affiliate-program/",
+      "country": "United States-focused; international publisher and customer eligibility unknown",
+      "region": "north_america",
+      "sector": "home_property",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Property-management SaaS referral content in CASHUP property, landlord and business-software directories, only where geography and audience fit.",
+      "revenueModels": [
+        "cpl",
+        "recurring_affiliate"
+      ],
+      "publisherRequirements": [
+        "Official page states anyone with a website may apply, but programme looks for affiliates actively marketing to real-estate-related audiences.",
+        "Advertises payment for qualified leads plus 25% commission on monthly subscriptions referred from the publisher website.",
+        "Applications are routed through Impact; customer pricing examples on the page are not CASHUP earnings.",
+        "Country availability, Italian publisher acceptance and non-US referred-customer eligibility require confirmation."
+      ],
+      "contactRoute": "Apply via Impact from https://www.buildium.com/affiliate-program/",
+      "outreachStatus": "not_contacted"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "researched",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "EUR",
+        "rateOrFormula": "20% monthly commission for the first 12 months while referred customer remains active.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated or subject to programme terms; confirm.",
+        "schedule": "Paid monthly according to programme terms; confirm hold period, threshold and supported methods.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-HOSTAWAY-AFFILIATE-0054",
+      "brand": "Hostaway Affiliate Program",
+      "officialWebsite": "https://www.hostaway.com/affiliate-program",
+      "country": "Global programme; country and publisher eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "travel_hospitality",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed vacation-rental property-management SaaS referrals in CASHUP travel, hospitality and property-management areas.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "publisherRequirements": [
+        "Official page advertises 20% commission for the first 12 months while the referred customer remains active.",
+        "Programme uses PartnerStack; application and approval are required.",
+        "Eligible audiences include vacation-rental, property-management and SaaS audiences; CASHUP has no verified audience/traffic data yet.",
+        "Country eligibility, app/PWA placement and incentive restrictions require confirmation."
+      ],
+      "contactRoute": "https://www.hostaway.com/affiliate-program",
+      "outreachStatus": "not_contacted"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "researched",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "USD",
+        "rateOrFormula": "Up to USD 1,500 for an eligible referral; qualifying event, tier and amount to confirm.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated or subject to programme terms; confirm.",
+        "schedule": "After validated qualifying referral; payout schedule and threshold to confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-DEEL-AFFILIATE-0055",
+      "brand": "Deel Affiliate Program",
+      "officialWebsite": "https://www.deel.com/partner/affiliates/",
+      "country": "Global; country-specific eligibility and customer coverage to confirm",
+      "region": "north_america",
+      "sector": "business_professional_services",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed global HR, payroll and workforce-management referrals in CASHUP business tools and international-services areas.",
+      "revenueModels": [
+        "cpa",
+        "merchant_referral"
+      ],
+      "publisherRequirements": [
+        "Official affiliate page advertises rewards up to USD 1,500 for eligible referred signups; not a guaranteed or recurring CASHUP payment.",
+        "The flow is demo-booking followed by Deel qualification and validation.",
+        "Publisher, country, tax and campaign requirements are subject to application review.",
+        "No established business audience or lead volume is claimed by CASHUP."
+      ],
+      "contactRoute": "https://www.deel.com/partner/affiliates/",
+      "outreachStatus": "not_contacted"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "stage": "researched",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Affiliate or referral; no CASHUP-specific agreement exists",
+        "currency": "EUR",
+        "rateOrFormula": "25% of referred paid subscriptions for 12 months; 60-day attribution window.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "€50 published threshold.",
+        "schedule": "After programme hold period; exact payout schedule/payment methods to confirm.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-PROPULS-PARTNER-0056",
+      "brand": "Propuls Partner Program",
+      "officialWebsite": "https://getpropuls.com/partenaires?lang=en",
+      "country": "Europe; programme and payout country coverage to confirm",
+      "region": "europe_eea",
+      "sector": "business_professional_services",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Disclosed SaaS referrals for freelancers, consultants and independent professionals in CASHUP business-software and productivity directories.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "publisherRequirements": [
+        "Official page advertises free, non-exclusive partner participation with no volume commitment; each application is manually reviewed.",
+        "Published commission is 25% of referred paid subscriptions for 12 months, with 60-day click attribution.",
+        "Published payout threshold is €50; hold period and payment method require confirmation.",
+        "Eligibility for an Italian individual publisher and app/PWA placement remains unconfirmed."
+      ],
+      "contactRoute": "https://getpropuls.com/partenaires?lang=en",
+      "outreachStatus": "not_contacted"
     }
   ]
 }
