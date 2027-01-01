@@ -40,6 +40,9 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 .brain-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#09140d;border:1px solid #294333;border-radius:10px;padding:12px;color:#c8e8d1;font-size:12px;line-height:1.5;max-height:360px;overflow:auto}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #step-start:disabled,#step-pause:disabled{opacity:.45;cursor:not-allowed}
+/* CASHUP Steps Arena — energetic HUD, local-only progress */
+.steps-arena{margin:18px 0;padding:18px;border:1px solid #6c3e19;border-radius:20px;background:radial-gradient(circle at 85% 0%,#4a2818 0,#17140f 42%,#0b120e 100%);box-shadow:0 12px 35px #0008;color:#fff}.steps-arena-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.steps-kicker{font-size:10px;letter-spacing:2px;color:#ffb45c;font-weight:900}.steps-arena h2{margin:5px 0;font-size:26px;letter-spacing:1px}.steps-rank{padding:7px 11px;border:1px solid #a76a2a;border-radius:999px;color:#ffd18e;font-size:11px;font-weight:900}.steps-progress-meta{display:flex;justify-content:space-between;gap:10px;margin:17px 0 7px;font-size:12px;color:#e8d5bc}.steps-progress{height:13px;border-radius:99px;background:#30251a;overflow:hidden;border:1px solid #67451f}.steps-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a28,#ffd66b);box-shadow:0 0 18px #ff9a35;transition:width .35s ease}.steps-arena-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.steps-arena-stat{padding:11px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff1a}.steps-arena-stat small{display:block;color:#b9aa96;font-size:10px;text-transform:uppercase;letter-spacing:.7px}.steps-arena-stat strong{display:block;margin-top:5px;font-size:20px;color:#ffd18e}.steps-goals{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.steps-goals button{background:#2a2118;color:#f8dfbf;border:1px solid #76502c;padding:9px 12px}.steps-goals button[aria-pressed=true]{background:#ffad4d;color:#211307;border-color:#ffd18e}.steps-missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}.steps-mission{padding:11px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff18}.steps-mission b{display:block;font-size:12px;color:#ffe0b6}.steps-mission small{display:block;margin-top:5px;color:#b8aa98;font-size:10px}.steps-session{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border-radius:13px;background:#24190f;border:1px solid #805124}.steps-session p{margin:3px 0;color:#d8c6ae;font-size:12px}.steps-session button{background:#ff9b37;color:#211307}.steps-arena-note{font-size:10px;color:#b7aa98;line-height:1.45;margin:12px 0 0}@media(max-width:520px){.steps-arena-stats,.steps-missions{grid-template-columns:1fr 1fr}.steps-arena h2{font-size:22px}}
+
 </style>
 <link rel="stylesheet" href="/assets/cashup-visual-system.css?v=20261224-1">
 <link rel="stylesheet" href="/assets/cashup-mobile-premium.css?v=20261229-1">
@@ -103,6 +106,16 @@ footer{text-align:center;color:#718477;font-size:11px;padding:25px 0}
 <h1>CASHUP Steps 👟</h1>
 <p class="muted">Su Android usa il sensore hardware TYPE_STEP_COUNTER del telefono; su iPhone usa Apple Salute. Il conteggio hardware Android è in fase di collaudo.</p>
 <div class="balance"><small>PASSI DI OGGI</small><div class="amount" id="step-count">0</div><small id="step-date">Conteggio giornaliero · si azzera a mezzanotte</small></div>
+<div class="steps-arena" id="steps-arena">
+ <div class="steps-arena-head"><div><div class="steps-kicker">CASHUP / MOVEMENT COMBAT SYSTEM</div><h2>STEP ARENA</h2><div class="muted" style="color:#d1bda4">Trasforma ogni camminata in una missione. Il contatore resta quello del sensore.</div></div><div class="steps-rank" id="step-rank">RANK · ROOKIE</div></div>
+ <div class="steps-progress-meta"><span id="step-goal-label">OBIETTIVO · 10.000 PASSI</span><strong id="step-goal-percent">0%</strong></div><div class="steps-progress" role="progressbar" aria-label="Progresso obiettivo giornaliero" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="step-goal-bar"><span id="step-goal-fill"></span></div>
+ <div class="steps-arena-stats"><div class="steps-arena-stat"><small>Passi mancanti</small><strong id="step-remaining">10.000</strong></div><div class="steps-arena-stat"><small>Distanza stimata</small><strong id="step-distance">0,00 km</strong></div><div class="steps-arena-stat"><small>Serie locale</small><strong id="step-streak">0 giorni</strong></div></div>
+ <div class="steps-kicker">SELEZIONA IL TUO OBIETTIVO</div><div class="steps-goals" aria-label="Obiettivi giornalieri"><button type="button" data-step-goal="5000" aria-pressed="false">5K</button><button type="button" data-step-goal="7500" aria-pressed="false">7,5K</button><button type="button" data-step-goal="10000" aria-pressed="true">10K</button><button type="button" data-step-goal="12000" aria-pressed="false">12K</button><button type="button" data-step-goal="15000" aria-pressed="false">15K</button></div>
+ <div class="steps-kicker">MISSIONI DI OGGI</div><div class="steps-missions"><div class="steps-mission"><b>⚡ Warm-up · 1.000</b><small id="step-mission-1">0 / 1.000</small></div><div class="steps-mission"><b>🔥 Push · 5.000</b><small id="step-mission-5">0 / 5.000</small></div><div class="steps-mission"><b>🏆 Takeover · 10.000</b><small id="step-mission-10">0 / 10.000</small></div></div>
+ <div class="steps-session"><div><div class="steps-kicker">MISSIONE EXTRA</div><strong>+1.000 PASSI DA ORA</strong><p id="step-session-state">Avvia una sfida personale basata sui passi rilevati dal dispositivo.</p></div><button type="button" id="step-session-start">Avvia sfida</button></div>
+ <p class="steps-arena-note">Distanza e serie sono stime locali; i progressi non sono sincronizzati né verificati dal server. Nessun punto, cashback o premio viene assegnato da questa schermata. La qualità del conteggio hardware deve ancora superare i test fisici.</p>
+</div>
+
 <div class="grid">
 <div class="card"><div class="emoji"><svg class="cashup-icon" aria-hidden="true"><use href="/assets/cashup-icons.svg#sport"></use></svg></div><h3>Obiettivo</h3><p><strong>10.000</strong> passi al giorno</p></div>
 <div class="card"><div class="emoji">⭐</div><h3>Punti di oggi</h3><p><strong id="step-points">SOSPESI</strong><br>Punti non assegnati finché i passi non sono verificati</p></div>
@@ -664,9 +677,30 @@ if ("serviceWorker" in navigator) {
   countEl.textContent=steps.toLocaleString('it-IT');
   pointsEl.textContent='SOSPESI';
   document.getElementById('step-date').textContent='Passi registrati oggi · '+new Date().toLocaleDateString('it-IT');
+  renderArena();
+ }
+ const goalKey='cashup_steps_goal_v1',historyKey='cashup_steps_history_v1';
+ let dailyGoal=10000,challengeStart=null;
+ try{dailyGoal=Math.min(30000,Math.max(1000,Number(localStorage.getItem(goalKey))||10000));}catch(e){}
+ function readHistory(){try{return JSON.parse(localStorage.getItem(historyKey)||'{}')||{};}catch(e){return {};}}
+ function streakDays(){const history=readHistory();let cursor=new Date();if((Number(history[day])||0)<5000)cursor.setDate(cursor.getDate()-1);let streak=0;for(let i=0;i<366;i++){const key=cursor.getFullYear()+'-'+String(cursor.getMonth()+1).padStart(2,'0')+'-'+String(cursor.getDate()).padStart(2,'0');if((Number(history[key])||0)<5000)break;streak++;cursor.setDate(cursor.getDate()-1);}return streak;}
+ function renderArena(){
+  const pct=Math.min(100,Math.round(steps/dailyGoal*100));
+  const fill=document.getElementById('step-goal-fill');if(!fill)return;
+  fill.style.width=pct+'%';document.getElementById('step-goal-percent').textContent=pct+'%';
+  document.getElementById('step-goal-bar').setAttribute('aria-valuenow',String(pct));
+  document.getElementById('step-goal-label').textContent='OBIETTIVO · '+dailyGoal.toLocaleString('it-IT')+' PASSI';
+  document.getElementById('step-remaining').textContent=Math.max(0,dailyGoal-steps).toLocaleString('it-IT');
+  document.getElementById('step-distance').textContent=(steps*0.00075).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' km';
+  document.getElementById('step-streak').textContent=streakDays()+' giorni';
+  const rank=steps>=15000?'TITAN':steps>=10000?'STRIKER':steps>=5000?'RUNNER':steps>=2000?'SCOUT':'ROOKIE';
+  document.getElementById('step-rank').textContent='RANK · '+rank;
+  [[1,1000],[5,5000],[10,10000]].forEach(([id,target])=>{const el=document.getElementById('step-mission-'+id);el.textContent=Math.min(steps,target).toLocaleString('it-IT')+' / '+target.toLocaleString('it-IT')+(steps>=target?' · COMPLETATA':'');});
+  document.querySelectorAll('[data-step-goal]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.stepGoal)===dailyGoal)));
+  if(challengeStart!==null){const gained=Math.max(0,steps-challengeStart);document.getElementById('step-session-state').textContent=gained>=1000?'🏆 Sfida completata sul dispositivo: +1.000 passi!':gained.toLocaleString('it-IT')+' / 1.000 passi aggiuntivi';}
  }
  function save(){
-  try{localStorage.setItem('cashup_health_steps_v1',JSON.stringify({day,steps}));}catch(e){}
+  try{localStorage.setItem('cashup_health_steps_v1',JSON.stringify({day,steps}));if(steps>0){const history=readHistory();history[day]=Math.max(Number(history[day])||0,steps);const keys=Object.keys(history).sort();while(keys.length>35)delete history[keys.shift()];localStorage.setItem(historyKey,JSON.stringify(history));}}catch(e){}
  }
  function showSteps(value){
   if(today()!==day){day=today();steps=0;}
@@ -754,6 +788,8 @@ if ("serviceWorker" in navigator) {
    diagnosticsStatus.textContent=e?.message||'Non riesco ad analizzare le origini dei passi.';
   }finally{diagnosticsPending=false;diagnosticsBtn.disabled=false;}
  }
+ document.querySelectorAll('[data-step-goal]').forEach(btn=>btn.addEventListener('click',()=>{dailyGoal=Number(btn.dataset.stepGoal);try{localStorage.setItem(goalKey,String(dailyGoal));}catch(e){}render();}));
+ const sessionBtn=document.getElementById('step-session-start');if(sessionBtn)sessionBtn.addEventListener('click',()=>{challengeStart=steps;document.getElementById('step-session-state').textContent='Sfida attiva: completa 1.000 passi aggiuntivi. Tieni aggiornato il conteggio del dispositivo.';sessionBtn.textContent='Riavvia sfida';renderArena();});
  startBtn.addEventListener('click',readSteps);
  stopBtn.addEventListener('click',stopSteps);
  refreshBtn.addEventListener('click',readSteps);
