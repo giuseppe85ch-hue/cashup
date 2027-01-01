@@ -1013,3 +1013,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Commit workflow: 39276976b8b5388df9b7832b753c1a344bbcf10d.
 - CI sul nuovo commit: non ancora restituita dal servizio al checkpoint; non dichiarare i test superati finché non viene letto l'esito.
 - Changelog append-only: CASHUP-20270101-CROSS-DIVISION-CI-SUITES-058.
+
+
+## 2027-01-01 — Parallel expanded ecosystem CI
+- Workflow product-workspaces: aggiunto job parallelo `ecosystem-expanded-contracts`, che installa dipendenze locked e lancia 86 ulteriori script `test:*` già definiti nel package.json.
+- Copertura diretta: 138/140 script test; esclusi `test:supabase-live-baseline` (richiede ambiente live) e `test:quality-suite` (già nel security verification workflow).
+- Commit: `6e84d1d0c27db75af7be98c77214d842de048aa8`.
+- Stato Actions sul commit: non ancora restituito al checkpoint; nessun PASS dichiarato.
+- Evento append-only: `CASHUP-20270101-EXPANDED-PARALLEL-CI-059`.
