@@ -1262,3 +1262,7 @@ Commit di correzione: `c3dd29dd3303b17f5914d7ff3c1169034338e809`; commit del tes
 
 ## Append-only — 2027-01-01 — CASHUP-20270101-STEPS-CI-GATE-054
 Per evitare che la regressione nativa Steps resti fuori dal gate CI, `.github/workflows/product-workspaces.yml` è stato aggiornato con path filters per `plugins/native/CashupStepCounterService.kt`, `plugins/native/CashupStepCounterModule.kt`, `scripts/test-native-step-diagnostics.cjs`, `App.js` e `index.html`; aggiunto lo step `npm run test:native-steps`. Commit: `df490e1fe3d7b1775bbc08adcb502ec4c8e3a862`. Il run product-workspaces `53081266648` era queued al checkpoint. L'esecuzione CI dovrà confermare il test statico; questo non equivale a compilazione Kotlin/Android né a prova fisica. Nessun merge, deploy, modifica DB live, attivazione premi o spesa.
+
+
+## Append-only — 2027-01-01 — CASHUP-20270101-STEPS-CI-PASS-055
+Sul commit `d69c86ef873d6846eb97a4154f0028b82b6ca203`, il test `npm run test:native-steps` è stato eseguito dallo step CI `Validate CASHUP native step-counter diagnostics` e ha concluso success nel run product-workspaces `53081354882`. Sullo stesso head, security verification `53081354824` è success; `audit`, `product-workspaces` e Cloudflare Pages branch preview risultano PASS. Il test statico copre lo scope del callback e i contratti diagnostici; non equivale a compilazione Kotlin/Android o prova fisica su dispositivo. PR #50 resta open/draft/unmerged, 24 ahead / 0 behind rispetto a PR #47. Nessun merge, deploy produzione, modifica DB live, attivazione premi o spesa.
