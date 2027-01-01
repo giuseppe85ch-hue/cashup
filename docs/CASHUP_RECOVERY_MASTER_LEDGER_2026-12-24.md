@@ -1792,3 +1792,8 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Rafforzato il test di Merge 2048 con due casi runtime tramite VM/browser mock: un salvataggio standard con contatore challenge-only nello snapshot undo e una sfida con snapshot undo oltre il limite mosse devono essere scartati al ripristino.
 - Test aggiornato in `scripts/test-merge-2048.cjs`; commit codice/test: `61785f1bfa532acaaedc971c88957c3b36a9764c`. La verifica CI sul nuovo commit è in attesa; nessun esito PASS viene anticipato.
 - Merge 2048 resta prototipo; nessun conteggio di giochi completi o release-verified cambia. Nessun merge, deploy, attivazione live, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-BACKGROUND-PAUSE-133
+- Parcel Dash ora sospende automaticamente una partita attiva quando il documento passa in background; il ritorno in primo piano richiede una ripresa esplicita dell'utente. Il pulsante Pausa espone lo stato con `aria-pressed`.
+- Aggiunte regressioni in `scripts/test-parcel-dash.cjs` per la sospensione background e lo stato accessibile. Codice: `b3f4b4fcff9a821eed46e1e966371dee7787d95f`; test: `71d45887324b6a83c0653faed67c9255011a2231`. Esito CI sul nuovo head non ancora verificato.
+- Parcel Dash resta un prototipo mini-game, non release-verified. Il conteggio resta cinque prototipi giocabili e zero mini-giochi approvati al rilascio. Nessun deploy, merge, pagamento, premio, spesa o impegno commerciale.
