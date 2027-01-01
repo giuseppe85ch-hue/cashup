@@ -5767,6 +5767,120 @@
         "reversalTerms": "Confirm returns, refunds, cancellations and attribution reversal rules."
       },
       "contactRoute": "https://informitcore.storefront-prod.pearsondev.tech/affiliates/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Tiered commission on eligible first-year referred customer revenue, paid recurring for up to 12 months.",
+        "currency": "USD",
+        "rateOrFormula": "20% starting tier, rising to 30% based on performance; programme page states recurring commission up to 12 months.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm customer refunds, subscription cancellations and commission clawback terms."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-FRESHWORKS-GLOBAL-AFFILIATE-0106",
+      "brand": "Freshworks Affiliate Program",
+      "officialWebsite": "https://www.freshworks.com",
+      "country": "Global (territory acceptance to confirm)",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Contextual B2B software discovery and comparison placements in CASHUP business workspaces, helpdesk/CRM learning content and relevant small-business resources.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.freshworks.com/partners/affiliate-partner-individual/",
+      "publisherRequirements": [
+        "Programme targets SaaS reviewers, comparison publishers, B2B platforms, newsletters, communities, consultants, creators and educators.",
+        "Manual application and approval; partner portal onboarding follows acceptance.",
+        "Advertised tier starts at 20% and may rise to 30% of first-year revenue, with recurring commissions available for up to 12 months; confirm eligible products and calculation base."
+      ],
+      "contactRoute": "https://www.freshworks.com/partners/affiliate-partner-individual/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "model": "Potential lead or sale commission; programme listing does not publish RingCentral-specific rates.",
+        "currency": "USD",
+        "rateOrFormula": "Enquire; no public RingCentral rate verified.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Not confirmed"
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-RINGCENTRAL-PARTNERCOMMERCE-0107",
+      "brand": "RingCentral PartnerCommerce Affiliate Lead",
+      "officialWebsite": "https://www.ringcentral.com",
+      "country": "Global (market and publisher acceptance to confirm)",
+      "region": "north_america",
+      "sector": "telecom_connectivity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Business telephony, unified communications and AI contact-centre recommendations in CASHUP professional and business-software workspaces; only after programme availability and CASHUP eligibility are confirmed.",
+      "revenueModels": [
+        "cpa",
+        "cpl"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://partnercommerce.com/offers/",
+      "publisherRequirements": [
+        "PartnerCommerce lists RingCentral as a programme managed through PartnerStack, but its application is described as coming soon.",
+        "Commission rates and campaign requirements are available only by enquiry; no published rate verified.",
+        "Do not apply or promote until a live application route, Italy eligibility, attribution, approved promotional methods and written terms are confirmed."
+      ],
+      "contactRoute": "https://partnercommerce.com/offers/"
     }
   ]
 }
