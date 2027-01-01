@@ -1029,3 +1029,12 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Job e singoli step letti direttamente; nessun fallimento rilevato.
 - Il risultato non certifica completamento prodotto, QA manuale o verifica fisica dispositivo.
 - Evento append-only: `CASHUP-20270101-EXPANDED-PARALLEL-CI-PASS-060`.
+
+
+## 2027-01-01 — CI test coverage guard
+- Aggiunto `scripts/test-ci-test-coverage.cjs`, registrato come `test:ci-coverage` ed eseguito dal workflow product-workspaces.
+- Il guard impone che ogni script package `test:*` sia coperto dal workflow o abbia un'esclusione esplicita e motivata; rileva anche esclusioni obsolete e comandi CI inesistenti.
+- Esclusioni correnti: `test:supabase-live-baseline` (ambiente live) e `test:quality-suite` (workflow security).
+- Commit workflow: `324fe68fd258b78e6e2c356fef93f7e67b58c667`.
+- CI sul nuovo commit: push pending, PR queued, security audit in progress al checkpoint; nessun PASS dichiarato per il nuovo guard.
+- Evento append-only: `CASHUP-20270101-CI-COVERAGE-GUARD-061`.
