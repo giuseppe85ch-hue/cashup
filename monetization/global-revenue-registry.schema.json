@@ -4972,6 +4972,293 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-BUILDIUM-PROPERTY-0087",
+      "legalEntity": "Buildium contracting entity to confirm",
+      "brand": "Buildium Affiliate Program",
+      "officialWebsite": "https://www.buildium.com/",
+      "country": "United States",
+      "region": "north_america",
+      "sector": "home_property",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP property-management software comparison and qualified landlord/property-manager referrals; website/content audience and Impact approval required.",
+      "revenueModels": [
+        "cpa",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.buildium.com/affiliate-program/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises payment for qualified leads plus 25% commission for each monthly subscription referred from an approved website.",
+        "Programme is hosted through Impact; affiliate must apply and use approved links/assets.",
+        "The page says anyone can apply but specifically seeks active real-estate websites/blogs and managed PPC; CASHUP app placement eligibility is not established."
+      ],
+      "payoutTerms": {
+        "model": "Qualified lead payment plus recurring subscription commission",
+        "currency": "USD",
+        "rateOrFormula": "25% of each monthly subscription referred; separate qualified-lead amount not published on the page",
+        "attribution": "Impact affiliate tracking; qualified lead and subscription conversion definitions to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm in partner terms",
+        "reversalTerms": "Confirm cancellations, refunds, lead validation, subscription churn and commission reversals."
+      },
+      "costs": {
+        "upfront": "No published fee found; confirm before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm US/Italy publisher eligibility, tax residence, VAT/invoicing, payout method, advertising disclosures and data protection before application.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.buildium.com/affiliate-program/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-SUPCON-INDUSTRIAL-0088",
+      "legalEntity": "SUPCON contracting regional entity to confirm",
+      "brand": "SUPCON STEP Trusted Ecosystem Partner",
+      "officialWebsite": "https://www.global.supcon.com/",
+      "country": "China / global markets",
+      "region": "east_asia",
+      "sector": "industrial_logistics",
+      "commercialRoute": "reseller",
+      "proposedPlacement": "Qualified CASHUP industrial digitalisation lead referrals and potential system-integrator/reseller projects; only if technical capability and regional partner qualification are met.",
+      "revenueModels": [
+        "reseller_margin",
+        "enterprise_license",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.global.supcon.com/partners",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "STEP is a global partner ecosystem for system integrators, distributors and solution providers.",
+        "Published fit includes industrial automation distributors, system integrators, EPC contractors, VARs and technical service companies.",
+        "Application, qualification review, introduction, agreement and onboarding are required; no public referral commission or passive affiliate rate is stated."
+      ],
+      "payoutTerms": {
+        "model": "Qualified channel partnership / reseller / system-integrator commercial terms",
+        "currency": "USD",
+        "rateOrFormula": "No public commission or margin disclosed; obtain written regional terms",
+        "attribution": "Named account and opportunity registration to be confirmed",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm in partner terms",
+        "reversalTerms": "Confirm project acceptance, delivery milestones, warranty, service obligations, customer non-payment and channel conflict."
+      },
+      "costs": {
+        "upfront": "No published fee found; confirm before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm local entity, technical certifications, export controls, sanctions, data residency, industrial safety and contractual/tax requirements; no engineering or integration capability is claimed.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.global.supcon.com/partners",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-WEBHR-PEOPLE-0089",
+      "legalEntity": "WebHR contracting entity to confirm",
+      "brand": "WebHR Affiliate and Partnership Program",
+      "officialWebsite": "https://web.hr/",
+      "country": "Pakistan / global publisher and customer markets",
+      "region": "south_asia",
+      "sector": "business_professional_services",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP business-services directory and HR/payroll SaaS referrals for eligible SME and international-employer audiences; no payroll processing by CASHUP.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://web.hr/partner-with-us",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises up to 20% recurring commission for referred clients and a separate partnership route.",
+        "Vendor states payroll localisations in 100+ countries and customer reach in 200+ countries; these are vendor claims, not confirmed eligibility for every market.",
+        "Actual rate, attribution, approval, customer qualification and payout terms require partner confirmation."
+      ],
+      "payoutTerms": {
+        "model": "Recurring affiliate commission on referred customer revenue",
+        "currency": "USD",
+        "rateOrFormula": "Up to 20% recurring; final tier and basis to confirm",
+        "attribution": "Partner referral tracking; attribution window and qualifying paid account to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm in partner terms",
+        "reversalTerms": "Confirm subscription cancellations, refunds, customer churn, non-payment and clawbacks."
+      },
+      "costs": {
+        "upfront": "No published fee found; confirm before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italy publisher eligibility, target customer countries, tax/VAT, payout minimum, data-processing boundaries and payroll/HR regulated-service disclosures.",
+      "privacyReview": "required",
+      "contactRoute": "https://web.hr/partner-with-us",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-LANO-GLOBAL-HR-0090",
+      "legalEntity": "Lano contracting entity to confirm",
+      "brand": "Lano Affiliate Partner Program",
+      "officialWebsite": "https://www.lano.io/",
+      "country": "Germany / global hiring markets",
+      "region": "europe_eea",
+      "sector": "business_professional_services",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Qualified B2B introductions for international payroll, payroll consolidation and Employer of Record services through CASHUP business-services channels.",
+      "revenueModels": [
+        "cpa",
+        "recurring_affiliate",
+        "lead_generation"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.lano.io/affiliate-partner-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page describes a free, commitment-free affiliate programme for companies and professionals with clients interested in international hiring.",
+        "Published examples: outsourced payroll €800 per country plus €2 per employee/month for 12 months; payroll consolidation €200 per country plus €0.20 per employee/month for 12 months; EOR €800 per signed client plus €20 per EOR employee/month for 12 months.",
+        "Examples are subject to referral eligibility, customer signing, service activation and Lano's terms; they are not guaranteed CASHUP earnings."
+      ],
+      "payoutTerms": {
+        "model": "One-time introducer bonus plus per-employee monthly revenue share",
+        "currency": "EUR",
+        "rateOrFormula": "Published illustrative schedule: payroll €800/country + €2/employee/month x12; consolidation €200/country + €0.20/employee/month x12; EOR €800/client + €20/EOR employee/month x12",
+        "attribution": "Qualified referral and signed/activated customer; precise attribution and eligible partner class to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm in partner terms",
+        "reversalTerms": "Confirm employee-count changes, service termination, country scope, refunds, failed collection and clawbacks."
+      },
+      "costs": {
+        "upfront": "No published fee found; confirm before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian business/publisher eligibility, customer country coverage, VAT/invoicing, GDPR roles, employment/EOR marketing boundaries and payout terms.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.lano.io/affiliate-partner-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-BRITISHCOUNCIL-EDU-0091",
+      "legalEntity": "British Council contracting entity to confirm",
+      "brand": "British Council English Online Affiliate Marketing Programme",
+      "officialWebsite": "https://www.britishcouncil.org/",
+      "country": "United Kingdom / international online learners",
+      "region": "united_kingdom",
+      "sector": "education_training",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP education marketplace and language-learning discovery referrals; content must be accurate and approved, with transparent affiliate disclosure.",
+      "revenueModels": [
+        "cpa",
+        "course_sales"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://englishonline.britishcouncil.org/affiliate-marketing-programme/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme advertises up to £100 per successful transaction for new students purchasing eligible English Online subscriptions or IELTS Coach courses.",
+        "The programme says it considers content creators, bloggers, influencers, coupon/cashback/deals/loyalty sites and sub-affiliate networks; acceptance remains discretionary.",
+        "Application and screening are required; do not infer permission for CASHUP reward mechanics or cashback without written approval."
+      ],
+      "payoutTerms": {
+        "model": "CPA per eligible new-student transaction",
+        "currency": "GBP",
+        "rateOrFormula": "Up to £100 per successful qualifying transaction; actual rate depends on product and programme terms",
+        "attribution": "Affiliate tracking link and successful new-student purchase; attribution window to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm in partner terms",
+        "reversalTerms": "Confirm cancellations, refunds, chargebacks, duplicate/self-referrals and commission reversals."
+      },
+      "costs": {
+        "upfront": "No published fee found; confirm before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian/EU publisher and learner eligibility, VAT/invoicing, advertising disclosure, education claims and student-data privacy requirements.",
+      "privacyReview": "required",
+      "contactRoute": "https://englishonline.britishcouncil.org/affiliate-marketing-programme/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
