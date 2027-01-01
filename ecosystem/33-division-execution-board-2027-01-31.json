@@ -662,7 +662,7 @@
     "deadline": "2027-01-07",
     "parallelWithAll33Divisions": true,
     "mainGames": {
-      "requiredReleaseVerified": 30000000,
+      "requiredReleaseVerified": 90000000,
       "currentReleaseVerified": 0,
       "upperLimit": null,
       "expandable": true,
@@ -670,7 +670,7 @@
       "currentPlayablePrototypes": 16
     },
     "miniGames": {
-      "requiredReleaseVerified": 25000,
+      "requiredReleaseVerified": 500000,
       "currentIndexedConcepts": 20000,
       "currentReleaseVerified": 0,
       "upperLimit": null,
@@ -697,7 +697,7 @@
   },
   "gameProgressionAcceptance": {
     "standardPath": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md",
-    "minimumPlayableProgressionUnitsPerIndividualGame": 30000000,
+    "minimumPlayableProgressionUnitsPerIndividualGame": 100000000000,
     "includesMiniGames": true,
     "continuousExpansion": true,
     "verifiedCurrentCountNotInferred": true,
