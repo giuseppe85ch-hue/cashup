@@ -106,7 +106,7 @@ const worldNomads=registry.prospects.find(p=>p.id==="CASHUP-WORLDNOMADS-0013");
 assert.equal(worldNomads.permissions.incentivizedTraffic,"prohibited","World Nomads coupon/incentive restriction must remain explicit");
 assert.equal(worldNomads.permissions.cashback,"prohibited","World Nomads coupon/incentive restriction must remain explicit");
 
-const requiredEvent102Ids=["CASHUP-ENVATO-CREATIVE-0075","CASHUP-HUBSPOT-B2B-SAAS-0076","CASHUP-SEMRUSH-SEO-0077","CASHUP-MONDAY-WORK-MGMT-0078","CASHUP-ADOBE-CREATIVE-0079"];
+const requiredEvent102Ids=["CASHUP-ENVATO-CREATIVE-0075","CASHUP-HUBSPOT-GLOBAL-0005","CASHUP-SEMRUSH-SEO-0077","CASHUP-MONDAY-WORK-MGMT-0078","CASHUP-ADOBE-CREATIVE-0079"];
 for(const id of requiredEvent102Ids){
  assert.ok(ids.has(id),"missing event-102 global prospect "+id);
  const p=registry.prospects.find(x=>x.id===id);
@@ -129,7 +129,7 @@ for(const id of requiredEvent101Ids){
  assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
 }
 
-const requiredEvent099Ids=["CASHUP-FEVER-EXPERIENCES-0065","CASHUP-TRAVALA-TRAVEL-0066","CASHUP-TRIPCOM-TRAVEL-0067","CASHUP-DATABOX-SAAS-0068","CASHUP-WEGO-TRAVEL-0069"];
+const requiredEvent099Ids=["CASHUP-FEVER-EXPERIENCES-0065","CASHUP-TRAVALA-TRAVEL-0066","CASHUP-TRIPCOM-GLOBAL-0045","CASHUP-DATABOX-GLOBAL-0035","CASHUP-WEGO-TRAVEL-0069"];
 for(const id of requiredEvent099Ids){
  assert.ok(ids.has(id),"missing event-099 global prospect "+id);
  const p=registry.prospects.find(x=>x.id===id);
@@ -155,7 +155,7 @@ for(const id of requiredExpansionIds.filter(id=>!["CASHUP-FOTRIC-INDUSTRIAL-0059
 }
 
 
-const requiredEvent105Ids=["CASHUP-BUILDIUM-PROPERTY-0087","CASHUP-SUPCON-INDUSTRIAL-0088","CASHUP-WEBHR-PEOPLE-0089","CASHUP-LANO-GLOBAL-HR-0090","CASHUP-BRITISHCOUNCIL-EDU-0091"];
+const requiredEvent105Ids=["CASHUP-BUILDIUM-AFFILIATE-0053","CASHUP-SUPCON-INDUSTRIAL-0088","CASHUP-WEBHR-PEOPLE-0089","CASHUP-LANO-GLOBAL-HR-0090","CASHUP-BRITISHCOUNCIL-EDU-0091"];
 for(const id of requiredEvent105Ids){
  assert.ok(ids.has(id),"missing event-105 global prospect "+id);
  const p=registry.prospects.find(x=>x.id===id);
@@ -178,10 +178,10 @@ for(const id of requiredEvent107Ids){
  assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
  assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
 }
-assert.ok(registry.prospects.length>=99,"global revenue registry must retain at least 99 distinct prospects");
+assert.ok(registry.prospects.length>=94,"global revenue registry must retain at least 94 distinct unique programmes");
 assert.equal(new Set(registry.prospects.map(p=>p.brand.toLowerCase().replace(/[^a-z0-9]/g,""))).size,registry.prospects.length,"duplicate normalized brand/programme records must not inflate the prospect count");
 
-const requiredEvent106Ids=["CASHUP-TRYHACKME-CYBER-0092","CASHUP-ECCOUNCIL-LEARNING-0093","CASHUP-SENSIBO-SMART-HOME-0094","CASHUP-PIPEDRIVE-AFFILIATE-0095","CASHUP-AVOCA-HOME-SERVICES-0096","CASHUP-HARK-IIOT-0097"];
+const requiredEvent106Ids=["CASHUP-TRYHACKME-CYBER-0092","CASHUP-ECCOUNCIL-LEARNING-0093","CASHUP-SENSIBO-SMART-HOME-0061","CASHUP-PIPEDRIVE-AFFILIATE-0095","CASHUP-AVOCA-HOME-SERVICES-0096","CASHUP-HARK-IIOT-0097"];
 for(const id of requiredEvent106Ids){
  assert.ok(ids.has(id),"missing event-106 global prospect "+id);
  const p=registry.prospects.find(x=>x.id===id);
