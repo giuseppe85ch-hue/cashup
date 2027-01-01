@@ -1919,3 +1919,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Verifica:** modifica salvata tramite GitHub Contents API; nessun workflow run associato al commit push è stato ancora restituito al momento della registrazione. Il test non è quindi dichiarato PASS; occorre osservare CI sul nuovo head.
 - **Limite:** il test è un controllo statico della dashboard/registri, non prova l'implementazione end-to-end delle 33 divisioni o degli 89 moduli.
 - **Governance:** nessuna modifica al database live, merge, deploy produzione, pagamento, provider, spesa o impegno commerciale. PR resta da revisionare.
+
+
+## 2027-01-01 — CASHUP-20270101-CROSS-DIVISION-CI-SUITES-058
+- **Origine:** richiesta utente di procedere contemporaneamente su tutto l'ecosistema, tutte le 33 divisioni e le espansioni.
+- **Gap:** nel package.json erano già presenti numerosi test specifici per aree/divisioni (commerce, travel, mobility, sport, family, AI, finance, content, trust, globalization, opportunity discovery e altri), ma il workflow product-workspaces non li eseguiva come suite aggregate.
+- **Modifica:** aggiunto lo step CI Run CASHUP cross-division acceptance suites, che esegue in sequenza 34 script npm già esistenti, con fail-fast; ampliati i path filter a ecosystem/** e scripts/test-*.cjs, oltre ai gate precedenti di readiness, native Steps e games.
+- **Commit workflow:** 39276976b8b5388df9b7832b753c1a344bbcf10d.
+- **Verifica statica:** workflow riletto dal branch e presenza del gate confermata. Al momento della registrazione non è stato restituito alcun run GitHub Actions associato al commit push; esito test non ancora noto e non dichiarato PASS.
+- **Limite:** gli script verificano solo i comportamenti coperti dai rispettivi test; non attestano che tutte le 33 divisioni e tutti gli 89 moduli siano completi o release-ready. Nessun nuovo prodotto viene dichiarato operativo sulla sola base di questo wiring CI.
+- **Governance:** nessun merge, deploy produzione, modifica DB live, pagamento, attivazione provider, spesa o impegno commerciale.
