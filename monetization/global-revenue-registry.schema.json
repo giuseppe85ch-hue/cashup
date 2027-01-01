@@ -3635,6 +3635,62 @@
         "reversalTerms": "Confirm project cancellation, partial payment, refunds, disputes and clawbacks"
       },
       "contactRoute": "https://opeqsolutions.com/affiliate-program"
+    },
+    {
+      "id": "CASHUP-EASUNPOWER-ENERGY-0064",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "EASUNPOWER Affiliate Program",
+      "officialWebsite": "https://www.easunpower.com/pages/easunpower-affiliate-program",
+      "country": "Global programme; Italy publisher eligibility and contracting entity to confirm",
+      "region": "east_asia",
+      "sector": "energy_utilities",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Clearly disclosed affiliate listings and educational buying guides for solar inverters, batteries and energy storage products in CASHUP energy and home-technology catalogues.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "contacted",
+      "officialSourceUrl": "https://www.easunpower.com/pages/easunpower-affiliate-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises 5% commission on confirmed orders; product eligibility and net/gross basis to confirm.",
+        "Official page lists avy@easunpower.com as an affiliate contact; CASHUP sent a non-binding eligibility enquiry on 2027-01-01.",
+        "Italy acceptance, pre-incorporation publisher eligibility, app/PWA placement, audience requirements and tracking terms remain unconfirmed."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate commission on confirmed orders",
+        "currency": "EUR",
+        "rateOrFormula": "5% advertised; eligible product scope, commission base and settlement currency to confirm",
+        "attribution": "Tracking window and attribution rules not stated on reviewed page",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm cancellations, returns, refunds, fraud and commission reversals"
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "avy@easunpower.com; https://www.easunpower.com/pages/easunpower-affiliate-program",
+      "outreachStatus": "submitted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
