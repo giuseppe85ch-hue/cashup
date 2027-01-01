@@ -1806,3 +1806,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Esito:** aggiunti al registro `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md` Awin (30K+ brand dichiarati), KAYAK APIs, Priceline Partner Solutions, Expedia Group, Wego, Travala e IATICO.
 - **Distinzione:** i conteggi delle reti affiliate non equivalgono a opportunità uniche, idoneità CASHUP, approvazioni o ricavi. Le condizioni, le commissioni, le restrizioni di traffico incentivato e gli eventuali costi vanno verificati individualmente.
 - **Stato:** researched; no applications submitted through these newly identified routes; no legal terms accepted.
+
+## 2027-01-01 — CASHUP-20270101-PARTNER-AND-CI-AUDIT-038
+- **Origine:** prosecuzione della ricerca internazionale e controllo delle risposte Gmail / workflow GitHub.
+- **Ricerca:** aggiunti TryRewards (offerwall esplicitamente per game publisher/app owners), Fever (app/piattaforme per esperienze), Roamless (15% dichiarato e API per publisher idonei), Wego (affiliate/API), Airalo (fino al 10% dichiarato; app e cashback/loyalty ammessi come categorie) e impact.com Product Marketplace (600M+ prodotti dichiarati, 6,000+ active partners).
+- **Inbox verificata:** Tradedoubler ticket PS-2972 (presa in carico, risposta attesa fino a 5 giorni lavorativi); Adscend Media request 459283 (presa in carico); Partnerize request 719578 (presa in carico); Holafly auto-reply unattended mailbox; nessuna approvazione commerciale.
+- **Delivery:** Decathlon 550 5.1.1 non recapitata; PIA precedente destinatario affiliates@pia.com ha restituito mancata consegna. Entrambi esclusi dai contatti riusciti.
+- **CI:** GitHub Actions `product-workspaces.yml` ha restituito failure su run 53077798177, 53077807058, 53077820415 e 53077829796. Per gli ultimi quattro run verificati l'endpoint jobs ha restituito zero job records; causa non determinata. Nessuna dichiarazione di CI verde.
+- **Repository:** PR #47 ancora open/draft/non-merged; head 1325bd21585875341f21bfe2f3fb9eb7e9309774 al momento dell'audit.
+- **Limiti:** nessuna nuova candidatura inviata ai portali in questa sessione; nessuna approvazione, contratto, integrazione o ricavo dimostrato.
+- **Stato:** research updated; inbox audited; CI failure detected, root cause pending; release gates remain open.
