@@ -1829,3 +1829,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Nessun impegno:** nessun contratto, costo, iscrizione vincolante, esclusiva o integrazione accettata.
 - **CI:** sul commit 6235d6dd261575dcf684fd5a56737554c8a7d77b i check audit erano queued/in progress e Cloudflare Pages in progress alla lettura; non dichiarare completato.
 - **Stato:** 2 enquiries sent and Gmail-verified; no replies or approvals yet.
+
+## 2027-01-01 — CASHUP-20270101-SECURITY-AUDIT-ROOT-CAUSE-041
+- **Root cause audit failure verified from GitHub Actions job logs:** `Enforce production dependency audit` runs `npm audit` and exits 1 with 26 findings (25 moderate, 1 high). The high finding is `ws` versions 6.2.8, 7.5.15 and 8.23.2 in the lockfile, vulnerable to the two WebSocket DoS advisories. Other findings include `glob` and `@isaacs/nonrecursive-glob-match`; current root overrides are `glob:14.0.8` and `minimatch:11.0.25`, and the lock contains `@isaacs/nonrecursive-glob-match:1.1.0`.
+- **Fixed versions confirmed from security advisories:** `ws` 6.2.9 / 7.5.16 / 8.23.4; `glob` 14.0.9 for the backslash-root advisory, while other late-December glob advisories require 15.0.14; `minimatch` 11.0.23 and `@isaacs/nonrecursive-glob-match` 1.1.11 for GHSA-69rp-mmxg-f33g.
+- **No blind forced upgrade:** `npm audit fix --force` suggests Expo 58.1.5, a breaking major jump from the project's Expo 54.0.x line. Do not apply without a coordinated Expo/RN compatibility migration.
+- **Next engineering action:** create a dedicated security patch branch, use targeted semver overrides/lockfile regeneration for the patched ws/glob/minimatch dependencies, then run clean install, npm audit, Expo checks and the full relevant workspace/game suites. Do not suppress audit failures or weaken the gate.
+- **Partner activity:** 2 further non-binding enquiries sent and verified Gmail: KKday and Seyyah Mobile. Seyyah prepaid wallet is not approved and must not be funded. Pipeline records provider terms and links.
+- **Status:** exact audit cause identified; no dependency fix committed yet; no partner approval or reply verified.
