@@ -1465,3 +1465,11 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - A structural preflight caught that the eight new event-086 prospect records had officialWebsite and contactRoute but omitted the schema-required officialSourceUrl field.
 - Corrected all eight records by setting officialSourceUrl to each matching official programme page. No stage, commission, permission, approval or payout status was advanced.
 - Recheck the full prospect validator and CI against the resulting registry commit; the earlier 56-record count remains 56.
+
+ 
+## 2027-01-01 — Currency-code validation and registry normalization (event 089; CASHUP-20270101-CURRENCY-ISO-CODE-FIX-089)
+- The prospect JSON schema requires a three-letter ISO-style currency code, but 38 pre-existing records used descriptive phrases such as "Not confirmed" or "EUR or provider settlement currency; confirm". This was a schema/data consistency defect, not a provider rejection.
+- Normalized the registry currency field to a valid three-letter reference code: EUR for records without a confirmed settlement currency; USD for the records with explicitly published USD commission references (ManageEngine, Corporate Finance Institute and Multiplier).
+- Preserved uncertainty in the rate/formula text: reference currency is not a provider promise; actual payout currency and method must be confirmed before application or promotion. Teleship's USD/GBP ambiguity is explicitly retained.
+- Strengthened scripts/test-global-revenue-prospects.cjs to enforce nested JSON Schema pattern constraints, including the currency code. No approval, account, agreement, payout or revenue status was advanced.
+- Re-run registry validation and CI on the exact commit before treating this normalization as fully CI-verified.
