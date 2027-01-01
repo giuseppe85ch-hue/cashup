@@ -1186,3 +1186,14 @@ L'utente ha confermato di procedere con l'ampliamento e il miglioramento continu
 - La policy e l'indice correnti dichiarano 1.100 record, 600 record nel piano approvato e 500 proposte indicizzate. Le ulteriori 150 idee del nuovo backlog sono backlog-only, non indicizzate.
 - Corretto il validatore nel commit `07aa66a3d7e8a6c1ca5b8ef06ae4b32ef19d8021`. Nessun PASS CI per il commit correttivo viene anticipato o presunto.
 - Nessun contatore giochi/livelli modificato; nessun merge, deploy o intervento live.
+
+
+## 2027-01-01 — Conferma ampliamento integrale delle 33 divisioni
+
+L'utente ha confermato di procedere con l'ampliamento dell'intero ecosistema CASHUP. È stato aggiunto il programma `ecosystem/CASHUP_33_DIVISIONS_EXPANSION_PROGRAM_2027-01-01.md`, con iniziative proposte per tutte le 33 divisioni, piattaforma comune, ipotesi economiche, sicurezza, qualità e sequenza operativa.
+
+La conferma autorizza il lavoro di ideazione e integrazione documentale. Non costituisce autorizzazione generale a spese, contratti, firme, pagamenti, payout, cashback, attivazione provider, modifiche DB live, merge in produzione, deploy o pubblicazioni esterne. Per ciascuna azione resta necessaria l'approvazione specifica già prevista dalla governance.
+
+Restano invariati i target Games correnti: 90.000.000 giochi principali completi; 500.000 mini-giochi completi separati; 100.000.000.000 unità di progressione significative e realmente giocabili per ogni singolo titolo. Restano 345 famiglie e 600 categorie nel piano approvato (100 definite + 500 pianificate); le proposte sono separate e non automaticamente approvate. Tutte le 33 divisioni restano integre.
+
+Stati da non confondere: questo programma è documentazione/ideazione integrata; non prova che i prodotti siano implementati, verificati, live o redditizi. Nessun contatore di completamento è stato incrementato.
