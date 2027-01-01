@@ -170,3 +170,45 @@ assert.equal(blockedNodes["#merge-score"].textContent, "4", "gameplay must remai
 assert.equal(blockedNodes["#merge-undo"].disabled, false, "undo must remain available when browser storage throws");
 
 console.log("CASHUP tile-merging engine and one-step undo tests passed.");
+
+// Runtime regressions: corrupted challenge-only undo state must be discarded on restore.
+function bootWithStoredState(savedState) {
+  class Element {
+    constructor() { this.children=[]; this.listeners={}; this.dataset={}; this.style={}; this.disabled=false; this.textContent=""; this.value=""; }
+    addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+    append(child) { this.children.push(child); }
+    replaceChildren(...children) { this.children=children; }
+    setAttribute() {}
+    focus() {}
+  }
+  const ids=["merge-score","merge-best","merge-board","merge-status","merge-new","merge-undo","merge-challenges-toggle","merge-challenges"];
+  const nodes=Object.fromEntries(ids.map(id=>["#"+id,new Element()]));
+  const moves=["up","left","down","right"].map(direction=>{const b=new Element();b.dataset.move=direction;return b;});
+  const gameNode=new Element();
+  gameNode.querySelector=selector=>nodes[selector]||null;
+  gameNode.querySelectorAll=selector=>selector==="[data-move]"?moves:[];
+  let first=true;
+  const root={append(){}};
+  const document={getElementById(){return root;},createElement(){if(first){first=false;return gameNode;}return new Element();}};
+  const store=new Map([["cashup_game_state_merge-2048",JSON.stringify(savedState)]]);
+  const localStorage={getItem(key){return store.has(key)?store.get(key):null;},setItem(key,value){store.set(key,String(value));}};
+  vm.runInNewContext(ui,{
+    document,window:{dispatchEvent(){},CashupMerge2048:game,CashupMerge2048Challenges:challengePack},
+    localStorage,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options&&options.detail;}},
+    Math:deterministicMath,Array,String,Number
+  });
+  return nodes["#merge-status"].textContent;
+}
+const cleanBoard=Array(16).fill(0);
+const invalidStandardUndo={
+  board:cleanBoard,score:0,ended:false,recorded:false,challengeId:null,challengeMoves:0,
+  undoState:{board:cleanBoard,score:0,challengeMoves:1}
+};
+assert.match(bootWithStoredState(invalidStandardUndo),/^Nuova partita/,"standard-game restore must discard challenge-only undo counters");
+const limitedChallenge=challengePack.challenges[0];
+const invalidChallengeUndo={
+  board:cleanBoard,score:0,ended:false,recorded:false,challengeId:limitedChallenge.id,challengeMoves:0,
+  undoState:{board:cleanBoard,score:0,challengeMoves:limitedChallenge.maxMoves+1}
+};
+assert.match(bootWithStoredState(invalidChallengeUndo),/^Nuova partita/,"challenge restore must discard undo counters above the challenge move limit");
+
