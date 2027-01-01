@@ -1005,3 +1005,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Commit workflow: `66f07646a04c6353c5a8df421158e6cc19594901`.
 - Esito CI sul nuovo head: non ancora disponibile alla registrazione; non dichiarare il test superato finché non è osservato.
 - Changelog append-only: evento `CASHUP-20270101-ECOSYSTEM-READINESS-CI-GATE-057`.
+
+
+## 2027-01-01 — Cross-division acceptance CI suites
+- Il workflow product-workspaces esegue 34 test npm già presenti nel package.json per aree e divisioni trasversali, oltre ai gate specifici già presenti.
+- I path filter coprono ecosystem/** e scripts/test-*.cjs.
+- Commit workflow: 39276976b8b5388df9b7832b753c1a344bbcf10d.
+- CI sul nuovo commit: non ancora restituita dal servizio al checkpoint; non dichiarare i test superati finché non viene letto l'esito.
+- Changelog append-only: CASHUP-20270101-CROSS-DIVISION-CI-SUITES-058.
