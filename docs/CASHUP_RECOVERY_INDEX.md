@@ -1289,3 +1289,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Extended the Step Arena with a rolling 35-day personal best and a seven-day step total, derived only from locally stored daily totals and the current device-reported count.
 - Kept the figures explicitly local and non-redeemable. They do not establish validated movement, verified competition results or eligibility for points/cashback.
 - Extended the Steps Arena regression suite to require the two new metrics. The index.html change is included in the product-workspaces workflow path filters; verify the resulting workflow run on its exact code commit.
+
+ 
+## 2027-01-01 — EASUNPOWER energy affiliate prospect and outreach reconciliation (event 095; CASHUP-20270101-EASUNPOWER-ENERGY-095)
+- Added CASHUP-EASUNPOWER-ENERGY-0064 from its official affiliate page. The page advertises 5% commission on confirmed orders and lists avy@easunpower.com for affiliate enquiries; Italy eligibility, tracking, payout terms and incentivised-placement permissions remain unconfirmed.
+- Reconciled the prospect to the verified non-binding email sent to avy@easunpower.com on 2027-01-01: stage contacted, outreachStatus submitted, responseStatus none, approval not applied, agreement none.
+- Extended scripts/test-global-revenue-prospects.cjs to require the EASUNPOWER record and its actual sent-email status. Registry total is now 64 unique records.
+- No account, approval, campaign, agreement, purchase, integration, spend or revenue is claimed.
