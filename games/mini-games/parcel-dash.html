@@ -42,10 +42,10 @@ button:focus-visible{outline:3px solid #ffd76b;outline-offset:3px}button.primary
   let state,raf=0,last=0,spawn=0,remaining=DURATION,objects=[],running=false,paused=false;
   let best=0;try{best=Number(localStorage.getItem("cashup_parcel_dash_best")||0)||0;}catch{}
   bestNode.textContent=String(best);
-  function reset(){state={lane:1,score:0,collisions:0,combo:0};remaining=DURATION;objects=[];spawn=0;scoreNode.textContent="0";comboNode.textContent="0";timeNode.textContent=String(DURATION);running=true;paused=false;pauseButton.disabled=false;pauseButton.textContent="Pausa";last=0;status.textContent="Partita in corso: concatena le consegne per aumentare il moltiplicatore. Evita i blocchi.";cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
-  function togglePause(){if(!running)return;paused=!paused;pauseButton.textContent=paused?"Riprendi":"Pausa";status.textContent=paused?"Partita in pausa. Premi Riprendi o Spazio per continuare.":"Partita ripresa: continua la tua serie di consegne.";if(paused){cancelAnimationFrame(raf);}else{last=0;raf=requestAnimationFrame(frame);}}
+  function reset(){state={lane:1,score:0,collisions:0,combo:0};remaining=DURATION;objects=[];spawn=0;scoreNode.textContent="0";comboNode.textContent="0";timeNode.textContent=String(DURATION);running=true;paused=false;pauseButton.disabled=false;pauseButton.textContent="Pausa";pauseButton.setAttribute("aria-pressed","false");last=0;status.textContent="Partita in corso: concatena le consegne per aumentare il moltiplicatore. Evita i blocchi.";cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
+  function togglePause(){if(!running)return;paused=!paused;pauseButton.textContent=paused?"Riprendi":"Pausa";pauseButton.setAttribute("aria-pressed",String(paused));status.textContent=paused?"Partita in pausa. Premi Riprendi o Spazio per continuare.":"Partita ripresa: continua la tua serie di consegne.";if(paused){cancelAnimationFrame(raf);}else{last=0;raf=requestAnimationFrame(frame);}}
   function move(delta){if(!running||paused)return;state.lane=Math.max(0,Math.min(2,state.lane+delta));draw();}
-  function finish(){running=false;paused=false;pauseButton.disabled=true;pauseButton.textContent="Pausa";cancelAnimationFrame(raf);const result=state.score;status.textContent="Partita terminata! Punteggio "+result+". Premi Inizia / Riprova per giocare ancora.";if(result>best){best=result;bestNode.textContent=String(best);try{localStorage.setItem("cashup_parcel_dash_best",String(best));}catch{}}}
+  function finish(){running=false;paused=false;pauseButton.disabled=true;pauseButton.textContent="Pausa";pauseButton.setAttribute("aria-pressed","false");cancelAnimationFrame(raf);const result=state.score;status.textContent="Partita terminata! Punteggio "+result+". Premi Inizia / Riprova per giocare ancora.";if(result>best){best=result;bestNode.textContent=String(best);try{localStorage.setItem("cashup_parcel_dash_best",String(best));}catch{}}}
   function draw(){
     ctx.clearRect(0,0,720,405);ctx.fillStyle="#1d5138";ctx.fillRect(0,0,720,405);
     ctx.fillStyle="#343c3c";ctx.fillRect(150,0,420,405);
@@ -63,6 +63,7 @@ button:focus-visible{outline:3px solid #ffd76b;outline-offset:3px}button.primary
   }
   document.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click",()=>move(Number(b.dataset.move))));
   document.getElementById("start").addEventListener("click",reset);pauseButton.addEventListener("click",togglePause);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&running&&!paused)togglePause();});
   window.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();togglePause();return;}if(["ArrowLeft","ArrowRight","a","A","d","D"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"||e.key.toLowerCase()==="a"?-1:1);}});
   draw();
 })();
