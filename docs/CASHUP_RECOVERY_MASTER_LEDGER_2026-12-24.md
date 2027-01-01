@@ -1361,3 +1361,10 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Global coverage: Europe/EEA, UK, North America, Latin America, Middle East, East/South/Southeast Asia, Oceania and Africa. Mainland China and other restricted markets require local availability, platform, data, payment and legal verification; no assumed eligibility.
 - Controls: no unapproved spend, no unlicensed financial intermediation, no cashback without written partner permission and confirmed partner funding, no personal-data resale, no mass unsolicited email, no revenue claim without reconciled payout. Directory listing/auto-reply is not approval; a commission rate is not realised revenue.
 - No new partner emails were sent in this implementation step. No partner approvals, contracts, account activations, paid campaigns, integrations, payouts or revenue were created. Existing PR #50 remains the open draft vehicle; no merge or production deployment.
+
+
+## Append-only — 2027-01-01 — CASHUP-20270101-GLOBAL-REVENUE-REGISTRY-075
+- Added `scripts/test-global-revenue-registry.cjs` to validate the global revenue taxonomy, uniqueness of stages/models/regions/sectors, required evidence, key legal/financial guardrails and the empty prospect seed (no fabricated partner pipeline).
+- Added `test:global-revenue-registry` to `package.json` and wired it into `.github/workflows/product-workspaces.yml`; workflow path filters now include `monetization/**` and the new test file.
+- The suite verifies the commercial strategy includes direct media, programmatic, affiliate, CASHUP SaaS/IP, digital asset licensing, regional expansion and launch gates. It does not activate monetization or establish partner eligibility.
+- Code/CI wiring only. CI result must be read from the actual workflow run; no local execution or CI pass is claimed here. No new outreach, account activation, spend, contract, production deployment, PR merge or revenue.
