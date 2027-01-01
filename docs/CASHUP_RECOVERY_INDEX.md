@@ -973,3 +973,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Verifica GitHub Actions sul nuovo head: security verification run `53081106227` success; product-workspaces run `53081106151` job success. La finalizzazione del run e l'eventuale build Kotlin/Android vanno verificati separatamente; nessun test fisico su dispositivo eseguito.
 - PR #50 resta open/draft/unmerged; nessun merge, deploy, modifica DB live, attivazione premi o spesa.
 - Evento append-only: `CASHUP-20270101-STEPS-CALLBACK-SCOPE-FIX-053`.
+
+
+## 2027-01-01 — integrazione test nativi Steps nel CI
+- Aggiornato `.github/workflows/product-workspaces.yml`: i path filter includono il servizio Kotlin Steps, il bridge nativo, il test statico, `App.js` e `index.html`.
+- Aggiunto lo step `Validate CASHUP native step-counter diagnostics` (`npm run test:native-steps`) al workflow, così le modifiche a questi file attivano il controllo e il test viene eseguito in CI.
+- Commit workflow: `df490e1fe3d7b1775bbc08adcb502ec4c8e3a862`; run product-workspaces `53081266648` queued al checkpoint.
+- Nessuna build Android/Kotlin e nessuna prova fisica dichiarate; PR #50 resta draft/open/unmerged.
+- Evento append-only: `CASHUP-20270101-STEPS-CI-GATE-054`.
