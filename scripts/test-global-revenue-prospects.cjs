@@ -82,6 +82,17 @@ assert.ok(registry.prospects.length>=69,"global revenue registry must retain at 
 assert.ok(registry.prospects.length>=74,"global revenue registry must retain at least 74 distinct prospects");
 assert.ok(registry.prospects.length>=79,"global revenue registry must retain at least 79 distinct prospects");
 assert.ok(registry.prospects.length>=82,"global revenue registry must retain at least 82 distinct prospects");
+assert.ok(registry.prospects.length>=86,"global revenue registry must retain at least 86 distinct prospects");
+const requiredEvent104Ids=["CASHUP-UQPAY-APAC-0083","CASHUP-TRANSWAP-APAC-0084","CASHUP-AIRWALLEX-GLOBAL-0085","CASHUP-SOLAX-ENERGY-0086"];
+for(const id of requiredEvent104Ids){
+ assert.ok(ids.has(id),"missing event-104 global prospect "+id);
+ const p=registry.prospects.find(x=>x.id===id);
+ assert.equal(p.stage,"researched",id+" must remain researched until contacted");
+ assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
+ assert.equal(p.approvalStatus,"not_applied",id+" must not imply programme approval");
+ assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
+}
+
 const requiredEvent103Ids=["CASHUP-NOMAD-ESIM-0080","CASHUP-VYNK-ESIM-0081","CASHUP-HELLOSAFE-INSURANCE-0082"];
 for(const id of requiredEvent103Ids){
  assert.ok(ids.has(id),"missing event-103 global prospect "+id);
