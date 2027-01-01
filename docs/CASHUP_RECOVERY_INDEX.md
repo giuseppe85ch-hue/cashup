@@ -1550,3 +1550,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Preserved dated historical launch-scope decisions and their chronology; no prototype was promoted to release-approved status. Current evidence remains five documented playable mini-game prototypes and zero release-verified mini-games.
 - Latest PR #50 head before this documentation change had successful product-workspaces and dependency-security workflow runs. The product-workspaces job explicitly passed its game-catalogue validation and the expanded ecosystem-contract job; this does not establish runtime/device QA or complete game releases.
 - No production deployment, release approval, partner activation, spending or financial commitment occurred.
+
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-COMBO-PAUSE-129
+- Expanded the existing Parcel Dash prototype with pause/resume (button and Spacebar) and a delivery combo multiplier capped at 5×; each obstacle collision resets the combo. The existing 45-second, three-lane delivery loop and local best-score persistence remain.
+- Extended `scripts/test-parcel-dash.cjs` with source-regression assertions for multiplier calculation, combo reset and pause controls. The test is already wired into the mini-game test script; no CI pass is claimed until a run for this exact head completes.
+- Updated the mini-game register description. Parcel Dash remains a prototype; current evidence remains five playable mini-game prototypes and zero release-verified mini-games. Runtime/browser/device/accessibility QA is still required.
+- No production release, deployment, partner activation, spending or financial commitment occurred.
