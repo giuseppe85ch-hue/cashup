@@ -989,3 +989,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Il workflow contiene ora il gate statico per le modifiche a servizio/bridge/app e UI Steps. Non è una build Kotlin/Android né una prova fisica del contapassi.
 - PR #50 resta open/draft/unmerged, 24 commits ahead / 0 behind rispetto al ramo di lavoro PR #47; nessun deploy produzione, DB live, premi o spese.
 - Evento append-only: `CASHUP-20270101-STEPS-CI-PASS-055`.
+
+
+## 2027-01-01 — Inventario integrato 33 divisioni e 89 moduli
+- Creato `CASHUP_INTEGRATED_33_DIVISIONS_AND_EXPANSIONS_EXECUTION_2027-01-01.md`.
+- Verificati direttamente i registri del branch: 33 divisioni, 89 moduli, 89 mapping modulo→divisione, copertura 33/33; stati moduli 1 active, 10 beta, 78 planned.
+- Il nuovo inventario conserva tutte le divisioni e rende esplicite le espansioni di prodotto, app, servizi e funzioni trasversali, con tranche di completamento e gate.
+- È una baseline di lavoro e non certifica che i moduli o le divisioni siano operativi.
+- Commit iniziale documento: `27fddab62e307c6d30ea3a00852f813e7485c983`; gli aggiornamenti di indice e changelog seguono in questa tranche.
