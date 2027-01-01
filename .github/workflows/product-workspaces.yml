@@ -123,6 +123,7 @@ jobs:
         run: |
           set -e
           npm run test:arcade-expansion
+          npm run test:steps-arena
           npm run test:arcade-favorites
           npm run test:merge-2048
           npm run test:game-factory
