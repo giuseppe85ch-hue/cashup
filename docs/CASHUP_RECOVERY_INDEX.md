@@ -1046,3 +1046,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Security audit PR run `53082541939` completed/success.
 - PR #50 resta open/draft/unmerged; nessuna attivazione live o deploy produzione.
 - Evento append-only: `CASHUP-20270101-CI-COVERAGE-GUARD-PASS-062`.
+
+
+## 2027-01-01 — Registry integrity hardening
+- Rafforzato `scripts/test-ecosystem-readiness.cjs` per validare i registri 33 divisioni, 89 moduli, 89 mapping e 445 workspace, unicità, riferimenti, criteri e prove richieste.
+- Corrette otto readiness nelle specifiche che erano `planned` mentre il registro canonico moduli e la tracciabilità economica le indicavano `beta`; nessuna promozione di stato oltre il valore già presente nel registro.
+- Commit: specifiche `5942d32a4707f19a6a29ccc1950e071d99ad5f38`; test `61c71be14d862bde766f7209a9c55623faf419c8`.
+- CI aggiornata ancora pending/queued al checkpoint; esito non dichiarato.
+- Evento append-only: `CASHUP-20270101-REGISTRY-INTEGRITY-HARDENING-063`.
