@@ -24,6 +24,8 @@ assert.match(ui, /undoState = \{ board: board\.slice\(\), score, challengeMoves 
 assert.match(ui, /challengeId:activeChallenge\?activeChallenge\.id:null,challengeMoves/, "saved state must retain the active challenge and move count");
 assert.match(ui, /challengeMoves=undoState\.challengeMoves \|\| 0/, "undo must restore the challenge move count");
 assert.match(ui, /saved\.challengeId && \(!restoredChallenge \|\| saved\.challengeMoves > restoredChallenge\.maxMoves\)/, "restore must reject unknown or impossible challenge state");
+assert.match(ui, /!restoredChallenge && \(saved\.challengeMoves \|\| 0\) !== 0/, "standard-game saves must not retain challenge-only move counters");
+assert.match(ui, /saved\.undoState && \(saved\.undoState\.challengeMoves \|\| 0\) > \(restoredChallenge \? restoredChallenge\.maxMoves : 0\)/, "undo snapshots must not restore impossible challenge counters or challenge state into standard play");
 assert.match(ui, /if\(ended \|\| !undoState\) return/, "undo must be unavailable without a saved move or after game end");
 assert.match(ui, /board=undoState\.board; score=undoState\.score; challengeMoves=undoState\.challengeMoves \|\| 0; undoState=null/, "undo must restore board, score and challenge moves exactly once");
 assert.match(ui, /undoState=null;\s*spawn\(\); spawn\(\)/, "a new game must clear previous undo history");
