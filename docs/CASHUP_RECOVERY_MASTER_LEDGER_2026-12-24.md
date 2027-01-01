@@ -1223,3 +1223,12 @@ L'utente ha ribadito esplicitamente che la data fissata per CASHUP è il **7 gen
 La pianificazione deve accelerare il lavoro parallelo su tutte le 33 divisioni, preservando integralmente lo scope approvato. Alla data fissata, ogni elemento privo di prove adeguate di implementazione, test, sicurezza, conformità, operatività o release readiness deve restare esplicitamente pending/blocked; la sola data non autorizza a dichiararlo completo. I target Games restano soggetti a conteggi e prove indipendenti.
 
 La conferma della data non autorizza spese, contratti, pagamenti, attivazioni provider, modifiche DB live, merge, deploy, invii agli store o pubblicazioni esterne senza le approvazioni specifiche previste.
+
+
+## Append-only update — 2027-01-01 — CASHUP-20270101-DEADLINE-AND-GAME-BOARD-034
+
+- User reconfirmation: CASHUP target date is fixed at 2027-01-07. It governs planning and the evidence-based release decision; it is not proof or a guarantee that every scope item will be complete.
+- Reconciled the 33-division execution board with the latest approved Games targets: 90,000,000 distinct complete main games; 500,000 distinct complete mini-games separately; 100,000,000,000 meaningful playable progression units for each individual game, including mini-games.
+- Board JSON parsed successfully and contains 33 divisions. The board explicitly retains zero release-verified titles and unmet targets; concepts and prototypes are excluded from release counts.
+- Append-only changelog event: `CASHUP-20270101-DEADLINE-AND-GAME-BOARD-034`; recovery index updated.
+- No gameplay implementation or increase in verified counts is claimed. No merge/deploy, production database mutation, spend, contract, provider activation or external publication.
