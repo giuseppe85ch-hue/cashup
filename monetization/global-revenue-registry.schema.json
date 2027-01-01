@@ -5259,6 +5259,347 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-TRYHACKME-CYBER-0092",
+      "legalEntity": "TryHackMe contracting entity to confirm",
+      "brand": "TryHackMe Partner Programme",
+      "officialWebsite": "https://tryhackme.com/affiliates",
+      "country": "Global",
+      "region": "united_kingdom",
+      "sector": "cybersecurity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP digital-skills and cybersecurity learning discovery placements; suitability of app traffic and reward-based placement requires written approval.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://tryhackme.com/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Apply through Impact; applications reviewed regularly.",
+        "Official programme states up to 5% commission on tracked subscriptions.",
+        "Target partners include cyber/IT publishers, student and career communities, creators and closed user groups; CASHUP fit is subject to review."
+      ],
+      "payoutTerms": {
+        "model": "Commission on verified tracked subscriptions",
+        "currency": "USD",
+        "rateOrFormula": "Up to 5%; currency and commission base to confirm",
+        "attribution": "Impact tracked subscription conversions; attribution window to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm",
+        "reversalTerms": "Confirm refunds, renewals, cancellations, self-referrals and invalid traffic."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italy publisher eligibility, payout currency/minimum, tax/VAT, GDPR, education advertising and any restrictions on incentivised traffic.",
+      "privacyReview": "required",
+      "contactRoute": "https://tryhackme.com/affiliates; partnerships@tryhackme.com",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-ECCOUNCIL-LEARNING-0093",
+      "legalEntity": "EC-Council contracting entity to confirm",
+      "brand": "EC-Council Learning Affiliate Program",
+      "officialWebsite": "https://affiliate.eccouncil.org/",
+      "country": "United States / international",
+      "region": "north_america",
+      "sector": "cybersecurity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP professional-learning catalogue and qualified referrals for cybersecurity certification and training; no claim that CASHUP is an accredited training provider.",
+      "revenueModels": [
+        "cpa",
+        "course_sales"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://affiliate.eccouncil.org/become-an-affiliate",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official application accepts websites, social channels and platforms with substantial cybersecurity/technology audiences.",
+        "Commission is advertised for successful course sales but no numeric rate is published on the public page.",
+        "Training partners, academic partners and distributors are also invited; approval and commercial terms must be confirmed."
+      ],
+      "payoutTerms": {
+        "model": "Commission per successful eligible course sale",
+        "currency": "USD",
+        "rateOrFormula": "Rate not publicly disclosed; request current schedule",
+        "attribution": "Affiliate tracking platform, attribution window and eligible sale definitions to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm",
+        "reversalTerms": "Confirm refunds, chargebacks, course cancellations, tax and attribution rules."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italy/global publisher acceptance, VAT/tax forms, certification-mark usage, education claims and privacy requirements.",
+      "privacyReview": "required",
+      "contactRoute": "https://affiliate.eccouncil.org/become-an-affiliate",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-SENSIBO-SMART-HOME-0094",
+      "legalEntity": "Sensibo contracting entity to confirm",
+      "brand": "Sensibo Affiliate Program",
+      "officialWebsite": "https://sensibo.com/pages/sensibo-affiliates",
+      "country": "Global; worldwide partnerships stated",
+      "region": "europe_eea",
+      "sector": "home_property",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP smart-home/energy-saving marketplace product referrals for eligible Sensibo devices; avoid unsupported energy-savings claims.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://sensibo.com/pages/sensibo-affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page states worldwide affiliate availability and application by form or Rakuten network.",
+        "Advertises 25% commission on referred sales, with higher rates potentially available based on performance.",
+        "Monthly payments through Rakuten are stated; confirm Italian publisher acceptance, network account, attribution and product exclusions."
+      ],
+      "payoutTerms": {
+        "model": "Commission on referred product sales",
+        "currency": "USD",
+        "rateOrFormula": "25% advertised, with possible performance-based increases; currency and eligible order basis to confirm",
+        "attribution": "Rakuten affiliate tracking; cookie window not stated on page",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm",
+        "reversalTerms": "Confirm returns, cancellations, shipping exclusions, tax and commission reversals."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italy fulfilment/territory, payout currency/minimum, VAT/invoicing, consumer claims and GDPR consent requirements.",
+      "privacyReview": "required",
+      "contactRoute": "https://sensibo.com/pages/sensibo-affiliates",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-PIPEDRIVE-AFFILIATE-0095",
+      "legalEntity": "Pipedrive contracting entity to confirm",
+      "brand": "Pipedrive Affiliate Partnership",
+      "officialWebsite": "https://www.pipedrive.com/",
+      "country": "Global; eligibility subject to approval",
+      "region": "europe_eea",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP B2B software marketplace and business productivity referrals; separate solution-provider and technology-integration tracks are not presumed approved.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.pipedrive.com/en/affiliate-partnership",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme states no signup fee and no minimum sales requirement.",
+        "Published tiers: 20% revenue share for first 12 months; 30% for qualifying growth tier; custom amount for power tier.",
+        "90-day cookie window is advertised; Growth tier requires 2–5 sales/month for at least six consecutive months, Power tier 6+."
+      ],
+      "payoutTerms": {
+        "model": "Revenue share on new paying customers",
+        "currency": "USD",
+        "rateOrFormula": "20% for first 12 months at entry tier; 30% at Growth tier; custom at Power tier",
+        "attribution": "90-day cookie; PartnerStack tracking; precise eligible revenue base to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm",
+        "reversalTerms": "Confirm cancellations, refunds, discounts, taxes, customer churn and commission clawbacks."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, payout terms, VAT/invoicing, GDPR, brand bidding and paid-search restrictions.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.pipedrive.com/en/affiliate-partnership",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-AVOCA-HOME-SERVICES-0096",
+      "legalEntity": "Avoca contracting entity to confirm",
+      "brand": "Avoca Partner Program",
+      "officialWebsite": "https://www.avoca.ai/",
+      "country": "United States / international partners to confirm",
+      "region": "north_america",
+      "sector": "home_property",
+      "commercialRoute": "reseller",
+      "proposedPlacement": "Potential CASHUP home-services SaaS referral and integration channel; Affiliate tier described as no-requirement/no-commitment, strategic and alliance tiers have activity commitments.",
+      "revenueModels": [
+        "lead_generation",
+        "reseller_margin",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.avoca.ai/partnership-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page identifies affiliate, strategic and alliance partner tiers for home-services AI.",
+        "Affiliate tier is described as having no requirements and no commitment; strategic and alliance tiers include recurring referral and co-marketing commitments.",
+        "No public commission rate or Italian territory eligibility found; negotiate in writing before any lead sharing or integration."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate referrals or negotiated strategic/alliance commercial terms",
+        "currency": "USD",
+        "rateOrFormula": "No public rate disclosed; request written affiliate schedule",
+        "attribution": "Lead/referral registration and accepted customer definition to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm",
+        "reversalTerms": "Confirm duplicate leads, qualification, contract conversion, customer churn and payment reversals."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italy service-market coverage, data controller/processor roles, consent for lead sharing, consumer marketing, VAT and cross-border transfer requirements.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.avoca.ai/partnership-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-HARK-IIOT-0097",
+      "legalEntity": "Hark Systems contracting entity to confirm",
+      "brand": "Hark Industrial IoT Partner Program",
+      "officialWebsite": "https://harksys.com/",
+      "country": "United Kingdom / international partner regions to confirm",
+      "region": "united_kingdom",
+      "sector": "industrial_logistics",
+      "commercialRoute": "reseller",
+      "proposedPlacement": "CASHUP industrial IoT marketplace and qualified system-integrator referrals; only offer technical delivery through qualified partners, not claim CASHUP has integration certification.",
+      "revenueModels": [
+        "reseller_margin",
+        "enterprise_license",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://harksys.com/partners/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme supports influence partners, system integrators and organisations seeking to resell or build complementary IIoT solutions.",
+        "Programme describes new software revenue channels and partner enablement; commercial rate card is provided through programme materials rather than public page.",
+        "No generic passive affiliate commission or Italy territory acceptance confirmed."
+      ],
+      "payoutTerms": {
+        "model": "Negotiated reseller, influence or solution-partner commercial terms",
+        "currency": "GBP",
+        "rateOrFormula": "No public commission or margin disclosed; request partner pack and regional terms",
+        "attribution": "Partner-registered opportunities and software/customer contract attribution to confirm",
+        "threshold": "Not stated; confirm",
+        "schedule": "Not stated; confirm",
+        "reversalTerms": "Confirm delivery obligations, service levels, support, warranties, customer non-payment and channel conflict."
+      },
+      "costs": {
+        "upfront": "No published fee confirmed; verify before applying; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm UK/EU entity, VAT, data residency, industrial cybersecurity, OT safety, export controls and partner technical qualification.",
+      "privacyReview": "required",
+      "contactRoute": "https://harksys.com/partners/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
