@@ -92,3 +92,31 @@ Research captured; no portal signup, legal terms acceptance, paid activation, in
 | IATICO | Explicit application routes for white-label, API, supplier, airline and technology partners | https://iatico.com/become-a-partner | Researched; no application submitted |
 
 Awin's 30,000+ figure is a network-wide brand count, not 30,000 guaranteed or approved CASHUP opportunities. Individual programme availability, geographic eligibility, traffic requirements, incentive restrictions, fees and approval must be checked in-platform. Likewise, API and white-label providers may require technical, commercial, legal and financial due diligence before any integration.
+
+### Additional official publisher / app partner routes — 2027-01-01
+| Channel | Fit for CASHUP | Official route | Status |
+|---|---|---|---|
+| TryRewards | Explicitly invites game publishers and app owners to embed an offerwall; SDK or tracking-link route; platform review required | https://www.tryrewards.com/en/affiliate-partner | Researched; application not submitted |
+| Fever | Accepts active websites, platforms, apps or digital channels; offers tracking links, feeds, widgets and approved integrations for experiences/events | https://business.feverup.com/en/partner-programs/affiliate-program/ | Researched; application not submitted |
+| Roamless | Advertises 15% commission on qualified eSIM purchases; explicitly accepts apps/comparison platforms and says API may be available to qualifying partners | https://roamless.com/partnerships | Researched; application not submitted |
+| Wego | Affiliate route for API and non-API partners; commission depends on completed booking journey | https://company.wego.com/affiliate-program | Researched; application not submitted |
+| Airalo | Official affiliate route advertises up to 10%; lists technology/travel apps and cashback/loyalty platforms among eligible partner types | https://www.airalo.com/m/resources/airalo-affiliate-program/ | Prior enquiry sent; no programme approval established |
+| impact.com Product Marketplace | Official marketplace says it offers discovery of 600M+ products; app publishers can access 6,000+ active partners and apply to brands | https://impact.com/Partners/ | Researched; signup not performed |
+
+### Inbound responses and ticket audit — 2027-01-01
+- Tradedoubler: support acknowledged publisher enquiry, ticket **PS-2972**, target response up to 5 working days. This is an acknowledgement only, not approval.
+- Adscend Media: support acknowledged offerwall enquiry, request **459283**; awaiting review. This is not approval.
+- Partnerize: support acknowledged enquiry, request **719578**; awaiting review. This is not approval.
+- Holafly: automated unattended-mailbox response only; no substantive reply.
+- Decathlon: delivery failure confirmed by Gmail, SMTP 550 5.1.1; do not count as delivered.
+- PIA: previous email to affiliates@pia.com returned a delivery failure; do not count as delivered.
+- No positive partner decision, accepted application, signed agreement, live integration or earned revenue evidenced in the inbox review.
+
+### CI and repository gate audit — 2027-01-01
+- New GitHub Actions notifications report failures for `.github/workflows/product-workspaces.yml` at run IDs 53077798177, 53077807058, 53077820415 and 53077829796. The last run is for commit 1325bd21585875341f21bfe2f3fb9eb7e9309774.
+- GitHub REST jobs endpoint for the last four inspected runs returned `total_count: 0` and an empty jobs array. Thus no job-level failure message was available; root cause remains undetermined.
+- Workflow file `.github/workflows/product-workspaces.yml` was fetched and is present, but the available evidence is insufficient to identify why these runs concluded failure. Do not mark CI green or guess the cause.
+- PR #47 remains open, draft, unmerged; head is 1325bd21585875341f21bfe2f3fb9eb7e9309774 at the time of this audit.
+
+### Status discipline
+Only platform research, support-ticket acknowledgements and documentation are evidenced in this update. No application was submitted to TryRewards, Fever, Roamless, Wego, Airalo or impact.com in this session. No partner agreement or division release gate is complete on the basis of these actions.
