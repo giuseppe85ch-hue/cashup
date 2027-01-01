@@ -2596,3 +2596,8 @@ undefined
 - The `product-workspaces` workflow includes `test:brick-orbit` and the expanded ecosystem contract suites. This confirms those CI suites passed on this head; it does not establish manual device QA, release approval, completion of all 33 divisions, or completion of the game catalogue.
 - PR #50 remains open, draft and unmerged. No deployment, reward/payment activation, spending or commercial commitment.
 undefined
+
+## 2027-01-02 — CASHUP-20270102-PARCEL-DASH-LIVES-148
+- Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
+- Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
+- Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
