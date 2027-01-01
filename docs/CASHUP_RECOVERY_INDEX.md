@@ -939,3 +939,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Run 53078638623: npm audit zero vulnerabilities; clean npm ci, dependency tree and Expo config passed; quality suite 138/139 due stale game catalog validator counts.
 - Corrected `scripts/validate-games.mjs` to 1,100 index records (100 existing / 500 planned / 500 proposed) matching the authoritative index/policy. New run 53078751862 queued at checkpoint.
 - Event: `CASHUP-20270101-DEPENDENCY-VALIDATION-043` in append-only changelog.
+
+
+## Dependency hardening — full validation passed — 2027-01-01
+- Run 53078751862: npm audit zero vulnerabilities; clean npm ci, patched dependency tree, Expo config all passed; CASHUP quality suite 139/139 PASS, 0 FAIL.
+- Validator aligned to authoritative 1,100 game discovery records (100 existing / 500 planned / 500 proposed).
+- A follow-up run 53078884383 is validating the gated package-lock commit to the isolated security branch. PR #48 remains draft/unmerged.
+- Event: `CASHUP-20270101-DEPENDENCY-AND-QUALITY-PASS-044`.
