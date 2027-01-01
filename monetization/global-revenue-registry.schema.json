@@ -649,21 +649,23 @@
         "cpa"
       ],
       "stage": "researched",
-      "officialSourceUrl": "https://www.airalo.com/m/resources/airalo-affiliate-program/",
+      "officialSourceUrl": "https://partners.airalo.com/solutions/affiliates",
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
       "publisherRequirements": [
-        "Official programme states free signup via Impact.com; intended for travel creators, professionals, apps, traditional affiliates and cashback/loyalty publishers.",
-        "Published standard commission up to 10%; rates may vary by promotional method. Confirm CASHUP-specific rate and territory before applying."
+        "Official programme is free to join through Impact.com and explicitly welcomes travel apps, technology partners, cashback/loyalty programmes, comparison sites and traditional affiliates.",
+        "Published standard commission is 10% of successful sale value after discounts; rate may vary by promotional method.",
+        "Payments through Impact to bank account or PayPal; official partner page states monthly payout on the 28th following month and USD 15 minimum; PayPal incurs 2% fee.",
+        "Affiliate programme and consumer referral/Airmoney programme are separate; obtain written confirmation before using CASHUP points or cashback as an incentive."
       ],
       "payoutTerms": {
-        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
-        "currency": "EUR",
-        "rateOrFormula": "Up to 10% published standard commission per successful referral; programme says rates may vary. Registry currency is a reference code only; confirm actual settlement currency with the provider before applying or promoting. Provider payout currency was not confirmed in the reviewed source.",
-        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
-        "threshold": "Not stated on reviewed page",
-        "schedule": "Managed via Impact.com; confirm payout method, threshold and timing.",
-        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+        "model": "Affiliate commission on completed eSIM sale",
+        "currency": "USD",
+        "rateOrFormula": "Standard 10% of final sale value after discounts; promotional method may change rate",
+        "attribution": "Impact tracking; precise cookie and cross-device terms to confirm",
+        "threshold": "USD 15",
+        "schedule": "28th of month following; bank or PayPal; PayPal fee 2%",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals"
       },
       "costs": {
         "upfront": "No spend authorised; confirm any costs before application",
@@ -677,7 +679,7 @@
       },
       "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
       "privacyReview": "required",
-      "contactRoute": "https://www.airalo.com/m/resources/airalo-affiliate-program/",
+      "contactRoute": "https://partners.airalo.com/solutions/affiliates",
       "outreachStatus": "not_contacted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
@@ -763,18 +765,19 @@
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
       "publisherRequirements": [
-        "Join as a CJ Publisher and apply separately to the World Nomads programme.",
-        "Official eligibility list accepts travel publishers, operators, transport providers and accommodation; some creators/review sites require review; coupon/discount sites and non-travel industries are ineligible.",
-        "Verify country coverage and insurance advertising compliance."
+        "Apply as a CJ Publisher and then separately apply to the World Nomads programme.",
+        "Accepted publisher categories include online news publications, tour operators/guides, airlines, transport providers, wholesalers, travel agents, travel journalists and accommodation providers.",
+        "Travel bloggers, creators, comparison and review sites require approval review; coupon/discount sites, non-travel industries and social-only influencers are not eligible.",
+        "Official programme page supports global sales in 100+ countries, multi-currency payouts and integrations including API; confirm Italy product coverage and any local insurance-advertising restrictions."
       ],
       "payoutTerms": {
-        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "model": "Affiliate fee for qualifying insurance quote referrals and/or sales, subject to CJ programme terms",
         "currency": "EUR",
-        "rateOrFormula": "Quote/commission terms not stated on reviewed page. Registry currency is a reference code only; confirm actual settlement currency with the provider before applying or promoting. Provider payout currency was not confirmed in the reviewed source.",
-        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
-        "threshold": "Not stated on reviewed page.",
-        "schedule": "Official page describes fortnightly payments for earned quote fees; confirm applicable programme terms.",
-        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+        "rateOrFormula": "Commission rate not published on reviewed official page; request programme terms",
+        "attribution": "CJ tracking; confirm cookie window and attribution",
+        "threshold": "Not stated; confirm",
+        "schedule": "Official page says quote fees paid fortnightly; confirm Italy/CJ settlement details",
+        "reversalTerms": "Confirm policy eligibility, quote validation, cancellations, fraud, chargebacks and commission reversals"
       },
       "costs": {
         "upfront": "No spend authorised; confirm any costs before application",
@@ -782,8 +785,8 @@
         "minimumCommitment": "Not stated; confirm"
       },
       "permissions": {
-        "incentivizedTraffic": "unknown",
-        "cashback": "unknown",
+        "incentivizedTraffic": "prohibited",
+        "cashback": "prohibited",
         "writtenEvidenceUrl": null
       },
       "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
@@ -4539,6 +4542,182 @@
       "taxRequirements": "Confirm Italian Partnerize onboarding, tax forms, invoicing, VAT/withholding and settlement currency/payment methods.",
       "privacyReview": "required",
       "contactRoute": "https://www.adobe.com/it/affiliates.html; Partnerize application portal",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-NOMAD-ESIM-0080",
+      "legalEntity": "LotusFlare, Inc. (Nomad eSIM business line); contracting entity to confirm",
+      "brand": "Nomad eSIM Partner Program",
+      "officialWebsite": "https://www.nomadesim.com/about/partner",
+      "country": "Global; 200+ destinations; publisher country eligibility to confirm",
+      "region": "north_america",
+      "sector": "telecom_connectivity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Travel connectivity referrals and eSIM plan comparisons inside CASHUP travel planning, international mobility and destination guides; consider cashback/loyalty only after written programme approval.",
+      "revenueModels": [
+        "cpa",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.nomadesim.com/en/about/partner",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official partner page accepts content creators, media publishers, comparison/discovery sites and loyalty/cashback platforms.",
+        "Standard affiliate commission begins at 10% per successful purchase; higher tiers depend on partner type and performance.",
+        "30-day referral tracking; monthly payouts through Impact.com; apply and receive approval before promotion.",
+        "Nomad eSIM is a LotusFlare business line headquartered in Santa Clara, California; service covers 200+ destinations."
+      ],
+      "payoutTerms": {
+        "model": "Commission on successful eSIM purchase",
+        "currency": "USD",
+        "rateOrFormula": "Standard rate begins at 10%; partner tier and final rate to confirm",
+        "attribution": "30 days",
+        "threshold": "Not stated; confirm through Impact",
+        "schedule": "Monthly via Impact; payout method and exact calendar to confirm",
+        "reversalTerms": "Confirm refunds, unused-plan cancellations, fraud, chargebacks and attribution reversals"
+      },
+      "costs": {
+        "upfront": "No setup fee advertised; confirm any network/account costs; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher onboarding, Impact tax forms, VAT/invoicing and USD settlement/payment fees.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.nomadesim.com/en/about/partner; press@getnomad.app",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-VYNK-ESIM-0081",
+      "legalEntity": "Vynk contracting entity to confirm before application or agreement",
+      "brand": "Vynk Partners eSIM Affiliate Program",
+      "officialWebsite": "https://partners.vynknetwork.com/",
+      "country": "190+ supported destinations; partner country eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "telecom_connectivity",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Evaluate three separate routes for CASHUP: affiliate referrals, eSIM API/SDK integration and reseller/white-label storefront; no route activated without due diligence and written commercial terms.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "api_usage",
+        "white_label_license",
+        "reseller_margin"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://partners.vynknetwork.com/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official partner page advertises up to 20% commission on qualified consumer eSIM purchases, with higher-tier partner economics and separate reseller margins described.",
+        "Affiliate attribution window 30 days; real-time conversion reporting; zero setup fees advertised for affiliate route.",
+        "Separate API/SDK integration, turnkey wholesale/reseller and white-label/co-branding offerings are available; these are distinct from affiliate commission and require technical/commercial assessment.",
+        "Approval timing advertised as under 24 hours; this is a published target, not a CASHUP approval guarantee."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate commission on qualified eSIM purchases; separate wholesale margin for reseller route",
+        "currency": "USD",
+        "rateOrFormula": "Up to 20% consumer affiliate commission; up to 25% recurring margin mentioned for partner route; exact qualifying base and route-specific terms to confirm",
+        "attribution": "30-day cookie window",
+        "threshold": "Not stated",
+        "schedule": "Monthly bank or Wise payout mentioned for creator programme; confirm affiliate route and country terms",
+        "reversalTerms": "Confirm refunds, top-ups, cancellations, fraud, chargebacks, wholesale pricing and margin settlement"
+      },
+      "costs": {
+        "upfront": "Zero setup fee advertised for affiliate route; API, reseller and white-label fees not stated; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm legal counterparty, Italian VAT/invoicing, data processing, consumer terms, telecom reseller obligations and USD settlement.",
+      "privacyReview": "required",
+      "contactRoute": "https://partners.vynknetwork.com/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-HELLOSAFE-INSURANCE-0082",
+      "legalEntity": "HELLO SAFE SAS, France; exact contracting entity and country permissions to confirm",
+      "brand": "HelloSafe Atlas Affiliate Program",
+      "officialWebsite": "https://atlas.hellosafe.com/travel-insurance-affiliate-program/",
+      "country": "International; 190+ destinations referenced; specific insured-country and publisher eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "insurance_protection",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Referral-only travel insurance comparison content for eligible CASHUP travel audiences; CASHUP must not recommend, negotiate, sell, bind or handle insurance contracts without required authorization.",
+      "revenueModels": [
+        "cpa",
+        "lead_generation"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://atlas.hellosafe.com/travel-insurance-affiliate-program/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official Atlas programme advertises up to 50% commission on travel insurance purchases, a 90-day attribution cookie and free signup.",
+        "Official page states publishers can introduce travellers to the regulated broker and need not themselves hold an insurance licence for a simple referral, but this must be validated for CASHUP's exact role and Italian law before use.",
+        "HELLO SAFE SAS is a French insurance intermediary registered with ORIAS 21008038; it states European passporting, subject to its registered countries and applicable local rules.",
+        "No insurance sales, advice, quote completion, contract assistance or customer-health-data handling by CASHUP; compliance/legal review required before any placement."
+      ],
+      "payoutTerms": {
+        "model": "Referral commission on qualifying travel insurance purchase",
+        "currency": "EUR",
+        "rateOrFormula": "Up to 50% advertised; actual rate, premium base and country-specific terms to confirm",
+        "attribution": "90-day cookie",
+        "threshold": "Not stated",
+        "schedule": "Not stated; obtain written terms",
+        "reversalTerms": "Confirm cancellation/free-look periods, refunds, policy eligibility, fraud, chargebacks and clawbacks"
+      },
+      "costs": {
+        "upfront": "Free signup advertised; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, insurance distribution perimeter, ORIAS/EIOPA passport countries, privacy/GDPR, tax and VAT/invoicing before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://atlas.hellosafe.com/travel-insurance-affiliate-program/; https://hellosafe.com/contact-us",
       "outreachStatus": "not_contacted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
