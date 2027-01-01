@@ -80,6 +80,20 @@ for(const id of requiredExpansionIds)assert.ok(ids.has(id),"missing event-090 gl
 assert.ok(registry.prospects.length>=64,"global revenue registry must retain at least 64 distinct prospects");
 assert.ok(registry.prospects.length>=69,"global revenue registry must retain at least 69 distinct prospects");
 assert.ok(registry.prospects.length>=74,"global revenue registry must retain at least 74 distinct prospects");
+assert.ok(registry.prospects.length>=79,"global revenue registry must retain at least 79 distinct prospects");
+const requiredEvent102Ids=["CASHUP-ENVATO-CREATIVE-0075","CASHUP-HUBSPOT-B2B-SAAS-0076","CASHUP-SEMRUSH-SEO-0077","CASHUP-MONDAY-WORK-MGMT-0078","CASHUP-ADOBE-CREATIVE-0079"];
+for(const id of requiredEvent102Ids){
+ assert.ok(ids.has(id),"missing event-102 global prospect "+id);
+ const p=registry.prospects.find(x=>x.id===id);
+ assert.equal(p.stage,"researched",id+" must remain researched until contacted");
+ assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
+ assert.equal(p.approvalStatus,"not_applied",id+" must not imply programme approval");
+ assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
+}
+const semrush=registry.prospects.find(p=>p.id==="CASHUP-SEMRUSH-SEO-0077");
+assert.equal(semrush.permissions.incentivizedTraffic,"prohibited","Semrush incentive restriction must remain explicit");
+assert.equal(semrush.permissions.cashback,"prohibited","Semrush cashback restriction must remain explicit");
+
 const requiredEvent101Ids=["CASHUP-SHOPIFY-COMMERCE-0070","CASHUP-HOSTINGER-WEBHOST-0071","CASHUP-NORDVPN-SECURITY-0072","CASHUP-FIVERR-MARKETPLACE-0073","CASHUP-UDEMY-LEARNING-0074"];
 for(const id of requiredEvent101Ids){
  assert.ok(ids.has(id),"missing event-101 global prospect "+id);
