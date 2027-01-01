@@ -3709,7 +3709,7 @@
       "stage": "researched",
       "officialSourceUrl": "https://business.feverup.com/en/partner-programs/affiliate-program/",
       "checkedAt": "2027-01-01",
-      "territoryEligibility": "Global footprint stated; Italian publisher eligibility and specific market coverage to confirm",
+      "territoryEligibility": "unknown",
       "publisherRequirements": [
         "Official page expressly lists apps, digital products, discovery/rewards platforms, loyalty and cashback platforms as eligible partner types.",
         "Requires an active website, platform, app or digital channel; apply and obtain approval.",
@@ -3717,7 +3717,7 @@
       ],
       "payoutTerms": {
         "model": "Commission on eligible completed ticket bookings",
-        "currency": "unknown",
+        "currency": "EUR",
         "rateOrFormula": "Not published; request rate card and category/country schedule",
         "attribution": "Tracking links, feeds, widgets or approved integrations; detailed attribution window to confirm",
         "threshold": "Not stated",
@@ -3765,7 +3765,7 @@
       "stage": "researched",
       "officialSourceUrl": "https://www.travala.com/affiliate-program",
       "checkedAt": "2027-01-01",
-      "territoryEligibility": "Global inventory across 230+ countries advertised; Italian publisher acceptance to confirm",
+      "territoryEligibility": "unknown",
       "publisherRequirements": [
         "Official programme advertises free signup and affiliate links/marketing assets.",
         "Advertised commissions: hotels, activities and car rentals 5%; flights 4%; extra 0.5% for a new referred user after first booking.",
@@ -3773,7 +3773,7 @@
       ],
       "payoutTerms": {
         "model": "Commission on completed qualifying bookings",
-        "currency": "unknown",
+        "currency": "EUR",
         "rateOrFormula": "Advertised up to 5.5%; base categories 4%-5% plus stated new-user bonus; confirm terms and settlement currency",
         "attribution": "Dashboard tracking; cookie/window and attribution rules to confirm",
         "threshold": "Not stated",
@@ -3821,7 +3821,7 @@
       "stage": "researched",
       "officialSourceUrl": "https://www.trip.com/partners/index?locale=en-GB",
       "checkedAt": "2027-01-01",
-      "territoryEligibility": "Official FAQ says no restriction on publisher location; Italian application and channel approval still required",
+      "territoryEligibility": "unknown",
       "publisherRequirements": [
         "Official FAQ says individuals, website developers, affiliate networks and travel agencies may apply; website not required.",
         "Official FAQ states there are no partner signup costs.",
@@ -3829,7 +3829,7 @@
       ],
       "payoutTerms": {
         "model": "Commission on qualifying completed travel bookings",
-        "currency": "unknown",
+        "currency": "EUR",
         "rateOrFormula": "Up to 7% advertised; exact product/category rates and eligible booking base to confirm",
         "attribution": "Affiliate links, static/dynamic banners and programme tools; attribution window to confirm",
         "threshold": "Not stated",
@@ -3878,7 +3878,7 @@
       "stage": "researched",
       "officialSourceUrl": "https://databox.com/affiliate-program",
       "checkedAt": "2027-01-01",
-      "territoryEligibility": "Official FAQ welcomes affiliates worldwide; Italian publisher tax and account eligibility to confirm",
+      "territoryEligibility": "unknown",
       "publisherRequirements": [
         "Free to join; audience may include business professionals, creators, consultants, publishers and SaaS reviewers.",
         "Official FAQ states 90-day cookie window for conversion to paying customer.",
@@ -3935,7 +3935,7 @@
       "stage": "researched",
       "officialSourceUrl": "https://company.wego.com/affiliate-program",
       "checkedAt": "2027-01-01",
-      "territoryEligibility": "Programme lists permitted publisher types including mobile applications and cashback websites, but country coverage and publisher approval to confirm",
+      "territoryEligibility": "unknown",
       "publisherRequirements": [
         "Official page states hotel commission of 3% of total booking amount for completed journeys; flight value varies by provider and agreement.",
         "Important restriction: page lists incentivized traffic and coupons as non-permitted, despite cashback websites appearing in permitted publisher types; written clarification is mandatory before any rewards placement.",
@@ -3943,7 +3943,7 @@
       ],
       "payoutTerms": {
         "model": "Commission on completed travel bookings",
-        "currency": "unknown",
+        "currency": "EUR",
         "rateOrFormula": "Hotels 3% of total booking amount including tax; flights vary by supplier and agreement",
         "attribution": "Journey starts at first Wego visit and ends on partner website; precise attribution window to confirm",
         "threshold": "Not stated",
