@@ -1853,3 +1853,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Prior Actions evidence on the original security branch: run 53079618330 completed successfully after this least-privilege workflow revision; npm audit zero vulnerabilities, clean `npm ci`, dependency-tree checks, Expo config and quality suite all passed.
 - New branch: `security/dependency-hardening-2027-01-01-v2`, based on current PR #47 working branch. Fresh validation on this rebased branch is required before accepting the port.
 - The previous PR #48 branch is now behind its updated base; do not merge it. No production merge/deploy, live DB change, provider activation or financial action.
+
+## 2027-01-01 — CASHUP-20270101-SECURITY-V2-REVALIDATED-047
+- Rebased the dependency-hardening changes onto the current PR #47 working branch by creating isolated branch `security/dependency-hardening-2027-01-01-v2`; no production branch was changed.
+- Current v2 security workflow run **53080028754** completed successfully on head `d105fde21bc7bf898ec1994acc14cd8f9eea17d8`.
+- Job log explicitly reports `found 0 vulnerabilities`; clean `npm ci`, dependency-tree verification, Expo public config and CASHUP quality suite **139/139** passed; final dependency audit gate passed.
+- The lockfile and dependency overrides were copied onto the current PR #47 base; hardening workflow branch filter updated to v2 and write permission remains read-only. No workflow self-commit/write token.
+- A separate `.github/workflows/product-workspaces.yml` run on the same head (run 53080027203) reports failure but GitHub returned zero jobs and no job logs. This anomaly is unresolved; do not mark that workflow green. The 139/139 quality suite did pass in the dependency-hardening job.
+- PR #49 remains draft/open/unmerged and targets the PR #47 working branch. Cloudflare produced a branch-preview deployment only; no production deployment or merge.
