@@ -154,4 +154,17 @@ for(const id of requiredExpansionIds.filter(id=>!["CASHUP-FOTRIC-INDUSTRIAL-0059
  assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
 }
 
+
+const requiredEvent105Ids=["CASHUP-BUILDIUM-PROPERTY-0087","CASHUP-SUPCON-INDUSTRIAL-0088","CASHUP-WEBHR-PEOPLE-0089","CASHUP-LANO-GLOBAL-HR-0090","CASHUP-BRITISHCOUNCIL-EDU-0091"];
+for(const id of requiredEvent105Ids){
+ assert.ok(ids.has(id),"missing event-105 global prospect "+id);
+ const p=registry.prospects.find(x=>x.id===id);
+ assert.equal(p.stage,"researched",id+" must remain researched until contacted");
+ assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
+ assert.equal(p.approvalStatus,"not_applied",id+" must not imply programme approval");
+ assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
+ assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
+}
+assert.ok(registry.prospects.length>=91,"global revenue registry must retain at least 91 distinct prospects");
+
 console.log(JSON.stringify({result:"PASS",registeredProspects:ids.size,validFixture:true,rejectedCases:invalid.length,liveMonetizationActivated:false},null,2));
