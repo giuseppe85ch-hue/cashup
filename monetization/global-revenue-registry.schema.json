@@ -471,6 +471,162 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-ADOBESTOCK-GLOBAL-0008",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Adobe Stock Contributor",
+      "officialWebsite": "https://stock.adobe.com",
+      "country": "Global; payout-country eligibility must be confirmed",
+      "region": "north_america",
+      "sector": "digital_content_ip",
+      "commercialRoute": "licensing_platform",
+      "proposedPlacement": "https://contributor.stock.adobe.com/",
+      "revenueModels": [
+        "digital_asset_royalty"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://helpx.adobe.com/it/stock/contributor/payments-earnings/royalties-pricing/royalty-rates-assets.html",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": "Contributor account; original assets only; age 18+; active contact and payout method; tax profile and moderation required.",
+      "payoutTerms": {
+        "model": "Royalty per licensed asset",
+        "currency": "USD",
+        "rateOrFormula": "33% for photos/vectors/illustrations and other non-video content; 35% for video, applied to net license price under standard plans.",
+        "attribution": "Per asset license or qualifying usage; confirm applicable programme terms.",
+        "threshold": "USD 25; 45-day wait after first sale before first payout request.",
+        "schedule": "Request payout when threshold reached; payment provider availability varies by country.",
+        "reversalTerms": "Confirm refunds, license reversals, moderation removals and rights disputes in contributor agreement."
+      },
+      "costs": {
+        "upfront": "No upfront contributor fee stated on reviewed official source; reconfirm before signup",
+        "recurringMonthly": "None stated on reviewed official source",
+        "minimumCommitment": "No minimum stated; confirm current contributor agreement"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Complete contributor tax profile; verify Italian tax treatment, withholding, VAT and payout-provider fees before account activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://contributor.stock.adobe.com/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-POND5-GLOBAL-0009",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Pond5 Contributor",
+      "officialWebsite": "https://www.pond5.com",
+      "country": "Global; payout-country eligibility must be confirmed",
+      "region": "north_america",
+      "sector": "digital_content_ip",
+      "commercialRoute": "licensing_platform",
+      "proposedPlacement": "https://contributor.pond5.com/",
+      "revenueModels": [
+        "digital_asset_royalty"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://contributor.pond5.com/getting-started/payout-overview/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": "Contributor onboarding and asset review; verify content categories, exclusivity choice, payout country and tax requirements.",
+      "payoutTerms": {
+        "model": "Royalty/revenue share per licensed media asset",
+        "currency": "USD",
+        "rateOrFormula": "30% non-exclusive video; 40% exclusive video; 30% for other listed media categories. Dataset earnings 20%.",
+        "attribution": "Per asset license or qualifying usage; confirm applicable programme terms.",
+        "threshold": "Confirm current minimum payout threshold in contributor account.",
+        "schedule": "Published payout date: 15th of each month.",
+        "reversalTerms": "Confirm refunds, license reversals, moderation removals and rights disputes in contributor agreement."
+      },
+      "costs": {
+        "upfront": "No upfront contributor fee stated on reviewed official source; reconfirm before signup",
+        "recurringMonthly": "None stated on reviewed official source",
+        "minimumCommitment": "No minimum stated; confirm current contributor agreement"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Complete contributor tax profile; verify Italian tax treatment, withholding, VAT and payout-provider fees before account activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://contributor.pond5.com/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-CANVA-CREATORS-GLOBAL-0010",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Canva Creators",
+      "officialWebsite": "https://www.canva.com",
+      "country": "Global; payout-country eligibility must be confirmed",
+      "region": "oceania",
+      "sector": "digital_content_ip",
+      "commercialRoute": "licensing_platform",
+      "proposedPlacement": "https://www.canva.com/it_it/help/canva-creators-program/",
+      "revenueModels": [
+        "digital_asset_royalty"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.canva.com/it_it/help/canva-creators-program/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": "Template Creator applications require a portfolio and are beta; Element Creator signups are currently paused per official help page. Specialty creators have separate eligibility. Confirm current application availability.",
+      "payoutTerms": {
+        "model": "Monthly royalty pool based on qualifying template or element usage",
+        "currency": "USD",
+        "rateOrFormula": "Variable usage-based royalty pool; exact monthly rates are confidential.",
+        "attribution": "Per asset license or qualifying usage; confirm applicable programme terms.",
+        "threshold": "USD 10 or USD 25 for wire payouts according to payout method; confirm country-specific settings.",
+        "schedule": "Payments targeted around the 15th monthly after threshold; bank/PayPal availability varies by country.",
+        "reversalTerms": "Confirm refunds, license reversals, moderation removals and rights disputes in contributor agreement."
+      },
+      "costs": {
+        "upfront": "No upfront contributor fee stated on reviewed official source; reconfirm before signup",
+        "recurringMonthly": "None stated on reviewed official source",
+        "minimumCommitment": "No minimum stated; confirm current contributor agreement"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Complete contributor tax profile; verify Italian tax treatment, withholding, VAT and payout-provider fees before account activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.canva.com/it_it/help/canva-creators-program/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
