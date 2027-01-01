@@ -173,7 +173,7 @@ class CashupStepCounterService : Service(), SensorEventListener {
           preferences.edit()
             .putLong("detector_events_today", preferences.getLong("detector_events_today", 0L) + 1L)
             .putLong("last_detector_event_ns", sample.timestamp)
-            .putLong("detector_events_since_counter", detectorEventsSinceCounter)
+            .putLong("detector_events_since_counter", detectorEvidence)
             .apply()
         }
       }
