@@ -1822,3 +1822,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Policy commerciale:** non candidare CASHUP a servizi con deposito, soglia o fee non valutata; verificare sempre restrizioni su incentivized traffic, punti e cashback prima dell'integrazione.
 - **CI:** chiarito che le vecchie chiamate Jobs API vuote non dimostrano un fallimento dei test di codice. Commit 86c5ddb3ae864fea4cd4ccbbea48676f1f913405 mostrava 5 check runs, incluso Cloudflare Pages success e altri check ancora in progress. Commit 5ae4143db5e1e5ac19fe2423497a6bbdcf5b8a89 mostrava audit/quality-suite/expo-check queued e Cloudflare Pages in progress alla lettura. Esiti finali non ancora verificati.
 - **Stato:** opportunità documentate, nessuna nuova candidatura presentata; CI monitorata, nessun esito finale affermato.
+
+## 2027-01-01 — CASHUP-20270101-PARTNER-ENQUIRIES-040
+- **Contatti inviati e verificati Gmail:** Musement `business@musement.com`, thread 1886148824123920208; Trainline `affiliates@thetrainline.com`, thread 1886148825219624833. Entrambi inviati alle 02:48 UTC.
+- **Contenuto:** richiesta non vincolante su ammissibilità publisher italiano/pre-costituzione, requisiti traffico, commissioni, pagamenti, app/PWA, restrizioni cashback/loyalty, API/white-label, fee, minimi ed esclusiva.
+- **Nessun impegno:** nessun contratto, costo, iscrizione vincolante, esclusiva o integrazione accettata.
+- **CI:** sul commit 6235d6dd261575dcf684fd5a56737554c8a7d77b i check audit erano queued/in progress e Cloudflare Pages in progress alla lettura; non dichiarare completato.
+- **Stato:** 2 enquiries sent and Gmail-verified; no replies or approvals yet.
