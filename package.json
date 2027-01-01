@@ -151,7 +151,8 @@
     "test:module-completion-contracts": "node scripts/test-module-completion-contracts.cjs",
     "test:rally-frontier": "node --experimental-default-type=module --test games/products/rally-frontier/test/engine.test.mjs",
     "test:parcel-dash": "node scripts/test-parcel-dash.cjs",
-    "test:33-division-deadline": "node scripts/test-33-division-deadline.cjs"
+    "test:33-division-deadline": "node scripts/test-33-division-deadline.cjs",
+    "test:ci-coverage": "node scripts/test-ci-test-coverage.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
