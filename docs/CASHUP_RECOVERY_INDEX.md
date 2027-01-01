@@ -1584,3 +1584,8 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Il primo job `ecosystem-expanded-contracts` sul test Parcel Dash ha rilevato un'asserzione regex troppo rigida nel test sorgente (non un errore del gameplay). Il test è stato corretto per verificare la presenza del comportamento di pausa in background senza imporre una forma sintattica fragile.
 - Correzione test: `bb1c49e3c18a7fa1f2fba9769d5d7471fb27aab7`. Il nuovo CI sul commit aggiornato è in attesa; il precedente job `product-workspaces` era PASS, mentre `ecosystem-expanded-contracts` era FAIL per questa asserzione. Nessuna dichiarazione di suite verde fino alla nuova esecuzione.
 - Parcel Dash resta prototipo, cinque mini-game giocabili documentati e zero release-verified. Nessun deploy, merge, attivazione, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-PAUSE-A11Y-135
+- Migliorato il controllo Pausa/Riprendi di Parcel Dash con nome accessibile descrittivo e stato iniziale esplicito `aria-pressed=false`; aggiunta asserzione nel test `scripts/test-parcel-dash.cjs`.
+- Codice e test: `88bfa1c9f56439ee5ff0ef7bb45973224bfc2101` (commit HTML precedente `25de46e7de4e408431dae6314e7eaf5011036ecf`). CI sul commit di test da acquisire; il precedente run aveva individuato e permesso di correggere un'asserzione troppo rigida.
+- Parcel Dash resta prototipo, non release-verified. Nessun conteggio titoli completi modificato e nessun deploy/merge/attivazione/spesa.
