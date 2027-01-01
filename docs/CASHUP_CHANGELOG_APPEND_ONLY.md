@@ -1754,3 +1754,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Execution board:** aligned the 2027-01-07 acceptance checkpoint and main/mini division gates in `ecosystem/33-division-execution-board-2027-01-31.json` with the current catalogue and per-title progression milestones.
 - **Evidence boundary:** no completion counters changed. Existing documented inventory remains 20,000 main concepts / 16 prototypes / 0 release-verified and 20,000 mini concepts / 5 prototypes / 0 release-verified. No title is declared to meet the 100B progression target.
 - **Governance:** no merge, deployment, live DB change, spend, contract, provider activation or store publication. CI must be checked against the exact final commit before any pass claim.
+
+
+## 2027-01-01 — CASHUP-20270101-STEPS-DETECTOR-EVIDENCE-033
+
+- **Fix:** `plugins/native/CashupStepCounterService.kt` ora salva in `detector_events_since_counter` il valore `detectorEvidence` consumato per l'ultimo intervallo, anziché la variabile già azzerata.
+- **Regression guard:** `scripts/test-native-step-diagnostics.cjs` ora richiede esplicitamente la persistenza dell'evidenza consumata.
+- **Audit correction:** appendice in `docs/CASHUP_STEPS_WEBVIEW_AND_VISUAL_CASCADE_ROOT_CAUSE_AUDIT_2026-12-29.md` chiarisce che il precedente fallback permissivo è storico; il codice corrente richiede detector registrato e corroborazione.
+- **Evidence boundary:** assert statico aggiunto, non eseguito in questo ambiente; nessuna affermazione di test Android runtime o test fisico superato. Detector corroboration non è prova sufficiente di passo reale.
+- **Safety:** punti e premi restano bloccati fino al superamento delle prove fisiche e dei gate antifrode server-side. Nessun merge, deploy, modifica live, spesa o provider activation.
