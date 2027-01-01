@@ -8,7 +8,7 @@ on:
       - scripts/validate-games.mjs
       - .github/workflows/dependency-hardening.yml
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: cashup-dependency-hardening-${{ github.ref }}
   cancel-in-progress: false
@@ -89,4 +89,17 @@ jobs:
           if [ ! -f npm-ci.exit ] || [ "$(cat npm-ci.exit)" != "0" ]; then
             echo "Clean npm ci did not pass; lockfile must not be accepted yet"
             exit 1
+          fi
+      - name: Commit only the lockfile validated by every gate
+        if: success()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "Generated lockfile is already identical to the branch version."
+          else
+            git commit -m "security: lock patched dependency tree"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
