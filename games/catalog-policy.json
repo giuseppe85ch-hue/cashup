@@ -24,7 +24,10 @@
     "requiredReleaseVerifiedByDeadline": 90000000,
     "releaseDeadline": "2027-01-07",
     "catalogExpandable": true,
-    "expansionMode": "continuous-no-fixed-upper-limit"
+    "expansionMode": "continuous-no-fixed-upper-limit",
+    "progressionTargetPerGame": 100000000000,
+    "progressionUnit": "meaningful playable level or genre-appropriate progression unit",
+    "progressionStandard": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"
   },
   "miniGames": {
     "separateCatalog": true,
@@ -46,7 +49,9 @@
     "launchTargetCount": 500000,
     "releaseDeadline": "2027-01-07",
     "catalogExpandable": true,
-    "expansionMode": "continuous-no-fixed-upper-limit"
+    "expansionMode": "continuous-no-fixed-upper-limit",
+    "progressionTargetPerGame": 100000000000,
+    "progressionStandard": "games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md"
   },
   "taxonomy": {
     "currentFamilyCount": 345,
