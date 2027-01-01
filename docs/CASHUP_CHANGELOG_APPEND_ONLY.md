@@ -2349,3 +2349,8 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Registry now contains 94 distinct programme records and 94 unique normalized brand/programme labels. This is the corrected unique count; prior raw counts of 99 included five duplicate records and must not be used as unique-opportunity totals.
 - Updated regression test references to canonical IDs and retained the unique-brand assertion. No contact, application, spend, agreement, approval or payout is implied by deduplication.
 - This correction prioritizes data integrity over inflated opportunity counts. Future additions must pass normalized brand/programme deduplication before they increase the unique count.
+
+## 2027-01-01 — Registry deduplication follow-up and payout-field normalization (event 111; CASHUP-20270101-REGISTRY-DEDUP-FOLLOWUP-111)
+- Follow-up QA corrected the two replacement records' currency fields to the schema's ISO currency-code format (EUR as the provisional reporting currency; actual payout currency remains unconfirmed and must be checked in programme terms).
+- Updated the global prospect regression minimum to 94, matching the verified deduplicated registry. The registry-wide normalized brand check remains mandatory.
+- The preceding event-110 count of 94 distinct normalized programmes is unchanged. No contact, application, spend, approval, agreement, payout or production activation occurred.
