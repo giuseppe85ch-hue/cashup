@@ -300,3 +300,64 @@ Per ogni iniziativa predisporre una scheda con cliente, problema, proposta di va
 Conferma esplicita dell'utente del 1 gennaio 2027: **la data CASHUP fissata è il 7 gennaio 2027**. Il termine resta il checkpoint di accettazione e decisione di rilascio per tutte le 33 divisioni. Il lavoro va accelerato in parallelo senza eliminare, accorpare o ridurre divisioni o scope approvato.
 
 La scadenza non trasforma automaticamente proposte o componenti incomplete in risultati finiti. Ogni deliverable deve conservare prove di codice/artefatto, test, CI, QA manuale o su dispositivo ove necessario, sicurezza/privacy, costi e dipendenze esterne. Gli elementi senza prove sufficienti al 7 gennaio rimangono pending/blocked e non possono essere dichiarati release-ready. Nessuna autorizzazione aggiuntiva a spese, contratti, pagamenti, provider, modifiche live, merge, deploy o pubblicazioni esterne.
+
+
+---
+
+## Snapshot di esecuzione verificato — 2027-01-01 (non certifica il rilascio)
+
+### Risultato della riconciliazione 33/33
+Verifica eseguita leggendo i registri effettivi sul branch `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`:
+- **33/33 divisioni** presenti nella matrice economica e nel programma di esecuzione.
+- **89/89 moduli** del registro hanno esattamente un mapping economico; nessun ID duplicato o modulo senza mapping.
+- **33/33 divisioni** hanno almeno un modulo collegato; nessuna divisione senza mapping nel registro corrente.
+- **89/89 specifiche** presenti in `ecosystem/module-specifications.json`, con **445 workspace** definiti. Sono contratti/criteri, non prova di implementazione.
+- Stati del registro: **1 active, 10 beta, 78 planned**. Questi stati descrivono il registro e non equivalgono a test superati o release readiness.
+- Costi setup: non quotati/non approvati; costi ricorrenti: non auditati e non presunti gratuiti. Ricavi e commissioni restano ipotesi finché non incassati.
+
+### Distribuzione per tutte le 33 divisioni
+| ID | Divisione | Moduli | Active | Beta | Planned | ID moduli |
+|---|---|---:|---:|---:|---:|---|
+| division-01 | Core platform, accounts & identity | 1 | 1 | 0 | 0 | `account` |
+| division-02 | Steps, movement & health integrations | 1 | 0 | 1 | 0 | `steps` |
+| division-03 | Rewards, wallet & loyalty | 3 | 0 | 0 | 3 | `wallet`, `rewards`, `rewards-business` |
+| division-04 | Games — main catalogue | 1 | 0 | 1 | 0 | `games` |
+| division-05 | Mini-games — separate catalogue | 1 | 0 | 0 | 1 | `mini-games-catalogue` |
+| division-06 | Arcade, tournaments & Competition Network | 1 | 0 | 0 | 1 | `competition-network` |
+| division-07 | Market, Seller, Deals & Auctions | 6 | 0 | 0 | 6 | `market`, `deals-auctions`, `seller`, `resale-circular`, `accessibility-commerce`, `digital-goods` |
+| division-08 | Luxury & collectibles | 2 | 0 | 0 | 2 | `luxury`, `watches-jewelry` |
+| division-09 | Live, events & experiences | 3 | 0 | 0 | 3 | `live`, `events`, `tickets-experiences` |
+| division-10 | Social, Community & messaging | 1 | 0 | 0 | 1 | `social` |
+| division-11 | Creator, Media & publishing | 9 | 0 | 0 | 9 | `creator`, `media`, `books-knowledge`, `music-audio`, `video-cinema`, `image-studio`, `video-studio`, `music-studio`, `creator-commerce` |
+| division-12 | AI, Brain, Labs, Studio, Translate & Agents | 3 | 0 | 0 | 3 | `brain-ai`, `office-studio`, `ai-agents-market` |
+| division-13 | Motor, Auto & Motorsports | 3 | 0 | 0 | 3 | `motor`, `mobility-transport`, `motor-sport` |
+| division-14 | Fishing & Outdoor | 3 | 0 | 0 | 3 | `fishing`, `nautical`, `outdoor-adventure` |
+| division-15 | Kids & Family | 2 | 0 | 0 | 2 | `kids-family`, `family-parenting` |
+| division-16 | Sports & Performance | 3 | 0 | 0 | 3 | `sports`, `fitness-training`, `equestrian` |
+| division-17 | Simulation & education | 1 | 0 | 0 | 1 | `languages` |
+| division-18 | Travel & Local services | 6 | 0 | 0 | 6 | `travel`, `everyday`, `health-wellness`, `pets`, `local-services`, `esim-connectivity` |
+| division-19 | Food & restaurants | 3 | 0 | 0 | 3 | `food`, `restaurant-discovery`, `food-delivery` |
+| division-20 | Home, living & energy | 6 | 0 | 0 | 6 | `home`, `property-real-estate`, `garden-outdoor`, `smart-home`, `home-energy`, `warranty-repair` |
+| division-21 | Jobs & opportunities | 1 | 0 | 0 | 1 | `jobs-learning` |
+| division-22 | Finance & payments | 5 | 0 | 3 | 2 | `payments-network`, `finance-tools`, `revenue-settlement-reconciliation`, `pricing-unit-economics`, `financial-commerce-reconciliation` |
+| division-23 | Education & skills | 1 | 0 | 0 | 1 | `education-courses` |
+| division-24 | Fragrance & daily-use products | 3 | 0 | 0 | 3 | `fragrance`, `beauty-care`, `fashion` |
+| division-25 | Machines & Mobility World | 1 | 0 | 0 | 1 | `machines-mobility-world` |
+| division-26 | Electronics & Technology | 3 | 0 | 0 | 3 | `electronics`, `product-passport`, `developer-platform` |
+| division-27 | Electric Motors & Powertrain | 1 | 0 | 0 | 1 | `electric-motors-powertrain` |
+| division-28 | Advertising & publisher network | 2 | 0 | 1 | 1 | `advertising-network`, `monetization-control-center` |
+| division-29 | Affiliate & partner commerce | 2 | 0 | 0 | 2 | `business-procurement`, `partner-network` |
+| division-30 | Internationalization & localization | 1 | 0 | 0 | 1 | `global-translate` |
+| division-31 | Trust, safety, legal & operations | 8 | 0 | 4 | 4 | `business-suite`, `business-intelligence`, `security-privacy-center`, `support-center`, `security-continuity-desk`, `international-compliance-readiness`, `notice-appeals-desk`, `anti-fraud-reward-protection` |
+| division-32 | Universal customization & creator workshop | 1 | 0 | 0 | 1 | `universal-customization-workshop` |
+| division-33 | Maps, discovery & recommendations | 1 | 0 | 0 | 1 | `maps-discovery` |
+
+### Gate e limiti ancora aperti
+- Il registro 33/33 dimostra la copertura di tracciabilità, **non** che le 33 divisioni siano state completate o siano pronte al lancio.
+- Per ogni divisione restano necessari implementazione end-to-end, test di autorizzazione/isolamento, accessibilità/localizzazione, QA, sicurezza/privacy, compliance applicabile, costi misurati e verifica dei flussi commerciali.
+- La divisione 02 (Steps) resta bloccata alla verifica fisica sul dispositivo reale e all'antifrode; non abilitare punti/premi sulla base di oscillazioni del braccio o dati non verificati.
+- Le divisioni 03 e 22 non devono attivare denaro, cashback, payout o pagamenti reali senza ledger, segregazione fondi, riconciliazione, provider/compliance e copertura partner verificati.
+- Le divisioni 04 e 05: conteggi correnti della policy Games restano **0 giochi principali release-verified** e **0 mini-giochi release-verified**. I target 90.000.000 / 500.000 e 100.000.000.000 unità giocabili per titolo restano non raggiunti; concept e prototipi non contano.
+- Le divisioni 15 e 31 richiedono gate rafforzati per minori, parental controls, moderazione, incident response e privacy.
+- Nessuna spesa, contratto, firma, assunzione, attivazione provider, payout, cashback, migrazione DB live, merge o deploy in produzione è autorizzata da questo snapshot.
+- La scadenza-obiettivo 2027-01-07 resta un gate di accettazione basato su evidenze; questa fotografia non certifica che tutte le 33 divisioni possano superarlo entro la data.
