@@ -2259,3 +2259,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Extended the native step-counter diagnostic test with representative acceptance-gate traces: counter-only increments without detector corroboration are rejected; an implausibly fast burst is rejected even with detector events; a plausible corroborated interval is accepted; an unavailable detector fails closed; and a zero-duration burst is rejected.
 - The scenario checks mirror the Kotlin acceptance formula and are coupled to static assertions for the implementation constants/guard expressions. They are deterministic CI regression coverage, not physical-device sensor certification.
 - Hardware validation remains necessary, especially on the user's Xiaomi Poco M7 4G, to assess vendor sensor behavior, callback ordering, arm-motion false positives and real-walking undercount. No sensor calibration claim or release-readiness claim is made.
+
+
+## 2027-01-01 — Global travel, experiences and SaaS prospect expansion (event 099; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-099)
+- Added five source-backed prospects to `monetization/global-revenue-registry.schema.json`: Fever (experiences/events), Travala and Trip.com (travel), Databox (B2B SaaS analytics), and Wego (travel search), bringing the registry from 64 to 69 distinct records.
+- Captured advertised terms only where stated by official programme pages; all unspecified rates, eligibility, attribution and payout terms remain explicitly unconfirmed. Every new record remains `researched`, `not_contacted`, `not_applied`, and without agreement or realised revenue.
+- Wego's published restriction against incentivized traffic/coupons is explicitly recorded as `prohibited`; cashback permission remains `unknown`. No CASHUP rewards/cashback placement may be assumed for Wego.
+- Added regression coverage for all five IDs, their non-contacted/non-approved state and Wego's incentive restriction. No applications, outreach, spend, integrations or agreements were initiated.
+- Sources checked 2027-01-01: Fever `https://business.feverup.com/en/partner-programs/affiliate-program/`; Travala `https://www.travala.com/affiliate-program`; Trip.com `https://www.trip.com/partners/index?locale=en-GB`; Databox `https://databox.com/affiliate-program`; Wego `https://company.wego.com/affiliate-program`.
