@@ -1810,6 +1810,521 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-PAYONEER-GLOBAL-0032",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Payoneer Partner Program",
+      "officialWebsite": "https://www.payoneer.com/become-a-partner/",
+      "country": "Global; subject to onboarding, client and regulatory eligibility",
+      "region": "europe_eea",
+      "sector": "payments_bnpl",
+      "commercialRoute": "payment_partner",
+      "proposedPlacement": "SME, ecommerce and cross-border seller referrals; potential API integration into CASHUP merchant services after approval.",
+      "revenueModels": [
+        "merchant_referral",
+        "transaction_revenue_share",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.payoneer.com/become-a-partner/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme supports corporate service providers, marketing/affiliate partners, ecommerce partners and technology/platform partners.",
+        "Revenue share is tied to referred-client activity and partner tier; specific rates and payout details are confirmed during onboarding.",
+        "Technology integration is subject to strategic/compliance review; page says partnerships team reviews technology applications within 48 hours."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Tiered revenue share and milestone bonuses; exact rates confirmed during onboarding.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.payoneer.com/become-a-partner/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-IUBENDA-GLOBAL-0033",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "iubenda Affiliate Program",
+      "officialWebsite": "https://www.iubenda.com/en/join-the-iubenda-affiliate-program/",
+      "country": "Global; programme says active in 200+ countries",
+      "region": "europe_eea",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Privacy, cookie consent, terms and compliance SaaS referrals in CASHUP business tools and app-publisher education; possible sponsored content.",
+      "revenueModels": [
+        "cps",
+        "direct_fixed_campaign"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.iubenda.com/en/join-the-iubenda-affiliate-program/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises up to 40% commission on qualifying new-customer purchases within up to 30 days.",
+        "Fixed fees for content may be tailored to audience size, engagement and content type; application and onboarding required.",
+        "No automatic approval or CASHUP-specific placement permission established."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Up to 40% commission; potential tailored fixed content fee, subject to approval.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.iubenda.com/en/join-the-iubenda-affiliate-program/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-USERCENTRICS-GLOBAL-0034",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Usercentrics Affiliate Program",
+      "officialWebsite": "https://usercentrics.com/affiliates/",
+      "country": "Global; market and product eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Consent management and privacy compliance SaaS referrals for CASHUP website owners, merchants and developers.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://usercentrics.com/affiliates/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme advertises 30% commission for the referred customer's first year, with last-click attribution and a 90-day referral window.",
+        "Application required; verify qualifying products, payment schedule, reversals, promotional restrictions and whether cashback/incentivized traffic is permitted."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "30% commission for first year as stated on official page; programme terms govern.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://usercentrics.com/affiliates/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-DATABOX-GLOBAL-0035",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Databox Affiliate Program",
+      "officialWebsite": "https://databox.com/affiliate-program",
+      "country": "Worldwide; official FAQ says affiliates may be based anywhere",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Business analytics, KPI dashboards and reporting SaaS referrals in CASHUP SME and professional productivity areas.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://databox.com/affiliate-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Free to join; official FAQ says no follower minimum and worldwide affiliates accepted; instant approval is stated on programme page.",
+        "90-day cookie; monthly PayPal payouts in USD; no fee to join. Self-referrals are prohibited and paid brand-keyword bidding restricted.",
+        "Qualifying lead is signup; customer commission requires paid conversion within attribution window; exact commission rate not shown in search result, confirm terms."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Commission structure not stated in reviewed page extract; confirm before promotion.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Monthly via PayPal, per official FAQ.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://databox.com/affiliate-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-SAGE-EU-0036",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Sage Affiliate Programme",
+      "officialWebsite": "https://www.sage.com/en-gb/support/affiliate-programme/",
+      "country": "UK, AME, US and Europe according to official programme page; confirm Italy product availability",
+      "region": "europe_eea",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Accounting, payroll and business-management software referrals for CASHUP SMEs and self-employed users.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.sage.com/en-gb/support/affiliate-programme/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Free to join; open to relevant publishers, content creators, businesses, influencers and marketing professionals, subject to review.",
+        "Tracking and payments managed by Impact.com; payments usually monthly after minimum threshold.",
+        "Higher tiers require 50–150 or 150+ qualified actions per month; base commission rate is not publicly specified."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Competitive base rate; higher rates/bonuses by tier, exact amount not public.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Impact.com minimum payout threshold applies; confirm.",
+        "schedule": "Usually monthly through Impact.com, subject to threshold.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.sage.com/en-gb/support/affiliate-programme/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-BUSINESSINCLOUD-IT-0037",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "BusinessinCloud Affiliate Program",
+      "officialWebsite": "https://www.businessincloud.co/en/affiliate-program",
+      "country": "Italy; Italian platform and business audience",
+      "region": "europe_eea",
+      "sector": "education_training",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Online coaching, consulting, academy and training platform referrals in CASHUP education and business services.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.businessincloud.co/en/affiliate-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises 25% commission on monthly, six-month and annual plan sales and describes recurring lifetime commissions.",
+        "Application form and acceptance by the programme team required; audience fit includes influencers, consultants, trainers, marketers and agencies.",
+        "Verify whether the recurring-lifetime claim applies to all plans and whether commission persists after cancellation/refund."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "25% on plan sales as advertised; recurring lifetime claim requires written confirmation.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.businessincloud.co/en/affiliate-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-FEATHER-EU-0038",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Feather Insurance Partner Program",
+      "officialWebsite": "https://feather-insurance.com/en-de/become-a-partner",
+      "country": "Europe; insurance products focus on expats and English-speaking customers; Italy eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "insurance_protection",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Insurance referrals for eligible expatriate and international audiences, including home, bike, car, travel and health products only after suitability and regulatory review.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://feather-insurance.com/en-de/become-a-partner",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page says partner signup is free; dashboard, tracking links, commission rates and contract are provided after application.",
+        "Commission is paid for each active policy sold; bank transfer and real-time tracking described.",
+        "Insurance distribution, target-country authorisation, publisher status and permitted marketing must be checked before any promotion."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Per active policy; commission schedule supplied after application, not public.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Bank transfer; timing not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://feather-insurance.com/en-de/become-a-partner",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-WIPLY-EU-0039",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Wiply Partner Programme",
+      "officialWebsite": "https://wiply.eu/partner-programme/",
+      "country": "Europe; confirm country-specific availability",
+      "region": "europe_eea",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Referral/reseller/integration opportunity for business communication and workflow tools in CASHUP SME services; API embed only after technical review.",
+      "revenueModels": [
+        "merchant_referral",
+        "reseller_margin",
+        "api_usage",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://wiply.eu/partner-programme/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme lists referral partners, resellers, consulting/integration partners and technology partners.",
+        "Published Registered tier: 15% referral/consulting, 20% reseller discount; higher tiers depend on customer/revenue thresholds.",
+        "API revenue share and exact commercial terms require partner agreement; do not assume any existing integration."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "Registered tier advertises 15% referral/consulting and 20% reseller discount; conditions apply.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "No entry minimum stated; higher tier requires 20 customers and €24,000 annual Wiply revenue for Silver.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://wiply.eu/partner-programme/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-ASKFIELD-GLOBAL-0040",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "AskField Partner Program",
+      "officialWebsite": "https://askfield.com/partners",
+      "country": "Global; partner territory and customer access to confirm",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Research-platform referrals, agency/reseller services, white-label or API integration opportunities for CASHUP business intelligence products.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "reseller_margin",
+        "api_usage",
+        "white_label_license"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://askfield.com/partners",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official partner page lists referral partners, reseller partners and technology partners.",
+        "Advertised terms include 20% recurring referral commission and up to 40% reseller margin; verify applicable tier, payment schedule and eligibility.",
+        "Technology partnership offers API access and marketplace listing subject to onboarding and contract."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "currency": "EUR or provider settlement currency; confirm",
+        "rateOrFormula": "20% recurring referral commission; up to 40% reseller margin advertised, subject to tier and terms.",
+        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://askfield.com/partners",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
