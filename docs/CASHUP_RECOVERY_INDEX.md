@@ -1159,7 +1159,7 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - No partner contact, account activation, spend, contract, integration, production deployment, PR merge or revenue occurred in this step. CI outcome must be checked against the exact resulting commit.
 
 
-## 2027-01-01 — Initial sourced global monetization pipeline (event 077)
+## 2027-01-01 — Initial sourced global monetization pipeline (event 077; CASHUP-20270101-GLOBAL-PROSPECT-SEED-077)
 - Seeded `monetization/global-revenue-registry.schema.json` with seven evidence-backed prospect records: Awin (Italy, existing enquiry submitted), impact.com, CJ Affiliate, Admitad, HubSpot Affiliate Program, Adscend Media and AdPopcorn Offerwall.
 - Each record includes official programme source/contact route, proposed CASHUP placement, sector/region, revenue model, research date, unknown eligibility where not confirmed, and explicit unknown payout/cost/incentive permissions where not published. HubSpot's public Starter commission description is recorded as programme-published information, not an accepted CASHUP offer.
 - Six are research-stage leads; Awin remains contacted/submitted based on the prior actual enquiry. No prospect is marked qualified, approved, contracted, integrated or live. Cashback/incentive permission remains unknown for all records.
