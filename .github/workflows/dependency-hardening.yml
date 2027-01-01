@@ -101,5 +101,7 @@ jobs:
             echo "Generated lockfile is already identical to the branch version."
           else
             git commit -m "security: lock patched dependency tree"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
