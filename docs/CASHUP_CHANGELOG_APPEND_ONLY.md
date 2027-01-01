@@ -2373,3 +2373,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Commit codice:** UI `ed031d2ab74c81c7f9cde69c3a8668a29d480fc7`; test `980dec7e80841832a96f3256f0cfc9a1fe33c738`.
 - **Limiti:** non modifica il sensore, non corregge falsi positivi, non certifica la precisione hardware, non abilita punti/cashback/premi e non sincronizza la sfida con il server. Il ritmo è indicativo e può essere distorto da conteggi errati o intervalli senza aggiornamenti.
 - **Stato verifica:** codice aggiornato; CI sul nuovo head da attendere. Nessun deploy o rilascio effettuato.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-AFFILIATE-PROSPECTS-114
+- Added three new, source-backed global commercial prospects to `monetization/global-revenue-registry.schema.json`: Zendesk Marketing Affiliates (B2B customer-support SaaS; advertised 15% first-year commission), Kaspersky Affiliate Program (cybersecurity; advertised 20% starting commission with higher rates subject to terms), and AgencyAnalytics B2B SaaS Affiliate Program (agency analytics; advertised 15%–25% recurring commission for the first 12 months).
+- Official sources: https://www.zendesk.com/programs/affiliate-program/ ; https://www.kaspersky.com/partners/affiliate?ignoreredirects=true ; https://agencyanalytics.com/company/affiliateprogram .
+- Registry increased from 94 to 97 records; normalized-brand uniqueness remains enforced. Regression test now asserts all three stable IDs and preserves researched / not-contacted / not-applied / no-agreement / no-reconciled-payout states.
+- Eligibility, Italian territorial acceptance, CASHUP app/PWA acceptance, incentivized traffic, cashback, payout currency/timing, tax treatment and privacy requirements remain unconfirmed until written programme terms and approval. Advertised rates are not guaranteed CASHUP revenue.
+- No applications, emails, spend, contracts, approvals, integrations, cashback activation or payouts were made.
+- Code commits: registry 9f617230b5805840f133b057a91cdd96d2652704; regression test 61eb6a7bb100b68eae081bb04d2e71c15edac2ba. CI verification pending at append time.
