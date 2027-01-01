@@ -1205,3 +1205,12 @@ Il documento `games/FACTORY.md` conteneva come ultima appendice numerica il targ
 
 ## Addendum 2027-01-01 — standard progressione 100B e board 33 divisioni
 Riallineati in append-only `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md` ed `ecosystem/33-division-execution-board-2027-01-31.json` i requisiti già definiti dalla policy corrente: 90M giochi principali completi, 500K mini-giochi completi separati e 100B unità di progressione significative per ogni singolo titolo. La sezione 12 dello standard supera i target per-titolo precedenti; la board aggiorna il checkpoint di accettazione del 7 gennaio e i gate delle due divisioni Games. Inventario invariato: main 20K concept / 16 prototipi / 0 release-verified; mini 20K concept / 5 prototipi / 0 release-verified. Nessun titolo o livello è dichiarato completo, nessuna CI è dichiarata superata senza evidenza sul commit finale.
+
+
+## Append-only update — 2027-01-01 — CASHUP-20270101-STEPS-DETECTOR-EVIDENCE-033
+
+- Branch: `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`; PR #47 remains open/draft/unmerged.
+- Native Steps fix: persist `detectorEvidence` consumed by the last TYPE_STEP_COUNTER interval into `detector_events_since_counter`; the previous code persisted the already-reset accumulator.
+- Regression guard: static assertion added to `scripts/test-native-step-diagnostics.cjs`.
+- Audit, changelog, recovery index and PR #47 description updated to remove the stale claim that the current code has a permissive detector-unavailable fallback. Current code requires detector registration and corroboration for counter deltas.
+- Verification boundary: files fetched back from GitHub and contents checked. No test suite or Android physical QA was run in this session; no test pass is claimed. No merge, production deployment, live database change, rewards activation, spending or provider activation.
