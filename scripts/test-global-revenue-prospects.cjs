@@ -178,7 +178,7 @@ for(const id of requiredEvent107Ids){
  assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
  assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
 }
-assert.ok(registry.prospects.length>=94,"global revenue registry must retain at least 94 distinct unique programmes");
+assert.ok(registry.prospects.length>=97,"global revenue registry must retain at least 97 distinct unique programmes");
 assert.equal(new Set(registry.prospects.map(p=>p.brand.toLowerCase().replace(/[^a-z0-9]/g,""))).size,registry.prospects.length,"duplicate normalized brand/programme records must not inflate the prospect count");
 
 const requiredEvent106Ids=["CASHUP-TRYHACKME-CYBER-0092","CASHUP-ECCOUNCIL-LEARNING-0093","CASHUP-SENSIBO-SMART-HOME-0061","CASHUP-PIPEDRIVE-AFFILIATE-0095","CASHUP-AVOCA-HOME-SERVICES-0096","CASHUP-HARK-IIOT-0097"];
@@ -191,6 +191,17 @@ for(const id of requiredEvent106Ids){
  assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
  assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
 }
-assert.ok(registry.prospects.length>=94,"global revenue registry must retain at least 94 distinct prospects");
+assert.ok(registry.prospects.length>=97,"global revenue registry must retain at least 97 distinct prospects");
 
+
+const requiredEvent114Ids=["CASHUP-ZENDESK-MARKETING-AFFILIATE-0100","CASHUP-KASPERSKY-GLOBAL-AFFILIATE-0101","CASHUP-AGENCYANALYTICS-SAAS-AFFILIATE-0102"];
+for(const id of requiredEvent114Ids){
+ assert.ok(ids.has(id),"missing event-114 global prospect "+id);
+ const p=registry.prospects.find(x=>x.id===id);
+ assert.equal(p.stage,"researched",id+" must remain researched until contacted");
+ assert.equal(p.outreachStatus,"not_contacted",id+" must not imply unverified outreach");
+ assert.equal(p.approvalStatus,"not_applied",id+" must not imply programme approval");
+ assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
+ assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
+}
 console.log(JSON.stringify({result:"PASS",registeredProspects:ids.size,validFixture:true,rejectedCases:invalid.length,liveMonetizationActivated:false},null,2));
