@@ -47,8 +47,8 @@ assert.match(service, /Fail closed: never convert raw counter deltas into truste
 assert.match(service, /putBoolean\("step_detector_registered", detectorRegistered\)/);
 assert.match(service, /putLong\("rejected_counter_steps_today", 0L\)/);
 assert.match(service, /detectorEventsSinceCounter \+= 1L/);
-assert.match(service, /putLong\("detector_events_since_counter", detectorEvidence\)/,
-  "Persist the detector events actually consumed by the last counter interval");
+assert.match(service, /putLong\("detector_events_since_counter", detectorEventsSinceCounter\)/,
+  "Persist the in-scope detector event accumulator");
 assert.doesNotMatch(service, /secondsSinceBoot \* 4\.0\)\.toLong\(\) \+ 30L/);
 assert.match(service, /if \(delta <= maximumPlausibleDelta && detectorCorroborates\)/);
 assert.doesNotMatch(service, /elapsedSeconds \* 4\.0\)\.toLong\(\) \+ 30L/);
