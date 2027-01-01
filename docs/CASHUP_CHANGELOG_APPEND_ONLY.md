@@ -2400,3 +2400,11 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Freshworks' final tier, payout schedule, Italy eligibility, traffic restrictions and approval remain to be confirmed. RingCentral remains a lead only: no live application route or rate verified; do not promote until written eligibility and terms are available. No revenue is guaranteed.
 - No applications, outreach, spend, contracts, approvals, integrations, cashback activation or payouts were made.
 - Code commits: registry 9090ceb864a8c6ba2a8e0557b384c629ba87ec24; regression test 664bbf9a537294afda81e4a9c3579f98ee54d319. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-STEPS-ARENA-CHALLENGE-LOCK-117
+- Fixed a Steps Arena interaction ambiguity: difficulty selectors are now disabled while a personal challenge is active and incomplete, preventing the displayed next-target selection from changing while the running challenge continues using its original target. Selectors become available again after the challenge completes.
+- Added a regression assertion for the active-challenge lock in `scripts/test-steps-arena.cjs`.
+- This is a local UI consistency safeguard only. It does not improve hardware sensor accuracy, verify physical steps, add server sync, anti-cheat certification, points, cashback or rewards.
+- No production deploy, live DB change, reward activation or device QA occurred.
+- Code commits: UI 9e2368596a2d057bd058976d791c56d9acfbeeb0; test f4e95421b213ace5901703dd5b4a96bf6e94c6ab. CI verification pending at append time.
