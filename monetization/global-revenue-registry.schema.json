@@ -634,6 +634,395 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-AIRALO-GLOBAL-0011",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Airalo Affiliate Program",
+      "officialWebsite": "https://www.airalo.com",
+      "country": "Global; individual country eligibility must be confirmed",
+      "region": "europe_eea",
+      "sector": "telecom_connectivity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Offer travel eSIM referrals inside CASHUP travel planning, trip tools and international connectivity offers.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.airalo.com/m/resources/airalo-affiliate-program/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme states free signup via Impact.com; intended for travel creators, professionals, apps, traditional affiliates and cashback/loyalty publishers.",
+        "Published standard commission up to 10%; rates may vary by promotional method. Confirm CASHUP-specific rate and territory before applying."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "currency": "Not confirmed",
+        "rateOrFormula": "Up to 10% published standard commission per successful referral; programme says rates may vary.",
+        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
+        "threshold": "Not stated on reviewed page",
+        "schedule": "Managed via Impact.com; confirm payout method, threshold and timing.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any costs before application",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.airalo.com/m/resources/airalo-affiliate-program/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-IMG-TRAVEL-0012",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "IMG Travel Affiliate Program",
+      "officialWebsite": "https://www.imglobal.com",
+      "country": "Global; individual country eligibility must be confirmed",
+      "region": "north_america",
+      "sector": "insurance_protection",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Travel protection referral placements in CASHUP trip-planning and travel-safety areas.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.imglobal.com/affiliate-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Publisher/content creator application via Impact.com and acceptance of IMG Referral Marketing Agreement.",
+        "No minimum payout threshold stated on official page; confirm country availability, commission and insurance promotion rules."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "currency": "Not confirmed",
+        "rateOrFormula": "Competitive terms; exact commission not publicly stated on reviewed page.",
+        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
+        "threshold": "No minimum payout threshold stated by IMG; confirm payout conditions.",
+        "schedule": "Not stated on reviewed page.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any costs before application",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.imglobal.com/affiliate-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-WORLDNOMADS-0013",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "World Nomads Affiliate Program",
+      "officialWebsite": "https://www.worldnomads.com",
+      "country": "Global; individual country eligibility must be confirmed",
+      "region": "oceania",
+      "sector": "insurance_protection",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Travel insurance referral content for eligible CASHUP travel audiences, subject to publisher category review.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.worldnomads.com/partnerships/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Join as a CJ Publisher and apply separately to the World Nomads programme.",
+        "Official eligibility list accepts travel publishers, operators, transport providers and accommodation; some creators/review sites require review; coupon/discount sites and non-travel industries are ineligible.",
+        "Verify country coverage and insurance advertising compliance."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "currency": "Not confirmed",
+        "rateOrFormula": "Quote/commission terms not stated on reviewed page.",
+        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
+        "threshold": "Not stated on reviewed page.",
+        "schedule": "Official page describes fortnightly payments for earned quote fees; confirm applicable programme terms.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any costs before application",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.worldnomads.com/partnerships/affiliates",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-VISITORSCOVERAGE-0014",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "VisitorsCoverage Affiliate Partnership",
+      "officialWebsite": "https://www.visitorscoverage.com",
+      "country": "Global; individual country eligibility must be confirmed",
+      "region": "north_america",
+      "sector": "insurance_protection",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Travel insurance referral marketplace in CASHUP travel planning and international trip tools.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.visitorscoverage.com/affiliate-partnership/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page says signup is free and welcomes travel agencies, advisors, influencers, review sites, lifestyle blogs, visa/immigration consultants and financial websites.",
+        "Signup requires contact details, payment method and tax forms; programme review stated as 2–3 business days."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "currency": "Not confirmed",
+        "rateOrFormula": "Referral fee based on policy price; exact percentage not stated publicly.",
+        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
+        "threshold": "Not stated on reviewed page.",
+        "schedule": "Not stated on reviewed page.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any costs before application",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.visitorscoverage.com/affiliate-partnership/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-YOUGUIDE-PARTNER-0015",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "YouGuide Partner Program",
+      "officialWebsite": "https://www.youguide.com",
+      "country": "Global; individual country eligibility must be confirmed",
+      "region": "europe_eea",
+      "sector": "travel_hospitality",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Potential distribution, reseller, white-label and API travel guides/eSIM/language content inside CASHUP travel services.",
+      "revenueModels": [
+        "cpa",
+        "reseller_margin",
+        "white_label_license",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.youguide.com/partner-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official partner form is reviewed by partnership team; model options include affiliate, reseller, white-label, API/widget, travel/language guide distribution, eSIM distribution and enterprise data licensing.",
+        "Commercial terms, markets, implementation fees, data rights and payout terms require direct written proposal."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "currency": "Not confirmed",
+        "rateOrFormula": "Not publicly stated; negotiate only after due diligence.",
+        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any costs before application",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.youguide.com/partner-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-MANAGEENGINE-AFFILIATE-0016",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "ManageEngine Affiliate Program",
+      "officialWebsite": "https://www.manageengine.com",
+      "country": "Global; individual country eligibility must be confirmed",
+      "region": "south_asia",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "B2B software and IT/security product referrals through CASHUP business software and cybersecurity content.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.manageengine.com/affiliate/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme lists IT consultants, solution providers, tech bloggers, reviewers, MSPs, resellers and affiliate marketers as suitable profiles.",
+        "Published terms: 15% commission on qualified sales for first 12 months, 180-day cookie and $100 minimum guarantee per qualified referral; verify full terms and geography before applying."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "currency": "Not confirmed",
+        "rateOrFormula": "15% commission on qualified sale for first 12 months; $100 minimum guarantee per qualified referral, per official page.",
+        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
+        "threshold": "$100 minimum guarantee per qualified referral; payout threshold/payment schedule separately confirm.",
+        "schedule": "Not stated on reviewed page.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any costs before application",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.manageengine.com/affiliate/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-SEVEN-CORNERS-0017",
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "brand": "Seven Corners Marketing Affiliate",
+      "officialWebsite": "https://www.sevencorners.com",
+      "country": "Global; individual country eligibility must be confirmed",
+      "region": "north_america",
+      "sector": "insurance_protection",
+      "commercialRoute": "direct_advertiser",
+      "proposedPlacement": "Travel protection referrals and tailored insurance content in CASHUP trip services.",
+      "revenueModels": [
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.sevencorners.com/partners/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page targets travel bloggers, content creators, influencers, tour operators, guides, agents and vacation rental agencies.",
+        "Affiliate team offers banners, links and customized content; exact territory, commission and insurance marketing conditions require confirmation."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate/referral compensation; final CASHUP terms not agreed",
+        "currency": "Not confirmed",
+        "rateOrFormula": "Competitive referral fees; exact amount not publicly stated.",
+        "attribution": "Confirm tracking, attribution window, cross-device rules and validation.",
+        "threshold": "Not stated.",
+        "schedule": "Not stated.",
+        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes and commission reversals in programme terms."
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm any costs before application",
+        "recurringMonthly": "Not stated; confirm",
+        "minimumCommitment": "Not stated; confirm"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, invoicing, withholding, VAT and payout-provider charges before activation.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.sevencorners.com/partners/affiliates",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
