@@ -1939,3 +1939,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Copertura nominale:** 52 test precedentemente richiamati + 86 aggiuntivi = 138 dei 140 script test; due esclusioni motivate sopra. Alcuni test possono invocare sotto-suite ulteriori, perciò il numero indica gli script direttamente mappati, non il numero di asserzioni.
 - **Verifica:** commit e contenuto workflow salvati tramite GitHub Contents API; nessun workflow run associato al commit push restituito al momento della registrazione. Non dichiarare PASS finché Actions non termina.
 - **Limite:** test automatizzati non sostituiscono QA su dispositivi, revisione sicurezza indipendente, verifica compliance o test di flussi live. Nessuna modifica DB live, merge, deploy produzione, pagamento, provider activation, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-EXPANDED-PARALLEL-CI-PASS-060
+- **Commit sottoposto a verifica:** `6e84d1d0c27db75af7be98c77214d842de048aa8` (workflow con job `ecosystem-expanded-contracts`).
+- **Push run:** `53082297663` — completed/success; job `ecosystem-expanded-contracts` e `product-workspaces` entrambi success. Steps del job esteso: checkout, setup Node, `npm ci`, esecuzione delle 86 suite aggiuntive, tutti success.
+- **Pull request run:** `53082302102` — completed/success; entrambi i job `ecosystem-expanded-contracts` e `product-workspaces` success.
+- **Security PR run:** `53082302103` — completed/success; job `audit` success.
+- **Verifica dettagliata:** letti i job e gli step GitHub Actions; nessuno step fallito o saltato nel job esteso e nessuno step fallito nei job product-workspaces.
+- **Limite:** il PASS attesta le suite automatizzate sul commit indicato, non l'implementazione completa delle 33 divisioni, la QA manuale, la compilazione nativa Android o il test fisico del contapassi. Il commit successivo di documentazione non ha modificato il codice/workflow verificato.
+- PR #50 resta draft/open/unmerged; nessun deploy produzione, DB live, pagamento, attivazione provider, spesa o impegno commerciale.
