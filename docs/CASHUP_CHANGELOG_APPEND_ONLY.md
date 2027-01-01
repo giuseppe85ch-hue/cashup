@@ -1735,3 +1735,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Existing approvals and targets preserved:** all 33 divisions remain intact; Games targets remain 90,000,000 complete main games, 500,000 separate complete mini-games and 100,000,000,000 meaningful playable progression units per individual title. Taxonomy baseline remains 345 families and 600 approved-plan categories (100 defined + 500 planned), with proposals tracked separately.
 - **Approval boundary:** user approval covers proceeding with ecosystem expansion and documentation/ideation. It does not authorize spending, contracts, payments, provider activation, production DB changes, merge, deployment, external publication or other irreversible/financial actions requiring specific approval.
 - **Governance:** append-only history retained. No production merge/deploy, live database change, payment, spend or provider activation performed by this record.
+
+
+## 2027-01-01 — CASHUP-20270101-GAMES-FACTORY-TARGET-RECONCILIATION-031
+
+- **Source:** latest explicit user-approved Games baseline, already represented in `games/catalog-policy.json` and the 2027-01-01 33-division expansion program.
+- **Correction:** appended a superseding section to `games/FACTORY.md` clarifying 90,000,000 complete main games, 500,000 separate complete mini-games and 100,000,000,000 meaningful playable progression units per individual title.
+- **Historical preservation:** prior 45M/60K/2B and older figures remain in place as historical records but are explicitly superseded; no prior decision was deleted.
+- **Evidence boundary:** no inventory counters changed. The documented evidence remains 20,000 main concepts / 16 prototypes / 0 release-verified and 20,000 mini concepts / 5 prototypes / 0 release-verified.
+- **Taxonomy:** 345 families and the approved 600-category plan (100 defined + 500 planned) remain unchanged; proposals remain separate.
+- **Validation boundary:** this is a documentation reconciliation only. It does not certify feasibility, game completion, progression implementation or CI success. No merge, production deploy, live DB change, spend, contract or provider activation.
