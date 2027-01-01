@@ -1463,3 +1463,12 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - This is a local UI consistency safeguard only. It does not improve hardware sensor accuracy, verify physical steps, add server sync, anti-cheat certification, points, cashback or rewards.
 - No production deploy, live DB change, reward activation or device QA occurred.
 - Code commits: UI 9e2368596a2d057bd058976d791c56d9acfbeeb0; test f4e95421b213ace5901703dd5b4a96bf6e94c6ab. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-PR50-LATEST-CI-VERIFICATION-117
+- Rechecked the actual latest PR #50 head after global partner-prospect additions: `5c863e2b90e6ea4e3383ac8d038582b5bdb6da51`. PR #50 remains open, draft, unmerged and mergeable.
+- Latest pull-request CI at this head: dependency security verification run `53183978173` completed SUCCESS; product workspace checks run `53183978166` completed SUCCESS. Its `product-workspaces` job `164693897253` and `ecosystem-expanded-contracts` job `164693896914` both completed SUCCESS.
+- Re-read the international revenue registry: 102 prospect records and 102 unique normalized brand/programme labels; Freshworks and RingCentral event-116 IDs are present. This verifies registry integrity, not partner approvals or revenue.
+- Recovery index, master ledger and append-only changelog all contain event 116. This event records the final CI evidence for the latest observed PR head.
+- Cloudflare Pages reported a successful branch preview for the PR head; it is not a production release. No merge, production deployment, live database/payment/reward activation, spend, agreement or contract was performed.
+- Remaining non-CI gates include physical Android sensor QA, implementation and acceptance of all planned workspaces/divisions, legal/tax/privacy/commercial partner approvals, and release sign-off. Green CI does not mean the entire ecosystem is complete or launch-ready.
