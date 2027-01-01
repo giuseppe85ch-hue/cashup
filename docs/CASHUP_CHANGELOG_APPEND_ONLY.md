@@ -1763,3 +1763,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Audit correction:** appendice in `docs/CASHUP_STEPS_WEBVIEW_AND_VISUAL_CASCADE_ROOT_CAUSE_AUDIT_2026-12-29.md` chiarisce che il precedente fallback permissivo è storico; il codice corrente richiede detector registrato e corroborazione.
 - **Evidence boundary:** assert statico aggiunto, non eseguito in questo ambiente; nessuna affermazione di test Android runtime o test fisico superato. Detector corroboration non è prova sufficiente di passo reale.
 - **Safety:** punti e premi restano bloccati fino al superamento delle prove fisiche e dei gate antifrode server-side. Nessun merge, deploy, modifica live, spesa o provider activation.
+
+
+## 2027-01-01 — CASHUP-20270101-DEADLINE-RECONFIRMATION-034
+
+- **Decision source:** latest explicit user instruction reconfirms that the CASHUP target date is fixed at **7 January 2027**.
+- **Planning effect:** 7 January remains the evidence-based acceptance and release-decision checkpoint for all 33 divisions. Earlier alternative target dates are superseded for current planning; this is a target, not a guarantee that every scope item will be complete or releasable.
+- **Execution:** preserve all 33 divisions and approved scope; accelerate parallel work, integration, regression, security, cost controls and release evidence. No scope reduction is implied.
+- **Quality boundary:** any division or product lacking implementation, test, security, legal, operational or release evidence must remain explicitly blocked/pending on 7 January rather than being marked complete by deadline alone. Games counts and per-title progression targets remain evidence-gated.
+- **Approval boundary:** this date confirmation does not authorize spending, contracts, payments, provider activation, production DB changes, merge, deployment, store submission or external publication. Those retain their specific approval gates.
