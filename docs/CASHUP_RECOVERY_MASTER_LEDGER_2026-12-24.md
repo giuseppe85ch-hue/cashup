@@ -1615,3 +1615,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Registry remains 99 records with unique IDs and unique normalized brand/programme labels. Both new records remain researched/not contacted/not applied/no agreement/no reconciled payout. No cashback, incentivized placement, paid advertising or financial promotion permission is inferred.
 - Added a regression assertion that normalized brand/programme labels must be unique. No application, contact, spending, approval, contract, integration, or production activation initiated.
 - Official sources checked 2027-01-01: Ticketmaster `https://www.developer.ticketmaster.com/partners/distribution-partners/affiliate-sign-up/`; Wise `https://wise.com/partner/website-partnerships` and `https://wise.com/partner/guidelines/`.
+
+## 2027-01-01 — Registry-wide normalized brand deduplication (event 110; CASHUP-20270101-REGISTRY-WIDE-DEDUP-110)
+- A registry-wide audit found five further duplicate programme records (HubSpot, Databox, Trip.com, Buildium and Sensibo) under alternate IDs. Removed the duplicate occurrences from the operational registry while preserving canonical records and all earlier append-only history. The event-107 correction records remain superseded by event 109; this event corrects the wider historical record count.
+- Registry now contains 94 distinct programme records and 94 unique normalized brand/programme labels. This is the corrected unique count; prior raw counts of 99 included five duplicate records and must not be used as unique-opportunity totals.
+- Updated regression test references to canonical IDs and retained the unique-brand assertion. No contact, application, spend, agreement, approval or payout is implied by deduplication.
+- This correction prioritizes data integrity over inflated opportunity counts. Future additions must pass normalized brand/programme deduplication before they increase the unique count.
