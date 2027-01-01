@@ -2039,3 +2039,10 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Awin policy detail:** official Italian FAQ confirms publisher signup is free, no deposit or signup fee, publisher application may use a website/social/other digital platform, and an eligible digital presence is required; brand programme participation requires separate advertiser approval. Italian publisher payout minimum shown is €20 via BACS, subject to confirmed commissions and payment conditions.
 - **Sources:** Admitad `https://www.admitad.com/`; Lovable `https://lovable.dev/partners/affiliates`; Awin Italy FAQ `https://www.awin.com/it/faq`; impact.com `https://impact.com/partners/affiliate-partners/`; AWS Activate `https://aws.amazon.com/startups/credits/`.
 - **Status:** no Admitad/Lovable applications or contacts sent. No new partner accepted, no earnings generated, no signup or paid AWS account created, no credit applied. Existing Awin inquiry remains the only confirmed outreach.
+
+
+## 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-QA-FIX-070
+- GitHub Actions for the first guided-challenge UI commit identified a real integration-test harness issue: `test-merge-2048.cjs` supplied the game engine but not the newly required challenge-pack global, so the UI returned early and the deterministic board test saw no tiles. The gameplay engine was not the cause.
+- Corrective change: the merge-2048 UI test harness now imports `games/merge-2048-challenges.js`, exposes it as `window.CashupMerge2048Challenges`, and includes the new challenge selector/list elements in its fake DOM. Commit: `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`.
+- Earlier CI run `53084574903` product-workspaces and ecosystem-expanded-contracts failed only when `test:merge-2048` reached the deterministic UI harness; earlier arcade expansion and game-progress RPC checks in the same job passed. Security job `53084574924` was cancelled. No Actions run has yet been returned for the corrective head; do not mark the fix verified.
+- PR #50 remains open, draft, unmerged; latest observed head `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`, mergeable true.
