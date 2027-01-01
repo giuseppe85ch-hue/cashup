@@ -709,5 +709,8 @@
     "miniGamesSeparate": true,
     "perTitleProgressionUnits": 100000000000,
     "evidenceStatus": "target-only; inventory counters unchanged; zero release-verified titles"
-  }
+  },
+  "deadlineStatus": "fixed-user-confirmed",
+  "deadlineConfirmedAt": "2027-01-01",
+  "deadlineAcceptanceRule": "Evidence-based acceptance and release decision across all 33 divisions; incomplete or unverified work remains pending/blocked and is not marked complete solely because the deadline arrives."
 }
