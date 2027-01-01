@@ -1643,3 +1643,9 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Corretto un problema di resilienza in Reflex Arena: l'accesso diretto a `localStorage` durante il caricamento e il salvataggio del record poteva interrompere il gioco quando lo storage è bloccato o non disponibile (ad esempio in alcune modalità privacy). Aggiunti helper protetti `readBest()` e `saveBest()` con fallback sicuro: la partita continua anche senza persistenza locale.
 - Aggiunte due regressioni statiche per lettura e scrittura in caso di eccezione. Esecuzione CI sul nuovo head da verificare; nessuna prova runtime/device in questa tranche. Reflex Arena resta prototipo.
 - Nessun deploy, merge, spesa o attivazione di pagamenti/premi.
+
+
+## 2027-01-02 — CASHUP-20270102-BRICK-ORBIT-BOUNDARY-COLLISION-145
+- Corretto il rimbalzo di Brick Orbit sui bordi: la pallina viene ora ricondotta entro il campo prima del rimbalzo e la velocità viene invertita solo quando è diretta verso l'esterno. La stessa protezione è applicata al bordo superiore. Questo evita che un frame lungo/delta elevato lasci la pallina oltre il limite e causi inversioni ripetute o comportamento instabile.
+- Esteso `scripts/test-brick-orbit.cjs` con regressioni statiche per clamp e riflessione direzionale sui bordi laterali e superiore. Modifica implementata nel branch; esito CI sul nuovo head da acquisire, nessuna QA runtime/device dichiarata. Brick Orbit resta prototipo, non release-verified.
+- Nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
