@@ -4,4 +4,6 @@ assert.match(h,/if\(playing&&token===run\)replay\(\)/,"stale error timers must n
 assert.match(h,/if\(token===run\)b\.classList\.remove\('good'\)/,"stale success highlight cleanup must not alter a new run");
 assert.match(h,/if\(token===run\)b\.classList\.remove\('bad'\)/,"stale error highlight cleanup must not alter a new run");
 assert.match(h,/await wait\(430\);if\(token===run\)cells\[i\]\.classList\.remove\('flash'\)/,"stale async flash cleanup must not remove a new run's highlight");
+assert.match(h,/run\+\+;clearHighlights\(\);seq=\[\]/,"restart must synchronously clear highlights left by invalidated callbacks");
+assert.match(h,/function clearHighlights\(\)\{for\(const cell of cells\)cell\.classList\.remove\('flash','good','bad'\)\}/,"session cleanup must clear every transient cell state");
 console.log('PASS: Memory Grid gameplay structure and accessibility checks.');
