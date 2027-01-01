@@ -1,0 +1,72 @@
+"use strict";
+const fs=require("node:fs");
+const assert=require("node:assert/strict");
+const registry=JSON.parse(fs.readFileSync("monetization/global-revenue-registry.schema.json","utf8"));
+const schema=JSON.parse(fs.readFileSync("monetization/global-revenue-prospect.schema.json","utf8"));
+const required=schema.required;
+const props=schema.properties;
+const valid={
+ id:"CASHUP-TEST-000001",legalEntity:"Example Partner Ltd",brand:"Example",officialWebsite:"https://example.com",
+ country:"IT",region:"europe_eea",sector:"software_cloud_ai",commercialRoute:"software_partner",
+ proposedPlacement:"Clearly disclosed, opt-in software referral placement in a relevant CASHUP tools directory.",
+ revenueModels:["recurring_affiliate"],stage:"researched",officialSourceUrl:"https://example.com/partners",
+ checkedAt:"2027-01-01",territoryEligibility:"unknown",publisherRequirements:["Eligibility not yet confirmed"],
+ payoutTerms:{model:"unknown",currency:"EUR",rateOrFormula:"not published",attribution:"not confirmed",threshold:"not confirmed",schedule:"not confirmed",reversalTerms:"not confirmed"},
+ costs:{upfront:"unknown; no spend authorised",recurringMonthly:"unknown",minimumCommitment:"unknown"},
+ permissions:{incentivizedTraffic:"unknown",cashback:"unknown",writtenEvidenceUrl:null},
+ taxRequirements:"Confirm tax forms and invoicing before activation.",privacyReview:"not_started",
+ contactRoute:"Official partner page https://example.com/partners",outreachStatus:"not_contacted",responseStatus:"none",
+ approvalStatus:"not_applied",agreementStatus:"none",
+ evidence:{approvalUrl:null,agreementUrl:null,integrationEvidenceUrl:null,payoutEvidenceUrl:null,reconciledPayout:false}
+};
+function validate(p){
+ const errors=[];
+ if(!p||typeof p!=="object"||Array.isArray(p))return ["record must be an object"];
+ for(const k of Object.keys(p))if(!required.includes(k))errors.push("unexpected property: "+k);
+ for(const k of required)if(!(k in p))errors.push("missing required property: "+k);
+ for(const [k,d] of Object.entries(props)){
+  if(!(k in p))continue;
+  const v=p[k];
+  if(d.enum&&!d.enum.includes(v))errors.push(k+": invalid enum");
+  if(d.type==="string"&&(typeof v!=="string"||(d.minLength&&v.length<d.minLength)))errors.push(k+": invalid string");
+  if(d.format==="uri"){try{const u=new URL(v);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{errors.push(k+": invalid URL")}}
+  if(d.format==="date"&&(typeof v!=="string"||! /^\d{4}-\d{2}-\d{2}$/.test(v)))errors.push(k+": invalid date");
+  if(d.type==="array"){
+   if(!Array.isArray(v)||v.length<(d.minItems||0))errors.push(k+": invalid array");
+   else{if(d.uniqueItems&&new Set(v).size!==v.length)errors.push(k+": duplicate values");for(const item of v)if(d.items.enum&&!d.items.enum.includes(item))errors.push(k+": invalid item "+item)}
+  }
+  if(d.type==="object"){
+   if(!v||typeof v!=="object"||Array.isArray(v))errors.push(k+": invalid object");
+   else{
+    for(const f of d.required||[])if(!(f in v))errors.push(k+": missing "+f);
+    for(const f of Object.keys(v))if(d.additionalProperties===false&&!d.properties[f])errors.push(k+": unexpected "+f);
+    for(const [f,fd] of Object.entries(d.properties||{})){
+     if(!(f in v))continue;const x=v[f];
+     if(fd.enum&&!fd.enum.includes(x))errors.push(k+"."+f+": invalid enum");
+     if(fd.type==="string"&&typeof x!=="string")errors.push(k+"."+f+": must be string");
+     if(Array.isArray(fd.type)&&!fd.type.some(t=>t==="null"?x===null:typeof x===t))errors.push(k+"."+f+": invalid type");
+     if(fd.type==="boolean"&&typeof x!=="boolean")errors.push(k+"."+f+": must be boolean");
+     if(fd.format==="uri"&&typeof x==="string"){try{const u=new URL(x);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{errors.push(k+"."+f+": invalid URL")}}
+    }
+   }
+  }
+ }
+ if(p.stage&&["approved","contracted","integrated","live","first_payout_verified"].includes(p.stage)&&
+    (p.approvalStatus!=="approved"||!p.evidence?.approvalUrl))errors.push("approval stage requires documented approval");
+ if(p.stage&&["contracted","integrated","live","first_payout_verified"].includes(p.stage)&&
+    (p.agreementStatus!=="signed"||!p.evidence?.agreementUrl))errors.push("contract stage requires signed agreement evidence");
+ if(p.stage&&["integrated","live","first_payout_verified"].includes(p.stage)&&!p.evidence?.integrationEvidenceUrl)errors.push("integrated stage requires integration evidence");
+ if(p.stage==="first_payout_verified"&&(!p.evidence?.payoutEvidenceUrl||p.evidence?.reconciledPayout!==true))errors.push("first payout requires reconciled payout evidence");
+ if(p.permissions?.cashback==="permitted"&&!p.permissions?.writtenEvidenceUrl)errors.push("cashback permission requires written evidence");
+ return errors;
+}
+const ids=new Set();
+for(const prospect of registry.prospects){const errors=validate(prospect);assert.deepEqual(errors,[],"invalid prospect "+prospect?.id+": "+errors.join("; "));assert.ok(!ids.has(prospect.id),"duplicate prospect ID "+prospect.id);ids.add(prospect.id)}
+assert.deepEqual(validate(valid),[],"valid researched prospect fixture must pass");
+const invalid=[];
+let p=structuredClone(valid);delete p.officialSourceUrl;invalid.push(["missing source",p]);
+p=structuredClone(valid);p.stage="approved";invalid.push(["unapproved stage",p]);
+p=structuredClone(valid);p.permissions.cashback="permitted";invalid.push(["cashback without written proof",p]);
+p=structuredClone(valid);p.stage="first_payout_verified";p.approvalStatus="approved";p.evidence.approvalUrl="https://example.com/approval";p.agreementStatus="signed";p.evidence.agreementUrl="https://example.com/agreement";p.evidence.integrationEvidenceUrl="https://example.com/integration";invalid.push(["fake payout",p]);
+for(const [label,sample] of invalid)assert.ok(validate(sample).length>0,label+" must be rejected");
+console.log(JSON.stringify({result:"PASS",registeredProspects:ids.size,validFixture:true,rejectedCases:invalid.length,liveMonetizationActivated:false},null,2));
