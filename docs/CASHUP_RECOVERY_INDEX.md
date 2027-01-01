@@ -1328,3 +1328,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Corrected the five event-099 records to conform to the existing prospect schema: territory eligibility remains `unknown` pending direct confirmation; payout currency fields use valid ISO currency codes for reporting while the actual settlement currency remains expressly unconfirmed where not published.
 - Re-ran a schema-equivalent structural preflight across all 69 records: 69 unique IDs, zero structural/enum/pattern errors; all five new prospects remain researched/not contacted/not applied/no agreement. Wego remains incentivized traffic prohibited and cashback unknown.
 - This manual preflight is not a substitute for the pending GitHub Actions run. The updated prospect regression test and full workflow still require CI confirmation. No applications, outreach, spend, approvals, integrations or revenue are claimed.
+
+
+## 2027-01-01 — Global commerce, hosting, cybersecurity, services and education expansion (event 101; CASHUP-20270101-GLOBAL-PROSPECT-EXPANSION-101)
+- Added five more official-source prospects: Shopify (commerce), Hostinger (hosting/cloud/AI site builder), NordVPN (cybersecurity/privacy), Fiverr (professional services marketplace) and Udemy (education), taking the registry from 69 to 74 unique records.
+- Captured published commission/payout/eligibility terms with restrictions and qualification conditions; all unconfirmed terms remain explicitly marked for confirmation. All five remain researched, not contacted, not applied, without approval, agreement, integration or realised revenue.
+- Added regression assertions for the five stable IDs and their non-contacted/non-approved status, with a 74-record minimum.
+- Sources checked 2027-01-01: Shopify `https://www.shopify.com/it/affiliati`; Hostinger `https://www.hostinger.com/legal/affiliate-program-agreement`; NordVPN `https://nordvpn.com/it/affiliate/`; Fiverr `https://www.fiverr.com/partnerships/affiliates` and its official commission help; Udemy `https://www.udemy.com/affiliate/` and its official commission help.
+- No applications, outreach, spend, approvals, integrations or agreements were initiated.
