@@ -1418,3 +1418,13 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - **Regola di esecuzione:** anticipare tutte le attività tecniche eseguibili oggi; dare precedenza a integrazione, test automatici, correzioni e documentazione; tracciare separatamente dipendenze esterne, approvazioni, attività fisiche/device QA e operazioni che richiedono approvazione specifica.
 - **Criterio di verità:** la direttiva è un obiettivo di accelerazione, non prova di completamento. Nessuna divisione, workspace, gioco, livello, partner, pagamento o rilascio può essere dichiarato completo senza evidenza specifica e verifica.
 - **Baseline verificata all'avvio:** PR #50 open/draft/unmerged; head `4d2cca7ac74dc0c3053d0b4c51f04270616417c7`; product-workspaces e ecosystem-expanded-contracts PASS (PR run `53176507197`); dependency security audit PASS (PR run `53176507189`). Nessun merge o deploy produzione autorizzato.
+
+
+## 2027-01-01 — CASHUP-20270101-STEPS-CHALLENGE-TIMER-PACE-113
+- **Origine:** avanzamento tecnico nell'ambito della direttiva di accelerazione dell'intero ecosistema.
+- **Modifica:** CASHUP Steps Arena mostra durante una sfida personale il tempo trascorso e il ritmo medio indicativo in passi/minuto, calcolati dai passi riportati dal dispositivo e dal timestamp locale di avvio.
+- **UI:** aggiunto indicatore accessibile `step-session-pace`; testo esplicito che i dati sono device-derived e non verificati.
+- **Test:** `scripts/test-steps-arena.cjs` esteso per verificare l'elemento UI e la logica di calcolo del tempo/ritmo.
+- **Commit codice:** UI `ed031d2ab74c81c7f9cde69c3a8668a29d480fc7`; test `980dec7e80841832a96f3256f0cfc9a1fe33c738`.
+- **Limiti:** non modifica il sensore, non corregge falsi positivi, non certifica la precisione hardware, non abilita punti/cashback/premi e non sincronizza la sfida con il server. Il ritmo è indicativo e può essere distorto da conteggi errati o intervalli senza aggiornamenti.
+- **Stato verifica:** codice aggiornato; CI sul nuovo head da attendere. Nessun deploy o rilascio effettuato.
