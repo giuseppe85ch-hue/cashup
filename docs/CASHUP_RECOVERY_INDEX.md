@@ -1170,3 +1170,11 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - The first CI run after adding the seven sourced prospects exposed an obsolete assertion in `test-global-revenue-registry.cjs` that required the prospects array to remain empty. The registry was correctly populated; the test was stale.
 - Updated the test to require stable unique IDs, official HTTPS source URLs, dated research, research/contact-only stages, no unverified approvals or signed agreements, no cashback permission without written evidence and no unreconciled payout claims. It also checks the existing Awin enquiry remains marked submitted/contacted.
 - This is a test correction, not a change to partner status. The failed run is retained in history; a new CI run must pass on the corrected commit.
+
+
+## 2027-01-01 — Original IP royalty prospect expansion (event 079; CASHUP-20270101-IP-ROYALTY-PROSPECTS-079)
+- Added three official-source creator/licensing prospects to the global pipeline: Adobe Stock Contributor, Pond5 Contributor and Canva Creators. Each is research-stage only; no contributor account or application was created.
+- Adobe Stock public terms reviewed: standard royalties 33% for non-video assets and 35% for video; first payout requires USD 25 and 45 days after first sale, subject to country/payment-provider/tax requirements.
+- Pond5 public payout page reviewed: 30% non-exclusive video, 40% exclusive video, 30% other listed media, 20% dataset earnings; published payout date is the 15th monthly. Minimum threshold still requires confirmation.
+- Canva official Italian help page reviewed: usage-based monthly royalty pool; template applications require portfolio and are beta; element creator signups currently paused. Payout thresholds depend on method. No claim of open signup for every category.
+- Rights gate: submit only CASHUP-owned original assets with cleared rights; review contributor licence scope, exclusivity, AI/content rules, tax and payout terms before any submission. No licensing transfer or account activation is authorised by this record.
