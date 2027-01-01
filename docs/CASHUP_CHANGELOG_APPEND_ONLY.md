@@ -2137,3 +2137,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Records remain `researched`, not contacted/approved/contracted. Country eligibility, CASHUP-specific commission, cashback/incentivized traffic permissions and final payout terms remain unconfirmed unless a public source explicitly states a programme term. Public commission descriptions are not guaranteed CASHUP earnings.
 - World Nomads has explicit publisher-category exclusions/review gates; YouGuide requires partnership-team review; insurance referrals require legal/regulatory review before launch. No account/application, partner contact, spending, contract, integration, policy sale or payout occurred in this event.
 - Registry validation and CI must be checked on the exact code commit after this update.
+
+
+## 2027-01-01 — CASHUP-20270101-ALL-SECTOR-REVENUE-EXPANSION-082
+- Expanded `monetization/global-revenue-registry.schema.json` from 17 to 31 official-source prospect records (+14): Qonto, WorldFirst, Wallester, Thunes, Corporate Finance Institute, ChargePoint, IC Green Power, EcoFlow Europe, EUROCOC, Euro Car Parts, Carly, Exelot, AfterShip and Teleship.
+- Commercial coverage added: SME banking, cross-border payments, card/expense fintech, payment infrastructure referrals/API, finance education, EV charging reseller, Italian solar leads, portable power products, vehicle conformity documents, automotive parts/diagnostics and cross-border logistics/fulfilment APIs.
+- Guardrails captured: Qonto excludes cashback/loyalty, promo codes, display and email absent separate approval; ChargePoint's announced initial reseller regions do not list Italy; Euro Car Parts is UK-focused; Teleship's stated target is UK-based ecommerce merchants; Thunes is a B2B/regulated integration route, not a consumer affiliate programme. These restrictions are preserved rather than hidden.
+- Public commission figures are programme descriptions only (e.g. Wallester plan options, CFI up to 15%, EcoFlow minimum 5%, EUROCOC up to €20, Exelot up to 6%). They are not CASHUP offers, approvals or guaranteed income. Where terms are not public, the record says so.
+- All 14 new prospects remain researched/not contacted/not applied; territory, cashback and incentivized traffic permissions remain unknown unless explicitly constrained. No accounts, applications, contacts, contracts, spending, integrations, production activation or payouts were made.
+- Registry and prospect-validation CI must pass on the code commit; the PR remains draft and unmerged.
