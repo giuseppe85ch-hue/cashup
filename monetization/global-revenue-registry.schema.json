@@ -3291,7 +3291,8 @@
         "threshold": "Not stated",
         "schedule": "Not stated",
         "reversalTerms": "Confirm qualification, duplicate leads, cancellation and clawback rules"
-      }
+      },
+      "contactRoute": "https://www.cumulocity.com/ecosystem/partner-program/"
     },
     {
       "legalEntity": "Contracting entity to confirm before any application or agreement",
@@ -3348,7 +3349,8 @@
         "threshold": "Not stated",
         "schedule": "Not stated",
         "reversalTerms": "Confirm conversion definition, cancellation, refunds and clawbacks"
-      }
+      },
+      "contactRoute": "https://www.sensflo.ai/partnerships/partner-programs/referral"
     },
     {
       "legalEntity": "Contracting entity to confirm before any application or agreement",
@@ -3404,7 +3406,8 @@
         "threshold": "Not stated",
         "schedule": "Automatic cash commissions are described; exact schedule and method to confirm",
         "reversalTerms": "Verified completed orders; refund, cancellation and fraud reversals to confirm"
-      }
+      },
+      "contactRoute": "cs.gl@fotric.com; https://global.fotric.com/it/pages/affiliate-program"
     },
     {
       "legalEntity": "Contracting entity to confirm before any application or agreement",
@@ -3461,7 +3464,8 @@
         "threshold": "Not stated",
         "schedule": "Not stated",
         "reversalTerms": "Confirm refunds, churn, payment failures, cancellations and clawbacks"
-      }
+      },
+      "contactRoute": "https://www.overvis.com/partners/"
     },
     {
       "legalEntity": "Contracting entity to confirm before any application or agreement",
@@ -3516,7 +3520,8 @@
         "threshold": "Rakuten threshold to confirm",
         "schedule": "Monthly payment stated; actual payout schedule to confirm",
         "reversalTerms": "Confirm returns, cancellations, fraud and commission reversal policy"
-      }
+      },
+      "contactRoute": "https://sensibo.com/pages/sensibo-affiliates"
     },
     {
       "legalEntity": "Contracting entity to confirm before any application or agreement",
@@ -3571,7 +3576,8 @@
         "threshold": "Not stated",
         "schedule": "Cash-out via PayPal or Stripe stated; schedule to confirm",
         "reversalTerms": "Confirm subscription cancellation, refunds, chargebacks and clawbacks"
-      }
+      },
+      "contactRoute": "https://www.sendcloud.com/partnerships/affiliate-program/"
     },
     {
       "legalEntity": "Contracting entity to confirm before any application or agreement",
@@ -3627,7 +3633,8 @@
         "threshold": "Not stated",
         "schedule": "After qualifying invoice clears; payout timing and methods to confirm",
         "reversalTerms": "Confirm project cancellation, partial payment, refunds, disputes and clawbacks"
-      }
+      },
+      "contactRoute": "https://opeqsolutions.com/affiliate-program"
     }
   ]
 }
