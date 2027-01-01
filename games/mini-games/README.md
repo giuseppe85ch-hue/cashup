@@ -127,3 +127,9 @@ Il ripristino delle sessioni ora rifiuta anche snapshot di annullamento incoeren
 - L'app mette automaticamente in pausa una partita attiva quando la pagina passa in background, evitando che il tempo e gli ostacoli continuino mentre l'utente cambia app o blocca lo schermo. Il rientro non riavvia da solo la partita: l'utente sceglie Riprendi.
 - Il pulsante Pausa espone lo stato tramite `aria-pressed`. Test di regressione aggiunti per entrambe le condizioni; il superamento CI sul commit esatto resta da verificare.
 - Il controllo Pausa/Riprendi ha ora un nome accessibile descrittivo e dichiara lo stato iniziale `aria-pressed=false`; la regressione è coperta da `scripts/test-parcel-dash.cjs`.
+
+
+## 2027-01-01 — CASHUP-20270101-PARCEL-DASH-WALL-CLOCK-TIMER-136
+- Corretto il timer di Parcel Dash: il conto alla rovescia dei 45 secondi usa ora il tempo realmente trascorso tra i frame, mentre il delta fisico resta limitato per mantenere stabile il movimento. In precedenza, frame lenti o saltati riducevano anche il tempo sottratto al timer, allungando la durata reale della partita.
+- Aggiunta un'asserzione di regressione in `scripts/test-parcel-dash.cjs` per il countdown basato su `elapsed`. Codice e test aggiornati nel branch; verifica CI sul nuovo head da acquisire. Il gioco resta un prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
