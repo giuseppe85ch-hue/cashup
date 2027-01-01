@@ -1825,3 +1825,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Corretto il cronometro di Number Sprint: non sottrae più un secondo per ogni callback di `setInterval`, comportamento soggetto a ritardi/throttling del browser. Il tempo residuo è calcolato dalla deadline assoluta (`Date.now()`), aggiornato con tick frequenti e termina correttamente anche dopo sospensione o rallentamento della scheda.
 - Aggiunte asserzioni di regressione per deadline e calcolo wall-clock in `scripts/test-number-sprint.cjs`. Verifica CI sul nuovo head ancora da acquisire; Number Sprint resta prototipo, non release-verified.
 - Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-REFLEX-ARENA-RESTART-RACE-139
+- Corretta una race condition in Reflex Arena: il timeout che avvia il round successivo dopo un colpo poteva sopravvivere a un riavvio e interferire con la nuova partita. Introdotto un token progressivo di sessione; i timeout del bersaglio e delle transizioni verificano il token, e il riavvio invalida e cancella entrambi i timer precedenti.
+- Estesi `scripts/test-reflex-arena.cjs` con controlli per token, invalidazione al riavvio e transizioni legate alla sessione. Verifica CI sul nuovo head ancora da acquisire; Reflex Arena resta prototipo, non release-verified.
+- Brick Orbit è stato ispezionato: i controlli touch/mouse/tastiera, collisioni, vite, livelli e pausa sono presenti; in questa sessione non sono state modificate le sue meccaniche. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
