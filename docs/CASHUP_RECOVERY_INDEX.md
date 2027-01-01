@@ -1569,3 +1569,8 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Esteso `scripts/test-merge-2048.cjs` con asserzioni di regressione per entrambe le condizioni. I test sono registrati nel comando `test:merge-2048` e nel catalogo giochi; non si dichiara superamento fino all'esito CI sul commit esatto.
 - Codice e test aggiornati nel branch `security/dependency-hardening-2027-01-01-v3`. Merge 2048 resta prototipo; nessun conteggio di giochi completi o release-verified modificato.
 - Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-RUNTIME-RESTORE-REGRESSIONS-132
+- Rafforzato il test di Merge 2048 con due casi runtime tramite VM/browser mock: un salvataggio standard con contatore challenge-only nello snapshot undo e una sfida con snapshot undo oltre il limite mosse devono essere scartati al ripristino.
+- Test aggiornato in `scripts/test-merge-2048.cjs`; commit codice/test: `61785f1bfa532acaaedc971c88957c3b36a9764c`. La verifica CI sul nuovo commit è in attesa; nessun esito PASS viene anticipato.
+- Merge 2048 resta prototipo; nessun conteggio di giochi completi o release-verified cambia. Nessun merge, deploy, attivazione live, spesa o impegno commerciale.
