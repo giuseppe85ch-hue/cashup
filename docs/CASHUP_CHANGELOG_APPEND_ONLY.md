@@ -2502,3 +2502,4 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Extended `scripts/test-parcel-dash.cjs` with source-regression assertions for multiplier calculation, combo reset and pause controls. The test is already wired into the mini-game test script; no CI pass is claimed until a run for this exact head completes.
 - Updated the mini-game register description. Parcel Dash remains a prototype; current evidence remains five playable mini-game prototypes and zero release-verified mini-games. Runtime/browser/device/accessibility QA is still required.
 - No production release, deployment, partner activation, spending or financial commitment occurred.
+undefined
