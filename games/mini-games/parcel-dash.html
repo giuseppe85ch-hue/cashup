@@ -53,7 +53,7 @@ button:focus-visible{outline:3px solid #ffd76b;outline-offset:3px}button.primary
     for(const o of objects){ctx.fillStyle=o.kind==="parcel"?"#f5c451":"#d75b4b";ctx.fillRect(LANES[o.lane]-18,o.y-18,36,36);ctx.fillStyle="#1b2921";ctx.font="bold 20px system-ui";ctx.textAlign="center";ctx.fillText(o.kind==="parcel"?"＋":"!",LANES[o.lane],o.y+7);}
     ctx.fillStyle="#e9f3df";ctx.fillRect(LANES[state?.lane??1]-22,326,44,54);ctx.fillStyle="#24583d";ctx.fillRect(LANES[state?.lane??1]-14,335,28,17);ctx.textAlign="left";
   }
-  function frame(now){if(!running||paused)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;remaining=Math.max(0,remaining-dt);spawn-=dt;
+  function frame(now){if(!running||paused)return;const elapsed=Math.max(0,(now-(last||now))/1000);const dt=Math.min(.05,elapsed);last=now;remaining=Math.max(0,remaining-elapsed);spawn-=dt;
     if(spawn<=0){objects.push({lane:Math.floor(Math.random()*3),y:-20,kind:Math.random()<.66?"parcel":"block"});spawn=Math.max(.38,1.05-state.score/220);}
     for(const o of objects)o.y+=220*dt+state.score*.06*dt;
     const playerY=350;
