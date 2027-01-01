@@ -42,9 +42,9 @@ The mini-game section is separate from the main-game catalogue and never contrib
 - Indexed mini-game concepts: 20,000 (concepts only).
 - Standalone playable implementations: 5 — Memory Grid, Reflex Arena, Number Sprint, Brick Orbit and Parcel Dash (see `games/mini-games/README.md`).
 - Release-verified mini-games: 0 in the current repository snapshot.
-- User-approved separate mini-game target: 20,000 distinct mini-games, excluded from the main-game total. Every mini-game included in launch scope must be complete, playable, tested and approved. No 6,500,000 target is approved; that number came from an assistant-generated summary and is retired.
+- Current user-approved separate mini-game milestone: 500,000 distinct complete mini-games, excluded from the main-game total. The 20,000 figure is the current indexed concept count, not the active completion target.
 
-The four implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
+The five implementations are prototypes/playable builds, not production-approved releases. Do not mark them ready until runtime, device, accessibility, localization, security/privacy where relevant, regression and release QA are evidenced.
 
 
 ## Additional product prototype — CASHUP Motorsport World
