@@ -941,3 +941,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Ported patched package manifest/lockfile, game validator and read-only workflow; old self-committing workflow removed.
 - Prior branch validation run 53079618330 passed all security and quality gates; fresh run required on v2.
 - Event: `CASHUP-20270101-SECURITY-REBASE-047`.
+
+
+## Security hardening v2 — revalidated 2027-01-01
+- Current PR #47 base branch receives the patched package manifest/lockfile and validator via isolated branch `security/dependency-hardening-2027-01-01-v2`.
+- Run 53080028754: npm audit zero vulnerabilities; clean npm ci; dependency tree; Expo config; quality suite 139/139; final audit gate all passed.
+- Separate product-workspaces run 53080027203 reported failure with zero jobs returned; unresolved, do not claim green.
+- PR #49 draft/open/unmerged. Event: `CASHUP-20270101-SECURITY-V2-REVALIDATED-047`.
