@@ -1107,3 +1107,8 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 ## 2027-01-01 — guided challenge QA harness correction (event 070)
 - CI exposed a test-harness integration issue: the 2048 UI now requires the challenge pack global, but the fake browser in `test-merge-2048.cjs` had only supplied the engine. Fixed by importing and exposing the challenge pack and adding its UI nodes. Commit `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`.
 - Prior run `53084574903` failed at `test:merge-2048` on this missing test global; game-engine logic itself was not the reported failure. No rerun evidence yet. PR #50 open/draft/unmerged, mergeable true at last check.
+
+
+## 2027-01-01 — guided challenge negative-test fixture correction (event 071)
+- Actions exposed a faulty negative fixture: moving right merges the first challenge's two tiles and correctly completes it. Updated the test to use an upward no-op, which does not complete the objective. Commit `ca20692b6c00f71735fa34947e506e815cd557b2`.
+- Run `53084641683` failed at the incorrect assertion; post-fix CI not yet verified.
