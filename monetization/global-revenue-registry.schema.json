@@ -5340,7 +5340,7 @@
       ],
       "payoutTerms": {
         "model": "Commission on actual eligible primary/resale ticket sales",
-        "currency": "Market-specific; confirm currency and settlement per Impact market contract",
+        "currency": "EUR",
         "rateOrFormula": "No universal public rate; local commission schedules are supplied in individual market contracts",
         "attribution": "Impact tracking; cookie, attribution, cancellations and market-level rules to confirm in contract",
         "threshold": "Not publicly stated; confirm per market",
@@ -5396,7 +5396,7 @@
       ],
       "payoutTerms": {
         "model": "Commission for a new referred user completing a qualifying cross-currency transaction",
-        "currency": "Not publicly stated; confirm after approval",
+        "currency": "EUR",
         "rateOrFormula": "No public rate; higher rates may be available for qualifying Wise Business referrals or larger transfer volumes, subject to agreement",
         "attribution": "Partnerize tracking; attribution window and qualifying conversion rules to confirm",
         "threshold": "Not publicly stated; confirm after approval",
