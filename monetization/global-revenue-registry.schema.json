@@ -3236,6 +3236,398 @@
       "contactRoute": "https://getpropuls.com/partenaires?lang=en",
       "outreachStatus": "not_contacted",
       "officialSourceUrl": "https://getpropuls.com/partenaires?lang=en"
+    },
+    {
+      "legalEntity": "Contracting entity to confirm before any application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-CUMULOCITY-IIOT-0057",
+      "brand": "Cumulocity Pathfinder Partner Program",
+      "officialWebsite": "https://www.cumulocity.com/ecosystem/partner-program/",
+      "country": "Global programme; Italy publisher eligibility and contracting entity to confirm",
+      "region": "europe_eea",
+      "sector": "industrial_logistics",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Disclosed B2B referral of qualified industrial IoT, device-management and connected-operations opportunities from CASHUP business and technology directories.",
+      "revenueModels": [
+        "lead_generation",
+        "transaction_revenue_share"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.cumulocity.com/ecosystem/partner-program/",
+      "publisherRequirements": [
+        "Official partner page lists referral, co-sell, resell, OEM, implementation and technology tracks.",
+        "Referral model rewards qualified introductions; exact incentive formula is not published on the reviewed page.",
+        "Technical, commercial and geographic eligibility require partner-team qualification."
+      ],
+      "payoutTerms": {
+        "model": "Qualified-lead referral incentive; commercial formula not published",
+        "currency": "EUR",
+        "rateOrFormula": "Not published; obtain written commercial schedule before any referral",
+        "attribution": "Lead registration and ownership rules to confirm",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm qualification, duplicate leads, cancellation and clawback rules"
+      }
+    },
+    {
+      "legalEntity": "Contracting entity to confirm before any application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-SENSFLO-INDUSTRIAL-0058",
+      "brand": "SensFlo Industrial Referral Partner Program",
+      "officialWebsite": "https://www.sensflo.ai/partnerships/partner-programs/referral",
+      "country": "United States; international publisher and customer territory eligibility to confirm",
+      "region": "north_america",
+      "sector": "industrial_logistics",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Disclosed introductions of qualified manufacturing and plant-operations prospects to industrial monitoring and AI production-intelligence solutions.",
+      "revenueModels": [
+        "lead_generation",
+        "merchant_referral"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.sensflo.ai/partnerships/partner-programs/referral",
+      "publisherRequirements": [
+        "Official page describes a referral track where SensFlo handles demos, proposals and closing.",
+        "Partner application and registered qualified lead are required.",
+        "Referral partner does not require technical certification according to the official programme page; relationships with manufacturing decision-makers are expected.",
+        "No public commission amount was found on the reviewed referral page."
+      ],
+      "payoutTerms": {
+        "model": "Fee per registered qualified introduction converting to a customer; exact rate not published",
+        "currency": "USD",
+        "rateOrFormula": "Not published; written referral fee schedule required",
+        "attribution": "Registered lead protected from the time of submission; detailed rules to confirm",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm conversion definition, cancellation, refunds and clawbacks"
+      }
+    },
+    {
+      "legalEntity": "Contracting entity to confirm before any application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-FOTRIC-INDUSTRIAL-0059",
+      "brand": "FOTRIC Global Affiliate Program",
+      "officialWebsite": "https://global.fotric.com/it/pages/affiliate-program",
+      "country": "Global programme; Italy acceptance to confirm",
+      "region": "east_asia",
+      "sector": "industrial_logistics",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Clearly disclosed affiliate product listings and educational content for professional acoustic and thermal imaging inspection equipment.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "contacted",
+      "officialSourceUrl": "https://global.fotric.com/it/pages/affiliate-program",
+      "publisherRequirements": [
+        "Official page states programme is free, with no setup charges, monthly fees or minimum sales quotas.",
+        "Official page describes a 30-day tracking window and competitive commission tiers; exact baseline rate is not specified on the reviewed page.",
+        "The page welcomes technology content creators, engineering bloggers, industry streamers, commercial distributors and users; Italy/app eligibility still requires confirmation.",
+        "Official page lists cs.gl@fotric.com for questions; CASHUP sent a non-binding eligibility enquiry on 2027-01-01."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate commission on verified completed orders",
+        "currency": "EUR",
+        "rateOrFormula": "Competitive tiers; exact rate and settlement currency to confirm",
+        "attribution": "30-day cookie window stated on official programme page; app attribution not confirmed",
+        "threshold": "Not stated",
+        "schedule": "Automatic cash commissions are described; exact schedule and method to confirm",
+        "reversalTerms": "Verified completed orders; refund, cancellation and fraud reversals to confirm"
+      }
+    },
+    {
+      "legalEntity": "Contracting entity to confirm before any application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-OVERVIS-INDUSTRIAL-0060",
+      "brand": "Overvis Industrial AI Partner Program",
+      "officialWebsite": "https://www.overvis.com/partners/",
+      "country": "Global programme; Italy and EEA partner eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "industrial_logistics",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Disclosed referral of qualified industrial automation and HMI prospects; later evaluate integration or reseller only after technical qualification.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "reseller_margin",
+        "white_label_license"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.overvis.com/partners/",
+      "publisherRequirements": [
+        "Official page advertises referral, integration and reseller tracks.",
+        "Referral share is advertised as up to 30% of referred customers' payments; exact conditions and duration need confirmation.",
+        "Reseller/integration options require technical fit and may involve support or deployment obligations; do not assume referral-only eligibility."
+      ],
+      "payoutTerms": {
+        "model": "Revenue share on referred customer payments",
+        "currency": "EUR",
+        "rateOrFormula": "Up to 30% advertised; basis, duration, tier and currency to confirm",
+        "attribution": "Lead registration, attribution window and recurring commission period to confirm",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm refunds, churn, payment failures, cancellations and clawbacks"
+      }
+    },
+    {
+      "legalEntity": "Contracting entity to confirm before any application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-SENSIBO-SMART-HOME-0061",
+      "brand": "Sensibo Affiliate Program",
+      "officialWebsite": "https://sensibo.com/pages/sensibo-affiliates",
+      "country": "Global programme; Italy publisher eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "home_property",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed affiliate catalogue and energy-saving smart-home product guides for connected climate-control devices.",
+      "revenueModels": [
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://sensibo.com/pages/sensibo-affiliates",
+      "publisherRequirements": [
+        "Official page advertises 25% commission on referred sales and monthly payments through Rakuten.",
+        "Programme page says partnerships are available worldwide and provides a Rakuten application route.",
+        "Italy eligibility, pre-incorporation acceptance, app placement and incentivised traffic remain unconfirmed."
+      ],
+      "payoutTerms": {
+        "model": "Affiliate commission on referred product sales",
+        "currency": "EUR",
+        "rateOrFormula": "25% advertised; eligible product, net/gross basis and settlement currency to confirm",
+        "attribution": "Rakuten tracking terms and attribution window to confirm",
+        "threshold": "Rakuten threshold to confirm",
+        "schedule": "Monthly payment stated; actual payout schedule to confirm",
+        "reversalTerms": "Confirm returns, cancellations, fraud and commission reversal policy"
+      }
+    },
+    {
+      "legalEntity": "Contracting entity to confirm before any application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-SENDCLOUD-LOGISTICS-0062",
+      "brand": "Sendcloud Affiliate Program",
+      "officialWebsite": "https://www.sendcloud.com/partnerships/affiliate-program/",
+      "country": "Europe; Italy publisher acceptance and programme territory to confirm",
+      "region": "europe_eea",
+      "sector": "industrial_logistics",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed referral of eligible ecommerce merchants and online sellers to shipping automation software through CASHUP merchant tools and seller resources.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.sendcloud.com/partnerships/affiliate-program/",
+      "publisherRequirements": [
+        "Official page says affiliate signup is free and provides tracked links and an affiliate dashboard.",
+        "Commission is earned when referred customers upgrade to a paid subscription; rate and duration are not stated on the reviewed page.",
+        "Official page lists PayPal or Stripe cash-out; thresholds, payment timing and Italy/app eligibility to confirm."
+      ],
+      "payoutTerms": {
+        "model": "Commission when referred customer upgrades to a paid subscription",
+        "currency": "EUR",
+        "rateOrFormula": "Not published on reviewed page; confirm percentage and commission duration",
+        "attribution": "Tracked affiliate link; attribution window to confirm",
+        "threshold": "Not stated",
+        "schedule": "Cash-out via PayPal or Stripe stated; schedule to confirm",
+        "reversalTerms": "Confirm subscription cancellation, refunds, chargebacks and clawbacks"
+      }
+    },
+    {
+      "legalEntity": "Contracting entity to confirm before any application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No spend authorised; confirm before applying or integrating",
+        "recurringMonthly": "Not stated; confirm directly",
+        "minimumCommitment": "Not stated; confirm directly"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-OPEQ-SOFTWARE-REFERRAL-0063",
+      "brand": "OPEQ Global B2B Partner Program",
+      "officialWebsite": "https://opeqsolutions.com/affiliate-program",
+      "country": "Global programme; Italy publisher and tax eligibility to confirm",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "software_partner",
+      "proposedPlacement": "Disclosed referral of businesses seeking custom web/mobile applications, ecommerce, portals, kiosk systems and IoT software to a qualified engineering provider.",
+      "revenueModels": [
+        "lead_generation",
+        "merchant_referral"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://opeqsolutions.com/affiliate-program",
+      "publisherRequirements": [
+        "Official page advertises 10%-20% commission on qualifying billed software projects.",
+        "Programme describes registration, referred introduction and payment after eligible client invoice clears.",
+        "Commission base, geography, pre-incorporation eligibility and whether app/PWA publishers are accepted require written confirmation."
+      ],
+      "payoutTerms": {
+        "model": "Referral commission on qualifying project billing after client invoice clears",
+        "currency": "USD",
+        "rateOrFormula": "10%-20% advertised; exact tier and qualifying billed value to confirm",
+        "attribution": "Lead registration and ownership rules to confirm",
+        "threshold": "Not stated",
+        "schedule": "After qualifying invoice clears; payout timing and methods to confirm",
+        "reversalTerms": "Confirm project cancellation, partial payment, refunds, disputes and clawbacks"
+      }
     }
   ]
 }
