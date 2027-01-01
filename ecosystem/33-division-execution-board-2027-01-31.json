@@ -26,7 +26,7 @@
     },
     {
       "date": "2027-01-07",
-      "gate": "evidence-based acceptance and release decision for all 33 divisions, plus 30,000,000 release-verified distinct complete main games and 25,000 release-verified mini-games; separate counts, continuously expandable catalogs; no false completion claims."
+      "gate": "evidence-based acceptance and release decision for all 33 divisions, plus 90,000,000 release-verified distinct complete main games and 500,000 release-verified mini-games in a separate catalogue; every individual title requires 100,000,000,000 meaningful playable progression units; separate evidence-based counts, continuously expandable catalogues; no false completion claims."
     }
   ],
   "divisions": [
@@ -96,7 +96,7 @@
       "featureFreezeDeadline": "2027-01-06",
       "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
       "workPackage": "Original game production pipeline, build templates, asset rights, per-title QA and catalogue metadata",
-      "acceptanceGate": "Each counted title independently playable, tested, accessible and release-approved",
+      "acceptanceGate": "Each counted title independently playable, tested, accessible and release-approved; per-title progression evidence for 100,000,000,000 meaningful playable units.",
       "evidenceRequired": [
         "commit_or_file_reference",
         "automated_test_result",
@@ -115,7 +115,7 @@
       "featureFreezeDeadline": "2027-01-06",
       "statusAtCreation": "not_yet_reverified_for_this_accelerated_cycle",
       "workPackage": "Playable mini-game batches, shared input/accessibility harness and independent catalogue validation",
-      "acceptanceGate": "Each counted mini-game independently playable and release-approved",
+      "acceptanceGate": "Each counted mini-game independently playable and release-approved; per-title progression evidence for 100,000,000,000 meaningful playable units.",
       "evidenceRequired": [
         "commit_or_file_reference",
         "automated_test_result",
@@ -702,5 +702,12 @@
     "continuousExpansion": true,
     "verifiedCurrentCountNotInferred": true,
     "status": "approved-target-implementation-and-verification-pending"
+  },
+  "gameCatalogMilestones": {
+    "mainGames": 90000000,
+    "miniGames": 500000,
+    "miniGamesSeparate": true,
+    "perTitleProgressionUnits": 100000000000,
+    "evidenceStatus": "target-only; inventory counters unchanged; zero release-verified titles"
   }
 }
