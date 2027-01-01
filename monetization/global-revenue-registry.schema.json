@@ -3366,7 +3366,7 @@
       },
       "taxRequirements": "Confirm Italian individual/pre-incorporation eligibility, invoicing, VAT, withholding and payout-provider fees before activation.",
       "privacyReview": "required",
-      "outreachStatus": "not_contacted",
+      "outreachStatus": "submitted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
       "agreementStatus": "none",
