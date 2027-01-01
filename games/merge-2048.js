@@ -37,6 +37,8 @@
           (saved.challengeMoves !== undefined && (!Number.isSafeInteger(saved.challengeMoves) || saved.challengeMoves < 0))) return false;
       const restoredChallenge = saved.challengeId ? challengePack.challenges.find(item => item.id === saved.challengeId) : null;
       if (saved.challengeId && (!restoredChallenge || saved.challengeMoves > restoredChallenge.maxMoves)) return false;
+      if (!restoredChallenge && (saved.challengeMoves || 0) !== 0) return false;
+      if (saved.undoState && (saved.undoState.challengeMoves || 0) > (restoredChallenge ? restoredChallenge.maxMoves : 0)) return false;
       board = saved.board.slice(); score = saved.score; ended = saved.ended; recorded = saved.recorded;
       activeChallenge = restoredChallenge;
       challengeMoves = saved.challengeMoves || 0;
