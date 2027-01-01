@@ -1437,3 +1437,12 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Eligibility, Italian territorial acceptance, CASHUP app/PWA acceptance, incentivized traffic, cashback, payout currency/timing, tax treatment and privacy requirements remain unconfirmed until written programme terms and approval. Advertised rates are not guaranteed CASHUP revenue.
 - No applications, emails, spend, contracts, approvals, integrations, cashback activation or payouts were made.
 - Code commits: registry 9f617230b5805840f133b057a91cdd96d2652704; regression test 61eb6a7bb100b68eae081bb04d2e71c15edac2ba. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-CLOUD-EDUCATION-AFFILIATES-115
+- Added three additional source-backed programmes after normalized-brand deduplication: UpCloud Affiliate Program (cloud infrastructure; advertised $100 milestone bonus when referred customer usage reaches $150 within six months, with other recurring terms to confirm), CloudTalk Affiliate Program (business communications; advertises up to 25% lifetime recurring commission and 90-day tracking), and Pearson InformIT Affiliate Program (IT books and video training; advertises 8% commission, with publisher eligibility to confirm).
+- Official sources: https://upcloud.com/global/affiliate-program/ ; https://www.cloudtalk.io/affiliate-program/ ; https://informitcore.storefront-prod.pearsondev.tech/affiliates/ .
+- Registry increased from 97 to 100 distinct normalized brand/programme records. Regression coverage asserts stable IDs and researched / not-contacted / not-applied / no-agreement / no-reconciled-payout states.
+- Important qualifications: UpCloud's additional recurring formula and payment schedule are not specified on the reviewed page; CloudTalk territory and tier-specific payout conditions require written confirmation; Pearson's page identifies eligible publisher classes and international acceptance for an Italian publisher is unconfirmed. Advertised rates/bonuses are not guaranteed CASHUP revenue.
+- No applications, outreach, spend, agreements, approvals, integrations, cashback activation or payouts were made.
+- Code commits: registry 3be87415e0ecd0fbeb9e2970993742a44228e85e; regression test ddbaea1f637c4206ff0617d2c1b1e7b9ef5311d7. CI verification pending at append time.
