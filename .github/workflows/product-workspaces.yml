@@ -44,6 +44,13 @@ on:
       - "scripts/test-native-step-diagnostics.cjs"
       - "App.js"
       - "index.html"
+      - "ecosystem/readiness.html"
+      - "ecosystem/index.html"
+      - "ecosystem/modules.json"
+      - "ecosystem/module-specifications.json"
+      - "ecosystem/module-economic-traceability.json"
+      - "ecosystem/cost-funding-matrix.json"
+      - "scripts/test-ecosystem-readiness.cjs"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
   push:
@@ -104,6 +111,8 @@ jobs:
           node-version: 22
       - name: Check shared business-name helper
         run: npm run test:shared-business-name
+      - name: Validate CASHUP ecosystem readiness dashboard and 89-module acceptance registry
+        run: npm run test:ecosystem-readiness
       - name: Check shared JSON download helper
         run: npm run test:shared-json-download
       - name: Check shared HTML escape helper
