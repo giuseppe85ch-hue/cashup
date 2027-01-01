@@ -116,6 +116,30 @@ assert.equal(challengeSave.challengeId, "CU2048-C03", "active challenge ID must 
 assert.equal(challengeSave.challengeMoves, 1, "active challenge move count must persist");
 assert.equal(challengeSave.undoState.challengeMoves, 0, "undo snapshot must retain the previous challenge move count");
 
+// A fresh UI instance must restore the active guided challenge and its move count.
+const challengeReloadNodes = Object.fromEntries(ids.map(id=>["#"+id,new FakeElement()]));
+const challengeReloadMoves = ["up","left","down","right"].map(direction=>{const b=new FakeElement();b.dataset.move=direction;return b;});
+const challengeReloadGameNode = new FakeElement();
+challengeReloadGameNode.querySelector = selector => challengeReloadNodes[selector] || null;
+challengeReloadGameNode.querySelectorAll = selector => selector === "[data-move]" ? challengeReloadMoves : [];
+let challengeReloadFirst = true;
+const challengeReloadRoot = { append(node) { this.game=node; } };
+const challengeReloadDocument = {
+  getElementById() { return challengeReloadRoot; },
+  createElement() { if (challengeReloadFirst) { challengeReloadFirst=false; return challengeReloadGameNode; } return new FakeElement(); }
+};
+vm.runInNewContext(ui, {
+  document: challengeReloadDocument, window, localStorage,
+  CustomEvent: class { constructor(type, options) { this.type=type; this.detail=options && options.detail; } },
+  Math: deterministicMath, Array, String, Number
+});
+assert.match(challengeReloadNodes["#merge-status"].textContent, /Sfida ripristinata/, "reload must restore the active guided challenge");
+assert.match(challengeReloadNodes["#merge-status"].textContent, /Mossa 1 \/ 3/, "reload must restore the guided challenge move counter");
+challengeReloadNodes["#merge-undo"].click();
+assert.match(challengeReloadNodes["#merge-status"].textContent, /0 \/ 3/, "undo after reload must restore the guided challenge move counter");
+assert.equal(JSON.parse(stored.get("cashup_game_state_merge-2048")).challengeMoves, 0, "undo after reload must persist the restored challenge move counter");
+
+
 
 
 
