@@ -946,3 +946,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Validator aligned to authoritative 1,100 game discovery records (100 existing / 500 planned / 500 proposed).
 - A follow-up run 53078884383 is validating the gated package-lock commit to the isolated security branch. PR #48 remains draft/unmerged.
 - Event: `CASHUP-20270101-DEPENDENCY-AND-QUALITY-PASS-044`.
+
+
+## Patched dependency lockfile committed — 2027-01-01
+- Successful run 53078970834: npm audit zero vulnerabilities; clean npm ci; dependency tree; Expo config; quality suite 139/139 PASS.
+- Workflow committed validated `package-lock.json` in commit `eb047720d4c0ad02ecbc37b3e6b79fb8e57f355d`; resolved ws/glob/minimatch versions verified from GitHub.
+- PR #48 remains draft/open/unmerged. Event: `CASHUP-20270101-DEPENDENCY-LOCKFILE-COMMITTED-045`.
