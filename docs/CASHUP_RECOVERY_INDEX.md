@@ -1102,3 +1102,8 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Five deterministic 2048 challenges now appear in the game UI with fixed boards, objectives, move caps and no random tile spawning while in challenge mode. Commits: `7368b2bf5ffbc3373bb16aa14411826bc589a830`, `8161e74ed5ad6f9d78ad40af085f13f7bfd99502`, `fddec8f9672214f5480b6019556e175656b7069f`. CI and device/browser runtime checks not yet confirmed; still one prototype, not five games.
 - Added official prospect qualification: Admitad (2,000+ advertisers, 300,000+ publishers, 50+ countries; cashback/loyalty, CPA/CPL/CPS and mobile OEM); Lovable affiliate (up to $450 validated referral but 10k audience threshold and recent original content required). Awin Italian FAQ confirms free publisher signup, no deposit/signup fee, a digital channel requirement, separate advertiser approvals and €20 Italian BACS payout threshold.
 - No new applications or outreach sent; Awin inquiry remains the only confirmed contact. No partner acceptance or revenue. Sources in changelog event 069.
+
+
+## 2027-01-01 — guided challenge QA harness correction (event 070)
+- CI exposed a test-harness integration issue: the 2048 UI now requires the challenge pack global, but the fake browser in `test-merge-2048.cjs` had only supplied the engine. Fixed by importing and exposing the challenge pack and adding its UI nodes. Commit `4b74d56d9c9520bb6b666914af6b6aba2d8f4064`.
+- Prior run `53084574903` failed at `test:merge-2048` on this missing test global; game-engine logic itself was not the reported failure. No rerun evidence yet. PR #50 open/draft/unmerged, mergeable true at last check.
