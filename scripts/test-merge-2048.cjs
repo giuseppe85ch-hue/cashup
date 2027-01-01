@@ -20,9 +20,12 @@ assert.equal(game.hasMoves(board([[2,2,4,8],[16,32,64,128],[256,512,1024,2],[4,8
 assert.equal(game.move(full,"left").changed,false);
 assert.throws(()=>game.move([1,2],"left"),TypeError);
 assert.ok(ui.includes('id="merge-undo"'), "game UI must expose a one-step undo control");
-assert.match(ui, /undoState = \{ board: board\.slice\(\), score \}/, "each valid move must preserve the prior board and score");
+assert.match(ui, /undoState = \{ board: board\.slice\(\), score, challengeMoves \}/, "each valid move must preserve the prior board, score and challenge move count");
+assert.match(ui, /challengeId:activeChallenge\?activeChallenge\.id:null,challengeMoves/, "saved state must retain the active challenge and move count");
+assert.match(ui, /challengeMoves=undoState\.challengeMoves \|\| 0/, "undo must restore the challenge move count");
+assert.match(ui, /saved\.challengeId && \(!restoredChallenge \|\| saved\.challengeMoves > restoredChallenge\.maxMoves\)/, "restore must reject unknown or impossible challenge state");
 assert.match(ui, /if\(ended \|\| !undoState\) return/, "undo must be unavailable without a saved move or after game end");
-assert.match(ui, /board=undoState\.board; score=undoState\.score; undoState=null/, "undo must restore board and score exactly once");
+assert.match(ui, /board=undoState\.board; score=undoState\.score; challengeMoves=undoState\.challengeMoves \|\| 0; undoState=null/, "undo must restore board, score and challenge moves exactly once");
 assert.match(ui, /undoState=null;\s*spawn\(\); spawn\(\)/, "a new game must clear previous undo history");
 
 const vm = require("node:vm");
