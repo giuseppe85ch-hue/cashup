@@ -927,3 +927,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 ## Security audit root cause and new partner contacts — 2027-01-01
 - Audit CI failure root cause: npm audit detects 26 vulnerabilities including vulnerable ws/glob/minimatch dependency versions; exact Actions log findings and safe remediation requirements in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` event `CASHUP-20270101-SECURITY-AUDIT-ROOT-CAUSE-041`.
 - Partner pipeline expanded with Vynk, KKday, Seyyah Mobile and additional current routes; two non-binding enquiries verified as sent. Details in `ecosystem/CASHUP_GLOBAL_PARTNER_PIPELINE_2027-01-01.md`.
+
+
+## Dependency hardening branch — 2027-01-01
+- Draft PR #48: `security/dependency-hardening-2027-01-01`, stacked on PR #47 branch. No merge/deploy.
+- Security overrides and CI evidence, including npm audit zero findings but unresolved clean-install/tree mismatch, recorded in `docs/CASHUP_CHANGELOG_APPEND_ONLY.md` event `CASHUP-20270101-DEPENDENCY-HARDENING-042`.
+- Latest validation run at checkpoint: 53078638623 in progress; wait for its results before accepting the lockfile.
