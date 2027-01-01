@@ -879,3 +879,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - `ecosystem/33-division-execution-board-2027-01-31.json`: allineati checkpoint del 7 gennaio e gate delle divisioni Games ai target 90M main / 500K mini separati / 100B per titolo.
 - Nessun conteggio di giochi o livelli è stato incrementato; l'inventario documentato resta 0 release-verified per entrambi i cataloghi.
 - Aggiornamento documentale soltanto; CI, fattibilità e completamento non dichiarati.
+
+
+## 2027-01-01 — fix diagnostica detector Steps
+- Corretto il salvataggio del numero di eventi detector effettivamente consumati nell'ultimo intervallo in `plugins/native/CashupStepCounterService.kt`.
+- Aggiunto controllo statico di regressione in `scripts/test-native-step-diagnostics.cjs`.
+- Aggiornato con appendice l'audit Steps del 29 dicembre: il fallback permissivo descritto nel testo originale è storico e non rappresenta il codice attuale; restano da eseguire prove fisiche e runtime.
+- Nessuna riattivazione di punti/premi e nessuna dichiarazione di test fisico superato.
