@@ -126,3 +126,4 @@ Il ripristino delle sessioni ora rifiuta anche snapshot di annullamento incoeren
 ### Parcel Dash — background and assistive pause
 - L'app mette automaticamente in pausa una partita attiva quando la pagina passa in background, evitando che il tempo e gli ostacoli continuino mentre l'utente cambia app o blocca lo schermo. Il rientro non riavvia da solo la partita: l'utente sceglie Riprendi.
 - Il pulsante Pausa espone lo stato tramite `aria-pressed`. Test di regressione aggiunti per entrambe le condizioni; il superamento CI sul commit esatto resta da verificare.
+- Il controllo Pausa/Riprendi ha ora un nome accessibile descrittivo e dichiara lo stato iniziale `aria-pressed=false`; la regressione è coperta da `scripts/test-parcel-dash.cjs`.
