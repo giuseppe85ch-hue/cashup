@@ -2503,3 +2503,9 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Updated the mini-game register description. Parcel Dash remains a prototype; current evidence remains five playable mini-game prototypes and zero release-verified mini-games. Runtime/browser/device/accessibility QA is still required.
 - No production release, deployment, partner activation, spending or financial commitment occurred.
 undefined
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-INVALID-UNDO-STATE-131
+- Corretto il ripristino di Merge 2048 per respingere stati challenge incoerenti: i salvataggi standard non possono contenere contatori challenge-only; gli snapshot undo non possono superare il limite mosse della sfida ripristinata né introdurre mosse challenge in una partita standard.
+- Esteso il test `scripts/test-merge-2048.cjs` con due asserzioni di regressione. Commit UI `6cab4f1e2436dfc7b516e219ff74c4526b240815`; commit test `0d58c3195c7bb33b2002547afdf7bf9a7307e56a`. Il test resta in attesa di verifica CI sull'head esatto.
+- Stato: implementato nel branch, non ancora CI-verificato; Merge 2048 resta prototipo e non release-verified. Nessun conteggio di giochi completi modificato.
+- Nessun merge/deploy, modifica live, attivazione premi/pagamenti, spesa o accordo commerciale.
