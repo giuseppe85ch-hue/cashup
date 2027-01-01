@@ -1091,28 +1091,32 @@
       "country": "European Union; country-specific product eligibility must be checked",
       "region": "europe_eea",
       "sector": "payments_bnpl",
-      "commercialRoute": "affiliate_network",
+      "commercialRoute": "payment_partner",
       "proposedPlacement": "Cross-border payment and multi-currency business account referrals in CASHUP international commerce and SME tools.",
       "revenueModels": [
-        "cpa"
+        "cpa",
+        "merchant_referral",
+        "transaction_revenue_share",
+        "api_usage"
       ],
       "stage": "researched",
       "officialSourceUrl": "https://www.worldfirst.com/eu/affiliate-program/",
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
       "publisherRequirements": [
-        "Free affiliate programme via Impact.com; welcomes media, publishers, content creators and B2B ecosystem partners with relevant audiences.",
-        "Applications reviewed; official page says review within 3 business days. No spam, misleading claims, paid bidding on brand keywords or self-referrals.",
-        "Financial product marketing, country coverage and referral eligibility require compliance review."
+        "Official EU affiliate programme is free and managed via Impact.com; welcomes relevant media, publishers, content creators and B2B ecosystem partners.",
+        "Separate strategic partnership routes include SaaS solutions, API integrations for marketplaces/banks/technology platforms and referral partnerships.",
+        "Singapore WorldFirst entity is licensed as a Major Payment Institution by MAS; this does not establish that every product or route is available to CASHUP or Italian customers.",
+        "Confirm which entity contracts with an Italian publisher, supported CASHUP customer territories, permitted financial promotions and API eligibility."
       ],
       "payoutTerms": {
-        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
+        "model": "Affiliate referral and/or individually negotiated strategic/API partner revenue",
         "currency": "EUR",
-        "rateOrFormula": "Competitive payout per qualified new client; exact rate not public. Registry currency is a reference code only; confirm actual settlement currency with the provider before applying or promoting. Provider payout currency was not confirmed in the reviewed source.",
-        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
-        "threshold": "Impact.com payout settings apply; confirm.",
-        "schedule": "Monthly commissions via Impact.com.",
-        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in signed programme terms."
+        "rateOrFormula": "Affiliate page advertises competitive per-client payout; strategic revenue share and API fees are individually agreed; no CASHUP rate confirmed",
+        "attribution": "Impact affiliate tracking; API/strategic attribution to be negotiated",
+        "threshold": "Impact settings or partner agreement; confirm",
+        "schedule": "Impact affiliate settlement; strategic partner schedule to be negotiated",
+        "reversalTerms": "Confirm qualified-client definitions, transaction reversals, refunds, fraud, FX, chargebacks and partner termination"
       },
       "costs": {
         "upfront": "No spend authorised; confirm before applying or integrating",
@@ -1126,7 +1130,7 @@
       },
       "taxRequirements": "Confirm Italian publisher eligibility, legal entity requirements, invoicing, VAT, withholding and payment-provider fees before activation.",
       "privacyReview": "required",
-      "contactRoute": "https://www.worldfirst.com/eu/affiliate-program/",
+      "contactRoute": "https://www.worldfirst.com/sg/partners/",
       "outreachStatus": "not_contacted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
@@ -1834,18 +1838,19 @@
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
       "publisherRequirements": [
-        "Official programme supports corporate service providers, marketing/affiliate partners, ecommerce partners and technology/platform partners.",
-        "Revenue share is tied to referred-client activity and partner tier; specific rates and payout details are confirmed during onboarding.",
-        "Technology integration is subject to strategic/compliance review; page says partnerships team reviews technology applications within 48 hours."
+        "Official partner programme accepts businesses, consultants, agencies, software platforms and ecommerce partners across referral, integration and co-marketing routes.",
+        "Technology partners can integrate receiving accounts, payouts, currency management and partner-led account management through Developer API, subject to onboarding and scope approval.",
+        "Tiered partner programme includes milestone bonuses and custom revenue share at higher tiers; exact rates and product availability are confirmed during onboarding.",
+        "Official FAQ states no minimum referral volume; this is not a guarantee of acceptance or API access."
       ],
       "payoutTerms": {
-        "model": "Affiliate, referral or partner revenue; no CASHUP-specific agreement exists",
-        "currency": "EUR",
-        "rateOrFormula": "Tiered revenue share and milestone bonuses; exact rates confirmed during onboarding. Registry currency is a reference code only; confirm actual settlement currency with the provider before applying or promoting. Provider payout currency was not confirmed in the reviewed source.",
-        "attribution": "Confirm tracking, validation, attribution window, eligible conversions and reversal rules.",
-        "threshold": "Not stated.",
-        "schedule": "Not stated.",
-        "reversalTerms": "Confirm refunds, fraud, chargebacks, attribution disputes, tax withholding and commission reversals in programme terms."
+        "model": "Referral and integration partner revenue share, potentially tiered with milestone bonuses",
+        "currency": "USD",
+        "rateOrFormula": "Custom/tiered revenue share; exact rate, earning event and product-specific economics confirmed during onboarding",
+        "attribution": "Partner portal and/or API referral attribution; confirm terms",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm qualified-client rules, activity conditions, refunds, fraud, chargebacks, compliance holds and clawbacks"
       },
       "costs": {
         "upfront": "No spend authorised; confirm before applying or integrating",
@@ -4718,6 +4723,244 @@
       "taxRequirements": "Confirm Italian publisher eligibility, insurance distribution perimeter, ORIAS/EIOPA passport countries, privacy/GDPR, tax and VAT/invoicing before activation.",
       "privacyReview": "required",
       "contactRoute": "https://atlas.hellosafe.com/travel-insurance-affiliate-program/; https://hellosafe.com/contact-us",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-UQPAY-APAC-0083",
+      "legalEntity": "UQPAY Singapore-headquartered group; contracting licensed entity to confirm",
+      "brand": "UQPay Affiliate and Channel Partner Programme",
+      "officialWebsite": "https://www.uqpay.com/",
+      "country": "Singapore; serves Asia-Pacific, Europe and North America; 200+ markets claimed",
+      "region": "southeast_asia",
+      "sector": "payments_bnpl",
+      "commercialRoute": "payment_partner",
+      "proposedPlacement": "Two separate paths: refer eligible business customers through Impact affiliate tracking, or negotiate ongoing channel revenue share/API partnership for CASHUP merchant and international commerce tools.",
+      "revenueModels": [
+        "cpa",
+        "merchant_referral",
+        "transaction_revenue_share",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.uqpay.com/en/partners/affiliate",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Free affiliate programme via Impact.com; targets business, finance and cross-border commerce audiences; affiliate earns when referred account passes verification, begins transacting and meets programme criteria.",
+        "Programme says applications are normally reviewed within three business days; actual approval is discretionary.",
+        "Separate channel partnership for PSPs, SaaS/ERP platforms and financial consultants offers ongoing revenue share with individually agreed terms.",
+        "Provider states coverage across 200+ markets and 140+ currencies and lists regulatory licences across APAC, Europe and North America; validate entity, product, territory and regulatory permissions before integration."
+      ],
+      "payoutTerms": {
+        "model": "Qualified business account referral commission; separate individually negotiated channel revenue share",
+        "currency": "USD",
+        "rateOrFormula": "No fixed commission amount published on reviewed page; high-volume custom terms possible; channel revenue share individually agreed",
+        "attribution": "Impact referral window and eligible account/transaction criteria disclosed in application terms; confirm",
+        "threshold": "Not stated on public page",
+        "schedule": "Commissions lock 15 days after month-end of qualifying event; payment scheduled 20 days after lock via Impact, subject to approval",
+        "reversalTerms": "Confirm verification failure, account inactivity, qualifying transaction, fraud, refunds, reversals, compliance holds and clawbacks"
+      },
+      "costs": {
+        "upfront": "Affiliate participation free; channel/API costs not stated; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher eligibility, contracting entity, financial-promotion rules, VAT/invoicing, tax forms and payout currency before application.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.uqpay.com/en/partners/affiliate; media/partner enquiry: partnerships contact via official page",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-TRANSWAP-APAC-0084",
+      "legalEntity": "Transwap Pte. Ltd. / contracting group entity to verify; Singapore entity details and licences require due diligence",
+      "brand": "Transwap Global Payments Platform Partner Programme",
+      "officialWebsite": "https://transwap.com/",
+      "country": "Singapore / global cross-border corridors; individual markets and permissions to confirm",
+      "region": "southeast_asia",
+      "sector": "payments_bnpl",
+      "commercialRoute": "payment_partner",
+      "proposedPlacement": "Potential recurring referral/channel partnership and optional REST API embedding for multi-currency accounts, cross-border transfers, FX and treasury capabilities in CASHUP B2B services.",
+      "revenueModels": [
+        "merchant_referral",
+        "transaction_revenue_share",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://transwap.com/en/company/affiliates-and-partnership",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official partner page describes channel referrals for publishers and business communities, plus platform partnerships for SaaS, ecommerce agencies and service providers.",
+        "Recurring commissions are described as based on referred-client transaction volume; tiers and revenue-share terms are individually defined in a partnership agreement.",
+        "Platform partners may use REST API, sandbox and technical support; onboarding includes compliance checks and a verified Transwap Business account.",
+        "Eligibility language focuses on regulated or established entities and banks, MTOs, corporate service providers, accounting firms and fintech platforms; CASHUP's current legal status may not meet the stated profile."
+      ],
+      "payoutTerms": {
+        "model": "Recurring revenue share on referred-client transaction volume; API/platform terms individually negotiated",
+        "currency": "USD",
+        "rateOrFormula": "No public rate; tiers and transaction-volume formula defined in signed agreement",
+        "attribution": "Partner attribution and qualifying transaction rules to be agreed",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm transaction reversals, FX, refunds, fraud, chargebacks, compliance holds and clawbacks"
+      },
+      "costs": {
+        "upfront": "No spend authorised; account, API and integration costs not stated",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Verify contracting entity and licences for each corridor, Italian financial-promotion/agency perimeter, AML/KYC obligations, VAT and settlement taxes.",
+      "privacyReview": "required",
+      "contactRoute": "https://transwap.com/en/company/affiliates-and-partnership; support@transwap.com",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-AIRWALLEX-GLOBAL-0085",
+      "legalEntity": "Airwallex contracting entity to confirm for Italian publisher/platform",
+      "brand": "Airwallex Affiliate and Platform Partner Programme",
+      "officialWebsite": "https://www.airwallex.com/",
+      "country": "Global; country and product availability vary",
+      "region": "east_asia",
+      "sector": "payments_bnpl",
+      "commercialRoute": "payment_partner",
+      "proposedPlacement": "B2B qualified-customer referrals for international payments and finance operations; explore separate platform/API partnership only after strategic and regulatory approval.",
+      "revenueModels": [
+        "cpa",
+        "merchant_referral",
+        "transaction_revenue_share",
+        "api_usage"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.airwallex.com/global/partners/affiliate-programme",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official affiliate programme pays commission for qualified new customers and provides tracking links, banners and reporting; membership is discretionary and certain categories are excluded by programme agreement.",
+        "Audience fit includes entrepreneurs, ecommerce sellers, SaaS companies and businesses managing international payments and expenses.",
+        "Separate global partner/developer routes exist; eligibility, API access, products and country coverage must be confirmed for CASHUP and Italy.",
+        "Do not represent Airwallex as a payment method integrated in CASHUP or claim approval before written confirmation."
+      ],
+      "payoutTerms": {
+        "model": "Commission for qualified new customer referrals; separate partner/API revenue terms to confirm",
+        "currency": "USD",
+        "rateOrFormula": "Commission described as above industry standard but exact rate not published on reviewed page",
+        "attribution": "Custom tracking links; cookie window and attribution rules to confirm",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm qualifying account, verification, first transaction, refunds, fraud, chargebacks, compliance holds and clawbacks"
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm programme and integration costs",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italy publisher and customer eligibility, regulated financial promotion requirements, contracting entity, VAT/invoicing and payout currency.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.airwallex.com/global/partners/affiliate-programme",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-SOLAX-ENERGY-0086",
+      "legalEntity": "SolaX Power contracting distributor/service entity to confirm for Italy",
+      "brand": "SolaX Installer and Service Partner Programme",
+      "officialWebsite": "https://www.solaxpower.com/",
+      "country": "Italy is listed among programme countries; programme also lists European and North African markets",
+      "region": "east_asia",
+      "sector": "energy_utilities",
+      "commercialRoute": "reseller",
+      "proposedPlacement": "Potential CASHUP energy marketplace lead-generation and certified-installer/distributor referrals for residential solar and storage; installer certification is a prerequisite for installer rewards, not a generic affiliate commission.",
+      "revenueModels": [
+        "lead_generation",
+        "reseller_margin",
+        "merchant_referral"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.solaxpower.com/become-solax-installer.html",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official installer partner programme is available in 23 named countries including Italy, with online learning and professional training/certification.",
+        "Installer rewards are tied to the installer/service-partner route; programme is currently targeted at residential installations, while BESS installers have specialised training.",
+        "Applicants without a SolaXCloud Installer Account are directed to local distributor or SolaXCloud registration.",
+        "No public commission rate or CASHUP referral reward was found; do not model installer reward as CASHUP revenue without a separate written referral/reseller agreement."
+      ],
+      "payoutTerms": {
+        "model": "Installer/service-partner rewards or separately negotiated referral/reseller margin",
+        "currency": "EUR",
+        "rateOrFormula": "No public reward or referral rate disclosed; obtain Italy distributor terms in writing",
+        "attribution": "Lead registration and installer account attribution to confirm",
+        "threshold": "Not stated",
+        "schedule": "Not stated",
+        "reversalTerms": "Confirm installation commissioning, warranty, cancellations, installer certification, customer disputes and reward clawbacks"
+      },
+      "costs": {
+        "upfront": "Training/certification and any installer qualification costs to confirm; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian distributor entity, installer certification, electrical/installation qualifications, product compliance, consumer warranties, VAT and tax treatment.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.solaxpower.com/become-solax-installer.html; service.global@solaxpower.com",
       "outreachStatus": "not_contacted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
