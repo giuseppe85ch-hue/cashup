@@ -2,7 +2,7 @@
 
 ## Current standalone playable register
 
-Four standalone mini-games currently have gameplay implementations: Memory Grid, Reflex Arena, Number Sprint and Brick Orbit. They are not certified production releases; runtime, device, accessibility and regression gates must pass before release.
+Five standalone mini-games currently have gameplay implementations: Memory Grid, Reflex Arena, Number Sprint, Brick Orbit and Parcel Dash. They are not certified production releases; runtime, device, accessibility and regression gates must pass before release.
 
 ## Memory Grid
 
@@ -36,7 +36,7 @@ This is one implemented playable mini-game. Procedural catalog entries and desig
 
 ## Verification boundary
 
-The four mini-games listed above have implemented standalone gameplay. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
+The five standalone mini-games documented in this register have implemented gameplay: Memory Grid, Reflex Arena, Number Sprint, Brick Orbit and Parcel Dash. Do not mark them as release-approved until runtime, device, accessibility and regression tests pass. Generated catalog variants remain excluded from completed-game counts.
 
 ## Brick Orbit
 
