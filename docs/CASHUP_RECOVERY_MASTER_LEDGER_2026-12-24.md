@@ -1831,3 +1831,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Corretta una race condition in Reflex Arena: il timeout che avvia il round successivo dopo un colpo poteva sopravvivere a un riavvio e interferire con la nuova partita. Introdotto un token progressivo di sessione; i timeout del bersaglio e delle transizioni verificano il token, e il riavvio invalida e cancella entrambi i timer precedenti.
 - Estesi `scripts/test-reflex-arena.cjs` con controlli per token, invalidazione al riavvio e transizioni legate alla sessione. Verifica CI sul nuovo head ancora da acquisire; Reflex Arena resta prototipo, non release-verified.
 - Brick Orbit è stato ispezionato: i controlli touch/mouse/tastiera, collisioni, vite, livelli e pausa sono presenti; in questa sessione non sono state modificate le sue meccaniche. Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-BRICK-ORBIT-FRAME-RATE-140
+- Corretto il movimento di Brick Orbit: prima la fisica avanzava di una quantità fissa per callback `requestAnimationFrame`, rendendo la velocità dipendente dal refresh rate del dispositivo. Ora posizione e traiettoria sono scalate dal delta temporale normalizzato a 60 Hz, con delta limitato per evitare salti eccessivi dopo frame lenti; il riferimento temporale viene azzerato all'avvio e alla ripresa dalla pausa.
+- Aggiunti controlli statici in `scripts/test-brick-orbit.cjs` per normalizzazione, limite del delta e ripresa. Verifica CI sul nuovo head ancora da acquisire; Brick Orbit resta prototipo, non release-verified.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
