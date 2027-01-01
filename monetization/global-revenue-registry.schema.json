@@ -481,7 +481,7 @@
       "region": "north_america",
       "sector": "digital_content_ip",
       "commercialRoute": "licensing_platform",
-      "proposedPlacement": "https://contributor.stock.adobe.com/",
+      "proposedPlacement": "Submit only original CASHUP-owned illustrations, vectors, photos and videos for royalty-based licensing after rights and tax review.",
       "revenueModels": [
         "digital_asset_royalty"
       ],
@@ -489,7 +489,9 @@
       "officialSourceUrl": "https://helpx.adobe.com/it/stock/contributor/payments-earnings/royalties-pricing/royalty-rates-assets.html",
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
-      "publisherRequirements": "Contributor account; original assets only; age 18+; active contact and payout method; tax profile and moderation required.",
+      "publisherRequirements": [
+        "Contributor account; original assets only; age 18+; active contact and payout method; tax profile and moderation required."
+      ],
       "payoutTerms": {
         "model": "Royalty per licensed asset",
         "currency": "USD",
@@ -533,7 +535,7 @@
       "region": "north_america",
       "sector": "digital_content_ip",
       "commercialRoute": "licensing_platform",
-      "proposedPlacement": "https://contributor.pond5.com/",
+      "proposedPlacement": "License original CASHUP-owned video, audio, graphics and templates after deciding exclusivity and checking rights.",
       "revenueModels": [
         "digital_asset_royalty"
       ],
@@ -541,7 +543,9 @@
       "officialSourceUrl": "https://contributor.pond5.com/getting-started/payout-overview/",
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
-      "publisherRequirements": "Contributor onboarding and asset review; verify content categories, exclusivity choice, payout country and tax requirements.",
+      "publisherRequirements": [
+        "Contributor onboarding and asset review; verify content categories, exclusivity choice, payout country and tax requirements."
+      ],
       "payoutTerms": {
         "model": "Royalty/revenue share per licensed media asset",
         "currency": "USD",
@@ -585,7 +589,7 @@
       "region": "oceania",
       "sector": "digital_content_ip",
       "commercialRoute": "licensing_platform",
-      "proposedPlacement": "https://www.canva.com/it_it/help/canva-creators-program/",
+      "proposedPlacement": "Submit original CASHUP-owned templates and design elements only where the relevant Creator application category is open.",
       "revenueModels": [
         "digital_asset_royalty"
       ],
@@ -593,7 +597,10 @@
       "officialSourceUrl": "https://www.canva.com/it_it/help/canva-creators-program/",
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
-      "publisherRequirements": "Template Creator applications require a portfolio and are beta; Element Creator signups are currently paused per official help page. Specialty creators have separate eligibility. Confirm current application availability.",
+      "publisherRequirements": [
+        "Template Creator applications require a portfolio and are beta; Element Creator signups are currently paused per official help page.",
+        "Specialty creators have separate eligibility; confirm current application availability."
+      ],
       "payoutTerms": {
         "model": "Monthly royalty pool based on qualifying template or element usage",
         "currency": "USD",
