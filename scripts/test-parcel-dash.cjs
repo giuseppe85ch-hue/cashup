@@ -19,4 +19,6 @@ for(const [name,pattern] of Object.entries({
  'pause button control':/pauseButton\.addEventListener\("click",togglePause\)/,
  'keyboard pause shortcut':/if\(e\.key===" "\)\{e\.preventDefault\(\);togglePause\(\)/
 })) assert.match(h,pattern,name);
+assert.match(h,/document\.addEventListener\("visibilitychange",\(\)=>\{if\(document\.hidden&&running&&!paused\)togglePause\(\)\}/,"backgrounding the app must pause an active run");
+assert.match(h,/pauseButton\.setAttribute\("aria-pressed",String\(paused\)\)/,"pause state must be exposed to assistive technology");
 console.log('PASS: Parcel Dash gameplay structure, controls, persistence and accessibility checks.');
