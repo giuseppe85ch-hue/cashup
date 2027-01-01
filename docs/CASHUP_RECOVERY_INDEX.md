@@ -1184,3 +1184,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - CI on the 10-prospect registry correctly detected malformed creator prospect records: the `publisherRequirements` fields had been written as strings instead of arrays, and the proposed placement/contact route fields were not sufficiently separated.
 - Corrected Adobe Stock, Pond5 and Canva Creator records: requirements are now arrays, placement descriptions are explicit, and contact routes point to the official contributor pages/help route. Their statuses remain researched only.
 - This correction is driven by the failing test evidence; re-run CI against the corrected registry before treating the 10-record pipeline as validated.
+
+
+## 2027-01-01 — Travel, telecom, insurance and B2B software pipeline expansion (event 081; CASHUP-20270101-TRAVEL-TELECOM-INSURANCE-081)
+- Expanded `monetization/global-revenue-registry.schema.json` from 10 to 17 prospect records with seven official-source leads: Airalo (travel eSIM), IMG (travel insurance), World Nomads (travel insurance), VisitorsCoverage (travel insurance marketplace), YouGuide (travel content/eSIM/API/reseller/white-label), ManageEngine (B2B software) and Seven Corners (travel insurance).
+- Records remain `researched`, not contacted/approved/contracted. Country eligibility, CASHUP-specific commission, cashback/incentivized traffic permissions and final payout terms remain unconfirmed unless a public source explicitly states a programme term. Public commission descriptions are not guaranteed CASHUP earnings.
+- World Nomads has explicit publisher-category exclusions/review gates; YouGuide requires partnership-team review; insurance referrals require legal/regulatory review before launch. No account/application, partner contact, spending, contract, integration, policy sale or payout occurred in this event.
+- Registry validation and CI must be checked on the exact code commit after this update.
