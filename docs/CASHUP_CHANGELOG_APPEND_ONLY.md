@@ -2181,3 +2181,9 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Smoobu, Buildium, Hostaway, Deel and Propuls remain research-stage leads; no applications or outreach were submitted to them in this event.
 - Registry records preserve unknown territory/traffic/cashback permissions and no-spend guardrails. CI must validate all 56 records on the exact commit.
 - PR #50 remains open, draft and unmerged. No production deployment, payment activation or partner revenue is claimed.
+
+ 
+## 2027-01-01 — CASHUP Steps Arena live-screen refresh (event 087; CASHUP-20270101-STEPS-ARENA-AUTOREFRESH-087)
+- Added a 30-second automatic refresh while the Steps screen is visible and active, reusing the existing native health bridge and request-pending guard. Hidden tabs and inactive screens do not poll.
+- The refresh updates the displayed hardware-reported total and Step Arena missions; it does not change sensor readings, create steps, sync rewards or override the existing stop-tracking control.
+- Extended the Steps Arena regression test to require the bounded visible-screen polling behaviour. CI outcome must be verified on the resulting commit.
