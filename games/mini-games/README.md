@@ -181,3 +181,8 @@ Il ripristino delle sessioni ora rifiuta anche snapshot di annullamento incoeren
 - Corretto un problema di resilienza in Reflex Arena: l'accesso diretto a `localStorage` durante il caricamento e il salvataggio del record poteva interrompere il gioco quando lo storage è bloccato o non disponibile (ad esempio in alcune modalità privacy). Aggiunti helper protetti `readBest()` e `saveBest()` con fallback sicuro: la partita continua anche senza persistenza locale.
 - Aggiunte due regressioni statiche per lettura e scrittura in caso di eccezione. Esecuzione CI sul nuovo head da verificare; nessuna prova runtime/device in questa tranche. Reflex Arena resta prototipo.
 - Nessun deploy, merge, spesa o attivazione di pagamenti/premi.
+
+
+## 2027-01-02 — Brick Orbit: collisioni ai bordi
+- La pallina viene ora riportata dentro il campo prima del rimbalzo sui bordi laterali e superiore; la velocità cambia direzione solo se il movimento è diretto verso l'esterno.
+- Aggiunti due controlli statici per il clamp e il rimbalzo direzionale. CI sul nuovo head e QA runtime/device ancora da verificare. Il gioco resta un prototipo, non release-verified.
