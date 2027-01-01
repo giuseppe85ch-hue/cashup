@@ -1532,3 +1532,9 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 ## 2027-01-01 — CASHUP-20270101-MINI-GAME-COUNT-CORRECTION-125
 - Corrected two remaining stale statements in `games/PLAYABLE_GAMES.md`: the five standalone mini-game implementations are prototypes (not four), and the current completion milestone is 500,000 distinct mini-games; 20,000 is the indexed concept count, not the completion target.
 - The correction preserves historical decision entries and does not change any implementation or release-verified counter.
+
+
+## 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-RELOAD-REGRESSION-126
+- Extended `scripts/test-merge-2048.cjs` to instantiate a fresh game UI using the persisted storage after a guided challenge move, assert that the active challenge and its 1/3 move counter restore, then invoke undo and assert the counter returns to 0/3 and is persisted.
+- Code commit: `bddf8125ea4c2d99fd28125665b644e585d7682b`.
+- The new test is committed but is not yet reported as passed; CI for the exact updated head must be checked before claiming verification. No production release or game completion counter changes.
