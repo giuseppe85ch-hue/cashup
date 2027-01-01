@@ -46,6 +46,7 @@ on:
       - "index.html"
       - "ecosystem/**"
       - "monetization/**"
+      - "scripts/test-global-revenue-prospects.cjs"
       - "scripts/test-global-revenue-registry.cjs"
       - "scripts/test-*.cjs"
       - "ecosystem/readiness.html"
@@ -204,6 +205,7 @@ jobs:
           npm run test:competition-network-core
           npm run test:33-division-commercial-coverage
           npm run test:global-revenue-registry
+          npm run test:global-revenue-prospects
           npm run test:module-completion-contracts
           npm run test:rally-frontier
           npm run test:parcel-dash
