@@ -5602,36 +5602,35 @@
       }
     },
     {
-      "id": "CASHUP-TRIPCOM-TRAVEL-0098",
-      "legalEntity": "Trip.com contracting entity to confirm",
-      "brand": "Trip.com Affiliate Program",
-      "officialWebsite": "https://www.trip.com/partners/index",
-      "country": "Global; programme states no geographic publisher restriction, subject to acceptance",
-      "region": "east_asia",
-      "sector": "travel_hospitality",
+      "id": "CASHUP-TICKETMASTER-GLOBAL-0098",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Ticketmaster Global Affiliate Program",
+      "officialWebsite": "https://www.ticketmaster.com/",
+      "country": "Global markets including Italy, Saudi Arabia and UAE; subject to local programme acceptance",
+      "region": "europe_eea",
+      "sector": "events_food_service",
       "commercialRoute": "affiliate_network",
-      "proposedPlacement": "CASHUP Travel discovery: accommodation, flights, rail, tours and tickets with clear affiliate disclosure; no cashback until written approval.",
+      "proposedPlacement": "CASHUP Events: discover concerts, sport, theatre, festivals and family events through disclosed affiliate links or approved event-data integrations. No cashback or reward traffic until written permission.",
       "revenueModels": [
-        "cpa",
-        "cps"
+        "cpa"
       ],
       "stage": "researched",
-      "officialSourceUrl": "https://www.trip.com/partners/index",
+      "officialSourceUrl": "https://www.developer.ticketmaster.com/partners/distribution-partners/affiliate-sign-up/",
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
       "publisherRequirements": [
-        "Official page says applications are free and open to individuals, companies, developers and publishers; no website required.",
-        "Programme lists up to 7% maximum basic commission, 30-day website cookie, coverage across 39 countries/regions, 24 languages and 35 payout currencies; actual rate varies by eligible product and agreement.",
-        "Published minimum payout US$200/HKD 1,500; bank transfer settlement initiated around the 25th, with stated 40–60 business-day deposit timeframe; confirm current country-specific terms."
+        "Global Affiliate Program application through Impact; successful applicants may be considered across listed North America, LATAM, EMEA and APAC markets, subject to exceptions based on audience and business category.",
+        "Official market list includes Italy, Saudi Arabia and UAE; local commissions and terms are in individual market contracts within Impact.",
+        "Programme rewards actual ticket sales rather than traffic alone; no public universal commission rate was found. Approved partners may receive event metadata and onboarding guidance."
       ],
       "payoutTerms": {
-        "model": "Commission on eligible completed travel bookings",
-        "currency": "USD/HKD; 35 currencies advertised across programme",
-        "rateOrFormula": "Up to 7% maximum basic commission advertised; not a guaranteed rate and product-specific schedules must be confirmed",
-        "attribution": "30-day website cookie and 7-day app cookie stated; confirm cross-device and cancellation attribution",
-        "threshold": "US$200 / HKD 1,500 published minimum; verify payout-country applicability",
-        "schedule": "Previous-month settlement initiated around the 25th; 40–60 business days to bank deposit stated; verify current terms",
-        "reversalTerms": "Confirm cancellations, refunds, no-shows, partial fulfilment, fraud and commission reversal rules."
+        "model": "Commission on actual eligible primary/resale ticket sales",
+        "currency": "Market-specific; confirm currency and settlement per Impact market contract",
+        "rateOrFormula": "No universal public rate; local commission schedules are supplied in individual market contracts",
+        "attribution": "Impact tracking; cookie, attribution, cancellations and market-level rules to confirm in contract",
+        "threshold": "Not publicly stated; confirm per market",
+        "schedule": "Not publicly stated; confirm per market",
+        "reversalTerms": "Confirm refunds, cancellations, fraud, chargebacks, ticket delivery and commission reversals per market."
       },
       "costs": {
         "upfront": "No published fee confirmed; verify before applying; no spend authorised",
@@ -5643,9 +5642,9 @@
         "cashback": "unknown",
         "writtenEvidenceUrl": null
       },
-      "taxRequirements": "Confirm Italy publisher onboarding, VAT/invoicing, tax forms, currency conversion, consumer travel-advertising disclosures and GDPR consent requirements.",
+      "taxRequirements": "Confirm Italy publisher contracting, VAT/invoicing, withholding, consumer ticketing disclosures, local market rules and GDPR/consent requirements.",
       "privacyReview": "required",
-      "contactRoute": "https://www.trip.com/partners/index",
+      "contactRoute": "https://www.developer.ticketmaster.com/partners/distribution-partners/affiliate-sign-up/",
       "outreachStatus": "not_contacted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
@@ -5659,35 +5658,35 @@
       }
     },
     {
-      "id": "CASHUP-DATABOX-ANALYTICS-0099",
-      "legalEntity": "Databox contracting entity to confirm",
-      "brand": "Databox Affiliate Program",
-      "officialWebsite": "https://databox.com/affiliate-program",
-      "country": "Global; official FAQ states affiliates may be based anywhere",
-      "region": "north_america",
-      "sector": "business_professional_services",
-      "commercialRoute": "direct_advertiser",
-      "proposedPlacement": "CASHUP Business Suite and BI/analytics software discovery for SMEs, agencies and professional users; contextual content and transparent referral links.",
+      "id": "CASHUP-WISE-WEBSITE-PARTNERS-0099",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Wise Website Partnerships Program",
+      "officialWebsite": "https://wise.com/gb/affiliate-program/",
+      "country": "International; eligibility and promoted products vary by country",
+      "region": "europe_eea",
+      "sector": "banking_finance",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "CASHUP international finance education and comparison content for eligible users, using editorial links only after approval. Exclude voucher/coupon pages, paid ads and any unapproved cashback or incentivised placements.",
       "revenueModels": [
-        "recurring_affiliate"
+        "cpa"
       ],
       "stage": "researched",
-      "officialSourceUrl": "https://databox.com/affiliate-program",
+      "officialSourceUrl": "https://wise.com/partner/website-partnerships",
       "checkedAt": "2027-01-01",
       "territoryEligibility": "unknown",
       "publisherRequirements": [
-        "Official page advertises 20% recurring commission for 12 months on each paying customer; subject to programme policy and eligible conversion.",
-        "Official FAQ states worldwide affiliate eligibility, no joining fee, monthly PayPal payouts in USD and a 90-day cookie; minimum payout and Italian tax treatment must be confirmed.",
-        "Programme welcomes business-focused creators, SaaS reviewers, consultants, newsletters and communities; no follower minimum stated, but audience relevance and content quality matter."
+        "Website partnership is intended for content websites, blogs and traditional publishers; application and approval through Partnerize.",
+        "Commission is earned when a new referred user signs up and completes a qualifying cross-currency transaction; exact qualifying action, commission and country eligibility must be confirmed after application.",
+        "Official programme guidance excludes voucher/discount-code websites, affiliate networks and paid advertising; these methods may lead to termination. No CASHUP reward or cashback placement is authorised."
       ],
       "payoutTerms": {
-        "model": "Recurring commission on referred paying customers",
-        "currency": "USD",
-        "rateOrFormula": "20% recurring commission for up to 12 months advertised; validate qualifying subscription base, discounts and exclusions",
-        "attribution": "90-day cookie stated; FirstPromoter tracking; attribution and self-referral restrictions apply",
-        "threshold": "Not stated on programme page; confirm before activation",
-        "schedule": "Monthly PayPal payout stated; exact settlement date and eligibility to confirm",
-        "reversalTerms": "Confirm refunds, cancellations, chargebacks, tax, customer churn and commission clawbacks; self-referrals prohibited."
+        "model": "Commission for a new referred user completing a qualifying cross-currency transaction",
+        "currency": "Not publicly stated; confirm after approval",
+        "rateOrFormula": "No public rate; higher rates may be available for qualifying Wise Business referrals or larger transfer volumes, subject to agreement",
+        "attribution": "Partnerize tracking; attribution window and qualifying conversion rules to confirm",
+        "threshold": "Not publicly stated; confirm after approval",
+        "schedule": "Withdraw to bank or Wise account; settlement schedule to confirm",
+        "reversalTerms": "Confirm eligibility, self-referrals, duplicate users, failed/cancelled transactions, fraud and commission reversal terms."
       },
       "costs": {
         "upfront": "No published fee confirmed; verify before applying; no spend authorised",
@@ -5699,9 +5698,9 @@
         "cashback": "unknown",
         "writtenEvidenceUrl": null
       },
-      "taxRequirements": "Confirm Italian publisher eligibility, PayPal availability, USD conversion, VAT/invoicing, income reporting, GDPR and marketing disclosure requirements.",
+      "taxRequirements": "Confirm Italian publisher eligibility, VAT/invoicing, withholding, financial promotions rules, GDPR and country-specific restrictions before publication.",
       "privacyReview": "required",
-      "contactRoute": "https://databox.com/affiliate-program",
+      "contactRoute": "https://wise.com/partner/website-partnerships",
       "outreachStatus": "not_contacted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
