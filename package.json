@@ -184,6 +184,9 @@
     },
     "react-native": {
       "ws": "6.2.9"
+    },
+    "react-devtools-core": {
+      "ws": "6.2.9"
     }
   }
 }
