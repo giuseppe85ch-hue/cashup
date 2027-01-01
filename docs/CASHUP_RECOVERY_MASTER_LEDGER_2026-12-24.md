@@ -1663,3 +1663,12 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Important qualifications: UpCloud's additional recurring formula and payment schedule are not specified on the reviewed page; CloudTalk territory and tier-specific payout conditions require written confirmation; Pearson's page identifies eligible publisher classes and international acceptance for an Italian publisher is unconfirmed. Advertised rates/bonuses are not guaranteed CASHUP revenue.
 - No applications, outreach, spend, agreements, approvals, integrations, cashback activation or payouts were made.
 - Code commits: registry 3be87415e0ecd0fbeb9e2970993742a44228e85e; regression test ddbaea1f637c4206ff0617d2c1b1e7b9ef5311d7. CI verification pending at append time.
+
+
+## 2027-01-01 — CASHUP-20270101-GLOBAL-SUPPORT-TELECOM-AFFILIATES-116
+- Added two new deduplicated global commercial prospects: Freshworks Affiliate Program (B2B SaaS/customer support; advertised 20% starting tier up to 30% of first-year revenue, recurring up to 12 months) and RingCentral PartnerCommerce affiliate lead (communications; PartnerCommerce lists RingCentral as a PartnerStack-managed offer but says application is coming soon and does not publish RingCentral-specific commission terms).
+- Official sources: https://www.freshworks.com/partners/affiliate-partner-individual/ ; https://partnercommerce.com/offers/ .
+- Registry increased from 100 to 102 normalized unique programme/brand records. Tests assert IDs and maintain researched, not-contacted, not-applied, no-agreement, no-reconciled-payout states.
+- Freshworks' final tier, payout schedule, Italy eligibility, traffic restrictions and approval remain to be confirmed. RingCentral remains a lead only: no live application route or rate verified; do not promote until written eligibility and terms are available. No revenue is guaranteed.
+- No applications, outreach, spend, contracts, approvals, integrations, cashback activation or payouts were made.
+- Code commits: registry 9090ceb864a8c6ba2a8e0557b384c629ba87ec24; regression test 664bbf9a537294afda81e4a9c3579f98ee54d319. CI verification pending at append time.
