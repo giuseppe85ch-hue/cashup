@@ -1562,3 +1562,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 ## 2027-01-01 — riconciliazione normativa target giochi
 
 Le decisioni storiche riportate nei registri restano conservate ma non devono essere interpretate come target attivi. La norma corrente è: 90.000.000 giochi principali completi; 500.000 mini-giochi completi separati; 100.000.000.000 unità di progressione significative per ogni titolo. Le cifre precedenti restano archiviate come storia. Evidenza: cinque prototipi mini-game, zero release-verified. Vedi addendum corrente in `games/mini-games/README.md` e standard universale di progressione.
+
+
+## 2027-01-01 — CASHUP-20270101-MERGE2048-INVALID-UNDO-STATE-131
+- Rafforzato `games/merge-2048.js`: `restoreState()` ora rifiuta contatori challenge-only in sessioni standard e snapshot di undo con contatori oltre il limite della sfida attiva. Previene il ripristino di uno stato incoerente tramite localStorage manomesso o corrotto.
+- Esteso `scripts/test-merge-2048.cjs` con asserzioni di regressione per entrambe le condizioni. I test sono registrati nel comando `test:merge-2048` e nel catalogo giochi; non si dichiara superamento fino all'esito CI sul commit esatto.
+- Codice e test aggiornati nel branch `security/dependency-hardening-2027-01-01-v3`. Merge 2048 resta prototipo; nessun conteggio di giochi completi o release-verified modificato.
+- Nessun deploy, merge, attivazione premi/pagamenti, spesa o impegno commerciale.
