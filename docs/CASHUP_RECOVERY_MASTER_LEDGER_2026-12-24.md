@@ -1500,3 +1500,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - A schema-equivalent preflight identified that the seven event-090 records lacked the required contactRoute property, despite their officialSourceUrl fields being present.
 - Added the official partner/application route for Cumulocity, SensFlo, FOTRIC, Overvis, Sensibo, Sendcloud and OPEQ. FOTRIC's contact route also records the official programme support email used for the submitted enquiry.
 - No commercial stage, approval, agreement, cashback permission, integration or payout status was changed. The 63-record registry must pass the complete prospect validator and fresh CI before being called validated.
+
+ 
+## 2027-01-01 — CASHUP Steps Arena personal records and weekly momentum (event 094; CASHUP-20270101-STEPS-ARENA-PERSONAL-RECORDS-094)
+- Extended the Step Arena with a rolling 35-day personal best and a seven-day step total, derived only from locally stored daily totals and the current device-reported count.
+- Kept the figures explicitly local and non-redeemable. They do not establish validated movement, verified competition results or eligibility for points/cashback.
+- Extended the Steps Arena regression suite to require the two new metrics. The index.html change is included in the product-workspaces workflow path filters; verify the resulting workflow run on its exact code commit.
