@@ -1214,3 +1214,12 @@ Riallineati in append-only `games/UNIVERSAL_LEVEL_PROGRESSION_STANDARD.md` ed `e
 - Regression guard: static assertion added to `scripts/test-native-step-diagnostics.cjs`.
 - Audit, changelog, recovery index and PR #47 description updated to remove the stale claim that the current code has a permissive detector-unavailable fallback. Current code requires detector registration and corroboration for counter deltas.
 - Verification boundary: files fetched back from GitHub and contents checked. No test suite or Android physical QA was run in this session; no test pass is claimed. No merge, production deployment, live database change, rewards activation, spending or provider activation.
+
+
+## Append-only update — 2027-01-01 — CASHUP-20270101-DEADLINE-RECONFIRMATION-034
+
+L'utente ha ribadito esplicitamente che la data fissata per CASHUP è il **7 gennaio 2027**. Il checkpoint del 7 gennaio resta la data di accettazione basata su prove e decisione di rilascio per tutte le 33 divisioni. La scadenza è un obiettivo operativo vincolante per la pianificazione, non una garanzia che ogni componente risulti completa o rilasciabile.
+
+La pianificazione deve accelerare il lavoro parallelo su tutte le 33 divisioni, preservando integralmente lo scope approvato. Alla data fissata, ogni elemento privo di prove adeguate di implementazione, test, sicurezza, conformità, operatività o release readiness deve restare esplicitamente pending/blocked; la sola data non autorizza a dichiararlo completo. I target Games restano soggetti a conteggi e prove indipendenti.
+
+La conferma della data non autorizza spese, contratti, pagamenti, attivazioni provider, modifiche DB live, merge, deploy, invii agli store o pubblicazioni esterne senza le approvazioni specifiche previste.
