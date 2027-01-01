@@ -122,3 +122,7 @@ Le decisioni datate riportate sopra sono conservate integralmente come cronologi
 ## Merge 2048 — validazione difensiva stato sfide — 2027-01-01
 
 Il ripristino delle sessioni ora rifiuta anche snapshot di annullamento incoerenti: un salvataggio standard non può contenere contatori di mosse da sfida e uno snapshot di undo non può superare il limite della sfida attiva né introdurre contatori in una partita standard. I vecchi salvataggi validi restano compatibili. Controlli di regressione statici aggiunti; esito CI/runtime da verificare sul commit esatto. Merge 2048 resta un prototipo, non release-verified.
+
+### Parcel Dash — background and assistive pause
+- L'app mette automaticamente in pausa una partita attiva quando la pagina passa in background, evitando che il tempo e gli ostacoli continuino mentre l'utente cambia app o blocca lo schermo. Il rientro non riavvia da solo la partita: l'utente sceglie Riprendi.
+- Il pulsante Pausa espone lo stato tramite `aria-pressed`. Test di regressione aggiunti per entrambe le condizioni; il superamento CI sul commit esatto resta da verificare.
