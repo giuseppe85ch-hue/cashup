@@ -1949,3 +1949,13 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - **Verifica dettagliata:** letti i job e gli step GitHub Actions; nessuno step fallito o saltato nel job esteso e nessuno step fallito nei job product-workspaces.
 - **Limite:** il PASS attesta le suite automatizzate sul commit indicato, non l'implementazione completa delle 33 divisioni, la QA manuale, la compilazione nativa Android o il test fisico del contapassi. Il commit successivo di documentazione non ha modificato il codice/workflow verificato.
 - PR #50 resta draft/open/unmerged; nessun deploy produzione, DB live, pagamento, attivazione provider, spesa o impegno commerciale.
+
+
+## 2027-01-01 — CASHUP-20270101-CI-COVERAGE-GUARD-061
+- **Gap:** dopo aver portato 138 dei 140 script `test:*` sotto controllo diretto CI (con due esclusioni motivate), mancava un controllo automatico che impedisse future omissioni quando si aggiungono nuovi test al package.
+- **Modifica:** creato `scripts/test-ci-test-coverage.cjs`; registrato `npm run test:ci-coverage` in `package.json` e inserito nel workflow product-workspaces.
+- **Regola:** ogni script `test:*` deve essere invocato dal workflow product-workspaces o comparire nell'allowlist esplicita con motivazione; il test fallisce per script non mappati, esclusioni obsolete o invocazioni a script inesistenti.
+- **Esclusioni esplicite attuali:** `test:supabase-live-baseline` (richiede ambiente Supabase live configurato) e `test:quality-suite` (eseguito dal workflow dependency-security).
+- **Commit script:** `52fbcc23ad534699cd1a1ab612e515fc4b4f18d7`; **commit package:** `2619daf7358fbb3ce7224c4591fd29831d6038ba`; **commit workflow:** `324fe68fd258b78e6e2c356fef93f7e67b58c667`.
+- **Verifica:** GitHub Actions push run `53082537612` pending; pull-request product-workspaces run `53082541930` queued; security audit PR run `53082541939` in progress al checkpoint. Non dichiarare il nuovo guard PASS finché i run non terminano.
+- Nessun merge, deploy produzione, modifica DB live, pagamento, provider activation, spesa o impegno commerciale.
