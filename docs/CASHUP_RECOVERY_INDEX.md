@@ -1062,3 +1062,12 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Job parallelo `ecosystem-expanded-contracts` ancora in progress al checkpoint; non dichiarato PASS.
 - La verifica riguarda la coerenza dei registri, non l'implementazione completa dei workspace.
 - Evento append-only: `CASHUP-20270101-REGISTRY-INTEGRITY-CI-PASS-064`.
+
+
+## 2027-01-01 — opportunità internazionali e primo contatto
+- Evento append-only: `CASHUP-20270101-INTERNATIONAL-OPPORTUNITY-OUTREACH-065` nel changelog.
+- Baseline PR #50: branch `security/dependency-hardening-2027-01-01-v3`, head `df34ee698549b4c583f27618e4f691b1ec1e0630`, open/draft/unmerged; controllare nuovamente head/CI prima di ogni modifica.
+- Portfolio: 7.230 record-occurrence storiche, non 7.230 opportunità uniche/verificate; 32 candidati partner storici non sono partnership.
+- Primo contatto non vincolante effettivamente inviato ad Awin Network Quality: `approvals@awin.com`, thread `1a2cf561100b4f04`; risposta non ancora ricevuta.
+- Fonti ufficiali da ricontrollare: AWS Activate, Microsoft for Startups, Google Cloud Start, EIC 2027, Digital Europe cybersecurity, Invitalia Smart&Start e reti Awin/CJ/Partnerize/PartnerStack. Requisiti, deadline e fit sono dettagliati nell'evento 065.
+- Non dichiarare crediti, grant, partnership o ricavi prima di conferma formale e incasso/attribuzione. Nessuna candidatura, contratto, spesa o attivazione finanziaria effettuata.
