@@ -2201,3 +2201,12 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Preserved uncertainty in the rate/formula text: reference currency is not a provider promise; actual payout currency and method must be confirmed before application or promotion. Teleship's USD/GBP ambiguity is explicitly retained.
 - Strengthened scripts/test-global-revenue-prospects.cjs to enforce nested JSON Schema pattern constraints, including the currency code. No approval, account, agreement, payout or revenue status was advanced.
 - Re-run registry validation and CI on the exact commit before treating this normalization as fully CI-verified.
+
+ 
+## 2027-01-01 — International industrial, smart-home and logistics partner expansion (event 090; CASHUP-20270101-INDUSTRIAL-HOME-LOGISTICS-090)
+- Added seven distinct official-source prospects (IDs 0057–0063): Cumulocity, SensFlo, FOTRIC, Overvis, Sensibo, Sendcloud and OPEQ. The expansion covers industrial IoT/manufacturing, professional inspection equipment, smart-home energy efficiency, ecommerce logistics and software engineering referrals.
+- Published commission indications are recorded only where the provider explicitly states them: FOTRIC describes competitive tiers and a 30-day cookie but no exact rate on the reviewed page; Overvis advertises up to 30%; Sensibo advertises 25%; Sendcloud does not publish the rate on the reviewed page; OPEQ advertises 10–20%; Cumulocity and SensFlo do not disclose an exact referral fee on the reviewed pages.
+- FOTRIC and EASUNPOWER received individual non-binding eligibility enquiries using email addresses published on their official programme pages. No application, account, approval, campaign, agreement, purchase, integration or payment was made.
+- All seven registry entries remain researched/contacted only as applicable; territory, Italian pre-incorporation eligibility, payout details, tax treatment and cashback/incentivised-traffic permissions remain unconfirmed unless expressly stated. Cashback and incentivised placement remain disabled absent written permission.
+- Registry total is 63 records; all 7 additions have unique IDs and schema-complete evidence fields. Run the prospect validator and CI against the exact registry commit before treating the expansion as verified.
+- No production deployment, paid service, contract, exclusivity, minimum guarantee, partner revenue or first payout is claimed.
