@@ -153,7 +153,8 @@
     "test:parcel-dash": "node scripts/test-parcel-dash.cjs",
     "test:33-division-deadline": "node scripts/test-33-division-deadline.cjs",
     "test:ci-coverage": "node scripts/test-ci-test-coverage.cjs",
-    "test:global-revenue-registry": "node scripts/test-global-revenue-registry.cjs"
+    "test:global-revenue-registry": "node scripts/test-global-revenue-registry.cjs",
+    "test:global-revenue-prospects": "node scripts/test-global-revenue-prospects.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
