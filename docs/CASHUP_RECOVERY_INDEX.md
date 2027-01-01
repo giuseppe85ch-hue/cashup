@@ -1543,3 +1543,10 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 ## 2027-01-01 — CASHUP-20270101-GUIDED-CHALLENGE-UNDO-STATUS-127
 - While extending the reload regression, identified that undo restored the guided challenge move counter internally but the status message omitted challenge context. Updated `games/merge-2048.js` so undo within an active challenge displays its objective and restored move counter; ordinary-game undo messaging is unchanged.
 - Code commit: `adcdb18d6362bae5005a418bc4f69cf10be092ec`. The new reload/undo regression from event 126 asserts the visible restored counter. CI/runtime execution for the resulting head is still pending; no pass is claimed.
+
+
+## 2027-01-01 — CASHUP-20270101-MINI-GAME-REGISTER-README-RECONCILIATION-128
+- Corrected the current mini-game register overview in `games/mini-games/README.md`: its opening and verification-boundary wording now consistently reflects five standalone playable prototypes, including Parcel Dash, rather than four.
+- Preserved dated historical launch-scope decisions and their chronology; no prototype was promoted to release-approved status. Current evidence remains five documented playable mini-game prototypes and zero release-verified mini-games.
+- Latest PR #50 head before this documentation change had successful product-workspaces and dependency-security workflow runs. The product-workspaces job explicitly passed its game-catalogue validation and the expanded ecosystem-contract job; this does not establish runtime/device QA or complete game releases.
+- No production deployment, release approval, partner activation, spending or financial commitment occurred.
