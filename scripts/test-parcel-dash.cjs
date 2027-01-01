@@ -16,6 +16,11 @@ for(const [name,pattern] of Object.entries({
  'replay control':/addEventListener\("click",reset\)/,
  'combo multiplier':/Math\.min\(5,1\+Math\.floor\(\(state\.combo-1\)\/3\)\)/,
  'combo resets on obstacle':/state\.collisions\+\+;state\.combo=0/,
+ 'lives counter':/livesNode\.textContent=String\(state\.lives\)/,
+ 'three starting lives':/lives:3/,
+ 'obstacle consumes a life':/state\.lives--/,
+ 'game ends at zero lives':/if\(state\.lives<=0\)\{objects\.splice\(i,1\);finish\(\);draw\(\);return;\}/,
+ 'four-column stats layout':/grid-template-columns:repeat\(4,1fr\)/,
  'pause state':/function togglePause\(\)/,
  'pause button control':/pauseButton\.addEventListener\("click",togglePause\)/,
  'keyboard pause shortcut':/if\(e\.key===" "\)\{e\.preventDefault\(\);togglePause\(\)/
