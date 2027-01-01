@@ -1602,3 +1602,9 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Advertised maxima/rates are not guaranteed CASHUP earnings. Both prospects remain researched/not contacted/not applied/no agreement/no reconciled payout; no cashback or incentivised traffic permission is inferred. Before activation verify Italy eligibility, tax/VAT, payout terms, refunds/reversals, privacy and the current programme policies.
 - Added regression assertions for both stable IDs, stage/evidence gates and a 99-record registry minimum. No application, contact, spending, approval, contract, integration or production activation initiated.
 - Official sources checked 2027-01-01: Trip.com `https://www.trip.com/partners/index`; Databox `https://databox.com/affiliate-program`.
+
+## 2027-01-01 — CASHUP Steps persistent selectable session challenges (event 108; CASHUP-20270101-STEPS-SESSION-CHALLENGES-108)
+- Extended the local Steps Arena extra challenge with four selectable targets (500, 1,000, 2,500 and 5,000 additional device-reported steps). Challenge baseline, target and start timestamp persist locally across page reloads for the same local day; a local-day rollover clears the active challenge.
+- Progress remains display-only and is derived from the existing device step total. No streak multiplier, points, cashback, cash reward, server sync or anti-cheat trust is added. Existing warning that hardware accuracy requires physical QA remains visible.
+- Updated scripts/test-steps-arena.cjs to assert selectable targets, persistence, restoration, and day rollover cleanup. This is UI/logic contract coverage, not physical sensor validation or release certification.
+- No production deploy, database change, rewards activation or merge performed.
