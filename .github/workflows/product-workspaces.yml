@@ -44,6 +44,8 @@ on:
       - "scripts/test-native-step-diagnostics.cjs"
       - "App.js"
       - "index.html"
+      - "ecosystem/**"
+      - "scripts/test-*.cjs"
       - "ecosystem/readiness.html"
       - "ecosystem/index.html"
       - "ecosystem/modules.json"
@@ -113,6 +115,43 @@ jobs:
         run: npm run test:shared-business-name
       - name: Validate CASHUP ecosystem readiness dashboard and 89-module acceptance registry
         run: npm run test:ecosystem-readiness
+      - name: Run CASHUP cross-division acceptance suites
+        run: |
+          set -e
+          npm run test:ecosystem
+          npm run test:everyday-studio
+          npm run test:creator-office-studio
+          npm run test:operations-control
+          npm run test:partner-revenue
+          npm run test:support-trust
+          npm run test:travel-local
+          npm run test:motor-mobility
+          npm run test:jobs-opportunities
+          npm run test:social-community
+          npm run test:sports-performance
+          npm run test:fishing-outdoor
+          npm run test:kids-family
+          npm run test:live-events
+          npm run test:luxury
+          npm run test:ai-agents
+          npm run test:financial-core-contract
+          npm run test:financial-core-schema
+          npm run test:seller-desk
+          npm run test:deals-desk
+          npm run test:shared-commerce-contract
+          npm run test:globalization
+          npm run test:ecosystem-hub
+          npm run test:notification-preferences
+          npm run test:ecosystem-search
+          npm run test:trust-reports
+          npm run test:content-service
+          npm run test:shared-content-contract
+          npm run test:content-archive
+          npm run test:content-governance
+          npm run test:game-taxonomy-expansion
+          npm run test:opportunity-backlog
+          npm run test:international-opportunities
+          npm run test:new-opportunity-wave
       - name: Check shared JSON download helper
         run: npm run test:shared-json-download
       - name: Check shared HTML escape helper
