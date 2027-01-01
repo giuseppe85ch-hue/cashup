@@ -5597,6 +5597,176 @@
         "Individual consumer traffic is not the primary target audience."
       ],
       "contactRoute": "https://agencyanalytics.com/company/affiliateprogram"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms before applying; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-UPCLOUD-CLOUD-AFFILIATE-0103",
+      "brand": "UpCloud Affiliate Program",
+      "officialWebsite": "https://upcloud.com",
+      "country": "Finland / Global eligibility to confirm",
+      "region": "europe_eea",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Developer-cloud hosting recommendations, infrastructure comparison guides and tutorials within CASHUP developer, AI and SaaS workspaces; only after approval and genuine product evaluation.",
+      "revenueModels": [
+        "cpa",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://upcloud.com/global/affiliate-program/",
+      "publisherRequirements": [
+        "Applications are reviewed by partner managers; acceptance is not automatic.",
+        "Suitable audiences include developers, technical publishers, educators, agencies and technology providers.",
+        "The programme describes a $100 milestone bonus after referred customers reach $150 total spend within six months; confirm the full recurring commission model and exclusions."
+      ],
+      "payoutTerms": {
+        "model": "Usage-based referral earnings and a $100 milestone bonus when referred customers reach the stated usage threshold; detailed recurring formula and payment timing to confirm.",
+        "currency": "USD",
+        "rateOrFormula": "$100 milestone bonus after $150 referred-customer spend within six months; additional recurring formula not publicly specified in the reviewed page.",
+        "attribution": "Not confirmed",
+        "threshold": "Customer usage milestone: $150 within six months for $100 bonus; publisher payout threshold not confirmed.",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm customer refunds, usage reversal, fraud and clawback terms."
+      },
+      "contactRoute": "https://upcloud.com/global/affiliate-program/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms before applying; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-CLOUDTALK-RECURRING-AFFILIATE-0104",
+      "brand": "CloudTalk Affiliate Program",
+      "officialWebsite": "https://www.cloudtalk.io",
+      "country": "Global (territory availability to confirm)",
+      "region": "europe_eea",
+      "sector": "telecom_connectivity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Business telephony, AI contact-centre and communications-software recommendations in CASHUP business operations, CRM and professional-services workspaces.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.cloudtalk.io/affiliate-program/",
+      "publisherRequirements": [
+        "Open to professionals and publishers with relevant business, technology or SaaS audiences.",
+        "A relevant professional website, social channel, newsletter or business network is requested; website ownership is not mandatory.",
+        "Manual partner-manager approval; page advertises 90-day cookie tracking."
+      ],
+      "payoutTerms": {
+        "model": "Recurring commission on eligible referred customer subscriptions.",
+        "currency": "USD",
+        "rateOrFormula": "Up to 25% lifetime recurring commission advertised; confirm applicable tier and currency in written terms.",
+        "attribution": "90-day cookie window advertised.",
+        "threshold": "Not confirmed",
+        "schedule": "Monthly recurring commissions advertised; exact payout calendar to confirm.",
+        "reversalTerms": "Confirm cancellations, refunds, chargebacks and commission clawback terms."
+      },
+      "contactRoute": "https://www.cloudtalk.io/affiliate-program/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms before applying; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-PEARSON-INFORMIT-AFFILIATE-0105",
+      "brand": "Pearson InformIT Affiliate Program",
+      "officialWebsite": "https://www.informit.com",
+      "country": "United States / international eligibility to confirm",
+      "region": "north_america",
+      "sector": "education_training",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Books, ebooks and professional IT training recommendations within CASHUP learning, developer education and career-skills content, with clear affiliate disclosures.",
+      "revenueModels": [
+        "cps",
+        "course_sales"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://informitcore.storefront-prod.pearsondev.tech/affiliates/",
+      "publisherRequirements": [
+        "Programme page describes availability for InformIT authors, partners, community groups and Rakuten Advertising network members.",
+        "Publisher must use eligible affiliate links and comply with the programme terms.",
+        "Confirm whether a new independent Italian publisher can apply directly or must join through Rakuten or an eligible partner route."
+      ],
+      "payoutTerms": {
+        "model": "Commission on eligible referred books, ebooks and video-training sales.",
+        "currency": "USD",
+        "rateOrFormula": "8% commission advertised; verify current rate and eligible product categories with programme manager.",
+        "attribution": "Not confirmed",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm returns, refunds, cancellations and attribution reversal rules."
+      },
+      "contactRoute": "https://informitcore.storefront-prod.pearsondev.tech/affiliates/"
     }
   ]
 }
