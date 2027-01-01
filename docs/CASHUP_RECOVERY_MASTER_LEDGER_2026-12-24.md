@@ -1232,3 +1232,7 @@ La conferma della data non autorizza spese, contratti, pagamenti, attivazioni pr
 - Board JSON parsed successfully and contains 33 divisions. The board explicitly retains zero release-verified titles and unmet targets; concepts and prototypes are excluded from release counts.
 - Append-only changelog event: `CASHUP-20270101-DEADLINE-AND-GAME-BOARD-034`; recovery index updated.
 - No gameplay implementation or increase in verified counts is claimed. No merge/deploy, production database mutation, spend, contract, provider activation or external publication.
+
+
+## Append-only — 2027-01-01 — CASHUP-20270101-DEPENDENCY-HARDENING-042
+A separate security remediation branch `security/dependency-hardening-2027-01-01` and draft PR #48 were created from the PR #47 working branch. It pins patched ws releases by dependency family (6.2.9 / 7.5.16 / 8.23.4), glob 15.0.14, minimatch 11.0.26 and @isaacs/nonrecursive-glob-match 1.1.11. A GitHub Actions runner confirmed `npm audit` reported zero vulnerabilities after lockfile regeneration, but a clean `npm ci` and `npm ls` exposed an override mismatch in react-devtools-core. A targeted scoped override was added; a new validation run 53078638623 was in progress at this ledger checkpoint. The lockfile remains unaccepted until clean install, npm audit, resolved dependency-tree assertions, Expo config and quality suite all pass. PR remains draft; no merge, production deploy, live DB change or financial action.
