@@ -8,6 +8,8 @@ const checks=[
 ['bersaglio interattivo',/target\.addEventListener\('click',hit\)/.test(s)],
 ['penalità per anticipo',/Troppo presto/.test(s)],
 ['record locale',/cashup-reflex-arena-best-v1/.test(s)],
+['lettura record tollerante a storage non disponibile',/function readBest\(\)\{try\{return Math\.max\(0,Number\(localStorage\.getItem\(bestKey\)\)\|\|0\)\}catch\{return 0\}\}/.test(s)],
+['scrittura record tollerante a storage non disponibile',/function saveBest\(value\)\{try\{localStorage\.setItem\(bestKey,String\(value\)\)\}catch\{\}\}/.test(s)],
 ['supporto tastiera',/document\.addEventListener\('keydown'/.test(s)],
 ['layout mobile',/width=device-width,initial-scale=1/.test(s)],
 ['stato accessibile',/aria-live="polite"/.test(s)],
