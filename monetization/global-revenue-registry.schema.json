@@ -3962,7 +3962,7 @@
       },
       "taxRequirements": "Confirm Italian publisher tax, invoicing, VAT/withholding and payout terms before activation.",
       "privacyReview": "required",
-      "contactRoute": "https://company.wego.com/affiliate-program; affiliate@wego.com",
+      "contactRoute": "https://company.wego.com/affiliate-program",
       "outreachStatus": "not_contacted",
       "responseStatus": "none",
       "approvalStatus": "not_applied",
