@@ -1557,3 +1557,8 @@ Nuovo requisito trasversale: ogni divisione, gioco, app, prodotto, servizio e pi
 - Extended `scripts/test-parcel-dash.cjs` with source-regression assertions for multiplier calculation, combo reset and pause controls. The test is already wired into the mini-game test script; no CI pass is claimed until a run for this exact head completes.
 - Updated the mini-game register description. Parcel Dash remains a prototype; current evidence remains five playable mini-game prototypes and zero release-verified mini-games. Runtime/browser/device/accessibility QA is still required.
 - No production release, deployment, partner activation, spending or financial commitment occurred.
+
+
+## 2027-01-01 — riconciliazione normativa target giochi
+
+Le decisioni storiche riportate nei registri restano conservate ma non devono essere interpretate come target attivi. La norma corrente è: 90.000.000 giochi principali completi; 500.000 mini-giochi completi separati; 100.000.000.000 unità di progressione significative per ogni titolo. Le cifre precedenti restano archiviate come storia. Evidenza: cinque prototipi mini-game, zero release-verified. Vedi addendum corrente in `games/mini-games/README.md` e standard universale di progressione.
