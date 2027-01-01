@@ -4261,6 +4261,295 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "id": "CASHUP-ENVATO-CREATIVE-0075",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Envato Affiliate Programs",
+      "officialWebsite": "https://www.envato.com/affiliates/",
+      "country": "Global; publisher eligibility and territory approval to confirm",
+      "region": "oceania",
+      "sector": "digital_content_ip",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed referrals for creative assets, templates, video/audio resources and creator tools in CASHUP creator workspace and digital-asset discovery.",
+      "revenueModels": [
+        "cpa",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://help.elements.envato.com/hc/en-us/articles/11880595894297-Envato-Affiliate-Program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Envato operates separate affiliate programmes for Envato Elements, Envato Market and Placeit, managed through Impact; each requires application and manual approval.",
+        "Published rates: Elements up to USD 120 per eligible annual subscriber and USD 60 per eligible monthly subscriber; Envato Market 30% of first purchase; Placeit USD 50 new annual, USD 20 new monthly and 50% one-time transactions.",
+        "New-customer referrals only; 90-day referral tracking window stated in official support documentation.",
+        "Open to creators, influencers, publishers, educators and marketers; confirm publisher channel, app/PWA and country eligibility."
+      ],
+      "payoutTerms": {
+        "model": "CPA for subscription referral and CPS for eligible first purchases",
+        "currency": "USD",
+        "rateOrFormula": "Elements up to $120 annual/$60 monthly; Market 30% first purchase; Placeit $50 annual/$20 monthly and 50% one-time transaction",
+        "attribution": "90-day referral window",
+        "threshold": "Managed through Impact; minimum not stated in reviewed programme article",
+        "schedule": "Through Impact account; exact schedule and payment methods to confirm",
+        "reversalTerms": "New customer only; confirm refunds, chargebacks, duplicate accounts and clawbacks"
+      },
+      "costs": {
+        "upfront": "No spend authorised; Impact account and programme terms to confirm",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher onboarding, Impact tax forms, invoicing, VAT/withholding and USD conversion fees.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.envato.com/affiliates/; affiliates@envato.com",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-HUBSPOT-B2B-SAAS-0076",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "HubSpot Affiliate Program",
+      "officialWebsite": "https://www.hubspot.com/partners/affiliates",
+      "country": "Global; programme acceptance and country availability to confirm",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed CRM, marketing, sales and customer-service SaaS referrals in CASHUP business workspace, professional education and software comparisons; assess app-builder fit only after approval.",
+      "revenueModels": [
+        "recurring_affiliate",
+        "cpa"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.hubspot.com/partners/affiliates",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises 30% recurring commission for up to one year and a 180-day cookie window; programme is free to join.",
+        "Target partners include SaaS reviewers, content publishers, course creators, B2B marketplaces and app builders.",
+        "Applications are reviewed, with stated 2-3 business day review target; acceptance is discretionary.",
+        "Official page states $10 USD minimum balance for withdrawals via EFT/direct deposit or PayPal; confirm Italy payout and tax availability."
+      ],
+      "payoutTerms": {
+        "model": "Recurring commission on qualifying referred customer subscription",
+        "currency": "USD",
+        "rateOrFormula": "30% recurring for up to 12 months; higher/custom terms require approval",
+        "attribution": "180-day cookie window",
+        "threshold": "USD 10 minimum balance stated",
+        "schedule": "EFT/direct deposit or PayPal; payout timing to confirm in Impact",
+        "reversalTerms": "Confirm refunds, cancellations, fraud, chargebacks and eligible subscription rules"
+      },
+      "costs": {
+        "upfront": "Free signup advertised; no spend authorised",
+        "recurringMonthly": "No programme fee stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian affiliate tax status, tax forms, invoicing, VAT/withholding and PayPal/EFT eligibility.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.hubspot.com/partners/affiliates; affiliates@hubspot.com",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-SEMRUSH-SEO-0077",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Semrush Affiliate Program",
+      "officialWebsite": "https://www.semrush.com/lp/affiliate-program/en/",
+      "country": "Global application; publisher eligibility restricted by channel and quality",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed SEO, search visibility and AI marketing tool referrals through eligible CASHUP editorial/business education properties only; exclude CASHUP mobile app, cashback, coupons and deal placements unless terms change in writing.",
+      "revenueModels": [
+        "cpa",
+        "lead_generation"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.semrush.com/lp/affiliate-program/en/",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official programme advertises up to USD 450 per sale and USD 10 per trial activation depending on product/tier; 120-day cookie and last-click attribution.",
+        "Applicants are reviewed for relevant, high-quality, active content; guidance says websites should have at least 1,000 monthly unique visitors or social channels with significant organic reach.",
+        "Official FAQ says unfinished websites, coupon/cashback/deal websites, mobile applications and browser extensions are generally not approved.",
+        "CASHUP must not route app users or incentivized traffic into this programme without written permission; consider only an eligible editorial channel if one exists."
+      ],
+      "payoutTerms": {
+        "model": "CPA for qualifying paid sale and trial activation",
+        "currency": "USD",
+        "rateOrFormula": "Up to USD 450 per sale and USD 10 per trial activation depending on product and partner tier",
+        "attribution": "120-day cookie; last-click attribution",
+        "threshold": "Not stated",
+        "schedule": "Through Impact; exact schedule, minimum and payout method to confirm",
+        "reversalTerms": "Confirm trial qualification, refunds, chargebacks, fraud and attribution overwrite"
+      },
+      "costs": {
+        "upfront": "No spend authorised; confirm Impact account and application terms",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "prohibited",
+        "cashback": "prohibited",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax eligibility, invoicing, VAT/withholding and USD payout conditions.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.semrush.com/lp/affiliate-program/en/",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-MONDAY-WORK-MGMT-0078",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "monday.com Affiliate Program",
+      "officialWebsite": "https://monday.com/lang/it/affiliate-program",
+      "country": "Global; publisher territory eligibility to confirm",
+      "region": "middle_east",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed work-management, CRM and team productivity referrals in CASHUP professional workspace and business-software discovery; no cashback promise before written approval.",
+      "revenueModels": [
+        "cpa",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://monday.com/affiliate-program",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official page advertises tiered commissions up to 100% of first-year sales for referred customers; actual rate depends on tier and programme rules.",
+        "Affiliate portal offers marketing materials and performance statistics; approval and eligible publisher channels to confirm.",
+        "Monthly payments via PayPal or Stripe stated; minimum, settlement currency and Italian availability to confirm."
+      ],
+      "payoutTerms": {
+        "model": "Tiered commission on referred customer first-year sales",
+        "currency": "USD",
+        "rateOrFormula": "Up to 100% of first-year sales; actual commission tier and qualifying base to confirm",
+        "attribution": "Not stated on reviewed page; confirm cookie and attribution rules",
+        "threshold": "Not stated",
+        "schedule": "Monthly via PayPal or Stripe stated; exact calendar and eligibility to confirm",
+        "reversalTerms": "Confirm refunds, cancellations, fraud, chargebacks and first-year qualifying sales definition"
+      },
+      "costs": {
+        "upfront": "Not stated; no spend authorised",
+        "recurringMonthly": "Not stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian affiliate onboarding, tax forms, invoicing, VAT/withholding and PayPal/Stripe settlement.",
+      "privacyReview": "required",
+      "contactRoute": "https://monday.com/lang/it/affiliate-program",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
+    },
+    {
+      "id": "CASHUP-ADOBE-CREATIVE-0079",
+      "legalEntity": "Contracting entity to confirm before application or agreement",
+      "brand": "Adobe Affiliate Program",
+      "officialWebsite": "https://www.adobe.com/it/affiliates.html",
+      "country": "Global programme; eligible products and countries vary",
+      "region": "north_america",
+      "sector": "digital_content_ip",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Disclosed referrals for Creative Cloud, Adobe Express, Document Cloud and Stock within CASHUP creator tools and digital productivity discovery; only eligible country/product combinations.",
+      "revenueModels": [
+        "cpa",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.adobe.com/it/affiliates.html",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "publisherRequirements": [
+        "Official Italian programme page states no signup fee and no minimum audience size; applications are reviewed before campaign approval.",
+        "Creative Cloud, Adobe Express and Document Cloud eligible monthly plans advertise 85% of first month; annual prepaid plans 8.33% of first-year fee. Adobe Stock rates include USD 43 for qualifying monthly/annual monthly-paid subscriptions and 8.33% for single purchases.",
+        "30-day attribution window; programme managed by Partnerize. Publisher must apply, join Partnerize, accept terms and request campaign activation.",
+        "Trial, cancelled, invalid and fraudulent orders earn no commission; some products are restricted to specified countries."
+      ],
+      "payoutTerms": {
+        "model": "CPA/CPS on eligible paid subscription and stock purchases",
+        "currency": "USD",
+        "rateOrFormula": "85% first month for eligible monthly/monthly-paid plans; 8.33% of annual prepaid first-year fee; Adobe Stock rates vary by product",
+        "attribution": "30-day cookie window",
+        "threshold": "Not stated",
+        "schedule": "Partnerize payout terms to confirm after approval",
+        "reversalTerms": "Trial, cancelled, invalid and fraudulent orders excluded; confirm refund and chargeback rules"
+      },
+      "costs": {
+        "upfront": "Free signup advertised; no spend authorised",
+        "recurringMonthly": "No programme fee stated",
+        "minimumCommitment": "Not stated"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian Partnerize onboarding, tax forms, invoicing, VAT/withholding and settlement currency/payment methods.",
+      "privacyReview": "required",
+      "contactRoute": "https://www.adobe.com/it/affiliates.html; Partnerize application portal",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      }
     }
   ]
 }
