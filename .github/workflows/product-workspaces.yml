@@ -45,6 +45,8 @@ on:
       - "App.js"
       - "index.html"
       - "ecosystem/**"
+      - "monetization/**"
+      - "scripts/test-global-revenue-registry.cjs"
       - "scripts/test-*.cjs"
       - "ecosystem/readiness.html"
       - "ecosystem/index.html"
@@ -93,6 +95,8 @@ on:
       - "plugins/native/CashupStepCounterService.kt"
       - "plugins/native/CashupStepCounterModule.kt"
       - "scripts/test-native-step-diagnostics.cjs"
+      - "monetization/**"
+      - "scripts/test-global-revenue-registry.cjs"
       - "App.js"
       - "index.html"
       - "package.json"
@@ -199,6 +203,7 @@ jobs:
           npm run test:division-module-coverage
           npm run test:competition-network-core
           npm run test:33-division-commercial-coverage
+          npm run test:global-revenue-registry
           npm run test:module-completion-contracts
           npm run test:rally-frontier
           npm run test:parcel-dash
