@@ -2,7 +2,7 @@ name: CASHUP dependency hardening validation
 on:
   push:
     branches:
-      - security/dependency-hardening-2027-01-01
+      - security/dependency-hardening-2027-01-01-v2
     paths:
       - package.json
       - scripts/validate-games.mjs
