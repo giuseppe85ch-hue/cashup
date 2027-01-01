@@ -5427,6 +5427,176 @@
         "payoutEvidenceUrl": null,
         "reconciledPayout": false
       }
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "currency": "EUR",
+        "attribution": "Confirm tracking window and eligible attribution in programme terms.",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal, refund and chargeback rules in programme terms.",
+        "model": "Commission on eligible referred sales; Zendesk advertises 15% for the first year, with higher rates possible for top affiliates.",
+        "rateOrFormula": "15% starting commission for the first year; confirm calculation basis and any tiered rate in the agreement."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms before applying; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-ZENDESK-MARKETING-AFFILIATE-0100",
+      "brand": "Zendesk Marketing Affiliates",
+      "officialWebsite": "https://www.zendesk.com",
+      "country": "Global",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Clearly disclosed SaaS and customer-support software recommendations in CASHUP business tools, creator resources and ReputaAI-adjacent educational content; only where relevant and approved.",
+      "revenueModels": [
+        "cpa",
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.zendesk.com/programs/affiliate-program/",
+      "publisherRequirements": [
+        "Application through PartnerStack and acceptance by Zendesk.",
+        "Eligible publishers include B2B software media, publishers, influencers, website owners and content creators.",
+        "Existing Zendesk partners, resellers and consultants are excluded from this affiliate programme."
+      ],
+      "contactRoute": "https://www.zendesk.com/programs/affiliate-program/"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "currency": "EUR",
+        "attribution": "Confirm tracking window and eligible attribution in programme terms.",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal, refund and chargeback rules in programme terms.",
+        "model": "Commission on eligible Kaspersky product sales; advertised starting rate 20%, with 50%+ possible subject to programme terms.",
+        "rateOrFormula": "20% starting rate advertised; higher rates subject to approval and product/territory terms."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms before applying; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-KASPERSKY-GLOBAL-AFFILIATE-0101",
+      "brand": "Kaspersky Affiliate Program",
+      "officialWebsite": "https://www.kaspersky.com",
+      "country": "Global (territory availability to confirm)",
+      "region": "europe_eea",
+      "sector": "cybersecurity",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Contextual cybersecurity software recommendations and digital-safety education across CASHUP technology and security content, subject to country availability, brand suitability and programme approval.",
+      "revenueModels": [
+        "cpa",
+        "cps"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://www.kaspersky.com/partners/affiliate?ignoreredirects=true",
+      "publisherRequirements": [
+        "Online application and approval required before promotion.",
+        "Kaspersky advertises a starting commission of 20%, with potential rates of 50% or more; confirm product, country and eligible-sale basis.",
+        "Monthly bonuses are advertised; detailed thresholds, payment timing and restrictions require programme terms."
+      ],
+      "contactRoute": "https://www.kaspersky.com/partners/affiliate?ignoreredirects=true"
+    },
+    {
+      "legalEntity": "Contracting legal entity to confirm before application or agreement",
+      "checkedAt": "2027-01-01",
+      "territoryEligibility": "unknown",
+      "payoutTerms": {
+        "currency": "EUR",
+        "attribution": "Confirm tracking window and eligible attribution in programme terms.",
+        "threshold": "Not confirmed",
+        "schedule": "Not confirmed",
+        "reversalTerms": "Confirm validation, reversal, refund and chargeback rules in programme terms.",
+        "model": "Recurring commission on eligible referred subscriptions for the first 12 months.",
+        "rateOrFormula": "15%–25% recurring commission advertised; tier and qualifying terms to confirm."
+      },
+      "costs": {
+        "upfront": "No public signup fee identified; verify current terms before applying; no spend authorised",
+        "recurringMonthly": "Not confirmed",
+        "minimumCommitment": "Not confirmed"
+      },
+      "permissions": {
+        "incentivizedTraffic": "unknown",
+        "cashback": "unknown",
+        "writtenEvidenceUrl": null
+      },
+      "taxRequirements": "Confirm Italian publisher tax, invoicing, withholding and VAT treatment before activation.",
+      "privacyReview": "required",
+      "outreachStatus": "not_contacted",
+      "responseStatus": "none",
+      "approvalStatus": "not_applied",
+      "agreementStatus": "none",
+      "evidence": {
+        "approvalUrl": null,
+        "agreementUrl": null,
+        "integrationEvidenceUrl": null,
+        "payoutEvidenceUrl": null,
+        "reconciledPayout": false
+      },
+      "id": "CASHUP-AGENCYANALYTICS-SAAS-AFFILIATE-0102",
+      "brand": "AgencyAnalytics B2B SaaS Affiliate Program",
+      "officialWebsite": "https://agencyanalytics.com",
+      "country": "Global (territory availability to confirm)",
+      "region": "north_america",
+      "sector": "software_cloud_ai",
+      "commercialRoute": "affiliate_network",
+      "proposedPlacement": "Relevant agency reporting, analytics and business-software recommendations in CASHUP professional-services workspaces and B2B educational content.",
+      "revenueModels": [
+        "recurring_affiliate"
+      ],
+      "stage": "researched",
+      "officialSourceUrl": "https://agencyanalytics.com/company/affiliateprogram",
+      "publisherRequirements": [
+        "Programme targets creators, consultants, publishers, digital marketers and educators whose audience includes marketing agencies.",
+        "Advertised recurring commission is 15%–25% on referred subscriptions for the first 12 months; confirm eligibility and tier conditions.",
+        "Individual consumer traffic is not the primary target audience."
+      ],
+      "contactRoute": "https://agencyanalytics.com/company/affiliateprogram"
     }
   ]
 }
