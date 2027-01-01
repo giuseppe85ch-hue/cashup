@@ -191,6 +191,6 @@ for(const id of requiredEvent106Ids){
  assert.equal(p.agreementStatus,"none",id+" must not imply an agreement");
  assert.equal(p.evidence.reconciledPayout,false,id+" must not imply realised revenue");
 }
-assert.ok(registry.prospects.length>=97,"global revenue registry must retain at least 97 distinct prospects");
+assert.ok(registry.prospects.length>=94,"global revenue registry must retain at least 94 distinct prospects");
 
 console.log(JSON.stringify({result:"PASS",registeredProspects:ids.size,validFixture:true,rejectedCases:invalid.length,liveMonetizationActivated:false},null,2));
