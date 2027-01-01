@@ -2187,3 +2187,9 @@ A fresh structural reconciliation of `ecosystem/modules.json`, `ecosystem/module
 - Added a 30-second automatic refresh while the Steps screen is visible and active, reusing the existing native health bridge and request-pending guard. Hidden tabs and inactive screens do not poll.
 - The refresh updates the displayed hardware-reported total and Step Arena missions; it does not change sensor readings, create steps, sync rewards or override the existing stop-tracking control.
 - Extended the Steps Arena regression test to require the bounded visible-screen polling behaviour. CI outcome must be verified on the resulting commit.
+
+ 
+## 2027-01-01 — Registry source-field correction (event 088; CASHUP-20270101-PROSPECT-SOURCE-FIELD-FIX-088)
+- A structural preflight caught that the eight new event-086 prospect records had officialWebsite and contactRoute but omitted the schema-required officialSourceUrl field.
+- Corrected all eight records by setting officialSourceUrl to each matching official programme page. No stage, commission, permission, approval or payout status was advanced.
+- Recheck the full prospect validator and CI against the resulting registry commit; the earlier 56-record count remains 56.
