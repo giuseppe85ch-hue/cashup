@@ -29,5 +29,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate 100k and 1M streams plus 100M and 1B lazy catalogue manifests
+      - name: Validate 100k and 1M streams plus 100M, 1B and 990B lazy catalogue manifests
         run: node scripts/test-brain-scale-catalogue.mjs
