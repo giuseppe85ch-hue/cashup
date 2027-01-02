@@ -23,11 +23,11 @@ concurrency:
 jobs:
   synthetic-catalogue:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate 100,000 synthetic profiles across 33 divisions
+      - name: Validate 100,000 and 1,000,000 synthetic profiles across 33 divisions
         run: node scripts/test-brain-scale-catalogue.mjs
