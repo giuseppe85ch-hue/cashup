@@ -155,7 +155,8 @@
     "test:ci-coverage": "node scripts/test-ci-test-coverage.cjs",
     "test:global-revenue-registry": "node scripts/test-global-revenue-registry.cjs",
     "test:global-revenue-prospects": "node scripts/test-global-revenue-prospects.cjs",
-    "test:steps-arena": "node scripts/test-steps-arena.cjs"
+    "test:steps-arena": "node scripts/test-steps-arena.cjs",
+    "test:brain-scale": "node scripts/test-brain-scale-catalogue.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
