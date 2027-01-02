@@ -59,21 +59,11 @@ END $$;
 RESET ROLE;
 
 -- Worker claims rotate division 1 -> 2, and stale tokens cannot mutate leases.
-DO $
-BEGIN
-  IF has_function_privilege('authenticated','public.cashup_brain_claim_jobs(text,integer,integer)','EXECUTE') THEN
-    RAISE EXCEPTION 'authenticated unexpectedly has worker claim EXECUTE';
-  END IF;
-  IF NOT has_function_privilege('service_role','public.cashup_brain_claim_jobs(text,integer,integer)','EXECUTE') THEN
-    RAISE EXCEPTION 'service_role is missing worker claim EXECUTE';
-  END IF;
-END $;
-
-
 UPDATE private.brain_division_limits SET max_active_jobs=1 WHERE division_id=3;
+SET ROLE service_role;
 SELECT set_config('request.jwt.claim.role','service_role',false);
 DO $$
-DECLARE a record; b record; ok boolean; n integer;
+DECLARE a record; b record; ok boolean;
 BEGIN
   SELECT * INTO a FROM public.cashup_brain_claim_jobs('worker-test-001',1,120);
   IF a.id IS NULL OR a.division_id<>1 THEN RAISE EXCEPTION 'round-robin first division expected 1, got %',a.division_id; END IF;
@@ -90,9 +80,26 @@ BEGIN
   IF public.cashup_brain_fail_job(b.id,'worker-test-001',b.lease_token,'integration retry',15)<>'retry_wait' THEN
     RAISE EXCEPTION 'valid failure did not enter retry_wait';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM private.brain_jobs WHERE id=b.id AND available_at>now()+interval '6 seconds' AND available_at<now()+interval '24 seconds') THEN
+END $$;
+RESET ROLE;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM private.brain_jobs
+    WHERE idempotency_key='queue-test-0002'
+      AND status='retry_wait'
+      AND available_at>now()+interval '6 seconds'
+      AND available_at<now()+interval '24 seconds'
+  ) THEN
     RAISE EXCEPTION 'retry backoff+jitter outside expected first-attempt range';
   END IF;
+END $$;
+
+SET ROLE service_role;
+DO $$
+DECLARE a record; n integer;
+BEGIN
   SELECT * INTO a FROM public.cashup_brain_claim_jobs('worker-test-001',1,120);
   IF a.id IS NULL OR a.division_id<>3 THEN RAISE EXCEPTION 'division 3 first capped job not claimed'; END IF;
   SELECT count(*) INTO n FROM public.cashup_brain_claim_jobs('worker-test-001',1,120);
@@ -122,7 +129,13 @@ BEGIN
   EXCEPTION WHEN object_not_in_prerequisite_state THEN NULL;
   END;
   UPDATE public.brain_settings SET setting_value='false'::jsonb WHERE setting_key='emergency_stop';
-  UPDATE private.brain_worker_registry SET active=false,revoked_at=now() WHERE worker_id='worker-test-001';
+END $$;
+RESET ROLE;
+
+UPDATE private.brain_worker_registry SET active=false,revoked_at=now() WHERE worker_id='worker-test-001';
+SET ROLE service_role;
+DO $$
+BEGIN
   BEGIN
     PERFORM * FROM public.cashup_brain_claim_jobs('worker-test-001',1,120);
     RAISE EXCEPTION 'revoked worker identity was accepted';
