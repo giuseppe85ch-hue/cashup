@@ -2691,3 +2691,12 @@ undefined
 - **Implementazione branch-only:** aggiornate le costanti dei manifest BigInt; conteggi e distribuzioni sulle 33 divisioni sono serializzati come stringhe decimali per evitare perdita di precisione.
 - **Verifica prevista:** test di uguaglianza dei due target e somma esatta delle distribuzioni. Campionamento resta limitato e lazy; non si materializzano 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 profili.
 - **Limite operativo:** sono definizioni virtuali, non agenti AI attivi. La piattaforma non può avviare questa quantità di processi simultanei; la coda durevole e i worker reali non sono ancora implementati/attivati. Nessun provider, worker, migration, deploy, autonomia o spesa attivati.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DURABLE-WORKER-QUEUE-PROPOSAL
+- Aggiunta migration branch-only `supabase/migrations/20270102010000_cashup_brain_durable_worker_queue.sql`.
+- Coda privata con idempotency key univoca, divisioni 1–33, payload limitato, priorità, tentativi massimi, lease token, heartbeat, retry e dead-letter.
+- Claim atomico con `FOR UPDATE SKIP LOCKED`; heartbeat/complete/fail validano owner, token e lease non scaduta.
+- RPC founder enqueue subordinata a founder attivo e emergency stop disattivato; RPC worker riservate a `service_role`.
+- Aggiunto `scripts/test-brain-durable-queue.cjs` e script npm `test:brain-durable-queue`.
+- **Limite:** migration non applicata, nessun worker distribuito/attivato, nessun provider o budget configurato; il test è un contract/static test e non sostituisce test PostgreSQL d'integrazione.
