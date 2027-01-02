@@ -2781,3 +2781,11 @@ undefined
 - Worker Edge Function richiede ora CASHUP_BRAIN_WORKER_ID stabile e registrato; nessun ID casuale per invocazione.
 - Estesi i contract test statici; nessun test PostgreSQL reale è stato eseguito. Nessun migration live, registry provisioning, secret, deploy, enqueue, provider, autonomia o spesa.
 - Gate residui: eseguire test SQL reali e negativi su PostgreSQL staging, provare race/caps/fairness/cancellation/lease, verificare audit e grants, eseguire load test, ottenere CI sul nuovo head e revisione indipendente. Stato NO-GO per live.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-QUEUE-POSTGRES-INTEGRATION-PASS
+- Aggiunta suite `scripts/test-brain-durable-queue-postgres.sql` eseguita su servizio PostgreSQL 16 isolato in CI.
+- BRAIN scale validation run `53301340783` sul commit head PR #71 `7c024aaa118f69c3372780eb81d8c8d521a0a4be`: job `synthetic-catalogue` PASS e `postgres-integration` PASS.
+- Copertura: migration apply, idempotenza, dispatch round-robin, scope/revoca worker, concurrency cap divisionale, lease fencing, retry+jitter, cancellazione founder, emergency stop, privilegi RPC e audit append-only contro UPDATE/DELETE/TRUNCATE.
+- Product workspace run `53301340858`: `product-workspaces` e `ecosystem-expanded-contracts` PASS. Dependency security run `53301340795`, job `audit`, PASS.
+- Limite: PostgreSQL 16 usa fixture compatibile per auth/ruoli; non è Supabase staging, load test, canary o runtime worker. Migration live non applicata, Edge Function non distribuita, nessuna identità/secret/provider attivata, nessuna spesa/autonomia.
