@@ -58,9 +58,16 @@ function executeAllowlistedTask(job: Job): Record<string, unknown> {
     };
   }
   if (job.task_type === "cashup.supervisor.review") {
-    const evidence = Array.isArray(job.payload.evidence) ? job.payload.evidence : [];
-    const acceptance = Array.isArray(job.payload.acceptance_criteria) ? job.payload.acceptance_criteria : [];
-    const missing = acceptance.filter((item) => typeof item === "string" && !evidence.includes(item));
+    const rawEvidence = job.payload.evidence;
+    const rawAcceptance = job.payload.acceptance_criteria;
+    if (!Array.isArray(rawEvidence) || !rawEvidence.every((item) => typeof item === "string" && item.trim().length > 0) ||
+        !Array.isArray(rawAcceptance) || rawAcceptance.length === 0 ||
+        !rawAcceptance.every((item) => typeof item === "string" && item.trim().length > 0)) {
+      throw new Error("invalid_supervisor_evidence_payload");
+    }
+    const evidence = rawEvidence as string[];
+    const acceptance = rawAcceptance as string[];
+    const missing = acceptance.filter((item) => !evidence.includes(item));
     return {
       outcome: missing.length === 0 && acceptance.length > 0 ? "supervisor_review_ready" : "supervisor_review_blocked",
       division_id: job.division_id, division, title,
