@@ -1,4 +1,4 @@
-name: CASHUP BRAIN scale validation # includes deterministic worker queue contract
+name: CASHUP BRAIN scale validation # includes deterministic worker queue contract and syntax gate
 on:
   workflow_dispatch:
   pull_request:
