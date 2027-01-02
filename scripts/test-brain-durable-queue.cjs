@@ -27,4 +27,20 @@ assert.match(sql, /p_limit not between 1 and 20/);
 assert.match(sql, /p_lease_seconds not between 15 and 900/);
 assert.match(sql, /p_retry_seconds not between 1 and 86400/);
 assert.match(sql, /max_attempts integer not null default 10/);
-console.log("CASHUP BRAIN durable queue contract: PASS");
+
+const worker = fs.readFileSync("supabase/functions/cashup-brain-worker/index.ts", "utf8");
+for (const fragment of [
+  "CASHUP_BRAIN_WORKER_SECRET",
+  "x-cashup-worker-secret",
+  "constantTimeEqual",
+  "cashup_brain_claim_jobs",
+  "cashup_brain_complete_job",
+  "cashup_brain_fail_job",
+  "cashup.task.review",
+  "requested > 5",
+  "SUPABASE_SERVICE_ROLE_KEY",
+  "external_services_called: false",
+  "ai_model_used: false",
+]) assert.ok(worker.includes(fragment), `Missing worker safeguard: ${fragment}`);
+assert.match(sql, /returning j\.id,j\.division_id,j\.task_type,j\.payload,j\.priority,j\.attempts,j\.lease_token,j\.lease_expires_at;\s*end;\s*\$\$;/);
+\nconsole.log("CASHUP BRAIN durable queue and worker contract: PASS");
