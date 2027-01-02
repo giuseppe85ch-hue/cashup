@@ -10,6 +10,8 @@ const required = [
   "create table if not exists private.brain_job_events",
   "create trigger brain_jobs_audit_after_change",
   "create trigger brain_job_events_no_mutation",
+  "before update or delete or truncate on private.brain_job_events",
+  "allowed_divisions <@ array[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33]::smallint[]",
   "brain_job_events_are_append_only",
   "worker_identity_not_registered_or_revoked",
   "allowed_divisions",
@@ -40,7 +42,7 @@ const required = [
   "grant execute on function public.cashup_brain_reap_expired_jobs(integer) to service_role",
 ];
 for (const fragment of required) assert.ok(sql.toLowerCase().includes(fragment.toLowerCase()), `Missing queue invariant: ${fragment}`);
-assert.equal((sql.match(/security definer/gi) || []).length, 7, "All seven public RPCs must be SECURITY DEFINER");
+assert.equal((sql.match(/security definer/gi) || []).length, 8, "Seven public RPCs plus the private audit trigger must be SECURITY DEFINER");
 const rpcNames = [...sql.matchAll(/create or replace function ([^(]+)/gi)].map((match) => match[1].trim());
 assert.equal(rpcNames.length, 7, "Migration must define exactly seven queue RPCs");
 assert.equal(new Set(rpcNames).size, 6, "Queue RPC definitions must not be duplicated");
