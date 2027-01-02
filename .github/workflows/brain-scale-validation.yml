@@ -21,6 +21,10 @@ on:
       - "scripts/test-brain-scale-catalogue.mjs"
       - "scripts/brain-queue-runtime.mjs"
       - "scripts/test-brain-queue-runtime.mjs"
+      - "scripts/test-brain-durable-queue.cjs"
+      - "supabase/migrations/*brain_durable_worker_queue.sql"
+      - "supabase/functions/cashup-brain-worker/index.ts"
+      - "supabase/config.toml"
       - "package.json"
       - ".github/workflows/brain-scale-validation.yml"
 permissions:
