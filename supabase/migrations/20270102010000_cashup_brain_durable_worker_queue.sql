@@ -323,7 +323,7 @@ returns boolean
 language plpgsql
 security definer
 set search_path = pg_catalog, public, private
-as $
+as $brain_cancel$
 declare v_count integer;
 begin
   if auth.uid() is null or not exists (
@@ -337,7 +337,7 @@ begin
   get diagnostics v_count=row_count;
   return v_count=1;
 end;
-$;
+$brain_cancel$;
 revoke all on function public.cashup_brain_cancel_job(uuid) from public,anon;
 grant execute on function public.cashup_brain_cancel_job(uuid) to authenticated;
 
@@ -398,7 +398,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = pg_catalog, private
-as $
+as $brain_audit$
 declare
   v_event text;
 begin
@@ -420,11 +420,13 @@ begin
     return new;
   end if;
   insert into private.brain_job_events(job_id,event_type,division_id,worker_id,old_status,new_status,attempts,payload_schema_version)
-  values(new.id,v_event,new.division_id,case when tg_op='INSERT' then new.lease_owner else coalesce(new.lease_owner,old.lease_owner) end,case when tg_op='INSERT' then null else old.status end,
+  values(new.id,v_event,new.division_id,
+    case when tg_op='INSERT' then new.lease_owner else coalesce(new.lease_owner,old.lease_owner) end,
+    case when tg_op='INSERT' then null else old.status end,
     new.status,new.attempts,new.payload_schema_version);
   return new;
 end;
-$;
+$brain_audit$;
 drop trigger if exists brain_jobs_audit_after_change on private.brain_jobs;
 create trigger brain_jobs_audit_after_change
 after insert or update on private.brain_jobs
@@ -434,11 +436,11 @@ create or replace function private.brain_job_events_immutable()
 returns trigger
 language plpgsql
 set search_path = pg_catalog, private
-as $
+as $brain_immutable$
 begin
   raise exception 'brain_job_events_are_append_only' using errcode='55000';
 end;
-$;
+$brain_immutable$;
 drop trigger if exists brain_job_events_no_mutation on private.brain_job_events;
 create trigger brain_job_events_no_row_mutation
 before update or delete on private.brain_job_events
