@@ -1919,3 +1919,11 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Product workspace and expanded contract suites previously passed on commit `0be16ba908e88ee96d829cc01db9ee24249388ca` (run 53229954947); this is prior-head evidence, not a claim that those suites ran on eb8472a.
 - Cross-platform run 53230448974 was pending at the last check; no PASS claim.
 - PR #71 remains open/draft/unmerged. Cloudflare branch preview succeeded on commit 3174ff6; production was not deployed. No Supabase migration, queue enqueue, worker secret/provider, autonomy or spend enabled.
+
+
+## Append-only — 2027-01-02 — CASHUP-20270102-ECOSYSTEM-NO-DEFER-001
+Il fondatore richiede di sviluppare nel ciclo corrente l'intero ecosistema CASHUP senza riduzione di scope e senza rinviare per comodità integrazioni, aggiornamenti, idee già raccolte o espansioni previste; ogni nuova idea deve essere acquisita e valutata immediatamente. La direttiva è stata formalizzata in `docs/CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md` in 17 stream: foundation/release; core/identity/CONNECT; STEPS/rewards; wallet/PAY/finance; games/arcade; commerce; LIVE; advertising/affiliate; partner/revenue; software/IP; BRAIN/AI/agents; creator/media/music/studio; prodotti verticali; maps/discovery; internazionalizzazione; trust/legal/operations; analytics/growth/accessibility.
+
+**Metodo:** sviluppo parallelo per filoni indipendenti, item tracciati con dipendenze e criteri di accettazione, tranche di codice/test verificabili, registro append-only. Nessun rinvio discrezionale o riduzione dello scope. I gate di sicurezza, privacy/minori, licenze, conformità, qualità e approvazione economica restano vincolanti; la richiesta non autorizza spese, provider, contratti, deploy/merge di produzione o migrazioni live. I concept, template, agent profiles e test sintetici non sono prodotti operativi.
+
+**Stato:** direttiva catturata e documento creato; inventario completo riconciliato e sviluppo di tutti gli stream NON ancora completati. Nessuna attivazione live deriva da questa voce. Commit documento: `4b73bb40a367c6692d8902cdccceb905517c76e7`.
