@@ -6,3 +6,8 @@ verify_jwt = false
 
 [functions.cashup-commerce-expire-reservations]
 verify_jwt = false
+
+# Internal BRAIN worker uses a high-entropy CASHUP_BRAIN_WORKER_SECRET header.
+# Do not deploy until the secret is provisioned in the Edge Function environment.
+[functions.cashup-brain-worker]
+verify_jwt = false
