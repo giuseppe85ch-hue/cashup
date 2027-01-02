@@ -2609,3 +2609,11 @@ undefined
 - **Modifiche:** aggiunti generatore e validatore di 100.000 profili sintetici, distribuzione bilanciata su 33 divisioni (3.030–3.031 ciascuna), con vincoli hard: lifecycle designed, enabled=false, nessuno strumento e budget EUR 0. Aggiunto test e comando package; workflow product-workspaces esegue il test e si attiva sui file BRAIN.
 - **Limite:** il test misura la generazione/validazione del catalogo sintetico, non la capacità del queue runtime, non worker concorrenti, non chiamate modello e non l'esecuzione di task reali. Nessun dato sintetico inserito in Supabase.
 - **Sicurezza:** nessuna migration, deploy, attivazione provider, spesa o modifica alle impostazioni live.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DURABLE-QUEUE-DESIGN-GATE
+- Ispezionati schema live, colonne, policy RLS, trigger e funzioni BRAIN. Verificato che brain_tasks è founder intake (550 profili planned, 0 task nell'ultimo audit) e non dispone di claim/heartbeat/complete worker RPC; non esistono policy worker claim/update.
+- Verificata assenza delle estensioni pgmq, pg_cron e pg_net nel progetto live. Nessuna dipendenza da queue gestita può essere presunta.
+- Aggiunta proposta tecnica versionata per coda durevole separata, claim atomico SKIP LOCKED, lease token, heartbeat, idempotenza, retry/dead-letter, fairness 33 divisioni, hard caps, privilege boundary e 11 test obbligatori.
+- La proposta è documentazione di design, non migration SQL e non è stata applicata al database. Nessun deploy worker, provider, spesa o modifica alle salvaguardie.
+- Verifica CI: workflow dedicato CASHUP BRAIN scale validation, run 53221768815, conclusione success.
