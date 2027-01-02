@@ -1,9 +1,9 @@
 # CASHUP — indice permanente del recupero
 
-**Snapshot di continuità aggiornato:** 1 gennaio 2027  
+**Snapshot di continuità aggiornato:** 2 gennaio 2027  
 **Repository:** `github.com/giuseppe85ch-hue/cashup`  
-**Branch di lavoro verificato:** `security/dependency-hardening-2027-01-01-v3`  
-**PR corrente:** #50 (open, draft, non merged; ultimo controllo: mergeable true; base `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`). La PR #32 resta aperta/draft verso `main`; consultare il changelog per snapshot e dipendenze.
+**Branch di lavoro verificato:** `feature/brain-15000-agent-expansion-2027-01-02`  
+**PR corrente:** #71 (open, draft, non merged; head da verificare a ogni ripresa). PR #50 e PR #32 restano riferimenti storici/precedenti; consultare il changelog per snapshot e dipendenze.
 
 ## Punto di ingresso obbligatorio
 - **Registro maestro corrente:** [CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md](CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md)
@@ -1667,3 +1667,14 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
 - Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
 - Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## Snapshot operativo 2027-01-02 — branch BRAIN e task plan
+- Branch: `feature/brain-15000-agent-expansion-2027-01-02`; PR #71 open, draft, not merged.
+- Ultimo head registrato al momento dell'aggiornamento dell'indice: `e3c209fcd7a8111049b9b69ae5a831548a4cf402`. Ricontrollare sempre head e CI prima di riprendere.
+- Target sintetici agenti e supervisori: entrambi identici, `9e100000000000`, forma simbolica esatta di 9 seguito da 100.000.000.000 zeri. Nessuna materializzazione o attivazione.
+- Registri canonici verificati: 89 moduli in `ecosystem/modules.json`; 89 mapping univoci in `ecosystem/module-economic-traceability.json`; 33 divisioni in `ecosystem/cost-funding-matrix.json`.
+- Planner dry-run: `scripts/brain-division-task-planner.mjs`, test `scripts/test-brain-division-task-planner.mjs`; produce 33 incarichi specialistici e 33 template di supervisione subordinati alle prove degli specialisti. Non accoda task né avvia worker.
+- CI BRAIN sul commit `d560192deec76c7aa568d6436dc5293b4801a35b`: synthetic-catalogue job PASS, incluse task planner, queue simulator e durable worker contract.
+- Il commit `321451f42bf58a7f1be66d56fdadece9dfbd457b` ha rilevato una lacuna nella copertura CI: `test:brain-durable-queue` non era invocato dal workflow product-workspaces. Correzione registrata nel commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`; la nuova esecuzione deve essere verificata prima di dichiarare la copertura verde.
+- Nessuna migration applicata, nessun worker/secret/provider attivato, nessun deploy o spesa. Non dichiarare lavoro agentico in background.
