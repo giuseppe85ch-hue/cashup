@@ -6,6 +6,8 @@ on:
     paths:
       - "scripts/brain-scale-catalogue.mjs"
       - "scripts/test-brain-scale-catalogue.mjs"
+      - "scripts/brain-division-task-planner.mjs"
+      - "scripts/test-brain-division-task-planner.mjs"
       - "scripts/brain-queue-runtime.mjs"
       - "scripts/test-brain-queue-runtime.mjs"
       - "scripts/test-brain-durable-queue.cjs"
@@ -43,6 +45,8 @@ jobs:
           node-version: 22
       - name: Validate 100k and 1M streams plus 100M, 1B and 990B lazy catalogue manifests
         run: node scripts/test-brain-scale-catalogue.mjs
+      - name: Validate canonical 89-module to 33-division task plan (dry-run only)
+        run: npm run test:brain-division-planner
       - name: Validate in-memory queue safety simulator
         run: node scripts/test-brain-queue-runtime.mjs
       - name: Validate durable worker queue security contract
