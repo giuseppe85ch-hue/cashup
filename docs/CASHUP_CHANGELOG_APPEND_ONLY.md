@@ -2714,3 +2714,12 @@ undefined
 - Documentato il rollout a gate per staging, integrazione PostgreSQL, segreto worker, canary e approvazione umana prima della produzione.
 - Il worker resta limitato all'handler deterministico `cashup.task.review`, massimo 5 job per invocazione.
 - Nessuna attivazione live: migration non applicata, Edge Function non distribuita, segreto non configurato, nessuna schedulazione worker.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DIVISION-HANDLERS-AND-SQL-FIX
+- Corretto il terminatore dollar-quote della migration SQL della coda durevole.
+- Esteso il worker con handler deterministici per revisioni specialistiche e revisioni dei supervisori, con mappatura delle 33 divisioni.
+- La revisione supervisore confronta evidenze e criteri di accettazione e richiede sempre approvazione umana; non autorizza modifiche in produzione.
+- Esteso il contract test statico per i due handler e per i relativi limiti.
+- La precedente CI aveva confermato PASS per cataloghi e simulatore, ma FAIL sul contract test della coda; la causa individuata includeva un'aspettativa di terminazione SQL errata. Nuova CI richiesta, non ancora verificata.
+- **Non deployato:** migration e worker restano nel branch; nessun agente autonomo attivo.
