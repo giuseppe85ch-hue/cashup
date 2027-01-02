@@ -2617,3 +2617,11 @@ undefined
 - Aggiunta proposta tecnica versionata per coda durevole separata, claim atomico SKIP LOCKED, lease token, heartbeat, idempotenza, retry/dead-letter, fairness 33 divisioni, hard caps, privilege boundary e 11 test obbligatori.
 - La proposta è documentazione di design, non migration SQL e non è stata applicata al database. Nessun deploy worker, provider, spesa o modifica alle salvaguardie.
 - Verifica CI: workflow dedicato CASHUP BRAIN scale validation, run 53221768815, conclusione success.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-1M-CATALOGUE
+- **Origine:** richiesta utente di portare il target BRAIN a 1.000.000 agenti.
+- **Interpretazione sicura e verificabile:** 1.000.000 definizioni sintetiche di profili specialistici nel catalogo, non un milione di agenti live o simultanei. Il target precedente 100k è mantenuto nello storico e superato da questo target.
+- **Modifiche:** generatore lazy fino a 1.000.000 profili; validazione streaming di conteggio esatto, ID univoci, distribuzione su 33 divisioni (30.303–30.304 ciascuna), stato designed, enabled=false, allowlist strumenti vuota, budget EUR 0. Conservato test di regressione 100k e aggiunto test 1M.
+- **CI:** workflow dedicato aggiornato per test 100k + 1M e timeout 10 minuti; esito sul nuovo head ancora da verificare.
+- **Produzione:** nessun profilo sintetico inserito in Supabase; nessun worker/provider attivato, nessuna migration/deploy/spesa. Baseline live precedentemente verificata: 550 profili planned, 0 task.
