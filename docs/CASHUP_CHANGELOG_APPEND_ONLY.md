@@ -2682,3 +2682,12 @@ undefined
 - **Salvaguardie:** designed/disabled, zero strumenti, EUR 0, non materializzati; nessun record Supabase, worker/provider, migrazione, deploy o autonomia attivata.
 - **Test:** controlli BigInt per totale e distribuzione, campioni e invarianti; CI sull'head finale da verificare.
 - **Limite:** cataloghi virtuali, non agenti AI effettivi o supervisori operativi.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-EQUAL-180-DIGIT-TARGET
+- **Origine:** nuova richiesta utente di portare specialisti e supervisori allo stesso numero, pari a 9 seguito da 179 zeri.
+- **Target specialisti:** 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.
+- **Target supervisori:** 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.
+- **Implementazione branch-only:** aggiornate le costanti dei manifest BigInt; conteggi e distribuzioni sulle 33 divisioni sono serializzati come stringhe decimali per evitare perdita di precisione.
+- **Verifica prevista:** test di uguaglianza dei due target e somma esatta delle distribuzioni. Campionamento resta limitato e lazy; non si materializzano 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 profili.
+- **Limite operativo:** sono definizioni virtuali, non agenti AI attivi. La piattaforma non può avviare questa quantità di processi simultanei; la coda durevole e i worker reali non sono ancora implementati/attivati. Nessun provider, worker, migration, deploy, autonomia o spesa attivati.
