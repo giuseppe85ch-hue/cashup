@@ -6,6 +6,8 @@ on:
     paths:
       - "scripts/brain-scale-catalogue.mjs"
       - "scripts/test-brain-scale-catalogue.mjs"
+      - "scripts/brain-queue-runtime.mjs"
+      - "scripts/test-brain-queue-runtime.mjs"
       - "package.json"
       - ".github/workflows/brain-scale-validation.yml"
   push:
@@ -31,3 +33,5 @@ jobs:
           node-version: 22
       - name: Validate 100k and 1M streams plus 100M, 1B and 990B lazy catalogue manifests
         run: node scripts/test-brain-scale-catalogue.mjs
+      - name: Validate in-memory queue safety simulator
+        run: node scripts/test-brain-queue-runtime.mjs
