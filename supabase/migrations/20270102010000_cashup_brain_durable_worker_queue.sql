@@ -72,7 +72,10 @@ $$;
 
 create or replace function public.cashup_brain_claim_jobs(
   p_worker_id text, p_limit integer default 1, p_lease_seconds integer default 120
-) returns setof private.brain_jobs
+) returns table (
+  id uuid, division_id smallint, task_type text, payload jsonb,
+  priority smallint, attempts integer, lease_token uuid, lease_expires_at timestamptz
+)
 language plpgsql security definer
 set search_path = pg_catalog, private
 as $$
@@ -94,9 +97,9 @@ begin
     lease_token=gen_random_uuid(), lease_expires_at=now()+make_interval(secs=>p_lease_seconds),
     heartbeat_at=now(), updated_at=now()
   from candidates c where j.id=c.id
-  returning j.*;
+  returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;
 end;
-$$;
+$;
 
 create or replace function public.cashup_brain_heartbeat_job(
   p_job_id uuid,p_worker_id text,p_lease_token uuid,p_lease_seconds integer default 120
