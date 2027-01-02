@@ -67,3 +67,12 @@ Do not overload `public.brain_tasks` (founder-facing task intake) as a worker qu
 
 ## Migration gate
 This proposal must be reconciled against the complete migration history and current live schema, then implemented in a generated Supabase migration, reviewed and tested in a non-production environment. Do NOT apply to production as part of this proposal. No provider activation, worker deployment, spending, or autonomy changes are authorized.
+
+
+## Append-only implementation review — emergency-stop claim guard (2 gennaio 2027)
+- Revisione del branch migration ha rilevato che il controllo emergency-stop era presente nell'enqueue founder ma mancava nel percorso worker claim: un job già accodato avrebbe potuto essere acquisito dopo l'attivazione dello stop.
+- Corretto in `supabase/migrations/20270102010000_cashup_brain_durable_worker_queue.sql`: `cashup_brain_claim_jobs` controlla ora `public.brain_settings.emergency_stop` e fallisce chiuso prima del `RETURN QUERY`.
+- Aggiunta regressione in `scripts/test-brain-durable-queue.cjs` che verifica il controllo all'interno del corpo della RPC claim, prima di qualsiasi acquisizione.
+- La migration resta branch-only e non applicata. Il test statico non sostituisce test PostgreSQL concorrenti/integration.
+- Altri gate ancora aperti rispetto alla proposta: fairness pesata e limiti per divisione/provider, audit append-only dedicato, cancellation RPC/semantica cooperativa, registry identità worker revocabile, retry con backoff+jitter, schema version e test negativi GRANT/RLS e carico.
+- Non attivare worker, secret, provider, queue o autonomia finché tutti i gate non sono implementati, testati e approvati.
