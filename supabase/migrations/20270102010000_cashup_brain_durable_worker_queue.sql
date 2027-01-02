@@ -55,11 +55,11 @@ begin
     raise exception 'brain_emergency_stop_enabled' using errcode='55000';
   end if;
   if p_idempotency_key is null or char_length(p_idempotency_key) not between 8 and 180
-     or p_division_id not between 1 and 33
-     or p_task_type !~ '^[a-z][a-z0-9_.-]{1,79}$'
+     or p_division_id is null or p_division_id not between 1 and 33
+     or p_task_type is null or p_task_type !~ '^[a-z][a-z0-9_.-]{1,79}$'
      or jsonb_typeof(coalesce(p_payload,'{}'::jsonb)) <> 'object'
      or octet_length(coalesce(p_payload,'{}'::jsonb)::text)>64000
-     or p_priority not between 0 and 1000 then
+     or p_priority is null or p_priority not between 0 and 1000 then
     raise exception 'invalid_job_input' using errcode='22023';
   end if;
   insert into private.brain_jobs(idempotency_key,division_id,task_type,payload,priority)
