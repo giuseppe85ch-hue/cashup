@@ -101,3 +101,14 @@ Il sistema non è pronto a dichiarare una fase operativa finché non dimostra:
 ## 9. Cronologia append-only
 
 - **2027-01-02:** il fondatore ha richiesto di portare la flotta a 15.000 agenti e farla lavorare in parallelo su tutto l'ecosistema. È stato creato questo piano su branch dedicato. Nessuna modifica al database di produzione, nessuna attivazione provider e nessuna spesa sono state eseguite da questo aggiornamento.
+
+
+## 10. Primo componente tecnico consegnato — 2 gennaio 2027
+
+Nel branch dedicato sono stati aggiunti:
+- `scripts/brain-orchestrator-plan.mjs`: planner deterministico che legge un registry e propone assegnazioni per ruolo, con limite di job e assegnazioni per job. Rifiuta registry con agenti abilitati, strumenti/permessi assegnati o budget approvato diverso da zero. Non chiama modelli, non scrive sul database e non esegue azioni.
+- `scripts/test-brain-orchestrator-plan.mjs`: test sul registry reale del repository; verifica 550 profili univoci, pianificazione, job senza corrispondenza, input incompleti, duplicati e salvaguardie.
+
+Verifica eseguita in ambiente isolato sul nucleo logico del planner con fixture sintetica: sintassi valida e casi principali superati. Il test che importa il registry completo del repository è stato aggiunto ma non è stato eseguito in questo ambiente; va eseguito nel checkout CI/repository prima del merge.
+
+**Limite esplicito:** il componente è un pianificatore dry-run, non un worker AI e non un orchestratore runtime. Non assegna job persistenti, non esegue chiamate AI e non rende operativi i profili. La baseline live Supabase rimane invariata: 550 planned, 550 designed, autonomia false, emergency stop true, budget automatico 0 EUR.
