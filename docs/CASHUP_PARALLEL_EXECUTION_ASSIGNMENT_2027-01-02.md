@@ -13,7 +13,7 @@ Stato: assegnazione tecnica documentata nel branch; non significa che 990 miliar
 ## Coordinamento e gate trasversali
 | Corsia | Responsabilità | Output richiesto |
 |---|---|---|
-| T0 — Architecture & integration | registry 84 moduli, API/domain contracts, routing, design tokens, shared components, dependency graph | baseline unica, gap e integrazione senza sovrascrivere fonti |
+| T0 — Architecture & integration | registry canonico 89 moduli, API/domain contracts, routing, design tokens, shared components, dependency graph | baseline unica, gap e integrazione senza sovrascrivere fonti |
 | T1 — Security & privacy | Auth/MFA, RLS/grants, secrets, abuse, minors, GDPR, account deletion, audit | threat model, test negativi/positivi, remediation |
 | T2 — Platform & release | web/PWA, Android, iOS, OEM, CI, build, rollback, observability | build riproducibili, matrice piattaforme e release gates |
 | T3 — Data & reliability | schema, migrations branch-only, backup/restore, idempotency, events, monitoring | contratti dati e test recovery |
@@ -81,3 +81,12 @@ Una divisione è completata solo quando:
 
 ## Stato iniziale
 Questo documento assegna responsabilità e criteri. Non attesta l'esecuzione di 33 team/990B agenti: al momento i profili sintetici non sono worker. La baseline storica documenta 84 moduli (1 active, 10 beta, 73 planned), 33 divisioni economiche e gap significativi tra specifica, prototipi e produzione. Aggiornare lo stato solo con commit, test e prove reali.
+
+
+## Append-only reconciliation — inventario canonico e task plan (2 gennaio 2027)
+- Verificati direttamente i registri del branch: `ecosystem/modules.json` dichiara 89 moduli e contiene 89 record; `ecosystem/module-economic-traceability.json` contiene 89 mapping, senza ID duplicati, moduli mancanti o riferimenti sconosciuti; `ecosystem/cost-funding-matrix.json` contiene 33 divisioni.
+- La vecchia dicitura di 84 moduli in una baseline storica è superata per il lavoro corrente: il perimetro di pianificazione usa gli 89 moduli canonici attuali.
+- Aggiunto `scripts/brain-division-task-planner.mjs`: genera in dry-run 33 incarichi specialistici, ciascuno con i moduli realmente mappati, criteri di accettazione e chiave idempotente derivata dal digest dei registri; genera inoltre 33 template di supervisione, da accodare soltanto dopo la disponibilità delle prove del relativo incarico specialistico.
+- Aggiunto test `scripts/test-brain-division-task-planner.mjs` e registrato in CI. Il planner non scrive nel database, non accoda task, non avvia worker, non chiama provider e non spende.
+- Rafforzato il worker division-review affinché rifiuti scope payload non validi e restituisca gli ID dei moduli e i criteri assegnati. Il worker resta un revisore deterministico, non un agente di coding autonomo.
+- Questo è un piano eseguibile e verificabile, non prova di 33 task accodati né di agenti/supervisori attivi. Nessuna migration applicata, nessun secret o provider configurato, nessun deploy o cambiamento produzione.
