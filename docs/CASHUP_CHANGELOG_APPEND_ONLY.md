@@ -2601,3 +2601,11 @@ undefined
 - Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
 - Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
 - Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-100K-CATALOGUE
+- **Origine:** richiesta esplicita di accelerare l'assegnazione dei compiti a tutte le 33 divisioni e portare il target del catalogo BRAIN a 100.000 profili.
+- **Tipo:** implementazione di test sintetico e criterio di capacità; non è una creazione di agenti live.
+- **Modifiche:** aggiunti generatore e validatore di 100.000 profili sintetici, distribuzione bilanciata su 33 divisioni (3.030–3.031 ciascuna), con vincoli hard: lifecycle designed, enabled=false, nessuno strumento e budget EUR 0. Aggiunto test e comando package; workflow product-workspaces esegue il test e si attiva sui file BRAIN.
+- **Limite:** il test misura la generazione/validazione del catalogo sintetico, non la capacità del queue runtime, non worker concorrenti, non chiamate modello e non l'esecuzione di task reali. Nessun dato sintetico inserito in Supabase.
+- **Sicurezza:** nessuna migration, deploy, attivazione provider, spesa o modifica alle impostazioni live.
