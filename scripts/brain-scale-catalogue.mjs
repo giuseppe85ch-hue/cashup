@@ -37,3 +37,24 @@ export function createSyntheticSupervisorManifest(count = MAX_SYNTHETIC_SUPERVIS
   const base = Math.floor(count / 33), remainder = count % 33;
   return { targetSupervisors: count, divisions: 33, distribution: DIVISION_IDS.map((divisionId, index) => ({ divisionId, supervisors: base + (index < remainder ? 1 : 0) })), roles: [...SUPERVISOR_ROLES], lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0, supervisesSyntheticProfilesOnly: true, materialized: false, generation: "lazy" };
 }
+
+export const EXPANDED_SYNTHETIC_AGENT_TARGET = "1000000000000000990010";
+export const EXPANDED_SYNTHETIC_SUPERVISOR_TARGET = "1000000000000000000";
+function exactBigIntCount(value, maximum, code) {
+  let parsed;
+  try { parsed = typeof value === "bigint" ? value : BigInt(value); } catch { throw new Error(code); }
+  if (parsed < 33n || parsed > BigInt(maximum)) throw new Error(code);
+  return parsed;
+}
+export function createExpandedSyntheticCatalogueManifest() {
+  const total = BigInt(EXPANDED_SYNTHETIC_AGENT_TARGET), base = total / 33n, remainder = total % 33n;
+  return { targetProfiles: total.toString(), divisions: 33, distribution: DIVISION_IDS.map((divisionId, index) => ({ divisionId, profiles: (base + (BigInt(index) < remainder ? 1n : 0n)).toString() })), lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0, materialized: false, generation: "lazy-bigint-manifest" };
+}
+export function createExpandedSyntheticSupervisorManifest() {
+  const total = BigInt(EXPANDED_SYNTHETIC_SUPERVISOR_TARGET), base = total / 33n, remainder = total % 33n;
+  return { targetSupervisors: total.toString(), divisions: 33, distribution: DIVISION_IDS.map((divisionId, index) => ({ divisionId, supervisors: (base + (BigInt(index) < remainder ? 1n : 0n)).toString() })), roles: [...SUPERVISOR_ROLES], lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0, supervisesSyntheticProfilesOnly: true, materialized: false, generation: "lazy-bigint-manifest" };
+}
+export function* iterateExpandedSyntheticSupervisors(count = 33) {
+  const total = exactBigIntCount(count, Number.MAX_SAFE_INTEGER, "invalid_expanded_supervisor_sample_size");
+  for (let index = 0n; index < total; index += 1n) yield { id: `synthetic-supervisor-${(index + 1n).toString().padStart(19, "0")}`, divisionId: DIVISION_IDS[Number(index % 33n)], role: SUPERVISOR_ROLES[Number(index % BigInt(SUPERVISOR_ROLES.length))], lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0, supervisesSyntheticProfilesOnly: true };
+}
