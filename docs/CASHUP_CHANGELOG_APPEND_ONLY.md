@@ -2625,3 +2625,12 @@ undefined
 - **Modifiche:** generatore lazy fino a 1.000.000 profili; validazione streaming di conteggio esatto, ID univoci, distribuzione su 33 divisioni (30.303–30.304 ciascuna), stato designed, enabled=false, allowlist strumenti vuota, budget EUR 0. Conservato test di regressione 100k e aggiunto test 1M.
 - **CI:** workflow dedicato aggiornato per test 100k + 1M e timeout 10 minuti; esito sul nuovo head ancora da verificare.
 - **Produzione:** nessun profilo sintetico inserito in Supabase; nessun worker/provider attivato, nessuna migration/deploy/spesa. Baseline live precedentemente verificata: 550 profili planned, 0 task.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-100M-CATALOGUE
+- **Origine:** richiesta utente di estendere il target BRAIN a 100.000.000 agenti.
+- **Implementazione:** esteso il generatore lazy fino a 100 milioni di definizioni sintetiche; introdotto manifest compatto che descrive il target senza materializzare 100 milioni di oggetti o righe DB.
+- **Distribuzione:** 33 divisioni, 3.030.303–3.030.304 profili ciascuna; ID, ruoli e assegnazioni deterministici.
+- **Salvaguardie:** tutti i profili virtuali sono designed/disabled, senza strumenti, budget EUR 0; nessun record sintetico scritto su Supabase.
+- **Test aggiornati:** validazione streaming integrale 100k e 1M; target 100M verificato con aritmetica esatta, invarianti di sicurezza e campioni deterministici. CI aggiornata con timeout 15 minuti; esito sul nuovo head da acquisire.
+- **Limite esplicito:** non equivale a 100 milioni di agenti AI attivi, worker concorrenti, throughput verificato o capacità modello. Live baseline precedentemente verificata: 550 planned, 0 task. Nessuna migration/deploy/provider/spesa/autonomia modificata.
