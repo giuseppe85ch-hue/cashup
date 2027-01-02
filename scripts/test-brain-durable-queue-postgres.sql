@@ -59,6 +59,7 @@ END $$;
 RESET ROLE;
 
 -- Worker claims rotate division 1 -> 2, and stale tokens cannot mutate leases.
+UPDATE private.brain_division_limits SET max_active_jobs=1 WHERE division_id=3;
 SET ROLE service_role;
 SELECT set_config('request.jwt.claim.role','service_role',false);
 DO $$
@@ -82,7 +83,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM private.brain_jobs WHERE id=b.id AND available_at>now()+interval '6 seconds' AND available_at<now()+interval '24 seconds') THEN
     RAISE EXCEPTION 'retry backoff+jitter outside expected first-attempt range';
   END IF;
-  UPDATE private.brain_division_limits SET max_active_jobs=1 WHERE division_id=3;
   SELECT * INTO a FROM public.cashup_brain_claim_jobs('worker-test-001',1,120);
   IF a.id IS NULL OR a.division_id<>3 THEN RAISE EXCEPTION 'division 3 first capped job not claimed'; END IF;
   SELECT count(*) INTO n FROM public.cashup_brain_claim_jobs('worker-test-001',1,120);
