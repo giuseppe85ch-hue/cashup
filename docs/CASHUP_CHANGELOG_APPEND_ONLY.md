@@ -2601,3 +2601,200 @@ undefined
 - Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
 - Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
 - Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-100K-CATALOGUE
+- **Origine:** richiesta esplicita di accelerare l'assegnazione dei compiti a tutte le 33 divisioni e portare il target del catalogo BRAIN a 100.000 profili.
+- **Tipo:** implementazione di test sintetico e criterio di capacità; non è una creazione di agenti live.
+- **Modifiche:** aggiunti generatore e validatore di 100.000 profili sintetici, distribuzione bilanciata su 33 divisioni (3.030–3.031 ciascuna), con vincoli hard: lifecycle designed, enabled=false, nessuno strumento e budget EUR 0. Aggiunto test e comando package; workflow product-workspaces esegue il test e si attiva sui file BRAIN.
+- **Limite:** il test misura la generazione/validazione del catalogo sintetico, non la capacità del queue runtime, non worker concorrenti, non chiamate modello e non l'esecuzione di task reali. Nessun dato sintetico inserito in Supabase.
+- **Sicurezza:** nessuna migration, deploy, attivazione provider, spesa o modifica alle impostazioni live.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DURABLE-QUEUE-DESIGN-GATE
+- Ispezionati schema live, colonne, policy RLS, trigger e funzioni BRAIN. Verificato che brain_tasks è founder intake (550 profili planned, 0 task nell'ultimo audit) e non dispone di claim/heartbeat/complete worker RPC; non esistono policy worker claim/update.
+- Verificata assenza delle estensioni pgmq, pg_cron e pg_net nel progetto live. Nessuna dipendenza da queue gestita può essere presunta.
+- Aggiunta proposta tecnica versionata per coda durevole separata, claim atomico SKIP LOCKED, lease token, heartbeat, idempotenza, retry/dead-letter, fairness 33 divisioni, hard caps, privilege boundary e 11 test obbligatori.
+- La proposta è documentazione di design, non migration SQL e non è stata applicata al database. Nessun deploy worker, provider, spesa o modifica alle salvaguardie.
+- Verifica CI: workflow dedicato CASHUP BRAIN scale validation, run 53221768815, conclusione success.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-1M-CATALOGUE
+- **Origine:** richiesta utente di portare il target BRAIN a 1.000.000 agenti.
+- **Interpretazione sicura e verificabile:** 1.000.000 definizioni sintetiche di profili specialistici nel catalogo, non un milione di agenti live o simultanei. Il target precedente 100k è mantenuto nello storico e superato da questo target.
+- **Modifiche:** generatore lazy fino a 1.000.000 profili; validazione streaming di conteggio esatto, ID univoci, distribuzione su 33 divisioni (30.303–30.304 ciascuna), stato designed, enabled=false, allowlist strumenti vuota, budget EUR 0. Conservato test di regressione 100k e aggiunto test 1M.
+- **CI:** workflow dedicato aggiornato per test 100k + 1M e timeout 10 minuti; esito sul nuovo head ancora da verificare.
+- **Produzione:** nessun profilo sintetico inserito in Supabase; nessun worker/provider attivato, nessuna migration/deploy/spesa. Baseline live precedentemente verificata: 550 profili planned, 0 task.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-100M-CATALOGUE
+- **Origine:** richiesta utente di estendere il target BRAIN a 100.000.000 agenti.
+- **Implementazione:** esteso il generatore lazy fino a 100 milioni di definizioni sintetiche; introdotto manifest compatto che descrive il target senza materializzare 100 milioni di oggetti o righe DB.
+- **Distribuzione:** 33 divisioni, 3.030.303–3.030.304 profili ciascuna; ID, ruoli e assegnazioni deterministici.
+- **Salvaguardie:** tutti i profili virtuali sono designed/disabled, senza strumenti, budget EUR 0; nessun record sintetico scritto su Supabase.
+- **Test aggiornati:** validazione streaming integrale 100k e 1M; target 100M verificato con aritmetica esatta, invarianti di sicurezza e campioni deterministici. CI aggiornata con timeout 15 minuti; esito sul nuovo head da acquisire.
+- **Limite esplicito:** non equivale a 100 milioni di agenti AI attivi, worker concorrenti, throughput verificato o capacità modello. Live baseline precedentemente verificata: 550 planned, 0 task. Nessuna migration/deploy/provider/spesa/autonomia modificata.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-1B-CATALOGUE
+- **Origine:** richiesta utente di estendere il target BRAIN a 1.000.000.000 agenti.
+- **Implementazione nel branch:** generatore lazy esteso fino a un miliardo di definizioni sintetiche; ID deterministici a 10 cifre; manifest compatto senza materializzare il miliardo di oggetti o righe DB.
+- **Distribuzione:** 33 divisioni, 30.303.030–30.303.031 profili ciascuna; ruoli e assegnazioni deterministici.
+- **Salvaguardie:** tutti i profili virtuali sono designed/disabled, senza strumenti, budget EUR 0; nessun record sintetico scritto su Supabase.
+- **Test/CI:** mantenute le verifiche streaming complete 100k e 1M; aggiunti controlli aritmetici 100M e 1B, campioni ID e invarianti; workflow aggiornato. Esito CI sul nuovo head da acquisire.
+- **Limite:** non equivale a un miliardo di agenti live o concorrenti, né dimostra throughput o capacità dei provider. Baseline live precedentemente verificata: 550 profili planned, 0 task. Nessuna migration/deploy/provider/spesa/autonomia modificata.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-990B-CATALOGUE
+- **Origine:** richiesta utente di estendere il target BRAIN a 990 miliardi di agenti.
+- **Implementazione nel branch:** limite generatore lazy portato a 990.000.000.000 definizioni sintetiche; manifest compatto, senza materializzare gli oggetti o scrivere record nel database; ID deterministici a 12 cifre.
+- **Distribuzione:** 33 divisioni, esattamente 30.000.000 profili virtuali ciascuna.
+- **Salvaguardie:** tutti designed/disabled, nessuno strumento, budget EUR 0.
+- **Test/CI:** conservati i test streaming 100k e 1M; aggiunti controlli matematici per 100M, 1B e 990B. Workflow aggiornato; esito CI sul nuovo head non ancora verificato.
+- **Limite:** catalogo virtuale, non 990 miliardi di agenti AI live/concurrenti; nessun benchmark di throughput. Baseline Supabase precedentemente verificata: 550 planned, 0 task. Nessuna migration/deploy/provider/spesa/autonomia modificata.
+
+
+## 2027-01-02 — CASHUP-20270102-33-DIVISION-PARALLEL-WORK-ASSIGNMENT
+- Consultati l'indice di recupero, il registro maestro, la specifica master, il programma di completamento e il gate BRAIN durable queue sul branch di lavoro.
+- Creato `docs/CASHUP_PARALLEL_EXECUTION_ASSIGNMENT_2027-01-02.md`: responsabilità, deliverable e criteri di accettazione per tutte le 33 divisioni economiche, più 7 corsie trasversali di architettura, sicurezza, release, dati, UX/accessibilità, unit economics e QA.
+- Il piano mantiene l'intero scope e definisce ordine di integrazione e Definition of Done. È un'assegnazione documentale, non prova che agenti AI siano stati avviati o che i workstream siano completati.
+- Nessun worker/provider attivato, nessuna spesa, migration/deploy/merge in main, contatto commerciale o azione finanziaria eseguita.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-QUEUE-SIMULATOR-HARDENING
+- Rafforzato il simulatore BRAIN in memoria: lease token di fencing, rifiuto di token obsoleti, validazione divisioni 01–33, priorità deterministica, retry esponenziale con tetto, emergency stop fail-closed.
+- Aggiornati i test per idempotenza, claim esclusivo simulato, token stale, scadenza lease, dead-letter, priorità, stop e audit append-only.
+- Integrato il test del simulatore nel workflow GitHub Actions insieme ai test catalogo. Esito CI sul nuovo head da verificare.
+- Limite esplicito: resta un simulatore in memoria; nessuna coda persistente, worker, provider, migrazione o deployment è stata attivata.
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-1000010-SUPERVISORS
+- **Origine:** richiesta utente di aggiungere 1.000.010 agenti come supervisori.
+- **Implementazione branch-only:** aggiunto un catalogo lazy separato di 1.000.010 profili supervisore virtuali, distribuiti sulle 33 divisioni (30.303–30.304 per divisione), con ruoli di qualità, sicurezza, integrazione, compliance, release, affidabilità, audit, rischio e coordinamento.
+- **Salvaguardie:** tutti designed/disabled, nessuno strumento, budget EUR 0; supervisione limitata ai profili sintetici; nessuna materializzazione massiva o scrittura Supabase.
+- **Test:** aggiunti controlli manifest, distribuzione, campioni ID e invarianti di sicurezza; esito CI sul commit finale da verificare.
+- **Limite:** non sono supervisori AI attivi né processi in esecuzione. Nessun worker/provider, migrazione, deploy, autonomia o spesa attivati.
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-EXPANDED-AGENT-SUPERVISOR-TARGETS
+- **Origine:** richiesta utente di fissare 1.000.000.000.000.000.000 supervisori e aggiungere 1.000.000.000.000.000.000.010 profili specialistici al precedente target di 990.000.000.000.
+- **Target specialistico risultante:** 1.000.000.000.000.000.990.010 profili virtuali.
+- **Target supervisori:** 1.000.000.000.000.000.000 profili virtuali.
+- **Implementazione:** manifest BigInt esatti, conteggi serializzati come stringhe decimali e distribuzione aritmetica sulle 33 divisioni; campionamento iterabile limitato alla precisione intera sicura.
+- **Salvaguardie:** designed/disabled, zero strumenti, EUR 0, non materializzati; nessun record Supabase, worker/provider, migrazione, deploy o autonomia attivata.
+- **Test:** controlli BigInt per totale e distribuzione, campioni e invarianti; CI sull'head finale da verificare.
+- **Limite:** cataloghi virtuali, non agenti AI effettivi o supervisori operativi.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-EQUAL-180-DIGIT-TARGET
+- **Origine:** nuova richiesta utente di portare specialisti e supervisori allo stesso numero, pari a 9 seguito da 179 zeri.
+- **Target specialisti:** 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.
+- **Target supervisori:** 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.
+- **Implementazione branch-only:** aggiornate le costanti dei manifest BigInt; conteggi e distribuzioni sulle 33 divisioni sono serializzati come stringhe decimali per evitare perdita di precisione.
+- **Verifica prevista:** test di uguaglianza dei due target e somma esatta delle distribuzioni. Campionamento resta limitato e lazy; non si materializzano 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 profili.
+- **Limite operativo:** sono definizioni virtuali, non agenti AI attivi. La piattaforma non può avviare questa quantità di processi simultanei; la coda durevole e i worker reali non sono ancora implementati/attivati. Nessun provider, worker, migration, deploy, autonomia o spesa attivati.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DURABLE-WORKER-QUEUE-PROPOSAL
+- Aggiunta migration branch-only `supabase/migrations/20270102010000_cashup_brain_durable_worker_queue.sql`.
+- Coda privata con idempotency key univoca, divisioni 1–33, payload limitato, priorità, tentativi massimi, lease token, heartbeat, retry e dead-letter.
+- Claim atomico con `FOR UPDATE SKIP LOCKED`; heartbeat/complete/fail validano owner, token e lease non scaduta.
+- RPC founder enqueue subordinata a founder attivo e emergency stop disattivato; RPC worker riservate a `service_role`.
+- Aggiunto `scripts/test-brain-durable-queue.cjs` e script npm `test:brain-durable-queue`.
+- **Limite:** migration non applicata, nessun worker distribuito/attivato, nessun provider o budget configurato; il test è un contract/static test e non sostituisce test PostgreSQL d'integrazione.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DETERMINISTIC-WORKER
+- Aggiunta Edge Function `cashup-brain-worker`: autenticazione con segreto dedicato ad alta entropia, confronto constant-time, service-role esclusivamente server-side, batch massimo 5.
+- Handler allowlist limitato a `cashup.task.review`, deterministico e senza provider AI, chiamate esterne o spesa; task non supportati sono falliti con retry/dead-letter tramite RPC.
+- Aggiunta configurazione `verify_jwt=false` subordinata al segreto applicativo; il segreto deve essere configurato prima di qualsiasi deploy.
+- Esteso il contract test statico per autenticazione, limiti, handler allowlist e firma del claim SQL.
+- **Non deployato e non attivato.** Richiede migration DB applicata e secret configurato; la migration resta branch-only. Il worker non costruisce autonomamente l'intero ecosistema e non abilita autonomia o provider AI.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-WORKER-STAGED-ROLLOUT
+- Documentato il rollout a gate per staging, integrazione PostgreSQL, segreto worker, canary e approvazione umana prima della produzione.
+- Il worker resta limitato all'handler deterministico `cashup.task.review`, massimo 5 job per invocazione.
+- Nessuna attivazione live: migration non applicata, Edge Function non distribuita, segreto non configurato, nessuna schedulazione worker.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DIVISION-HANDLERS-AND-SQL-FIX
+- Corretto il terminatore dollar-quote della migration SQL della coda durevole.
+- Esteso il worker con handler deterministici per revisioni specialistiche e revisioni dei supervisori, con mappatura delle 33 divisioni.
+- La revisione supervisore confronta evidenze e criteri di accettazione e richiede sempre approvazione umana; non autorizza modifiche in produzione.
+- Esteso il contract test statico per i due handler e per i relativi limiti.
+- La precedente CI aveva confermato PASS per cataloghi e simulatore, ma FAIL sul contract test della coda; la causa individuata includeva un'aspettativa di terminazione SQL errata. Nuova CI richiesta, non ancora verificata.
+- **Non deployato:** migration e worker restano nel branch; nessun agente autonomo attivo.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-33-DIVISION-HANDLERS
+- Worker ora include mappatura delle 33 divisioni e handler deterministici per task specialistici e revisioni dei supervisori.
+- La revisione supervisore verifica evidenze rispetto ai criteri forniti e richiede sempre sign-off umano; non autorizza deploy o spese.
+- Corretto il terminatore SQL del corpo PL/pgSQL nella migration della coda; reso più robusto il test del contratto di claim.
+- La CI precedente aveva fallito sul test statico per una discrepanza nell'asserzione del claim; nuova esecuzione avviata dopo la correzione SQL.
+- Nessun deploy o applicazione della migration in produzione; worker e coda restano non attivi.
+
+
+## 2027-01-02 — CASHUP BRAIN equal symbolic target and 89-module division planner
+- Agent and supervisor synthetic targets set equal to `9e100000000000`, exactly 9 followed by 100,000,000,000 zeros, stored symbolically rather than expanded/materialized.
+- Canonical registry audit: 89 module records, 89 unique traceability mappings, no missing/duplicate/unknown module IDs, 33 economic divisions.
+- Added dry-run planner `scripts/brain-division-task-planner.mjs`: 33 idempotent specialist review-job envelopes plus 33 supervisor templates gated until specialist evidence exists. No database enqueue or live execution.
+- Worker division-review handler now validates module IDs and acceptance criteria; returns assigned scope for deterministic review preparation only.
+- BRAIN CI run 53229631543 passed the synthetic-catalogue job, including the 89-to-33 planner, in-memory queue simulator and durable worker contract.
+- A product-workspaces CI run exposed a missing test-script coverage entry (`test:brain-durable-queue`); the workflow was corrected in commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`. Its new CI run must be checked before declaring all product CI green.
+- PR #71 remains open/draft/unmerged. No Supabase migration, worker secret, AI provider, production deployment, autonomous operation or spend was enabled.
+
+
+## 2027-01-02 — CASHUP BRAIN planner CI and cross-division checks verified
+- On PR head `0be16ba908e88ee96d829cc01db9ee24249388ca`, product workspace workflow run `53229954947` completed with both `product-workspaces` and `ecosystem-expanded-contracts` jobs PASS. This includes the package test-coverage guard, 89-module readiness registry, cross-division acceptance suites, product workspaces, game-catalogue contracts, Motorsport and step-counter diagnostics.
+- Dependency security workflow run `53229954949`, job `audit`, PASS.
+- Cross-platform workflow run `53229954946` remained pending with no jobs returned at the last check; no PASS is claimed.
+- The product-workspace workflow now includes the dry-run planner and durable queue tests, and its push path filter covers test-script changes. The earlier stale JWT-bypass allowlist assertion was corrected to recognize the independently high-entropy-secret-authenticated BRAIN worker; the expanded contract suite passed after correction.
+- PR #71 remains open, draft and unmerged. Automated CI PASS does not certify device QA, live worker operation, or completion of all 33 divisions. No production migration/deploy, queue enqueue, worker secret, provider activation, autonomy or spend.
+
+
+## 2027-01-02 — durable queue SQL reconstruction and emergency-stop CI
+- Revisione del branch migration ha identificato frammenti RPC duplicati e una regex claim troncata; il file SQL è stato ricostruito con una sola definizione per ciascuna delle sei RPC, grant/revoke coerenti, ordinamento deterministico e claim guard emergency-stop.
+- Il test statico ora verifica sei RPC univoche e che emergency stop blocchi la claim prima del RETURN QUERY.
+- GitHub Actions BRAIN scale validation run 53230368520, job synthetic-catalogue, PASS su commit `00c7db5d16ae0d107cc095d04ab351c9904532bd`, inclusi target simbolici, planner 89→33, queue simulator e durable worker contract.
+- Questo resta un controllo statico: nessun test PostgreSQL concorrente o advisor database è stato eseguito. Migration non applicata, nessun worker/secret/provider/deploy/attivazione/spesa.
+- Gate ancora aperti: audit append-only, weighted fairness e caps, cancellazione, worker identity registry/revocation, backoff+jitter, schema version, test PostgreSQL e load testing.
+
+
+## 2027-01-02 — latest BRAIN and security verification on PR head eb8472a
+- BRAIN scale validation run 53230448853, job `synthetic-catalogue`: PASS on `eb8472a816447342de042b2d33f57ee316347310`; includes symbolic target tests, 89-module/33-division dry-run planner, queue simulator and durable queue static contract with emergency-stop claim guard and six unique RPC definitions.
+- Dependency security run 53230448856, job `audit`: PASS on the same head.
+- Product workspace and expanded contract suites previously passed on commit `0be16ba908e88ee96d829cc01db9ee24249388ca` (run 53229954947); this is prior-head evidence, not a claim that those suites ran on eb8472a.
+- Cross-platform run 53230448974 was pending at the last check; no PASS claim.
+- PR #71 remains open/draft/unmerged. Cloudflare branch preview succeeded on commit 3174ff6; production was not deployed. No Supabase migration, queue enqueue, worker secret/provider, autonomy or spend enabled.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DURABLE-QUEUE-TECHNICAL-REVIEW
+- Audit tecnico eseguito sui file della PR #71 al commit `7abdd43663f59171ff6e6436d0cd98980d69e953`; PR open/draft/non merged.
+- Sullo stesso head è verificato solo il PASS dependency security run `53231306045`; non risulta un run BRAIN sul medesimo head. I precedenti PASS BRAIN appartengono a commit precedenti.
+- Confermati i gate aperti: audit SQL append-only, weighted fairness e caps, retry esponenziale con jitter, worker identity registry/revocation, cancellation, payload schema version, test PostgreSQL concorrenti/negativi e load test. Rilevato anche disallineamento nel documento staged rollout rispetto ai tre handler presenti nel worker.
+- Creato `docs/CASHUP_BRAIN_QUEUE_TECHNICAL_REVIEW_2027-01-02.md` con evidenze, difetti, decisione NO-GO e sequenza di verifica.
+- Decisione: non applicare migration live, non distribuire worker e non accodare job finché i gate non sono implementati e verificati su staging. Nessun segreto/provider/spesa/autonomia attivati.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-QUEUE-CONTROLS-IMPLEMENTATION-TRANCHE
+- Aggiornata migration branch-only: audit eventi metadata-only append-only (incl. blocco TRUNCATE), registry identità worker stabile/revocabile con scope divisioni e task, batch cap, cursor round-robin e limiti concurrency per divisione.
+- Aggiunti schema version payload=1, cancellazione founder-gated dei job queued/retry_wait, retry esponenziale bounded con jitter e reaper con jitter.
+- Worker Edge Function richiede ora CASHUP_BRAIN_WORKER_ID stabile e registrato; nessun ID casuale per invocazione.
+- Estesi i contract test statici; nessun test PostgreSQL reale è stato eseguito. Nessun migration live, registry provisioning, secret, deploy, enqueue, provider, autonomia o spesa.
+- Gate residui: eseguire test SQL reali e negativi su PostgreSQL staging, provare race/caps/fairness/cancellation/lease, verificare audit e grants, eseguire load test, ottenere CI sul nuovo head e revisione indipendente. Stato NO-GO per live.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-QUEUE-POSTGRES-INTEGRATION-PASS
+- Aggiunta suite `scripts/test-brain-durable-queue-postgres.sql` eseguita su servizio PostgreSQL 16 isolato in CI.
+- BRAIN scale validation run `53301340783` sul commit head PR #71 `7c024aaa118f69c3372780eb81d8c8d521a0a4be`: job `synthetic-catalogue` PASS e `postgres-integration` PASS.
+- Copertura: migration apply, idempotenza, dispatch round-robin, scope/revoca worker, concurrency cap divisionale, lease fencing, retry+jitter, cancellazione founder, emergency stop, privilegi RPC e audit append-only contro UPDATE/DELETE/TRUNCATE.
+- Product workspace run `53301340858`: `product-workspaces` e `ecosystem-expanded-contracts` PASS. Dependency security run `53301340795`, job `audit`, PASS.
+- Limite: PostgreSQL 16 usa fixture compatibile per auth/ruoli; non è Supabase staging, load test, canary o runtime worker. Migration live non applicata, Edge Function non distribuita, nessuna identità/secret/provider attivata, nessuna spesa/autonomia.
+
+
+## 2027-01-02 — CASHUP-20270102-ECOSYSTEM-NO-DEFER-001
+- **Origine:** richiesta esplicita del fondatore: sviluppare subito l'intero ecosistema CASHUP, incluse integrazioni, aggiornamenti, idee in sospeso/rimandate e ogni espansione già prevista; acquisire e valutare subito anche le nuove idee, senza rinvio automatico.
+- **Tipo:** direttiva di scope/priorità di sviluppo.
+- **Decisione operativa:** nessuna riduzione dello scope né rinvio per comodità; sviluppo parallelo per filoni indipendenti; ogni item deve essere tracciato con dipendenze, criteri di accettazione, test ed evidenza. I gate tecnici, sicurezza, licenze, conformità e approvazioni economiche restano obbligatori.
+- **Persistenza:** creato `docs/CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md`, con 17 stream integrali e regole anti-backlog opaco.
+- **Stato:** direttiva registrata; riconciliazione completa di tutti i work item e sviluppo di tutti gli stream ancora da eseguire. Non dichiara l'ecosistema completato, non attiva provider/worker, non autorizza spese, contratti, migrazioni live, deploy o merge.
+- **Commit iniziale programma:** `4b73bb40a367c6692d8902cdccceb905517c76e7`.

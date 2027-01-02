@@ -1,9 +1,9 @@
 # CASHUP — indice permanente del recupero
 
-**Snapshot di continuità aggiornato:** 1 gennaio 2027  
+**Snapshot di continuità aggiornato:** 2 gennaio 2027  
 **Repository:** `github.com/giuseppe85ch-hue/cashup`  
-**Branch di lavoro verificato:** `security/dependency-hardening-2027-01-01-v3`  
-**PR corrente:** #50 (open, draft, non merged; ultimo controllo: mergeable true; base `fix/cashup-steps-accuracy-and-visual-redesign-2026-12-29`). La PR #32 resta aperta/draft verso `main`; consultare il changelog per snapshot e dipendenze.
+**Branch di lavoro verificato:** `feature/brain-15000-agent-expansion-2027-01-02`  
+**PR corrente:** #71 (open, draft, non merged; head da verificare a ogni ripresa). PR #50 e PR #32 restano riferimenti storici/precedenti; consultare il changelog per snapshot e dipendenze.
 
 ## Punto di ingresso obbligatorio
 - **Registro maestro corrente:** [CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md](CASHUP_RECOVERY_MASTER_LEDGER_2026-12-24.md)
@@ -1667,3 +1667,61 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
 - Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
 - Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## Snapshot operativo 2027-01-02 — branch BRAIN e task plan
+- Branch: `feature/brain-15000-agent-expansion-2027-01-02`; PR #71 open, draft, not merged.
+- PR head verificato al checkpoint corrente: `eb8472a816447342de042b2d33f57ee316347310`. Ricontrollare sempre head e CI prima di riprendere.
+- Target sintetici agenti e supervisori: entrambi identici, `9e100000000000`, forma simbolica esatta di 9 seguito da 100.000.000.000 zeri. Nessuna materializzazione o attivazione.
+- Registri canonici verificati: 89 moduli in `ecosystem/modules.json`; 89 mapping univoci in `ecosystem/module-economic-traceability.json`; 33 divisioni in `ecosystem/cost-funding-matrix.json`.
+- Planner dry-run: `scripts/brain-division-task-planner.mjs`, test `scripts/test-brain-division-task-planner.mjs`; produce 33 incarichi specialistici e 33 template di supervisione subordinati alle prove degli specialisti. Non accoda task né avvia worker.
+- CI BRAIN sul commit `d560192deec76c7aa568d6436dc5293b4801a35b`: synthetic-catalogue job PASS, incluse task planner, queue simulator e durable worker contract.
+- Il commit `321451f42bf58a7f1be66d56fdadece9dfbd457b` ha rilevato una lacuna nella copertura CI: `test:brain-durable-queue` non era invocato dal workflow product-workspaces. Correzione registrata nel commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`; la nuova esecuzione ha superato product-workspaces e ecosystem-expanded-contracts nel run 53229954947; dependency security PASS nel run 53229954949. Cross-platform run 53230448974 resta pending.
+- Nessuna migration applicata, nessun worker/secret/provider attivato, nessun deploy o spesa. Non dichiarare lavoro agentico in background.
+
+
+## CI checkpoint successivo — head PR 0be16ba (2 gennaio 2027)
+- `CASHUP product workspace checks`, run 53229954947: entrambi i job `product-workspaces` e `ecosystem-expanded-contracts` conclusi PASS; copertura test, readiness 89 moduli, acceptance suite cross-divisione, LocalPost, ReputaAI, AutoCare, desk commerciali, game catalogue, Motorsport e step diagnostics eseguiti.
+- `CASHUP dependency security verification`, run 53229954949: job audit PASS.
+- `CASHUP cross-platform checks`, run 53229954946: ancora pending, nessun job disponibile al controllo.
+- PR #71 rimane open/draft/unmerged. Non promuovere i risultati di queste suite a prova di QA manuale su device o completamento di tutte le divisioni.
+
+
+## Queue SQL safety checkpoint — head PR eb8472a (2 gennaio 2027)
+- Ricostruita la migration `20270102010000_cashup_brain_durable_worker_queue.sql` dopo aver trovato duplicati RPC e claim regex troncata; ora contiene esattamente sei RPC univoche e il claim blocca con emergency-stop prima del RETURN QUERY.
+- Test statico ampliato per verificare sei RPC univoche e il guard nel corpo claim.
+- BRAIN scale validation run 53230448853: PASS, job synthetic-catalogue.
+- Dependency security run 53230448856: PASS, job audit.
+- Product workspace + ecosystem-expanded-contracts run 53229954947: PASS sul commit precedente 0be16ba.
+- Cross-platform run 53230448974: pending al controllo.
+- La migration resta branch-only/non applicata; non ci sono worker o queue live. Mancano ancora test PostgreSQL reali, fairness/caps, audit append-only, cancellation e worker registry.
+
+
+## Audit BRAIN queue — 2 gennaio 2027
+- Review tecnica append-only: `docs/CASHUP_BRAIN_QUEUE_TECHNICAL_REVIEW_2027-01-02.md`.
+- Riferimento PR #71 head esaminato: `7abdd43663f59171ff6e6436d0cd98980d69e953`; la review è stata aggiunta successivamente al branch.
+- CI sul head esaminato: dependency security PASS run `53231306045`; nessun BRAIN run sul medesimo head.
+- Migration e worker restano branch-only/non distribuiti. Gate aperti: audit append-only, fairness/caps, backoff+jitter, worker registry/revocation, cancellation, schema version, PostgreSQL integration/negative tests e load test.
+- NO-GO per migration live, deploy o enqueue fino alla chiusura dei gate e verifica staging.
+
+
+## BRAIN queue implementation tranche — 2 gennaio 2027
+- Codice branch aggiornato con audit append-only metadata-only, registry worker stabile/revocabile, allowlist division/task, round-robin per divisione, concurrency caps, schema version, cancellation pre-lease e retry exponential+jitter.
+- Worker richiede CASHUP_BRAIN_WORKER_ID stabile registrato.
+- Contract test statici estesi; nessuna prova PostgreSQL reale ancora disponibile. Migration non applicata e worker non distribuito. NO-GO live fino a test staging, grants negativi, load test e review indipendente.
+- Changelog append-only: CASHUP-20270102-BRAIN-QUEUE-CONTROLS-IMPLEMENTATION-TRANCHE.
+
+
+## BRAIN queue — PostgreSQL integration PASS, 2 gennaio 2027
+- Head PR #71 verificato: `7c024aaa118f69c3372780eb81d8c8d521a0a4be`, PR open/draft/unmerged.
+- BRAIN run `53301340783`: synthetic-catalogue PASS e PostgreSQL 16 integration PASS; product run `53301340858`: product-workspaces + ecosystem-expanded-contracts PASS; dependency audit run `53301340795`: PASS.
+- La suite PostgreSQL copre migration, idempotenza, round-robin, worker scopes/revocation, cap divisionale, lease fencing, retry+jitter, cancellation, emergency stop, grants e audit immutabile.
+- Non è Supabase staging o live worker. Migration Supabase non applicata; worker non deployato; nessun registry ID/secret/provider configurato. Restano gate Supabase staging, load testing e review indipendente.
+- Changelog append-only: CASHUP-20270102-BRAIN-QUEUE-POSTGRES-INTEGRATION-PASS.
+
+
+## 2027-01-02 — Direttiva sviluppo integrale senza rinvii
+- Nuovo programma: [CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md](CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md).
+- Direttiva: sviluppare l'intero ecosistema senza riduzione dello scope e senza rinvii discrezionali; 17 stream di lavoro paralleli, item tracciati e verificati.
+- Vincoli invariati: nessuna spesa/provider/contratto o azione live non approvata; sicurezza, privacy, licenze, compliance e release gates obbligatori.
+- Stato: direttiva e programma registrati; non equivale a completamento degli stream o attivazione operativa.

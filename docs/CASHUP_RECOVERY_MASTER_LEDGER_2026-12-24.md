@@ -1885,3 +1885,45 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
 - Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
 - Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP BRAIN equal symbolic target and 89-module division planner
+- Agent and supervisor synthetic targets set equal to `9e100000000000`, exactly 9 followed by 100,000,000,000 zeros, stored symbolically rather than expanded/materialized.
+- Canonical registry audit: 89 module records, 89 unique traceability mappings, no missing/duplicate/unknown module IDs, 33 economic divisions.
+- Added dry-run planner `scripts/brain-division-task-planner.mjs`: 33 idempotent specialist review-job envelopes plus 33 supervisor templates gated until specialist evidence exists. No database enqueue or live execution.
+- Worker division-review handler now validates module IDs and acceptance criteria; returns assigned scope for deterministic review preparation only.
+- BRAIN CI run 53229631543 passed the synthetic-catalogue job, including the 89-to-33 planner, in-memory queue simulator and durable worker contract.
+- A product-workspaces CI run exposed a missing test-script coverage entry (`test:brain-durable-queue`); the workflow was corrected in commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`. Its new CI run must be checked before declaring all product CI green.
+- PR #71 remains open/draft/unmerged. No Supabase migration, worker secret, AI provider, production deployment, autonomous operation or spend was enabled.
+
+
+## 2027-01-02 — CASHUP BRAIN planner CI and cross-division checks verified
+- On PR head `0be16ba908e88ee96d829cc01db9ee24249388ca`, product workspace workflow run `53229954947` completed with both `product-workspaces` and `ecosystem-expanded-contracts` jobs PASS. This includes the package test-coverage guard, 89-module readiness registry, cross-division acceptance suites, product workspaces, game-catalogue contracts, Motorsport and step-counter diagnostics.
+- Dependency security workflow run `53229954949`, job `audit`, PASS.
+- Cross-platform workflow run `53229954946` remained pending with no jobs returned at the last check; no PASS is claimed.
+- The product-workspace workflow now includes the dry-run planner and durable queue tests, and its push path filter covers test-script changes. The earlier stale JWT-bypass allowlist assertion was corrected to recognize the independently high-entropy-secret-authenticated BRAIN worker; the expanded contract suite passed after correction.
+- PR #71 remains open, draft and unmerged. Automated CI PASS does not certify device QA, live worker operation, or completion of all 33 divisions. No production migration/deploy, queue enqueue, worker secret, provider activation, autonomy or spend.
+
+
+## 2027-01-02 — durable queue SQL reconstruction and emergency-stop CI
+- Revisione del branch migration ha identificato frammenti RPC duplicati e una regex claim troncata; il file SQL è stato ricostruito con una sola definizione per ciascuna delle sei RPC, grant/revoke coerenti, ordinamento deterministico e claim guard emergency-stop.
+- Il test statico ora verifica sei RPC univoche e che emergency stop blocchi la claim prima del RETURN QUERY.
+- GitHub Actions BRAIN scale validation run 53230368520, job synthetic-catalogue, PASS su commit `00c7db5d16ae0d107cc095d04ab351c9904532bd`, inclusi target simbolici, planner 89→33, queue simulator e durable worker contract.
+- Questo resta un controllo statico: nessun test PostgreSQL concorrente o advisor database è stato eseguito. Migration non applicata, nessun worker/secret/provider/deploy/attivazione/spesa.
+- Gate ancora aperti: audit append-only, weighted fairness e caps, cancellazione, worker identity registry/revocation, backoff+jitter, schema version, test PostgreSQL e load testing.
+
+
+## 2027-01-02 — latest BRAIN and security verification on PR head eb8472a
+- BRAIN scale validation run 53230448853, job `synthetic-catalogue`: PASS on `eb8472a816447342de042b2d33f57ee316347310`; includes symbolic target tests, 89-module/33-division dry-run planner, queue simulator and durable queue static contract with emergency-stop claim guard and six unique RPC definitions.
+- Dependency security run 53230448856, job `audit`: PASS on the same head.
+- Product workspace and expanded contract suites previously passed on commit `0be16ba908e88ee96d829cc01db9ee24249388ca` (run 53229954947); this is prior-head evidence, not a claim that those suites ran on eb8472a.
+- Cross-platform run 53230448974 was pending at the last check; no PASS claim.
+- PR #71 remains open/draft/unmerged. Cloudflare branch preview succeeded on commit 3174ff6; production was not deployed. No Supabase migration, queue enqueue, worker secret/provider, autonomy or spend enabled.
+
+
+## Append-only — 2027-01-02 — CASHUP-20270102-ECOSYSTEM-NO-DEFER-001
+Il fondatore richiede di sviluppare nel ciclo corrente l'intero ecosistema CASHUP senza riduzione di scope e senza rinviare per comodità integrazioni, aggiornamenti, idee già raccolte o espansioni previste; ogni nuova idea deve essere acquisita e valutata immediatamente. La direttiva è stata formalizzata in `docs/CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md` in 17 stream: foundation/release; core/identity/CONNECT; STEPS/rewards; wallet/PAY/finance; games/arcade; commerce; LIVE; advertising/affiliate; partner/revenue; software/IP; BRAIN/AI/agents; creator/media/music/studio; prodotti verticali; maps/discovery; internazionalizzazione; trust/legal/operations; analytics/growth/accessibility.
+
+**Metodo:** sviluppo parallelo per filoni indipendenti, item tracciati con dipendenze e criteri di accettazione, tranche di codice/test verificabili, registro append-only. Nessun rinvio discrezionale o riduzione dello scope. I gate di sicurezza, privacy/minori, licenze, conformità, qualità e approvazione economica restano vincolanti; la richiesta non autorizza spese, provider, contratti, deploy/merge di produzione o migrazioni live. I concept, template, agent profiles e test sintetici non sono prodotti operativi.
+
+**Stato:** direttiva catturata e documento creato; inventario completo riconciliato e sviluppo di tutti gli stream NON ancora completati. Nessuna attivazione live deriva da questa voce. Commit documento: `4b73bb40a367c6692d8902cdccceb905517c76e7`.

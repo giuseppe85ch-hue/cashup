@@ -1,0 +1,82 @@
+name: CASHUP BRAIN scale validation # validates queue SQL, specialist handlers, supervisor reviews and verified literal dollar delimiter
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main, "integration/**", "feature/**", "fix/**", "security/**"]
+    paths:
+      - "scripts/brain-scale-catalogue.mjs"
+      - "scripts/test-brain-scale-catalogue.mjs"
+      - "scripts/brain-division-task-planner.mjs"
+      - "scripts/test-brain-division-task-planner.mjs"
+      - "scripts/brain-queue-runtime.mjs"
+      - "scripts/test-brain-queue-runtime.mjs"
+      - "scripts/test-brain-durable-queue.cjs"
+      - "scripts/test-brain-durable-queue-postgres.sql"
+      - "supabase/migrations/*brain_durable_worker_queue.sql"
+      - "supabase/functions/cashup-brain-worker/index.ts"
+      - "supabase/config.toml"
+      - "package.json"
+      - ".github/workflows/brain-scale-validation.yml"
+  push:
+    branches: ["integration/**", "feature/**", "fix/**", "security/**"]
+    paths:
+      - "scripts/brain-scale-catalogue.mjs"
+      - "scripts/test-brain-scale-catalogue.mjs"
+      - "scripts/brain-division-task-planner.mjs"
+      - "scripts/test-brain-division-task-planner.mjs"
+      - "scripts/brain-queue-runtime.mjs"
+      - "scripts/test-brain-queue-runtime.mjs"
+      - "scripts/test-brain-durable-queue.cjs"
+      - "supabase/migrations/*brain_durable_worker_queue.sql"
+      - "supabase/functions/cashup-brain-worker/index.ts"
+      - "supabase/config.toml"
+      - "package.json"
+      - ".github/workflows/brain-scale-validation.yml"
+permissions:
+  contents: read
+concurrency:
+  group: cashup-brain-scale-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  synthetic-catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate 100k and 1M streams plus 100M, 1B and 990B lazy catalogue manifests
+        run: node scripts/test-brain-scale-catalogue.mjs
+      - name: Validate canonical 89-module to 33-division task plan (dry-run only)
+        run: npm run test:brain-division-planner
+      - name: Validate in-memory queue safety simulator
+        run: node scripts/test-brain-queue-runtime.mjs
+      - name: Validate durable worker queue security contract
+        run: npm run test:brain-durable-queue
+
+  postgres-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply migration and exercise queue on isolated PostgreSQL
+        env:
+          PGPASSWORD: postgres
+        run: psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f scripts/test-brain-durable-queue-postgres.sql
