@@ -113,7 +113,7 @@ declare
   v_last_division smallint;
   v_division smallint;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if coalesce((select (setting_value #>> '{}')::boolean from public.brain_settings where setting_key='emergency_stop'),true) then
@@ -176,7 +176,7 @@ as $$
 declare
   v_count integer;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if p_lease_seconds not between 15 and 900 then
@@ -210,7 +210,7 @@ as $$
 declare
   v_count integer;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if jsonb_typeof(coalesce(p_result,'{}'::jsonb))<>'object'
@@ -250,7 +250,7 @@ as $$
 declare
   v_status text;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if p_retry_seconds not between 1 and 86400 then
@@ -286,7 +286,7 @@ as $$
 declare
   v_count integer;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if p_limit not between 1 and 500 then
@@ -519,7 +519,7 @@ language plpgsql security definer
 set search_path = pg_catalog, public, private
 as $$
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
 
@@ -574,7 +574,7 @@ as $$
 declare
   v_count integer;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if p_lease_seconds not between 15 and 900 then
@@ -608,7 +608,7 @@ as $$
 declare
   v_count integer;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if jsonb_typeof(coalesce(p_result,'{}'::jsonb))<>'object'
@@ -648,7 +648,7 @@ as $$
 declare
   v_status text;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if p_retry_seconds not between 1 and 86400 then
@@ -684,7 +684,7 @@ as $$
 declare
   v_count integer;
 begin
-  if coalesce(auth.role(),'') <> 'service_role' then
+  if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
   if p_limit not between 1 and 500 then
