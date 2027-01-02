@@ -1903,3 +1903,11 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Cross-platform workflow run `53229954946` remained pending with no jobs returned at the last check; no PASS is claimed.
 - The product-workspace workflow now includes the dry-run planner and durable queue tests, and its push path filter covers test-script changes. The earlier stale JWT-bypass allowlist assertion was corrected to recognize the independently high-entropy-secret-authenticated BRAIN worker; the expanded contract suite passed after correction.
 - PR #71 remains open, draft and unmerged. Automated CI PASS does not certify device QA, live worker operation, or completion of all 33 divisions. No production migration/deploy, queue enqueue, worker secret, provider activation, autonomy or spend.
+
+
+## 2027-01-02 — durable queue SQL reconstruction and emergency-stop CI
+- Revisione del branch migration ha identificato frammenti RPC duplicati e una regex claim troncata; il file SQL è stato ricostruito con una sola definizione per ciascuna delle sei RPC, grant/revoke coerenti, ordinamento deterministico e claim guard emergency-stop.
+- Il test statico ora verifica sei RPC univoche e che emergency stop blocchi la claim prima del RETURN QUERY.
+- GitHub Actions BRAIN scale validation run 53230368520, job synthetic-catalogue, PASS su commit `00c7db5d16ae0d107cc095d04ab351c9904532bd`, inclusi target simbolici, planner 89→33, queue simulator e durable worker contract.
+- Questo resta un controllo statico: nessun test PostgreSQL concorrente o advisor database è stato eseguito. Migration non applicata, nessun worker/secret/provider/deploy/attivazione/spesa.
+- Gate ancora aperti: audit append-only, weighted fairness e caps, cancellazione, worker identity registry/revocation, backoff+jitter, schema version, test PostgreSQL e load testing.
