@@ -59,8 +59,18 @@ END $$;
 RESET ROLE;
 
 -- Worker claims rotate division 1 -> 2, and stale tokens cannot mutate leases.
+DO $
+BEGIN
+  IF has_function_privilege('authenticated','public.cashup_brain_claim_jobs(text,integer,integer)','EXECUTE') THEN
+    RAISE EXCEPTION 'authenticated unexpectedly has worker claim EXECUTE';
+  END IF;
+  IF NOT has_function_privilege('service_role','public.cashup_brain_claim_jobs(text,integer,integer)','EXECUTE') THEN
+    RAISE EXCEPTION 'service_role is missing worker claim EXECUTE';
+  END IF;
+END $;
+
+
 UPDATE private.brain_division_limits SET max_active_jobs=1 WHERE division_id=3;
-SET ROLE service_role;
 SELECT set_config('request.jwt.claim.role','service_role',false);
 DO $$
 DECLARE a record; b record; ok boolean; n integer;
