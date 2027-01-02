@@ -146,7 +146,7 @@ alter table private.brain_worker_registry enable row level security;
 alter table private.brain_division_limits enable row level security;
 alter table private.brain_dispatch_cursor enable row level security;
 alter table private.brain_job_events enable row level security;
-revoke all on private.brain_jobs from public,anon,authenticated;
+revoke all on private.brain_jobs from public, anon, authenticated;
 revoke all on private.brain_worker_registry,private.brain_division_limits,private.brain_dispatch_cursor,private.brain_job_events from public,anon,authenticated;
 grant select,insert,update on private.brain_jobs to service_role;
 revoke all on function private.brain_jobs_audit_event() from public,anon,authenticated;
