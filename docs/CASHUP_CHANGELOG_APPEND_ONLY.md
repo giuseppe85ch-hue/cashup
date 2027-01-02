@@ -2666,3 +2666,10 @@ undefined
 - Aggiornati i test per idempotenza, claim esclusivo simulato, token stale, scadenza lease, dead-letter, priorità, stop e audit append-only.
 - Integrato il test del simulatore nel workflow GitHub Actions insieme ai test catalogo. Esito CI sul nuovo head da verificare.
 - Limite esplicito: resta un simulatore in memoria; nessuna coda persistente, worker, provider, migrazione o deployment è stata attivata.
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-1000010-SUPERVISORS
+- **Origine:** richiesta utente di aggiungere 1.000.010 agenti come supervisori.
+- **Implementazione branch-only:** aggiunto un catalogo lazy separato di 1.000.010 profili supervisore virtuali, distribuiti sulle 33 divisioni (30.303–30.304 per divisione), con ruoli di qualità, sicurezza, integrazione, compliance, release, affidabilità, audit, rischio e coordinamento.
+- **Salvaguardie:** tutti designed/disabled, nessuno strumento, budget EUR 0; supervisione limitata ai profili sintetici; nessuna materializzazione massiva o scrittura Supabase.
+- **Test:** aggiunti controlli manifest, distribuzione, campioni ID e invarianti di sicurezza; esito CI sul commit finale da verificare.
+- **Limite:** non sono supervisori AI attivi né processi in esecuzione. Nessun worker/provider, migrazione, deploy, autonomia o spesa attivati.
