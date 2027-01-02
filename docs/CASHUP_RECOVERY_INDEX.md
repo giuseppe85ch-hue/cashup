@@ -1671,10 +1671,17 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 
 ## Snapshot operativo 2027-01-02 — branch BRAIN e task plan
 - Branch: `feature/brain-15000-agent-expansion-2027-01-02`; PR #71 open, draft, not merged.
-- Ultimo head registrato al momento dell'aggiornamento dell'indice: `e3c209fcd7a8111049b9b69ae5a831548a4cf402`. Ricontrollare sempre head e CI prima di riprendere.
+- PR head verificato: `0be16ba908e88ee96d829cc01db9ee24249388ca`. Ricontrollare sempre head e CI prima di riprendere.
 - Target sintetici agenti e supervisori: entrambi identici, `9e100000000000`, forma simbolica esatta di 9 seguito da 100.000.000.000 zeri. Nessuna materializzazione o attivazione.
 - Registri canonici verificati: 89 moduli in `ecosystem/modules.json`; 89 mapping univoci in `ecosystem/module-economic-traceability.json`; 33 divisioni in `ecosystem/cost-funding-matrix.json`.
 - Planner dry-run: `scripts/brain-division-task-planner.mjs`, test `scripts/test-brain-division-task-planner.mjs`; produce 33 incarichi specialistici e 33 template di supervisione subordinati alle prove degli specialisti. Non accoda task né avvia worker.
 - CI BRAIN sul commit `d560192deec76c7aa568d6436dc5293b4801a35b`: synthetic-catalogue job PASS, incluse task planner, queue simulator e durable worker contract.
-- Il commit `321451f42bf58a7f1be66d56fdadece9dfbd457b` ha rilevato una lacuna nella copertura CI: `test:brain-durable-queue` non era invocato dal workflow product-workspaces. Correzione registrata nel commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`; la nuova esecuzione deve essere verificata prima di dichiarare la copertura verde.
+- Il commit `321451f42bf58a7f1be66d56fdadece9dfbd457b` ha rilevato una lacuna nella copertura CI: `test:brain-durable-queue` non era invocato dal workflow product-workspaces. Correzione registrata nel commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`; la nuova esecuzione ha superato product-workspaces e ecosystem-expanded-contracts nel run 53229954947; dependency security PASS nel run 53229954949. Cross-platform run 53229954946 resta pending.
 - Nessuna migration applicata, nessun worker/secret/provider attivato, nessun deploy o spesa. Non dichiarare lavoro agentico in background.
+
+
+## CI checkpoint successivo — head PR 0be16ba (2 gennaio 2027)
+- `CASHUP product workspace checks`, run 53229954947: entrambi i job `product-workspaces` e `ecosystem-expanded-contracts` conclusi PASS; copertura test, readiness 89 moduli, acceptance suite cross-divisione, LocalPost, ReputaAI, AutoCare, desk commerciali, game catalogue, Motorsport e step diagnostics eseguiti.
+- `CASHUP dependency security verification`, run 53229954949: job audit PASS.
+- `CASHUP cross-platform checks`, run 53229954946: ancora pending, nessun job disponibile al controllo.
+- PR #71 rimane open/draft/unmerged. Non promuovere i risultati di queste suite a prova di QA manuale su device o completamento di tutte le divisioni.
