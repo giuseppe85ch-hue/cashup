@@ -1,4 +1,4 @@
-name: CASHUP BRAIN scale validation
+name: CASHUP BRAIN scale validation # includes deterministic worker queue contract
 on:
   workflow_dispatch:
   pull_request:
