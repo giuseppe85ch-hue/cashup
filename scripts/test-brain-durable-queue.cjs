@@ -49,6 +49,7 @@ const required = [
 ];
 for (const fragment of required) assert.ok(sql.toLowerCase().includes(fragment.toLowerCase()), `Missing queue invariant: ${fragment}`);
 assert.equal((sql.match(/security definer/gi) || []).length, 8, "Seven public RPCs plus the private audit trigger must be SECURITY DEFINER");
+assert.doesNotMatch(sql, /as \$(?:\r?\n)/, "PL/pgSQL functions must use valid dollar-quote delimiters");
 const rpcNames = [...sql.matchAll(/create or replace function public[.]([^(]+)/gi)].map((match) => `public.${match[1].trim()}`);
 assert.equal(rpcNames.length, 7, "Migration must define exactly seven public queue RPCs");
 assert.equal(new Set(rpcNames).size, 7, "Public queue RPC definitions must not be duplicated");
@@ -98,7 +99,7 @@ for (const fragment of [
   "ai_model_used: false",
 ]) assert.ok(worker.includes(fragment), `Missing worker safeguard: ${fragment}`);
 assert.ok(sql.includes("returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;"), "Claim RPC must return the lease fields");
-assert.ok(sql.includes("returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;\nend;\n$$;"), "Claim RPC must close its PL/pgSQL body");
+assert.match(sql, /returning j\.id,j\.division_id,j\.task_type,j\.payload,j\.priority,j\.attempts,j\.lease_token,j\.lease_expires_at;\s*end;\s*\$brain_claim\$;/);
 
 const auditStart = sql.indexOf("create or replace function private.brain_jobs_audit_event()");
 const immutableStart = sql.indexOf("create or replace function private.brain_job_events_immutable()");
