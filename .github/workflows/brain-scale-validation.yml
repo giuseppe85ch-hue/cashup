@@ -11,6 +11,7 @@ on:
       - "scripts/brain-queue-runtime.mjs"
       - "scripts/test-brain-queue-runtime.mjs"
       - "scripts/test-brain-durable-queue.cjs"
+      - "scripts/test-brain-durable-queue-postgres.sql"
       - "supabase/migrations/*brain_durable_worker_queue.sql"
       - "supabase/functions/cashup-brain-worker/index.ts"
       - "supabase/config.toml"
@@ -53,3 +54,29 @@ jobs:
         run: node scripts/test-brain-queue-runtime.mjs
       - name: Validate durable worker queue security contract
         run: npm run test:brain-durable-queue
+
+  postgres-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Apply migration and exercise queue on isolated PostgreSQL
+        env:
+          PGPASSWORD: postgres
+        run: psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f scripts/test-brain-durable-queue-postgres.sql
