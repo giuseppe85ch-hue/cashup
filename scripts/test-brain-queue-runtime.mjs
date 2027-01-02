@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import { BrainQueue } from "../scripts/brain-queue-runtime.mjs";
+
+let time = 1_000_000;
+const q = new BrainQueue({ clock: () => time });
+const first = q.enqueue({ id: "job-1", idempotencyKey: "same", division: "division-12", payload: { task: "review" }, maxAttempts: 2 });
+assert.equal(first.duplicate, false);
+assert.equal(q.enqueue({ id: "job-ignored", idempotencyKey: "same", division: "division-12" }).duplicate, true);
+const claimed = q.claim({ workerId: "worker-a", divisions: ["division-12"], leaseMs: 1_000 });
+assert.equal(claimed.status, "in_progress");
+assert.equal(q.claim({ workerId: "worker-b", divisions: ["division-12"] }), null);
+assert.throws(() => q.complete({ jobId: "job-1", workerId: "worker-b", result: {} }), /lease_not_owned/);
+q.heartbeat({ jobId: "job-1", workerId: "worker-a", leaseMs: 1_000 });
+time += 1_001;
+assert.throws(() => q.complete({ jobId: "job-1", workerId: "worker-a", result: {} }), /lease_expired/);
+assert.equal(q.get("job-1").status, "pending");
+const retry = q.claim({ workerId: "worker-b", divisions: ["division-12"] });
+assert.equal(retry.attempts, 2);
+q.fail({ jobId: "job-1", workerId: "worker-b", error: "provider_timeout" });
+assert.equal(q.get("job-1").status, "dead_letter");
+assert.ok(q.listAudit().length >= 7);
+assert.deepEqual(q.listAudit().map(x => x.sequence), q.listAudit().map((x, i) => i + 1));
+q.enqueue({ id: "job-2", idempotencyKey: "cancel-me", division: "division-01" });
+assert.equal(q.cancel("job-2").status, "cancelled");
+console.log("PASS: queue simulator idempotency, exclusive claim, lease expiry, retry cap, dead-letter, cancellation and append-only audit.");
