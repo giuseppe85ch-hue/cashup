@@ -49,5 +49,6 @@ for (const fragment of [
   "external_services_called: false",
   "ai_model_used: false",
 ]) assert.ok(worker.includes(fragment), `Missing worker safeguard: ${fragment}`);
-assert.match(sql, /returning j\.id,j\.division_id,j\.task_type,j\.payload,j\.priority,j\.attempts,j\.lease_token,j\.lease_expires_at;\s*end;\s*\$\$;/);
+assert.ok(sql.includes("returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;"), "Claim RPC must return the lease fields");
+assert.ok(sql.includes("returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;\nend;\n$$;"), "Claim RPC must close its PL/pgSQL body");
 console.log("CASHUP BRAIN durable queue and worker contract: PASS");
