@@ -99,7 +99,7 @@ begin
   from candidates c where j.id=c.id
   returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;
 end;
-$;
+$$;
 
 create or replace function public.cashup_brain_heartbeat_job(
   p_job_id uuid,p_worker_id text,p_lease_token uuid,p_lease_seconds integer default 120
