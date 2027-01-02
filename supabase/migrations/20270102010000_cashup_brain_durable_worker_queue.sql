@@ -81,7 +81,119 @@ set search_path = pg_catalog, private
 as $$
 begin
   if coalesce(auth.role(),'') <> 'service_role' then raise exception 'worker_service_role_required' using errcode='42501'; end if;
-  if p_worker_id is null or p_worker_id !~ '^[A-Za-z0-9_.:-]{3,120}$'
+  if coalesce((select (setting_value #>> '{}')::boolean from public.brain_settings where setting_key='emergency_stop'),true) then
+    raise exception 'brain_emergency_stop_enabled' using errcode='55000';
+  end if;
+  if p_worker_id is null or p_worker_id !~ '^[A-Za-z0-9_.:-]{3,120}
+     or p_limit not between 1 and 20 or p_lease_seconds not between 15 and 900 then
+    raise exception 'invalid_worker_claim' using errcode='22023';
+  end if;
+  return query
+  with candidates as (
+    select j.id from private.brain_jobs j
+    where j.status in ('queued','retry_wait') and j.available_at<=now() and j.attempts<j.max_attempts
+    order by j.priority asc,j.available_at asc,j.created_at asc
+    for update skip locked limit p_limit
+  )
+  update private.brain_jobs j set
+    status='leased', attempts=j.attempts+1, lease_owner=p_worker_id,
+    lease_token=gen_random_uuid(), lease_expires_at=now()+make_interval(secs=>p_lease_seconds),
+    heartbeat_at=now(), updated_at=now()
+  from candidates c where j.id=c.id
+  returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;
+end;
+$$;
+
+create or replace function public.cashup_brain_heartbeat_job(
+  p_job_id uuid,p_worker_id text,p_lease_token uuid,p_lease_seconds integer default 120
+) returns boolean language plpgsql security definer
+set search_path=pg_catalog,private
+as $$
+declare v_count integer;
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'worker_service_role_required' using errcode='42501'; end if;
+  if p_lease_seconds not between 15 and 900 then raise exception 'invalid_lease_duration' using errcode='22023'; end if;
+  update private.brain_jobs set heartbeat_at=now(),lease_expires_at=now()+make_interval(secs=>p_lease_seconds),updated_at=now()
+  where id=p_job_id and status='leased' and lease_owner=p_worker_id and lease_token=p_lease_token and lease_expires_at>now();
+  get diagnostics v_count=row_count;
+  return v_count=1;
+end;
+$$;
+
+create or replace function public.cashup_brain_complete_job(
+  p_job_id uuid,p_worker_id text,p_lease_token uuid,p_result jsonb default '{}'::jsonb
+) returns boolean language plpgsql security definer
+set search_path=pg_catalog,private
+as $$
+declare v_count integer;
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'worker_service_role_required' using errcode='42501'; end if;
+  if jsonb_typeof(coalesce(p_result,'{}'::jsonb))<>'object' or octet_length(coalesce(p_result,'{}'::jsonb)::text)>64000 then
+    raise exception 'invalid_job_result' using errcode='22023'; end if;
+  update private.brain_jobs set status='succeeded',result=coalesce(p_result,'{}'::jsonb),
+    completed_at=now(),lease_owner=null,lease_token=null,lease_expires_at=null,updated_at=now()
+  where id=p_job_id and status='leased' and lease_owner=p_worker_id and lease_token=p_lease_token and lease_expires_at>now();
+  get diagnostics v_count=row_count;
+  return v_count=1;
+end;
+$$;
+
+create or replace function public.cashup_brain_fail_job(
+  p_job_id uuid,p_worker_id text,p_lease_token uuid,p_error text,p_retry_seconds integer default 30
+) returns text language plpgsql security definer
+set search_path=pg_catalog,private
+as $$
+declare v_status text;
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'worker_service_role_required' using errcode='42501'; end if;
+  if p_retry_seconds not between 1 and 86400 then raise exception 'invalid_retry_delay' using errcode='22023'; end if;
+  update private.brain_jobs set
+    status=case when attempts>=max_attempts then 'dead_letter' else 'retry_wait' end,
+    available_at=case when attempts>=max_attempts then available_at else now()+make_interval(secs=>p_retry_seconds) end,
+    last_error=left(coalesce(p_error,'worker_failure'),4000),
+    lease_owner=null,lease_token=null,lease_expires_at=null,updated_at=now()
+  where id=p_job_id and status='leased' and lease_owner=p_worker_id and lease_token=p_lease_token and lease_expires_at>now()
+  returning status into v_status;
+  return v_status;
+end;
+$$;
+
+-- Expired leases are requeued or dead-lettered by an explicitly invoked service-role worker.
+create or replace function public.cashup_brain_reap_expired_jobs(p_limit integer default 100)
+returns integer language plpgsql security definer
+set search_path=pg_catalog,private
+as $$
+declare v_count integer;
+begin
+  if coalesce(auth.role(),'')<>'service_role' then raise exception 'worker_service_role_required' using errcode='42501'; end if;
+  if p_limit not between 1 and 500 then raise exception 'invalid_reap_limit' using errcode='22023'; end if;
+  with expired as (
+    select id from private.brain_jobs where status='leased' and lease_expires_at<=now()
+    order by lease_expires_at for update skip locked limit p_limit
+  )
+  update private.brain_jobs j set
+    status=case when j.attempts>=j.max_attempts then 'dead_letter' else 'retry_wait' end,
+    available_at=case when j.attempts>=j.max_attempts then j.available_at else now()+interval '30 seconds' end,
+    last_error='worker_lease_expired',lease_owner=null,lease_token=null,lease_expires_at=null,updated_at=now()
+  from expired e where j.id=e.id;
+  get diagnostics v_count=row_count;
+  return v_count;
+end;
+$$;
+
+revoke all on function public.cashup_brain_enqueue_job(text,smallint,text,jsonb,smallint) from public,anon;
+revoke all on function public.cashup_brain_claim_jobs(text,integer,integer) from public,anon,authenticated;
+revoke all on function public.cashup_brain_heartbeat_job(uuid,text,uuid,integer) from public,anon,authenticated;
+revoke all on function public.cashup_brain_complete_job(uuid,text,uuid,jsonb) from public,anon,authenticated;
+revoke all on function public.cashup_brain_fail_job(uuid,text,uuid,text,integer) from public,anon,authenticated;
+revoke all on function public.cashup_brain_reap_expired_jobs(integer) from public,anon,authenticated;
+grant execute on function public.cashup_brain_enqueue_job(text,smallint,text,jsonb,smallint) to authenticated;
+grant execute on function public.cashup_brain_claim_jobs(text,integer,integer) to service_role;
+grant execute on function public.cashup_brain_heartbeat_job(uuid,text,uuid,integer) to service_role;
+grant execute on function public.cashup_brain_complete_job(uuid,text,uuid,jsonb) to service_role;
+grant execute on function public.cashup_brain_fail_job(uuid,text,uuid,text,integer) to service_role;
+grant execute on function public.cashup_brain_reap_expired_jobs(integer) to service_role;
+
      or p_limit not between 1 and 20 or p_lease_seconds not between 15 and 900 then
     raise exception 'invalid_worker_claim' using errcode='22023';
   end if;
