@@ -1710,3 +1710,11 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Worker richiede CASHUP_BRAIN_WORKER_ID stabile registrato.
 - Contract test statici estesi; nessuna prova PostgreSQL reale ancora disponibile. Migration non applicata e worker non distribuito. NO-GO live fino a test staging, grants negativi, load test e review indipendente.
 - Changelog append-only: CASHUP-20270102-BRAIN-QUEUE-CONTROLS-IMPLEMENTATION-TRANCHE.
+
+
+## BRAIN queue — PostgreSQL integration PASS, 2 gennaio 2027
+- Head PR #71 verificato: `7c024aaa118f69c3372780eb81d8c8d521a0a4be`, PR open/draft/unmerged.
+- BRAIN run `53301340783`: synthetic-catalogue PASS e PostgreSQL 16 integration PASS; product run `53301340858`: product-workspaces + ecosystem-expanded-contracts PASS; dependency audit run `53301340795`: PASS.
+- La suite PostgreSQL copre migration, idempotenza, round-robin, worker scopes/revocation, cap divisionale, lease fencing, retry+jitter, cancellation, emergency stop, grants e audit immutabile.
+- Non è Supabase staging o live worker. Migration Supabase non applicata; worker non deployato; nessun registry ID/secret/provider configurato. Restano gate Supabase staging, load testing e review indipendente.
+- Changelog append-only: CASHUP-20270102-BRAIN-QUEUE-POSTGRES-INTEGRATION-PASS.
