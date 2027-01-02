@@ -1,0 +1,32 @@
+# CASHUP BRAIN — staged worker rollout
+
+Status: implementation proposal in branch only. No production migration or deployment has been performed.
+
+## Implemented in this branch
+- Private durable queue migration with idempotency, atomic claims, leases, heartbeats, retries and dead-letter.
+- Edge Function `cashup-brain-worker` with dedicated secret authentication and server-side service-role client.
+- Batch cap of five jobs per invocation.
+- Only allowlisted handler `cashup.task.review`; deterministic review preparation, no AI provider, external calls or spend.
+- Static contract test wired into the BRAIN scale validation workflow.
+
+## Required gates before any live activation
+1. Run the static contract test and full CI; resolve all failures.
+2. Apply the migration first to an isolated Supabase staging project, never production as a test.
+3. Run PostgreSQL integration tests for concurrent claim, duplicate idempotency keys, lease expiry, stale token rejection, retries and dead-letter.
+4. Configure `CASHUP_BRAIN_WORKER_SECRET` as a high-entropy secret in the Edge Function environment. Never place it in source, client bundles, logs or GitHub files.
+5. Confirm the Edge Function has no public path to expose the service-role key; test wrong/missing secret rejection.
+6. Run one canary job in staging, then verify queue row, result, audit trail and no duplicate completion.
+7. Only after explicit founder approval, schedule a production migration and deploy. Keep autonomy disabled, emergency stop enabled until an approved operating policy exists, and automated spend at EUR 0.
+8. Add worker scheduling only after rate limits, per-division fairness, observability and a human-operated stop procedure are tested.
+
+## Current hard limits
+- The worker claims at most 5 jobs per invocation and the SQL claim RPC caps each call at 20.
+- Only `cashup.task.review` is implemented. Unsupported task types fail closed and enter retry/dead-letter handling.
+- This is not a general autonomous coding agent and does not complete the CASHUP ecosystem by itself.
+- No worker has been deployed or started; no migration has been applied; no AI provider or spending has been enabled.
+
+## Acceptance criteria for the next implementation tranche
+- PostgreSQL integration suite passes against staging.
+- Worker auth, secret rotation, stale-lease rejection and emergency-stop behavior are proven.
+- Division-level queue fairness and concurrency limits are implemented.
+- Each business task has a named handler, required inputs, output schema, tests and a human acceptance criterion.
