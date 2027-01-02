@@ -40,3 +40,9 @@ Status: implementation proposal in branch only. No production migration or deplo
 - The contract test checks source-level invariants only. PostgreSQL integration, privilege-negative tests, race/load tests and staging canary remain required.
 - Before staging, provision a least-privilege worker registry row with an explicit worker ID, approved division IDs, approved task types and max batch. Do not copy service-role credentials or worker secrets into the repository. No registry row or secret is provisioned by this commit.
 - Migration remains unapplied and worker remains undeployed. NO-GO for live activation until real PostgreSQL verification and independent review.
+
+
+## Verified CI checkpoint — 2 January 2027
+- Isolated PostgreSQL 16 integration job PASS in BRAIN run `53301340783` on head `7c024aaa118f69c3372780eb81d8c8d521a0a4be`. Covered migration application in disposable test DB, idempotency, round-robin, worker scopes/revocation, division caps, lease fencing, retry+jitter, cancellation, emergency stop, grants and immutable audit.
+- BRAIN synthetic-catalogue/planner/queue contract job also PASS in the same run. Product-workspaces and ecosystem-expanded-contracts PASS in run `53301340858`; dependency audit PASS in run `53301340795`.
+- This is not a Supabase staging deployment or live-worker canary. Production database is unchanged; no worker identity or secret is provisioned; no worker is deployed or scheduled. Next gate: Supabase staging verification, independent security review and measured load tests before any activation.
