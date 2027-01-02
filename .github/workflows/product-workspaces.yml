@@ -48,6 +48,8 @@ on:
       - "monetization/**"
       - "scripts/test-global-revenue-prospects.cjs"
       - "scripts/test-global-revenue-registry.cjs"
+      - "scripts/brain-division-task-planner.mjs"
+      - "scripts/test-brain-division-task-planner.mjs"
       - "scripts/test-*.cjs"
       - "ecosystem/readiness.html"
       - "ecosystem/index.html"
@@ -123,6 +125,7 @@ jobs:
         run: |
           set -e
           npm run test:brain-scale
+          npm run test:brain-division-planner
           npm run test:arcade-expansion
           npm run test:steps-arena
           npm run test:arcade-favorites
