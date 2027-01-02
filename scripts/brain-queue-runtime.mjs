@@ -47,7 +47,7 @@ export class BrainQueue {
     const now = this.#clock();
     this.#recoverExpired(now);
     const job = [...this.#jobs.values()]
-      .filter(j => j.status === "pending" && divisions.includes(j.division))
+      .filter(j => j.status === "pending" && (j.availableAt ?? 0) <= now && divisions.includes(j.division))
       .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))[0];
     if (!job) return null;
     job.status = "in_progress";
