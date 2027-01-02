@@ -2789,3 +2789,12 @@ undefined
 - Copertura: migration apply, idempotenza, dispatch round-robin, scope/revoca worker, concurrency cap divisionale, lease fencing, retry+jitter, cancellazione founder, emergency stop, privilegi RPC e audit append-only contro UPDATE/DELETE/TRUNCATE.
 - Product workspace run `53301340858`: `product-workspaces` e `ecosystem-expanded-contracts` PASS. Dependency security run `53301340795`, job `audit`, PASS.
 - Limite: PostgreSQL 16 usa fixture compatibile per auth/ruoli; non è Supabase staging, load test, canary o runtime worker. Migration live non applicata, Edge Function non distribuita, nessuna identità/secret/provider attivata, nessuna spesa/autonomia.
+
+
+## 2027-01-02 — CASHUP-20270102-ECOSYSTEM-NO-DEFER-001
+- **Origine:** richiesta esplicita del fondatore: sviluppare subito l'intero ecosistema CASHUP, incluse integrazioni, aggiornamenti, idee in sospeso/rimandate e ogni espansione già prevista; acquisire e valutare subito anche le nuove idee, senza rinvio automatico.
+- **Tipo:** direttiva di scope/priorità di sviluppo.
+- **Decisione operativa:** nessuna riduzione dello scope né rinvio per comodità; sviluppo parallelo per filoni indipendenti; ogni item deve essere tracciato con dipendenze, criteri di accettazione, test ed evidenza. I gate tecnici, sicurezza, licenze, conformità e approvazioni economiche restano obbligatori.
+- **Persistenza:** creato `docs/CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md`, con 17 stream integrali e regole anti-backlog opaco.
+- **Stato:** direttiva registrata; riconciliazione completa di tutti i work item e sviluppo di tutti gli stream ancora da eseguire. Non dichiara l'ecosistema completato, non attiva provider/worker, non autorizza spese, contratti, migrazioni live, deploy o merge.
+- **Commit iniziale programma:** `4b73bb40a367c6692d8902cdccceb905517c76e7`.
