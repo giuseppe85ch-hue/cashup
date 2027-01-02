@@ -2659,3 +2659,10 @@ undefined
 - Creato `docs/CASHUP_PARALLEL_EXECUTION_ASSIGNMENT_2027-01-02.md`: responsabilità, deliverable e criteri di accettazione per tutte le 33 divisioni economiche, più 7 corsie trasversali di architettura, sicurezza, release, dati, UX/accessibilità, unit economics e QA.
 - Il piano mantiene l'intero scope e definisce ordine di integrazione e Definition of Done. È un'assegnazione documentale, non prova che agenti AI siano stati avviati o che i workstream siano completati.
 - Nessun worker/provider attivato, nessuna spesa, migration/deploy/merge in main, contatto commerciale o azione finanziaria eseguita.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-QUEUE-SIMULATOR-HARDENING
+- Rafforzato il simulatore BRAIN in memoria: lease token di fencing, rifiuto di token obsoleti, validazione divisioni 01–33, priorità deterministica, retry esponenziale con tetto, emergency stop fail-closed.
+- Aggiornati i test per idempotenza, claim esclusivo simulato, token stale, scadenza lease, dead-letter, priorità, stop e audit append-only.
+- Integrato il test del simulatore nel workflow GitHub Actions insieme ai test catalogo. Esito CI sul nuovo head da verificare.
+- Limite esplicito: resta un simulatore in memoria; nessuna coda persistente, worker, provider, migrazione o deployment è stata attivata.
