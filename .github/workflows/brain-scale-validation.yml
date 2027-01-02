@@ -1,4 +1,4 @@
-name: CASHUP BRAIN scale validation # validates queue SQL, specialist handlers, supervisor reviews and literal dollar delimiter fix
+name: CASHUP BRAIN scale validation # validates queue SQL, specialist handlers, supervisor reviews and verified literal dollar delimiter
 on:
   workflow_dispatch:
   pull_request:
