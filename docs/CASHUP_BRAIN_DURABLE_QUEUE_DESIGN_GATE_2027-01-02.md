@@ -76,3 +76,13 @@ This proposal must be reconciled against the complete migration history and curr
 - La migration resta branch-only e non applicata. Il test statico non sostituisce test PostgreSQL concorrenti/integration.
 - Altri gate ancora aperti rispetto alla proposta: fairness pesata e limiti per divisione/provider, audit append-only dedicato, cancellation RPC/semantica cooperativa, registry identità worker revocabile, retry con backoff+jitter, schema version e test negativi GRANT/RLS e carico.
 - Non attivare worker, secret, provider, queue o autonomia finché tutti i gate non sono implementati, testati e approvati.
+
+
+## Append-only SQL reconstruction and CI verification — 2 gennaio 2027
+- La revisione del file migration ha trovato frammenti duplicati di quattro RPC e un'espressione regex del worker claim troncata; la migration non era sintatticamente affidabile e il precedente conteggio statico SECURITY DEFINER aveva mascherato il problema.
+- Ricostruito il file SQL completo in un'unica sequenza: tabella, indici, sei RPC univoche, revoche e grant; claim regex corretta e ordinamento stabile con `id` come ultimo tie-breaker.
+- Il controllo emergency-stop è mantenuto dentro la RPC claim, prima del `RETURN QUERY`.
+- Esteso `scripts/test-brain-durable-queue.cjs` per richiedere esattamente sei definizioni RPC univoche e verificare il guard emergency-stop all'interno del corpo claim.
+- GitHub Actions `CASHUP BRAIN scale validation`, run 53230368520, job `synthetic-catalogue`: PASS, inclusi catalogue, planner 89→33, queue simulator e durable worker contract.
+- La validazione è ancora statica/contract-level: non è un test PostgreSQL reale, non valida concorrenza contro un database e non sostituisce advisor/GRANT negative tests.
+- La migration rimane non applicata. Restano aperti i gate già elencati: audit append-only, fairness/caps, cancellation, worker registry/revocation, backoff+jitter, schema version, test PostgreSQL/load e revisione indipendente.
