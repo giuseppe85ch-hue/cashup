@@ -2757,3 +2757,11 @@ undefined
 - GitHub Actions BRAIN scale validation run 53230368520, job synthetic-catalogue, PASS su commit `00c7db5d16ae0d107cc095d04ab351c9904532bd`, inclusi target simbolici, planner 89→33, queue simulator e durable worker contract.
 - Questo resta un controllo statico: nessun test PostgreSQL concorrente o advisor database è stato eseguito. Migration non applicata, nessun worker/secret/provider/deploy/attivazione/spesa.
 - Gate ancora aperti: audit append-only, weighted fairness e caps, cancellazione, worker identity registry/revocation, backoff+jitter, schema version, test PostgreSQL e load testing.
+
+
+## 2027-01-02 — latest BRAIN and security verification on PR head eb8472a
+- BRAIN scale validation run 53230448853, job `synthetic-catalogue`: PASS on `eb8472a816447342de042b2d33f57ee316347310`; includes symbolic target tests, 89-module/33-division dry-run planner, queue simulator and durable queue static contract with emergency-stop claim guard and six unique RPC definitions.
+- Dependency security run 53230448856, job `audit`: PASS on the same head.
+- Product workspace and expanded contract suites previously passed on commit `0be16ba908e88ee96d829cc01db9ee24249388ca` (run 53229954947); this is prior-head evidence, not a claim that those suites ran on eb8472a.
+- Cross-platform run 53230448974 was pending at the last check; no PASS claim.
+- PR #71 remains open/draft/unmerged. Cloudflare branch preview succeeded on commit 3174ff6; production was not deployed. No Supabase migration, queue enqueue, worker secret/provider, autonomy or spend enabled.
