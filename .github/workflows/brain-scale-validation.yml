@@ -1,4 +1,4 @@
-name: CASHUP BRAIN scale validation # validates queue SQL, specialist handlers, supervisor reviews and claim return contract
+name: CASHUP BRAIN scale validation # validates queue SQL, specialist handlers, supervisor reviews and corrected SQL terminator
 on:
   workflow_dispatch:
   pull_request:
