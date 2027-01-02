@@ -440,9 +440,12 @@ begin
 end;
 $;
 drop trigger if exists brain_job_events_no_mutation on private.brain_job_events;
-create trigger brain_job_events_no_mutation
-before update or delete or truncate on private.brain_job_events
+create trigger brain_job_events_no_row_mutation
+before update or delete on private.brain_job_events
 for each row execute function private.brain_job_events_immutable();
+create trigger brain_job_events_no_truncate
+before truncate on private.brain_job_events
+for each statement execute function private.brain_job_events_immutable();
 
 alter table private.brain_worker_registry enable row level security;
 alter table private.brain_division_limits enable row level security;
