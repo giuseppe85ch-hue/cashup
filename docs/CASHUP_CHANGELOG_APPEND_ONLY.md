@@ -2700,3 +2700,11 @@ undefined
 - RPC founder enqueue subordinata a founder attivo e emergency stop disattivato; RPC worker riservate a `service_role`.
 - Aggiunto `scripts/test-brain-durable-queue.cjs` e script npm `test:brain-durable-queue`.
 - **Limite:** migration non applicata, nessun worker distribuito/attivato, nessun provider o budget configurato; il test è un contract/static test e non sostituisce test PostgreSQL d'integrazione.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DETERMINISTIC-WORKER
+- Aggiunta Edge Function `cashup-brain-worker`: autenticazione con segreto dedicato ad alta entropia, confronto constant-time, service-role esclusivamente server-side, batch massimo 5.
+- Handler allowlist limitato a `cashup.task.review`, deterministico e senza provider AI, chiamate esterne o spesa; task non supportati sono falliti con retry/dead-letter tramite RPC.
+- Aggiunta configurazione `verify_jwt=false` subordinata al segreto applicativo; il segreto deve essere configurato prima di qualsiasi deploy.
+- Esteso il contract test statico per autenticazione, limiti, handler allowlist e firma del claim SQL.
+- **Non deployato e non attivato.** Richiede migration DB applicata e secret configurato; la migration resta branch-only. Il worker non costruisce autonomamente l'intero ecosistema e non abilita autonomia o provider AI.
