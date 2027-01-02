@@ -48,6 +48,10 @@ on:
       - "monetization/**"
       - "scripts/test-global-revenue-prospects.cjs"
       - "scripts/test-global-revenue-registry.cjs"
+      - "scripts/brain-scale-catalogue.mjs"
+      - "scripts/test-brain-scale-catalogue.mjs"
+      - "scripts/brain-scale-catalogue.mjs"
+      - "scripts/test-brain-scale-catalogue.mjs"
       - "scripts/test-*.cjs"
       - "ecosystem/readiness.html"
       - "ecosystem/index.html"
@@ -122,6 +126,7 @@ jobs:
       - name: Run additional CASHUP ecosystem contract suites
         run: |
           set -e
+          npm run test:brain-scale
           npm run test:arcade-expansion
           npm run test:steps-arena
           npm run test:arcade-favorites
