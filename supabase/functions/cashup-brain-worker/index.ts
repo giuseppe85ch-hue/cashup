@@ -25,31 +25,52 @@ type Job = {
   lease_token: string;
 };
 
+const DIVISION_NAMES: Record<number, string> = {
+  1: "core_platform_identity", 2: "movement_steps", 3: "rewards_wallet",
+  4: "main_games", 5: "mini_games", 6: "tournaments_competition",
+  7: "market_seller_deals", 8: "luxury_collectibles", 9: "live_events",
+  10: "social_community", 11: "creator_media", 12: "ai_brain_agents",
+  13: "auto_motorsports", 14: "fishing_outdoor", 15: "kids_family",
+  16: "sports_performance", 17: "simulation_education", 18: "travel_local",
+  19: "food_restaurants", 20: "home_living_energy", 21: "jobs_opportunities",
+  22: "finance_payments", 23: "education_skills", 24: "fragrance_daily",
+  25: "machines_mobility", 26: "electronics_technology", 27: "electric_powertrain",
+  28: "advertising_publishers", 29: "affiliate_partners", 30: "internationalization",
+  31: "trust_safety_legal", 32: "customization_workshop", 33: "maps_discovery",
+};
+
 function executeAllowlistedTask(job: Job): Record<string, unknown> {
-  if (job.task_type !== "cashup.task.review") {
-    throw new Error("unsupported_task_type");
-  }
+  const division = DIVISION_NAMES[job.division_id];
+  if (!division) throw new Error("unknown_division");
   const title = typeof job.payload.title === "string" ? job.payload.title.trim() : "";
   const description = typeof job.payload.description === "string" ? job.payload.description.trim() : "";
   if (title.length < 3 || title.length > 160 || description.length > 4000) {
     throw new Error("invalid_review_payload");
   }
-  return {
-    outcome: "review_prepared",
-    division_id: job.division_id,
-    title,
-    description,
-    checks: [
-      "requirements_present",
-      "scope_and_acceptance_criteria_required",
-      "security_and_privacy_review_required",
-      "cost_and_owner_approval_required_before_external_actions",
-    ],
-    execution_boundary: "deterministic_review_only",
-    external_services_called: false,
-    ai_model_used: false,
-    spend_eur: 0,
-  };
+  if (job.task_type === "cashup.task.review" || job.task_type === "cashup.division.review") {
+    return {
+      outcome: "division_review_prepared", division_id: job.division_id, division,
+      title, description, assigned_role: "specialist_agent",
+      checks: ["requirements_present", "scope_and_acceptance_criteria_required",
+        "security_and_privacy_review_required", "cost_and_owner_approval_required_before_external_actions"],
+      execution_boundary: "deterministic_review_only", external_services_called: false,
+      ai_model_used: false, spend_eur: 0,
+    };
+  }
+  if (job.task_type === "cashup.supervisor.review") {
+    const evidence = Array.isArray(job.payload.evidence) ? job.payload.evidence : [];
+    const acceptance = Array.isArray(job.payload.acceptance_criteria) ? job.payload.acceptance_criteria : [];
+    const missing = acceptance.filter((item) => typeof item === "string" && !evidence.includes(item));
+    return {
+      outcome: missing.length === 0 && acceptance.length > 0 ? "supervisor_review_ready" : "supervisor_review_blocked",
+      division_id: job.division_id, division, title,
+      assigned_role: "division_supervisor", evidence_count: evidence.length,
+      acceptance_criteria_count: acceptance.length, unmet_criteria: missing,
+      human_signoff_required: true, production_change_authorized: false,
+      external_services_called: false, ai_model_used: false, spend_eur: 0,
+    };
+  }
+  throw new Error("unsupported_task_type");
 }
 
 Deno.serve(async (req: Request) => {
