@@ -1,4 +1,4 @@
-name: CASHUP BRAIN scale validation # includes deterministic worker queue contract and dead-letter assertion fix
+name: CASHUP BRAIN scale validation # validates queue SQL, specialist handlers and supervisor reviews
 on:
   workflow_dispatch:
   pull_request:
