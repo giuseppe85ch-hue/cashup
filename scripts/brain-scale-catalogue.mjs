@@ -1,8 +1,8 @@
 export const DIVISION_IDS = Object.freeze(Array.from({ length: 33 }, (_, index) => `division-${String(index + 1).padStart(2, "0")}`));
 const ROLES = Object.freeze(["product_analyst", "qa_engineer", "security_reviewer", "integration_engineer", "documentation"]);
-export const MAX_SYNTHETIC_CATALOGUE_SIZE = 1_000_000_000;
+export const MAX_SYNTHETIC_CATALOGUE_SIZE = 990_000_000_000;
 function validateCount(count, minimum = 1) { if (!Number.isSafeInteger(count) || count < minimum || count > MAX_SYNTHETIC_CATALOGUE_SIZE) throw new Error("invalid_synthetic_catalogue_size"); }
-function profileAt(index) { return { id: `synthetic-agent-${String(index + 1).padStart(10, "0")}`, divisionId: DIVISION_IDS[index % 33], role: ROLES[index % ROLES.length], lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0 }; }
+function profileAt(index) { return { id: `synthetic-agent-${String(index + 1).padStart(12, "0")}`, divisionId: DIVISION_IDS[index % 33], role: ROLES[index % ROLES.length], lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0 }; }
 export function* iterateSyntheticCatalogue(count = MAX_SYNTHETIC_CATALOGUE_SIZE) { validateCount(count, 33); for (let index = 0; index < count; index += 1) yield profileAt(index); }
 export function buildSyntheticCatalogue(count = 100_000) { return [...iterateSyntheticCatalogue(count)]; }
 export function createSyntheticCatalogueManifest(count = MAX_SYNTHETIC_CATALOGUE_SIZE) {
