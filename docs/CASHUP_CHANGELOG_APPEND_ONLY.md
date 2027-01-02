@@ -2773,3 +2773,11 @@ undefined
 - Confermati i gate aperti: audit SQL append-only, weighted fairness e caps, retry esponenziale con jitter, worker identity registry/revocation, cancellation, payload schema version, test PostgreSQL concorrenti/negativi e load test. Rilevato anche disallineamento nel documento staged rollout rispetto ai tre handler presenti nel worker.
 - Creato `docs/CASHUP_BRAIN_QUEUE_TECHNICAL_REVIEW_2027-01-02.md` con evidenze, difetti, decisione NO-GO e sequenza di verifica.
 - Decisione: non applicare migration live, non distribuire worker e non accodare job finché i gate non sono implementati e verificati su staging. Nessun segreto/provider/spesa/autonomia attivati.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-QUEUE-CONTROLS-IMPLEMENTATION-TRANCHE
+- Aggiornata migration branch-only: audit eventi metadata-only append-only (incl. blocco TRUNCATE), registry identità worker stabile/revocabile con scope divisioni e task, batch cap, cursor round-robin e limiti concurrency per divisione.
+- Aggiunti schema version payload=1, cancellazione founder-gated dei job queued/retry_wait, retry esponenziale bounded con jitter e reaper con jitter.
+- Worker Edge Function richiede ora CASHUP_BRAIN_WORKER_ID stabile e registrato; nessun ID casuale per invocazione.
+- Estesi i contract test statici; nessun test PostgreSQL reale è stato eseguito. Nessun migration live, registry provisioning, secret, deploy, enqueue, provider, autonomia o spesa.
+- Gate residui: eseguire test SQL reali e negativi su PostgreSQL staging, provare race/caps/fairness/cancellation/lease, verificare audit e grants, eseguire load test, ottenere CI sul nuovo head e revisione indipendente. Stato NO-GO per live.
