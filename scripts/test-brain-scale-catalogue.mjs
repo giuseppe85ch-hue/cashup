@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildSyntheticCatalogue, iterateSyntheticCatalogue, validateSyntheticCatalogue } from "./brain-scale-catalogue.mjs";
+import { buildSyntheticCatalogue, createSyntheticCatalogueManifest, iterateSyntheticCatalogue, validateSyntheticCatalogue } from "./brain-scale-catalogue.mjs";
 const profiles = buildSyntheticCatalogue(100_000);
 const report100k = validateSyntheticCatalogue(profiles);
 assert.deepEqual(report100k, { profiles: 100_000, divisions: 33, minPerDivision: 3_030, maxPerDivision: 3_031, enabledProfiles: 0, toolEnabledProfiles: 0, budgetedProfiles: 0 });
@@ -9,5 +9,15 @@ assert.throws(() => validateSyntheticCatalogue([{ ...profiles[0], maxSpendEur: 1
 assert.throws(() => buildSyntheticCatalogue(32), /invalid_synthetic_catalogue_size/);
 const report1m = validateSyntheticCatalogue(iterateSyntheticCatalogue(1_000_000), 1_000_000);
 assert.deepEqual(report1m, { profiles: 1_000_000, divisions: 33, minPerDivision: 30_303, maxPerDivision: 30_304, enabledProfiles: 0, toolEnabledProfiles: 0, budgetedProfiles: 0 });
-console.log("PASS: synthetic 100k and 1,000,000 profile catalogues; 33 balanced divisions; zero enabled agents, tools or spend.");
-console.log(JSON.stringify({ report100k, report1m }));
+const manifest100m = createSyntheticCatalogueManifest(100_000_000);
+assert.equal(manifest100m.targetProfiles, 100_000_000);
+assert.equal(manifest100m.divisions, 33);
+assert.equal(manifest100m.distribution.reduce((sum, item) => sum + item.profiles, 0), 100_000_000);
+assert.equal(Math.min(...manifest100m.distribution.map(item => item.profiles)), 3_030_303);
+assert.equal(Math.max(...manifest100m.distribution.map(item => item.profiles)), 3_030_304);
+assert.equal(manifest100m.enabled, false); assert.deepEqual(manifest100m.allowedTools, []); assert.equal(manifest100m.maxSpendEur, 0); assert.equal(manifest100m.materialized, false);
+const sample = [...iterateSyntheticCatalogue(33)];
+assert.equal(sample[0].id, "synthetic-agent-000000001");
+assert.equal(sample[32].id, "synthetic-agent-000000033");
+console.log("PASS: 100k and 1M streaming validation plus 100M lazy catalogue manifest across 33 divisions; zero enabled agents, tools or spend.");
+console.log(JSON.stringify({ report100k, report1m, target100m: { profiles: manifest100m.targetProfiles, divisions: manifest100m.divisions, minPerDivision: 3_030_303, maxPerDivision: 3_030_304, materialized: false } }));
