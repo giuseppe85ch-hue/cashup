@@ -2765,3 +2765,11 @@ undefined
 - Product workspace and expanded contract suites previously passed on commit `0be16ba908e88ee96d829cc01db9ee24249388ca` (run 53229954947); this is prior-head evidence, not a claim that those suites ran on eb8472a.
 - Cross-platform run 53230448974 was pending at the last check; no PASS claim.
 - PR #71 remains open/draft/unmerged. Cloudflare branch preview succeeded on commit 3174ff6; production was not deployed. No Supabase migration, queue enqueue, worker secret/provider, autonomy or spend enabled.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-DURABLE-QUEUE-TECHNICAL-REVIEW
+- Audit tecnico eseguito sui file della PR #71 al commit `7abdd43663f59171ff6e6436d0cd98980d69e953`; PR open/draft/non merged.
+- Sullo stesso head è verificato solo il PASS dependency security run `53231306045`; non risulta un run BRAIN sul medesimo head. I precedenti PASS BRAIN appartengono a commit precedenti.
+- Confermati i gate aperti: audit SQL append-only, weighted fairness e caps, retry esponenziale con jitter, worker identity registry/revocation, cancellation, payload schema version, test PostgreSQL concorrenti/negativi e load test. Rilevato anche disallineamento nel documento staged rollout rispetto ai tre handler presenti nel worker.
+- Creato `docs/CASHUP_BRAIN_QUEUE_TECHNICAL_REVIEW_2027-01-02.md` con evidenze, difetti, decisione NO-GO e sequenza di verifica.
+- Decisione: non applicare migration live, non distribuire worker e non accodare job finché i gate non sono implementati e verificati su staging. Nessun segreto/provider/spesa/autonomia attivati.
