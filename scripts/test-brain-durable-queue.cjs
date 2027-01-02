@@ -71,6 +71,8 @@ for (const fragment of [
   "cashup_brain_claim_jobs",
   "cashup_brain_complete_job",
   "cashup_brain_fail_job",
+  "cashup_brain_reap_expired_jobs",
+  "lease_recovery_failed",
   "cashup.task.review",
   "cashup.division.review",
   "cashup.supervisor.review",
