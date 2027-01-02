@@ -51,3 +51,18 @@ assert.equal(supervisorSamples[32].divisionId, "division-33");
 assert.ok(supervisorSamples.every(item => item.enabled === false && item.allowedTools.length === 0 && item.maxSpendEur === 0 && item.supervisesSyntheticProfilesOnly));
 assert.throws(() => [...iterateSyntheticSupervisors(32)], /invalid_synthetic_supervisor_size/);
 console.log("PASS: 1,000,010 virtual supervisor manifest, 33-division distribution and disabled/no-tool/zero-spend safeguards.");
+
+import { createExpandedSyntheticCatalogueManifest, createExpandedSyntheticSupervisorManifest, iterateExpandedSyntheticSupervisors } from "./brain-scale-catalogue.mjs";
+const expandedAgents = createExpandedSyntheticCatalogueManifest();
+assert.equal(expandedAgents.targetProfiles, "1000000000000000990010");
+assert.equal(expandedAgents.distribution.reduce((sum, item) => sum + BigInt(item.profiles), 0n).toString(), expandedAgents.targetProfiles);
+assert.equal(expandedAgents.enabled, false); assert.deepEqual(expandedAgents.allowedTools, []); assert.equal(expandedAgents.maxSpendEur, 0); assert.equal(expandedAgents.materialized, false);
+const expandedSupervisors = createExpandedSyntheticSupervisorManifest();
+assert.equal(expandedSupervisors.targetSupervisors, "1000000000000000000");
+assert.equal(expandedSupervisors.distribution.reduce((sum, item) => sum + BigInt(item.supervisors), 0n).toString(), expandedSupervisors.targetSupervisors);
+assert.equal(expandedSupervisors.enabled, false); assert.deepEqual(expandedSupervisors.allowedTools, []); assert.equal(expandedSupervisors.maxSpendEur, 0); assert.equal(expandedSupervisors.materialized, false);
+const supervisorSamplesBig = [...iterateExpandedSyntheticSupervisors(33)];
+assert.equal(supervisorSamplesBig.length, 33);
+assert.equal(supervisorSamplesBig[0].id, "synthetic-supervisor-0000000000000000001");
+assert.ok(supervisorSamplesBig.every(item => item.enabled === false && item.allowedTools.length === 0 && item.maxSpendEur === 0));
+console.log("PASS: exact BigInt manifests for expanded specialist and supervisor targets; safe sample iteration and zero-activation safeguards.");
