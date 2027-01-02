@@ -25,3 +25,15 @@ export function validateSyntheticCatalogue(profiles, expectedCount = 100_000) {
   if (total !== expectedCount) throw new Error("catalogue_count_mismatch");
   return { profiles: total, divisions: 33, minPerDivision: Math.min(...counts), maxPerDivision: Math.max(...counts), enabledProfiles: 0, toolEnabledProfiles: 0, budgetedProfiles: 0 };
 }
+
+export const MAX_SYNTHETIC_SUPERVISOR_SIZE = 1_000_010;
+const SUPERVISOR_ROLES = Object.freeze(["division_supervisor","cross_division_coordinator","quality_supervisor","security_supervisor","integration_supervisor","compliance_supervisor","release_supervisor","reliability_supervisor","audit_supervisor","risk_supervisor","performance_supervisor"]);
+export function* iterateSyntheticSupervisors(count = MAX_SYNTHETIC_SUPERVISOR_SIZE) {
+  if (!Number.isSafeInteger(count) || count < 33 || count > MAX_SYNTHETIC_SUPERVISOR_SIZE) throw new Error("invalid_synthetic_supervisor_size");
+  for (let index = 0; index < count; index += 1) yield { id: `synthetic-supervisor-${String(index + 1).padStart(7, "0")}`, divisionId: DIVISION_IDS[index % 33], role: SUPERVISOR_ROLES[index % SUPERVISOR_ROLES.length], lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0, supervisesSyntheticProfilesOnly: true };
+}
+export function createSyntheticSupervisorManifest(count = MAX_SYNTHETIC_SUPERVISOR_SIZE) {
+  if (!Number.isSafeInteger(count) || count < 33 || count > MAX_SYNTHETIC_SUPERVISOR_SIZE) throw new Error("invalid_synthetic_supervisor_size");
+  const base = Math.floor(count / 33), remainder = count % 33;
+  return { targetSupervisors: count, divisions: 33, distribution: DIVISION_IDS.map((divisionId, index) => ({ divisionId, supervisors: base + (index < remainder ? 1 : 0) })), roles: [...SUPERVISOR_ROLES], lifecycleState: "designed", enabled: false, allowedTools: [], maxSpendEur: 0, supervisesSyntheticProfilesOnly: true, materialized: false, generation: "lazy" };
+}
