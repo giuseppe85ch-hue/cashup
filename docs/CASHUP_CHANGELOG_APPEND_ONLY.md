@@ -2723,3 +2723,11 @@ undefined
 - Esteso il contract test statico per i due handler e per i relativi limiti.
 - La precedente CI aveva confermato PASS per cataloghi e simulatore, ma FAIL sul contract test della coda; la causa individuata includeva un'aspettativa di terminazione SQL errata. Nuova CI richiesta, non ancora verificata.
 - **Non deployato:** migration e worker restano nel branch; nessun agente autonomo attivo.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-33-DIVISION-HANDLERS
+- Worker ora include mappatura delle 33 divisioni e handler deterministici per task specialistici e revisioni dei supervisori.
+- La revisione supervisore verifica evidenze rispetto ai criteri forniti e richiede sempre sign-off umano; non autorizza deploy o spese.
+- Corretto il terminatore SQL del corpo PL/pgSQL nella migration della coda; reso più robusto il test del contratto di claim.
+- La CI precedente aveva fallito sul test statico per una discrepanza nell'asserzione del claim; nuova esecuzione avviata dopo la correzione SQL.
+- Nessun deploy o applicazione della migration in produzione; worker e coda restano non attivi.
