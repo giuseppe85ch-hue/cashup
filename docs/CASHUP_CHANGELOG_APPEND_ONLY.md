@@ -2634,3 +2634,12 @@ undefined
 - **Salvaguardie:** tutti i profili virtuali sono designed/disabled, senza strumenti, budget EUR 0; nessun record sintetico scritto su Supabase.
 - **Test aggiornati:** validazione streaming integrale 100k e 1M; target 100M verificato con aritmetica esatta, invarianti di sicurezza e campioni deterministici. CI aggiornata con timeout 15 minuti; esito sul nuovo head da acquisire.
 - **Limite esplicito:** non equivale a 100 milioni di agenti AI attivi, worker concorrenti, throughput verificato o capacità modello. Live baseline precedentemente verificata: 550 planned, 0 task. Nessuna migration/deploy/provider/spesa/autonomia modificata.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-SYNTHETIC-1B-CATALOGUE
+- **Origine:** richiesta utente di estendere il target BRAIN a 1.000.000.000 agenti.
+- **Implementazione nel branch:** generatore lazy esteso fino a un miliardo di definizioni sintetiche; ID deterministici a 10 cifre; manifest compatto senza materializzare il miliardo di oggetti o righe DB.
+- **Distribuzione:** 33 divisioni, 30.303.030–30.303.031 profili ciascuna; ruoli e assegnazioni deterministici.
+- **Salvaguardie:** tutti i profili virtuali sono designed/disabled, senza strumenti, budget EUR 0; nessun record sintetico scritto su Supabase.
+- **Test/CI:** mantenute le verifiche streaming complete 100k e 1M; aggiunti controlli aritmetici 100M e 1B, campioni ID e invarianti; workflow aggiornato. Esito CI sul nuovo head da acquisire.
+- **Limite:** non equivale a un miliardo di agenti live o concorrenti, né dimostra throughput o capacità dei provider. Baseline live precedentemente verificata: 550 profili planned, 0 task. Nessuna migration/deploy/provider/spesa/autonomia modificata.
