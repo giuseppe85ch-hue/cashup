@@ -48,9 +48,24 @@ function executeAllowlistedTask(job: Job): Record<string, unknown> {
     throw new Error("invalid_review_payload");
   }
   if (job.task_type === "cashup.task.review" || job.task_type === "cashup.division.review") {
+    let assignedModuleIds: string[] = [];
+    let acceptanceCriteria: string[] = [];
+    if (job.task_type === "cashup.division.review") {
+      const rawModuleIds = job.payload.module_ids;
+      const rawAcceptance = job.payload.acceptance_criteria;
+      if (!Array.isArray(rawModuleIds) || rawModuleIds.length > 89 ||
+          !rawModuleIds.every((item) => typeof item === "string" && /^[a-z0-9-]{1,80}$/.test(item)) ||
+          !Array.isArray(rawAcceptance) || rawAcceptance.length === 0 || rawAcceptance.length > 20 ||
+          !rawAcceptance.every((item) => typeof item === "string" && item.trim().length > 0 && item.length <= 240)) {
+        throw new Error("invalid_division_review_scope_payload");
+      }
+      assignedModuleIds = rawModuleIds as string[];
+      acceptanceCriteria = rawAcceptance as string[];
+    }
     return {
       outcome: "division_review_prepared", division_id: job.division_id, division,
       title, description, assigned_role: "specialist_agent",
+      assigned_module_ids: assignedModuleIds, acceptance_criteria: acceptanceCriteria,
       checks: ["requirements_present", "scope_and_acceptance_criteria_required",
         "security_and_privacy_review_required", "cost_and_owner_approval_required_before_external_actions"],
       execution_boundary: "deterministic_review_only", external_services_called: false,
