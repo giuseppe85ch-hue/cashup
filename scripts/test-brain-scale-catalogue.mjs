@@ -25,14 +25,14 @@ const manifest990b = createSyntheticCatalogueManifest(990_000_000_000);
 assert.equal(manifest990b.targetProfiles, 990_000_000_000);
 assert.equal(manifest990b.divisions, 33);
 assert.equal(manifest990b.distribution.reduce((sum, item) => sum + item.profiles, 0), 990_000_000_000);
-assert.equal(Math.min(...manifest990b.distribution.map(item => item.profiles)), 30_000_000);
-assert.equal(Math.max(...manifest990b.distribution.map(item => item.profiles)), 30_000_000);
+assert.equal(Math.min(...manifest990b.distribution.map(item => item.profiles)), 30_000_000_000);
+assert.equal(Math.max(...manifest990b.distribution.map(item => item.profiles)), 30_000_000_000);
 assert.equal(manifest990b.enabled, false); assert.deepEqual(manifest990b.allowedTools, []); assert.equal(manifest990b.maxSpendEur, 0); assert.equal(manifest990b.materialized, false);
 const sample = [...iterateSyntheticCatalogue(33)];
 assert.equal(sample[0].id, "synthetic-agent-000000000001");
 assert.equal(sample[32].id, "synthetic-agent-000000000033");
 console.log("PASS: 100k and 1M streaming validation plus 100M, 1B and 990B lazy manifests across 33 divisions; zero enabled agents, tools or spend.");
-console.log(JSON.stringify({ report100k, report1m, target100m: { profiles: manifest100m.targetProfiles }, target1b: { profiles: manifest1b.targetProfiles }, target990b: { profiles: manifest990b.targetProfiles, divisions: manifest990b.divisions, profilesPerDivision: 30_000_000, materialized: false } }));
+console.log(JSON.stringify({ report100k, report1m, target100m: { profiles: manifest100m.targetProfiles }, target1b: { profiles: manifest1b.targetProfiles }, target990b: { profiles: manifest990b.targetProfiles, divisions: manifest990b.divisions, profilesPerDivision: 30_000_000_000, materialized: false } }));
 
 import { createSyntheticSupervisorManifest, iterateSyntheticSupervisors } from "./brain-scale-catalogue.mjs";
 const supervisorManifest = createSyntheticSupervisorManifest();
