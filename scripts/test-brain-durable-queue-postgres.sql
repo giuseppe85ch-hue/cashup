@@ -122,15 +122,21 @@ BEGIN
     RAISE EXCEPTION 'null claim limit was accepted';
   EXCEPTION WHEN invalid_parameter_value THEN NULL;
   END;
-  UPDATE public.brain_settings SET setting_value='true'::jsonb WHERE setting_key='emergency_stop';
+END $$;
+RESET ROLE;
+
+UPDATE public.brain_settings SET setting_value='true'::jsonb WHERE setting_key='emergency_stop';
+SET ROLE service_role;
+DO $$
+BEGIN
   BEGIN
     PERFORM * FROM public.cashup_brain_claim_jobs('worker-test-001',1,120);
     RAISE EXCEPTION 'emergency stop did not block claims';
   EXCEPTION WHEN object_not_in_prerequisite_state THEN NULL;
   END;
-  UPDATE public.brain_settings SET setting_value='false'::jsonb WHERE setting_key='emergency_stop';
 END $$;
 RESET ROLE;
+UPDATE public.brain_settings SET setting_value='false'::jsonb WHERE setting_key='emergency_stop';
 
 UPDATE private.brain_worker_registry SET active=false,revoked_at=now() WHERE worker_id='worker-test-001';
 SET ROLE service_role;
