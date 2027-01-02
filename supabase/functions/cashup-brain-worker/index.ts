@@ -116,6 +116,8 @@ Deno.serve(async (req: Request) => {
   if (!Number.isInteger(requested) || requested < 1 || requested > 5) {
     return json({ error: "invalid_limit", allowed: "1-5" }, 400);
   }
+  const { data: reaped, error: reapError } = await client.rpc("cashup_brain_reap_expired_jobs", { p_limit: 50 });
+  if (reapError) return json({ error: "lease_recovery_failed" }, 503);
   const workerId = Deno.env.get("CASHUP_BRAIN_WORKER_ID") ?? "";
   if (!/^[A-Za-z0-9_.:-]{3,120}$/.test(workerId)) {
     return json({ error: "worker_identity_configuration_missing" }, 503);
@@ -142,6 +144,6 @@ Deno.serve(async (req: Request) => {
       outcomes.push({ job_id: job.id, status: failError ? "failure_record_error" : (failed ?? "lease_rejected"), error: message });
     }
   }
-  return json({ service: "CASHUP BRAIN worker", worker_id: workerId, claimed: (jobs ?? []).length, outcomes,
+  return json({ service: "CASHUP BRAIN worker", worker_id: workerId, reaped: reaped ?? 0, claimed: (jobs ?? []).length, outcomes,
     execution: "allowlisted_deterministic_handlers_only", ai_model_used: false, external_services_called: false, spend_eur: 0 });
 });
