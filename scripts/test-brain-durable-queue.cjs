@@ -26,10 +26,13 @@ assert.equal((sql.match(/security definer/gi) || []).length, 6, "All six RPCs mu
 assert.match(sql, /p_limit not between 1 and 20/);
 assert.match(sql, /p_lease_seconds not between 15 and 900/);
 assert.match(sql, /p_retry_seconds not between 1 and 86400/);
-const claimFunction = sql.match(/create or replace function public\\.cashup_brain_claim_jobs\\([\\s\\S]*?as \\$\\$([\\s\\S]*?)\\$\\$;/i);
-assert.ok(claimFunction, "Claim RPC definition must be present");
-assert.ok(claimFunction[1].includes("brain_emergency_stop_enabled"), "Emergency stop must be checked inside the worker claim RPC, not only on enqueue");
-assert.ok(claimFunction[1].indexOf("brain_emergency_stop_enabled") < claimFunction[1].indexOf("return query"), "Emergency stop must block before any job is claimed");
+const claimStart = sql.indexOf("create or replace function public.cashup_brain_claim_jobs(");
+const claimBodyStart = sql.indexOf("as $", claimStart) + "as $".length;
+const claimBodyEnd = sql.indexOf("$;", claimBodyStart);
+assert.ok(claimStart >= 0 && claimBodyStart >= "as $".length && claimBodyEnd > claimBodyStart, "Claim RPC definition must be present");
+const claimBody = sql.slice(claimBodyStart, claimBodyEnd);
+assert.ok(claimBody.includes("brain_emergency_stop_enabled"), "Emergency stop must be checked inside the worker claim RPC, not only on enqueue");
+assert.ok(claimBody.indexOf("brain_emergency_stop_enabled") < claimBody.indexOf("return query"), "Emergency stop must block before any job is claimed");
 assert.match(sql, /max_attempts integer not null default 10/);
 
 const worker = fs.readFileSync("supabase/functions/cashup-brain-worker/index.ts", "utf8");
