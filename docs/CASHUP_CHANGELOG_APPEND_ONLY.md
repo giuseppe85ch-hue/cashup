@@ -2708,3 +2708,9 @@ undefined
 - Aggiunta configurazione `verify_jwt=false` subordinata al segreto applicativo; il segreto deve essere configurato prima di qualsiasi deploy.
 - Esteso il contract test statico per autenticazione, limiti, handler allowlist e firma del claim SQL.
 - **Non deployato e non attivato.** Richiede migration DB applicata e secret configurato; la migration resta branch-only. Il worker non costruisce autonomamente l'intero ecosistema e non abilita autonomia o provider AI.
+
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-WORKER-STAGED-ROLLOUT
+- Documentato il rollout a gate per staging, integrazione PostgreSQL, segreto worker, canary e approvazione umana prima della produzione.
+- Il worker resta limitato all'handler deterministico `cashup.task.review`, massimo 5 job per invocazione.
+- Nessuna attivazione live: migration non applicata, Edge Function non distribuita, segreto non configurato, nessuna schedulazione worker.
