@@ -1,0 +1,33 @@
+name: CASHUP BRAIN scale validation
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main, "integration/**", "feature/**", "fix/**"]
+    paths:
+      - "scripts/brain-scale-catalogue.mjs"
+      - "scripts/test-brain-scale-catalogue.mjs"
+      - "package.json"
+      - ".github/workflows/brain-scale-validation.yml"
+  push:
+    branches: ["integration/**", "feature/**", "fix/**", "security/**"]
+    paths:
+      - "scripts/brain-scale-catalogue.mjs"
+      - "scripts/test-brain-scale-catalogue.mjs"
+      - "package.json"
+      - ".github/workflows/brain-scale-validation.yml"
+permissions:
+  contents: read
+concurrency:
+  group: cashup-brain-scale-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  synthetic-catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate 100,000 synthetic profiles across 33 divisions
+        run: node scripts/test-brain-scale-catalogue.mjs
