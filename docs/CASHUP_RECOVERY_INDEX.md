@@ -1718,3 +1718,10 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - La suite PostgreSQL copre migration, idempotenza, round-robin, worker scopes/revocation, cap divisionale, lease fencing, retry+jitter, cancellation, emergency stop, grants e audit immutabile.
 - Non è Supabase staging o live worker. Migration Supabase non applicata; worker non deployato; nessun registry ID/secret/provider configurato. Restano gate Supabase staging, load testing e review indipendente.
 - Changelog append-only: CASHUP-20270102-BRAIN-QUEUE-POSTGRES-INTEGRATION-PASS.
+
+
+## 2027-01-02 — Direttiva sviluppo integrale senza rinvii
+- Nuovo programma: [CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md](CASHUP_INTEGRAL_NO_DEFER_DEVELOPMENT_PROGRAM_2027-01-02.md).
+- Direttiva: sviluppare l'intero ecosistema senza riduzione dello scope e senza rinvii discrezionali; 17 stream di lavoro paralleli, item tracciati e verificati.
+- Vincoli invariati: nessuna spesa/provider/contratto o azione live non approvata; sicurezza, privacy, licenze, compliance e release gates obbligatori.
+- Stato: direttiva e programma registrati; non equivale a completamento degli stream o attivazione operativa.
