@@ -1671,12 +1671,12 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 
 ## Snapshot operativo 2027-01-02 — branch BRAIN e task plan
 - Branch: `feature/brain-15000-agent-expansion-2027-01-02`; PR #71 open, draft, not merged.
-- PR head verificato: `0be16ba908e88ee96d829cc01db9ee24249388ca`. Ricontrollare sempre head e CI prima di riprendere.
+- PR head verificato al checkpoint corrente: `eb8472a816447342de042b2d33f57ee316347310`. Ricontrollare sempre head e CI prima di riprendere.
 - Target sintetici agenti e supervisori: entrambi identici, `9e100000000000`, forma simbolica esatta di 9 seguito da 100.000.000.000 zeri. Nessuna materializzazione o attivazione.
 - Registri canonici verificati: 89 moduli in `ecosystem/modules.json`; 89 mapping univoci in `ecosystem/module-economic-traceability.json`; 33 divisioni in `ecosystem/cost-funding-matrix.json`.
 - Planner dry-run: `scripts/brain-division-task-planner.mjs`, test `scripts/test-brain-division-task-planner.mjs`; produce 33 incarichi specialistici e 33 template di supervisione subordinati alle prove degli specialisti. Non accoda task né avvia worker.
 - CI BRAIN sul commit `d560192deec76c7aa568d6436dc5293b4801a35b`: synthetic-catalogue job PASS, incluse task planner, queue simulator e durable worker contract.
-- Il commit `321451f42bf58a7f1be66d56fdadece9dfbd457b` ha rilevato una lacuna nella copertura CI: `test:brain-durable-queue` non era invocato dal workflow product-workspaces. Correzione registrata nel commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`; la nuova esecuzione ha superato product-workspaces e ecosystem-expanded-contracts nel run 53229954947; dependency security PASS nel run 53229954949. Cross-platform run 53229954946 resta pending.
+- Il commit `321451f42bf58a7f1be66d56fdadece9dfbd457b` ha rilevato una lacuna nella copertura CI: `test:brain-durable-queue` non era invocato dal workflow product-workspaces. Correzione registrata nel commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`; la nuova esecuzione ha superato product-workspaces e ecosystem-expanded-contracts nel run 53229954947; dependency security PASS nel run 53229954949. Cross-platform run 53230448974 resta pending.
 - Nessuna migration applicata, nessun worker/secret/provider attivato, nessun deploy o spesa. Non dichiarare lavoro agentico in background.
 
 
@@ -1685,3 +1685,13 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - `CASHUP dependency security verification`, run 53229954949: job audit PASS.
 - `CASHUP cross-platform checks`, run 53229954946: ancora pending, nessun job disponibile al controllo.
 - PR #71 rimane open/draft/unmerged. Non promuovere i risultati di queste suite a prova di QA manuale su device o completamento di tutte le divisioni.
+
+
+## Queue SQL safety checkpoint — head PR eb8472a (2 gennaio 2027)
+- Ricostruita la migration `20270102010000_cashup_brain_durable_worker_queue.sql` dopo aver trovato duplicati RPC e claim regex troncata; ora contiene esattamente sei RPC univoche e il claim blocca con emergency-stop prima del RETURN QUERY.
+- Test statico ampliato per verificare sei RPC univoche e il guard nel corpo claim.
+- BRAIN scale validation run 53230448853: PASS, job synthetic-catalogue.
+- Dependency security run 53230448856: PASS, job audit.
+- Product workspace + ecosystem-expanded-contracts run 53229954947: PASS sul commit precedente 0be16ba.
+- Cross-platform run 53230448974: pending al controllo.
+- La migration resta branch-only/non applicata; non ci sono worker o queue live. Mancano ancora test PostgreSQL reali, fairness/caps, audit append-only, cancellation e worker registry.
