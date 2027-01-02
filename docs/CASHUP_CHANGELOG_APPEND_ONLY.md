@@ -2673,3 +2673,12 @@ undefined
 - **Salvaguardie:** tutti designed/disabled, nessuno strumento, budget EUR 0; supervisione limitata ai profili sintetici; nessuna materializzazione massiva o scrittura Supabase.
 - **Test:** aggiunti controlli manifest, distribuzione, campioni ID e invarianti di sicurezza; esito CI sul commit finale da verificare.
 - **Limite:** non sono supervisori AI attivi né processi in esecuzione. Nessun worker/provider, migrazione, deploy, autonomia o spesa attivati.
+
+## 2027-01-02 — CASHUP-20270102-BRAIN-EXPANDED-AGENT-SUPERVISOR-TARGETS
+- **Origine:** richiesta utente di fissare 1.000.000.000.000.000.000 supervisori e aggiungere 1.000.000.000.000.000.000.010 profili specialistici al precedente target di 990.000.000.000.
+- **Target specialistico risultante:** 1.000.000.000.000.000.990.010 profili virtuali.
+- **Target supervisori:** 1.000.000.000.000.000.000 profili virtuali.
+- **Implementazione:** manifest BigInt esatti, conteggi serializzati come stringhe decimali e distribuzione aritmetica sulle 33 divisioni; campionamento iterabile limitato alla precisione intera sicura.
+- **Salvaguardie:** designed/disabled, zero strumenti, EUR 0, non materializzati; nessun record Supabase, worker/provider, migrazione, deploy o autonomia attivata.
+- **Test:** controlli BigInt per totale e distribuzione, campioni e invarianti; CI sull'head finale da verificare.
+- **Limite:** cataloghi virtuali, non agenti AI effettivi o supervisori operativi.
