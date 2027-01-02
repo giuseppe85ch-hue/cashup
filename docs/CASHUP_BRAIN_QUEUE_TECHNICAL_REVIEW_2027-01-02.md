@@ -26,3 +26,15 @@ Stato: audit del codice e dei gate; nessuna modifica al database live, nessun de
 
 ## Limiti di questa verifica
 Questo documento registra solo file e metadati letti dal branch e i workflow run restituiti per l'head indicato. Non certifica che il codice sia corretto in ogni scenario e non dichiara agenti o supervisori attivi. Nessun segreto, provider AI, spesa o autonomia è stato configurato o attivato.
+
+
+## Follow-up implementation tranche — 2 January 2027
+The branch now contains an initial implementation for several previously open gates:
+- metadata-only lifecycle audit with mutation/truncate guard;
+- stable registered worker identity, revocation flag, division/task allowlists and batch cap;
+- serialized round-robin division dispatch plus per-division active-job limits;
+- explicit payload schema version 1;
+- founder cancellation before lease;
+- bounded exponential retry with jitter.
+
+These are code-level additions, not verified database behavior. The static contract test was expanded, but no PostgreSQL integration/concurrency/negative-privilege test has yet run. Registry provisioning and worker secret configuration are intentionally absent; no migration/deploy/enqueue has occurred. The technical decision remains **NO-GO** until SQL syntax and behavior are proven against an isolated PostgreSQL/Supabase staging project, security grants are tested, load limits are measured, and the worker rollout document is kept aligned.
