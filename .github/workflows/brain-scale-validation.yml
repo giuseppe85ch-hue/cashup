@@ -8,6 +8,8 @@ on:
       - "scripts/test-brain-scale-catalogue.mjs"
       - "scripts/brain-queue-runtime.mjs"
       - "scripts/test-brain-queue-runtime.mjs"
+      - "scripts/test-brain-durable-queue.cjs"
+      - "supabase/migrations/*brain_durable_worker_queue.sql"
       - "package.json"
       - ".github/workflows/brain-scale-validation.yml"
   push:
@@ -37,3 +39,5 @@ jobs:
         run: node scripts/test-brain-scale-catalogue.mjs
       - name: Validate in-memory queue safety simulator
         run: node scripts/test-brain-queue-runtime.mjs
+      - name: Validate durable worker queue security contract
+        run: npm run test:brain-durable-queue
