@@ -6,7 +6,7 @@ Status: implementation proposal in branch only. No production migration or deplo
 - Private durable queue migration with idempotency, atomic claims, leases, heartbeats, retries and dead-letter.
 - Edge Function `cashup-brain-worker` with dedicated secret authentication and server-side service-role client.
 - Batch cap of five jobs per invocation.
-- Only allowlisted handler `cashup.task.review`; deterministic review preparation, no AI provider, external calls or spend.
+- Three allowlisted deterministic handlers: `cashup.task.review`, `cashup.division.review`, and `cashup.supervisor.review`; no AI provider, external calls or spend.
 - Static contract test wired into the BRAIN scale validation workflow.
 
 ## Required gates before any live activation
@@ -21,14 +21,14 @@ Status: implementation proposal in branch only. No production migration or deplo
 
 ## Current hard limits
 - The worker claims at most 5 jobs per invocation and the SQL claim RPC caps each call at 20.
-- Only `cashup.task.review` is implemented. Unsupported task types fail closed and enter retry/dead-letter handling.
+- Only the three named review handlers are implemented. Unsupported task types fail closed and enter retry/dead-letter handling.
 - This is not a general autonomous coding agent and does not complete the CASHUP ecosystem by itself.
 - No worker has been deployed or started; no migration has been applied; no AI provider or spending has been enabled.
 
 ## Acceptance criteria for the next implementation tranche
 - PostgreSQL integration suite passes against staging.
-- Worker auth, secret rotation, stale-lease rejection and emergency-stop behavior are proven.
-- Division-level queue fairness and concurrency limits are implemented.
+- Worker auth, secret rotation, stale-lease rejection and emergency-stop behavior still require PostgreSQL/staging proof.
+- Round-robin division dispatch and per-division concurrency caps are implemented in branch; database concurrency behavior still requires PostgreSQL tests.
 - Each business task has a named handler, required inputs, output schema, tests and a human acceptance criterion.
 
 
