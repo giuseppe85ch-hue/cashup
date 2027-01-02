@@ -26,3 +26,12 @@ Test aggiunti per i totali esatti tramite BigInt, somma delle 33 quote, campiona
 - Questo aggiornamento modifica il target di catalogo, non crea processi agentici né avvia worker. I profili restano virtuali, disabled, senza strumenti e con budget EUR 0.
 - Esecuzione parallela: il piano delle 33 divisioni e dei 7 track trasversali resta la matrice di assegnazione; il worker attuale gestisce soltanto task deterministici allowlisted, batch massimo 5. La coda SQL e il secret worker non sono attivati in produzione; non risultano task reali inseriti né worker in esecuzione.
 - Nessun deploy, migrazione live, provider AI, spesa o autonomia è autorizzato da questo aggiornamento. La validazione CI sull'head risultante è necessaria prima di ogni ulteriore gate.
+
+
+## Append-only update — target simbolico 9 seguito da 100 miliardi di zeri (2 gennaio 2027)
+- Target agenti specialistici e target supervisori: **identici**, entrambi rappresentati in forma compatta come `9e100000000000`, cioè esattamente (9 \times 10^{100.000.000.000}), equivalente a 9 seguito da 100.000.000.000 zeri.
+- Non viene generata una stringa fisica con 100 miliardi di zeri e non vengono materializzati record o processi a tale scala. La forma compatta è la rappresentazione canonica del target.
+- Distribuzione esatta sulle 33 divisioni: poiché (10^N \equiv 1 \pmod{33}) per (N=100.000.000.000), il resto è 9. Le prime 9 divisioni ricevono simbolicamente (q+1), le altre 24 ricevono (q), dove (q=3(10^N-1)/11). Le espressioni sono conservate come stringhe, senza tentare di espanderle.
+- Il codice e i test verificano l'uguaglianza dei due target, le 33 quote simboliche e le salvaguardie: profili disabled, nessuno strumento, budget EUR 0, non materializzati.
+- Questo aggiornamento riguarda esclusivamente la scala del catalogo. Non avvia agenti AI o supervisori reali, non crea worker, non inserisce task e non avvia esecuzione concorrente. Il worker disponibile resta limitato ai task deterministici allowlisted e a batch massimi di 5.
+- Nessuna migrazione Supabase, secret, provider AI, autonomia, spesa o deploy è stata attivata. L'esecuzione effettiva in parallelo richiede ancora queue/worker configurati e autorizzazione esplicita per l'ambiente.
