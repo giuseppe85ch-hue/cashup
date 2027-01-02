@@ -46,7 +46,7 @@ const required = [
 ];
 for (const fragment of required) assert.ok(sql.toLowerCase().includes(fragment.toLowerCase()), `Missing queue invariant: ${fragment}`);
 assert.equal((sql.match(/security definer/gi) || []).length, 8, "Seven public RPCs plus the private audit trigger must be SECURITY DEFINER");
-const rpcNames = [...sql.matchAll(/create or replace function (public\\.[^(]+)/gi)].map((match) => match[1].trim());
+const rpcNames = [...sql.matchAll(/create or replace function public[.]([^(]+)/gi)].map((match) => `public.${match[1].trim()}`);
 assert.equal(rpcNames.length, 7, "Migration must define exactly seven public queue RPCs");
 assert.equal(new Set(rpcNames).size, 7, "Public queue RPC definitions must not be duplicated");
 assert.match(sql, /p_limit not between 1 and 20/);
