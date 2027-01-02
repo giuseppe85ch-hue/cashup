@@ -30,3 +30,13 @@ Status: implementation proposal in branch only. No production migration or deplo
 - Worker auth, secret rotation, stale-lease rejection and emergency-stop behavior are proven.
 - Division-level queue fairness and concurrency limits are implemented.
 - Each business task has a named handler, required inputs, output schema, tests and a human acceptance criterion.
+
+
+## Queue controls implemented in branch — 2 gennaio 2027
+- Worker identity is now stable and must be present in `CASHUP_BRAIN_WORKER_ID`; claim requires an active row in `private.brain_worker_registry`, scoped division/task allowlists and a registered batch cap. Revocation is an update to the registry row; no worker can self-register.
+- Claim dispatch rotates divisions using a transaction-locked cursor and enforces per-division active-job caps.
+- Metadata-only append-only event table records job lifecycle transitions; payload/result/error content is not copied. UPDATE, DELETE and TRUNCATE are blocked by trigger.
+- Payload schema version 1 is explicit; founder-gated cancellation is limited to queued/retry-wait jobs; retries use bounded exponential backoff with jitter.
+- The contract test checks source-level invariants only. PostgreSQL integration, privilege-negative tests, race/load tests and staging canary remain required.
+- Before staging, provision a least-privilege worker registry row with an explicit worker ID, approved division IDs, approved task types and max batch. Do not copy service-role credentials or worker secrets into the repository. No registry row or secret is provisioned by this commit.
+- Migration remains unapplied and worker remains undeployed. NO-GO for live activation until real PostgreSQL verification and independent review.
