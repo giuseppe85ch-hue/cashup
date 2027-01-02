@@ -3,6 +3,24 @@ const assert = require("node:assert/strict");
 const sql = fs.readFileSync("supabase/migrations/20270102010000_cashup_brain_durable_worker_queue.sql", "utf8");
 const required = [
   "create table if not exists private.brain_jobs",
+  "payload_schema_version smallint not null default 1",
+  "create table if not exists private.brain_worker_registry",
+  "create table if not exists private.brain_division_limits",
+  "create table if not exists private.brain_dispatch_cursor",
+  "create table if not exists private.brain_job_events",
+  "create trigger brain_jobs_audit_after_change",
+  "create trigger brain_job_events_no_mutation",
+  "brain_job_events_are_append_only",
+  "worker_identity_not_registered_or_revoked",
+  "allowed_divisions",
+  "allowed_task_types",
+  "max_active_jobs",
+  "order by mod(j.division_id-v_last_division+33,33)",
+  "create or replace function public.cashup_brain_cancel_job",
+  "set status='cancelled'",
+  "power(2,least(attempts-1,8))",
+  "(0.5+random())",
+  "current_setting('request.jwt.claim.role',true)",
   "idempotency_key text not null unique",
   "division_id smallint not null check (division_id between 1 and 33)",
   "attempts integer not null default 0 check (attempts between 0 and 10)",
@@ -22,9 +40,9 @@ const required = [
   "grant execute on function public.cashup_brain_reap_expired_jobs(integer) to service_role",
 ];
 for (const fragment of required) assert.ok(sql.toLowerCase().includes(fragment.toLowerCase()), `Missing queue invariant: ${fragment}`);
-assert.equal((sql.match(/security definer/gi) || []).length, 6, "All six RPCs must be SECURITY DEFINER");
+assert.equal((sql.match(/security definer/gi) || []).length, 7, "All seven public RPCs must be SECURITY DEFINER");
 const rpcNames = [...sql.matchAll(/create or replace function ([^(]+)/gi)].map((match) => match[1].trim());
-assert.equal(rpcNames.length, 6, "Migration must define exactly six queue RPCs");
+assert.equal(rpcNames.length, 7, "Migration must define exactly seven queue RPCs");
 assert.equal(new Set(rpcNames).size, 6, "Queue RPC definitions must not be duplicated");
 assert.match(sql, /p_limit not between 1 and 20/);
 assert.match(sql, /p_lease_seconds not between 15 and 900/);
@@ -41,6 +59,8 @@ assert.match(sql, /max_attempts integer not null default 10/);
 const worker = fs.readFileSync("supabase/functions/cashup-brain-worker/index.ts", "utf8");
 for (const fragment of [
   "CASHUP_BRAIN_WORKER_SECRET",
+  "CASHUP_BRAIN_WORKER_ID",
+  "worker_identity_configuration_missing",
   "x-cashup-worker-secret",
   "constantTimeEqual",
   "cashup_brain_claim_jobs",
@@ -69,4 +89,13 @@ for (const fragment of [
 ]) assert.ok(worker.includes(fragment), `Missing worker safeguard: ${fragment}`);
 assert.ok(sql.includes("returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;"), "Claim RPC must return the lease fields");
 assert.ok(sql.includes("returning j.id,j.division_id,j.task_type,j.payload,j.priority,j.attempts,j.lease_token,j.lease_expires_at;\nend;\n$$;"), "Claim RPC must close its PL/pgSQL body");
+
+const auditStart = sql.indexOf("create or replace function private.brain_jobs_audit_event()");
+const immutableStart = sql.indexOf("create or replace function private.brain_job_events_immutable()");
+assert.ok(auditStart >= 0 && immutableStart > auditStart, "Append-only metadata audit functions must exist");
+const claim = sql.slice(sql.indexOf("create or replace function public.cashup_brain_claim_jobs("), sql.indexOf("create or replace function public.cashup_brain_heartbeat_job("));
+assert.ok(claim.includes("private.brain_worker_registry"), "Claim must require a registered worker");
+assert.ok(claim.includes("private.brain_division_limits"), "Claim must enforce per-division concurrency caps");
+assert.ok(claim.includes("for update"), "Claim must serialize round-robin dispatch cursor");
+assert.ok(claim.indexOf("brain_emergency_stop_enabled") < claim.indexOf("select last_division"), "Emergency stop must block before dispatch/claim");
 console.log("CASHUP BRAIN durable queue and worker contract: PASS");
