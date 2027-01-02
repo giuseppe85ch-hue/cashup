@@ -59,6 +59,7 @@ assert.equal(expandedAgents.distribution.reduce((sum, item) => sum + BigInt(item
 assert.equal(expandedAgents.enabled, false); assert.deepEqual(expandedAgents.allowedTools, []); assert.equal(expandedAgents.maxSpendEur, 0); assert.equal(expandedAgents.materialized, false);
 const expandedSupervisors = createExpandedSyntheticSupervisorManifest();
 assert.equal(expandedSupervisors.targetSupervisors, "900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
+assert.equal(expandedAgents.targetProfiles, expandedSupervisors.targetSupervisors);
 assert.equal(expandedSupervisors.distribution.reduce((sum, item) => sum + BigInt(item.supervisors), 0n).toString(), expandedSupervisors.targetSupervisors);
 assert.equal(expandedSupervisors.enabled, false); assert.deepEqual(expandedSupervisors.allowedTools, []); assert.equal(expandedSupervisors.maxSpendEur, 0); assert.equal(expandedSupervisors.materialized, false);
 const supervisorSamplesBig = [...iterateExpandedSyntheticSupervisors(33)];
