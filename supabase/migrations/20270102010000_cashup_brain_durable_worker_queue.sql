@@ -355,7 +355,7 @@ grant execute on function public.cashup_brain_complete_job(uuid,text,uuid,jsonb)
 grant execute on function public.cashup_brain_fail_job(uuid,text,uuid,text,integer) to service_role;
 grant execute on function public.cashup_brain_reap_expired_jobs(integer) to service_role;
 ),
-  allowed_divisions smallint[] not null check (cardinality(allowed_divisions) between 1 and 33),
+  allowed_divisions smallint[] not null check (cardinality(allowed_divisions) between 1 and 33 and allowed_divisions <@ ARRAY[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33]::smallint[]),
   allowed_task_types text[] not null check (cardinality(allowed_task_types) between 1 and 20),
   max_batch integer not null default 5 check (max_batch between 1 and 5),
   active boolean not null default true,
@@ -420,7 +420,7 @@ begin
     return new;
   end if;
   insert into private.brain_job_events(job_id,event_type,division_id,worker_id,old_status,new_status,attempts,payload_schema_version)
-  values(new.id,v_event,new.division_id,new.lease_owner,case when tg_op='INSERT' then null else old.status end,
+  values(new.id,v_event,new.division_id,case when tg_op='INSERT' then new.lease_owner else coalesce(new.lease_owner,old.lease_owner) end,case when tg_op='INSERT' then null else old.status end,
     new.status,new.attempts,new.payload_schema_version);
   return new;
 end;
@@ -441,7 +441,7 @@ end;
 $;
 drop trigger if exists brain_job_events_no_mutation on private.brain_job_events;
 create trigger brain_job_events_no_mutation
-before update or delete on private.brain_job_events
+before update or delete or truncate on private.brain_job_events
 for each row execute function private.brain_job_events_immutable();
 
 alter table private.brain_worker_registry enable row level security;
