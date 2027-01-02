@@ -52,13 +52,17 @@ assert.ok(supervisorSamples.every(item => item.enabled === false && item.allowed
 assert.throws(() => [...iterateSyntheticSupervisors(32)], /invalid_synthetic_supervisor_size/);
 console.log("PASS: 1,000,010 virtual supervisor manifest, 33-division distribution and disabled/no-tool/zero-spend safeguards.");
 
-import { createExpandedSyntheticCatalogueManifest, createExpandedSyntheticSupervisorManifest, iterateExpandedSyntheticSupervisors } from "./brain-scale-catalogue.mjs";
+import { EXPANDED_SYNTHETIC_AGENT_TARGET, EXPANDED_SYNTHETIC_SUPERVISOR_TARGET, createExpandedSyntheticCatalogueManifest, createExpandedSyntheticSupervisorManifest, iterateExpandedSyntheticSupervisors } from "./brain-scale-catalogue.mjs";
 const expandedAgents = createExpandedSyntheticCatalogueManifest();
-assert.equal(expandedAgents.targetProfiles, "900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
+assert.equal(expandedAgents.targetProfiles, EXPANDED_SYNTHETIC_AGENT_TARGET);
 assert.equal(expandedAgents.distribution.reduce((sum, item) => sum + BigInt(item.profiles), 0n).toString(), expandedAgents.targetProfiles);
 assert.equal(expandedAgents.enabled, false); assert.deepEqual(expandedAgents.allowedTools, []); assert.equal(expandedAgents.maxSpendEur, 0); assert.equal(expandedAgents.materialized, false);
 const expandedSupervisors = createExpandedSyntheticSupervisorManifest();
-assert.equal(expandedSupervisors.targetSupervisors, "900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
+assert.equal(expandedSupervisors.targetSupervisors, EXPANDED_SYNTHETIC_SUPERVISOR_TARGET);
+assert.equal(EXPANDED_SYNTHETIC_AGENT_TARGET, "900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
+assert.equal(EXPANDED_SYNTHETIC_SUPERVISOR_TARGET, "900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
+assert.equal(EXPANDED_SYNTHETIC_AGENT_TARGET.length, 501);
+assert.equal(EXPANDED_SYNTHETIC_SUPERVISOR_TARGET.length, 501);
 assert.equal(expandedAgents.targetProfiles, expandedSupervisors.targetSupervisors);
 assert.equal(expandedSupervisors.distribution.reduce((sum, item) => sum + BigInt(item.supervisors), 0n).toString(), expandedSupervisors.targetSupervisors);
 assert.equal(expandedSupervisors.enabled, false); assert.deepEqual(expandedSupervisors.allowedTools, []); assert.equal(expandedSupervisors.maxSpendEur, 0); assert.equal(expandedSupervisors.materialized, false);
