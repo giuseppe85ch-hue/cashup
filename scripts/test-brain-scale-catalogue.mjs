@@ -54,11 +54,11 @@ console.log("PASS: 1,000,010 virtual supervisor manifest, 33-division distributi
 
 import { createExpandedSyntheticCatalogueManifest, createExpandedSyntheticSupervisorManifest, iterateExpandedSyntheticSupervisors } from "./brain-scale-catalogue.mjs";
 const expandedAgents = createExpandedSyntheticCatalogueManifest();
-assert.equal(expandedAgents.targetProfiles, "1000000000000000990010");
+assert.equal(expandedAgents.targetProfiles, "900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
 assert.equal(expandedAgents.distribution.reduce((sum, item) => sum + BigInt(item.profiles), 0n).toString(), expandedAgents.targetProfiles);
 assert.equal(expandedAgents.enabled, false); assert.deepEqual(expandedAgents.allowedTools, []); assert.equal(expandedAgents.maxSpendEur, 0); assert.equal(expandedAgents.materialized, false);
 const expandedSupervisors = createExpandedSyntheticSupervisorManifest();
-assert.equal(expandedSupervisors.targetSupervisors, "1000000000000000000");
+assert.equal(expandedSupervisors.targetSupervisors, "900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000");
 assert.equal(expandedSupervisors.distribution.reduce((sum, item) => sum + BigInt(item.supervisors), 0n).toString(), expandedSupervisors.targetSupervisors);
 assert.equal(expandedSupervisors.enabled, false); assert.deepEqual(expandedSupervisors.allowedTools, []); assert.equal(expandedSupervisors.maxSpendEur, 0); assert.equal(expandedSupervisors.materialized, false);
 const supervisorSamplesBig = [...iterateExpandedSyntheticSupervisors(33)];
