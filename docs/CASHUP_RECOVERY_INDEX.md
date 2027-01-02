@@ -1695,3 +1695,11 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - Product workspace + ecosystem-expanded-contracts run 53229954947: PASS sul commit precedente 0be16ba.
 - Cross-platform run 53230448974: pending al controllo.
 - La migration resta branch-only/non applicata; non ci sono worker o queue live. Mancano ancora test PostgreSQL reali, fairness/caps, audit append-only, cancellation e worker registry.
+
+
+## Audit BRAIN queue — 2 gennaio 2027
+- Review tecnica append-only: `docs/CASHUP_BRAIN_QUEUE_TECHNICAL_REVIEW_2027-01-02.md`.
+- Riferimento PR #71 head esaminato: `7abdd43663f59171ff6e6436d0cd98980d69e953`; la review è stata aggiunta successivamente al branch.
+- CI sul head esaminato: dependency security PASS run `53231306045`; nessun BRAIN run sul medesimo head.
+- Migration e worker restano branch-only/non distribuiti. Gate aperti: audit append-only, fairness/caps, backoff+jitter, worker registry/revocation, cancellation, schema version, PostgreSQL integration/negative tests e load test.
+- NO-GO per migration live, deploy o enqueue fino alla chiusura dei gate e verifica staging.
