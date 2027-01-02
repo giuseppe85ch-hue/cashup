@@ -119,7 +119,7 @@ begin
   if coalesce((select (setting_value #>> '{}')::boolean from public.brain_settings where setting_key='emergency_stop'),true) then
     raise exception 'brain_emergency_stop_enabled' using errcode='55000';
   end if;
-  if p_worker_id is null or p_limit not between 1 and 20 or p_lease_seconds not between 15 and 900 then
+  if p_worker_id is null or p_limit is null or p_limit not between 1 and 20 or p_lease_seconds is null or p_lease_seconds not between 15 and 900 then
     raise exception 'invalid_worker_claim' using errcode='22023';
   end if;
   select * into v_registry from private.brain_worker_registry
@@ -179,7 +179,7 @@ begin
   if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
-  if p_lease_seconds not between 15 and 900 then
+  if p_lease_seconds is null or p_lease_seconds not between 15 and 900 then
     raise exception 'invalid_lease_duration' using errcode='22023';
   end if;
 
@@ -253,7 +253,7 @@ begin
   if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
-  if p_retry_seconds not between 1 and 86400 then
+  if p_retry_seconds is null or p_retry_seconds not between 1 and 86400 then
     raise exception 'invalid_retry_delay' using errcode='22023';
   end if;
 
@@ -289,7 +289,7 @@ begin
   if coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role' then
     raise exception 'worker_service_role_required' using errcode='42501';
   end if;
-  if p_limit not between 1 and 500 then
+  if p_limit is null or p_limit not between 1 and 500 then
     raise exception 'invalid_reap_limit' using errcode='22023';
   end if;
 
