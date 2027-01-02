@@ -38,3 +38,11 @@ The branch now contains an initial implementation for several previously open ga
 - bounded exponential retry with jitter.
 
 These are code-level additions, not verified database behavior. The static contract test was expanded, but no PostgreSQL integration/concurrency/negative-privilege test has yet run. Registry provisioning and worker secret configuration are intentionally absent; no migration/deploy/enqueue has occurred. The technical decision remains **NO-GO** until SQL syntax and behavior are proven against an isolated PostgreSQL/Supabase staging project, security grants are tested, load limits are measured, and the worker rollout document is kept aligned.
+
+
+## Isolated PostgreSQL integration and exact-head CI — 2 January 2027
+- Added `scripts/test-brain-durable-queue-postgres.sql` and a dedicated PostgreSQL 16 service job in `.github/workflows/brain-scale-validation.yml`.
+- GitHub Actions BRAIN scale validation run `53301340783` on PR head `7c024aaa118f69c3372780eb81d8c8d521a0a4be`: both `synthetic-catalogue` and `postgres-integration` PASS.
+- PostgreSQL integration PASS covers migration execution on an isolated PostgreSQL 16 fixture, idempotency, round-robin division dispatch, worker scope/revocation, per-division cap, lease-token fencing, retry+jitter, founder cancellation, emergency stop, function grants and append-only audit UPDATE/DELETE/TRUNCATE protection.
+- Exact-head product workspace checks run `53301340858`: `product-workspaces` and `ecosystem-expanded-contracts` PASS. Dependency security run `53301340795`, job `audit`, PASS.
+- These are automated CI results on isolated PostgreSQL and repository contracts; they are not a Supabase staging canary, production rollout, worker runtime or proof of scale/load capacity. Supabase live migration remains unapplied; worker remains undeployed; no identity row/secret/provider is provisioned. NO-GO for live activation remains until Supabase staging, load testing and independent review pass.
