@@ -10,7 +10,7 @@ const required = [
   "lease_owner=p_worker_id",
   "lease_token=p_lease_token",
   "lease_expires_at>now()",
-  "status='dead_letter'",
+  "then 'dead_letter'",
   "worker_service_role_required",
   "active_founder_required",
   "brain_emergency_stop_enabled",
