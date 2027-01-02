@@ -2731,3 +2731,13 @@ undefined
 - Corretto il terminatore SQL del corpo PL/pgSQL nella migration della coda; reso più robusto il test del contratto di claim.
 - La CI precedente aveva fallito sul test statico per una discrepanza nell'asserzione del claim; nuova esecuzione avviata dopo la correzione SQL.
 - Nessun deploy o applicazione della migration in produzione; worker e coda restano non attivi.
+
+
+## 2027-01-02 — CASHUP BRAIN equal symbolic target and 89-module division planner
+- Agent and supervisor synthetic targets set equal to `9e100000000000`, exactly 9 followed by 100,000,000,000 zeros, stored symbolically rather than expanded/materialized.
+- Canonical registry audit: 89 module records, 89 unique traceability mappings, no missing/duplicate/unknown module IDs, 33 economic divisions.
+- Added dry-run planner `scripts/brain-division-task-planner.mjs`: 33 idempotent specialist review-job envelopes plus 33 supervisor templates gated until specialist evidence exists. No database enqueue or live execution.
+- Worker division-review handler now validates module IDs and acceptance criteria; returns assigned scope for deterministic review preparation only.
+- BRAIN CI run 53229631543 passed the synthetic-catalogue job, including the 89-to-33 planner, in-memory queue simulator and durable worker contract.
+- A product-workspaces CI run exposed a missing test-script coverage entry (`test:brain-durable-queue`); the workflow was corrected in commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`. Its new CI run must be checked before declaring all product CI green.
+- PR #71 remains open/draft/unmerged. No Supabase migration, worker secret, AI provider, production deployment, autonomous operation or spend was enabled.
