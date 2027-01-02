@@ -116,7 +116,10 @@ Deno.serve(async (req: Request) => {
   if (!Number.isInteger(requested) || requested < 1 || requested > 5) {
     return json({ error: "invalid_limit", allowed: "1-5" }, 400);
   }
-  const workerId = "cashup-edge-" + crypto.randomUUID();
+  const workerId = Deno.env.get("CASHUP_BRAIN_WORKER_ID") ?? "";
+  if (!/^[A-Za-z0-9_.:-]{3,120}$/.test(workerId)) {
+    return json({ error: "worker_identity_configuration_missing" }, 503);
+  }
   const { data: jobs, error: claimError } = await client.rpc("cashup_brain_claim_jobs", {
     p_worker_id: workerId, p_limit: requested, p_lease_seconds: 120,
   });
