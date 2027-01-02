@@ -1703,3 +1703,10 @@ Le decisioni storiche riportate nei registri restano conservate ma non devono es
 - CI sul head esaminato: dependency security PASS run `53231306045`; nessun BRAIN run sul medesimo head.
 - Migration e worker restano branch-only/non distribuiti. Gate aperti: audit append-only, fairness/caps, backoff+jitter, worker registry/revocation, cancellation, schema version, PostgreSQL integration/negative tests e load test.
 - NO-GO per migration live, deploy o enqueue fino alla chiusura dei gate e verifica staging.
+
+
+## BRAIN queue implementation tranche — 2 gennaio 2027
+- Codice branch aggiornato con audit append-only metadata-only, registry worker stabile/revocabile, allowlist division/task, round-robin per divisione, concurrency caps, schema version, cancellation pre-lease e retry exponential+jitter.
+- Worker richiede CASHUP_BRAIN_WORKER_ID stabile registrato.
+- Contract test statici estesi; nessuna prova PostgreSQL reale ancora disponibile. Migration non applicata e worker non distribuito. NO-GO live fino a test staging, grants negativi, load test e review indipendente.
+- Changelog append-only: CASHUP-20270102-BRAIN-QUEUE-CONTROLS-IMPLEMENTATION-TRANCHE.
