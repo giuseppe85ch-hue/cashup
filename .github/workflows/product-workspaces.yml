@@ -2,7 +2,7 @@ name: CASHUP product workspace checks
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, "integration/**", "feature/**", "fix/**"]
+    branches: [main, "integration/**", "feature/**", "fix/**", "security/**"]
     paths:
       - "games/motorsport/**"
       - "scripts/test-motorsport-world.cjs"
