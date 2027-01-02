@@ -127,6 +127,7 @@ jobs:
         run: |
           set -e
           npm run test:brain-scale
+          npm run test:brain-durable-queue
           npm run test:brain-division-planner
           npm run test:arcade-expansion
           npm run test:steps-arena
