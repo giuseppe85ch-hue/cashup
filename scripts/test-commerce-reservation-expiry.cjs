@@ -8,9 +8,9 @@ for(const token of ['req.method!=="POST"','CASHUP_RESERVATION_CRON_SECRET','secr
  if(!fn.includes(token))throw Error("Missing reservation expiry endpoint control: "+token);
 if(fn.includes("Authorization")||fn.includes("Access-Control-Allow-Origin"))
  throw Error("Scheduler endpoint must not expose browser CORS or accept user JWT as scheduler authorization");
-const configLines=config.split(/\r?\n/);
+const configLines=config.split(/\r?\n/);\nconst worker=fs.readFileSync(path.join(root,"supabase/functions/cashup-brain-worker/index.ts"),"utf8");
 const schedulerSection=configLines.indexOf("[functions.cashup-commerce-expire-reservations]");
-const webhookSection=configLines.indexOf("[functions.cashup-ad-reward-verify]");
+const webhookSection=configLines.indexOf("[functions.cashup-ad-reward-verify]");\nconst workerSection=configLines.indexOf("[functions.cashup-brain-worker]");
 if(schedulerSection<0||configLines[schedulerSection+1]?.trim()!=="verify_jwt = false"||
    webhookSection<0||configLines[webhookSection+1]?.trim()!=="verify_jwt = false"||
    configLines.filter(line=>line.trim()==="verify_jwt = false").length!==2)
