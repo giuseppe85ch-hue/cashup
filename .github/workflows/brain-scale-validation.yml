@@ -8,6 +8,8 @@ on:
       - "scripts/test-brain-scale-catalogue.mjs"
       - "scripts/brain-division-task-planner.mjs"
       - "scripts/test-brain-division-task-planner.mjs"
+      - "scripts/brain-division-task-planner.mjs"
+      - "scripts/test-brain-division-task-planner.mjs"
       - "scripts/brain-queue-runtime.mjs"
       - "scripts/test-brain-queue-runtime.mjs"
       - "scripts/test-brain-durable-queue.cjs"
