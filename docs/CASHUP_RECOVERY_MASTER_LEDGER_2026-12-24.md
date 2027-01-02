@@ -1885,3 +1885,13 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - Parcel Dash ora dispone di tre vite: ogni collisione con un ostacolo ne consuma una, aggiorna il contatore accessibile e termina correttamente la partita alla perdita dell'ultima vita. Il riavvio ripristina punteggio, combo, tempo e vite; la griglia statistiche è stata portata a quattro colonne per mostrare anche le vite.
 - Aggiornato `scripts/test-parcel-dash.cjs` con regressioni per vite iniziali, consumo vita, game-over e layout. Commit gameplay `fa456ad7e724a110aa43cf05b0b22acbe06fb80f`; commit test `c6032fcd9eb68db3bd22473d96d27a0c1d5f747f`. La CI sul nuovo head è da verificare; nessun esito PASS anticipato.
 - Parcel Dash resta un prototipo mini-game, non release-verified. Nessun incremento dei conteggi di giochi completi; nessun merge, deploy, attivazione premi/pagamenti, spesa o impegno commerciale.
+
+
+## 2027-01-02 — CASHUP BRAIN equal symbolic target and 89-module division planner
+- Agent and supervisor synthetic targets set equal to `9e100000000000`, exactly 9 followed by 100,000,000,000 zeros, stored symbolically rather than expanded/materialized.
+- Canonical registry audit: 89 module records, 89 unique traceability mappings, no missing/duplicate/unknown module IDs, 33 economic divisions.
+- Added dry-run planner `scripts/brain-division-task-planner.mjs`: 33 idempotent specialist review-job envelopes plus 33 supervisor templates gated until specialist evidence exists. No database enqueue or live execution.
+- Worker division-review handler now validates module IDs and acceptance criteria; returns assigned scope for deterministic review preparation only.
+- BRAIN CI run 53229631543 passed the synthetic-catalogue job, including the 89-to-33 planner, in-memory queue simulator and durable worker contract.
+- A product-workspaces CI run exposed a missing test-script coverage entry (`test:brain-durable-queue`); the workflow was corrected in commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`. Its new CI run must be checked before declaring all product CI green.
+- PR #71 remains open/draft/unmerged. No Supabase migration, worker secret, AI provider, production deployment, autonomous operation or spend was enabled.
