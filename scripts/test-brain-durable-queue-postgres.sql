@@ -29,22 +29,22 @@ SELECT set_config('request.jwt.claim.role','authenticated',false);
 DO $$
 DECLARE a uuid; b uuid; c uuid;
 BEGIN
-  a := public.cashup_brain_enqueue_job('queue-test-0001',1,'cashup.task.review',
-       '{"title":"First test","description":"round robin one"}'::jsonb,100);
-  b := public.cashup_brain_enqueue_job('queue-test-0001',1,'cashup.task.review',
-       '{"title":"First test","description":"round robin one"}'::jsonb,100);
+  a := public.cashup_brain_enqueue_job('queue-test-0001',1::smallint,'cashup.task.review',
+       '{"title":"First test","description":"round robin one"}'::jsonb,100::smallint);
+  b := public.cashup_brain_enqueue_job('queue-test-0001',1::smallint,'cashup.task.review',
+       '{"title":"First test","description":"round robin one"}'::jsonb,100::smallint);
   IF a<>b THEN RAISE EXCEPTION 'idempotency key returned different job IDs'; END IF;
-  PERFORM public.cashup_brain_enqueue_job('queue-test-0002',2,'cashup.task.review',
-       '{"title":"Second test","description":"round robin two"}'::jsonb,100);
-  c := public.cashup_brain_enqueue_job('queue-test-cancel',1,'cashup.task.review',
-       '{"title":"Cancel test","description":"cancel before lease"}'::jsonb,100);
+  PERFORM public.cashup_brain_enqueue_job('queue-test-0002',2::smallint,'cashup.task.review',
+       '{"title":"Second test","description":"round robin two"}'::jsonb,100::smallint);
+  c := public.cashup_brain_enqueue_job('queue-test-cancel',1::smallint,'cashup.task.review',
+       '{"title":"Cancel test","description":"cancel before lease"}'::jsonb,100::smallint);
   IF NOT public.cashup_brain_cancel_job(c) THEN RAISE EXCEPTION 'queued cancellation failed'; END IF;
-  PERFORM public.cashup_brain_enqueue_job('queue-test-cap-a',3,'cashup.task.review',
-       '{"title":"Cap test A","description":"division cap"}'::jsonb,100);
-  PERFORM public.cashup_brain_enqueue_job('queue-test-cap-b',3,'cashup.task.review',
-       '{"title":"Cap test B","description":"division cap"}'::jsonb,100);
-  PERFORM public.cashup_brain_enqueue_job('queue-test-out-of-scope',4,'cashup.task.review',
-       '{"title":"Out of scope","description":"must not be claimed"}'::jsonb,100);
+  PERFORM public.cashup_brain_enqueue_job('queue-test-cap-a',3::smallint,'cashup.task.review',
+       '{"title":"Cap test A","description":"division cap"}'::jsonb,100::smallint);
+  PERFORM public.cashup_brain_enqueue_job('queue-test-cap-b',3::smallint,'cashup.task.review',
+       '{"title":"Cap test B","description":"division cap"}'::jsonb,100::smallint);
+  PERFORM public.cashup_brain_enqueue_job('queue-test-out-of-scope',4::smallint,'cashup.task.review',
+       '{"title":"Out of scope","description":"must not be claimed"}'::jsonb,100::smallint);
 END $$;
 RESET ROLE;
 
