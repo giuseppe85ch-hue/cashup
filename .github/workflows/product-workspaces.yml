@@ -104,6 +104,7 @@ on:
       - "index.html"
       - "scripts/brain-division-task-planner.mjs"
       - "scripts/test-brain-division-task-planner.mjs"
+      - "scripts/test-*.cjs"
       - "package.json"
       - ".github/workflows/product-workspaces.yml"
 permissions:
