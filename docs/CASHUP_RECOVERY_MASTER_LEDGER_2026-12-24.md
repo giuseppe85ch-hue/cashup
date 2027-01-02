@@ -1895,3 +1895,11 @@ The challenge-pack CI test used an invalid negative fixture: the first challenge
 - BRAIN CI run 53229631543 passed the synthetic-catalogue job, including the 89-to-33 planner, in-memory queue simulator and durable worker contract.
 - A product-workspaces CI run exposed a missing test-script coverage entry (`test:brain-durable-queue`); the workflow was corrected in commit `e3c209fcd7a8111049b9b69ae5a831548a4cf402`. Its new CI run must be checked before declaring all product CI green.
 - PR #71 remains open/draft/unmerged. No Supabase migration, worker secret, AI provider, production deployment, autonomous operation or spend was enabled.
+
+
+## 2027-01-02 — CASHUP BRAIN planner CI and cross-division checks verified
+- On PR head `0be16ba908e88ee96d829cc01db9ee24249388ca`, product workspace workflow run `53229954947` completed with both `product-workspaces` and `ecosystem-expanded-contracts` jobs PASS. This includes the package test-coverage guard, 89-module readiness registry, cross-division acceptance suites, product workspaces, game-catalogue contracts, Motorsport and step-counter diagnostics.
+- Dependency security workflow run `53229954949`, job `audit`, PASS.
+- Cross-platform workflow run `53229954946` remained pending with no jobs returned at the last check; no PASS is claimed.
+- The product-workspace workflow now includes the dry-run planner and durable queue tests, and its push path filter covers test-script changes. The earlier stale JWT-bypass allowlist assertion was corrected to recognize the independently high-entropy-secret-authenticated BRAIN worker; the expanded contract suite passed after correction.
+- PR #71 remains open, draft and unmerged. Automated CI PASS does not certify device QA, live worker operation, or completion of all 33 divisions. No production migration/deploy, queue enqueue, worker secret, provider activation, autonomy or spend.
