@@ -157,7 +157,8 @@
     "test:global-revenue-prospects": "node scripts/test-global-revenue-prospects.cjs",
     "test:steps-arena": "node scripts/test-steps-arena.cjs",
     "test:brain-scale": "node scripts/test-brain-scale-catalogue.mjs",
-    "test:brain-durable-queue": "node scripts/test-brain-durable-queue.cjs"
+    "test:brain-durable-queue": "node scripts/test-brain-durable-queue.cjs",
+    "test:brain-division-planner": "node scripts/test-brain-division-task-planner.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
